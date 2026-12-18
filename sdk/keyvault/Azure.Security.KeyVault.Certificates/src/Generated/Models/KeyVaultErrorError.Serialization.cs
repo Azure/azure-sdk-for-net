@@ -163,7 +163,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                         innerError = null;
                         continue;
                     }
-                    innerError = DeserializeKeyVaultErrorError(prop.Value, options);
+                    innerError = options.ShouldReadThroughProxy<KeyVaultErrorError>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<KeyVaultErrorError>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : DeserializeKeyVaultErrorError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

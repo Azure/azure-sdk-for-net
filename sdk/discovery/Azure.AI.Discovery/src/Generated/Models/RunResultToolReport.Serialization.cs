@@ -149,7 +149,7 @@ namespace Azure.AI.Discovery
                     {
                         continue;
                     }
-                    statusInformation = RunResultToolReportStatusInformation.DeserializeRunResultToolReportStatusInformation(prop.Value, options);
+                    statusInformation = options.ShouldReadThroughProxy<RunResultToolReportStatusInformation>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<RunResultToolReportStatusInformation>(prop.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : RunResultToolReportStatusInformation.DeserializeRunResultToolReportStatusInformation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("logs"u8))

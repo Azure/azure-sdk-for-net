@@ -244,7 +244,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    currencyInstance = DeserializeAtlasNumberFormat(prop.Value, options);
+                    currencyInstance = options.ShouldReadThroughProxy<AtlasNumberFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasNumberFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasNumberFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("groupingUsed"u8))
@@ -262,7 +262,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    instance = DeserializeAtlasNumberFormat(prop.Value, options);
+                    instance = options.ShouldReadThroughProxy<AtlasNumberFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasNumberFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasNumberFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("integerInstance"u8))
@@ -271,7 +271,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    integerInstance = DeserializeAtlasNumberFormat(prop.Value, options);
+                    integerInstance = options.ShouldReadThroughProxy<AtlasNumberFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasNumberFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasNumberFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("maximumFractionDigits"u8))
@@ -316,7 +316,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    numberInstance = DeserializeAtlasNumberFormat(prop.Value, options);
+                    numberInstance = options.ShouldReadThroughProxy<AtlasNumberFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasNumberFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasNumberFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("parseIntegerOnly"u8))
@@ -334,7 +334,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    percentInstance = DeserializeAtlasNumberFormat(prop.Value, options);
+                    percentInstance = options.ShouldReadThroughProxy<AtlasNumberFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasNumberFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasNumberFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("roundingMode"u8))

@@ -139,7 +139,8 @@ namespace Azure.AI.Agents.Persistent
                     List<VectorStoreDataSource> array = new List<VectorStoreDataSource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VectorStoreDataSource.DeserializeVectorStoreDataSource(item, options));
+                        VectorStoreDataSource vectorStoreDataSource = options.ShouldReadThroughProxy<VectorStoreDataSource>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreDataSource>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreDataSource.DeserializeVectorStoreDataSource(item, options);
+                        array.Add(vectorStoreDataSource);
                     }
                     dataSources = array;
                     continue;

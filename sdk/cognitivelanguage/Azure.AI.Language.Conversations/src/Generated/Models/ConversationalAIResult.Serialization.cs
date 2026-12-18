@@ -153,7 +153,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ConversationalAIAnalysis> array = new List<ConversationalAIAnalysis>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationalAIAnalysis.DeserializeConversationalAIAnalysis(item, options));
+                        ConversationalAIAnalysis conversationalAIAnalysis = options.ShouldReadThroughProxy<ConversationalAIAnalysis>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationalAIAnalysis>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationalAIAnalysis.DeserializeConversationalAIAnalysis(item, options);
+                        array.Add(conversationalAIAnalysis);
                     }
                     conversations = array;
                     continue;

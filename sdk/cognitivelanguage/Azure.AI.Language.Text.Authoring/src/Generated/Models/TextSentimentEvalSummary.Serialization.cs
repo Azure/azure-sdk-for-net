@@ -146,7 +146,7 @@ namespace Azure.AI.Language.Text.Authoring
             {
                 if (prop.NameEquals("spanSentimentsEvaluation"u8))
                 {
-                    spanSentimentsEvaluation = SpanSentimentEvalSummary.DeserializeSpanSentimentEvalSummary(prop.Value, options);
+                    spanSentimentsEvaluation = options.ShouldReadThroughProxy<SpanSentimentEvalSummary>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<SpanSentimentEvalSummary>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : SpanSentimentEvalSummary.DeserializeSpanSentimentEvalSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("microF1"u8))

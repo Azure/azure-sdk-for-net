@@ -66,6 +66,18 @@ namespace Azure.Security.Attestation
             return DeserializeTcbBaselineResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TcbBaselineResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TcbBaselineResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TcbBaselineResult>(AzureSecurityAttestationContext.Default))
+            {
+                return ModelReaderWriter.Read<TcbBaselineResult>(response.Content, options, AzureSecurityAttestationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTcbBaselineResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TcbBaselineResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -149,7 +161,8 @@ namespace Azure.Security.Attestation
                     List<TcbBaseline> array = new List<TcbBaseline>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TcbBaseline.DeserializeTcbBaseline(item, options));
+                        TcbBaseline tcbBaseline = options.ShouldReadThroughProxy<TcbBaseline>(AzureSecurityAttestationContext.Default) ? ModelReaderWriter.Read<TcbBaseline>(item.GetUtf8Bytes(), options, AzureSecurityAttestationContext.Default) : TcbBaseline.DeserializeTcbBaseline(item, options);
+                        array.Add(tcbBaseline);
                     }
                     tcbBaselines = array;
                     continue;

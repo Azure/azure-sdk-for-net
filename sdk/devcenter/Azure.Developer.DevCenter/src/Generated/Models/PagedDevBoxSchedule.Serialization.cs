@@ -69,6 +69,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializePagedDevBoxSchedule(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevBoxSchedule"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDevBoxSchedule FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDevBoxSchedule>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDevBoxSchedule>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDevBoxSchedule(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDevBoxSchedule>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Developer.DevCenter.Models
                     List<DevBoxSchedule> array = new List<DevBoxSchedule>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevBoxSchedule.DeserializeDevBoxSchedule(item, options));
+                        DevBoxSchedule devBoxSchedule = options.ShouldReadThroughProxy<DevBoxSchedule>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxSchedule>(item.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxSchedule.DeserializeDevBoxSchedule(item, options);
+                        array.Add(devBoxSchedule);
                     }
                     value = array;
                     continue;

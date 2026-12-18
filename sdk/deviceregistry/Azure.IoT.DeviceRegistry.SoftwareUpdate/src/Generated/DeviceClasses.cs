@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
     public partial class DeviceClasses
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DeviceClasses for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DeviceClasses(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal DeviceClasses(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -57,7 +61,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAll(RequestContext context)
         {
-            return new GetAllCollectionResult(this, context, "DeviceClasses.GetAll");
+            return new GetAllCollectionResult(this, context, "DeviceClasses.GetAll", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -73,7 +77,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAllAsync(RequestContext context)
         {
-            return new GetAllAsyncCollectionResult(this, context, "DeviceClasses.GetAll");
+            return new GetAllAsyncCollectionResult(this, context, "DeviceClasses.GetAll", _modelReaderWriterOptions);
         }
 
         /// <summary> Gets a list of device classes. </summary>
@@ -81,7 +85,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DeviceClass> GetAll(CancellationToken cancellationToken = default)
         {
-            return new GetAllCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DeviceClasses.GetAll");
+            return new GetAllCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DeviceClasses.GetAll", _modelReaderWriterOptions);
         }
 
         /// <summary> Gets a list of device classes. </summary>
@@ -89,7 +93,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DeviceClass> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            return new GetAllAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DeviceClasses.GetAll");
+            return new GetAllAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DeviceClasses.GetAll", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -167,7 +171,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
             Response result = GetDeviceClass(deviceClassId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeviceClass)result, result);
+            return Response.FromValue(DeviceClass.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the properties of a device class. </summary>
@@ -181,7 +185,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
             Response result = await GetDeviceClassAsync(deviceClassId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeviceClass)result, result);
+            return Response.FromValue(DeviceClass.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

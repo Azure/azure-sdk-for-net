@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Queues
     internal partial class ServiceRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
 
         /// <summary> Initializes a new instance of ServiceRestClient for mocking. </summary>
@@ -31,12 +33,14 @@ namespace Azure.Storage.Queues
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
-        internal ServiceRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ServiceRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _version = version;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -124,7 +128,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetProperties(QueueServiceProperties queueServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return SetProperties(queueServiceProperties, timeout, cancellationToken.ToRequestContext());
+            return SetProperties(queueServiceProperties.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -140,7 +144,7 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetPropertiesAsync(QueueServiceProperties queueServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await SetPropertiesAsync(queueServiceProperties, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SetPropertiesAsync(queueServiceProperties.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -220,7 +224,7 @@ namespace Azure.Storage.Queues
         public virtual Response<QueueServiceProperties> GetProperties(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = GetProperties(timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((QueueServiceProperties)result, result);
+            return Response.FromValue(QueueServiceProperties.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -236,7 +240,7 @@ namespace Azure.Storage.Queues
         public virtual async Task<Response<QueueServiceProperties>> GetPropertiesAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetPropertiesAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueueServiceProperties)result, result);
+            return Response.FromValue(QueueServiceProperties.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -316,7 +320,7 @@ namespace Azure.Storage.Queues
         public virtual Response<QueueServiceStatistics> GetStatistics(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = GetStatistics(timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((QueueServiceStatistics)result, result);
+            return Response.FromValue(QueueServiceStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -332,7 +336,7 @@ namespace Azure.Storage.Queues
         public virtual async Task<Response<QueueServiceStatistics>> GetStatisticsAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetStatisticsAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueueServiceStatistics)result, result);
+            return Response.FromValue(QueueServiceStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -414,8 +418,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<UserDelegationKey> GetUserDelegationKey(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetUserDelegationKey(keyInfo, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = GetUserDelegationKey(keyInfo.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(UserDelegationKey.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -431,8 +435,8 @@ namespace Azure.Storage.Queues
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<UserDelegationKey>> GetUserDelegationKeyAsync(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetUserDelegationKeyAsync(keyInfo, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = await GetUserDelegationKeyAsync(keyInfo.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UserDelegationKey.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -543,7 +547,7 @@ namespace Azure.Storage.Queues
         public virtual Response<ListQueuesResult> GetQueuesSegment(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<string> include = default, CancellationToken cancellationToken = default)
         {
             Response result = GetQueuesSegment(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListQueuesResult)result, result);
+            return Response.FromValue(ListQueuesResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns a list of queues. </summary>
@@ -568,7 +572,7 @@ namespace Azure.Storage.Queues
         public virtual async Task<Response<ListQueuesResult>> GetQueuesSegmentAsync(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<string> include = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetQueuesSegmentAsync(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListQueuesResult)result, result);
+            return Response.FromValue(ListQueuesResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

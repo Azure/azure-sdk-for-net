@@ -172,12 +172,12 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("to"u8))
                 {
-                    toCommunicationIdentifier = CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
+                    toCommunicationIdentifier = options.ShouldReadThroughProxy<CommunicationIdentifierModel>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<CommunicationIdentifierModel>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("from"u8))
                 {
-                    fromCommunicationIdentifier = CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
+                    fromCommunicationIdentifier = options.ShouldReadThroughProxy<CommunicationIdentifierModel>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<CommunicationIdentifierModel>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("serverCallId"u8))
@@ -192,7 +192,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("customContext"u8))
                 {
-                    customContext = AcsIncomingCallCustomContext.DeserializeAcsIncomingCallCustomContext(prop.Value, options);
+                    customContext = options.ShouldReadThroughProxy<AcsIncomingCallCustomContext>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsIncomingCallCustomContext>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsIncomingCallCustomContext.DeserializeAcsIncomingCallCustomContext(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("incomingCallContext"u8))
@@ -206,7 +206,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    onBehalfOfCallee = CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
+                    onBehalfOfCallee = options.ShouldReadThroughProxy<CommunicationIdentifierModel>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<CommunicationIdentifierModel>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("onBehalfOf"u8))
@@ -215,7 +215,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    onBehalfOf = CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
+                    onBehalfOf = options.ShouldReadThroughProxy<CommunicationIdentifierModel>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<CommunicationIdentifierModel>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : CommunicationIdentifierModel.DeserializeCommunicationIdentifierModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("correlationId"u8))

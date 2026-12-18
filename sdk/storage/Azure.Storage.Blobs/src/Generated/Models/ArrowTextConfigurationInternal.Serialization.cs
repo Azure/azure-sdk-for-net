@@ -134,7 +134,8 @@ namespace Azure.Storage.Blobs.Models
                     List<ArrowFieldInternal> array = new List<ArrowFieldInternal>();
                     foreach (var e in child.Elements("Field"))
                     {
-                        array.Add(ArrowFieldInternal.DeserializeArrowFieldInternal(e, options));
+                        ArrowFieldInternal arrowFieldInternal = options.ShouldReadThroughProxy<ArrowFieldInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<ArrowFieldInternal>(e.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : ArrowFieldInternal.DeserializeArrowFieldInternal(e, options);
+                        array.Add(arrowFieldInternal);
                     }
                     schema = array;
                     continue;

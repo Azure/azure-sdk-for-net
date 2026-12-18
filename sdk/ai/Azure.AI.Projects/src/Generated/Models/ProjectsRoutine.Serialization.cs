@@ -66,6 +66,19 @@ namespace Azure.AI.Projects
             return DeserializeProjectsRoutine(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ProjectsRoutine"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ProjectsRoutine FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<ProjectsRoutine>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<ProjectsRoutine>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeProjectsRoutine(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ProjectsRoutine>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -198,7 +211,8 @@ namespace Azure.AI.Projects
                     Dictionary<string, RoutineTrigger> dictionary = new Dictionary<string, RoutineTrigger>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, RoutineTrigger.DeserializeRoutineTrigger(prop0.Value, options));
+                        RoutineTrigger routineTrigger = options.ShouldReadThroughProxy<RoutineTrigger>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RoutineTrigger>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RoutineTrigger.DeserializeRoutineTrigger(prop0.Value, options);
+                        dictionary.Add(prop0.Name, routineTrigger);
                     }
                     triggers = dictionary;
                     continue;
@@ -209,7 +223,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    action = RoutineAction.DeserializeRoutineAction(prop.Value, options);
+                    action = options.ShouldReadThroughProxy<RoutineAction>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RoutineAction>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RoutineAction.DeserializeRoutineAction(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("created_at"u8))

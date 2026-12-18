@@ -63,6 +63,18 @@ namespace Azure.Security.Attestation
             return DeserializeTpmAttestationResponse(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TpmAttestationResponse"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TpmAttestationResponse FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TpmAttestationResponse>(AzureSecurityAttestationContext.Default))
+            {
+                return ModelReaderWriter.Read<TpmAttestationResponse>(response.Content, options, AzureSecurityAttestationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTpmAttestationResponse(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TpmAttestationResponse>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

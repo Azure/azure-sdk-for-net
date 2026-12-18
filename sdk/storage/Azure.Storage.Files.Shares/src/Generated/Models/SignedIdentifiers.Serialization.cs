@@ -91,6 +91,15 @@ namespace Azure.Storage.Files.Shares.Models
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "SignedIdentifiers");
+            return content;
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SignedIdentifiers"/> from. </param>
         public static explicit operator SignedIdentifiers(Response response)
         {
@@ -101,6 +110,23 @@ namespace Azure.Storage.Files.Shares.Models
             }
 
             return DeserializeSignedIdentifiers(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SignedIdentifiers"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SignedIdentifiers FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SignedIdentifiers>(AzureStorageFilesSharesContext.Default))
+            {
+                return ModelReaderWriter.Read<SignedIdentifiers>(response.Content, options, AzureStorageFilesSharesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeSignedIdentifiers(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -155,7 +181,8 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "SignedIdentifier")
                 {
-                    items.Add(ShareSignedIdentifier.DeserializeShareSignedIdentifier(child, options));
+                    ShareSignedIdentifier shareSignedIdentifier = options.ShouldReadThroughProxy<ShareSignedIdentifier>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareSignedIdentifier>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareSignedIdentifier.DeserializeShareSignedIdentifier(child, options);
+                    items.Add(shareSignedIdentifier);
                     continue;
                 }
             }

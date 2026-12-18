@@ -136,7 +136,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("configuration"u8))
                 {
-                    storeConfiguration = VectorStoreConfiguration.DeserializeVectorStoreConfiguration(prop.Value, options);
+                    storeConfiguration = options.ShouldReadThroughProxy<VectorStoreConfiguration>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreConfiguration.DeserializeVectorStoreConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

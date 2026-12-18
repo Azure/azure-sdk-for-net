@@ -71,6 +71,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             return RequestContent.Create(importUpdateContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ImportUpdateContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -153,7 +160,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     List<ImportUpdateInputItem> array = new List<ImportUpdateInputItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ImportUpdateInputItem.DeserializeImportUpdateInputItem(item, options));
+                        ImportUpdateInputItem importUpdateInputItem = options.ShouldReadThroughProxy<ImportUpdateInputItem>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<ImportUpdateInputItem>(item.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : ImportUpdateInputItem.DeserializeImportUpdateInputItem(item, options);
+                        array.Add(importUpdateInputItem);
                     }
                     importUpdateInput = array;
                     continue;

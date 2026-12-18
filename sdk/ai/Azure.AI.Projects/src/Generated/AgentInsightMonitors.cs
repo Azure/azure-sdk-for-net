@@ -15,6 +15,7 @@ namespace Azure.AI.Projects
     public partial class AgentInsightMonitors
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AgentInsightMonitors for mocking. </summary>
@@ -27,12 +28,14 @@ namespace Azure.AI.Projects
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AgentInsightMonitors(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal AgentInsightMonitors(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -112,8 +115,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNull(monitor, nameof(monitor));
 
-            ClientResult result = Create(monitor, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsightMonitor)result, result.GetRawResponse());
+            ClientResult result = Create(monitor.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(AgentInsightMonitor.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Create an Agent Insights monitor for an agent. </summary>
@@ -125,8 +128,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNull(monitor, nameof(monitor));
 
-            ClientResult result = await CreateAsync(monitor, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsightMonitor)result, result.GetRawResponse());
+            ClientResult result = await CreateAsync(monitor.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(AgentInsightMonitor.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -204,7 +207,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
             ClientResult result = Get(monitorId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsightMonitor)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentInsightMonitor.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Get an Agent Insights monitor. </summary>
@@ -218,7 +221,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
             ClientResult result = await GetAsync(monitorId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsightMonitor)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentInsightMonitor.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -541,8 +544,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNull(run, nameof(run));
 
-            OperationResult result = CreateRun(waitUntilCompleted, monitorId, run, operationId, cancellationToken.ToRequestOptions());
-            return result;
+            OperationResult result = CreateRun(waitUntilCompleted, monitorId, run.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(AgentInsightRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Start an Agent Insights run for a monitor. </summary>
@@ -559,8 +562,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNull(run, nameof(run));
 
-            OperationResult result = await CreateRunAsync(waitUntilCompleted, monitorId, run, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return result;
+            OperationResult result = await CreateRunAsync(waitUntilCompleted, monitorId, run.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(AgentInsightRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -644,7 +647,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
             ClientResult result = GetRun(monitorId, runId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsightRun)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentInsightRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Get an Agent Insights run. </summary>
@@ -660,7 +663,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
             ClientResult result = await GetRunAsync(monitorId, runId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsightRun)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentInsightRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -744,7 +747,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
             ClientResult result = CancelRun(monitorId, runId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsightRun)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentInsightRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Cancel an Agent Insights run. </summary>
@@ -760,7 +763,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
             ClientResult result = await CancelRunAsync(monitorId, runId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsightRun)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentInsightRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -847,7 +850,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(insightId, nameof(insightId));
 
             ClientResult result = GetInsight(monitorId, insightId, includeDetails, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsight)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentInsight.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Get a full insight for an Agent Insights monitor. </summary>
@@ -864,7 +867,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(insightId, nameof(insightId));
 
             ClientResult result = await GetInsightAsync(monitorId, insightId, includeDetails, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsight)result, result.GetRawResponse());
+            return ClientResult.FromValue(AgentInsight.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

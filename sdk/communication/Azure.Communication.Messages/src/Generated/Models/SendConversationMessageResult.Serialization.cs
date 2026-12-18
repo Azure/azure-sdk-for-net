@@ -68,6 +68,18 @@ namespace Azure.Communication.Messages
             return DeserializeSendConversationMessageResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SendConversationMessageResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SendConversationMessageResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SendConversationMessageResult>(AzureCommunicationMessagesContext.Default))
+            {
+                return ModelReaderWriter.Read<SendConversationMessageResult>(response.Content, options, AzureCommunicationMessagesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSendConversationMessageResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SendConversationMessageResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

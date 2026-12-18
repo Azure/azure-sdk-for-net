@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Certificates.Models
             return DeserializeCertificateIssuerListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CertificateIssuerListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CertificateIssuerListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CertificateIssuerListResult>(AzureSecurityKeyVaultCertificatesContext.Default))
+            {
+                return ModelReaderWriter.Read<CertificateIssuerListResult>(response.Content, options, AzureSecurityKeyVaultCertificatesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCertificateIssuerListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CertificateIssuerListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     List<CertificateIssuerItem> array = new List<CertificateIssuerItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CertificateIssuerItem.DeserializeCertificateIssuerItem(item, options));
+                        CertificateIssuerItem certificateIssuerItem = options.ShouldReadThroughProxy<CertificateIssuerItem>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<CertificateIssuerItem>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : CertificateIssuerItem.DeserializeCertificateIssuerItem(item, options);
+                        array.Add(certificateIssuerItem);
                     }
                     value = array;
                     continue;

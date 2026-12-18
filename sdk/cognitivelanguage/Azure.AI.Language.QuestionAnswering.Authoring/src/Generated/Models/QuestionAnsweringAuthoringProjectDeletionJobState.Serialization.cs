@@ -69,6 +69,18 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return DeserializeQuestionAnsweringAuthoringProjectDeletionJobState(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="QuestionAnsweringAuthoringProjectDeletionJobState"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static QuestionAnsweringAuthoringProjectDeletionJobState FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<QuestionAnsweringAuthoringProjectDeletionJobState>(AzureAILanguageQuestionAnsweringAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<QuestionAnsweringAuthoringProjectDeletionJobState>(response.Content, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeQuestionAnsweringAuthoringProjectDeletionJobState(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<QuestionAnsweringAuthoringProjectDeletionJobState>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

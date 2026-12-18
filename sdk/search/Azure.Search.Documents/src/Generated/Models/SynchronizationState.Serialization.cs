@@ -159,7 +159,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    graphStatistics = KnowledgeSourceGraphStatistics.DeserializeKnowledgeSourceGraphStatistics(prop.Value, options);
+                    graphStatistics = options.ShouldReadThroughProxy<KnowledgeSourceGraphStatistics>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceGraphStatistics>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceGraphStatistics.DeserializeKnowledgeSourceGraphStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startTime"u8))
@@ -191,7 +191,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<KnowledgeSourceSynchronizationError> array = new List<KnowledgeSourceSynchronizationError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeSourceSynchronizationError.DeserializeKnowledgeSourceSynchronizationError(item, options));
+                        KnowledgeSourceSynchronizationError knowledgeSourceSynchronizationError = options.ShouldReadThroughProxy<KnowledgeSourceSynchronizationError>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceSynchronizationError>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceSynchronizationError.DeserializeKnowledgeSourceSynchronizationError(item, options);
+                        array.Add(knowledgeSourceSynchronizationError);
                     }
                     errors = array;
                     continue;

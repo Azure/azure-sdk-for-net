@@ -64,6 +64,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializeJsRuntimeOptions(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="JsRuntimeOptions"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static JsRuntimeOptions FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<JsRuntimeOptions>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<JsRuntimeOptions>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeJsRuntimeOptions(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<JsRuntimeOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

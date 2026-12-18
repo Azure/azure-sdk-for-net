@@ -165,7 +165,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    configFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
+                    configFileInfo = options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("testScriptFileInfo"u8))
@@ -174,7 +174,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    testScriptFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
+                    testScriptFileInfo = options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("userPropFileInfo"u8))
@@ -183,7 +183,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    userPropertyFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
+                    userPropertyFileInfo = options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("inputArtifactsZipFileInfo"u8))
@@ -192,7 +192,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    inputArtifactsZipFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
+                    inputArtifactsZipFileInfo = options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("urlTestConfigFileInfo"u8))
@@ -201,7 +201,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    urlTestConfigFileInfo = TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
+                    urlTestConfigFileInfo = options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunFileInfo>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunFileInfo.DeserializeTestRunFileInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("additionalFileInfo"u8))
@@ -213,7 +213,8 @@ namespace Azure.Developer.LoadTesting
                     List<TestRunFileInfo> array = new List<TestRunFileInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TestRunFileInfo.DeserializeTestRunFileInfo(item, options));
+                        TestRunFileInfo testRunFileInfo = options.ShouldReadThroughProxy<TestRunFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestRunFileInfo>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestRunFileInfo.DeserializeTestRunFileInfo(item, options);
+                        array.Add(testRunFileInfo);
                     }
                     additionalFileInfo = array;
                     continue;

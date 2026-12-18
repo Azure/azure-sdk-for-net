@@ -66,6 +66,19 @@ namespace Azure.AI.Projects
             return DeserializePagedResultWithNextLinkRoutineRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedResultWithNextLinkRoutineRun"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedResultWithNextLinkRoutineRun FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<PagedResultWithNextLinkRoutineRun>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedResultWithNextLinkRoutineRun>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedResultWithNextLinkRoutineRun(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedResultWithNextLinkRoutineRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +161,8 @@ namespace Azure.AI.Projects
                     List<RoutineRun> array = new List<RoutineRun>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RoutineRun.DeserializeRoutineRun(item, options));
+                        RoutineRun routineRun = options.ShouldReadThroughProxy<RoutineRun>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RoutineRun>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RoutineRun.DeserializeRoutineRun(item, options);
+                        array.Add(routineRun);
                     }
                     data = array;
                     continue;

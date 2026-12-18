@@ -68,6 +68,18 @@ namespace Azure.Communication.JobRouter
             return DeserializePagedRouterWorker(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedRouterWorker"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedRouterWorker FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedRouterWorker>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedRouterWorker>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedRouterWorker(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedRouterWorker>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Communication.JobRouter
                     List<RouterWorker> array = new List<RouterWorker>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RouterWorker.DeserializeRouterWorker(item, options));
+                        RouterWorker routerWorker = options.ShouldReadThroughProxy<RouterWorker>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterWorker>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterWorker.DeserializeRouterWorker(item, options);
+                        array.Add(routerWorker);
                     }
                     value = array;
                     continue;

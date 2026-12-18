@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Evaluation
             return DeserializePagedProjectsSchedule(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedProjectsSchedule"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedProjectsSchedule FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<PagedProjectsSchedule>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedProjectsSchedule>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedProjectsSchedule(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedProjectsSchedule>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +161,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<ProjectsSchedule> array = new List<ProjectsSchedule>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ProjectsSchedule.DeserializeProjectsSchedule(item, options));
+                        ProjectsSchedule projectsSchedule = options.ShouldReadThroughProxy<ProjectsSchedule>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ProjectsSchedule>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ProjectsSchedule.DeserializeProjectsSchedule(item, options);
+                        array.Add(projectsSchedule);
                     }
                     value = array;
                     continue;

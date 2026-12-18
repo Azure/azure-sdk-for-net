@@ -147,12 +147,12 @@ namespace Azure.Communication.Messages
                     {
                         continue;
                     }
-                    header = MessageContent.DeserializeMessageContent(prop.Value, options);
+                    header = options.ShouldReadThroughProxy<MessageContent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<MessageContent>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : MessageContent.DeserializeMessageContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("body"u8))
                 {
-                    body = TextMessageContent.DeserializeTextMessageContent(prop.Value, options);
+                    body = options.ShouldReadThroughProxy<TextMessageContent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<TextMessageContent>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : TextMessageContent.DeserializeTextMessageContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("footer"u8))
@@ -161,12 +161,12 @@ namespace Azure.Communication.Messages
                     {
                         continue;
                     }
-                    footer = TextMessageContent.DeserializeTextMessageContent(prop.Value, options);
+                    footer = options.ShouldReadThroughProxy<TextMessageContent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<TextMessageContent>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : TextMessageContent.DeserializeTextMessageContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("action"u8))
                 {
-                    action = ActionBindings.DeserializeActionBindings(prop.Value, options);
+                    action = options.ShouldReadThroughProxy<ActionBindings>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<ActionBindings>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : ActionBindings.DeserializeActionBindings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

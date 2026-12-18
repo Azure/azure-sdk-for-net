@@ -155,7 +155,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("deviceConnectionStateEventInfo"u8))
                 {
-                    deviceConnectionStateEventInfo = DeviceConnectionStateEventInfo.DeserializeDeviceConnectionStateEventInfo(prop.Value, options);
+                    deviceConnectionStateEventInfo = options.ShouldReadThroughProxy<DeviceConnectionStateEventInfo>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<DeviceConnectionStateEventInfo>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : DeviceConnectionStateEventInfo.DeserializeDeviceConnectionStateEventInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

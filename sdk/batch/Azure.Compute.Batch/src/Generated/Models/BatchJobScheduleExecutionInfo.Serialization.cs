@@ -154,7 +154,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    recentJob = RecentBatchJob.DeserializeRecentBatchJob(prop.Value, options);
+                    recentJob = options.ShouldReadThroughProxy<RecentBatchJob>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<RecentBatchJob>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : RecentBatchJob.DeserializeRecentBatchJob(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("endTime"u8))

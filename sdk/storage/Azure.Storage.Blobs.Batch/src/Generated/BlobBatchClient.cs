@@ -5,11 +5,15 @@
 
 #nullable disable
 
+using System.ClientModel.Primitives;
+using Azure.Storage.Blobs.Batch;
+
 namespace Azure.Storage.Blobs.Specialized
 {
     /// <summary> The BlobBatchClient. </summary>
     public partial class BlobBatchClient
     {
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://storage.azure.com/.default" };
     }
 }

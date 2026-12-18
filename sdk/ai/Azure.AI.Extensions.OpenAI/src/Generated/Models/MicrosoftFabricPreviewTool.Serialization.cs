@@ -128,7 +128,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("fabric_dataagent_preview"u8))
                 {
-                    toolOptions = FabricDataAgentToolOptions.DeserializeFabricDataAgentToolOptions(prop.Value, options);
+                    toolOptions = options.ShouldReadThroughProxy<FabricDataAgentToolOptions>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<FabricDataAgentToolOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : FabricDataAgentToolOptions.DeserializeFabricDataAgentToolOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

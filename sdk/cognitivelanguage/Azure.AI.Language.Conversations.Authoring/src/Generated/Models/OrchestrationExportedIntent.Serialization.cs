@@ -144,7 +144,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    orchestration = ExportedOrchestrationDetails.DeserializeExportedOrchestrationDetails(prop.Value, options);
+                    orchestration = options.ShouldReadThroughProxy<ExportedOrchestrationDetails>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedOrchestrationDetails>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ExportedOrchestrationDetails.DeserializeExportedOrchestrationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("category"u8))

@@ -241,7 +241,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     entityType = array;
                     continue;
@@ -255,7 +256,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     assetType = array;
                     continue;
@@ -269,7 +271,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     classification = array;
                     continue;
@@ -283,7 +286,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     term = array;
                     continue;
@@ -297,7 +301,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     contactId = array;
                     continue;
@@ -311,7 +316,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     contactType = array;
                     continue;
@@ -325,7 +331,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     label = array;
                     continue;
@@ -339,7 +346,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     glossaryType = array;
                     continue;
@@ -353,7 +361,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     termStatus = array;
                     continue;
@@ -367,7 +376,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchFacetItemValue> array = new List<SearchFacetItemValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options));
+                        SearchFacetItemValue searchFacetItemValue = options.ShouldReadThroughProxy<SearchFacetItemValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItemValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItemValue.DeserializeSearchFacetItemValue(item, options);
+                        array.Add(searchFacetItemValue);
                     }
                     termTemplate = array;
                     continue;

@@ -68,6 +68,13 @@ namespace Azure.AI.Projects.Agents
             return BinaryContent.Create(createSessionContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CreateSessionContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -147,7 +154,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("version_indicator"u8))
                 {
-                    versionIndicator = VersionIndicator.DeserializeVersionIndicator(prop.Value, options);
+                    versionIndicator = options.ShouldReadThroughProxy<VersionIndicator>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VersionIndicator>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VersionIndicator.DeserializeVersionIndicator(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

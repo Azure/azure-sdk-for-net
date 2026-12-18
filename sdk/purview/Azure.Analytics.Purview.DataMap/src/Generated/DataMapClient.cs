@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure.Core;
@@ -17,6 +18,7 @@ namespace Azure.Analytics.Purview.DataMap
     public partial class DataMapClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://purview.azure.net/.default" };
         private readonly string _apiVersion;
         private DataMapEntity _cachedDataMapEntity;
@@ -58,6 +60,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -87,37 +90,37 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Initializes a new instance of DataMapEntity. </summary>
         public virtual DataMapEntity GetDataMapEntityClient()
         {
-            return Volatile.Read(ref _cachedDataMapEntity) ?? Interlocked.CompareExchange(ref _cachedDataMapEntity, new DataMapEntity(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDataMapEntity;
+            return Volatile.Read(ref _cachedDataMapEntity) ?? Interlocked.CompareExchange(ref _cachedDataMapEntity, new DataMapEntity(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedDataMapEntity;
         }
 
         /// <summary> Initializes a new instance of DataMapGlossary. </summary>
         public virtual DataMapGlossary GetDataMapGlossaryClient()
         {
-            return Volatile.Read(ref _cachedDataMapGlossary) ?? Interlocked.CompareExchange(ref _cachedDataMapGlossary, new DataMapGlossary(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDataMapGlossary;
+            return Volatile.Read(ref _cachedDataMapGlossary) ?? Interlocked.CompareExchange(ref _cachedDataMapGlossary, new DataMapGlossary(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedDataMapGlossary;
         }
 
         /// <summary> Initializes a new instance of DataMapDiscovery. </summary>
         public virtual DataMapDiscovery GetDataMapDiscoveryClient()
         {
-            return Volatile.Read(ref _cachedDataMapDiscovery) ?? Interlocked.CompareExchange(ref _cachedDataMapDiscovery, new DataMapDiscovery(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDataMapDiscovery;
+            return Volatile.Read(ref _cachedDataMapDiscovery) ?? Interlocked.CompareExchange(ref _cachedDataMapDiscovery, new DataMapDiscovery(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedDataMapDiscovery;
         }
 
         /// <summary> Initializes a new instance of DataMapLineage. </summary>
         public virtual DataMapLineage GetDataMapLineageClient()
         {
-            return Volatile.Read(ref _cachedDataMapLineage) ?? Interlocked.CompareExchange(ref _cachedDataMapLineage, new DataMapLineage(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDataMapLineage;
+            return Volatile.Read(ref _cachedDataMapLineage) ?? Interlocked.CompareExchange(ref _cachedDataMapLineage, new DataMapLineage(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedDataMapLineage;
         }
 
         /// <summary> Initializes a new instance of DataMapRelationship. </summary>
         public virtual DataMapRelationship GetDataMapRelationshipClient()
         {
-            return Volatile.Read(ref _cachedDataMapRelationship) ?? Interlocked.CompareExchange(ref _cachedDataMapRelationship, new DataMapRelationship(ClientDiagnostics, Pipeline, _endpoint), null) ?? _cachedDataMapRelationship;
+            return Volatile.Read(ref _cachedDataMapRelationship) ?? Interlocked.CompareExchange(ref _cachedDataMapRelationship, new DataMapRelationship(ClientDiagnostics, Pipeline, _endpoint, _modelReaderWriterOptions), null) ?? _cachedDataMapRelationship;
         }
 
         /// <summary> Initializes a new instance of TypeDefinition. </summary>
         public virtual TypeDefinition GetTypeDefinitionClient()
         {
-            return Volatile.Read(ref _cachedTypeDefinition) ?? Interlocked.CompareExchange(ref _cachedTypeDefinition, new TypeDefinition(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedTypeDefinition;
+            return Volatile.Read(ref _cachedTypeDefinition) ?? Interlocked.CompareExchange(ref _cachedTypeDefinition, new TypeDefinition(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedTypeDefinition;
         }
     }
 }

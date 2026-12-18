@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -19,6 +20,7 @@ namespace Azure.AI.Agents.Persistent
     internal partial class VectorStoreFileBatches
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of VectorStoreFileBatches for mocking. </summary>
@@ -31,12 +33,14 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal VectorStoreFileBatches(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal VectorStoreFileBatches(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -113,8 +117,8 @@ namespace Azure.AI.Agents.Persistent
         public virtual Response<VectorStoreFileBatch> CreateVectorStoreFileBatch(string vectorStoreId, IEnumerable<string> fileIds = default, IEnumerable<VectorStoreDataSource> dataSources = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreFileBatchContent spreadModel = new CreateVectorStoreFileBatchContent(fileIds?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), dataSources?.ToList() as IList<VectorStoreDataSource> ?? new ChangeTrackingList<VectorStoreDataSource>(), chunkingStrategy, default);
-            Response result = CreateVectorStoreFileBatch(vectorStoreId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            Response result = CreateVectorStoreFileBatch(vectorStoreId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(VectorStoreFileBatch.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a vector store file batch. </summary>
@@ -127,8 +131,8 @@ namespace Azure.AI.Agents.Persistent
         public virtual async Task<Response<VectorStoreFileBatch>> CreateVectorStoreFileBatchAsync(string vectorStoreId, IEnumerable<string> fileIds = default, IEnumerable<VectorStoreDataSource> dataSources = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreFileBatchContent spreadModel = new CreateVectorStoreFileBatchContent(fileIds?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), dataSources?.ToList() as IList<VectorStoreDataSource> ?? new ChangeTrackingList<VectorStoreDataSource>(), chunkingStrategy, default);
-            Response result = await CreateVectorStoreFileBatchAsync(vectorStoreId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            Response result = await CreateVectorStoreFileBatchAsync(vectorStoreId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(VectorStoreFileBatch.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -197,7 +201,7 @@ namespace Azure.AI.Agents.Persistent
         public virtual Response<VectorStoreFileBatch> GetVectorStoreFileBatch(string vectorStoreId, string batchId, CancellationToken cancellationToken = default)
         {
             Response result = GetVectorStoreFileBatch(vectorStoreId, batchId, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            return Response.FromValue(VectorStoreFileBatch.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve a vector store file batch. </summary>
@@ -208,7 +212,7 @@ namespace Azure.AI.Agents.Persistent
         public virtual async Task<Response<VectorStoreFileBatch>> GetVectorStoreFileBatchAsync(string vectorStoreId, string batchId, CancellationToken cancellationToken = default)
         {
             Response result = await GetVectorStoreFileBatchAsync(vectorStoreId, batchId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            return Response.FromValue(VectorStoreFileBatch.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -277,7 +281,7 @@ namespace Azure.AI.Agents.Persistent
         public virtual Response<VectorStoreFileBatch> CancelVectorStoreFileBatch(string vectorStoreId, string batchId, CancellationToken cancellationToken = default)
         {
             Response result = CancelVectorStoreFileBatch(vectorStoreId, batchId, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            return Response.FromValue(VectorStoreFileBatch.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Cancel a vector store file batch. This attempts to cancel the processing of files in this batch as soon as possible. </summary>
@@ -288,7 +292,7 @@ namespace Azure.AI.Agents.Persistent
         public virtual async Task<Response<VectorStoreFileBatch>> CancelVectorStoreFileBatchAsync(string vectorStoreId, string batchId, CancellationToken cancellationToken = default)
         {
             Response result = await CancelVectorStoreFileBatchAsync(vectorStoreId, batchId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFileBatch)result, result);
+            return Response.FromValue(VectorStoreFileBatch.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

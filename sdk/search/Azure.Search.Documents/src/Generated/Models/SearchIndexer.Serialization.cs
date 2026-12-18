@@ -73,11 +73,30 @@ namespace Azure.Search.Documents.Indexes.Models
             return RequestContent.Create(searchIndexer, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndexer"/> from. </param>
         public static explicit operator SearchIndexer(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeSearchIndexer(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndexer"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SearchIndexer FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SearchIndexer>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SearchIndexer>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSearchIndexer(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -295,7 +314,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         schedule = null;
                         continue;
                     }
-                    schedule = IndexingSchedule.DeserializeIndexingSchedule(prop.Value, options);
+                    schedule = options.ShouldReadThroughProxy<IndexingSchedule>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexingSchedule>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexingSchedule.DeserializeIndexingSchedule(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("parameters"u8))
@@ -306,7 +325,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         parameters = null;
                         continue;
                     }
-                    parameters = IndexingParameters.DeserializeIndexingParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<IndexingParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexingParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexingParameters.DeserializeIndexingParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fieldMappings"u8))
@@ -318,7 +337,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<FieldMapping> array = new List<FieldMapping>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FieldMapping.DeserializeFieldMapping(item, options));
+                        FieldMapping fieldMapping = options.ShouldReadThroughProxy<FieldMapping>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<FieldMapping>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : FieldMapping.DeserializeFieldMapping(item, options);
+                        array.Add(fieldMapping);
                     }
                     fieldMappings = array;
                     continue;
@@ -332,7 +352,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<FieldMapping> array = new List<FieldMapping>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FieldMapping.DeserializeFieldMapping(item, options));
+                        FieldMapping fieldMapping = options.ShouldReadThroughProxy<FieldMapping>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<FieldMapping>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : FieldMapping.DeserializeFieldMapping(item, options);
+                        array.Add(fieldMapping);
                     }
                     outputFieldMappings = array;
                     continue;
@@ -365,7 +386,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("cache"u8))
@@ -376,7 +397,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         cache = null;
                         continue;
                     }
-                    cache = SearchIndexerCache.DeserializeSearchIndexerCache(prop.Value, options);
+                    cache = options.ShouldReadThroughProxy<SearchIndexerCache>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerCache>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerCache.DeserializeSearchIndexerCache(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

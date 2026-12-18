@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Text
             return DeserializeAnalyzeTextJobState(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnalyzeTextJobState"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeTextJobState FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnalyzeTextJobState>(AzureAILanguageTextContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeTextJobState>(response.Content, options, AzureAILanguageTextContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnalyzeTextJobState(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeTextJobState>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -227,7 +239,8 @@ namespace Azure.AI.Language.Text
                     List<AnalyzeTextError> array = new List<AnalyzeTextError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeTextError.DeserializeAnalyzeTextError(item, options));
+                        AnalyzeTextError analyzeTextError = options.ShouldReadThroughProxy<AnalyzeTextError>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<AnalyzeTextError>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : AnalyzeTextError.DeserializeAnalyzeTextError(item, options);
+                        array.Add(analyzeTextError);
                     }
                     errors = array;
                     continue;
@@ -239,7 +252,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("tasks"u8))
                 {
-                    tasks = TextActions.DeserializeTextActions(prop.Value, options);
+                    tasks = options.ShouldReadThroughProxy<TextActions>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<TextActions>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : TextActions.DeserializeTextActions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("statistics"u8))
@@ -248,7 +261,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    statistics = RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<RequestStatistics>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<RequestStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializePagedConversationAuthoringAssignedProjectDeploymentsMetadata(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedConversationAuthoringAssignedProjectDeploymentsMetadata"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedConversationAuthoringAssignedProjectDeploymentsMetadata FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedConversationAuthoringAssignedProjectDeploymentsMetadata>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedConversationAuthoringAssignedProjectDeploymentsMetadata>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedConversationAuthoringAssignedProjectDeploymentsMetadata(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedConversationAuthoringAssignedProjectDeploymentsMetadata>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ConversationAuthoringAssignedProjectDeploymentsMetadata> array = new List<ConversationAuthoringAssignedProjectDeploymentsMetadata>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringAssignedProjectDeploymentsMetadata.DeserializeConversationAuthoringAssignedProjectDeploymentsMetadata(item, options));
+                        ConversationAuthoringAssignedProjectDeploymentsMetadata conversationAuthoringAssignedProjectDeploymentsMetadata = options.ShouldReadThroughProxy<ConversationAuthoringAssignedProjectDeploymentsMetadata>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringAssignedProjectDeploymentsMetadata>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringAssignedProjectDeploymentsMetadata.DeserializeConversationAuthoringAssignedProjectDeploymentsMetadata(item, options);
+                        array.Add(conversationAuthoringAssignedProjectDeploymentsMetadata);
                     }
                     value = array;
                     continue;

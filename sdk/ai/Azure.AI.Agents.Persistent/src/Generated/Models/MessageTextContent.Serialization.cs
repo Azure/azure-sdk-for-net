@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("text"u8))
                 {
-                    internalDetails = InternalMessageTextDetails.DeserializeInternalMessageTextDetails(prop.Value, options);
+                    internalDetails = options.ShouldReadThroughProxy<InternalMessageTextDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<InternalMessageTextDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : InternalMessageTextDetails.DeserializeInternalMessageTextDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

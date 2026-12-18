@@ -23,6 +23,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestFilesCollectionResult : Pageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -32,9 +33,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testId"> Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestFilesCollectionResult(LoadTestAdministrationClient client, string testId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestFilesCollectionResult(LoadTestAdministrationClient client, string testId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testId = testId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -92,6 +95,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestFilesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -101,9 +105,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testId"> Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestFilesAsyncCollectionResult(LoadTestAdministrationClient client, string testId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestFilesAsyncCollectionResult(LoadTestAdministrationClient client, string testId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testId = testId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -178,6 +184,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestFilesCollectionResultOfT : Pageable<TestFileInfo>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -187,9 +194,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testId"> Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestFilesCollectionResultOfT(LoadTestAdministrationClient client, string testId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestFilesCollectionResultOfT(LoadTestAdministrationClient client, string testId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testId = testId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -209,7 +218,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTestFileInfo result = (PagedTestFileInfo)response;
+                    PagedTestFileInfo result = PagedTestFileInfo.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TestFileInfo>.FromValues((IReadOnlyList<TestFileInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -242,6 +251,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestFilesAsyncCollectionResultOfT : AsyncPageable<TestFileInfo>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -251,9 +261,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testId"> Unique test identifier for the load test, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestFilesAsyncCollectionResultOfT(LoadTestAdministrationClient client, string testId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestFilesAsyncCollectionResultOfT(LoadTestAdministrationClient client, string testId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testId = testId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -281,7 +293,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTestFileInfo result = (PagedTestFileInfo)response;
+                    PagedTestFileInfo result = PagedTestFileInfo.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TestFileInfo>.FromValues((IReadOnlyList<TestFileInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -323,6 +335,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestsCollectionResult : Pageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _orderby;
             private readonly string _search;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -347,9 +360,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxPageSize"> Number of results in response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestsCollectionResult(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestsCollectionResult(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _orderby = @orderby;
                 _search = search;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -412,6 +427,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _orderby;
             private readonly string _search;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -436,9 +452,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxPageSize"> Number of results in response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestsAsyncCollectionResult(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestsAsyncCollectionResult(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _orderby = @orderby;
                 _search = search;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -518,6 +536,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestsCollectionResultOfT : Pageable<LoadTest>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _orderby;
             private readonly string _search;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -542,9 +561,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxPageSize"> Number of results in response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestsCollectionResultOfT(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestsCollectionResultOfT(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _orderby = @orderby;
                 _search = search;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -568,7 +589,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedLoadTest result = (PagedLoadTest)response;
+                    PagedLoadTest result = PagedLoadTest.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<LoadTest>.FromValues((IReadOnlyList<LoadTest>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -602,6 +623,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestsAsyncCollectionResultOfT : AsyncPageable<LoadTest>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _orderby;
             private readonly string _search;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -626,9 +648,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxPageSize"> Number of results in response. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestsAsyncCollectionResultOfT(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestsAsyncCollectionResultOfT(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _orderby = @orderby;
                 _search = search;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -660,7 +684,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedLoadTest result = (PagedLoadTest)response;
+                    PagedLoadTest result = PagedLoadTest.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<LoadTest>.FromValues((IReadOnlyList<LoadTest>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -703,6 +727,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestProfilesCollectionResult : Pageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
             private readonly DateTimeOffset? _lastModifiedEndsOn;
@@ -720,9 +745,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testIds"> Comma separated list IDs of the tests which should be associated with the test profiles to fetch. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestProfilesCollectionResult(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestProfilesCollectionResult(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
                 _lastModifiedEndsOn = lastModifiedEndsOn;
@@ -784,6 +811,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestProfilesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
             private readonly DateTimeOffset? _lastModifiedEndsOn;
@@ -801,9 +829,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testIds"> Comma separated list IDs of the tests which should be associated with the test profiles to fetch. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestProfilesAsyncCollectionResult(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestProfilesAsyncCollectionResult(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
                 _lastModifiedEndsOn = lastModifiedEndsOn;
@@ -882,6 +912,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestProfilesCollectionResultOfT : Pageable<TestProfile>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
             private readonly DateTimeOffset? _lastModifiedEndsOn;
@@ -899,9 +930,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testIds"> Comma separated list IDs of the tests which should be associated with the test profiles to fetch. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestProfilesCollectionResultOfT(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestProfilesCollectionResultOfT(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
                 _lastModifiedEndsOn = lastModifiedEndsOn;
@@ -925,7 +958,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTestProfile result = (PagedTestProfile)response;
+                    PagedTestProfile result = PagedTestProfile.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TestProfile>.FromValues((IReadOnlyList<TestProfile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -958,6 +991,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTestProfilesAsyncCollectionResultOfT : AsyncPageable<TestProfile>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
             private readonly DateTimeOffset? _lastModifiedEndsOn;
@@ -975,9 +1009,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testIds"> Comma separated list IDs of the tests which should be associated with the test profiles to fetch. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestProfilesAsyncCollectionResultOfT(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTestProfilesAsyncCollectionResultOfT(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
                 _lastModifiedEndsOn = lastModifiedEndsOn;
@@ -1009,7 +1045,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTestProfile result = (PagedTestProfile)response;
+                    PagedTestProfile result = PagedTestProfile.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TestProfile>.FromValues((IReadOnlyList<TestProfile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1051,6 +1087,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTriggersCollectionResult : Pageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testIds;
             private readonly string _states;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -1068,9 +1105,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxpagesize"> Number of results in response. Default page size is 50. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTriggersCollectionResult(LoadTestAdministrationClient client, string testIds, string states, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTriggersCollectionResult(LoadTestAdministrationClient client, string testIds, string states, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testIds = testIds;
                 _states = states;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -1132,6 +1171,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTriggersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testIds;
             private readonly string _states;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -1149,9 +1189,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxpagesize"> Number of results in response. Default page size is 50. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTriggersAsyncCollectionResult(LoadTestAdministrationClient client, string testIds, string states, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTriggersAsyncCollectionResult(LoadTestAdministrationClient client, string testIds, string states, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testIds = testIds;
                 _states = states;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -1230,6 +1272,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTriggersCollectionResultOfT : Pageable<LoadTestingTrigger>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testIds;
             private readonly string _states;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -1247,9 +1290,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxpagesize"> Number of results in response. Default page size is 50. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTriggersCollectionResultOfT(LoadTestAdministrationClient client, string testIds, string states, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTriggersCollectionResultOfT(LoadTestAdministrationClient client, string testIds, string states, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testIds = testIds;
                 _states = states;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -1273,7 +1318,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedLoadTestingTrigger result = (PagedLoadTestingTrigger)response;
+                    PagedLoadTestingTrigger result = PagedLoadTestingTrigger.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<LoadTestingTrigger>.FromValues((IReadOnlyList<LoadTestingTrigger>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1306,6 +1351,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetTriggersAsyncCollectionResultOfT : AsyncPageable<LoadTestingTrigger>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testIds;
             private readonly string _states;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -1323,9 +1369,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxpagesize"> Number of results in response. Default page size is 50. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTriggersAsyncCollectionResultOfT(LoadTestAdministrationClient client, string testIds, string states, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTriggersAsyncCollectionResultOfT(LoadTestAdministrationClient client, string testIds, string states, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testIds = testIds;
                 _states = states;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -1357,7 +1405,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedLoadTestingTrigger result = (PagedLoadTestingTrigger)response;
+                    PagedLoadTestingTrigger result = PagedLoadTestingTrigger.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<LoadTestingTrigger>.FromValues((IReadOnlyList<LoadTestingTrigger>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1399,6 +1447,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetNotificationRulesCollectionResult : Pageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testIds;
             private readonly string _scopes;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -1416,9 +1465,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxpagesize"> Number of results in response. Default page size is 50. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNotificationRulesCollectionResult(LoadTestAdministrationClient client, string testIds, string scopes, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNotificationRulesCollectionResult(LoadTestAdministrationClient client, string testIds, string scopes, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testIds = testIds;
                 _scopes = scopes;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -1480,6 +1531,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetNotificationRulesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testIds;
             private readonly string _scopes;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -1497,9 +1549,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxpagesize"> Number of results in response. Default page size is 50. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNotificationRulesAsyncCollectionResult(LoadTestAdministrationClient client, string testIds, string scopes, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNotificationRulesAsyncCollectionResult(LoadTestAdministrationClient client, string testIds, string scopes, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testIds = testIds;
                 _scopes = scopes;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -1578,6 +1632,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetNotificationRulesCollectionResultOfT : Pageable<NotificationRule>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testIds;
             private readonly string _scopes;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -1595,9 +1650,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxpagesize"> Number of results in response. Default page size is 50. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNotificationRulesCollectionResultOfT(LoadTestAdministrationClient client, string testIds, string scopes, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNotificationRulesCollectionResultOfT(LoadTestAdministrationClient client, string testIds, string scopes, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testIds = testIds;
                 _scopes = scopes;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -1621,7 +1678,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedNotificationRule result = (PagedNotificationRule)response;
+                    PagedNotificationRule result = PagedNotificationRule.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<NotificationRule>.FromValues((IReadOnlyList<NotificationRule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1654,6 +1711,7 @@ namespace Azure.Developer.LoadTesting
         internal partial class GetNotificationRulesAsyncCollectionResultOfT : AsyncPageable<NotificationRule>
         {
             private readonly LoadTestAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _testIds;
             private readonly string _scopes;
             private readonly DateTimeOffset? _lastModifiedStartsOn;
@@ -1671,9 +1729,11 @@ namespace Azure.Developer.LoadTesting
             /// <param name="maxpagesize"> Number of results in response. Default page size is 50. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetNotificationRulesAsyncCollectionResultOfT(LoadTestAdministrationClient client, string testIds, string scopes, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetNotificationRulesAsyncCollectionResultOfT(LoadTestAdministrationClient client, string testIds, string scopes, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _testIds = testIds;
                 _scopes = scopes;
                 _lastModifiedStartsOn = lastModifiedStartsOn;
@@ -1705,7 +1765,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedNotificationRule result = (PagedNotificationRule)response;
+                    PagedNotificationRule result = PagedNotificationRule.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<NotificationRule>.FromValues((IReadOnlyList<NotificationRule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

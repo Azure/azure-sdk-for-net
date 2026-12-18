@@ -69,6 +69,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializeConsortium(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Consortium"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static Consortium FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<Consortium>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<Consortium>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeConsortium(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<Consortium>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<ConsortiumMember> array = new List<ConsortiumMember>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConsortiumMember.DeserializeConsortiumMember(item, options));
+                        ConsortiumMember consortiumMember = options.ShouldReadThroughProxy<ConsortiumMember>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<ConsortiumMember>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : ConsortiumMember.DeserializeConsortiumMember(item, options);
+                        array.Add(consortiumMember);
                     }
                     members = array;
                     continue;

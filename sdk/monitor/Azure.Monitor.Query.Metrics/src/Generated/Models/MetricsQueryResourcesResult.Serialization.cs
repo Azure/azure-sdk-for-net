@@ -64,6 +64,18 @@ namespace Azure.Monitor.Query.Metrics.Models
             return DeserializeMetricsQueryResourcesResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="MetricsQueryResourcesResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static MetricsQueryResourcesResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<MetricsQueryResourcesResult>(AzureMonitorQueryMetricsContext.Default))
+            {
+                return ModelReaderWriter.Read<MetricsQueryResourcesResult>(response.Content, options, AzureMonitorQueryMetricsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeMetricsQueryResourcesResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<MetricsQueryResourcesResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -147,7 +159,8 @@ namespace Azure.Monitor.Query.Metrics.Models
                     List<MetricsQueryResult> array = new List<MetricsQueryResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetricsQueryResult.DeserializeMetricsQueryResult(item, options));
+                        MetricsQueryResult metricsQueryResult = options.ShouldReadThroughProxy<MetricsQueryResult>(AzureMonitorQueryMetricsContext.Default) ? ModelReaderWriter.Read<MetricsQueryResult>(item.GetUtf8Bytes(), options, AzureMonitorQueryMetricsContext.Default) : MetricsQueryResult.DeserializeMetricsQueryResult(item, options);
+                        array.Add(metricsQueryResult);
                     }
                     values = array;
                     continue;

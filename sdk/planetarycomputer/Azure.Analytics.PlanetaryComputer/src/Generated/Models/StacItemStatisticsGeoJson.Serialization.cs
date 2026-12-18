@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeStacItemStatisticsGeoJson(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="StacItemStatisticsGeoJson"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static StacItemStatisticsGeoJson FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<StacItemStatisticsGeoJson>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<StacItemStatisticsGeoJson>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeStacItemStatisticsGeoJson(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<StacItemStatisticsGeoJson>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -145,7 +157,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 if (prop.NameEquals("geometry"u8))
                 {
-                    geometry = GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
+                    geometry = options.ShouldReadThroughProxy<GeoJsonGeometry>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<GeoJsonGeometry>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("type"u8))
@@ -159,7 +171,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    properties = StacItemStatisticsGeoJsonProperties.DeserializeStacItemStatisticsGeoJsonProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<StacItemStatisticsGeoJsonProperties>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacItemStatisticsGeoJsonProperties>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacItemStatisticsGeoJsonProperties.DeserializeStacItemStatisticsGeoJsonProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

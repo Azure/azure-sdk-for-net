@@ -66,6 +66,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeAtlasClassification(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasClassification"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AtlasClassification FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AtlasClassification>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AtlasClassification>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAtlasClassification(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AtlasClassification>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -257,7 +269,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<TimeBoundary> array = new List<TimeBoundary>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TimeBoundary.DeserializeTimeBoundary(item, options));
+                        TimeBoundary timeBoundary = options.ShouldReadThroughProxy<TimeBoundary>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<TimeBoundary>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : TimeBoundary.DeserializeTimeBoundary(item, options);
+                        array.Add(timeBoundary);
                     }
                     validityPeriods = array;
                     continue;

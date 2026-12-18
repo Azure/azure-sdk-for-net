@@ -123,7 +123,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    splitParameters = McpServerOutputParsingSplitParameters.DeserializeMcpServerOutputParsingSplitParameters(prop.Value, options);
+                    splitParameters = options.ShouldReadThroughProxy<McpServerOutputParsingSplitParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<McpServerOutputParsingSplitParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : McpServerOutputParsingSplitParameters.DeserializeMcpServerOutputParsingSplitParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

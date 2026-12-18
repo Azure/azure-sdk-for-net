@@ -72,11 +72,30 @@ namespace Azure.AI.Language.Text.Authoring
             return RequestContent.Create(textAuthoringCopyProjectDetails, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TextAuthoringCopyProjectDetails"/> from. </param>
         public static explicit operator TextAuthoringCopyProjectDetails(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeTextAuthoringCopyProjectDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TextAuthoringCopyProjectDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TextAuthoringCopyProjectDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TextAuthoringCopyProjectDetails>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<TextAuthoringCopyProjectDetails>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTextAuthoringCopyProjectDetails(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>

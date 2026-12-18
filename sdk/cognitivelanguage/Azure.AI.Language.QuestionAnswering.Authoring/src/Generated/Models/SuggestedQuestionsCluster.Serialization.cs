@@ -149,7 +149,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<SuggestedQuestion> array = new List<SuggestedQuestion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SuggestedQuestion.DeserializeSuggestedQuestion(item, options));
+                        SuggestedQuestion suggestedQuestion = options.ShouldReadThroughProxy<SuggestedQuestion>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<SuggestedQuestion>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : SuggestedQuestion.DeserializeSuggestedQuestion(item, options);
+                        array.Add(suggestedQuestion);
                     }
                     suggestedQuestions = array;
                     continue;

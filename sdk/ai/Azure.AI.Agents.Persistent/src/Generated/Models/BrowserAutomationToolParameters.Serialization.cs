@@ -128,7 +128,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 if (prop.NameEquals("connection"u8))
                 {
-                    connection = BrowserAutomationToolConnectionParameters.DeserializeBrowserAutomationToolConnectionParameters(prop.Value, options);
+                    connection = options.ShouldReadThroughProxy<BrowserAutomationToolConnectionParameters>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<BrowserAutomationToolConnectionParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : BrowserAutomationToolConnectionParameters.DeserializeBrowserAutomationToolConnectionParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

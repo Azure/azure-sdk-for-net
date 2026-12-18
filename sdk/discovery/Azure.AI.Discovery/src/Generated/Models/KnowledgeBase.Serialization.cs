@@ -64,6 +64,18 @@ namespace Azure.AI.Discovery
             return DeserializeKnowledgeBase(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KnowledgeBase"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static KnowledgeBase FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<KnowledgeBase>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<KnowledgeBase>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeKnowledgeBase(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<KnowledgeBase>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -269,7 +281,8 @@ namespace Azure.AI.Discovery
                     List<StorageAssetReference> array = new List<StorageAssetReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StorageAssetReference.DeserializeStorageAssetReference(item, options));
+                        StorageAssetReference storageAssetReference = options.ShouldReadThroughProxy<StorageAssetReference>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<StorageAssetReference>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : StorageAssetReference.DeserializeStorageAssetReference(item, options);
+                        array.Add(storageAssetReference);
                     }
                     storageAssetReferences = array;
                     continue;
@@ -317,7 +330,7 @@ namespace Azure.AI.Discovery
                     {
                         continue;
                     }
-                    lastIndexingRun = LastIndexingRun.DeserializeLastIndexingRun(prop.Value, options);
+                    lastIndexingRun = options.ShouldReadThroughProxy<LastIndexingRun>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<LastIndexingRun>(prop.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : LastIndexingRun.DeserializeLastIndexingRun(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdAt"u8))
@@ -375,7 +388,8 @@ namespace Azure.AI.Discovery
                     List<DiscoveryTag> array = new List<DiscoveryTag>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryTag.DeserializeDiscoveryTag(item, options));
+                        DiscoveryTag discoveryTag = options.ShouldReadThroughProxy<DiscoveryTag>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<DiscoveryTag>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : DiscoveryTag.DeserializeDiscoveryTag(item, options);
+                        array.Add(discoveryTag);
                     }
                     tags = array;
                     continue;

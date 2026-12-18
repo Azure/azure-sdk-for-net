@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeProjectsAgentRecord(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="ProjectsAgentRecord"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ProjectsAgentRecord FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<ProjectsAgentRecord>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ProjectsAgentRecord>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeProjectsAgentRecord(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ProjectsAgentRecord>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -231,7 +244,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("versions"u8))
                 {
-                    versions = AgentObjectVersions.DeserializeAgentObjectVersions(prop.Value, options);
+                    versions = options.ShouldReadThroughProxy<AgentObjectVersions>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentObjectVersions>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentObjectVersions.DeserializeAgentObjectVersions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("agent_endpoint"u8))
@@ -240,7 +253,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    agentEndpoint = AgentEndpointConfiguration.DeserializeAgentEndpointConfiguration(prop.Value, options);
+                    agentEndpoint = options.ShouldReadThroughProxy<AgentEndpointConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentEndpointConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentEndpointConfiguration.DeserializeAgentEndpointConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("digital_worker_type"u8))
@@ -258,7 +271,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    instanceIdentity = AgentIdentity.DeserializeAgentIdentity(prop.Value, options);
+                    instanceIdentity = options.ShouldReadThroughProxy<AgentIdentity>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentIdentity>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentIdentity.DeserializeAgentIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("blueprint"u8))
@@ -267,7 +280,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    blueprint = AgentIdentity.DeserializeAgentIdentity(prop.Value, options);
+                    blueprint = options.ShouldReadThroughProxy<AgentIdentity>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentIdentity>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentIdentity.DeserializeAgentIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("blueprint_reference"u8))
@@ -276,7 +289,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    blueprintReference = AgentBlueprintReference.DeserializeAgentBlueprintReference(prop.Value, options);
+                    blueprintReference = options.ShouldReadThroughProxy<AgentBlueprintReference>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentBlueprintReference>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentBlueprintReference.DeserializeAgentBlueprintReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("agent_card"u8))
@@ -285,7 +298,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    agentCard = AgentCard.DeserializeAgentCard(prop.Value, options);
+                    agentCard = options.ShouldReadThroughProxy<AgentCard>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentCard>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentCard.DeserializeAgentCard(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

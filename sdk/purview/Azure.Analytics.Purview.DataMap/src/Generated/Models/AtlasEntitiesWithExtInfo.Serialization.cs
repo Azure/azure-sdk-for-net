@@ -70,11 +70,30 @@ namespace Azure.Analytics.Purview.DataMap
             return RequestContent.Create(atlasEntitiesWithExtInfo, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasEntitiesWithExtInfo"/> from. </param>
         public static explicit operator AtlasEntitiesWithExtInfo(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeAtlasEntitiesWithExtInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasEntitiesWithExtInfo"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AtlasEntitiesWithExtInfo FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AtlasEntitiesWithExtInfo>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AtlasEntitiesWithExtInfo>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAtlasEntitiesWithExtInfo(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -172,7 +191,8 @@ namespace Azure.Analytics.Purview.DataMap
                     Dictionary<string, AtlasEntity> dictionary = new Dictionary<string, AtlasEntity>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AtlasEntity.DeserializeAtlasEntity(prop0.Value, options));
+                        AtlasEntity atlasEntity = options.ShouldReadThroughProxy<AtlasEntity>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasEntity>(prop0.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasEntity.DeserializeAtlasEntity(prop0.Value, options);
+                        dictionary.Add(prop0.Name, atlasEntity);
                     }
                     referredEntities = dictionary;
                     continue;
@@ -186,7 +206,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasEntity> array = new List<AtlasEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasEntity.DeserializeAtlasEntity(item, options));
+                        AtlasEntity atlasEntity = options.ShouldReadThroughProxy<AtlasEntity>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasEntity>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasEntity.DeserializeAtlasEntity(item, options);
+                        array.Add(atlasEntity);
                     }
                     entities = array;
                     continue;

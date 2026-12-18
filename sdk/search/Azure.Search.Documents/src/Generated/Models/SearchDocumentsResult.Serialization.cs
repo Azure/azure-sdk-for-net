@@ -63,6 +63,18 @@ namespace Azure.Search.Documents.Models
             return DeserializeSearchDocumentsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchDocumentsResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SearchDocumentsResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SearchDocumentsResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SearchDocumentsResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSearchDocumentsResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SearchDocumentsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -269,7 +281,8 @@ namespace Azure.Search.Documents.Models
                             List<FacetResult> array = new List<FacetResult>();
                             foreach (var item in prop0.Value.EnumerateArray())
                             {
-                                array.Add(FacetResult.DeserializeFacetResult(item, options));
+                                FacetResult facetResult = options.ShouldReadThroughProxy<FacetResult>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<FacetResult>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : FacetResult.DeserializeFacetResult(item, options);
+                                array.Add(facetResult);
                             }
                             dictionary.Add(prop0.Name, array);
                         }
@@ -287,7 +300,8 @@ namespace Azure.Search.Documents.Models
                     List<QueryAnswerResult> array = new List<QueryAnswerResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QueryAnswerResult.DeserializeQueryAnswerResult(item, options));
+                        QueryAnswerResult queryAnswerResult = options.ShouldReadThroughProxy<QueryAnswerResult>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryAnswerResult>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryAnswerResult.DeserializeQueryAnswerResult(item, options);
+                        array.Add(queryAnswerResult);
                     }
                     answers = array;
                     continue;
@@ -300,7 +314,7 @@ namespace Azure.Search.Documents.Models
                         debugInfo = null;
                         continue;
                     }
-                    debugInfo = SearchResultsDebugInfo.DeserializeSearchResultsDebugInfo(prop.Value, options);
+                    debugInfo = options.ShouldReadThroughProxy<SearchResultsDebugInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResultsDebugInfo>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResultsDebugInfo.DeserializeSearchResultsDebugInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("@search.nextPageParameters"u8))
@@ -309,7 +323,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    nextPageParameters = SearchOptions.DeserializeSearchOptions(prop.Value, options);
+                    nextPageParameters = options.ShouldReadThroughProxy<SearchOptions>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchOptions>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchOptions.DeserializeSearchOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("value"u8))
@@ -317,7 +331,8 @@ namespace Azure.Search.Documents.Models
                     List<SearchResult> array = new List<SearchResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchResult.DeserializeSearchResult(item, options));
+                        SearchResult searchResult = options.ShouldReadThroughProxy<SearchResult>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResult>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResult.DeserializeSearchResult(item, options);
+                        array.Add(searchResult);
                     }
                     results = array;
                     continue;

@@ -542,7 +542,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchField> array = new List<SearchField>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeSearchField(item, options));
+                        SearchField searchField = options.ShouldReadThroughProxy<SearchField>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchField>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : DeserializeSearchField(item, options);
+                        array.Add(searchField);
                     }
                     fields = array;
                     continue;

@@ -136,7 +136,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    trigger = Trigger.DeserializeTrigger(prop.Value, options);
+                    trigger = options.ShouldReadThroughProxy<Trigger>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<Trigger>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : Trigger.DeserializeTrigger(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("action"u8))
@@ -145,7 +145,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    action = Action.DeserializeAction(prop.Value, options);
+                    action = options.ShouldReadThroughProxy<Action>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<Action>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : Action.DeserializeAction(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

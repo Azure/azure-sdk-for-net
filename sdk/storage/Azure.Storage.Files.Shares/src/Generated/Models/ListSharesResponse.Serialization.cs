@@ -90,6 +90,23 @@ namespace Azure.Storage.Files.Shares.Models
             return DeserializeListSharesResponse(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListSharesResponse"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListSharesResponse FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListSharesResponse>(AzureStorageFilesSharesContext.Default))
+            {
+                return ModelReaderWriter.Read<ListSharesResponse>(response.Content, options, AzureStorageFilesSharesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeListSharesResponse(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -204,7 +221,8 @@ namespace Azure.Storage.Files.Shares.Models
                     List<ShareItemInternal> array = new List<ShareItemInternal>();
                     foreach (var e in child.Elements("Share"))
                     {
-                        array.Add(ShareItemInternal.DeserializeShareItemInternal(e, options));
+                        ShareItemInternal shareItemInternal = options.ShouldReadThroughProxy<ShareItemInternal>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareItemInternal>(e.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareItemInternal.DeserializeShareItemInternal(e, options);
+                        array.Add(shareItemInternal);
                     }
                     shareItems = array;
                     continue;

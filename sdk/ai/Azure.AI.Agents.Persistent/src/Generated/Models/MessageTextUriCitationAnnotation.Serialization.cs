@@ -138,7 +138,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("url_citation"u8))
                 {
-                    uriCitation = MessageTextUriCitationDetails.DeserializeMessageTextUriCitationDetails(prop.Value, options);
+                    uriCitation = options.ShouldReadThroughProxy<MessageTextUriCitationDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageTextUriCitationDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageTextUriCitationDetails.DeserializeMessageTextUriCitationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("start_index"u8))

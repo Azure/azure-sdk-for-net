@@ -145,7 +145,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("redactedContent"u8))
                 {
-                    redactedContent = RedactedTranscriptContent.DeserializeRedactedTranscriptContent(prop.Value, options);
+                    redactedContent = options.ShouldReadThroughProxy<RedactedTranscriptContent>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<RedactedTranscriptContent>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : RedactedTranscriptContent.DeserializeRedactedTranscriptContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("entities"u8))
@@ -153,7 +153,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<NamedEntity> array = new List<NamedEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NamedEntity.DeserializeNamedEntity(item, options));
+                        NamedEntity namedEntity = options.ShouldReadThroughProxy<NamedEntity>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<NamedEntity>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : NamedEntity.DeserializeNamedEntity(item, options);
+                        array.Add(namedEntity);
                     }
                     entities = array;
                     continue;

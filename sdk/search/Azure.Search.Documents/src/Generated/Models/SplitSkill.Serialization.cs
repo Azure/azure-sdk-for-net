@@ -223,7 +223,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<InputFieldMappingEntry> array = new List<InputFieldMappingEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InputFieldMappingEntry.DeserializeInputFieldMappingEntry(item, options));
+                        InputFieldMappingEntry inputFieldMappingEntry = options.ShouldReadThroughProxy<InputFieldMappingEntry>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<InputFieldMappingEntry>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : InputFieldMappingEntry.DeserializeInputFieldMappingEntry(item, options);
+                        array.Add(inputFieldMappingEntry);
                     }
                     inputs = array;
                     continue;
@@ -233,7 +234,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<OutputFieldMappingEntry> array = new List<OutputFieldMappingEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OutputFieldMappingEntry.DeserializeOutputFieldMappingEntry(item, options));
+                        OutputFieldMappingEntry outputFieldMappingEntry = options.ShouldReadThroughProxy<OutputFieldMappingEntry>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<OutputFieldMappingEntry>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : OutputFieldMappingEntry.DeserializeOutputFieldMappingEntry(item, options);
+                        array.Add(outputFieldMappingEntry);
                     }
                     outputs = array;
                     continue;
@@ -308,7 +310,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         azureOpenAITokenizerParameters = null;
                         continue;
                     }
-                    azureOpenAITokenizerParameters = AzureOpenAITokenizerParameters.DeserializeAzureOpenAITokenizerParameters(prop.Value, options);
+                    azureOpenAITokenizerParameters = options.ShouldReadThroughProxy<AzureOpenAITokenizerParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AzureOpenAITokenizerParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AzureOpenAITokenizerParameters.DeserializeAzureOpenAITokenizerParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

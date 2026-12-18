@@ -130,7 +130,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    container = OutputFileBlobContainerDestination.DeserializeOutputFileBlobContainerDestination(prop.Value, options);
+                    container = options.ShouldReadThroughProxy<OutputFileBlobContainerDestination>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<OutputFileBlobContainerDestination>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : OutputFileBlobContainerDestination.DeserializeOutputFileBlobContainerDestination(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

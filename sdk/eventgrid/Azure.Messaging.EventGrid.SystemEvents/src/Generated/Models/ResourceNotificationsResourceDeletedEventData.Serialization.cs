@@ -136,12 +136,12 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("resourceInfo"u8))
                 {
-                    resourceDetails = ResourceNotificationsResourceDeletedDetails.DeserializeResourceNotificationsResourceDeletedDetails(prop.Value, options);
+                    resourceDetails = options.ShouldReadThroughProxy<ResourceNotificationsResourceDeletedDetails>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ResourceNotificationsResourceDeletedDetails>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ResourceNotificationsResourceDeletedDetails.DeserializeResourceNotificationsResourceDeletedDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("operationalInfo"u8))
                 {
-                    operationalDetails = ResourceNotificationsOperationalDetails.DeserializeResourceNotificationsOperationalDetails(prop.Value, options);
+                    operationalDetails = options.ShouldReadThroughProxy<ResourceNotificationsOperationalDetails>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ResourceNotificationsOperationalDetails>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ResourceNotificationsOperationalDetails.DeserializeResourceNotificationsOperationalDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -68,6 +68,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeObservationPageResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ObservationPageResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ObservationPageResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ObservationPageResult>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<ObservationPageResult>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeObservationPageResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ObservationPageResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -171,7 +183,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservationResult> array = new List<ObservationResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservationResult.DeserializeObservationResult(item, options));
+                        ObservationResult observationResult = options.ShouldReadThroughProxy<ObservationResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservationResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservationResult.DeserializeObservationResult(item, options);
+                        array.Add(observationResult);
                     }
                     value = array;
                     continue;

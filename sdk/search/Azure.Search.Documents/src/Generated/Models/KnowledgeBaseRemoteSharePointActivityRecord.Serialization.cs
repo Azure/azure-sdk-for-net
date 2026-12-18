@@ -190,7 +190,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    error = KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KnowledgeBaseErrorDetail>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorDetail>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warning"u8))
@@ -227,7 +227,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    imageServing = ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
+                    imageServing = options.ShouldReadThroughProxy<ImageServingStatistics>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ImageServingStatistics>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("remoteSharePointArguments"u8))
@@ -236,7 +236,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    remoteSharePointArguments = KnowledgeBaseRemoteSharePointActivityArguments.DeserializeKnowledgeBaseRemoteSharePointActivityArguments(prop.Value, options);
+                    remoteSharePointArguments = options.ShouldReadThroughProxy<KnowledgeBaseRemoteSharePointActivityArguments>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseRemoteSharePointActivityArguments>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseRemoteSharePointActivityArguments.DeserializeKnowledgeBaseRemoteSharePointActivityArguments(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

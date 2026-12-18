@@ -7,6 +7,7 @@ using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Azure.AI.Projects;
 
 namespace Azure.AI.Projects.Evaluation
 {
@@ -16,6 +17,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetVersionsCollectionResult : CollectionResult
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly string _type;
             private readonly int? _limit;
@@ -27,9 +29,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="type"> Filter evaluators by type. Possible values: 'all', 'custom', 'builtin'. </param>
             /// <param name="limit"> A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetVersionsCollectionResult(ProjectEvaluators client, string name, string @type, int? limit, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsCollectionResult(ProjectEvaluators client, string name, string @type, int? limit, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _type = @type;
                 _limit = limit;
@@ -47,7 +51,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluatorVersion)result).NextLink;
+                    nextPageUri = PagedEvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -61,7 +65,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluatorVersion)page).NextLink;
+                Uri nextPage = PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -93,6 +97,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetVersionsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly string _type;
             private readonly int? _limit;
@@ -104,9 +109,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="type"> Filter evaluators by type. Possible values: 'all', 'custom', 'builtin'. </param>
             /// <param name="limit"> A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetVersionsAsyncCollectionResult(ProjectEvaluators client, string name, string @type, int? limit, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsAsyncCollectionResult(ProjectEvaluators client, string name, string @type, int? limit, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _type = @type;
                 _limit = limit;
@@ -124,7 +131,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluatorVersion)result).NextLink;
+                    nextPageUri = PagedEvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -138,7 +145,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluatorVersion)page).NextLink;
+                Uri nextPage = PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -170,6 +177,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetVersionsCollectionResultOfT : CollectionResult<EvaluatorVersion>
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly string _type;
             private readonly int? _limit;
@@ -181,9 +189,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="type"> Filter evaluators by type. Possible values: 'all', 'custom', 'builtin'. </param>
             /// <param name="limit"> A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetVersionsCollectionResultOfT(ProjectEvaluators client, string name, string @type, int? limit, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsCollectionResultOfT(ProjectEvaluators client, string name, string @type, int? limit, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _type = @type;
                 _limit = limit;
@@ -201,7 +211,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluatorVersion)result).NextLink;
+                    nextPageUri = PagedEvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -215,7 +225,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluatorVersion)page).NextLink;
+                Uri nextPage = PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -231,7 +241,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<EvaluatorVersion> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedEvaluatorVersion)page).Value;
+                return PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -255,6 +265,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetVersionsAsyncCollectionResultOfT : AsyncCollectionResult<EvaluatorVersion>
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly string _type;
             private readonly int? _limit;
@@ -266,9 +277,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="type"> Filter evaluators by type. Possible values: 'all', 'custom', 'builtin'. </param>
             /// <param name="limit"> A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetVersionsAsyncCollectionResultOfT(ProjectEvaluators client, string name, string @type, int? limit, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsAsyncCollectionResultOfT(ProjectEvaluators client, string name, string @type, int? limit, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _type = @type;
                 _limit = limit;
@@ -286,7 +299,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluatorVersion)result).NextLink;
+                    nextPageUri = PagedEvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -300,7 +313,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluatorVersion)page).NextLink;
+                Uri nextPage = PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -316,7 +329,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<EvaluatorVersion> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (EvaluatorVersion item in ((PagedEvaluatorVersion)page).Value)
+                foreach (EvaluatorVersion item in PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();
@@ -344,6 +357,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetLatestVersionsCollectionResult : CollectionResult
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _type;
             private readonly int? _limit;
             private readonly RequestOptions _options;
@@ -353,9 +367,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="type"> Filter evaluators by type. Possible values: 'all', 'custom', 'builtin'. </param>
             /// <param name="limit"> A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetLatestVersionsCollectionResult(ProjectEvaluators client, string @type, int? limit, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLatestVersionsCollectionResult(ProjectEvaluators client, string @type, int? limit, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _type = @type;
                 _limit = limit;
                 _options = options;
@@ -372,7 +388,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluatorVersion)result).NextLink;
+                    nextPageUri = PagedEvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -386,7 +402,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluatorVersion)page).NextLink;
+                Uri nextPage = PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -418,6 +434,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetLatestVersionsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _type;
             private readonly int? _limit;
             private readonly RequestOptions _options;
@@ -427,9 +444,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="type"> Filter evaluators by type. Possible values: 'all', 'custom', 'builtin'. </param>
             /// <param name="limit"> A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetLatestVersionsAsyncCollectionResult(ProjectEvaluators client, string @type, int? limit, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLatestVersionsAsyncCollectionResult(ProjectEvaluators client, string @type, int? limit, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _type = @type;
                 _limit = limit;
                 _options = options;
@@ -446,7 +465,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluatorVersion)result).NextLink;
+                    nextPageUri = PagedEvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -460,7 +479,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluatorVersion)page).NextLink;
+                Uri nextPage = PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -492,6 +511,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetLatestVersionsCollectionResultOfT : CollectionResult<EvaluatorVersion>
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _type;
             private readonly int? _limit;
             private readonly RequestOptions _options;
@@ -501,9 +521,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="type"> Filter evaluators by type. Possible values: 'all', 'custom', 'builtin'. </param>
             /// <param name="limit"> A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetLatestVersionsCollectionResultOfT(ProjectEvaluators client, string @type, int? limit, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLatestVersionsCollectionResultOfT(ProjectEvaluators client, string @type, int? limit, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _type = @type;
                 _limit = limit;
                 _options = options;
@@ -520,7 +542,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluatorVersion)result).NextLink;
+                    nextPageUri = PagedEvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -534,7 +556,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluatorVersion)page).NextLink;
+                Uri nextPage = PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -550,7 +572,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<EvaluatorVersion> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedEvaluatorVersion)page).Value;
+                return PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -574,6 +596,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetLatestVersionsAsyncCollectionResultOfT : AsyncCollectionResult<EvaluatorVersion>
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _type;
             private readonly int? _limit;
             private readonly RequestOptions _options;
@@ -583,9 +606,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="type"> Filter evaluators by type. Possible values: 'all', 'custom', 'builtin'. </param>
             /// <param name="limit"> A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetLatestVersionsAsyncCollectionResultOfT(ProjectEvaluators client, string @type, int? limit, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLatestVersionsAsyncCollectionResultOfT(ProjectEvaluators client, string @type, int? limit, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _type = @type;
                 _limit = limit;
                 _options = options;
@@ -602,7 +627,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluatorVersion)result).NextLink;
+                    nextPageUri = PagedEvaluatorVersion.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -616,7 +641,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluatorVersion)page).NextLink;
+                Uri nextPage = PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -632,7 +657,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<EvaluatorVersion> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (EvaluatorVersion item in ((PagedEvaluatorVersion)page).Value)
+                foreach (EvaluatorVersion item in PagedEvaluatorVersion.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

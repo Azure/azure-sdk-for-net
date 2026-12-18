@@ -139,7 +139,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    computerUsePreview = RunStepDeltaComputerUseDetails.DeserializeRunStepDeltaComputerUseDetails(prop.Value, options);
+                    computerUsePreview = options.ShouldReadThroughProxy<RunStepDeltaComputerUseDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDeltaComputerUseDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDeltaComputerUseDetails.DeserializeRunStepDeltaComputerUseDetails(prop.Value, options);
                     continue;
                 }
             }

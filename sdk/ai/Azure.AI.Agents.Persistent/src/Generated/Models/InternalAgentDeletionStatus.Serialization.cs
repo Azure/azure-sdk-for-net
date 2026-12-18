@@ -68,6 +68,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializeInternalAgentDeletionStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="InternalAgentDeletionStatus"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static InternalAgentDeletionStatus FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<InternalAgentDeletionStatus>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<InternalAgentDeletionStatus>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeInternalAgentDeletionStatus(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<InternalAgentDeletionStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

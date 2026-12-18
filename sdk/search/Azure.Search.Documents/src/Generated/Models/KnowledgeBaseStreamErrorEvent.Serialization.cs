@@ -140,7 +140,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             {
                 if (prop.NameEquals("error"u8))
                 {
-                    error = KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KnowledgeBaseErrorDetail>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorDetail>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("activity"u8))
@@ -152,7 +152,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<KnowledgeBaseActivityRecord> array = new List<KnowledgeBaseActivityRecord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseActivityRecord.DeserializeKnowledgeBaseActivityRecord(item, options));
+                        KnowledgeBaseActivityRecord knowledgeBaseActivityRecord = options.ShouldReadThroughProxy<KnowledgeBaseActivityRecord>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseActivityRecord>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseActivityRecord.DeserializeKnowledgeBaseActivityRecord(item, options);
+                        array.Add(knowledgeBaseActivityRecord);
                     }
                     activity = array;
                     continue;

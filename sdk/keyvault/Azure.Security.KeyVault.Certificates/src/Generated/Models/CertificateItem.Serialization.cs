@@ -164,7 +164,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    attributes = CertificateAttributesBundle.DeserializeCertificateAttributesBundle(prop.Value, options);
+                    attributes = options.ShouldReadThroughProxy<CertificateAttributesBundle>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<CertificateAttributesBundle>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : CertificateAttributesBundle.DeserializeCertificateAttributesBundle(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))

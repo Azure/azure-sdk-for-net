@@ -168,7 +168,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    appEventTypeDetail = AppEventTypeDetail.DeserializeAppEventTypeDetail(prop.Value, options);
+                    appEventTypeDetail = options.ShouldReadThroughProxy<AppEventTypeDetail>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AppEventTypeDetail>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AppEventTypeDetail.DeserializeAppEventTypeDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("name"u8))

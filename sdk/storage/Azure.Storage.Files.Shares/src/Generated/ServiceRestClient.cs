@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Files.Shares
     internal partial class ServiceRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
         private readonly ShareTokenIntent? _fileRequestIntent;
 
@@ -33,13 +35,15 @@ namespace Azure.Storage.Files.Shares
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
         /// <param name="fileRequestIntent"></param>
-        internal ServiceRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ShareTokenIntent? fileRequestIntent)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ServiceRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ShareTokenIntent? fileRequestIntent, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _version = version;
             _fileRequestIntent = fileRequestIntent;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -113,7 +117,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetProperties(ShareServiceProperties storageServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return SetProperties(storageServiceProperties, timeout, cancellationToken.ToRequestContext());
+            return SetProperties(storageServiceProperties.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets properties for a storage account's File service endpoint, including properties for Storage Analytics metrics and CORS (Cross-Origin Resource Sharing) rules. </summary>
@@ -123,7 +127,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetPropertiesAsync(ShareServiceProperties storageServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await SetPropertiesAsync(storageServiceProperties, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SetPropertiesAsync(storageServiceProperties.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -189,7 +193,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<ShareServiceProperties> GetProperties(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = GetProperties(timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((ShareServiceProperties)result, result);
+            return Response.FromValue(ShareServiceProperties.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the properties of a storage account's File service, including properties for Storage Analytics metrics and CORS (Cross-Origin Resource Sharing) rules. </summary>
@@ -199,7 +203,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<ShareServiceProperties>> GetPropertiesAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetPropertiesAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ShareServiceProperties)result, result);
+            return Response.FromValue(ShareServiceProperties.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -277,7 +281,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<ListSharesResponse> GetSharesSegment(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<ListSharesIncludeType> include = default, CancellationToken cancellationToken = default)
         {
             Response result = GetSharesSegment(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListSharesResponse)result, result);
+            return Response.FromValue(ListSharesResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> The List Shares Segment operation returns a list of the shares and share snapshots under the specified account. </summary>
@@ -291,7 +295,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<ListSharesResponse>> GetSharesSegmentAsync(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<ListSharesIncludeType> include = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetSharesSegmentAsync(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListSharesResponse)result, result);
+            return Response.FromValue(ListSharesResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -359,8 +363,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<UserDelegationKey> GetUserDelegationKey(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetUserDelegationKey(keyInfo, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = GetUserDelegationKey(keyInfo.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(UserDelegationKey.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves a user delegation key for the File service. This can be used to generate a user delegation SAS. </summary>
@@ -370,8 +374,8 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<UserDelegationKey>> GetUserDelegationKeyAsync(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetUserDelegationKeyAsync(keyInfo, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = await GetUserDelegationKeyAsync(keyInfo.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UserDelegationKey.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

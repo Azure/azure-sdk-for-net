@@ -71,6 +71,13 @@ namespace Azure.AI.DocumentIntelligence
             return RequestContent.Create(buildDocumentModelOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BuildDocumentModelOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -208,7 +215,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobSource = BlobContentSource.DeserializeBlobContentSource(prop.Value, options);
+                    blobSource = options.ShouldReadThroughProxy<BlobContentSource>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BlobContentSource>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BlobContentSource.DeserializeBlobContentSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("azureBlobFileListSource"u8))
@@ -217,7 +224,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobFileListSource = BlobFileListContentSource.DeserializeBlobFileListContentSource(prop.Value, options);
+                    blobFileListSource = options.ShouldReadThroughProxy<BlobFileListContentSource>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BlobFileListContentSource>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BlobFileListContentSource.DeserializeBlobFileListContentSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))

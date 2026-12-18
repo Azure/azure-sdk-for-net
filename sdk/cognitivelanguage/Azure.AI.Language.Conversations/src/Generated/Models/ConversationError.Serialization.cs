@@ -177,7 +177,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ConversationError> array = new List<ConversationError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeConversationError(item, options));
+                        ConversationError conversationError = options.ShouldReadThroughProxy<ConversationError>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationError>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : DeserializeConversationError(item, options);
+                        array.Add(conversationError);
                     }
                     details = array;
                     continue;
@@ -188,7 +189,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    innererror = InnerErrorModel.DeserializeInnerErrorModel(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<InnerErrorModel>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<InnerErrorModel>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : InnerErrorModel.DeserializeInnerErrorModel(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

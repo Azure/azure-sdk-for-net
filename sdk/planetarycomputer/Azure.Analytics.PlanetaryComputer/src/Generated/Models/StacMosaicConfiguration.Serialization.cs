@@ -174,7 +174,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<StacMosaic> array = new List<StacMosaic>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StacMosaic.DeserializeStacMosaic(item, options));
+                        StacMosaic stacMosaic = options.ShouldReadThroughProxy<StacMosaic>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacMosaic>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacMosaic.DeserializeStacMosaic(item, options);
+                        array.Add(stacMosaic);
                     }
                     mosaics = array;
                     continue;
@@ -184,7 +185,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<RenderConfiguration> array = new List<RenderConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RenderConfiguration.DeserializeRenderConfiguration(item, options));
+                        RenderConfiguration renderConfiguration = options.ShouldReadThroughProxy<RenderConfiguration>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<RenderConfiguration>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : RenderConfiguration.DeserializeRenderConfiguration(item, options);
+                        array.Add(renderConfiguration);
                     }
                     renderOptions = array;
                     continue;
@@ -195,7 +197,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    defaultLocation = DefaultLocation.DeserializeDefaultLocation(prop.Value, options);
+                    defaultLocation = options.ShouldReadThroughProxy<DefaultLocation>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<DefaultLocation>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : DefaultLocation.DeserializeDefaultLocation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("defaultCustomQuery"u8))

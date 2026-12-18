@@ -166,7 +166,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    dataSource = VectorStoreDataSource.DeserializeVectorStoreDataSource(prop.Value, options);
+                    dataSource = options.ShouldReadThroughProxy<VectorStoreDataSource>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreDataSource>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreDataSource.DeserializeVectorStoreDataSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tools"u8))

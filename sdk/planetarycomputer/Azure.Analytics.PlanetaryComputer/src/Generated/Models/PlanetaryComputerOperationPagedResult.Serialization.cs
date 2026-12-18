@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializePlanetaryComputerOperationPagedResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PlanetaryComputerOperationPagedResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PlanetaryComputerOperationPagedResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PlanetaryComputerOperationPagedResult>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<PlanetaryComputerOperationPagedResult>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePlanetaryComputerOperationPagedResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PlanetaryComputerOperationPagedResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<PlanetaryComputerOperation> array = new List<PlanetaryComputerOperation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PlanetaryComputerOperation.DeserializePlanetaryComputerOperation(item, options));
+                        PlanetaryComputerOperation planetaryComputerOperation = options.ShouldReadThroughProxy<PlanetaryComputerOperation>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<PlanetaryComputerOperation>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : PlanetaryComputerOperation.DeserializePlanetaryComputerOperation(item, options);
+                        array.Add(planetaryComputerOperation);
                     }
                     value = array;
                     continue;

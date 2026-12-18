@@ -133,7 +133,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    image = RunStepDeltaCodeInterpreterImageOutputObject.DeserializeRunStepDeltaCodeInterpreterImageOutputObject(prop.Value, options);
+                    image = options.ShouldReadThroughProxy<RunStepDeltaCodeInterpreterImageOutputObject>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDeltaCodeInterpreterImageOutputObject>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDeltaCodeInterpreterImageOutputObject.DeserializeRunStepDeltaCodeInterpreterImageOutputObject(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

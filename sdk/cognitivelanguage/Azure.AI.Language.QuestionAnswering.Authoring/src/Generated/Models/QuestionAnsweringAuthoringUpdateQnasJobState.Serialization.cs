@@ -69,6 +69,18 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return DeserializeQuestionAnsweringAuthoringUpdateQnasJobState(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="QuestionAnsweringAuthoringUpdateQnasJobState"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static QuestionAnsweringAuthoringUpdateQnasJobState FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<QuestionAnsweringAuthoringUpdateQnasJobState>(AzureAILanguageQuestionAnsweringAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<QuestionAnsweringAuthoringUpdateQnasJobState>(response.Content, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeQuestionAnsweringAuthoringUpdateQnasJobState(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<QuestionAnsweringAuthoringUpdateQnasJobState>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

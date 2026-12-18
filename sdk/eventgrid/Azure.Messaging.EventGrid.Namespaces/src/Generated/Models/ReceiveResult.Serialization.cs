@@ -63,6 +63,18 @@ namespace Azure.Messaging.EventGrid.Namespaces
             return DeserializeReceiveResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ReceiveResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ReceiveResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ReceiveResult>(AzureMessagingEventGridNamespacesContext.Default))
+            {
+                return ModelReaderWriter.Read<ReceiveResult>(response.Content, options, AzureMessagingEventGridNamespacesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeReceiveResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ReceiveResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -142,7 +154,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
                     List<ReceiveDetails> array = new List<ReceiveDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReceiveDetails.DeserializeReceiveDetails(item, options));
+                        ReceiveDetails receiveDetails = options.ShouldReadThroughProxy<ReceiveDetails>(AzureMessagingEventGridNamespacesContext.Default) ? ModelReaderWriter.Read<ReceiveDetails>(item.GetUtf8Bytes(), options, AzureMessagingEventGridNamespacesContext.Default) : ReceiveDetails.DeserializeReceiveDetails(item, options);
+                        array.Add(receiveDetails);
                     }
                     details = array;
                     continue;

@@ -116,12 +116,12 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("resourceInfo"u8))
                 {
-                    resourceDetails = ResourceNotificationsResourceUpdatedDetails.DeserializeResourceNotificationsResourceUpdatedDetails(prop.Value, options);
+                    resourceDetails = options.ShouldReadThroughProxy<ResourceNotificationsResourceUpdatedDetails>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ResourceNotificationsResourceUpdatedDetails>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ResourceNotificationsResourceUpdatedDetails.DeserializeResourceNotificationsResourceUpdatedDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("operationalInfo"u8))
                 {
-                    operationalDetails = ResourceNotificationsOperationalDetails.DeserializeResourceNotificationsOperationalDetails(prop.Value, options);
+                    operationalDetails = options.ShouldReadThroughProxy<ResourceNotificationsOperationalDetails>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ResourceNotificationsOperationalDetails>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ResourceNotificationsOperationalDetails.DeserializeResourceNotificationsOperationalDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("apiVersion"u8))

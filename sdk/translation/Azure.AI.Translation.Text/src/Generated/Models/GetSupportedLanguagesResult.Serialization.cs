@@ -68,6 +68,18 @@ namespace Azure.AI.Translation.Text
             return DeserializeGetSupportedLanguagesResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="GetSupportedLanguagesResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static GetSupportedLanguagesResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<GetSupportedLanguagesResult>(AzureAITranslationTextContext.Default))
+            {
+                return ModelReaderWriter.Read<GetSupportedLanguagesResult>(response.Content, options, AzureAITranslationTextContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeGetSupportedLanguagesResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<GetSupportedLanguagesResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -182,7 +194,8 @@ namespace Azure.AI.Translation.Text
                     Dictionary<string, TranslationLanguage> dictionary = new Dictionary<string, TranslationLanguage>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TranslationLanguage.DeserializeTranslationLanguage(prop0.Value, options));
+                        TranslationLanguage translationLanguage = options.ShouldReadThroughProxy<TranslationLanguage>(AzureAITranslationTextContext.Default) ? ModelReaderWriter.Read<TranslationLanguage>(prop0.Value.GetUtf8Bytes(), options, AzureAITranslationTextContext.Default) : TranslationLanguage.DeserializeTranslationLanguage(prop0.Value, options);
+                        dictionary.Add(prop0.Name, translationLanguage);
                     }
                     translation = dictionary;
                     continue;
@@ -196,7 +209,8 @@ namespace Azure.AI.Translation.Text
                     Dictionary<string, TransliterationLanguage> dictionary = new Dictionary<string, TransliterationLanguage>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TransliterationLanguage.DeserializeTransliterationLanguage(prop0.Value, options));
+                        TransliterationLanguage transliterationLanguage = options.ShouldReadThroughProxy<TransliterationLanguage>(AzureAITranslationTextContext.Default) ? ModelReaderWriter.Read<TransliterationLanguage>(prop0.Value.GetUtf8Bytes(), options, AzureAITranslationTextContext.Default) : TransliterationLanguage.DeserializeTransliterationLanguage(prop0.Value, options);
+                        dictionary.Add(prop0.Name, transliterationLanguage);
                     }
                     transliteration = dictionary;
                     continue;

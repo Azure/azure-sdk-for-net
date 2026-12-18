@@ -153,7 +153,8 @@ namespace Azure.AI.Discovery
                     Dictionary<string, NodePoolUsage> dictionary = new Dictionary<string, NodePoolUsage>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, NodePoolUsage.DeserializeNodePoolUsage(prop0.Value, options));
+                        NodePoolUsage nodePoolUsage = options.ShouldReadThroughProxy<NodePoolUsage>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<NodePoolUsage>(prop0.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : NodePoolUsage.DeserializeNodePoolUsage(prop0.Value, options);
+                        dictionary.Add(prop0.Name, nodePoolUsage);
                     }
                     nodePools = dictionary;
                     continue;

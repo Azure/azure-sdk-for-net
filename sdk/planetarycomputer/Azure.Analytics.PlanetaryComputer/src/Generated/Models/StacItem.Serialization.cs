@@ -67,11 +67,30 @@ namespace Azure.Analytics.PlanetaryComputer
             return RequestContent.Create(stacItem, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal override RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="StacItem"/> from. </param>
         public static explicit operator StacItem(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeStacItem(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="StacItem"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static StacItem FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<StacItem>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<StacItem>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeStacItem(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -196,7 +215,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<StacLink> array = new List<StacLink>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StacLink.DeserializeStacLink(item, options));
+                        StacLink stacLink = options.ShouldReadThroughProxy<StacLink>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacLink>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacLink.DeserializeStacLink(item, options);
+                        array.Add(stacLink);
                     }
                     links = array;
                     continue;
@@ -247,7 +267,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("geometry"u8))
                 {
-                    geometry = GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
+                    geometry = options.ShouldReadThroughProxy<GeoJsonGeometry>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<GeoJsonGeometry>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("id"u8))
@@ -277,7 +297,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = StacItemProperties.DeserializeStacItemProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<StacItemProperties>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacItemProperties>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacItemProperties.DeserializeStacItemProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("assets"u8))
@@ -285,7 +305,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     Dictionary<string, StacAsset> dictionary = new Dictionary<string, StacAsset>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, StacAsset.DeserializeStacAsset(prop0.Value, options));
+                        StacAsset stacAsset = options.ShouldReadThroughProxy<StacAsset>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacAsset>(prop0.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacAsset.DeserializeStacAsset(prop0.Value, options);
+                        dictionary.Add(prop0.Name, stacAsset);
                     }
                     assets = dictionary;
                     continue;

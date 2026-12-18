@@ -66,6 +66,19 @@ namespace Azure.AI.Projects
             return DeserializeDatasetCredential(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="DatasetCredential"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DatasetCredential FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<DatasetCredential>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<DatasetCredential>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDatasetCredential(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DatasetCredential>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -134,7 +147,7 @@ namespace Azure.AI.Projects
             {
                 if (prop.NameEquals("blobReference"u8))
                 {
-                    blobReference = AIProjectBlobReference.DeserializeAIProjectBlobReference(prop.Value, options);
+                    blobReference = options.ShouldReadThroughProxy<AIProjectBlobReference>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AIProjectBlobReference>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AIProjectBlobReference.DeserializeAIProjectBlobReference(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

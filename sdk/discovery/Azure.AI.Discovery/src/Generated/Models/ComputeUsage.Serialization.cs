@@ -68,6 +68,18 @@ namespace Azure.AI.Discovery
             return DeserializeComputeUsage(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ComputeUsage"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ComputeUsage FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ComputeUsage>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<ComputeUsage>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeComputeUsage(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ComputeUsage>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -145,7 +157,8 @@ namespace Azure.AI.Discovery
                     Dictionary<string, SupercomputerUsage> dictionary = new Dictionary<string, SupercomputerUsage>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, SupercomputerUsage.DeserializeSupercomputerUsage(prop0.Value, options));
+                        SupercomputerUsage supercomputerUsage = options.ShouldReadThroughProxy<SupercomputerUsage>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<SupercomputerUsage>(prop0.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : SupercomputerUsage.DeserializeSupercomputerUsage(prop0.Value, options);
+                        dictionary.Add(prop0.Name, supercomputerUsage);
                     }
                     supercomputers = dictionary;
                     continue;

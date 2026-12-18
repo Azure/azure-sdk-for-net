@@ -209,7 +209,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<AcsRouterQueueDetails> array = new List<AcsRouterQueueDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsRouterQueueDetails.DeserializeAcsRouterQueueDetails(item, options));
+                        AcsRouterQueueDetails acsRouterQueueDetails = options.ShouldReadThroughProxy<AcsRouterQueueDetails>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRouterQueueDetails>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsRouterQueueDetails.DeserializeAcsRouterQueueDetails(item, options);
+                        array.Add(acsRouterQueueDetails);
                     }
                     queueAssignments = array;
                     continue;
@@ -219,7 +220,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<AcsRouterChannelConfiguration> array = new List<AcsRouterChannelConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsRouterChannelConfiguration.DeserializeAcsRouterChannelConfiguration(item, options));
+                        AcsRouterChannelConfiguration acsRouterChannelConfiguration = options.ShouldReadThroughProxy<AcsRouterChannelConfiguration>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRouterChannelConfiguration>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsRouterChannelConfiguration.DeserializeAcsRouterChannelConfiguration(item, options);
+                        array.Add(acsRouterChannelConfiguration);
                     }
                     channelConfigurations = array;
                     continue;

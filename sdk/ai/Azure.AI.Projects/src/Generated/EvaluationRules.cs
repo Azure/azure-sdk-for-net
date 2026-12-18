@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Evaluation
     public partial class EvaluationRules
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of EvaluationRules for mocking. </summary>
@@ -27,12 +28,14 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal EvaluationRules(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal EvaluationRules(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -116,7 +119,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
             ClientResult result = Get(id, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluationRule)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluationRule.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified evaluation rule and its configuration. </summary>
@@ -130,7 +133,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
             ClientResult result = await GetAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluationRule)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluationRule.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -306,8 +309,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(id, nameof(id));
             Argument.AssertNotNull(evaluationRule, nameof(evaluationRule));
 
-            ClientResult result = CreateOrUpdate(id, evaluationRule, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluationRule)result, result.GetRawResponse());
+            ClientResult result = CreateOrUpdate(id, evaluationRule.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(EvaluationRule.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a new evaluation rule, or replaces the existing rule when the identifier matches. </summary>
@@ -323,8 +326,8 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(id, nameof(id));
             Argument.AssertNotNull(evaluationRule, nameof(evaluationRule));
 
-            ClientResult result = await CreateOrUpdateAsync(id, evaluationRule, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluationRule)result, result.GetRawResponse());
+            ClientResult result = await CreateOrUpdateAsync(id, evaluationRule.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(EvaluationRule.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -347,7 +350,13 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllCollectionResult(this, actionType, agentName, enabled, options);
+                return new GetAllCollectionResult(
+                    this,
+                    actionType,
+                    agentName,
+                    enabled,
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -376,7 +385,13 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllAsyncCollectionResult(this, actionType, agentName, enabled, options);
+                return new GetAllAsyncCollectionResult(
+                    this,
+                    actionType,
+                    agentName,
+                    enabled,
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -393,7 +408,13 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<EvaluationRule> GetAll(EvaluationRuleActionType? actionType = default, string agentName = default, bool? enabled = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllCollectionResultOfT(this, actionType?.ToString(), agentName, enabled, cancellationToken.ToRequestOptions());
+            return new GetAllCollectionResultOfT(
+                this,
+                actionType?.ToString(),
+                agentName,
+                enabled,
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Returns the evaluation rules configured for the project, optionally filtered by action type, agent name, or enabled state. </summary>
@@ -404,7 +425,13 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<EvaluationRule> GetAllAsync(EvaluationRuleActionType? actionType = default, string agentName = default, bool? enabled = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllAsyncCollectionResultOfT(this, actionType?.ToString(), agentName, enabled, cancellationToken.ToRequestOptions());
+            return new GetAllAsyncCollectionResultOfT(
+                this,
+                actionType?.ToString(),
+                agentName,
+                enabled,
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
     }
 }

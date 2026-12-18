@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("connected_agent"u8))
                 {
-                    connectedAgent = ConnectedAgentDetails.DeserializeConnectedAgentDetails(prop.Value, options);
+                    connectedAgent = options.ShouldReadThroughProxy<ConnectedAgentDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ConnectedAgentDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ConnectedAgentDetails.DeserializeConnectedAgentDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

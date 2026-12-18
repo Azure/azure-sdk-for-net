@@ -128,7 +128,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    textInput = LanguageDetectionTextInput.DeserializeLanguageDetectionTextInput(prop.Value, options);
+                    textInput = options.ShouldReadThroughProxy<LanguageDetectionTextInput>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<LanguageDetectionTextInput>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : LanguageDetectionTextInput.DeserializeLanguageDetectionTextInput(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("parameters"u8))
@@ -137,7 +137,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    actionContent = LanguageDetectionActionContent.DeserializeLanguageDetectionActionContent(prop.Value, options);
+                    actionContent = options.ShouldReadThroughProxy<LanguageDetectionActionContent>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<LanguageDetectionActionContent>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : LanguageDetectionActionContent.DeserializeLanguageDetectionActionContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

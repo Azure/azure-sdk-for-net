@@ -130,7 +130,8 @@ namespace Azure.AI.Language.Text
                     List<TemporalSpanValues> array = new List<TemporalSpanValues>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TemporalSpanValues.DeserializeTemporalSpanValues(item, options));
+                        TemporalSpanValues temporalSpanValues = options.ShouldReadThroughProxy<TemporalSpanValues>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<TemporalSpanValues>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : TemporalSpanValues.DeserializeTemporalSpanValues(item, options);
+                        array.Add(temporalSpanValues);
                     }
                     spanValues = array;
                     continue;

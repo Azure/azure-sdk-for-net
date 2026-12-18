@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Administration
             return DeserializeGetSettingsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="GetSettingsResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static GetSettingsResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<GetSettingsResult>(AzureSecurityKeyVaultAdministrationContext.Default))
+            {
+                return ModelReaderWriter.Read<GetSettingsResult>(response.Content, options, AzureSecurityKeyVaultAdministrationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeGetSettingsResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<GetSettingsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,7 +158,8 @@ namespace Azure.Security.KeyVault.Administration
                     List<KeyVaultSetting> array = new List<KeyVaultSetting>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KeyVaultSetting.DeserializeKeyVaultSetting(item, options));
+                        KeyVaultSetting keyVaultSetting = options.ShouldReadThroughProxy<KeyVaultSetting>(AzureSecurityKeyVaultAdministrationContext.Default) ? ModelReaderWriter.Read<KeyVaultSetting>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultAdministrationContext.Default) : KeyVaultSetting.DeserializeKeyVaultSetting(item, options);
+                        array.Add(keyVaultSetting);
                     }
                     settings = array;
                     continue;

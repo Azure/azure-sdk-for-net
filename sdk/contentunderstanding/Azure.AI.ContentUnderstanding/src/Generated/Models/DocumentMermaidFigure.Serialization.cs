@@ -142,7 +142,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    span = ContentSpan.DeserializeContentSpan(prop.Value, options);
+                    span = options.ShouldReadThroughProxy<ContentSpan>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentSpan>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentSpan.DeserializeContentSpan(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("elements"u8))
@@ -172,7 +172,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    caption = DocumentCaption.DeserializeDocumentCaption(prop.Value, options);
+                    caption = options.ShouldReadThroughProxy<DocumentCaption>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentCaption>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentCaption.DeserializeDocumentCaption(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("footnotes"u8))
@@ -184,7 +184,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentFootnote> array = new List<DocumentFootnote>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentFootnote.DeserializeDocumentFootnote(item, options));
+                        DocumentFootnote documentFootnote = options.ShouldReadThroughProxy<DocumentFootnote>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentFootnote>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentFootnote.DeserializeDocumentFootnote(item, options);
+                        array.Add(documentFootnote);
                     }
                     footnotes = array;
                     continue;

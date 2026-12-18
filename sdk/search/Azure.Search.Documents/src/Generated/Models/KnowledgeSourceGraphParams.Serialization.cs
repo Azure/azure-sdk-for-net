@@ -137,7 +137,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    provenance = KnowledgeSourceGraphProvenanceParams.DeserializeKnowledgeSourceGraphProvenanceParams(prop.Value, options);
+                    provenance = options.ShouldReadThroughProxy<KnowledgeSourceGraphProvenanceParams>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceGraphProvenanceParams>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceGraphProvenanceParams.DeserializeKnowledgeSourceGraphProvenanceParams(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("includeQuery"u8))

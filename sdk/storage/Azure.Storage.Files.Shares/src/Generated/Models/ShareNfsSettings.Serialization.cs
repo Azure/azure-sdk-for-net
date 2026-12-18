@@ -124,7 +124,7 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "EncryptionInTransit")
                 {
-                    encryptionInTransit = ShareNfsSettingsEncryptionInTransit.DeserializeShareNfsSettingsEncryptionInTransit(child, options);
+                    encryptionInTransit = options.ShouldReadThroughProxy<ShareNfsSettingsEncryptionInTransit>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareNfsSettingsEncryptionInTransit>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareNfsSettingsEncryptionInTransit.DeserializeShareNfsSettingsEncryptionInTransit(child, options);
                     continue;
                 }
             }

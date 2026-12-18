@@ -6,6 +6,7 @@
 #nullable disable
 
 using System.ClientModel;
+using System.ClientModel.Primitives;
 
 #pragma warning disable SCME0004 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 namespace Azure.Analytics.PlanetaryComputer
@@ -19,11 +20,12 @@ namespace Azure.Analytics.PlanetaryComputer
         }
 
         /// <summary></summary>
-        internal MultiPartFormContent ToMultipartFormContent()
+        /// <param name="options"> The options used to write the model parts, including the registered model proxies. </param>
+        internal MultiPartFormContent ToMultipartFormContent(ModelReaderWriterOptions options)
         {
             MultiPartFormContent content = new MultiPartFormContent();
 
-            content.Add<AssetMetadata>("data", Data, AzureAnalyticsPlanetaryComputerContext.Default, ModelSerializationExtensions.WireOptions, "application/json");
+            content.Add<AssetMetadata>("data", Data, AzureAnalyticsPlanetaryComputerContext.Default, options, "application/json");
             content.Add("file", File);
 
             return content;

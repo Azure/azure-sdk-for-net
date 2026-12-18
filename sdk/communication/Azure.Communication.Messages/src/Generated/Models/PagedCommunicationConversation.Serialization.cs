@@ -68,6 +68,18 @@ namespace Azure.Communication.Messages
             return DeserializePagedCommunicationConversation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedCommunicationConversation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedCommunicationConversation FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedCommunicationConversation>(AzureCommunicationMessagesContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedCommunicationConversation>(response.Content, options, AzureCommunicationMessagesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedCommunicationConversation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedCommunicationConversation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Communication.Messages
                     List<CommunicationConversation> array = new List<CommunicationConversation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CommunicationConversation.DeserializeCommunicationConversation(item, options));
+                        CommunicationConversation communicationConversation = options.ShouldReadThroughProxy<CommunicationConversation>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<CommunicationConversation>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : CommunicationConversation.DeserializeCommunicationConversation(item, options);
+                        array.Add(communicationConversation);
                     }
                     value = array;
                     continue;

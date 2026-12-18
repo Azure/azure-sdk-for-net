@@ -165,7 +165,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    responsePolicy = VoiceAgentSubagentResponsePolicy.DeserializeVoiceAgentSubagentResponsePolicy(prop.Value, options);
+                    responsePolicy = options.ShouldReadThroughProxy<VoiceAgentSubagentResponsePolicy>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSubagentResponsePolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSubagentResponsePolicy.DeserializeVoiceAgentSubagentResponsePolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("invoke_timeout_seconds"u8))

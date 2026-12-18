@@ -128,7 +128,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 if (prop.NameEquals("updateId"u8))
                 {
-                    updateId = UpdateId.DeserializeUpdateId(prop.Value, options);
+                    updateId = options.ShouldReadThroughProxy<UpdateId>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<UpdateId>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : UpdateId.DeserializeUpdateId(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

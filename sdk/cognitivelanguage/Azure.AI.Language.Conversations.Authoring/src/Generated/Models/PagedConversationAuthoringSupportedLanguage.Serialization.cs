@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializePagedConversationAuthoringSupportedLanguage(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedConversationAuthoringSupportedLanguage"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedConversationAuthoringSupportedLanguage FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedConversationAuthoringSupportedLanguage>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedConversationAuthoringSupportedLanguage>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedConversationAuthoringSupportedLanguage(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedConversationAuthoringSupportedLanguage>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ConversationAuthoringSupportedLanguage> array = new List<ConversationAuthoringSupportedLanguage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringSupportedLanguage.DeserializeConversationAuthoringSupportedLanguage(item, options));
+                        ConversationAuthoringSupportedLanguage conversationAuthoringSupportedLanguage = options.ShouldReadThroughProxy<ConversationAuthoringSupportedLanguage>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringSupportedLanguage>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringSupportedLanguage.DeserializeConversationAuthoringSupportedLanguage(item, options);
+                        array.Add(conversationAuthoringSupportedLanguage);
                     }
                     value = array;
                     continue;

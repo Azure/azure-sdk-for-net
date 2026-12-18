@@ -68,6 +68,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchTaskCountsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchTaskCountsResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchTaskCountsResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchTaskCountsResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchTaskCountsResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchTaskCountsResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchTaskCountsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -139,12 +151,12 @@ namespace Azure.Compute.Batch
             {
                 if (prop.NameEquals("taskCounts"u8))
                 {
-                    taskCounts = BatchTaskCounts.DeserializeBatchTaskCounts(prop.Value, options);
+                    taskCounts = options.ShouldReadThroughProxy<BatchTaskCounts>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskCounts>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskCounts.DeserializeBatchTaskCounts(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("taskSlotCounts"u8))
                 {
-                    taskSlotCounts = BatchTaskSlotCounts.DeserializeBatchTaskSlotCounts(prop.Value, options);
+                    taskSlotCounts = options.ShouldReadThroughProxy<BatchTaskSlotCounts>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskSlotCounts>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskSlotCounts.DeserializeBatchTaskSlotCounts(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

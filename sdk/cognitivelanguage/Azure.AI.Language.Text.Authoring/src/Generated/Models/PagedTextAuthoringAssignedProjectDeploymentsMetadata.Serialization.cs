@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Text.Authoring
             return DeserializePagedTextAuthoringAssignedProjectDeploymentsMetadata(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTextAuthoringAssignedProjectDeploymentsMetadata"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedTextAuthoringAssignedProjectDeploymentsMetadata FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedTextAuthoringAssignedProjectDeploymentsMetadata>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedTextAuthoringAssignedProjectDeploymentsMetadata>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedTextAuthoringAssignedProjectDeploymentsMetadata(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedTextAuthoringAssignedProjectDeploymentsMetadata>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringAssignedProjectDeploymentsMetadata> array = new List<TextAuthoringAssignedProjectDeploymentsMetadata>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringAssignedProjectDeploymentsMetadata.DeserializeTextAuthoringAssignedProjectDeploymentsMetadata(item, options));
+                        TextAuthoringAssignedProjectDeploymentsMetadata textAuthoringAssignedProjectDeploymentsMetadata = options.ShouldReadThroughProxy<TextAuthoringAssignedProjectDeploymentsMetadata>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringAssignedProjectDeploymentsMetadata>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringAssignedProjectDeploymentsMetadata.DeserializeTextAuthoringAssignedProjectDeploymentsMetadata(item, options);
+                        array.Add(textAuthoringAssignedProjectDeploymentsMetadata);
                     }
                     value = array;
                     continue;

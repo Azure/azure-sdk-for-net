@@ -154,7 +154,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ConversationsSummaryResult> array = new List<ConversationsSummaryResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationsSummaryResult.DeserializeConversationsSummaryResult(item, options));
+                        ConversationsSummaryResult conversationsSummaryResult = options.ShouldReadThroughProxy<ConversationsSummaryResult>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationsSummaryResult>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationsSummaryResult.DeserializeConversationsSummaryResult(item, options);
+                        array.Add(conversationsSummaryResult);
                     }
                     conversations = array;
                     continue;
@@ -164,7 +165,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<DocumentError> array = new List<DocumentError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentError.DeserializeDocumentError(item, options));
+                        DocumentError documentError = options.ShouldReadThroughProxy<DocumentError>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<DocumentError>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : DocumentError.DeserializeDocumentError(item, options);
+                        array.Add(documentError);
                     }
                     errors = array;
                     continue;
@@ -175,7 +177,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    statistics = RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<RequestStatistics>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<RequestStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modelVersion"u8))

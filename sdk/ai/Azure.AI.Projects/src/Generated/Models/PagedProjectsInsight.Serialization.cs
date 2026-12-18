@@ -68,6 +68,19 @@ namespace Azure.Core
             return DeserializePagedProjectsInsight(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedProjectsInsight"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedProjectsInsight FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<PagedProjectsInsight>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedProjectsInsight>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedProjectsInsight(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedProjectsInsight>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +163,8 @@ namespace Azure.Core
                     List<ProjectsInsight> array = new List<ProjectsInsight>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ProjectsInsight.DeserializeProjectsInsight(item, options));
+                        ProjectsInsight projectsInsight = options.ShouldReadThroughProxy<ProjectsInsight>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ProjectsInsight>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ProjectsInsight.DeserializeProjectsInsight(item, options);
+                        array.Add(projectsInsight);
                     }
                     value = array;
                     continue;

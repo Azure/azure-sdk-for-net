@@ -131,12 +131,12 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("desired"u8))
                 {
-                    desired = DeviceTwinProperties.DeserializeDeviceTwinProperties(prop.Value, options);
+                    desired = options.ShouldReadThroughProxy<DeviceTwinProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<DeviceTwinProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : DeviceTwinProperties.DeserializeDeviceTwinProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("reported"u8))
                 {
-                    reported = DeviceTwinProperties.DeserializeDeviceTwinProperties(prop.Value, options);
+                    reported = options.ShouldReadThroughProxy<DeviceTwinProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<DeviceTwinProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : DeviceTwinProperties.DeserializeDeviceTwinProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

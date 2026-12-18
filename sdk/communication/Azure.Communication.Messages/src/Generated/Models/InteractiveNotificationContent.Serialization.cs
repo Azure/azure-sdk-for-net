@@ -144,7 +144,7 @@ namespace Azure.Communication.Messages
                 }
                 if (prop.NameEquals("interactiveMessage"u8))
                 {
-                    interactiveMessage = InteractiveMessage.DeserializeInteractiveMessage(prop.Value, options);
+                    interactiveMessage = options.ShouldReadThroughProxy<InteractiveMessage>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<InteractiveMessage>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : InteractiveMessage.DeserializeInteractiveMessage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

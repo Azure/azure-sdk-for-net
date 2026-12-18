@@ -186,7 +186,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("auth"u8))
                 {
-                    authentication = OpenApiAuthenticationDetails.DeserializeOpenApiAuthenticationDetails(prop.Value, options);
+                    authentication = options.ShouldReadThroughProxy<OpenApiAuthenticationDetails>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<OpenApiAuthenticationDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : OpenApiAuthenticationDetails.DeserializeOpenApiAuthenticationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("default_params"u8))
@@ -219,7 +219,8 @@ namespace Azure.AI.Extensions.OpenAI
                     List<OpenApiFunctionDefinitionFunction> array = new List<OpenApiFunctionDefinitionFunction>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OpenApiFunctionDefinitionFunction.DeserializeOpenApiFunctionDefinitionFunction(item, options));
+                        OpenApiFunctionDefinitionFunction openApiFunctionDefinitionFunction = options.ShouldReadThroughProxy<OpenApiFunctionDefinitionFunction>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<OpenApiFunctionDefinitionFunction>(item.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : OpenApiFunctionDefinitionFunction.DeserializeOpenApiFunctionDefinitionFunction(item, options);
+                        array.Add(openApiFunctionDefinitionFunction);
                     }
                     functions = array;
                     continue;

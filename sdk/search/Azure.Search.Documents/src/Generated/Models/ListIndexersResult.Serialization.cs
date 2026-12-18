@@ -63,6 +63,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListIndexersResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListIndexersResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListIndexersResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListIndexersResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListIndexersResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListIndexersResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListIndexersResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +160,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexer> array = new List<SearchIndexer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexer.DeserializeSearchIndexer(item, options));
+                        SearchIndexer searchIndexer = options.ShouldReadThroughProxy<SearchIndexer>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexer>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexer.DeserializeSearchIndexer(item, options);
+                        array.Add(searchIndexer);
                     }
                     value = array;
                     continue;

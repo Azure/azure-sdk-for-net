@@ -69,6 +69,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeTelephonyBinding(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="TelephonyBinding"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TelephonyBinding FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<TelephonyBinding>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<TelephonyBinding>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTelephonyBinding(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TelephonyBinding>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

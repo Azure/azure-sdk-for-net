@@ -231,7 +231,7 @@ namespace Azure.AI.ContentSafety
                     {
                         continue;
                     }
-                    approval = AcsApproval.DeserializeAcsApproval(prop.Value, options);
+                    approval = options.ShouldReadThroughProxy<AcsApproval>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<AcsApproval>(prop.Value.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : AcsApproval.DeserializeAcsApproval(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("transform"u8))
@@ -240,7 +240,7 @@ namespace Azure.AI.ContentSafety
                     {
                         continue;
                     }
-                    transform = AcsTransform.DeserializeAcsTransform(prop.Value, options);
+                    transform = options.ShouldReadThroughProxy<AcsTransform>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<AcsTransform>(prop.Value.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : AcsTransform.DeserializeAcsTransform(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("evidence"u8))
@@ -252,7 +252,8 @@ namespace Azure.AI.ContentSafety
                     List<AcsEvidence> array = new List<AcsEvidence>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsEvidence.DeserializeAcsEvidence(item, options));
+                        AcsEvidence acsEvidence = options.ShouldReadThroughProxy<AcsEvidence>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<AcsEvidence>(item.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : AcsEvidence.DeserializeAcsEvidence(item, options);
+                        array.Add(acsEvidence);
                     }
                     evidence = array;
                     continue;
@@ -266,7 +267,8 @@ namespace Azure.AI.ContentSafety
                     Dictionary<string, AcsHarmResult> dictionary = new Dictionary<string, AcsHarmResult>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AcsHarmResult.DeserializeAcsHarmResult(prop0.Value, options));
+                        AcsHarmResult acsHarmResult = options.ShouldReadThroughProxy<AcsHarmResult>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<AcsHarmResult>(prop0.Value.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : AcsHarmResult.DeserializeAcsHarmResult(prop0.Value, options);
+                        dictionary.Add(prop0.Name, acsHarmResult);
                     }
                     harmResults = dictionary;
                     continue;

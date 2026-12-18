@@ -74,11 +74,30 @@ namespace Azure.Search.Documents.Indexes.Models
             return RequestContent.Create(knowledgeBase, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KnowledgeBase"/> from. </param>
         public static explicit operator KnowledgeBase(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeKnowledgeBase(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KnowledgeBase"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static KnowledgeBase FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<KnowledgeBase>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<KnowledgeBase>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeKnowledgeBase(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -266,7 +285,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeSourceReference> array = new List<KnowledgeSourceReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeSourceReference.DeserializeKnowledgeSourceReference(item, options));
+                        KnowledgeSourceReference knowledgeSourceReference = options.ShouldReadThroughProxy<KnowledgeSourceReference>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceReference>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceReference.DeserializeKnowledgeSourceReference(item, options);
+                        array.Add(knowledgeSourceReference);
                     }
                     knowledgeSources = array;
                     continue;
@@ -280,7 +300,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeBaseTool> array = new List<KnowledgeBaseTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseTool.DeserializeKnowledgeBaseTool(item, options));
+                        KnowledgeBaseTool knowledgeBaseTool = options.ShouldReadThroughProxy<KnowledgeBaseTool>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseTool>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseTool.DeserializeKnowledgeBaseTool(item, options);
+                        array.Add(knowledgeBaseTool);
                     }
                     tools = array;
                     continue;
@@ -294,7 +315,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeBaseModel> array = new List<KnowledgeBaseModel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseModel.DeserializeKnowledgeBaseModel(item, options));
+                        KnowledgeBaseModel knowledgeBaseModel = options.ShouldReadThroughProxy<KnowledgeBaseModel>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseModel>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseModel.DeserializeKnowledgeBaseModel(item, options);
+                        array.Add(knowledgeBaseModel);
                     }
                     models = array;
                     continue;
@@ -305,7 +327,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    retrievalReasoningEffort = KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
+                    retrievalReasoningEffort = options.ShouldReadThroughProxy<KnowledgeRetrievalReasoningEffort>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeRetrievalReasoningEffort>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("outputMode"u8))
@@ -334,7 +356,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         encryptionKey = null;
                         continue;
                     }
-                    encryptionKey = SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
+                    encryptionKey = options.ShouldReadThroughProxy<SearchResourceEncryptionKey>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceEncryptionKey>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceEncryptionKey.DeserializeSearchResourceEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -379,7 +401,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    corsOptions = CorsOptions.DeserializeCorsOptions(prop.Value, options);
+                    corsOptions = options.ShouldReadThroughProxy<CorsOptions>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CorsOptions>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CorsOptions.DeserializeCorsOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("retrieveDefaults"u8))
@@ -388,7 +410,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    retrieveDefaults = KnowledgeBaseRetrieveDefaults.DeserializeKnowledgeBaseRetrieveDefaults(prop.Value, options);
+                    retrieveDefaults = options.ShouldReadThroughProxy<KnowledgeBaseRetrieveDefaults>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseRetrieveDefaults>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseRetrieveDefaults.DeserializeKnowledgeBaseRetrieveDefaults(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

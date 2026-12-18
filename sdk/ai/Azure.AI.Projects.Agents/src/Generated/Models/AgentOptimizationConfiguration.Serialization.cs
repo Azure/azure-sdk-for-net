@@ -144,12 +144,12 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("evaluation_configuration"u8))
                 {
-                    evaluationConfiguration = AgentOptimizationEvaluationConfiguration.DeserializeAgentOptimizationEvaluationConfiguration(prop.Value, options);
+                    evaluationConfiguration = options.ShouldReadThroughProxy<AgentOptimizationEvaluationConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationEvaluationConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationEvaluationConfiguration.DeserializeAgentOptimizationEvaluationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("candidate_search_configuration"u8))
                 {
-                    candidateSearchConfiguration = AgentOptimizationCandidateSearchConfiguration.DeserializeAgentOptimizationCandidateSearchConfiguration(prop.Value, options);
+                    candidateSearchConfiguration = options.ShouldReadThroughProxy<AgentOptimizationCandidateSearchConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationCandidateSearchConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationCandidateSearchConfiguration.DeserializeAgentOptimizationCandidateSearchConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("baseline_agent_configuration"u8))
@@ -158,12 +158,12 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    baselineAgentConfiguration = AgentOptimizationBaselineAgentConfiguration.DeserializeAgentOptimizationBaselineAgentConfiguration(prop.Value, options);
+                    baselineAgentConfiguration = options.ShouldReadThroughProxy<AgentOptimizationBaselineAgentConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationBaselineAgentConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationBaselineAgentConfiguration.DeserializeAgentOptimizationBaselineAgentConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("agent_optimization_space"u8))
                 {
-                    agentOptimizationSpace = AgentOptimizationSpace.DeserializeAgentOptimizationSpace(prop.Value, options);
+                    agentOptimizationSpace = options.ShouldReadThroughProxy<AgentOptimizationSpace>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationSpace>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationSpace.DeserializeAgentOptimizationSpace(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -133,12 +133,12 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("gatewayInfo"u8))
                 {
-                    gateway = ApiManagementGatewayProperties.DeserializeApiManagementGatewayProperties(prop.Value, options);
+                    gateway = options.ShouldReadThroughProxy<ApiManagementGatewayProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ApiManagementGatewayProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ApiManagementGatewayProperties.DeserializeApiManagementGatewayProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tokenInfo"u8))
                 {
-                    token = ApiManagementGatewayTokenNearExpiryProperties.DeserializeApiManagementGatewayTokenNearExpiryProperties(prop.Value, options);
+                    token = options.ShouldReadThroughProxy<ApiManagementGatewayTokenNearExpiryProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ApiManagementGatewayTokenNearExpiryProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ApiManagementGatewayTokenNearExpiryProperties.DeserializeApiManagementGatewayTokenNearExpiryProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -23,6 +23,7 @@ namespace Azure.AI.Discovery
         internal partial class GetAllCollectionResult : Pageable<BinaryData>
         {
             private readonly DiscoveryTasksClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _investigationName;
             private readonly string _filter;
@@ -36,9 +37,11 @@ namespace Azure.AI.Discovery
             /// <param name="filter"> OData filter expression. Supported fields: investigationId, status, createdByType, priority, createdAt, lastModifiedAt. Example: status eq 'new' or status eq 'executing'. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResult(DiscoveryTasksClient client, string projectName, string investigationName, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllCollectionResult(DiscoveryTasksClient client, string projectName, string investigationName, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _investigationName = investigationName;
                 _filter = filter;
@@ -98,6 +101,7 @@ namespace Azure.AI.Discovery
         internal partial class GetAllAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DiscoveryTasksClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _investigationName;
             private readonly string _filter;
@@ -111,9 +115,11 @@ namespace Azure.AI.Discovery
             /// <param name="filter"> OData filter expression. Supported fields: investigationId, status, createdByType, priority, createdAt, lastModifiedAt. Example: status eq 'new' or status eq 'executing'. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResult(DiscoveryTasksClient client, string projectName, string investigationName, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllAsyncCollectionResult(DiscoveryTasksClient client, string projectName, string investigationName, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _investigationName = investigationName;
                 _filter = filter;
@@ -190,6 +196,7 @@ namespace Azure.AI.Discovery
         internal partial class GetAllCollectionResultOfT : Pageable<DiscoveryTask>
         {
             private readonly DiscoveryTasksClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _investigationName;
             private readonly string _filter;
@@ -203,9 +210,11 @@ namespace Azure.AI.Discovery
             /// <param name="filter"> OData filter expression. Supported fields: investigationId, status, createdByType, priority, createdAt, lastModifiedAt. Example: status eq 'new' or status eq 'executing'. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResultOfT(DiscoveryTasksClient client, string projectName, string investigationName, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllCollectionResultOfT(DiscoveryTasksClient client, string projectName, string investigationName, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _investigationName = investigationName;
                 _filter = filter;
@@ -227,7 +236,7 @@ namespace Azure.AI.Discovery
                     {
                         yield break;
                     }
-                    PagedDiscoveryTask result = (PagedDiscoveryTask)response;
+                    PagedDiscoveryTask result = PagedDiscoveryTask.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryTask>.FromValues((IReadOnlyList<DiscoveryTask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -260,6 +269,7 @@ namespace Azure.AI.Discovery
         internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<DiscoveryTask>
         {
             private readonly DiscoveryTasksClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _projectName;
             private readonly string _investigationName;
             private readonly string _filter;
@@ -273,9 +283,11 @@ namespace Azure.AI.Discovery
             /// <param name="filter"> OData filter expression. Supported fields: investigationId, status, createdByType, priority, createdAt, lastModifiedAt. Example: status eq 'new' or status eq 'executing'. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResultOfT(DiscoveryTasksClient client, string projectName, string investigationName, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllAsyncCollectionResultOfT(DiscoveryTasksClient client, string projectName, string investigationName, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _projectName = projectName;
                 _investigationName = investigationName;
                 _filter = filter;
@@ -305,7 +317,7 @@ namespace Azure.AI.Discovery
                     {
                         yield break;
                     }
-                    PagedDiscoveryTask result = (PagedDiscoveryTask)response;
+                    PagedDiscoveryTask result = PagedDiscoveryTask.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryTask>.FromValues((IReadOnlyList<DiscoveryTask>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

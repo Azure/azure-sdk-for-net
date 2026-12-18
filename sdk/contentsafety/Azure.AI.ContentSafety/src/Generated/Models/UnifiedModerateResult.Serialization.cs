@@ -68,6 +68,18 @@ namespace Azure.AI.ContentSafety
             return DeserializeUnifiedModerateResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UnifiedModerateResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UnifiedModerateResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UnifiedModerateResult>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<UnifiedModerateResult>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUnifiedModerateResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UnifiedModerateResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -166,7 +178,7 @@ namespace Azure.AI.ContentSafety
                 }
                 if (prop.NameEquals("acsVerdict"u8))
                 {
-                    acsVerdict = AcsVerdict.DeserializeAcsVerdict(prop.Value, options);
+                    acsVerdict = options.ShouldReadThroughProxy<AcsVerdict>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<AcsVerdict>(prop.Value.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : AcsVerdict.DeserializeAcsVerdict(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

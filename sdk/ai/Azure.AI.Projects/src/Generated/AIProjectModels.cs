@@ -14,6 +14,7 @@ namespace Azure.AI.Projects
     public partial class AIProjectModels
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AIProjectModels for mocking. </summary>
@@ -26,12 +27,14 @@ namespace Azure.AI.Projects
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AIProjectModels(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal AIProjectModels(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -62,7 +65,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetModelVersionsCollectionResult(this, name, options);
+                return new GetModelVersionsCollectionResult(this, name, options, _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -93,7 +96,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new GetModelVersionsAsyncCollectionResult(this, name, options);
+                return new GetModelVersionsAsyncCollectionResult(this, name, options, _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -112,7 +115,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetModelVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetModelVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions(), _modelReaderWriterOptions);
         }
 
         /// <summary> List all versions of the given ModelVersion. </summary>
@@ -125,7 +128,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new GetModelVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetModelVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions(), _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -145,7 +148,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetLatestModelVersionsCollectionResult(this, options);
+                return new GetLatestModelVersionsCollectionResult(this, options, _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -171,7 +174,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetLatestModelVersionsAsyncCollectionResult(this, options);
+                return new GetLatestModelVersionsAsyncCollectionResult(this, options, _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -185,7 +188,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<ModelVersion> GetLatestModelVersions(CancellationToken cancellationToken = default)
         {
-            return new GetLatestModelVersionsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetLatestModelVersionsCollectionResultOfT(this, cancellationToken.ToRequestOptions(), _modelReaderWriterOptions);
         }
 
         /// <summary> List the latest version of each ModelVersion. </summary>
@@ -193,7 +196,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<ModelVersion> GetLatestModelVersionsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetLatestModelVersionsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetLatestModelVersionsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions(), _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -277,7 +280,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = GetModelVersion(name, version, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ModelVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(ModelVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified model version, returning 404 if it does not exist. </summary>
@@ -293,7 +296,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
 
             ClientResult result = await GetModelVersionAsync(name, version, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ModelVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(ModelVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -552,8 +555,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
             Argument.AssertNotNull(modelVersion, nameof(modelVersion));
 
-            ClientResult result = CreateModelVersionRequest(name, version, modelVersion, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((CreateAsyncResult)result, result.GetRawResponse());
+            ClientResult result = CreateModelVersionRequest(name, version, modelVersion.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(CreateAsyncResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a model version asynchronously with blob content validation. Returns 202 Accepted with a location header for polling the operation status. </summary>
@@ -570,8 +573,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
             Argument.AssertNotNull(modelVersion, nameof(modelVersion));
 
-            ClientResult result = await CreateModelVersionRequestAsync(name, version, modelVersion, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((CreateAsyncResult)result, result.GetRawResponse());
+            ClientResult result = await CreateModelVersionRequestAsync(name, version, modelVersion.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(CreateAsyncResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -660,8 +663,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
             Argument.AssertNotNull(pendingUploadRequest, nameof(pendingUploadRequest));
 
-            ClientResult result = StartModelPendingUpload(name, version, pendingUploadRequest, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ModelPendingUploadResult)result, result.GetRawResponse());
+            ClientResult result = StartModelPendingUpload(name, version, pendingUploadRequest.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(ModelPendingUploadResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Initiates a new pending upload or retrieves an existing one for the specified model version. </summary>
@@ -678,8 +681,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(version, nameof(version));
             Argument.AssertNotNull(pendingUploadRequest, nameof(pendingUploadRequest));
 
-            ClientResult result = await StartModelPendingUploadAsync(name, version, pendingUploadRequest, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ModelPendingUploadResult)result, result.GetRawResponse());
+            ClientResult result = await StartModelPendingUploadAsync(name, version, pendingUploadRequest.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(ModelPendingUploadResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

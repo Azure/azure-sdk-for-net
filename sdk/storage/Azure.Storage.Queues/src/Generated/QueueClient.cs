@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.ClientModel.Primitives;
 using Azure.Core.Pipeline;
 
 namespace Azure.Storage.Queues
@@ -12,6 +13,7 @@ namespace Azure.Storage.Queues
     /// <summary> The QueueClient. </summary>
     public partial class QueueClient
     {
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://storage.azure.com/.default" };
 
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>

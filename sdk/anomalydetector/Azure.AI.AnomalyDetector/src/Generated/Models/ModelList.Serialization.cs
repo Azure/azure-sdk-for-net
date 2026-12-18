@@ -68,6 +68,18 @@ namespace Azure.AI.AnomalyDetector
             return DeserializeModelList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ModelList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ModelList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ModelList>(AzureAIAnomalyDetectorContext.Default))
+            {
+                return ModelReaderWriter.Read<ModelList>(response.Content, options, AzureAIAnomalyDetectorContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeModelList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ModelList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -156,7 +168,8 @@ namespace Azure.AI.AnomalyDetector
                     List<AnomalyDetectionModel> array = new List<AnomalyDetectionModel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnomalyDetectionModel.DeserializeAnomalyDetectionModel(item, options));
+                        AnomalyDetectionModel anomalyDetectionModel = options.ShouldReadThroughProxy<AnomalyDetectionModel>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<AnomalyDetectionModel>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : AnomalyDetectionModel.DeserializeAnomalyDetectionModel(item, options);
+                        array.Add(anomalyDetectionModel);
                     }
                     models = array;
                     continue;

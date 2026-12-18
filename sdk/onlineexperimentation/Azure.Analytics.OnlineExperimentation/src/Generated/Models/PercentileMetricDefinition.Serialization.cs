@@ -118,7 +118,7 @@ namespace Azure.Analytics.OnlineExperimentation
                 }
                 if (prop.NameEquals("value"u8))
                 {
-                    value = AggregatedValue.DeserializeAggregatedValue(prop.Value, options);
+                    value = options.ShouldReadThroughProxy<AggregatedValue>(AzureAnalyticsOnlineExperimentationContext.Default) ? ModelReaderWriter.Read<AggregatedValue>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsOnlineExperimentationContext.Default) : AggregatedValue.DeserializeAggregatedValue(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("percentile"u8))

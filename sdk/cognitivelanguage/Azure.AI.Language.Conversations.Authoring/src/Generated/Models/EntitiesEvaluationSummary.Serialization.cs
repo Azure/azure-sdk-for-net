@@ -164,7 +164,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     Dictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow> dictionary = new Dictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AnalyzeConversationAuthoringConfusionMatrixRow.DeserializeAnalyzeConversationAuthoringConfusionMatrixRow(prop0.Value, options));
+                        AnalyzeConversationAuthoringConfusionMatrixRow analyzeConversationAuthoringConfusionMatrixRow = options.ShouldReadThroughProxy<AnalyzeConversationAuthoringConfusionMatrixRow>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationAuthoringConfusionMatrixRow>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : AnalyzeConversationAuthoringConfusionMatrixRow.DeserializeAnalyzeConversationAuthoringConfusionMatrixRow(prop0.Value, options);
+                        dictionary.Add(prop0.Name, analyzeConversationAuthoringConfusionMatrixRow);
                     }
                     confusionMatrix = dictionary;
                     continue;
@@ -174,7 +175,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     Dictionary<string, AnalyzeConversationAuthoringEntityEvaluationSummary> dictionary = new Dictionary<string, AnalyzeConversationAuthoringEntityEvaluationSummary>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AnalyzeConversationAuthoringEntityEvaluationSummary.DeserializeAnalyzeConversationAuthoringEntityEvaluationSummary(prop0.Value, options));
+                        AnalyzeConversationAuthoringEntityEvaluationSummary analyzeConversationAuthoringEntityEvaluationSummary = options.ShouldReadThroughProxy<AnalyzeConversationAuthoringEntityEvaluationSummary>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationAuthoringEntityEvaluationSummary>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : AnalyzeConversationAuthoringEntityEvaluationSummary.DeserializeAnalyzeConversationAuthoringEntityEvaluationSummary(prop0.Value, options);
+                        dictionary.Add(prop0.Name, analyzeConversationAuthoringEntityEvaluationSummary);
                     }
                     entities = dictionary;
                     continue;

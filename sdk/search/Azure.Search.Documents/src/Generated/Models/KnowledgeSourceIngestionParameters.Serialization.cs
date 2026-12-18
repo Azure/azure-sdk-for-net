@@ -260,7 +260,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                         identity = null;
                         continue;
                     }
-                    identity = SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
+                    identity = options.ShouldReadThroughProxy<SearchIndexerDataIdentity>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerDataIdentity>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("embeddingModel"u8))
@@ -271,7 +271,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                         embeddingModel = null;
                         continue;
                     }
-                    embeddingModel = KnowledgeSourceVectorizer.DeserializeKnowledgeSourceVectorizer(prop.Value, options);
+                    embeddingModel = options.ShouldReadThroughProxy<KnowledgeSourceVectorizer>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceVectorizer>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceVectorizer.DeserializeKnowledgeSourceVectorizer(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("chatCompletionModel"u8))
@@ -282,7 +282,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                         chatCompletionModel = null;
                         continue;
                     }
-                    chatCompletionModel = KnowledgeBaseModel.DeserializeKnowledgeBaseModel(prop.Value, options);
+                    chatCompletionModel = options.ShouldReadThroughProxy<KnowledgeBaseModel>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseModel>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseModel.DeserializeKnowledgeBaseModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("disableImageVerbalization"u8))
@@ -302,7 +302,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                         ingestionSchedule = null;
                         continue;
                     }
-                    ingestionSchedule = IndexingSchedule.DeserializeIndexingSchedule(prop.Value, options);
+                    ingestionSchedule = options.ShouldReadThroughProxy<IndexingSchedule>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexingSchedule>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexingSchedule.DeserializeIndexingSchedule(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("ingestionPermissionOptions"u8))
@@ -339,7 +339,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                         aiServices = null;
                         continue;
                     }
-                    aiServices = AIServices.DeserializeAIServices(prop.Value, options);
+                    aiServices = options.ShouldReadThroughProxy<AIServices>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AIServices>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AIServices.DeserializeAIServices(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("assetStore"u8))
@@ -348,7 +348,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    assetStore = KnowledgeSourceAssetStore.DeserializeKnowledgeSourceAssetStore(prop.Value, options);
+                    assetStore = options.ShouldReadThroughProxy<KnowledgeSourceAssetStore>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceAssetStore>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceAssetStore.DeserializeKnowledgeSourceAssetStore(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("freshnessPolicy"u8))
@@ -357,7 +357,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    freshnessPolicy = KnowledgeSourceFreshnessPolicy.DeserializeKnowledgeSourceFreshnessPolicy(prop.Value, options);
+                    freshnessPolicy = options.ShouldReadThroughProxy<KnowledgeSourceFreshnessPolicy>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceFreshnessPolicy>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceFreshnessPolicy.DeserializeKnowledgeSourceFreshnessPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("networkAccessMode"u8))
@@ -375,7 +375,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    cache = KnowledgeSourceCache.DeserializeKnowledgeSourceCache(prop.Value, options);
+                    cache = options.ShouldReadThroughProxy<KnowledgeSourceCache>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceCache>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceCache.DeserializeKnowledgeSourceCache(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

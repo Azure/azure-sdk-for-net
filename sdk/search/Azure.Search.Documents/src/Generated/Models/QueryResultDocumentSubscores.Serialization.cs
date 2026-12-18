@@ -159,7 +159,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    text = TextResult.DeserializeTextResult(prop.Value, options);
+                    text = options.ShouldReadThroughProxy<TextResult>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<TextResult>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : TextResult.DeserializeTextResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vectors"u8))
@@ -180,7 +180,8 @@ namespace Azure.Search.Documents.Models
                             Dictionary<string, SingleVectorFieldResult> dictionary = new Dictionary<string, SingleVectorFieldResult>();
                             foreach (var prop0 in item.EnumerateObject())
                             {
-                                dictionary.Add(prop0.Name, SingleVectorFieldResult.DeserializeSingleVectorFieldResult(prop0.Value, options));
+                                SingleVectorFieldResult singleVectorFieldResult = options.ShouldReadThroughProxy<SingleVectorFieldResult>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SingleVectorFieldResult>(prop0.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SingleVectorFieldResult.DeserializeSingleVectorFieldResult(prop0.Value, options);
+                                dictionary.Add(prop0.Name, singleVectorFieldResult);
                             }
                             array.Add(dictionary);
                         }

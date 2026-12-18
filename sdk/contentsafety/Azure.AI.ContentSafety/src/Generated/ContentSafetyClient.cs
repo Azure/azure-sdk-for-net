@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.AI.ContentSafety
     public partial class ContentSafetyClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -63,6 +65,7 @@ namespace Azure.AI.ContentSafety
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -169,8 +172,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = AnalyzeImage(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeImageResult)result, result);
+            Response result = AnalyzeImage(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AnalyzeImageResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> A synchronous API for the analysis of potentially harmful image content. Currently, it supports four categories: Hate, SelfHarm, Sexual, and Violence. </summary>
@@ -182,8 +185,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await AnalyzeImageAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeImageResult)result, result);
+            Response result = await AnalyzeImageAsync(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AnalyzeImageResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -257,8 +260,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = AnalyzeText(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnalyzeTextResult)result, result);
+            Response result = AnalyzeText(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AnalyzeTextResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> A synchronous API for the analysis of potentially harmful text content. Currently, it supports four categories: Hate, SelfHarm, Sexual, and Violence. </summary>
@@ -270,8 +273,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await AnalyzeTextAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnalyzeTextResult)result, result);
+            Response result = await AnalyzeTextAsync(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AnalyzeTextResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -345,8 +348,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectTextProtectedMaterial(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((DetectTextProtectedMaterialResult)result, result);
+            Response result = DetectTextProtectedMaterial(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DetectTextProtectedMaterialResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> A synchronous API for detecting protected material in the given text. </summary>
@@ -358,8 +361,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectTextProtectedMaterialAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DetectTextProtectedMaterialResult)result, result);
+            Response result = await DetectTextProtectedMaterialAsync(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DetectTextProtectedMaterialResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -433,8 +436,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = ShieldPrompt(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((ShieldPromptResult)result, result);
+            Response result = ShieldPrompt(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ShieldPromptResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> A synchronous API for shielding prompt from direct and indirect injection attacks. </summary>
@@ -446,8 +449,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await ShieldPromptAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ShieldPromptResult)result, result);
+            Response result = await ShieldPromptAsync(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ShieldPromptResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -521,8 +524,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = UnifiedModerate(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((UnifiedModerateResult)result, result);
+            Response result = UnifiedModerate(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(UnifiedModerateResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> A synchronous API that evaluates input, output, a proposed tool call, or a completed tool result against an applicable Agent Control Specification policy and returns the enforced content and policy verdict. </summary>
@@ -534,8 +537,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await UnifiedModerateAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UnifiedModerateResult)result, result);
+            Response result = await UnifiedModerateAsync(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UnifiedModerateResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

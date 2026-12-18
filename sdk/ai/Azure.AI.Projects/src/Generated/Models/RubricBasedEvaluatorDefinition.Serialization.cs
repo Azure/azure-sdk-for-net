@@ -157,7 +157,8 @@ namespace Azure.AI.Projects.Evaluation
                     Dictionary<string, EvaluatorMetric> dictionary = new Dictionary<string, EvaluatorMetric>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, EvaluatorMetric.DeserializeEvaluatorMetric(prop0.Value, options));
+                        EvaluatorMetric evaluatorMetric = options.ShouldReadThroughProxy<EvaluatorMetric>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorMetric>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorMetric.DeserializeEvaluatorMetric(prop0.Value, options);
+                        dictionary.Add(prop0.Name, evaluatorMetric);
                     }
                     metrics = dictionary;
                     continue;
@@ -167,7 +168,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<EvaluationsDimension> array = new List<EvaluationsDimension>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EvaluationsDimension.DeserializeEvaluationsDimension(item, options));
+                        EvaluationsDimension evaluationsDimension = options.ShouldReadThroughProxy<EvaluationsDimension>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationsDimension>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationsDimension.DeserializeEvaluationsDimension(item, options);
+                        array.Add(evaluationsDimension);
                     }
                     dimensions = array;
                     continue;

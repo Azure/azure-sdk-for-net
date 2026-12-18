@@ -91,6 +91,15 @@ namespace Azure.Storage.Blobs.Models
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "SignedIdentifiers");
+            return content;
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobSignedIdentifiers"/> from. </param>
         public static explicit operator BlobSignedIdentifiers(Response response)
         {
@@ -101,6 +110,23 @@ namespace Azure.Storage.Blobs.Models
             }
 
             return DeserializeBlobSignedIdentifiers(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobSignedIdentifiers"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BlobSignedIdentifiers FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BlobSignedIdentifiers>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<BlobSignedIdentifiers>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeBlobSignedIdentifiers(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -155,7 +181,8 @@ namespace Azure.Storage.Blobs.Models
                 string localName = child.Name.LocalName;
                 if (localName == "SignedIdentifier")
                 {
-                    items.Add(BlobSignedIdentifier.DeserializeBlobSignedIdentifier(child, options));
+                    BlobSignedIdentifier blobSignedIdentifier = options.ShouldReadThroughProxy<BlobSignedIdentifier>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobSignedIdentifier>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobSignedIdentifier.DeserializeBlobSignedIdentifier(child, options);
+                    items.Add(blobSignedIdentifier);
                     continue;
                 }
             }

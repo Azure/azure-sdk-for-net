@@ -13,6 +13,7 @@ namespace Azure.AI.Extensions.OpenAI
     internal partial class InternalProjectsClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         /// <summary> The OAuth2 flows supported by the service. </summary>
         private static readonly Dictionary<string, object>[] _flows = new Dictionary<string, object>[] 
         {
@@ -55,6 +56,7 @@ namespace Azure.AI.Extensions.OpenAI
             {
                 Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(InternalProjectsClient).Assembly) }, Array.Empty<PipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
 
@@ -75,7 +77,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <summary> Initializes a new instance of Responses. </summary>
         public virtual Responses GetResponsesClient()
         {
-            return Volatile.Read(ref _cachedResponses) ?? Interlocked.CompareExchange(ref _cachedResponses, new Responses(ClientDiagnostics, Pipeline, _endpoint), null) ?? _cachedResponses;
+            return Volatile.Read(ref _cachedResponses) ?? Interlocked.CompareExchange(ref _cachedResponses, new Responses(ClientDiagnostics, Pipeline, _endpoint, _modelReaderWriterOptions), null) ?? _cachedResponses;
         }
     }
 }

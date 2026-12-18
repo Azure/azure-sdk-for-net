@@ -67,6 +67,13 @@ namespace Azure.AI.Projects.Agents
             return BinaryContent.Create(internalCreateAgentRequest, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<InternalCreateAgentRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -246,7 +253,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    blueprintReference = AgentBlueprintReference.DeserializeAgentBlueprintReference(prop.Value, options);
+                    blueprintReference = options.ShouldReadThroughProxy<AgentBlueprintReference>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentBlueprintReference>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentBlueprintReference.DeserializeAgentBlueprintReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("digital_worker_type"u8))
@@ -273,7 +280,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    agentEndpoint = AgentEndpointConfiguration.DeserializeAgentEndpointConfiguration(prop.Value, options);
+                    agentEndpoint = options.ShouldReadThroughProxy<AgentEndpointConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentEndpointConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentEndpointConfiguration.DeserializeAgentEndpointConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("agent_card"u8))
@@ -282,7 +289,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    agentCard = AgentCard.DeserializeAgentCard(prop.Value, options);
+                    agentCard = options.ShouldReadThroughProxy<AgentCard>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentCard>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentCard.DeserializeAgentCard(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

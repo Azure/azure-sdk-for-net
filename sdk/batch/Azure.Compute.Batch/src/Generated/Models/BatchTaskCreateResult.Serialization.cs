@@ -193,7 +193,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    error = BatchError.DeserializeBatchError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<BatchError>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchError>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchError.DeserializeBatchError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

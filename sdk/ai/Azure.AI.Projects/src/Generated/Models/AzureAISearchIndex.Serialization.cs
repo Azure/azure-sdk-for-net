@@ -181,7 +181,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    fieldMapping = AIProjectIndexFieldMapping.DeserializeAIProjectIndexFieldMapping(prop.Value, options);
+                    fieldMapping = options.ShouldReadThroughProxy<AIProjectIndexFieldMapping>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AIProjectIndexFieldMapping>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AIProjectIndexFieldMapping.DeserializeAIProjectIndexFieldMapping(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

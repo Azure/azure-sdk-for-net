@@ -195,7 +195,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
                     {
                         continue;
                     }
-                    subjectAlternativeNames = SubjectAlternativeNamesProperties.DeserializeSubjectAlternativeNamesProperties(prop.Value, options);
+                    subjectAlternativeNames = options.ShouldReadThroughProxy<SubjectAlternativeNamesProperties>(AzureSecurityKeyVaultCertificatesContext.Default) ? ModelReaderWriter.Read<SubjectAlternativeNamesProperties>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultCertificatesContext.Default) : SubjectAlternativeNamesProperties.DeserializeSubjectAlternativeNamesProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("key_usage"u8))

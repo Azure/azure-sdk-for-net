@@ -68,6 +68,18 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return DeserializePagedQnaSourceRecord(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedQnaSourceRecord"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedQnaSourceRecord FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedQnaSourceRecord>(AzureAILanguageQuestionAnsweringAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedQnaSourceRecord>(response.Content, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedQnaSourceRecord(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedQnaSourceRecord>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<QnaSourceRecord> array = new List<QnaSourceRecord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QnaSourceRecord.DeserializeQnaSourceRecord(item, options));
+                        QnaSourceRecord qnaSourceRecord = options.ShouldReadThroughProxy<QnaSourceRecord>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<QnaSourceRecord>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : QnaSourceRecord.DeserializeQnaSourceRecord(item, options);
+                        array.Add(qnaSourceRecord);
                     }
                     value = array;
                     continue;

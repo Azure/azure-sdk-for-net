@@ -133,7 +133,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    input = VoiceAgentAudioInputConfiguration.DeserializeVoiceAgentAudioInputConfiguration(prop.Value, options);
+                    input = options.ShouldReadThroughProxy<VoiceAgentAudioInputConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAudioInputConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAudioInputConfiguration.DeserializeVoiceAgentAudioInputConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output"u8))
@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    output = VoiceAgentAudioOutputConfiguration.DeserializeVoiceAgentAudioOutputConfiguration(prop.Value, options);
+                    output = options.ShouldReadThroughProxy<VoiceAgentAudioOutputConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAudioOutputConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAudioOutputConfiguration.DeserializeVoiceAgentAudioOutputConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

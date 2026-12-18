@@ -194,7 +194,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    leafComponents = ReceiptLeafComponents.DeserializeReceiptLeafComponents(prop.Value, options);
+                    leafComponents = options.ShouldReadThroughProxy<ReceiptLeafComponents>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<ReceiptLeafComponents>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : ReceiptLeafComponents.DeserializeReceiptLeafComponents(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("nodeId"u8))
@@ -207,7 +207,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<ReceiptElement> array = new List<ReceiptElement>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReceiptElement.DeserializeReceiptElement(item, options));
+                        ReceiptElement receiptElement = options.ShouldReadThroughProxy<ReceiptElement>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<ReceiptElement>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : ReceiptElement.DeserializeReceiptElement(item, options);
+                        array.Add(receiptElement);
                     }
                     proof = array;
                     continue;

@@ -16,6 +16,7 @@ namespace Azure.AI.Projects
         internal partial class GetConnectionsCollectionResult : CollectionResult
         {
             private readonly AIProjectConnectionsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _connectionType;
             private readonly bool? _defaultConnection;
             private readonly RequestOptions _options;
@@ -25,9 +26,11 @@ namespace Azure.AI.Projects
             /// <param name="connectionType"> Lists connections of this specific type. </param>
             /// <param name="defaultConnection"> Lists connections that are default connections. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetConnectionsCollectionResult(AIProjectConnectionsOperations client, string connectionType, bool? defaultConnection, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetConnectionsCollectionResult(AIProjectConnectionsOperations client, string connectionType, bool? defaultConnection, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _connectionType = connectionType;
                 _defaultConnection = defaultConnection;
                 _options = options;
@@ -44,7 +47,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectConnection)result).NextLink;
+                    nextPageUri = PagedAIProjectConnection.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -58,7 +61,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectConnection)page).NextLink;
+                Uri nextPage = PagedAIProjectConnection.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -90,6 +93,7 @@ namespace Azure.AI.Projects
         internal partial class GetConnectionsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectConnectionsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _connectionType;
             private readonly bool? _defaultConnection;
             private readonly RequestOptions _options;
@@ -99,9 +103,11 @@ namespace Azure.AI.Projects
             /// <param name="connectionType"> Lists connections of this specific type. </param>
             /// <param name="defaultConnection"> Lists connections that are default connections. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetConnectionsAsyncCollectionResult(AIProjectConnectionsOperations client, string connectionType, bool? defaultConnection, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetConnectionsAsyncCollectionResult(AIProjectConnectionsOperations client, string connectionType, bool? defaultConnection, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _connectionType = connectionType;
                 _defaultConnection = defaultConnection;
                 _options = options;
@@ -118,7 +124,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectConnection)result).NextLink;
+                    nextPageUri = PagedAIProjectConnection.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -132,7 +138,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectConnection)page).NextLink;
+                Uri nextPage = PagedAIProjectConnection.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -164,6 +170,7 @@ namespace Azure.AI.Projects
         internal partial class GetConnectionsCollectionResultOfT : CollectionResult<AIProjectConnection>
         {
             private readonly AIProjectConnectionsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _connectionType;
             private readonly bool? _defaultConnection;
             private readonly RequestOptions _options;
@@ -173,9 +180,11 @@ namespace Azure.AI.Projects
             /// <param name="connectionType"> Lists connections of this specific type. </param>
             /// <param name="defaultConnection"> Lists connections that are default connections. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetConnectionsCollectionResultOfT(AIProjectConnectionsOperations client, string connectionType, bool? defaultConnection, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetConnectionsCollectionResultOfT(AIProjectConnectionsOperations client, string connectionType, bool? defaultConnection, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _connectionType = connectionType;
                 _defaultConnection = defaultConnection;
                 _options = options;
@@ -192,7 +201,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectConnection)result).NextLink;
+                    nextPageUri = PagedAIProjectConnection.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -206,7 +215,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectConnection)page).NextLink;
+                Uri nextPage = PagedAIProjectConnection.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -222,7 +231,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<AIProjectConnection> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedAIProjectConnection)page).Value;
+                return PagedAIProjectConnection.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -246,6 +255,7 @@ namespace Azure.AI.Projects
         internal partial class GetConnectionsAsyncCollectionResultOfT : AsyncCollectionResult<AIProjectConnection>
         {
             private readonly AIProjectConnectionsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _connectionType;
             private readonly bool? _defaultConnection;
             private readonly RequestOptions _options;
@@ -255,9 +265,11 @@ namespace Azure.AI.Projects
             /// <param name="connectionType"> Lists connections of this specific type. </param>
             /// <param name="defaultConnection"> Lists connections that are default connections. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetConnectionsAsyncCollectionResultOfT(AIProjectConnectionsOperations client, string connectionType, bool? defaultConnection, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetConnectionsAsyncCollectionResultOfT(AIProjectConnectionsOperations client, string connectionType, bool? defaultConnection, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _connectionType = connectionType;
                 _defaultConnection = defaultConnection;
                 _options = options;
@@ -274,7 +286,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectConnection)result).NextLink;
+                    nextPageUri = PagedAIProjectConnection.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -288,7 +300,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectConnection)page).NextLink;
+                Uri nextPage = PagedAIProjectConnection.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -304,7 +316,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<AIProjectConnection> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (AIProjectConnection item in ((PagedAIProjectConnection)page).Value)
+                foreach (AIProjectConnection item in PagedAIProjectConnection.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

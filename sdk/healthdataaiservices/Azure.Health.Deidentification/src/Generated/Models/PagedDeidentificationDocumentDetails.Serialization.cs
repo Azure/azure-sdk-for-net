@@ -68,6 +68,18 @@ namespace Azure.Health.Deidentification
             return DeserializePagedDeidentificationDocumentDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDeidentificationDocumentDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDeidentificationDocumentDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDeidentificationDocumentDetails>(AzureHealthDeidentificationContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDeidentificationDocumentDetails>(response.Content, options, AzureHealthDeidentificationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDeidentificationDocumentDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDeidentificationDocumentDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Health.Deidentification
                     List<DeidentificationDocumentDetails> array = new List<DeidentificationDocumentDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeidentificationDocumentDetails.DeserializeDeidentificationDocumentDetails(item, options));
+                        DeidentificationDocumentDetails deidentificationDocumentDetails = options.ShouldReadThroughProxy<DeidentificationDocumentDetails>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<DeidentificationDocumentDetails>(item.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : DeidentificationDocumentDetails.DeserializeDeidentificationDocumentDetails(item, options);
+                        array.Add(deidentificationDocumentDetails);
                     }
                     value = array;
                     continue;

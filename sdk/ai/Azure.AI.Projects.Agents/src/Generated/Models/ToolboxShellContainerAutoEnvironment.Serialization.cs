@@ -196,7 +196,8 @@ namespace Azure.AI.Projects.Agents
                     List<ContainerSkill> array = new List<ContainerSkill>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContainerSkill.DeserializeContainerSkill(item, options));
+                        ContainerSkill containerSkill = options.ShouldReadThroughProxy<ContainerSkill>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ContainerSkill>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ContainerSkill.DeserializeContainerSkill(item, options);
+                        array.Add(containerSkill);
                     }
                     skills = array;
                     continue;
@@ -207,7 +208,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    networkPolicy = ToolboxShellNetworkPolicy.DeserializeToolboxShellNetworkPolicy(prop.Value, options);
+                    networkPolicy = options.ShouldReadThroughProxy<ToolboxShellNetworkPolicy>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ToolboxShellNetworkPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ToolboxShellNetworkPolicy.DeserializeToolboxShellNetworkPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -64,6 +64,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializeDevCenterProject(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DevCenterProject"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DevCenterProject FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DevCenterProject>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<DevCenterProject>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDevCenterProject(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DevCenterProject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

@@ -134,7 +134,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    parameters = HnswParameters.DeserializeHnswParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<HnswParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<HnswParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : HnswParameters.DeserializeHnswParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

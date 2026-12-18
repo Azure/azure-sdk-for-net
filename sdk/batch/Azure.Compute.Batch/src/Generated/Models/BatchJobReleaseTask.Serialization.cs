@@ -206,7 +206,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    containerSettings = BatchTaskContainerSettings.DeserializeBatchTaskContainerSettings(prop.Value, options);
+                    containerSettings = options.ShouldReadThroughProxy<BatchTaskContainerSettings>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskContainerSettings>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskContainerSettings.DeserializeBatchTaskContainerSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resourceFiles"u8))
@@ -218,7 +218,8 @@ namespace Azure.Compute.Batch
                     List<ResourceFile> array = new List<ResourceFile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResourceFile.DeserializeResourceFile(item, options));
+                        ResourceFile resourceFile = options.ShouldReadThroughProxy<ResourceFile>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ResourceFile>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ResourceFile.DeserializeResourceFile(item, options);
+                        array.Add(resourceFile);
                     }
                     resourceFiles = array;
                     continue;
@@ -232,7 +233,8 @@ namespace Azure.Compute.Batch
                     List<EnvironmentSetting> array = new List<EnvironmentSetting>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EnvironmentSetting.DeserializeEnvironmentSetting(item, options));
+                        EnvironmentSetting environmentSetting = options.ShouldReadThroughProxy<EnvironmentSetting>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<EnvironmentSetting>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : EnvironmentSetting.DeserializeEnvironmentSetting(item, options);
+                        array.Add(environmentSetting);
                     }
                     environmentSettings = array;
                     continue;
@@ -261,7 +263,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    userIdentity = UserIdentity.DeserializeUserIdentity(prop.Value, options);
+                    userIdentity = options.ShouldReadThroughProxy<UserIdentity>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<UserIdentity>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : UserIdentity.DeserializeUserIdentity(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -16,6 +16,7 @@ namespace Azure.AI.Projects.Agents
     public partial class AgentAdministrationClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         /// <summary> The OAuth2 flows supported by the service. </summary>
         private static readonly Dictionary<string, object>[] _flows = new Dictionary<string, object>[] 
         {
@@ -37,12 +38,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AgentAdministrationClient(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal AgentAdministrationClient(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> Initializes a new instance of AgentAdministrationClient. </summary>
@@ -72,6 +75,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly) }, Array.Empty<PipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
 
@@ -165,7 +169,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(body, nameof(body));
 
             ClientResult result = GenerateAgent(BinaryContent.Create(body), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -181,7 +185,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(body, nameof(body));
 
             ClientResult result = await GenerateAgentAsync(BinaryContent.Create(body), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -260,9 +264,9 @@ namespace Azure.AI.Projects.Agents
         [Experimental("SCME0004")]
         internal virtual ClientResult<ProjectsAgentVersion> CreateAgentVersionFromCode(string agentName, string codeZipSha256, CreateAgentVersionFromCodeContent content, CancellationToken cancellationToken = default)
         {
-            using MultiPartFormContent content0 = content.ToMultipartFormContent();
+            using MultiPartFormContent content0 = content.ToMultipartFormContent(_modelReaderWriterOptions);
             ClientResult result = CreateAgentVersionFromCode(agentName, codeZipSha256, content0, content0.MediaType, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsAgentVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsAgentVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -283,9 +287,9 @@ namespace Azure.AI.Projects.Agents
         [Experimental("SCME0004")]
         internal virtual async Task<ClientResult<ProjectsAgentVersion>> CreateAgentVersionFromCodeAsync(string agentName, string codeZipSha256, CreateAgentVersionFromCodeContent content, CancellationToken cancellationToken = default)
         {
-            using MultiPartFormContent content0 = content.ToMultipartFormContent();
+            using MultiPartFormContent content0 = content.ToMultipartFormContent(_modelReaderWriterOptions);
             ClientResult result = await CreateAgentVersionFromCodeAsync(agentName, codeZipSha256, content0, content0.MediaType, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsAgentVersion)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsAgentVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

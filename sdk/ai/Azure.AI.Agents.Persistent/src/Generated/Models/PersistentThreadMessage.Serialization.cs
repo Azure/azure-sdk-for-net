@@ -68,6 +68,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializePersistentThreadMessage(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PersistentThreadMessage"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PersistentThreadMessage FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PersistentThreadMessage>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<PersistentThreadMessage>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePersistentThreadMessage(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PersistentThreadMessage>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -275,7 +287,7 @@ namespace Azure.AI.Agents.Persistent
                         incompleteDetails = null;
                         continue;
                     }
-                    incompleteDetails = MessageIncompleteDetails.DeserializeMessageIncompleteDetails(prop.Value, options);
+                    incompleteDetails = options.ShouldReadThroughProxy<MessageIncompleteDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageIncompleteDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageIncompleteDetails.DeserializeMessageIncompleteDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("completed_at"u8))
@@ -308,7 +320,8 @@ namespace Azure.AI.Agents.Persistent
                     List<MessageContent> array = new List<MessageContent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MessageContent.DeserializeMessageContent(item, options));
+                        MessageContent messageContent = options.ShouldReadThroughProxy<MessageContent>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageContent>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageContent.DeserializeMessageContent(item, options);
+                        array.Add(messageContent);
                     }
                     contentItems = array;
                     continue;
@@ -343,7 +356,8 @@ namespace Azure.AI.Agents.Persistent
                     List<MessageAttachment> array = new List<MessageAttachment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MessageAttachment.DeserializeMessageAttachment(item, options));
+                        MessageAttachment messageAttachment = options.ShouldReadThroughProxy<MessageAttachment>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageAttachment>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageAttachment.DeserializeMessageAttachment(item, options);
+                        array.Add(messageAttachment);
                     }
                     attachments = array;
                     continue;

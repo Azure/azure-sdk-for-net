@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Communication.Messages
     public partial class MessageTemplateClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Authorization";
         private const string AuthorizationApiKeyPrefix = "Bearer";
         private static readonly string[] AuthorizationScopes = new string[] { "https://communication.azure.com/.default" };
@@ -41,6 +43,7 @@ namespace Azure.Communication.Messages
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -73,7 +76,13 @@ namespace Azure.Communication.Messages
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetTemplates(Guid channelId, int? maxpagesize, RequestContext context)
         {
-            return new GetTemplatesCollectionResult(this, channelId, maxpagesize, context, "MessageTemplateClient.GetTemplates");
+            return new GetTemplatesCollectionResult(
+                this,
+                channelId,
+                maxpagesize,
+                context,
+                "MessageTemplateClient.GetTemplates",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -91,7 +100,13 @@ namespace Azure.Communication.Messages
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetTemplatesAsync(Guid channelId, int? maxpagesize, RequestContext context)
         {
-            return new GetTemplatesAsyncCollectionResult(this, channelId, maxpagesize, context, "MessageTemplateClient.GetTemplates");
+            return new GetTemplatesAsyncCollectionResult(
+                this,
+                channelId,
+                maxpagesize,
+                context,
+                "MessageTemplateClient.GetTemplates",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> List all templates for given Azure Communication Services channel. </summary>
@@ -101,7 +116,13 @@ namespace Azure.Communication.Messages
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<MessageTemplateItem> GetTemplates(Guid channelId, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTemplatesCollectionResultOfT(this, channelId, maxpagesize, cancellationToken.ToRequestContext(), "MessageTemplateClient.GetTemplates");
+            return new GetTemplatesCollectionResultOfT(
+                this,
+                channelId,
+                maxpagesize,
+                cancellationToken.ToRequestContext(),
+                "MessageTemplateClient.GetTemplates",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> List all templates for given Azure Communication Services channel. </summary>
@@ -111,7 +132,13 @@ namespace Azure.Communication.Messages
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<MessageTemplateItem> GetTemplatesAsync(Guid channelId, int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetTemplatesAsyncCollectionResultOfT(this, channelId, maxpagesize, cancellationToken.ToRequestContext(), "MessageTemplateClient.GetTemplates");
+            return new GetTemplatesAsyncCollectionResultOfT(
+                this,
+                channelId,
+                maxpagesize,
+                cancellationToken.ToRequestContext(),
+                "MessageTemplateClient.GetTemplates",
+                _modelReaderWriterOptions);
         }
     }
 }

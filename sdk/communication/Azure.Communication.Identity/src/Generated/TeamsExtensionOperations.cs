@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Communication.Identity
     internal partial class TeamsExtensionOperations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of TeamsExtensionOperations for mocking. </summary>
@@ -29,12 +31,14 @@ namespace Azure.Communication.Identity
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal TeamsExtensionOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal TeamsExtensionOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -105,8 +109,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CommunicationUserIdentifierAndToken> ExchangeToken(TeamsExtensionExchangeTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = ExchangeToken(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((CommunicationUserIdentifierAndToken)result, result);
+            Response result = ExchangeToken(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(CommunicationUserIdentifierAndToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Exchanges a Teams Phone token for an ACS user access token. </summary>
@@ -115,8 +119,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CommunicationUserIdentifierAndToken>> ExchangeTokenAsync(TeamsExtensionExchangeTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = await ExchangeTokenAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CommunicationUserIdentifierAndToken)result, result);
+            Response result = await ExchangeTokenAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(CommunicationUserIdentifierAndToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -185,7 +189,7 @@ namespace Azure.Communication.Identity
         public virtual Response<TeamsExtensionAssignmentResponse> GetAssignment(string tenantId, string objectId, CancellationToken cancellationToken = default)
         {
             Response result = GetAssignment(tenantId, objectId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TeamsExtensionAssignmentResponse)result, result);
+            return Response.FromValue(TeamsExtensionAssignmentResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get Teams Phone access assignment by object id. </summary>
@@ -196,7 +200,7 @@ namespace Azure.Communication.Identity
         public virtual async Task<Response<TeamsExtensionAssignmentResponse>> GetAssignmentAsync(string tenantId, string objectId, CancellationToken cancellationToken = default)
         {
             Response result = await GetAssignmentAsync(tenantId, objectId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TeamsExtensionAssignmentResponse)result, result);
+            return Response.FromValue(TeamsExtensionAssignmentResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -267,8 +271,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<TeamsExtensionAssignmentResponse> UpsertAssignment(string tenantId, string objectId, TeamsExtensionAssignmentCreateOrUpdateRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = UpsertAssignment(tenantId, objectId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TeamsExtensionAssignmentResponse)result, result);
+            Response result = UpsertAssignment(tenantId, objectId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(TeamsExtensionAssignmentResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates or replaces a Teams Phone access assignment. </summary>
@@ -279,8 +283,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<TeamsExtensionAssignmentResponse>> UpsertAssignmentAsync(string tenantId, string objectId, TeamsExtensionAssignmentCreateOrUpdateRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = await UpsertAssignmentAsync(tenantId, objectId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TeamsExtensionAssignmentResponse)result, result);
+            Response result = await UpsertAssignmentAsync(tenantId, objectId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(TeamsExtensionAssignmentResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

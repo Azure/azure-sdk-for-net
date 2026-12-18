@@ -165,7 +165,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeStoreProjection> array = new List<KnowledgeStoreProjection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeStoreProjection.DeserializeKnowledgeStoreProjection(item, options));
+                        KnowledgeStoreProjection knowledgeStoreProjection = options.ShouldReadThroughProxy<KnowledgeStoreProjection>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeStoreProjection>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeStoreProjection.DeserializeKnowledgeStoreProjection(item, options);
+                        array.Add(knowledgeStoreProjection);
                     }
                     projections = array;
                     continue;
@@ -178,7 +179,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         identity = null;
                         continue;
                     }
-                    identity = SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
+                    identity = options.ShouldReadThroughProxy<SearchIndexerDataIdentity>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerDataIdentity>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("parameters"u8))
@@ -187,7 +188,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    parameters = SearchIndexerKnowledgeStoreParameters.DeserializeSearchIndexerKnowledgeStoreParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<SearchIndexerKnowledgeStoreParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerKnowledgeStoreParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerKnowledgeStoreParameters.DeserializeSearchIndexerKnowledgeStoreParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

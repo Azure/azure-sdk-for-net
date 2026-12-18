@@ -144,7 +144,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DailyDeltaTypeResult> array = new List<DailyDeltaTypeResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DailyDeltaTypeResult.DeserializeDailyDeltaTypeResult(item, options));
+                        DailyDeltaTypeResult dailyDeltaTypeResult = options.ShouldReadThroughProxy<DailyDeltaTypeResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DailyDeltaTypeResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DailyDeltaTypeResult.DeserializeDailyDeltaTypeResult(item, options);
+                        array.Add(dailyDeltaTypeResult);
                     }
                     deltas = array;
                     continue;

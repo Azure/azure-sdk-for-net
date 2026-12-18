@@ -144,7 +144,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    automaticOsUpgradePolicy = AutomaticOsUpgradePolicy.DeserializeAutomaticOsUpgradePolicy(prop.Value, options);
+                    automaticOsUpgradePolicy = options.ShouldReadThroughProxy<AutomaticOsUpgradePolicy>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<AutomaticOsUpgradePolicy>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : AutomaticOsUpgradePolicy.DeserializeAutomaticOsUpgradePolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rollingUpgradePolicy"u8))
@@ -153,7 +153,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    rollingUpgradePolicy = RollingUpgradePolicy.DeserializeRollingUpgradePolicy(prop.Value, options);
+                    rollingUpgradePolicy = options.ShouldReadThroughProxy<RollingUpgradePolicy>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<RollingUpgradePolicy>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : RollingUpgradePolicy.DeserializeRollingUpgradePolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -63,6 +63,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListIndexesResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListIndexesResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListIndexesResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListIndexesResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListIndexesResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListIndexesResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListIndexesResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -163,7 +175,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndex> array = new List<SearchIndex>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndex.DeserializeSearchIndex(item, options));
+                        SearchIndex searchIndex = options.ShouldReadThroughProxy<SearchIndex>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndex>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndex.DeserializeSearchIndex(item, options);
+                        array.Add(searchIndex);
                     }
                     value = array;
                     continue;

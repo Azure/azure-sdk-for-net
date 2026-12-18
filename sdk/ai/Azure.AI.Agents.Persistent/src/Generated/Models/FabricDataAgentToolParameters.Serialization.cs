@@ -138,7 +138,8 @@ namespace Azure.AI.Agents.Persistent
                     List<ToolConnection> array = new List<ToolConnection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ToolConnection.DeserializeToolConnection(item, options));
+                        ToolConnection toolConnection = options.ShouldReadThroughProxy<ToolConnection>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ToolConnection>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ToolConnection.DeserializeToolConnection(item, options);
+                        array.Add(toolConnection);
                     }
                     connectionList = array;
                     continue;

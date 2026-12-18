@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeAgentOptimizationJobResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentOptimizationJobResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentOptimizationJobResult FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentOptimizationJobResult>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentOptimizationJobResult>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentOptimizationJobResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentOptimizationJobResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -163,7 +176,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    candidateSummary = AgentOptimizationResultCandidateSummary.DeserializeAgentOptimizationResultCandidateSummary(prop.Value, options);
+                    candidateSummary = options.ShouldReadThroughProxy<AgentOptimizationResultCandidateSummary>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationResultCandidateSummary>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationResultCandidateSummary.DeserializeAgentOptimizationResultCandidateSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("token_usage"u8))
@@ -171,7 +184,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationJobTokenUsage> array = new List<AgentOptimizationJobTokenUsage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationJobTokenUsage.DeserializeAgentOptimizationJobTokenUsage(item, options));
+                        AgentOptimizationJobTokenUsage agentOptimizationJobTokenUsage = options.ShouldReadThroughProxy<AgentOptimizationJobTokenUsage>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationJobTokenUsage>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationJobTokenUsage.DeserializeAgentOptimizationJobTokenUsage(item, options);
+                        array.Add(agentOptimizationJobTokenUsage);
                     }
                     tokenUsage = array;
                     continue;
@@ -181,7 +195,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationJobLatency> array = new List<AgentOptimizationJobLatency>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationJobLatency.DeserializeAgentOptimizationJobLatency(item, options));
+                        AgentOptimizationJobLatency agentOptimizationJobLatency = options.ShouldReadThroughProxy<AgentOptimizationJobLatency>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationJobLatency>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationJobLatency.DeserializeAgentOptimizationJobLatency(item, options);
+                        array.Add(agentOptimizationJobLatency);
                     }
                     latencyMetrics = array;
                     continue;

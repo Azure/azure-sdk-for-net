@@ -123,7 +123,7 @@ namespace Azure.Compute.Batch
             {
                 if (prop.NameEquals("zoneAllocationPolicy"u8))
                 {
-                    zoneAllocationPolicy = ZoneAllocationPolicy.DeserializeZoneAllocationPolicy(prop.Value, options);
+                    zoneAllocationPolicy = options.ShouldReadThroughProxy<ZoneAllocationPolicy>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ZoneAllocationPolicy>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ZoneAllocationPolicy.DeserializeZoneAllocationPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

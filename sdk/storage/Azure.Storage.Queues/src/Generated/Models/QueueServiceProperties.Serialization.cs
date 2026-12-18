@@ -86,6 +86,15 @@ namespace Azure.Storage.Queues.Models
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "StorageServiceProperties");
+            return content;
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="QueueServiceProperties"/> from. </param>
         public static explicit operator QueueServiceProperties(Response response)
         {
@@ -96,6 +105,23 @@ namespace Azure.Storage.Queues.Models
             }
 
             return DeserializeQueueServiceProperties(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="QueueServiceProperties"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static QueueServiceProperties FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<QueueServiceProperties>(AzureStorageQueuesContext.Default))
+            {
+                return ModelReaderWriter.Read<QueueServiceProperties>(response.Content, options, AzureStorageQueuesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeQueueServiceProperties(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -176,17 +202,17 @@ namespace Azure.Storage.Queues.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Logging")
                 {
-                    logging = QueueAnalyticsLogging.DeserializeQueueAnalyticsLogging(child, options);
+                    logging = options.ShouldReadThroughProxy<QueueAnalyticsLogging>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<QueueAnalyticsLogging>(child.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : QueueAnalyticsLogging.DeserializeQueueAnalyticsLogging(child, options);
                     continue;
                 }
                 if (localName == "HourMetrics")
                 {
-                    hourMetrics = QueueMetrics.DeserializeQueueMetrics(child, options);
+                    hourMetrics = options.ShouldReadThroughProxy<QueueMetrics>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<QueueMetrics>(child.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : QueueMetrics.DeserializeQueueMetrics(child, options);
                     continue;
                 }
                 if (localName == "MinuteMetrics")
                 {
-                    minuteMetrics = QueueMetrics.DeserializeQueueMetrics(child, options);
+                    minuteMetrics = options.ShouldReadThroughProxy<QueueMetrics>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<QueueMetrics>(child.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : QueueMetrics.DeserializeQueueMetrics(child, options);
                     continue;
                 }
                 if (localName == "Cors")
@@ -194,7 +220,8 @@ namespace Azure.Storage.Queues.Models
                     List<QueueCorsRule> array = new List<QueueCorsRule>();
                     foreach (var e in child.Elements("CorsRule"))
                     {
-                        array.Add(QueueCorsRule.DeserializeQueueCorsRule(e, options));
+                        QueueCorsRule queueCorsRule = options.ShouldReadThroughProxy<QueueCorsRule>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<QueueCorsRule>(e.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : QueueCorsRule.DeserializeQueueCorsRule(e, options);
+                        array.Add(queueCorsRule);
                     }
                     cors = array;
                     continue;

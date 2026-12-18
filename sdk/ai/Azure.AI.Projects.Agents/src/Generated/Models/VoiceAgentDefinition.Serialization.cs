@@ -267,7 +267,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    contentFilterConfiguration = ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
+                    contentFilterConfiguration = options.ShouldReadThroughProxy<ContentFilterConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ContentFilterConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("model_type"u8))
@@ -290,7 +290,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    conversationEngine = VoiceConversationEngine.DeserializeVoiceConversationEngine(prop.Value, options);
+                    conversationEngine = options.ShouldReadThroughProxy<VoiceConversationEngine>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceConversationEngine>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceConversationEngine.DeserializeVoiceConversationEngine(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("instructions"u8))
@@ -304,7 +304,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    greeting = VoiceAgentGreetingConfiguration.DeserializeVoiceAgentGreetingConfiguration(prop.Value, options);
+                    greeting = options.ShouldReadThroughProxy<VoiceAgentGreetingConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentGreetingConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentGreetingConfiguration.DeserializeVoiceAgentGreetingConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("audio"u8))
@@ -313,7 +313,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    audio = VoiceAgentAudioConfiguration.DeserializeVoiceAgentAudioConfiguration(prop.Value, options);
+                    audio = options.ShouldReadThroughProxy<VoiceAgentAudioConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAudioConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAudioConfiguration.DeserializeVoiceAgentAudioConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("soundscape"u8))
@@ -322,7 +322,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    soundscape = VoiceAgentSoundscapeConfiguration.DeserializeVoiceAgentSoundscapeConfiguration(prop.Value, options);
+                    soundscape = options.ShouldReadThroughProxy<VoiceAgentSoundscapeConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSoundscapeConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSoundscapeConfiguration.DeserializeVoiceAgentSoundscapeConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_modalities"u8))
@@ -368,7 +368,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    interimResponse = VoiceAgentInterimResponseConfiguration.DeserializeVoiceAgentInterimResponseConfiguration(prop.Value, options);
+                    interimResponse = options.ShouldReadThroughProxy<VoiceAgentInterimResponseConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentInterimResponseConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentInterimResponseConfiguration.DeserializeVoiceAgentInterimResponseConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("avatar"u8))
@@ -377,7 +377,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    avatar = VoiceAgentAvatarConfiguration.DeserializeVoiceAgentAvatarConfiguration(prop.Value, options);
+                    avatar = options.ShouldReadThroughProxy<VoiceAgentAvatarConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAvatarConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAvatarConfiguration.DeserializeVoiceAgentAvatarConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tools"u8))
@@ -389,7 +389,8 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentTool> array = new List<VoiceAgentTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentTool.DeserializeVoiceAgentTool(item, options));
+                        VoiceAgentTool voiceAgentTool = options.ShouldReadThroughProxy<VoiceAgentTool>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentTool>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentTool.DeserializeVoiceAgentTool(item, options);
+                        array.Add(voiceAgentTool);
                     }
                     tools = array;
                     continue;
@@ -421,7 +422,8 @@ namespace Azure.AI.Projects.Agents
                     Dictionary<string, StructuredInputDefinition> dictionary = new Dictionary<string, StructuredInputDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options));
+                        StructuredInputDefinition structuredInputDefinition = options.ShouldReadThroughProxy<StructuredInputDefinition>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<StructuredInputDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options);
+                        dictionary.Add(prop0.Name, structuredInputDefinition);
                     }
                     structuredInputs = dictionary;
                     continue;
@@ -432,7 +434,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    subagentConfig = VoiceAgentSubagentConfiguration.DeserializeVoiceAgentSubagentConfiguration(prop.Value, options);
+                    subagentConfig = options.ShouldReadThroughProxy<VoiceAgentSubagentConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSubagentConfiguration.DeserializeVoiceAgentSubagentConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("post_call"u8))
@@ -441,7 +443,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    postCall = VoiceAgentPostCallConfiguration.DeserializeVoiceAgentPostCallConfiguration(prop.Value, options);
+                    postCall = options.ShouldReadThroughProxy<VoiceAgentPostCallConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentPostCallConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentPostCallConfiguration.DeserializeVoiceAgentPostCallConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("store"u8))

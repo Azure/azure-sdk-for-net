@@ -202,7 +202,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    containerInfo = BatchTaskContainerExecutionInfo.DeserializeBatchTaskContainerExecutionInfo(prop.Value, options);
+                    containerInfo = options.ShouldReadThroughProxy<BatchTaskContainerExecutionInfo>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskContainerExecutionInfo>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskContainerExecutionInfo.DeserializeBatchTaskContainerExecutionInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("failureInfo"u8))
@@ -211,7 +211,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    failureInfo = BatchTaskFailureInfo.DeserializeBatchTaskFailureInfo(prop.Value, options);
+                    failureInfo = options.ShouldReadThroughProxy<BatchTaskFailureInfo>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskFailureInfo>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskFailureInfo.DeserializeBatchTaskFailureInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("retryCount"u8))

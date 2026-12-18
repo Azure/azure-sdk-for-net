@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.ClientModel.Primitives;
 using Azure.Core.Pipeline;
 
 namespace Azure.Storage.Files.Shares
@@ -12,6 +13,7 @@ namespace Azure.Storage.Files.Shares
     /// <summary> Azure File Storage provides scalable file shares in the cloud using SMB and NFS protocols. </summary>
     public partial class ShareClient
     {
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://storage.azure.com/.default" };
 
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>

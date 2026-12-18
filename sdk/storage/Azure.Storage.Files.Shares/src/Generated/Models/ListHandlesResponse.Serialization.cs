@@ -90,6 +90,23 @@ namespace Azure.Storage.Files.Shares.Models
             return DeserializeListHandlesResponse(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListHandlesResponse"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListHandlesResponse FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListHandlesResponse>(AzureStorageFilesSharesContext.Default))
+            {
+                return ModelReaderWriter.Read<ListHandlesResponse>(response.Content, options, AzureStorageFilesSharesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeListHandlesResponse(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -154,7 +171,8 @@ namespace Azure.Storage.Files.Shares.Models
                     List<HandleItem> array = new List<HandleItem>();
                     foreach (var e in child.Elements("Handle"))
                     {
-                        array.Add(HandleItem.DeserializeHandleItem(e, options));
+                        HandleItem handleItem = options.ShouldReadThroughProxy<HandleItem>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<HandleItem>(e.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : HandleItem.DeserializeHandleItem(e, options);
+                        array.Add(handleItem);
                     }
                     handleList = array;
                     continue;

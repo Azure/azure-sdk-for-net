@@ -142,7 +142,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<EntityTag> array = new List<EntityTag>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EntityTag.DeserializeEntityTag(item, options));
+                        EntityTag entityTag = options.ShouldReadThroughProxy<EntityTag>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<EntityTag>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : EntityTag.DeserializeEntityTag(item, options);
+                        array.Add(entityTag);
                     }
                     tags = array;
                     continue;

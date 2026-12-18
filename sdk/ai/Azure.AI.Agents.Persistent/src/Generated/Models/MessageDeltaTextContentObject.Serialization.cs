@@ -149,7 +149,8 @@ namespace Azure.AI.Agents.Persistent
                     List<MessageDeltaTextAnnotation> array = new List<MessageDeltaTextAnnotation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MessageDeltaTextAnnotation.DeserializeMessageDeltaTextAnnotation(item, options));
+                        MessageDeltaTextAnnotation messageDeltaTextAnnotation = options.ShouldReadThroughProxy<MessageDeltaTextAnnotation>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageDeltaTextAnnotation>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageDeltaTextAnnotation.DeserializeMessageDeltaTextAnnotation(item, options);
+                        array.Add(messageDeltaTextAnnotation);
                     }
                     annotations = array;
                     continue;

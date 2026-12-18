@@ -179,7 +179,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("definition"u8))
                 {
-                    definition = HostedAgentDefinition.DeserializeHostedAgentDefinition(prop.Value, options);
+                    definition = options.ShouldReadThroughProxy<HostedAgentDefinition>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<HostedAgentDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : HostedAgentDefinition.DeserializeHostedAgentDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

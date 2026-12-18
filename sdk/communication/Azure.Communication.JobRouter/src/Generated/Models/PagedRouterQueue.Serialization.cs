@@ -68,6 +68,18 @@ namespace Azure.Communication.JobRouter
             return DeserializePagedRouterQueue(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedRouterQueue"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedRouterQueue FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedRouterQueue>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedRouterQueue>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedRouterQueue(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedRouterQueue>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Communication.JobRouter
                     List<RouterQueue> array = new List<RouterQueue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RouterQueue.DeserializeRouterQueue(item, options));
+                        RouterQueue routerQueue = options.ShouldReadThroughProxy<RouterQueue>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterQueue>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterQueue.DeserializeRouterQueue(item, options);
+                        array.Add(routerQueue);
                     }
                     value = array;
                     continue;

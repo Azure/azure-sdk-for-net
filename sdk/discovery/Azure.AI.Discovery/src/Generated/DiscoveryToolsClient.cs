@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.AI.Discovery
     public partial class DiscoveryToolsClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DiscoveryToolsClient for mocking. </summary>
@@ -32,12 +34,14 @@ namespace Azure.AI.Discovery
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DiscoveryToolsClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal DiscoveryToolsClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -130,7 +134,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = GetRunStatus(projectName, operationId, logCount, cancellationToken.ToRequestContext());
-            return Response.FromValue((RunOperationStatus)result, result);
+            return Response.FromValue(RunOperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Used for to poll status of a Tool run. </summary>
@@ -147,7 +151,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = await GetRunStatusAsync(projectName, operationId, logCount, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RunOperationStatus)result, result);
+            return Response.FromValue(RunOperationStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Run the specified tool in the context of the specified project. </summary>
@@ -251,8 +255,8 @@ namespace Azure.AI.Discovery
                 infraOverrides,
                 environmentVariables?.ToList() as IList<RunRequestEnvironmentVariable> ?? new ChangeTrackingList<RunRequestEnvironmentVariable>(),
                 default);
-            Operation<BinaryData> result = Run(waitUntil, projectName, spreadModel, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response), ClientDiagnostics, "DiscoveryToolsClient.Run");
+            Operation<BinaryData> result = Run(waitUntil, projectName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DiscoveryToolsClient.Run");
         }
 
         /// <summary> Run the specified tool in the context of the specified project. </summary>
@@ -302,8 +306,8 @@ namespace Azure.AI.Discovery
                 infraOverrides,
                 environmentVariables?.ToList() as IList<RunRequestEnvironmentVariable> ?? new ChangeTrackingList<RunRequestEnvironmentVariable>(),
                 default);
-            Operation<BinaryData> result = await RunAsync(waitUntil, projectName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response), ClientDiagnostics, "DiscoveryToolsClient.Run");
+            Operation<BinaryData> result = await RunAsync(waitUntil, projectName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DiscoveryToolsClient.Run");
         }
 
         /// <summary> Cancel an ongoing tool run. </summary>
@@ -373,7 +377,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Operation<BinaryData> result = CancelRunLro(waitUntil, projectName, operationId, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response), ClientDiagnostics, "DiscoveryToolsClient.CancelRunLro");
+            return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DiscoveryToolsClient.CancelRunLro");
         }
 
         /// <summary> Cancel an ongoing tool run. </summary>
@@ -389,7 +393,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Operation<BinaryData> result = await CancelRunLroAsync(waitUntil, projectName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response), ClientDiagnostics, "DiscoveryToolsClient.CancelRunLro");
+            return ProtocolOperationHelpers.Convert(result, response => RunResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "DiscoveryToolsClient.CancelRunLro");
         }
 
         /// <summary>
@@ -476,7 +480,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = GetOperations(projectName, top, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((PagedWorkspaceOperation)result, result);
+            return Response.FromValue(PagedWorkspaceOperation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List tool runs. </summary>
@@ -493,7 +497,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = await GetOperationsAsync(projectName, top, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PagedWorkspaceOperation)result, result);
+            return Response.FromValue(PagedWorkspaceOperation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -571,7 +575,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = GetComputeUsage(projectName, cancellationToken.ToRequestContext());
-            return Response.FromValue((ComputeUsage)result, result);
+            return Response.FromValue(ComputeUsage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Examine compute usage. </summary>
@@ -585,7 +589,7 @@ namespace Azure.AI.Discovery
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = await GetComputeUsageAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ComputeUsage)result, result);
+            return Response.FromValue(ComputeUsage.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

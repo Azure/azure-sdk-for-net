@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.AI.Agents.Persistent
     public partial class VectorStores
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of VectorStores for mocking. </summary>
@@ -32,12 +34,14 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal VectorStores(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal VectorStores(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -127,8 +131,8 @@ namespace Azure.AI.Agents.Persistent
                 chunkingStrategy,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = CreateVectorStore(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            Response result = CreateVectorStore(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(PersistentAgentsVectorStore.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Creates a vector store. </summary>
@@ -150,8 +154,8 @@ namespace Azure.AI.Agents.Persistent
                 chunkingStrategy,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = await CreateVectorStoreAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            Response result = await CreateVectorStoreAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(PersistentAgentsVectorStore.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -229,7 +233,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
 
             Response result = GetVectorStore(vectorStoreId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            return Response.FromValue(PersistentAgentsVectorStore.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns the vector store object matching the specified ID. </summary>
@@ -243,7 +247,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
 
             Response result = await GetVectorStoreAsync(vectorStoreId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            return Response.FromValue(PersistentAgentsVectorStore.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -328,8 +332,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
 
             ModifyVectorStoreContent spreadModel = new ModifyVectorStoreContent(name, expiresAfter, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = ModifyVectorStore(vectorStoreId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            Response result = ModifyVectorStore(vectorStoreId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(PersistentAgentsVectorStore.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Modifies an existing vector store. </summary>
@@ -346,8 +350,8 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
 
             ModifyVectorStoreContent spreadModel = new ModifyVectorStoreContent(name, expiresAfter, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            Response result = await ModifyVectorStoreAsync(vectorStoreId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentsVectorStore)result, result);
+            Response result = await ModifyVectorStoreAsync(vectorStoreId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(PersistentAgentsVectorStore.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -413,7 +417,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual Response<InternalVectorStoreDeletionStatus> InternalDeleteVectorStore(string vectorStoreId, CancellationToken cancellationToken = default)
         {
             Response result = InternalDeleteVectorStore(vectorStoreId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalVectorStoreDeletionStatus)result, result);
+            return Response.FromValue(InternalVectorStoreDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Deletes the vector store object matching the specified ID. </summary>
@@ -423,7 +427,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual async Task<Response<InternalVectorStoreDeletionStatus>> InternalDeleteVectorStoreAsync(string vectorStoreId, CancellationToken cancellationToken = default)
         {
             Response result = await InternalDeleteVectorStoreAsync(vectorStoreId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalVectorStoreDeletionStatus)result, result);
+            return Response.FromValue(InternalVectorStoreDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

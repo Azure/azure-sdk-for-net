@@ -160,7 +160,8 @@ namespace Azure.Search.Documents.Models
                     List<AgenticSearchSubQuery> array = new List<AgenticSearchSubQuery>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgenticSearchSubQuery.DeserializeAgenticSearchSubQuery(item, options));
+                        AgenticSearchSubQuery agenticSearchSubQuery = options.ShouldReadThroughProxy<AgenticSearchSubQuery>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AgenticSearchSubQuery>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AgenticSearchSubQuery.DeserializeAgenticSearchSubQuery(item, options);
+                        array.Add(agenticSearchSubQuery);
                     }
                     subQueries = array;
                     continue;
@@ -171,7 +172,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    usage = AgenticSearchUsage.DeserializeAgenticSearchUsage(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<AgenticSearchUsage>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AgenticSearchUsage>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AgenticSearchUsage.DeserializeAgenticSearchUsage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

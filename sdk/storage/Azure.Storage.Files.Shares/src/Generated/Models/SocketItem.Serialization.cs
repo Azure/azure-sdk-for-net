@@ -144,7 +144,7 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Name")
                 {
-                    name = StringEncoded.DeserializeStringEncoded(child, options);
+                    name = options.ShouldReadThroughProxy<StringEncoded>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<StringEncoded>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : StringEncoded.DeserializeStringEncoded(child, options);
                     continue;
                 }
                 if (localName == "FileId")
@@ -154,7 +154,7 @@ namespace Azure.Storage.Files.Shares.Models
                 }
                 if (localName == "Properties")
                 {
-                    properties = FileProperty.DeserializeFileProperty(child, options);
+                    properties = options.ShouldReadThroughProxy<FileProperty>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<FileProperty>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : FileProperty.DeserializeFileProperty(child, options);
                     continue;
                 }
                 if (localName == "LinkCount")

@@ -148,7 +148,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         continue;
                     }
-                    @class = ExportedDocumentClass.DeserializeExportedDocumentClass(prop.Value, options);
+                    @class = options.ShouldReadThroughProxy<ExportedDocumentClass>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedDocumentClass>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedDocumentClass.DeserializeExportedDocumentClass(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("location"u8))

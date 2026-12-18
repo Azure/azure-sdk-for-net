@@ -173,7 +173,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    jobPreparationTaskExecutionInfo = BatchJobPreparationTaskExecutionInfo.DeserializeBatchJobPreparationTaskExecutionInfo(prop.Value, options);
+                    jobPreparationTaskExecutionInfo = options.ShouldReadThroughProxy<BatchJobPreparationTaskExecutionInfo>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobPreparationTaskExecutionInfo>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobPreparationTaskExecutionInfo.DeserializeBatchJobPreparationTaskExecutionInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("jobReleaseTaskExecutionInfo"u8))
@@ -182,7 +182,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    jobReleaseTaskExecutionInfo = BatchJobReleaseTaskExecutionInfo.DeserializeBatchJobReleaseTaskExecutionInfo(prop.Value, options);
+                    jobReleaseTaskExecutionInfo = options.ShouldReadThroughProxy<BatchJobReleaseTaskExecutionInfo>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobReleaseTaskExecutionInfo>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobReleaseTaskExecutionInfo.DeserializeBatchJobReleaseTaskExecutionInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

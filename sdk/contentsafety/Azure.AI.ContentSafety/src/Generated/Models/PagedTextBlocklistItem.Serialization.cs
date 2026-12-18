@@ -68,6 +68,18 @@ namespace Azure.AI.ContentSafety
             return DeserializePagedTextBlocklistItem(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTextBlocklistItem"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedTextBlocklistItem FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedTextBlocklistItem>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedTextBlocklistItem>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedTextBlocklistItem(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedTextBlocklistItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.ContentSafety
                     List<TextBlocklistItem> array = new List<TextBlocklistItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextBlocklistItem.DeserializeTextBlocklistItem(item, options));
+                        TextBlocklistItem textBlocklistItem = options.ShouldReadThroughProxy<TextBlocklistItem>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<TextBlocklistItem>(item.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : TextBlocklistItem.DeserializeTextBlocklistItem(item, options);
+                        array.Add(textBlocklistItem);
                     }
                     value = array;
                     continue;

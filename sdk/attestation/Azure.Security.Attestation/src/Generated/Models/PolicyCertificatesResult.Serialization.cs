@@ -129,7 +129,7 @@ namespace Azure.Security.Attestation
                     {
                         continue;
                     }
-                    policyCertificates = JsonWebKeySet.DeserializeJsonWebKeySet(prop.Value, options);
+                    policyCertificates = options.ShouldReadThroughProxy<JsonWebKeySet>(AzureSecurityAttestationContext.Default) ? ModelReaderWriter.Read<JsonWebKeySet>(prop.Value.GetUtf8Bytes(), options, AzureSecurityAttestationContext.Default) : JsonWebKeySet.DeserializeJsonWebKeySet(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -64,12 +64,32 @@ namespace Azure.AI.Projects.Evaluation
             return BinaryContent.Create(evaluatorVersion, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="EvaluatorVersion"/> from. </param>
         public static explicit operator EvaluatorVersion(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeEvaluatorVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="EvaluatorVersion"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static EvaluatorVersion FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<EvaluatorVersion>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<EvaluatorVersion>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeEvaluatorVersion(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -322,7 +342,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("definition"u8))
                 {
-                    definition = EvaluatorDefinition.DeserializeEvaluatorDefinition(prop.Value, options);
+                    definition = options.ShouldReadThroughProxy<EvaluatorDefinition>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorDefinition.DeserializeEvaluatorDefinition(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("generation_artifacts"u8))
@@ -331,7 +351,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    generationArtifacts = EvaluatorGenerationArtifacts.DeserializeEvaluatorGenerationArtifacts(prop.Value, options);
+                    generationArtifacts = options.ShouldReadThroughProxy<EvaluatorGenerationArtifacts>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorGenerationArtifacts>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorGenerationArtifacts.DeserializeEvaluatorGenerationArtifacts(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("generation_job_id"u8))

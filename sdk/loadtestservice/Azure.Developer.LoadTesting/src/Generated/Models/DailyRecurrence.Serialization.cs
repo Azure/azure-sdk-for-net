@@ -120,7 +120,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    recurrenceEnd = RecurrenceEnd.DeserializeRecurrenceEnd(prop.Value, options);
+                    recurrenceEnd = options.ShouldReadThroughProxy<RecurrenceEnd>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<RecurrenceEnd>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : RecurrenceEnd.DeserializeRecurrenceEnd(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("interval"u8))

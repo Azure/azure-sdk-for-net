@@ -66,6 +66,13 @@ namespace Azure.AI.Agents.Persistent
             return RequestContent.Create(modifyVectorStoreContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ModifyVectorStoreContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -200,7 +207,7 @@ namespace Azure.AI.Agents.Persistent
                         expiresAfter = null;
                         continue;
                     }
-                    expiresAfter = VectorStoreExpirationPolicy.DeserializeVectorStoreExpirationPolicy(prop.Value, options);
+                    expiresAfter = options.ShouldReadThroughProxy<VectorStoreExpirationPolicy>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<VectorStoreExpirationPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : VectorStoreExpirationPolicy.DeserializeVectorStoreExpirationPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))

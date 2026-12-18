@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Evaluation
     public partial class EvaluationTaxonomies
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of EvaluationTaxonomies for mocking. </summary>
@@ -27,12 +28,14 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal EvaluationTaxonomies(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal EvaluationTaxonomies(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -116,7 +119,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = Get(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((EvaluationTaxonomy)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluationTaxonomy.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified evaluation taxonomy. </summary>
@@ -130,7 +133,7 @@ namespace Azure.AI.Projects.Evaluation
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = await GetAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((EvaluationTaxonomy)result, result.GetRawResponse());
+            return ClientResult.FromValue(EvaluationTaxonomy.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -152,7 +155,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllCollectionResult(this, inputName, inputType, options);
+                return new GetAllCollectionResult(this, inputName, inputType, options, _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -180,7 +183,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new GetAllAsyncCollectionResult(this, inputName, inputType, options);
+                return new GetAllAsyncCollectionResult(this, inputName, inputType, options, _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -196,7 +199,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<EvaluationTaxonomy> GetAll(string inputName = default, string inputType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
+            return new GetAllCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions(), _modelReaderWriterOptions);
         }
 
         /// <summary> Returns the evaluation taxonomies available in the project, optionally filtered by input name or input type. </summary>
@@ -206,7 +209,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<EvaluationTaxonomy> GetAllAsync(string inputName = default, string inputType = default, CancellationToken cancellationToken = default)
         {
-            return new GetAllAsyncCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
+            return new GetAllAsyncCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions(), _modelReaderWriterOptions);
         }
 
         /// <summary>

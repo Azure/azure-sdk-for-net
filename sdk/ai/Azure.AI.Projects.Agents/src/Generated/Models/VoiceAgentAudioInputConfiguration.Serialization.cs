@@ -195,7 +195,7 @@ namespace Azure.AI.Projects.Agents
                         noiseReduction = null;
                         continue;
                     }
-                    noiseReduction = VoiceAgentNoiseReduction.DeserializeVoiceAgentNoiseReduction(prop.Value, options);
+                    noiseReduction = options.ShouldReadThroughProxy<VoiceAgentNoiseReduction>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentNoiseReduction>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentNoiseReduction.DeserializeVoiceAgentNoiseReduction(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("turn_detection"u8))
@@ -206,7 +206,7 @@ namespace Azure.AI.Projects.Agents
                         turnDetection = null;
                         continue;
                     }
-                    turnDetection = VoiceAgentTurnDetectionConfiguration.DeserializeVoiceAgentTurnDetectionConfiguration(prop.Value, options);
+                    turnDetection = options.ShouldReadThroughProxy<VoiceAgentTurnDetectionConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentTurnDetectionConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentTurnDetectionConfiguration.DeserializeVoiceAgentTurnDetectionConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("echo_cancellation"u8))
@@ -217,7 +217,7 @@ namespace Azure.AI.Projects.Agents
                         echoCancellation = null;
                         continue;
                     }
-                    echoCancellation = VoiceAgentEchoCancellation.DeserializeVoiceAgentEchoCancellation(prop.Value, options);
+                    echoCancellation = options.ShouldReadThroughProxy<VoiceAgentEchoCancellation>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentEchoCancellation>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentEchoCancellation.DeserializeVoiceAgentEchoCancellation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("transcription"u8))
@@ -228,7 +228,7 @@ namespace Azure.AI.Projects.Agents
                         transcription = null;
                         continue;
                     }
-                    transcription = VoiceAgentInputTranscription.DeserializeVoiceAgentInputTranscription(prop.Value, options);
+                    transcription = options.ShouldReadThroughProxy<VoiceAgentInputTranscription>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentInputTranscription>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentInputTranscription.DeserializeVoiceAgentInputTranscription(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

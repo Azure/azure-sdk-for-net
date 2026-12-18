@@ -66,6 +66,13 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return RequestContent.Create(importJobOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ImportJobOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -153,7 +160,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         continue;
                     }
-                    metadata = QuestionAnsweringProject.DeserializeQuestionAnsweringProject(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<QuestionAnsweringProject>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<QuestionAnsweringProject>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : QuestionAnsweringProject.DeserializeQuestionAnsweringProject(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("assets"u8))
@@ -162,7 +169,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         continue;
                     }
-                    assets = QuestionAnsweringAuthoringAssets.DeserializeQuestionAnsweringAuthoringAssets(prop.Value, options);
+                    assets = options.ShouldReadThroughProxy<QuestionAnsweringAuthoringAssets>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<QuestionAnsweringAuthoringAssets>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : QuestionAnsweringAuthoringAssets.DeserializeQuestionAnsweringAuthoringAssets(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fileUri"u8))

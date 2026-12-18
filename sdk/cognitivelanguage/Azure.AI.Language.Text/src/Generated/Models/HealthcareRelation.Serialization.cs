@@ -150,7 +150,8 @@ namespace Azure.AI.Language.Text
                     List<HealthcareRelationEntity> array = new List<HealthcareRelationEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(HealthcareRelationEntity.DeserializeHealthcareRelationEntity(item, options));
+                        HealthcareRelationEntity healthcareRelationEntity = options.ShouldReadThroughProxy<HealthcareRelationEntity>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<HealthcareRelationEntity>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : HealthcareRelationEntity.DeserializeHealthcareRelationEntity(item, options);
+                        array.Add(healthcareRelationEntity);
                     }
                     entities = array;
                     continue;

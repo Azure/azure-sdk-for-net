@@ -168,7 +168,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<ExportedDocumentEntityLabel> array = new List<ExportedDocumentEntityLabel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedDocumentEntityLabel.DeserializeExportedDocumentEntityLabel(item, options));
+                        ExportedDocumentEntityLabel exportedDocumentEntityLabel = options.ShouldReadThroughProxy<ExportedDocumentEntityLabel>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedDocumentEntityLabel>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedDocumentEntityLabel.DeserializeExportedDocumentEntityLabel(item, options);
+                        array.Add(exportedDocumentEntityLabel);
                     }
                     labels = array;
                     continue;

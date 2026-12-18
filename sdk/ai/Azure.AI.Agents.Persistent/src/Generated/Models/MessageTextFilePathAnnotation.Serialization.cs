@@ -138,7 +138,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("file_path"u8))
                 {
-                    internalDetails = InternalMessageTextFilePathDetails.DeserializeInternalMessageTextFilePathDetails(prop.Value, options);
+                    internalDetails = options.ShouldReadThroughProxy<InternalMessageTextFilePathDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<InternalMessageTextFilePathDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : InternalMessageTextFilePathDetails.DeserializeInternalMessageTextFilePathDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("start_index"u8))

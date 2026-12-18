@@ -158,7 +158,7 @@ namespace Azure.Communication.JobRouter
                     {
                         continue;
                     }
-                    scoringRule = RouterRule.DeserializeRouterRule(prop.Value, options);
+                    scoringRule = options.ShouldReadThroughProxy<RouterRule>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterRule>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterRule.DeserializeRouterRule(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("scoringRuleOptions"u8))
@@ -167,7 +167,7 @@ namespace Azure.Communication.JobRouter
                     {
                         continue;
                     }
-                    scoringRuleOptions = ScoringRuleOptions.DeserializeScoringRuleOptions(prop.Value, options);
+                    scoringRuleOptions = options.ShouldReadThroughProxy<ScoringRuleOptions>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<ScoringRuleOptions>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : ScoringRuleOptions.DeserializeScoringRuleOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

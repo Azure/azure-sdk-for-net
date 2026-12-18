@@ -144,7 +144,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("delta"u8))
                 {
-                    delta = RunStepDelta.DeserializeRunStepDelta(prop.Value, options);
+                    delta = options.ShouldReadThroughProxy<RunStepDelta>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDelta>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDelta.DeserializeRunStepDelta(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -147,7 +147,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("magnitude"u8))
                 {
-                    parameters = MagnitudeScoringParameters.DeserializeMagnitudeScoringParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<MagnitudeScoringParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<MagnitudeScoringParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : MagnitudeScoringParameters.DeserializeMagnitudeScoringParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

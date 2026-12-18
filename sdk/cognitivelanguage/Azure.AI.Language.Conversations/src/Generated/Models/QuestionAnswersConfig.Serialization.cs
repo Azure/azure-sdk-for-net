@@ -222,7 +222,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    answerContext = KnowledgeBaseAnswerContext.DeserializeKnowledgeBaseAnswerContext(prop.Value, options);
+                    answerContext = options.ShouldReadThroughProxy<KnowledgeBaseAnswerContext>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseAnswerContext>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : KnowledgeBaseAnswerContext.DeserializeKnowledgeBaseAnswerContext(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rankerType"u8))
@@ -240,7 +240,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    filters = QueryFilters.DeserializeQueryFilters(prop.Value, options);
+                    filters = options.ShouldReadThroughProxy<QueryFilters>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<QueryFilters>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : QueryFilters.DeserializeQueryFilters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("answerSpanRequest"u8))
@@ -249,7 +249,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    shortAnswerOptions = ShortAnswerConfig.DeserializeShortAnswerConfig(prop.Value, options);
+                    shortAnswerOptions = options.ShouldReadThroughProxy<ShortAnswerConfig>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ShortAnswerConfig>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ShortAnswerConfig.DeserializeShortAnswerConfig(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("includeUnstructuredSources"u8))

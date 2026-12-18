@@ -190,7 +190,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    error = KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<KnowledgeBaseErrorDetail>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseErrorDetail>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseErrorDetail.DeserializeKnowledgeBaseErrorDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("warning"u8))
@@ -227,7 +227,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    imageServing = ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
+                    imageServing = options.ShouldReadThroughProxy<ImageServingStatistics>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ImageServingStatistics>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ImageServingStatistics.DeserializeImageServingStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("webArguments"u8))
@@ -236,7 +236,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    webArguments = KnowledgeBaseWebActivityArguments.DeserializeKnowledgeBaseWebActivityArguments(prop.Value, options);
+                    webArguments = options.ShouldReadThroughProxy<KnowledgeBaseWebActivityArguments>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseWebActivityArguments>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseWebActivityArguments.DeserializeKnowledgeBaseWebActivityArguments(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

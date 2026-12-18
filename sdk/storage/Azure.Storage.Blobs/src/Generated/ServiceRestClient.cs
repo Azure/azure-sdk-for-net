@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Blobs
     internal partial class ServiceRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
 
         /// <summary> Initializes a new instance of ServiceRestClient for mocking. </summary>
@@ -31,12 +33,14 @@ namespace Azure.Storage.Blobs
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
-        internal ServiceRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ServiceRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _version = version;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -110,7 +114,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetProperties(BlobServiceProperties storageServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return SetProperties(storageServiceProperties, timeout, cancellationToken.ToRequestContext());
+            return SetProperties(storageServiceProperties.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets properties for a storage account's Blob service endpoint, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules. </summary>
@@ -120,7 +124,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetPropertiesAsync(BlobServiceProperties storageServiceProperties, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await SetPropertiesAsync(storageServiceProperties, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SetPropertiesAsync(storageServiceProperties.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -186,7 +190,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<BlobServiceProperties> GetProperties(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = GetProperties(timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((BlobServiceProperties)result, result);
+            return Response.FromValue(BlobServiceProperties.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves properties of a storage account's Blob service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules. </summary>
@@ -196,7 +200,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<BlobServiceProperties>> GetPropertiesAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetPropertiesAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BlobServiceProperties)result, result);
+            return Response.FromValue(BlobServiceProperties.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -262,7 +266,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<BlobServiceStatistics> GetStatistics(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = GetStatistics(timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((BlobServiceStatistics)result, result);
+            return Response.FromValue(BlobServiceStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves statistics related to replication for the Blob service. It is only available on the secondary location endpoint when read-access geo-redundant replication is enabled for the storage account. </summary>
@@ -272,7 +276,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<BlobServiceStatistics>> GetStatisticsAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetStatisticsAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BlobServiceStatistics)result, result);
+            return Response.FromValue(BlobServiceStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -350,7 +354,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<ListContainersSegmentResult> GetContainersSegment(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<ListContainersIncludeType> include = default, CancellationToken cancellationToken = default)
         {
             Response result = GetContainersSegment(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListContainersSegmentResult)result, result);
+            return Response.FromValue(ListContainersSegmentResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns a list of the containers in the specified account. </summary>
@@ -364,7 +368,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<ListContainersSegmentResult>> GetContainersSegmentAsync(string prefix = default, string marker = default, int? maxresults = default, int? timeout = default, IEnumerable<ListContainersIncludeType> include = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetContainersSegmentAsync(prefix, marker, maxresults, timeout, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListContainersSegmentResult)result, result);
+            return Response.FromValue(ListContainersSegmentResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -432,8 +436,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<UserDelegationKey> GetUserDelegationKey(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetUserDelegationKey(keyInfo, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = GetUserDelegationKey(keyInfo.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(UserDelegationKey.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves a user delegation key for the Blob service. This is only a valid operation when using bearer token authentication. </summary>
@@ -443,8 +447,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<UserDelegationKey>> GetUserDelegationKeyAsync(KeyInfo keyInfo, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetUserDelegationKeyAsync(keyInfo, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserDelegationKey)result, result);
+            Response result = await GetUserDelegationKeyAsync(keyInfo.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UserDelegationKey.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -658,7 +662,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<FilterBlobSegment> FilterBlobs(string filterExpression, int? timeout = default, string marker = default, int? maxresults = default, IEnumerable<FilterBlobsIncludeItem> include = default, CancellationToken cancellationToken = default)
         {
             Response result = FilterBlobs(filterExpression, timeout, marker, maxresults, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((FilterBlobSegment)result, result);
+            return Response.FromValue(FilterBlobSegment.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Lists blobs across all containers whose tags match a given search expression. </summary>
@@ -672,7 +676,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<FilterBlobSegment>> FilterBlobsAsync(string filterExpression, int? timeout = default, string marker = default, int? maxresults = default, IEnumerable<FilterBlobsIncludeItem> include = default, CancellationToken cancellationToken = default)
         {
             Response result = await FilterBlobsAsync(filterExpression, timeout, marker, maxresults, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((FilterBlobSegment)result, result);
+            return Response.FromValue(FilterBlobSegment.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

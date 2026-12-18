@@ -176,7 +176,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ErrorDetail> array = new List<ErrorDetail>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeErrorDetail(item, options));
+                        ErrorDetail errorDetail = options.ShouldReadThroughProxy<ErrorDetail>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ErrorDetail>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DeserializeErrorDetail(item, options);
+                        array.Add(errorDetail);
                     }
                     details = array;
                     continue;
@@ -187,7 +188,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    innererror = InnerError.DeserializeInnerError(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<InnerError>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<InnerError>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : InnerError.DeserializeInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.AI.ContentSafety
     public partial class BlocklistClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -63,6 +65,7 @@ namespace Azure.AI.ContentSafety
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -178,8 +181,8 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = AddOrUpdateBlocklistItems(name, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AddOrUpdateTextBlocklistItemsResult)result, result);
+            Response result = AddOrUpdateBlocklistItems(name, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AddOrUpdateTextBlocklistItemsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Add or update blocklistItems to a text blocklist. You can add or update at most 100 blocklistItems in one request. </summary>
@@ -194,8 +197,8 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await AddOrUpdateBlocklistItemsAsync(name, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AddOrUpdateTextBlocklistItemsResult)result, result);
+            Response result = await AddOrUpdateBlocklistItemsAsync(name, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AddOrUpdateTextBlocklistItemsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -431,7 +434,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = GetTextBlocklist(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((TextBlocklist)result, result);
+            return Response.FromValue(TextBlocklist.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns text blocklist details. </summary>
@@ -445,7 +448,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             Response result = await GetTextBlocklistAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TextBlocklist)result, result);
+            return Response.FromValue(TextBlocklist.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -529,7 +532,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(blocklistItemId, nameof(blocklistItemId));
 
             Response result = GetTextBlocklistItem(name, blocklistItemId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TextBlocklistItem)result, result);
+            return Response.FromValue(TextBlocklistItem.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get blocklistItem by blocklistName and blocklistItemId from a text blocklist. </summary>
@@ -545,7 +548,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(blocklistItemId, nameof(blocklistItemId));
 
             Response result = await GetTextBlocklistItemAsync(name, blocklistItemId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TextBlocklistItem)result, result);
+            return Response.FromValue(TextBlocklistItem.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -576,7 +579,8 @@ namespace Azure.AI.ContentSafety
                 skip,
                 maxpagesize,
                 context,
-                "BlocklistClient.GetTextBlocklistItems");
+                "BlocklistClient.GetTextBlocklistItems",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -607,7 +611,8 @@ namespace Azure.AI.ContentSafety
                 skip,
                 maxpagesize,
                 context,
-                "BlocklistClient.GetTextBlocklistItems");
+                "BlocklistClient.GetTextBlocklistItems",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get all blocklistItems in a text blocklist. </summary>
@@ -630,7 +635,8 @@ namespace Azure.AI.ContentSafety
                 skip,
                 maxpagesize,
                 cancellationToken.ToRequestContext(),
-                "BlocklistClient.GetTextBlocklistItems");
+                "BlocklistClient.GetTextBlocklistItems",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get all blocklistItems in a text blocklist. </summary>
@@ -653,7 +659,8 @@ namespace Azure.AI.ContentSafety
                 skip,
                 maxpagesize,
                 cancellationToken.ToRequestContext(),
-                "BlocklistClient.GetTextBlocklistItems");
+                "BlocklistClient.GetTextBlocklistItems",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -669,7 +676,7 @@ namespace Azure.AI.ContentSafety
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetTextBlocklists(RequestContext context)
         {
-            return new GetTextBlocklistsCollectionResult(this, context, "BlocklistClient.GetTextBlocklists");
+            return new GetTextBlocklistsCollectionResult(this, context, "BlocklistClient.GetTextBlocklists", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -685,7 +692,7 @@ namespace Azure.AI.ContentSafety
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetTextBlocklistsAsync(RequestContext context)
         {
-            return new GetTextBlocklistsAsyncCollectionResult(this, context, "BlocklistClient.GetTextBlocklists");
+            return new GetTextBlocklistsAsyncCollectionResult(this, context, "BlocklistClient.GetTextBlocklists", _modelReaderWriterOptions);
         }
 
         /// <summary> Get all text blocklists details. </summary>
@@ -693,7 +700,7 @@ namespace Azure.AI.ContentSafety
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<TextBlocklist> GetTextBlocklists(CancellationToken cancellationToken = default)
         {
-            return new GetTextBlocklistsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BlocklistClient.GetTextBlocklists");
+            return new GetTextBlocklistsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BlocklistClient.GetTextBlocklists", _modelReaderWriterOptions);
         }
 
         /// <summary> Get all text blocklists details. </summary>
@@ -701,7 +708,7 @@ namespace Azure.AI.ContentSafety
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<TextBlocklist> GetTextBlocklistsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetTextBlocklistsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BlocklistClient.GetTextBlocklists");
+            return new GetTextBlocklistsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BlocklistClient.GetTextBlocklists", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -784,7 +791,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(options, nameof(options));
 
-            return RemoveBlocklistItems(name, options, cancellationToken.ToRequestContext());
+            return RemoveBlocklistItems(name, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Remove blocklistItems from a text blocklist. You can remove at most 100 BlocklistItems in one request. </summary>
@@ -799,7 +806,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(options, nameof(options));
 
-            return await RemoveBlocklistItemsAsync(name, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await RemoveBlocklistItemsAsync(name, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

@@ -152,7 +152,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    analyzer = ContentAnalyzer.DeserializeContentAnalyzer(prop.Value, options);
+                    analyzer = options.ShouldReadThroughProxy<ContentAnalyzer>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentAnalyzer>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentAnalyzer.DeserializeContentAnalyzer(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

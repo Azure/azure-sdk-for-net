@@ -136,7 +136,8 @@ namespace Azure.Health.Deidentification
                     List<PhiEntity> array = new List<PhiEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PhiEntity.DeserializePhiEntity(item, options));
+                        PhiEntity phiEntity = options.ShouldReadThroughProxy<PhiEntity>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<PhiEntity>(item.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : PhiEntity.DeserializePhiEntity(item, options);
+                        array.Add(phiEntity);
                     }
                     entities = array;
                     continue;

@@ -167,7 +167,8 @@ namespace Azure.AI.Agents.Persistent
                     List<FileSearchToolCallContent> array = new List<FileSearchToolCallContent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FileSearchToolCallContent.DeserializeFileSearchToolCallContent(item, options));
+                        FileSearchToolCallContent fileSearchToolCallContent = options.ShouldReadThroughProxy<FileSearchToolCallContent>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<FileSearchToolCallContent>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : FileSearchToolCallContent.DeserializeFileSearchToolCallContent(item, options);
+                        array.Add(fileSearchToolCallContent);
                     }
                     content = array;
                     continue;

@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeAgentsPagedResultTelephonyCallSummary(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultTelephonyCallSummary"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentsPagedResultTelephonyCallSummary FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentsPagedResultTelephonyCallSummary>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentsPagedResultTelephonyCallSummary>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentsPagedResultTelephonyCallSummary(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentsPagedResultTelephonyCallSummary>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +170,8 @@ namespace Azure.AI.Projects.Agents
                     List<TelephonyCallSummary> array = new List<TelephonyCallSummary>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TelephonyCallSummary.DeserializeTelephonyCallSummary(item, options));
+                        TelephonyCallSummary telephonyCallSummary = options.ShouldReadThroughProxy<TelephonyCallSummary>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallSummary>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallSummary.DeserializeTelephonyCallSummary(item, options);
+                        array.Add(telephonyCallSummary);
                     }
                     data = array;
                     continue;

@@ -62,6 +62,18 @@ namespace Azure.Communication.JobRouter
             return DeserializeCancelJobResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CancelJobResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CancelJobResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CancelJobResult>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<CancelJobResult>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCancelJobResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CancelJobResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

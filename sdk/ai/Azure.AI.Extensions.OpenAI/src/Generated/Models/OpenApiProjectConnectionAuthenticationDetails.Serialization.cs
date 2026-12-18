@@ -117,7 +117,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("security_scheme"u8))
                 {
-                    securityScheme = OpenApiProjectConnectionSecurityScheme.DeserializeOpenApiProjectConnectionSecurityScheme(prop.Value, options);
+                    securityScheme = options.ShouldReadThroughProxy<OpenApiProjectConnectionSecurityScheme>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<OpenApiProjectConnectionSecurityScheme>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : OpenApiProjectConnectionSecurityScheme.DeserializeOpenApiProjectConnectionSecurityScheme(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

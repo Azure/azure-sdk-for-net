@@ -404,7 +404,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<SubResourceIntegrityCheck> array = new List<SubResourceIntegrityCheck>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SubResourceIntegrityCheck.DeserializeSubResourceIntegrityCheck(item, options));
+                        SubResourceIntegrityCheck subResourceIntegrityCheck = options.ShouldReadThroughProxy<SubResourceIntegrityCheck>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<SubResourceIntegrityCheck>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : SubResourceIntegrityCheck.DeserializeSubResourceIntegrityCheck(item, options);
+                        array.Add(subResourceIntegrityCheck);
                     }
                     sriChecks = array;
                     continue;

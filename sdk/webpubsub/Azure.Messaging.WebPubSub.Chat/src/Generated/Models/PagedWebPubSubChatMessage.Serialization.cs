@@ -68,6 +68,18 @@ namespace Azure.Messaging.WebPubSub.Chat
             return DeserializePagedWebPubSubChatMessage(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedWebPubSubChatMessage"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedWebPubSubChatMessage FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedWebPubSubChatMessage>(AzureMessagingWebPubSubChatContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedWebPubSubChatMessage>(response.Content, options, AzureMessagingWebPubSubChatContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedWebPubSubChatMessage(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedWebPubSubChatMessage>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Messaging.WebPubSub.Chat
                     List<WebPubSubChatMessage> array = new List<WebPubSubChatMessage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WebPubSubChatMessage.DeserializeWebPubSubChatMessage(item, options));
+                        WebPubSubChatMessage webPubSubChatMessage = options.ShouldReadThroughProxy<WebPubSubChatMessage>(AzureMessagingWebPubSubChatContext.Default) ? ModelReaderWriter.Read<WebPubSubChatMessage>(item.GetUtf8Bytes(), options, AzureMessagingWebPubSubChatContext.Default) : WebPubSubChatMessage.DeserializeWebPubSubChatMessage(item, options);
+                        array.Add(webPubSubChatMessage);
                     }
                     value = array;
                     continue;

@@ -130,7 +130,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<ExportedCustomAbstractiveSummarizationDocument> array = new List<ExportedCustomAbstractiveSummarizationDocument>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedCustomAbstractiveSummarizationDocument.DeserializeExportedCustomAbstractiveSummarizationDocument(item, options));
+                        ExportedCustomAbstractiveSummarizationDocument exportedCustomAbstractiveSummarizationDocument = options.ShouldReadThroughProxy<ExportedCustomAbstractiveSummarizationDocument>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedCustomAbstractiveSummarizationDocument>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedCustomAbstractiveSummarizationDocument.DeserializeExportedCustomAbstractiveSummarizationDocument(item, options);
+                        array.Add(exportedCustomAbstractiveSummarizationDocument);
                     }
                     documents = array;
                     continue;

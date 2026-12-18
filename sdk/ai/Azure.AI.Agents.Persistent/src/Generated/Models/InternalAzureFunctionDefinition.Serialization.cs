@@ -133,17 +133,17 @@ namespace Azure.AI.Agents.Persistent
             {
                 if (prop.NameEquals("function"u8))
                 {
-                    function = InternalFunctionDefinition.DeserializeInternalFunctionDefinition(prop.Value, options);
+                    function = options.ShouldReadThroughProxy<InternalFunctionDefinition>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<InternalFunctionDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : InternalFunctionDefinition.DeserializeInternalFunctionDefinition(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("input_binding"u8))
                 {
-                    inputBinding = AzureFunctionBinding.DeserializeAzureFunctionBinding(prop.Value, options);
+                    inputBinding = options.ShouldReadThroughProxy<AzureFunctionBinding>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<AzureFunctionBinding>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : AzureFunctionBinding.DeserializeAzureFunctionBinding(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_binding"u8))
                 {
-                    outputBinding = AzureFunctionBinding.DeserializeAzureFunctionBinding(prop.Value, options);
+                    outputBinding = options.ShouldReadThroughProxy<AzureFunctionBinding>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<AzureFunctionBinding>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : AzureFunctionBinding.DeserializeAzureFunctionBinding(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

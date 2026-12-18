@@ -128,7 +128,8 @@ namespace Azure.Communication.JobRouter
                     List<QueueWeightedAllocation> array = new List<QueueWeightedAllocation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QueueWeightedAllocation.DeserializeQueueWeightedAllocation(item, options));
+                        QueueWeightedAllocation queueWeightedAllocation = options.ShouldReadThroughProxy<QueueWeightedAllocation>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<QueueWeightedAllocation>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : QueueWeightedAllocation.DeserializeQueueWeightedAllocation(item, options);
+                        array.Add(queueWeightedAllocation);
                     }
                     allocations = array;
                     continue;

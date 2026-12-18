@@ -69,6 +69,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializeTransactionReceipt(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TransactionReceipt"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TransactionReceipt FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TransactionReceipt>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<TransactionReceipt>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTransactionReceipt(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TransactionReceipt>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -164,7 +176,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     List<ApplicationClaim> array = new List<ApplicationClaim>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ApplicationClaim.DeserializeApplicationClaim(item, options));
+                        ApplicationClaim applicationClaim = options.ShouldReadThroughProxy<ApplicationClaim>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<ApplicationClaim>(item.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : ApplicationClaim.DeserializeApplicationClaim(item, options);
+                        array.Add(applicationClaim);
                     }
                     applicationClaims = array;
                     continue;
@@ -175,7 +188,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    receipt = ReceiptContents.DeserializeReceiptContents(prop.Value, options);
+                    receipt = options.ShouldReadThroughProxy<ReceiptContents>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<ReceiptContents>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : ReceiptContents.DeserializeReceiptContents(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("state"u8))

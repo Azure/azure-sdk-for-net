@@ -158,7 +158,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("usage"u8))
                 {
-                    usage = ClusterTokenUsage.DeserializeClusterTokenUsage(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<ClusterTokenUsage>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ClusterTokenUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ClusterTokenUsage.DeserializeClusterTokenUsage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

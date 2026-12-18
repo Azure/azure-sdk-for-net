@@ -185,12 +185,12 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("embeddingConfiguration"u8))
                 {
-                    embeddingConfiguration = EmbeddingConfiguration.DeserializeEmbeddingConfiguration(prop.Value, options);
+                    embeddingConfiguration = options.ShouldReadThroughProxy<EmbeddingConfiguration>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EmbeddingConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EmbeddingConfiguration.DeserializeEmbeddingConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fieldMapping"u8))
                 {
-                    fieldMapping = AIProjectIndexFieldMapping.DeserializeAIProjectIndexFieldMapping(prop.Value, options);
+                    fieldMapping = options.ShouldReadThroughProxy<AIProjectIndexFieldMapping>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AIProjectIndexFieldMapping>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AIProjectIndexFieldMapping.DeserializeAIProjectIndexFieldMapping(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

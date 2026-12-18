@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.Analytics.PlanetaryComputer
     public partial class IngestionClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of IngestionClient for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal IngestionClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal IngestionClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -251,7 +255,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual Response<PlanetaryComputerOperation> GetOperation(Guid operationId, CancellationToken cancellationToken = default)
         {
             Response result = GetOperation(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PlanetaryComputerOperation)result, result);
+            return Response.FromValue(PlanetaryComputerOperation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get an operation of a geo-catalog collection. </summary>
@@ -261,7 +265,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual async Task<Response<PlanetaryComputerOperation>> GetOperationAsync(Guid operationId, CancellationToken cancellationToken = default)
         {
             Response result = await GetOperationAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PlanetaryComputerOperation)result, result);
+            return Response.FromValue(PlanetaryComputerOperation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -288,7 +292,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 collectionId,
                 status,
                 context,
-                "IngestionClient.GetOperations");
+                "IngestionClient.GetOperations",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -315,7 +320,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 collectionId,
                 status,
                 context,
-                "IngestionClient.GetOperations");
+                "IngestionClient.GetOperations",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get operations of a geo-catalog collection. </summary>
@@ -334,7 +340,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 collectionId,
                 status?.ToString(),
                 cancellationToken.ToRequestContext(),
-                "IngestionClient.GetOperations");
+                "IngestionClient.GetOperations",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get operations of a geo-catalog collection. </summary>
@@ -353,7 +360,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 collectionId,
                 status?.ToString(),
                 cancellationToken.ToRequestContext(),
-                "IngestionClient.GetOperations");
+                "IngestionClient.GetOperations",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -434,7 +442,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = CreateRun(collectionId, ingestionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionRun)result, result);
+            return Response.FromValue(IngestionRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a new run of an ingestion. </summary>
@@ -449,7 +457,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await CreateRunAsync(collectionId, ingestionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionRun)result, result);
+            return Response.FromValue(IngestionRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -533,7 +541,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = GetRun(collectionId, ingestionId, runId, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionRun)result, result);
+            return Response.FromValue(IngestionRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a run of an ingestion. </summary>
@@ -549,7 +557,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await GetRunAsync(collectionId, ingestionId, runId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionRun)result, result);
+            return Response.FromValue(IngestionRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -580,7 +588,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 maxCount,
                 skip,
                 context,
-                "IngestionClient.GetRuns");
+                "IngestionClient.GetRuns",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -611,7 +620,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 maxCount,
                 skip,
                 context,
-                "IngestionClient.GetRuns");
+                "IngestionClient.GetRuns",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get the runs of an ingestion. </summary>
@@ -634,7 +644,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 maxCount,
                 skip,
                 cancellationToken.ToRequestContext(),
-                "IngestionClient.GetRuns");
+                "IngestionClient.GetRuns",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get the runs of an ingestion. </summary>
@@ -657,7 +668,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 maxCount,
                 skip,
                 cancellationToken.ToRequestContext(),
-                "IngestionClient.GetRuns");
+                "IngestionClient.GetRuns",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -740,8 +752,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Create(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionInformation)result, result);
+            Response result = Create(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(IngestionInformation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a new ingestion. </summary>
@@ -756,8 +768,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionInformation)result, result);
+            Response result = await CreateAsync(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(IngestionInformation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Delete an ingestion from a catalog. All runs of the ingestion will be deleted. Ingestion must not have any runs in progress or queued. </summary>
@@ -918,7 +930,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = Get(collectionId, ingestionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionInformation)result, result);
+            return Response.FromValue(IngestionInformation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the definition of an ingestion. </summary>
@@ -933,7 +945,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await GetAsync(collectionId, ingestionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionInformation)result, result);
+            return Response.FromValue(IngestionInformation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -962,7 +974,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 maxCount,
                 skip,
                 context,
-                "IngestionClient.GetAll");
+                "IngestionClient.GetAll",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -991,7 +1004,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 maxCount,
                 skip,
                 context,
-                "IngestionClient.GetAll");
+                "IngestionClient.GetAll",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get ingestions of a catalog. </summary>
@@ -1012,7 +1026,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 maxCount,
                 skip,
                 cancellationToken.ToRequestContext(),
-                "IngestionClient.GetAll");
+                "IngestionClient.GetAll",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get ingestions of a catalog. </summary>
@@ -1033,7 +1048,8 @@ namespace Azure.Analytics.PlanetaryComputer
                 maxCount,
                 skip,
                 cancellationToken.ToRequestContext(),
-                "IngestionClient.GetAll");
+                "IngestionClient.GetAll",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1177,8 +1193,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateSource(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = CreateSource(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(IngestionSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a new ingestion source in a geo-catalog. </summary>
@@ -1190,8 +1206,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateSourceAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = await CreateSourceAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(IngestionSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1268,8 +1284,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceSource(sourceId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = ReplaceSource(sourceId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(IngestionSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update an existing ingestion source in a geo-catalog. </summary>
@@ -1282,8 +1298,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceSourceAsync(sourceId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionSource)result, result);
+            Response result = await ReplaceSourceAsync(sourceId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(IngestionSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1423,7 +1439,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual Response<IngestionSource> GetSource(Guid sourceId, CancellationToken cancellationToken = default)
         {
             Response result = GetSource(sourceId, cancellationToken.ToRequestContext());
-            return Response.FromValue((IngestionSource)result, result);
+            return Response.FromValue(IngestionSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get an ingestion source in a geo-catalog. </summary>
@@ -1433,7 +1449,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual async Task<Response<IngestionSource>> GetSourceAsync(Guid sourceId, CancellationToken cancellationToken = default)
         {
             Response result = await GetSourceAsync(sourceId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IngestionSource)result, result);
+            return Response.FromValue(IngestionSource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1451,7 +1467,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSources(int? maxCount, int? skip, RequestContext context)
         {
-            return new GetSourcesCollectionResult(this, maxCount, skip, context, "IngestionClient.GetSources");
+            return new GetSourcesCollectionResult(
+                this,
+                maxCount,
+                skip,
+                context,
+                "IngestionClient.GetSources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1469,7 +1491,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSourcesAsync(int? maxCount, int? skip, RequestContext context)
         {
-            return new GetSourcesAsyncCollectionResult(this, maxCount, skip, context, "IngestionClient.GetSources");
+            return new GetSourcesAsyncCollectionResult(
+                this,
+                maxCount,
+                skip,
+                context,
+                "IngestionClient.GetSources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get ingestion sources in a geo-catalog. </summary>
@@ -1479,7 +1507,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<IngestionSourceSummary> GetSources(int? maxCount = default, int? skip = default, CancellationToken cancellationToken = default)
         {
-            return new GetSourcesCollectionResultOfT(this, maxCount, skip, cancellationToken.ToRequestContext(), "IngestionClient.GetSources");
+            return new GetSourcesCollectionResultOfT(
+                this,
+                maxCount,
+                skip,
+                cancellationToken.ToRequestContext(),
+                "IngestionClient.GetSources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Get ingestion sources in a geo-catalog. </summary>
@@ -1489,7 +1523,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<IngestionSourceSummary> GetSourcesAsync(int? maxCount = default, int? skip = default, CancellationToken cancellationToken = default)
         {
-            return new GetSourcesAsyncCollectionResultOfT(this, maxCount, skip, cancellationToken.ToRequestContext(), "IngestionClient.GetSources");
+            return new GetSourcesAsyncCollectionResultOfT(
+                this,
+                maxCount,
+                skip,
+                cancellationToken.ToRequestContext(),
+                "IngestionClient.GetSources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1505,7 +1545,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetManagedIdentities(RequestContext context)
         {
-            return new GetManagedIdentitiesCollectionResult(this, context, "IngestionClient.GetManagedIdentities");
+            return new GetManagedIdentitiesCollectionResult(this, context, "IngestionClient.GetManagedIdentities", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1521,7 +1561,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetManagedIdentitiesAsync(RequestContext context)
         {
-            return new GetManagedIdentitiesAsyncCollectionResult(this, context, "IngestionClient.GetManagedIdentities");
+            return new GetManagedIdentitiesAsyncCollectionResult(this, context, "IngestionClient.GetManagedIdentities", _modelReaderWriterOptions);
         }
 
         /// <summary> Get all managed identities with access to storage accounts configured for a geo-catalog. </summary>
@@ -1529,7 +1569,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ManagedIdentityMetadata> GetManagedIdentities(CancellationToken cancellationToken = default)
         {
-            return new GetManagedIdentitiesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "IngestionClient.GetManagedIdentities");
+            return new GetManagedIdentitiesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "IngestionClient.GetManagedIdentities", _modelReaderWriterOptions);
         }
 
         /// <summary> Get all managed identities with access to storage accounts configured for a geo-catalog. </summary>
@@ -1537,7 +1577,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ManagedIdentityMetadata> GetManagedIdentitiesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetManagedIdentitiesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "IngestionClient.GetManagedIdentities");
+            return new GetManagedIdentitiesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "IngestionClient.GetManagedIdentities", _modelReaderWriterOptions);
         }
     }
 }

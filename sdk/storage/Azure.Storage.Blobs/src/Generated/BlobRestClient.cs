@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Blobs
     internal partial class BlobRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
 
         /// <summary> Initializes a new instance of BlobRestClient for mocking. </summary>
@@ -31,12 +33,14 @@ namespace Azure.Storage.Blobs
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
-        internal BlobRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal BlobRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _version = version;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -2006,7 +2010,7 @@ namespace Azure.Storage.Blobs
         public virtual Response<BlobTags> GetTags(int? timeout = default, string snapshot = default, string versionId = default, string leaseId = default, string ifTags = default, DateTimeOffset? ifModifiedSince = default, DateTimeOffset? ifUnmodifiedSince = default, string ifMatch = default, string ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
             Response result = GetTags(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext());
-            return Response.FromValue((BlobTags)result, result);
+            return Response.FromValue(BlobTags.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the tags of the specified blob. </summary>
@@ -2024,7 +2028,7 @@ namespace Azure.Storage.Blobs
         public virtual async Task<Response<BlobTags>> GetTagsAsync(int? timeout = default, string snapshot = default, string versionId = default, string leaseId = default, string ifTags = default, DateTimeOffset? ifModifiedSince = default, DateTimeOffset? ifUnmodifiedSince = default, string ifMatch = default, string ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetTagsAsync(timeout, snapshot, versionId, leaseId, ifTags, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BlobTags)result, result);
+            return Response.FromValue(BlobTags.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2119,7 +2123,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetTags(BlobTags tags, int? timeout = default, string versionId = default, BinaryData transactionalContentMD5 = default, BinaryData transactionalContentCrc64 = default, string ifTags = default, string leaseId = default, DateTimeOffset? ifModifiedSince = default, DateTimeOffset? ifUnmodifiedSince = default, string ifMatch = default, string ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
-            return SetTags(tags, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext());
+            return SetTags(tags.ToRequestContent(_modelReaderWriterOptions), timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets the tags of the specified blob. </summary>
@@ -2138,7 +2142,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetTagsAsync(BlobTags tags, int? timeout = default, string versionId = default, BinaryData transactionalContentMD5 = default, BinaryData transactionalContentCrc64 = default, string ifTags = default, string leaseId = default, DateTimeOffset? ifModifiedSince = default, DateTimeOffset? ifUnmodifiedSince = default, string ifMatch = default, string ifNoneMatch = default, CancellationToken cancellationToken = default)
         {
-            return await SetTagsAsync(tags, timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SetTagsAsync(tags.ToRequestContent(_modelReaderWriterOptions), timeout, versionId, transactionalContentMD5, transactionalContentCrc64, ifTags, leaseId, ifModifiedSince, ifUnmodifiedSince, ifMatch, ifNoneMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2240,7 +2244,7 @@ namespace Azure.Storage.Blobs
             {
                 return new NoValueResponse<BlobLayout>(result);
             }
-            return Response.FromValue((BlobLayout)result, result);
+            return Response.FromValue(BlobLayout.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> The Get Blob Layout operation returns all user-defined metadata, standard HTTP properties, and system properties for the blob.  In addition, it may optionally return the layout of the blob. </summary>
@@ -2264,7 +2268,7 @@ namespace Azure.Storage.Blobs
             {
                 return new NoValueResponse<BlobLayout>(result);
             }
-            return Response.FromValue((BlobLayout)result, result);
+            return Response.FromValue(BlobLayout.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

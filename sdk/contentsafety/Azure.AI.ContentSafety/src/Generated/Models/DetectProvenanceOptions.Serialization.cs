@@ -71,6 +71,13 @@ namespace Azure.AI.ContentSafety
             return RequestContent.Create(detectProvenanceOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DetectProvenanceOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -139,7 +146,7 @@ namespace Azure.AI.ContentSafety
             {
                 if (prop.NameEquals("content"u8))
                 {
-                    content = ProvenanceContent.DeserializeProvenanceContent(prop.Value, options);
+                    content = options.ShouldReadThroughProxy<ProvenanceContent>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<ProvenanceContent>(prop.Value.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : ProvenanceContent.DeserializeProvenanceContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -150,7 +150,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<WebKnowledgeSourceDomain> array = new List<WebKnowledgeSourceDomain>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WebKnowledgeSourceDomain.DeserializeWebKnowledgeSourceDomain(item, options));
+                        WebKnowledgeSourceDomain webKnowledgeSourceDomain = options.ShouldReadThroughProxy<WebKnowledgeSourceDomain>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<WebKnowledgeSourceDomain>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : WebKnowledgeSourceDomain.DeserializeWebKnowledgeSourceDomain(item, options);
+                        array.Add(webKnowledgeSourceDomain);
                     }
                     allowedDomains = array;
                     continue;
@@ -164,7 +165,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<WebKnowledgeSourceDomain> array = new List<WebKnowledgeSourceDomain>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WebKnowledgeSourceDomain.DeserializeWebKnowledgeSourceDomain(item, options));
+                        WebKnowledgeSourceDomain webKnowledgeSourceDomain = options.ShouldReadThroughProxy<WebKnowledgeSourceDomain>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<WebKnowledgeSourceDomain>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : WebKnowledgeSourceDomain.DeserializeWebKnowledgeSourceDomain(item, options);
+                        array.Add(webKnowledgeSourceDomain);
                     }
                     blockedDomains = array;
                     continue;

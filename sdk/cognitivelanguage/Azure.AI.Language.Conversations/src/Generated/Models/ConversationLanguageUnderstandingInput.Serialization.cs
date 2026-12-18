@@ -124,12 +124,12 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("analysisInput"u8))
                 {
-                    conversationInput = ConversationAnalysisInput.DeserializeConversationAnalysisInput(prop.Value, options);
+                    conversationInput = options.ShouldReadThroughProxy<ConversationAnalysisInput>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationAnalysisInput>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationAnalysisInput.DeserializeConversationAnalysisInput(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("parameters"u8))
                 {
-                    actionContent = ConversationLanguageUnderstandingActionContent.DeserializeConversationLanguageUnderstandingActionContent(prop.Value, options);
+                    actionContent = options.ShouldReadThroughProxy<ConversationLanguageUnderstandingActionContent>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationLanguageUnderstandingActionContent>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationLanguageUnderstandingActionContent.DeserializeConversationLanguageUnderstandingActionContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

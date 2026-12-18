@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("image"u8))
                 {
-                    image = RunStepCodeInterpreterImageReference.DeserializeRunStepCodeInterpreterImageReference(prop.Value, options);
+                    image = options.ShouldReadThroughProxy<RunStepCodeInterpreterImageReference>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepCodeInterpreterImageReference>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepCodeInterpreterImageReference.DeserializeRunStepCodeInterpreterImageReference(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

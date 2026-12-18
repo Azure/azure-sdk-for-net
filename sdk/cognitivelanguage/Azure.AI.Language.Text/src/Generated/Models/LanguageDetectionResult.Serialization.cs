@@ -153,7 +153,8 @@ namespace Azure.AI.Language.Text
                     List<DocumentError> array = new List<DocumentError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentError.DeserializeDocumentError(item, options));
+                        DocumentError documentError = options.ShouldReadThroughProxy<DocumentError>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DocumentError>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DocumentError.DeserializeDocumentError(item, options);
+                        array.Add(documentError);
                     }
                     errors = array;
                     continue;
@@ -164,7 +165,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    statistics = RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<RequestStatistics>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<RequestStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : RequestStatistics.DeserializeRequestStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modelVersion"u8))
@@ -177,7 +178,8 @@ namespace Azure.AI.Language.Text
                     List<LanguageDetectionDocumentResult> array = new List<LanguageDetectionDocumentResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LanguageDetectionDocumentResult.DeserializeLanguageDetectionDocumentResult(item, options));
+                        LanguageDetectionDocumentResult languageDetectionDocumentResult = options.ShouldReadThroughProxy<LanguageDetectionDocumentResult>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<LanguageDetectionDocumentResult>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : LanguageDetectionDocumentResult.DeserializeLanguageDetectionDocumentResult(item, options);
+                        array.Add(languageDetectionDocumentResult);
                     }
                     documents = array;
                     continue;

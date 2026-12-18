@@ -134,7 +134,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<StacLink> array = new List<StacLink>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StacLink.DeserializeStacLink(item, options));
+                        StacLink stacLink = options.ShouldReadThroughProxy<StacLink>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacLink>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacLink.DeserializeStacLink(item, options);
+                        array.Add(stacLink);
                     }
                     links = array;
                     continue;

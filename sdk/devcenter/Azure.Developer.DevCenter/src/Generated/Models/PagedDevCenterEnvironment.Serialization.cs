@@ -69,6 +69,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializePagedDevCenterEnvironment(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevCenterEnvironment"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDevCenterEnvironment FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDevCenterEnvironment>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDevCenterEnvironment>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDevCenterEnvironment(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDevCenterEnvironment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Developer.DevCenter.Models
                     List<DevCenterEnvironment> array = new List<DevCenterEnvironment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterEnvironment.DeserializeDevCenterEnvironment(item, options));
+                        DevCenterEnvironment devCenterEnvironment = options.ShouldReadThroughProxy<DevCenterEnvironment>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevCenterEnvironment>(item.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevCenterEnvironment.DeserializeDevCenterEnvironment(item, options);
+                        array.Add(devCenterEnvironment);
                     }
                     value = array;
                     continue;

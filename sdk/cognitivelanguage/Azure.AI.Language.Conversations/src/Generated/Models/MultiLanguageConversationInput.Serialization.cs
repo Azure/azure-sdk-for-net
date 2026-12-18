@@ -137,7 +137,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ConversationInput> array = new List<ConversationInput>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationInput.DeserializeConversationInput(item, options));
+                        ConversationInput conversationInput = options.ShouldReadThroughProxy<ConversationInput>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationInput>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationInput.DeserializeConversationInput(item, options);
+                        array.Add(conversationInput);
                     }
                     conversations = array;
                     continue;

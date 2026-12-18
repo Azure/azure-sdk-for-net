@@ -166,7 +166,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeBaseToolKnowledgeSourceReference> array = new List<KnowledgeBaseToolKnowledgeSourceReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseToolKnowledgeSourceReference.DeserializeKnowledgeBaseToolKnowledgeSourceReference(item, options));
+                        KnowledgeBaseToolKnowledgeSourceReference knowledgeBaseToolKnowledgeSourceReference = options.ShouldReadThroughProxy<KnowledgeBaseToolKnowledgeSourceReference>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseToolKnowledgeSourceReference>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseToolKnowledgeSourceReference.DeserializeKnowledgeBaseToolKnowledgeSourceReference(item, options);
+                        array.Add(knowledgeBaseToolKnowledgeSourceReference);
                     }
                     knowledgeSources = array;
                     continue;
@@ -177,7 +178,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    retrievalReasoningEffort = KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
+                    retrievalReasoningEffort = options.ShouldReadThroughProxy<KnowledgeRetrievalReasoningEffort>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeRetrievalReasoningEffort>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeRetrievalReasoningEffort.DeserializeKnowledgeRetrievalReasoningEffort(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("retrieveDefaults"u8))
@@ -186,7 +187,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    retrieveDefaults = KnowledgeBaseRetrieveDefaults.DeserializeKnowledgeBaseRetrieveDefaults(prop.Value, options);
+                    retrieveDefaults = options.ShouldReadThroughProxy<KnowledgeBaseRetrieveDefaults>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseRetrieveDefaults>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseRetrieveDefaults.DeserializeKnowledgeBaseRetrieveDefaults(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Files.Shares
     internal partial class DirectoryRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
         private readonly ShareTokenIntent? _fileRequestIntent;
         private readonly bool? _allowTrailingDot;
@@ -37,7 +39,8 @@ namespace Azure.Storage.Files.Shares
         /// <param name="fileRequestIntent"></param>
         /// <param name="allowTrailingDot"></param>
         /// <param name="allowSourceTrailingDot"></param>
-        internal DirectoryRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ShareTokenIntent? fileRequestIntent, bool? allowTrailingDot, bool? allowSourceTrailingDot)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal DirectoryRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ShareTokenIntent? fileRequestIntent, bool? allowTrailingDot, bool? allowSourceTrailingDot, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
@@ -46,6 +49,7 @@ namespace Azure.Storage.Files.Shares
             _fileRequestIntent = fileRequestIntent;
             _allowTrailingDot = allowTrailingDot;
             _allowSourceTrailingDot = allowSourceTrailingDot;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -601,7 +605,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<ListFilesAndDirectoriesSegmentResponse> GetFilesAndDirectoriesSegment(string prefix = default, string sharesnapshot = default, string marker = default, int? maxresults = default, IEnumerable<ListFilesIncludeType> include = default, int? timeout = default, bool? includeExtendedInfo = default, CancellationToken cancellationToken = default)
         {
             Response result = GetFilesAndDirectoriesSegment(prefix, sharesnapshot, marker, maxresults, include, timeout, includeExtendedInfo, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListFilesAndDirectoriesSegmentResponse)result, result);
+            return Response.FromValue(ListFilesAndDirectoriesSegmentResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns a list of files and directories under the specified share or directory. It lists the contents only for a single level of the directory hierarchy. </summary>
@@ -617,7 +621,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<ListFilesAndDirectoriesSegmentResponse>> GetFilesAndDirectoriesSegmentAsync(string prefix = default, string sharesnapshot = default, string marker = default, int? maxresults = default, IEnumerable<ListFilesIncludeType> include = default, int? timeout = default, bool? includeExtendedInfo = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetFilesAndDirectoriesSegmentAsync(prefix, sharesnapshot, marker, maxresults, include, timeout, includeExtendedInfo, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListFilesAndDirectoriesSegmentResponse)result, result);
+            return Response.FromValue(ListFilesAndDirectoriesSegmentResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -695,7 +699,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<ListHandlesResponse> GetHandles(string marker = default, int? maxresults = default, int? timeout = default, string sharesnapshot = default, bool? recursive = default, CancellationToken cancellationToken = default)
         {
             Response result = GetHandles(marker, maxresults, timeout, sharesnapshot, recursive, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListHandlesResponse)result, result);
+            return Response.FromValue(ListHandlesResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Lists handles for directory. </summary>
@@ -709,7 +713,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<ListHandlesResponse>> GetHandlesAsync(string marker = default, int? maxresults = default, int? timeout = default, string sharesnapshot = default, bool? recursive = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetHandlesAsync(marker, maxresults, timeout, sharesnapshot, recursive, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListHandlesResponse)result, result);
+            return Response.FromValue(ListHandlesResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

@@ -187,7 +187,8 @@ namespace Azure.AI.Translation.Document
                     List<TranslationGlossary> array = new List<TranslationGlossary>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranslationGlossary.DeserializeTranslationGlossary(item, options));
+                        TranslationGlossary translationGlossary = options.ShouldReadThroughProxy<TranslationGlossary>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<TranslationGlossary>(item.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : TranslationGlossary.DeserializeTranslationGlossary(item, options);
+                        array.Add(translationGlossary);
                     }
                     glossaries = array;
                     continue;

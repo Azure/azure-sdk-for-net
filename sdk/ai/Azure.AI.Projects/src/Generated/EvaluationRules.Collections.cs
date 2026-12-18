@@ -7,6 +7,7 @@ using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Azure.AI.Projects;
 
 namespace Azure.AI.Projects.Evaluation
 {
@@ -16,6 +17,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllCollectionResult : CollectionResult
         {
             private readonly EvaluationRules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _actionType;
             private readonly string _agentName;
             private readonly bool? _enabled;
@@ -27,9 +29,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="agentName"> Filter by the agent name. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResult(EvaluationRules client, string actionType, string agentName, bool? enabled, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllCollectionResult(EvaluationRules client, string actionType, string agentName, bool? enabled, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _actionType = actionType;
                 _agentName = agentName;
                 _enabled = enabled;
@@ -47,7 +51,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluationRule)result).NextLink;
+                    nextPageUri = PagedEvaluationRule.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -61,7 +65,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluationRule)page).NextLink;
+                Uri nextPage = PagedEvaluationRule.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -93,6 +97,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly EvaluationRules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _actionType;
             private readonly string _agentName;
             private readonly bool? _enabled;
@@ -104,9 +109,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="agentName"> Filter by the agent name. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResult(EvaluationRules client, string actionType, string agentName, bool? enabled, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllAsyncCollectionResult(EvaluationRules client, string actionType, string agentName, bool? enabled, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _actionType = actionType;
                 _agentName = agentName;
                 _enabled = enabled;
@@ -124,7 +131,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluationRule)result).NextLink;
+                    nextPageUri = PagedEvaluationRule.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -138,7 +145,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluationRule)page).NextLink;
+                Uri nextPage = PagedEvaluationRule.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -170,6 +177,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllCollectionResultOfT : CollectionResult<EvaluationRule>
         {
             private readonly EvaluationRules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _actionType;
             private readonly string _agentName;
             private readonly bool? _enabled;
@@ -181,9 +189,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="agentName"> Filter by the agent name. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResultOfT(EvaluationRules client, string actionType, string agentName, bool? enabled, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllCollectionResultOfT(EvaluationRules client, string actionType, string agentName, bool? enabled, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _actionType = actionType;
                 _agentName = agentName;
                 _enabled = enabled;
@@ -201,7 +211,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluationRule)result).NextLink;
+                    nextPageUri = PagedEvaluationRule.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -215,7 +225,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluationRule)page).NextLink;
+                Uri nextPage = PagedEvaluationRule.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -231,7 +241,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<EvaluationRule> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedEvaluationRule)page).Value;
+                return PagedEvaluationRule.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -255,6 +265,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetAllAsyncCollectionResultOfT : AsyncCollectionResult<EvaluationRule>
         {
             private readonly EvaluationRules _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _actionType;
             private readonly string _agentName;
             private readonly bool? _enabled;
@@ -266,9 +277,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="agentName"> Filter by the agent name. </param>
             /// <param name="enabled"> Filter by the enabled status. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResultOfT(EvaluationRules client, string actionType, string agentName, bool? enabled, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllAsyncCollectionResultOfT(EvaluationRules client, string actionType, string agentName, bool? enabled, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _actionType = actionType;
                 _agentName = agentName;
                 _enabled = enabled;
@@ -286,7 +299,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedEvaluationRule)result).NextLink;
+                    nextPageUri = PagedEvaluationRule.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -300,7 +313,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedEvaluationRule)page).NextLink;
+                Uri nextPage = PagedEvaluationRule.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -316,7 +329,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<EvaluationRule> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (EvaluationRule item in ((PagedEvaluationRule)page).Value)
+                foreach (EvaluationRule item in PagedEvaluationRule.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

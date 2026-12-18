@@ -161,7 +161,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ExportedUtteranceEntityLabel> array = new List<ExportedUtteranceEntityLabel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedUtteranceEntityLabel.DeserializeExportedUtteranceEntityLabel(item, options));
+                        ExportedUtteranceEntityLabel exportedUtteranceEntityLabel = options.ShouldReadThroughProxy<ExportedUtteranceEntityLabel>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedUtteranceEntityLabel>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ExportedUtteranceEntityLabel.DeserializeExportedUtteranceEntityLabel(item, options);
+                        array.Add(exportedUtteranceEntityLabel);
                     }
                     entities = array;
                     continue;

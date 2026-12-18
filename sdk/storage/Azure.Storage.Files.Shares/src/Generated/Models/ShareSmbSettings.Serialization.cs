@@ -131,12 +131,12 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Multichannel")
                 {
-                    multichannel = SmbMultichannel.DeserializeSmbMultichannel(child, options);
+                    multichannel = options.ShouldReadThroughProxy<SmbMultichannel>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<SmbMultichannel>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : SmbMultichannel.DeserializeSmbMultichannel(child, options);
                     continue;
                 }
                 if (localName == "EncryptionInTransit")
                 {
-                    encryptionInTransit = ShareSmbSettingsEncryptionInTransit.DeserializeShareSmbSettingsEncryptionInTransit(child, options);
+                    encryptionInTransit = options.ShouldReadThroughProxy<ShareSmbSettingsEncryptionInTransit>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareSmbSettingsEncryptionInTransit>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareSmbSettingsEncryptionInTransit.DeserializeShareSmbSettingsEncryptionInTransit(child, options);
                     continue;
                 }
             }

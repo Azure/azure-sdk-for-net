@@ -156,7 +156,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    specification = ApiCenterApiSpecification.DeserializeApiCenterApiSpecification(prop.Value, options);
+                    specification = options.ShouldReadThroughProxy<ApiCenterApiSpecification>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ApiCenterApiSpecification>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ApiCenterApiSpecification.DeserializeApiCenterApiSpecification(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

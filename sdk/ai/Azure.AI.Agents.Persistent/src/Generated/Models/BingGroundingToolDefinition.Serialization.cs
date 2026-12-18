@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("bing_grounding"u8))
                 {
-                    bingGrounding = BingGroundingSearchToolParameters.DeserializeBingGroundingSearchToolParameters(prop.Value, options);
+                    bingGrounding = options.ShouldReadThroughProxy<BingGroundingSearchToolParameters>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<BingGroundingSearchToolParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : BingGroundingSearchToolParameters.DeserializeBingGroundingSearchToolParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

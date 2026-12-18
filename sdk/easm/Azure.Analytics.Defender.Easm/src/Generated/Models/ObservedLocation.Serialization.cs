@@ -167,7 +167,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    value = ObservedLocationDetails.DeserializeObservedLocationDetails(prop.Value, options);
+                    value = options.ShouldReadThroughProxy<ObservedLocationDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedLocationDetails>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedLocationDetails.DeserializeObservedLocationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sources"u8))
@@ -179,7 +179,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<SourceDetails> array = new List<SourceDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        SourceDetails sourceDetails = options.ShouldReadThroughProxy<SourceDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<SourceDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : SourceDetails.DeserializeSourceDetails(item, options);
+                        array.Add(sourceDetails);
                     }
                     sources = array;
                     continue;

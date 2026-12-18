@@ -68,6 +68,18 @@ namespace Azure.AI.DocumentIntelligence
             return DeserializeDocumentModelDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DocumentModelDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DocumentModelDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DocumentModelDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<DocumentModelDetails>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDocumentModelDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DocumentModelDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -314,7 +326,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobSource = BlobContentSource.DeserializeBlobContentSource(prop.Value, options);
+                    blobSource = options.ShouldReadThroughProxy<BlobContentSource>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BlobContentSource>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BlobContentSource.DeserializeBlobContentSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("azureBlobFileListSource"u8))
@@ -323,7 +335,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobFileListSource = BlobFileListContentSource.DeserializeBlobFileListContentSource(prop.Value, options);
+                    blobFileListSource = options.ShouldReadThroughProxy<BlobFileListContentSource>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BlobFileListContentSource>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BlobFileListContentSource.DeserializeBlobFileListContentSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("classifierId"u8))
@@ -349,7 +361,8 @@ namespace Azure.AI.DocumentIntelligence
                     Dictionary<string, DocumentTypeDetails> dictionary = new Dictionary<string, DocumentTypeDetails>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DocumentTypeDetails.DeserializeDocumentTypeDetails(prop0.Value, options));
+                        DocumentTypeDetails documentTypeDetails = options.ShouldReadThroughProxy<DocumentTypeDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentTypeDetails>(prop0.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentTypeDetails.DeserializeDocumentTypeDetails(prop0.Value, options);
+                        dictionary.Add(prop0.Name, documentTypeDetails);
                     }
                     documentTypes = dictionary;
                     continue;
@@ -363,7 +376,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentIntelligenceWarning> array = new List<DocumentIntelligenceWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentIntelligenceWarning.DeserializeDocumentIntelligenceWarning(item, options));
+                        DocumentIntelligenceWarning documentIntelligenceWarning = options.ShouldReadThroughProxy<DocumentIntelligenceWarning>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentIntelligenceWarning>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentIntelligenceWarning.DeserializeDocumentIntelligenceWarning(item, options);
+                        array.Add(documentIntelligenceWarning);
                     }
                     warnings = array;
                     continue;
@@ -403,10 +417,16 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Converts a response to a DocumentModelDetails using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static DocumentModelDetails FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DocumentModelDetails FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDocumentModelDetails(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<DocumentModelDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<DocumentModelDetails>(element.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            return DeserializeDocumentModelDetails(element, options);
         }
     }
 }

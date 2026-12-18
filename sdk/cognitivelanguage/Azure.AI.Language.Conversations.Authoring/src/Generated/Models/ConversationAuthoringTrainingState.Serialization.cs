@@ -69,6 +69,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializeConversationAuthoringTrainingState(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConversationAuthoringTrainingState"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ConversationAuthoringTrainingState FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ConversationAuthoringTrainingState>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<ConversationAuthoringTrainingState>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeConversationAuthoringTrainingState(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ConversationAuthoringTrainingState>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -261,7 +273,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("result"u8))
                 {
-                    result = ConversationAuthoringTrainingJobResult.DeserializeConversationAuthoringTrainingJobResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<ConversationAuthoringTrainingJobResult>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringTrainingJobResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringTrainingJobResult.DeserializeConversationAuthoringTrainingJobResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

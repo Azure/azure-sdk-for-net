@@ -66,6 +66,19 @@ namespace Azure.AI.Projects
             return DeserializePagedAIProjectDeployment(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedAIProjectDeployment"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedAIProjectDeployment FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<PagedAIProjectDeployment>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedAIProjectDeployment>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedAIProjectDeployment(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedAIProjectDeployment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -149,7 +162,8 @@ namespace Azure.AI.Projects
                     List<AIProjectDeployment> array = new List<AIProjectDeployment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AIProjectDeployment.DeserializeAIProjectDeployment(item, options));
+                        AIProjectDeployment aiProjectDeployment = options.ShouldReadThroughProxy<AIProjectDeployment>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AIProjectDeployment>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AIProjectDeployment.DeserializeAIProjectDeployment(item, options);
+                        array.Add(aiProjectDeployment);
                     }
                     value = array;
                     continue;

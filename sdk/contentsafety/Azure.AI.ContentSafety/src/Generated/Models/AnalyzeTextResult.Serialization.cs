@@ -68,6 +68,18 @@ namespace Azure.AI.ContentSafety
             return DeserializeAnalyzeTextResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnalyzeTextResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeTextResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnalyzeTextResult>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeTextResult>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnalyzeTextResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeTextResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -159,7 +171,8 @@ namespace Azure.AI.ContentSafety
                     List<TextBlocklistMatch> array = new List<TextBlocklistMatch>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextBlocklistMatch.DeserializeTextBlocklistMatch(item, options));
+                        TextBlocklistMatch textBlocklistMatch = options.ShouldReadThroughProxy<TextBlocklistMatch>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<TextBlocklistMatch>(item.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : TextBlocklistMatch.DeserializeTextBlocklistMatch(item, options);
+                        array.Add(textBlocklistMatch);
                     }
                     blocklistsMatch = array;
                     continue;
@@ -169,7 +182,8 @@ namespace Azure.AI.ContentSafety
                     List<TextCategoriesAnalysis> array = new List<TextCategoriesAnalysis>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextCategoriesAnalysis.DeserializeTextCategoriesAnalysis(item, options));
+                        TextCategoriesAnalysis textCategoriesAnalysis = options.ShouldReadThroughProxy<TextCategoriesAnalysis>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<TextCategoriesAnalysis>(item.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : TextCategoriesAnalysis.DeserializeTextCategoriesAnalysis(item, options);
+                        array.Add(textCategoriesAnalysis);
                     }
                     categoriesAnalysis = array;
                     continue;

@@ -167,7 +167,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    cvss3Summary = Cvss3Summary.DeserializeCvss3Summary(prop.Value, options);
+                    cvss3Summary = options.ShouldReadThroughProxy<Cvss3Summary>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<Cvss3Summary>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : Cvss3Summary.DeserializeCvss3Summary(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -69,6 +69,18 @@ namespace Azure.Security.ConfidentialLedger.Models
             return DeserializeUserDefinedFunctionExecution(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UserDefinedFunctionExecution"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UserDefinedFunctionExecution FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UserDefinedFunctionExecution>(AzureSecurityConfidentialLedgerContext.Default))
+            {
+                return ModelReaderWriter.Read<UserDefinedFunctionExecution>(response.Content, options, AzureSecurityConfidentialLedgerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUserDefinedFunctionExecution(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UserDefinedFunctionExecution>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -153,7 +165,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    error = UserDefinedFunctionExecutionError.DeserializeUserDefinedFunctionExecutionError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<UserDefinedFunctionExecutionError>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<UserDefinedFunctionExecutionError>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : UserDefinedFunctionExecutionError.DeserializeUserDefinedFunctionExecutionError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("result"u8))
@@ -162,7 +174,7 @@ namespace Azure.Security.ConfidentialLedger.Models
                     {
                         continue;
                     }
-                    result = UserDefinedFunctionExecutionResult.DeserializeUserDefinedFunctionExecutionResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<UserDefinedFunctionExecutionResult>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<UserDefinedFunctionExecutionResult>(prop.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : UserDefinedFunctionExecutionResult.DeserializeUserDefinedFunctionExecutionResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))

@@ -217,7 +217,7 @@ namespace Azure.Compute.Batch
             {
                 if (prop.NameEquals("imageReference"u8))
                 {
-                    imageReference = BatchVmImageReference.DeserializeBatchVmImageReference(prop.Value, options);
+                    imageReference = options.ShouldReadThroughProxy<BatchVmImageReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchVmImageReference>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchVmImageReference.DeserializeBatchVmImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("nodeAgentSKUId"u8))
@@ -231,7 +231,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    windowsConfiguration = WindowsConfiguration.DeserializeWindowsConfiguration(prop.Value, options);
+                    windowsConfiguration = options.ShouldReadThroughProxy<WindowsConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<WindowsConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : WindowsConfiguration.DeserializeWindowsConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dataDisks"u8))
@@ -243,7 +243,8 @@ namespace Azure.Compute.Batch
                     List<DataDisk> array = new List<DataDisk>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DataDisk.DeserializeDataDisk(item, options));
+                        DataDisk dataDisk = options.ShouldReadThroughProxy<DataDisk>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<DataDisk>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : DataDisk.DeserializeDataDisk(item, options);
+                        array.Add(dataDisk);
                     }
                     dataDisks = array;
                     continue;
@@ -259,7 +260,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    containerConfiguration = BatchContainerConfiguration.DeserializeBatchContainerConfiguration(prop.Value, options);
+                    containerConfiguration = options.ShouldReadThroughProxy<BatchContainerConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchContainerConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchContainerConfiguration.DeserializeBatchContainerConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("diskEncryptionConfiguration"u8))
@@ -268,7 +269,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    diskEncryptionConfiguration = DiskEncryptionConfiguration.DeserializeDiskEncryptionConfiguration(prop.Value, options);
+                    diskEncryptionConfiguration = options.ShouldReadThroughProxy<DiskEncryptionConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<DiskEncryptionConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : DiskEncryptionConfiguration.DeserializeDiskEncryptionConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("nodePlacementConfiguration"u8))
@@ -277,7 +278,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    nodePlacementConfiguration = BatchNodePlacementConfiguration.DeserializeBatchNodePlacementConfiguration(prop.Value, options);
+                    nodePlacementConfiguration = options.ShouldReadThroughProxy<BatchNodePlacementConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchNodePlacementConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchNodePlacementConfiguration.DeserializeBatchNodePlacementConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("extensions"u8))
@@ -289,7 +290,8 @@ namespace Azure.Compute.Batch
                     List<VMExtension> array = new List<VMExtension>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VMExtension.DeserializeVMExtension(item, options));
+                        VMExtension vmExtension = options.ShouldReadThroughProxy<VMExtension>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<VMExtension>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : VMExtension.DeserializeVMExtension(item, options);
+                        array.Add(vmExtension);
                     }
                     extensions = array;
                     continue;
@@ -300,7 +302,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    osDisk = BatchOsDisk.DeserializeBatchOsDisk(prop.Value, options);
+                    osDisk = options.ShouldReadThroughProxy<BatchOsDisk>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchOsDisk>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchOsDisk.DeserializeBatchOsDisk(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("securityProfile"u8))
@@ -309,7 +311,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    securityProfile = SecurityProfile.DeserializeSecurityProfile(prop.Value, options);
+                    securityProfile = options.ShouldReadThroughProxy<SecurityProfile>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<SecurityProfile>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : SecurityProfile.DeserializeSecurityProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("serviceArtifactReference"u8))
@@ -318,7 +320,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    serviceArtifactReference = ServiceArtifactReference.DeserializeServiceArtifactReference(prop.Value, options);
+                    serviceArtifactReference = options.ShouldReadThroughProxy<ServiceArtifactReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ServiceArtifactReference>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ServiceArtifactReference.DeserializeServiceArtifactReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("hardwareProfile"u8))
@@ -327,7 +329,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    hardwareProfile = HardwareProfile.DeserializeHardwareProfile(prop.Value, options);
+                    hardwareProfile = options.ShouldReadThroughProxy<HardwareProfile>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<HardwareProfile>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : HardwareProfile.DeserializeHardwareProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("placement"u8))
@@ -336,7 +338,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    placement = ZonePlacement.DeserializeZonePlacement(prop.Value, options);
+                    placement = options.ShouldReadThroughProxy<ZonePlacement>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ZonePlacement>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ZonePlacement.DeserializeZonePlacement(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resiliencyPolicy"u8))
@@ -345,7 +347,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    resiliencyPolicy = ResiliencyPolicy.DeserializeResiliencyPolicy(prop.Value, options);
+                    resiliencyPolicy = options.ShouldReadThroughProxy<ResiliencyPolicy>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ResiliencyPolicy>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ResiliencyPolicy.DeserializeResiliencyPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

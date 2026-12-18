@@ -129,7 +129,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    actionContent = CustomConversationSummarizationActionContent.DeserializeCustomConversationSummarizationActionContent(prop.Value, options);
+                    actionContent = options.ShouldReadThroughProxy<CustomConversationSummarizationActionContent>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<CustomConversationSummarizationActionContent>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : CustomConversationSummarizationActionContent.DeserializeCustomConversationSummarizationActionContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

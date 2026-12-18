@@ -64,6 +64,18 @@ namespace Azure.Monitor.Query.Logs.Models
             return DeserializeBatchResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchResult>(AzureMonitorQueryLogsContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchResult>(response.Content, options, AzureMonitorQueryLogsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -147,7 +159,8 @@ namespace Azure.Monitor.Query.Logs.Models
                     List<BatchQueryResult> array = new List<BatchQueryResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchQueryResult.DeserializeBatchQueryResult(item, options));
+                        BatchQueryResult batchQueryResult = options.ShouldReadThroughProxy<BatchQueryResult>(AzureMonitorQueryLogsContext.Default) ? ModelReaderWriter.Read<BatchQueryResult>(item.GetUtf8Bytes(), options, AzureMonitorQueryLogsContext.Default) : BatchQueryResult.DeserializeBatchQueryResult(item, options);
+                        array.Add(batchQueryResult);
                     }
                     responses = array;
                     continue;

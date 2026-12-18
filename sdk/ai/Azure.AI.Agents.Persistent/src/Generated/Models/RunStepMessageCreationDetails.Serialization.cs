@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("message_creation"u8))
                 {
-                    messageCreation = RunStepMessageCreationReference.DeserializeRunStepMessageCreationReference(prop.Value, options);
+                    messageCreation = options.ShouldReadThroughProxy<RunStepMessageCreationReference>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepMessageCreationReference>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepMessageCreationReference.DeserializeRunStepMessageCreationReference(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

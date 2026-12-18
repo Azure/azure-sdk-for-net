@@ -68,6 +68,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializePagedLoadTest(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedLoadTest"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedLoadTest FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedLoadTest>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedLoadTest>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedLoadTest(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedLoadTest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Developer.LoadTesting
                     List<LoadTest> array = new List<LoadTest>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LoadTest.DeserializeLoadTest(item, options));
+                        LoadTest loadTest = options.ShouldReadThroughProxy<LoadTest>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<LoadTest>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTest.DeserializeLoadTest(item, options);
+                        array.Add(loadTest);
                     }
                     value = array;
                     continue;

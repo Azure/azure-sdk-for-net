@@ -174,7 +174,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    appServicePlanEventTypeDetail = AppServicePlanEventTypeDetail.DeserializeAppServicePlanEventTypeDetail(prop.Value, options);
+                    appServicePlanEventTypeDetail = options.ShouldReadThroughProxy<AppServicePlanEventTypeDetail>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AppServicePlanEventTypeDetail>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AppServicePlanEventTypeDetail.DeserializeAppServicePlanEventTypeDetail(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))
@@ -183,7 +183,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    sku = WebAppServicePlanUpdatedEventDataSku.DeserializeWebAppServicePlanUpdatedEventDataSku(prop.Value, options);
+                    sku = options.ShouldReadThroughProxy<WebAppServicePlanUpdatedEventDataSku>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<WebAppServicePlanUpdatedEventDataSku>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : WebAppServicePlanUpdatedEventDataSku.DeserializeWebAppServicePlanUpdatedEventDataSku(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("name"u8))

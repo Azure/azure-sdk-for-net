@@ -155,7 +155,7 @@ namespace Azure.AI.Translation.Document
                     {
                         continue;
                     }
-                    filter = DocumentFilter.DeserializeDocumentFilter(prop.Value, options);
+                    filter = options.ShouldReadThroughProxy<DocumentFilter>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<DocumentFilter>(prop.Value.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : DocumentFilter.DeserializeDocumentFilter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("language"u8))

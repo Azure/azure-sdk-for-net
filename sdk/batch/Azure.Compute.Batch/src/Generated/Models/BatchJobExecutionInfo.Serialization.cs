@@ -175,7 +175,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    schedulingError = BatchJobSchedulingError.DeserializeBatchJobSchedulingError(prop.Value, options);
+                    schedulingError = options.ShouldReadThroughProxy<BatchJobSchedulingError>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobSchedulingError>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobSchedulingError.DeserializeBatchJobSchedulingError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("terminateReason"u8))

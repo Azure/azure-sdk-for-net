@@ -129,7 +129,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("code_interpreter"u8))
                 {
-                    internalDetails = InternalCodeInterpreterToolCallDetails.DeserializeInternalCodeInterpreterToolCallDetails(prop.Value, options);
+                    internalDetails = options.ShouldReadThroughProxy<InternalCodeInterpreterToolCallDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<InternalCodeInterpreterToolCallDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : InternalCodeInterpreterToolCallDetails.DeserializeInternalCodeInterpreterToolCallDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -217,7 +217,8 @@ namespace Azure.AI.Language.Conversations.Models
                     Dictionary<string, AnalysisConfig> dictionary = new Dictionary<string, AnalysisConfig>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AnalysisConfig.DeserializeAnalysisConfig(prop0.Value, options));
+                        AnalysisConfig analysisConfig = options.ShouldReadThroughProxy<AnalysisConfig>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<AnalysisConfig>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : AnalysisConfig.DeserializeAnalysisConfig(prop0.Value, options);
+                        dictionary.Add(prop0.Name, analysisConfig);
                     }
                     targetProjectParameters = dictionary;
                     continue;

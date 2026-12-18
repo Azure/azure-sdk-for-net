@@ -278,7 +278,8 @@ namespace Azure.Search.Documents.Models
                     List<QueryCaptionResult> array = new List<QueryCaptionResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QueryCaptionResult.DeserializeQueryCaptionResult(item, options));
+                        QueryCaptionResult queryCaptionResult = options.ShouldReadThroughProxy<QueryCaptionResult>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryCaptionResult>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryCaptionResult.DeserializeQueryCaptionResult(item, options);
+                        array.Add(queryCaptionResult);
                     }
                     captions = array;
                     continue;
@@ -291,7 +292,7 @@ namespace Azure.Search.Documents.Models
                         documentDebugInfo = null;
                         continue;
                     }
-                    documentDebugInfo = DocumentDebugInfo.DeserializeDocumentDebugInfo(prop.Value, options);
+                    documentDebugInfo = options.ShouldReadThroughProxy<DocumentDebugInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<DocumentDebugInfo>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : DocumentDebugInfo.DeserializeDocumentDebugInfo(prop.Value, options);
                     continue;
                 }
                 additionalProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());

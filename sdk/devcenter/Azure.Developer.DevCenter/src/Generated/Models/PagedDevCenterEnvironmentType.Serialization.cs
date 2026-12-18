@@ -69,6 +69,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializePagedDevCenterEnvironmentType(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevCenterEnvironmentType"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDevCenterEnvironmentType FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDevCenterEnvironmentType>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDevCenterEnvironmentType>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDevCenterEnvironmentType(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDevCenterEnvironmentType>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Developer.DevCenter.Models
                     List<DevCenterEnvironmentType> array = new List<DevCenterEnvironmentType>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterEnvironmentType.DeserializeDevCenterEnvironmentType(item, options));
+                        DevCenterEnvironmentType devCenterEnvironmentType = options.ShouldReadThroughProxy<DevCenterEnvironmentType>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevCenterEnvironmentType>(item.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevCenterEnvironmentType.DeserializeDevCenterEnvironmentType(item, options);
+                        array.Add(devCenterEnvironmentType);
                     }
                     value = array;
                     continue;

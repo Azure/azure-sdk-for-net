@@ -63,6 +63,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeLoadTest(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LoadTest"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static LoadTest FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<LoadTest>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<LoadTest>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeLoadTest(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<LoadTest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -315,7 +327,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    passFailCriteria = PassFailCriteria.DeserializePassFailCriteria(prop.Value, options);
+                    passFailCriteria = options.ShouldReadThroughProxy<PassFailCriteria>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<PassFailCriteria>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : PassFailCriteria.DeserializePassFailCriteria(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("autoStopCriteria"u8))
@@ -324,7 +336,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    autoStopCriteria = AutoStopCriteria.DeserializeAutoStopCriteria(prop.Value, options);
+                    autoStopCriteria = options.ShouldReadThroughProxy<AutoStopCriteria>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<AutoStopCriteria>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : AutoStopCriteria.DeserializeAutoStopCriteria(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("secrets"u8))
@@ -336,7 +348,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, TestSecret> dictionary = new Dictionary<string, TestSecret>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, TestSecret.DeserializeTestSecret(prop0.Value, options));
+                        TestSecret testSecret = options.ShouldReadThroughProxy<TestSecret>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestSecret>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestSecret.DeserializeTestSecret(prop0.Value, options);
+                        dictionary.Add(prop0.Name, testSecret);
                     }
                     secrets = dictionary;
                     continue;
@@ -347,7 +360,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    certificate = TestCertificate.DeserializeTestCertificate(prop.Value, options);
+                    certificate = options.ShouldReadThroughProxy<TestCertificate>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestCertificate>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestCertificate.DeserializeTestCertificate(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("environmentVariables"u8))
@@ -377,7 +390,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    loadTestConfiguration = LoadTestConfiguration.DeserializeLoadTestConfiguration(prop.Value, options);
+                    loadTestConfiguration = options.ShouldReadThroughProxy<LoadTestConfiguration>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<LoadTestConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTestConfiguration.DeserializeLoadTestConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("baselineTestRunId"u8))
@@ -391,7 +404,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    inputArtifacts = TestInputArtifacts.DeserializeTestInputArtifacts(prop.Value, options);
+                    inputArtifacts = options.ShouldReadThroughProxy<TestInputArtifacts>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestInputArtifacts>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestInputArtifacts.DeserializeTestInputArtifacts(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("testId"u8))
@@ -501,7 +514,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    preferences = TestPreferences.DeserializeTestPreferences(prop.Value, options);
+                    preferences = options.ShouldReadThroughProxy<TestPreferences>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestPreferences>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestPreferences.DeserializeTestPreferences(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdDateTime"u8))

@@ -131,7 +131,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    subscores = QueryResultDocumentSubscores.DeserializeQueryResultDocumentSubscores(prop.Value, options);
+                    subscores = options.ShouldReadThroughProxy<QueryResultDocumentSubscores>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryResultDocumentSubscores>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryResultDocumentSubscores.DeserializeQueryResultDocumentSubscores(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

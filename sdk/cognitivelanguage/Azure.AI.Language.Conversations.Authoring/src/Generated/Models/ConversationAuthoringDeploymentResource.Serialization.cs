@@ -151,7 +151,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    assignedAoaiResource = AnalyzeConversationAuthoringDataGenerationConnectionInfo.DeserializeAnalyzeConversationAuthoringDataGenerationConnectionInfo(prop.Value, options);
+                    assignedAoaiResource = options.ShouldReadThroughProxy<AnalyzeConversationAuthoringDataGenerationConnectionInfo>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationAuthoringDataGenerationConnectionInfo>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : AnalyzeConversationAuthoringDataGenerationConnectionInfo.DeserializeAnalyzeConversationAuthoringDataGenerationConnectionInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

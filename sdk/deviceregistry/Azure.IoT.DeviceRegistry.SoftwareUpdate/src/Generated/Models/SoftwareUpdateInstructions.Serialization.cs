@@ -136,7 +136,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     List<SoftwareUpdateStep> array = new List<SoftwareUpdateStep>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SoftwareUpdateStep.DeserializeSoftwareUpdateStep(item, options));
+                        SoftwareUpdateStep softwareUpdateStep = options.ShouldReadThroughProxy<SoftwareUpdateStep>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<SoftwareUpdateStep>(item.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : SoftwareUpdateStep.DeserializeSoftwareUpdateStep(item, options);
+                        array.Add(softwareUpdateStep);
                     }
                     steps = array;
                     continue;

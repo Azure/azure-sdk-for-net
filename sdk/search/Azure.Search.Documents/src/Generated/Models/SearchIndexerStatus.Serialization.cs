@@ -64,6 +64,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeSearchIndexerStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SearchIndexerStatus"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SearchIndexerStatus FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SearchIndexerStatus>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SearchIndexerStatus>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSearchIndexerStatus(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SearchIndexerStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -190,7 +202,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    runtime = IndexerRuntime.DeserializeIndexerRuntime(prop.Value, options);
+                    runtime = options.ShouldReadThroughProxy<IndexerRuntime>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexerRuntime>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexerRuntime.DeserializeIndexerRuntime(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("lastResult"u8))
@@ -199,7 +211,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    lastResult = IndexerExecutionResult.DeserializeIndexerExecutionResult(prop.Value, options);
+                    lastResult = options.ShouldReadThroughProxy<IndexerExecutionResult>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexerExecutionResult>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexerExecutionResult.DeserializeIndexerExecutionResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("executionHistory"u8))
@@ -207,14 +219,15 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<IndexerExecutionResult> array = new List<IndexerExecutionResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IndexerExecutionResult.DeserializeIndexerExecutionResult(item, options));
+                        IndexerExecutionResult indexerExecutionResult = options.ShouldReadThroughProxy<IndexerExecutionResult>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexerExecutionResult>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexerExecutionResult.DeserializeIndexerExecutionResult(item, options);
+                        array.Add(indexerExecutionResult);
                     }
                     executionHistory = array;
                     continue;
                 }
                 if (prop.NameEquals("limits"u8))
                 {
-                    limits = SearchIndexerLimits.DeserializeSearchIndexerLimits(prop.Value, options);
+                    limits = options.ShouldReadThroughProxy<SearchIndexerLimits>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerLimits>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerLimits.DeserializeSearchIndexerLimits(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("currentState"u8))
@@ -223,7 +236,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    currentState = IndexerState.DeserializeIndexerState(prop.Value, options);
+                    currentState = options.ShouldReadThroughProxy<IndexerState>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<IndexerState>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : IndexerState.DeserializeIndexerState(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

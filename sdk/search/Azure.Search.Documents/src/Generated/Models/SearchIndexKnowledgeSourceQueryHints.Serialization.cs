@@ -150,7 +150,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexKnowledgeSourceFilterHint> array = new List<SearchIndexKnowledgeSourceFilterHint>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexKnowledgeSourceFilterHint.DeserializeSearchIndexKnowledgeSourceFilterHint(item, options));
+                        SearchIndexKnowledgeSourceFilterHint searchIndexKnowledgeSourceFilterHint = options.ShouldReadThroughProxy<SearchIndexKnowledgeSourceFilterHint>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexKnowledgeSourceFilterHint>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexKnowledgeSourceFilterHint.DeserializeSearchIndexKnowledgeSourceFilterHint(item, options);
+                        array.Add(searchIndexKnowledgeSourceFilterHint);
                     }
                     filters = array;
                     continue;
@@ -164,7 +165,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexKnowledgeSourceBoost> array = new List<SearchIndexKnowledgeSourceBoost>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexKnowledgeSourceBoost.DeserializeSearchIndexKnowledgeSourceBoost(item, options));
+                        SearchIndexKnowledgeSourceBoost searchIndexKnowledgeSourceBoost = options.ShouldReadThroughProxy<SearchIndexKnowledgeSourceBoost>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexKnowledgeSourceBoost>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexKnowledgeSourceBoost.DeserializeSearchIndexKnowledgeSourceBoost(item, options);
+                        array.Add(searchIndexKnowledgeSourceBoost);
                     }
                     boosts = array;
                     continue;

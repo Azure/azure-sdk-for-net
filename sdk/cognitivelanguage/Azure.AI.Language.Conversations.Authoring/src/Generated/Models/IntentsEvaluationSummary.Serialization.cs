@@ -164,7 +164,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     Dictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow> dictionary = new Dictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AnalyzeConversationAuthoringConfusionMatrixRow.DeserializeAnalyzeConversationAuthoringConfusionMatrixRow(prop0.Value, options));
+                        AnalyzeConversationAuthoringConfusionMatrixRow analyzeConversationAuthoringConfusionMatrixRow = options.ShouldReadThroughProxy<AnalyzeConversationAuthoringConfusionMatrixRow>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationAuthoringConfusionMatrixRow>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : AnalyzeConversationAuthoringConfusionMatrixRow.DeserializeAnalyzeConversationAuthoringConfusionMatrixRow(prop0.Value, options);
+                        dictionary.Add(prop0.Name, analyzeConversationAuthoringConfusionMatrixRow);
                     }
                     confusionMatrix = dictionary;
                     continue;
@@ -174,7 +175,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     Dictionary<string, IntentEvaluationSummary> dictionary = new Dictionary<string, IntentEvaluationSummary>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, IntentEvaluationSummary.DeserializeIntentEvaluationSummary(prop0.Value, options));
+                        IntentEvaluationSummary intentEvaluationSummary = options.ShouldReadThroughProxy<IntentEvaluationSummary>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<IntentEvaluationSummary>(prop0.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : IntentEvaluationSummary.DeserializeIntentEvaluationSummary(prop0.Value, options);
+                        dictionary.Add(prop0.Name, intentEvaluationSummary);
                     }
                     intents = dictionary;
                     continue;

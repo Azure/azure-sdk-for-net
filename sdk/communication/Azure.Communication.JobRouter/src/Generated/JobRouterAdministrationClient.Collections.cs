@@ -23,6 +23,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetDistributionPoliciesCollectionResult : Pageable<BinaryData>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -32,9 +33,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDistributionPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDistributionPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -93,6 +96,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetDistributionPoliciesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -102,9 +106,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDistributionPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDistributionPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -180,6 +186,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetDistributionPoliciesCollectionResultOfT : Pageable<DistributionPolicy>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -189,9 +196,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDistributionPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDistributionPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -211,7 +220,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedDistributionPolicy result = (PagedDistributionPolicy)response;
+                    PagedDistributionPolicy result = PagedDistributionPolicy.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DistributionPolicy>.FromValues((IReadOnlyList<DistributionPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -245,6 +254,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetDistributionPoliciesAsyncCollectionResultOfT : AsyncPageable<DistributionPolicy>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -254,9 +264,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDistributionPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDistributionPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -284,7 +296,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedDistributionPolicy result = (PagedDistributionPolicy)response;
+                    PagedDistributionPolicy result = PagedDistributionPolicy.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DistributionPolicy>.FromValues((IReadOnlyList<DistributionPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -327,6 +339,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetClassificationPoliciesCollectionResult : Pageable<BinaryData>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -336,9 +349,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassificationPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetClassificationPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -397,6 +412,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetClassificationPoliciesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -406,9 +422,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassificationPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetClassificationPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -484,6 +502,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetClassificationPoliciesCollectionResultOfT : Pageable<ClassificationPolicy>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -493,9 +512,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassificationPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetClassificationPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -515,7 +536,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedClassificationPolicy result = (PagedClassificationPolicy)response;
+                    PagedClassificationPolicy result = PagedClassificationPolicy.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ClassificationPolicy>.FromValues((IReadOnlyList<ClassificationPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -549,6 +570,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetClassificationPoliciesAsyncCollectionResultOfT : AsyncPageable<ClassificationPolicy>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -558,9 +580,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassificationPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetClassificationPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -588,7 +612,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedClassificationPolicy result = (PagedClassificationPolicy)response;
+                    PagedClassificationPolicy result = PagedClassificationPolicy.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ClassificationPolicy>.FromValues((IReadOnlyList<ClassificationPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -631,6 +655,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetExceptionPoliciesCollectionResult : Pageable<BinaryData>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -640,9 +665,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExceptionPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetExceptionPoliciesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -701,6 +728,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetExceptionPoliciesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -710,9 +738,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExceptionPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetExceptionPoliciesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -788,6 +818,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetExceptionPoliciesCollectionResultOfT : Pageable<ExceptionPolicy>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -797,9 +828,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExceptionPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetExceptionPoliciesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -819,7 +852,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedExceptionPolicy result = (PagedExceptionPolicy)response;
+                    PagedExceptionPolicy result = PagedExceptionPolicy.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ExceptionPolicy>.FromValues((IReadOnlyList<ExceptionPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -853,6 +886,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetExceptionPoliciesAsyncCollectionResultOfT : AsyncPageable<ExceptionPolicy>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -862,9 +896,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetExceptionPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetExceptionPoliciesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -892,7 +928,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedExceptionPolicy result = (PagedExceptionPolicy)response;
+                    PagedExceptionPolicy result = PagedExceptionPolicy.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<ExceptionPolicy>.FromValues((IReadOnlyList<ExceptionPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -935,6 +971,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetQueuesCollectionResult : Pageable<BinaryData>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -944,9 +981,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQueuesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetQueuesCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1005,6 +1044,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetQueuesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1014,9 +1054,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQueuesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetQueuesAsyncCollectionResult(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1092,6 +1134,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetQueuesCollectionResultOfT : Pageable<RouterQueue>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1101,9 +1144,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQueuesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetQueuesCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1123,7 +1168,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedRouterQueue result = (PagedRouterQueue)response;
+                    PagedRouterQueue result = PagedRouterQueue.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<RouterQueue>.FromValues((IReadOnlyList<RouterQueue>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1157,6 +1202,7 @@ namespace Azure.Communication.JobRouter
         internal partial class GetQueuesAsyncCollectionResultOfT : AsyncPageable<RouterQueue>
         {
             private readonly JobRouterAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1166,9 +1212,11 @@ namespace Azure.Communication.JobRouter
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetQueuesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetQueuesAsyncCollectionResultOfT(JobRouterAdministrationClient client, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxpagesize = maxpagesize;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1196,7 +1244,7 @@ namespace Azure.Communication.JobRouter
                     {
                         yield break;
                     }
-                    PagedRouterQueue result = (PagedRouterQueue)response;
+                    PagedRouterQueue result = PagedRouterQueue.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<RouterQueue>.FromValues((IReadOnlyList<RouterQueue>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

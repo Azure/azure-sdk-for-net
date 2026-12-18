@@ -17,6 +17,7 @@ namespace Azure.AI.Projects.Memory
     public partial class AIProjectMemoryStores
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AIProjectMemoryStores for mocking. </summary>
@@ -29,12 +30,14 @@ namespace Azure.AI.Projects.Memory
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AIProjectMemoryStores(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal AIProjectMemoryStores(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -120,8 +123,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNull(definition, nameof(definition));
 
             InternalCreateMemoryStoreRequest spreadModel = new InternalCreateMemoryStoreRequest(name, description, metadata ?? new ChangeTrackingDictionary<string, string>(), definition, default);
-            ClientResult result = CreateMemoryStore(spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            ClientResult result = CreateMemoryStore(spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(MemoryStore.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a memory store resource with the provided configuration. </summary>
@@ -139,8 +142,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNull(definition, nameof(definition));
 
             InternalCreateMemoryStoreRequest spreadModel = new InternalCreateMemoryStoreRequest(name, description, metadata ?? new ChangeTrackingDictionary<string, string>(), definition, default);
-            ClientResult result = await CreateMemoryStoreAsync(spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            ClientResult result = await CreateMemoryStoreAsync(spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(MemoryStore.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -224,8 +227,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             UpdateMemoryStoreRequest spreadModel = new UpdateMemoryStoreRequest(description, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            ClientResult result = UpdateMemoryStore(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            ClientResult result = UpdateMemoryStore(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(MemoryStore.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Updates the specified memory store with the supplied configuration changes. </summary>
@@ -241,8 +244,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             UpdateMemoryStoreRequest spreadModel = new UpdateMemoryStoreRequest(description, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
-            ClientResult result = await UpdateMemoryStoreAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            ClientResult result = await UpdateMemoryStoreAsync(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(MemoryStore.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -320,7 +323,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = GetMemoryStore(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            return ClientResult.FromValue(MemoryStore.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified memory store and its current configuration. </summary>
@@ -334,7 +337,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = await GetMemoryStoreAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryStore)result, result.GetRawResponse());
+            return ClientResult.FromValue(MemoryStore.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -412,7 +415,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = DeleteMemoryStore(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DeleteMemoryStoreResponse)result, result.GetRawResponse());
+            return ClientResult.FromValue(DeleteMemoryStoreResponse.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Deletes the specified memory store. </summary>
@@ -426,7 +429,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = await DeleteMemoryStoreAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DeleteMemoryStoreResponse)result, result.GetRawResponse());
+            return ClientResult.FromValue(DeleteMemoryStoreResponse.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -640,7 +643,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(updateId, nameof(updateId));
 
             ClientResult result = GetUpdateResult(name, updateId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryUpdateResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(MemoryUpdateResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the status and result of a memory store update operation. </summary>
@@ -656,7 +659,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(updateId, nameof(updateId));
 
             ClientResult result = await GetUpdateResultAsync(name, updateId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryUpdateResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(MemoryUpdateResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -740,8 +743,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(scope, nameof(scope));
 
             DeleteScopeRequest spreadModel = new DeleteScopeRequest(scope, default);
-            ClientResult result = DeleteScope(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryStoreDeleteScopeResponse)result, result.GetRawResponse());
+            ClientResult result = DeleteScope(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(MemoryStoreDeleteScopeResponse.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Deletes all memories in the specified memory store that are associated with the provided scope. </summary>
@@ -757,8 +760,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(scope, nameof(scope));
 
             DeleteScopeRequest spreadModel = new DeleteScopeRequest(scope, default);
-            ClientResult result = await DeleteScopeAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryStoreDeleteScopeResponse)result, result.GetRawResponse());
+            ClientResult result = await DeleteScopeAsync(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(MemoryStoreDeleteScopeResponse.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -845,8 +848,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(content, nameof(content));
 
             CreateMemoryContent spreadModel = new CreateMemoryContent(scope, content, kind, default);
-            ClientResult result = CreateMemory(name, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = CreateMemory(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(MemoryItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Creates a memory item in the specified memory store. </summary>
@@ -865,8 +868,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(content, nameof(content));
 
             CreateMemoryContent spreadModel = new CreateMemoryContent(scope, content, kind, default);
-            ClientResult result = await CreateMemoryAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = await CreateMemoryAsync(name, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(MemoryItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -956,8 +959,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(content, nameof(content));
 
             UpdateMemoryContent spreadModel = new UpdateMemoryContent(content, default);
-            ClientResult result = UpdateMemory(name, memoryId, spreadModel, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = UpdateMemory(name, memoryId, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(MemoryItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Updates the specified memory item in the memory store. </summary>
@@ -975,8 +978,8 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(content, nameof(content));
 
             UpdateMemoryContent spreadModel = new UpdateMemoryContent(content, default);
-            ClientResult result = await UpdateMemoryAsync(name, memoryId, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            ClientResult result = await UpdateMemoryAsync(name, memoryId, spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(MemoryItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1060,7 +1063,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
             ClientResult result = GetMemory(name, memoryId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(MemoryItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified memory item from the memory store. </summary>
@@ -1076,7 +1079,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
             ClientResult result = await GetMemoryAsync(name, memoryId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryItem)result, result.GetRawResponse());
+            return ClientResult.FromValue(MemoryItem.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1131,7 +1134,8 @@ namespace Azure.AI.Projects.Memory
                     order,
                     after,
                     before,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -1221,7 +1225,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
             ClientResult result = DeleteMemory(name, memoryId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((MemoryDeletionResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(MemoryDeletionResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Deletes the specified memory item from the memory store. </summary>
@@ -1237,7 +1241,7 @@ namespace Azure.AI.Projects.Memory
             Argument.AssertNotNullOrEmpty(memoryId, nameof(memoryId));
 
             ClientResult result = await DeleteMemoryAsync(name, memoryId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((MemoryDeletionResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(MemoryDeletionResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
     }
 }

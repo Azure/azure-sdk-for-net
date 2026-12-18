@@ -195,7 +195,8 @@ namespace Azure.Developer.LoadTesting
                     List<NameAndDescription> array = new List<NameAndDescription>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NameAndDescription.DeserializeNameAndDescription(item, options));
+                        NameAndDescription nameAndDescription = options.ShouldReadThroughProxy<NameAndDescription>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<NameAndDescription>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : NameAndDescription.DeserializeNameAndDescription(item, options);
+                        array.Add(nameAndDescription);
                     }
                     dimensions = array;
                     continue;
@@ -263,7 +264,8 @@ namespace Azure.Developer.LoadTesting
                     List<MetricAvailability> array = new List<MetricAvailability>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetricAvailability.DeserializeMetricAvailability(item, options));
+                        MetricAvailability metricAvailability = options.ShouldReadThroughProxy<MetricAvailability>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<MetricAvailability>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : MetricAvailability.DeserializeMetricAvailability(item, options);
+                        array.Add(metricAvailability);
                     }
                     metricAvailabilities = array;
                     continue;

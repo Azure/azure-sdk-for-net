@@ -15,6 +15,7 @@ namespace Azure.AI.Projects
     public partial class DataGenerationJobs
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DataGenerationJobs for mocking. </summary>
@@ -27,12 +28,14 @@ namespace Azure.AI.Projects
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DataGenerationJobs(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal DataGenerationJobs(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -107,7 +110,7 @@ namespace Azure.AI.Projects
         internal virtual ClientResult<DataGenerationJob> GetGenerationJob(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = GetGenerationJob(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DataGenerationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(DataGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified data generation job and its current status. </summary>
@@ -118,7 +121,7 @@ namespace Azure.AI.Projects
         internal virtual async Task<ClientResult<DataGenerationJob>> GetGenerationJobAsync(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await GetGenerationJobAsync(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DataGenerationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(DataGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Submits a new data generation job for asynchronous execution. </summary>
@@ -178,8 +181,8 @@ namespace Azure.AI.Projects
         [Experimental("SCME0006")]
         internal virtual OperationResult CreateGenerationJob(bool waitUntilCompleted, DataGenerationJobInputs job, FoundryFeaturesOptInKeys? foundryFeatures = default, string operationId = default, CancellationToken cancellationToken = default)
         {
-            OperationResult result = CreateGenerationJob(waitUntilCompleted, job, foundryFeatures?.ToSerialString(), operationId, cancellationToken.ToRequestOptions());
-            return result;
+            OperationResult result = CreateGenerationJob(waitUntilCompleted, job.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), operationId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(DataGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Submits a new data generation job for asynchronous execution. </summary>
@@ -191,8 +194,8 @@ namespace Azure.AI.Projects
         [Experimental("SCME0006")]
         internal virtual async Task<OperationResult> CreateGenerationJobAsync(bool waitUntilCompleted, DataGenerationJobInputs job, FoundryFeaturesOptInKeys? foundryFeatures = default, string operationId = default, CancellationToken cancellationToken = default)
         {
-            OperationResult result = await CreateGenerationJobAsync(waitUntilCompleted, job, foundryFeatures?.ToSerialString(), operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return result;
+            OperationResult result = await CreateGenerationJobAsync(waitUntilCompleted, job.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(DataGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -261,7 +264,7 @@ namespace Azure.AI.Projects
         internal virtual ClientResult<DataGenerationJob> CancelGenerationJob(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = CancelGenerationJob(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DataGenerationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(DataGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Cancels the specified data generation job if it is still in progress. </summary>
@@ -272,7 +275,7 @@ namespace Azure.AI.Projects
         internal virtual async Task<ClientResult<DataGenerationJob>> CancelGenerationJobAsync(string jobId, FoundryFeaturesOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             ClientResult result = await CancelGenerationJobAsync(jobId, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DataGenerationJob)result, result.GetRawResponse());
+            return ClientResult.FromValue(DataGenerationJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

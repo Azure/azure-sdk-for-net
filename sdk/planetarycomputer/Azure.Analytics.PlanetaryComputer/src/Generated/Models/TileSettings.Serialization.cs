@@ -72,11 +72,30 @@ namespace Azure.Analytics.PlanetaryComputer
             return RequestContent.Create(tileSettings, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TileSettings"/> from. </param>
         public static explicit operator TileSettings(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeTileSettings(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TileSettings"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TileSettings FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TileSettings>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<TileSettings>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTileSettings(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -170,7 +189,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    defaultLocation = DefaultLocation.DeserializeDefaultLocation(prop.Value, options);
+                    defaultLocation = options.ShouldReadThroughProxy<DefaultLocation>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<DefaultLocation>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : DefaultLocation.DeserializeDefaultLocation(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

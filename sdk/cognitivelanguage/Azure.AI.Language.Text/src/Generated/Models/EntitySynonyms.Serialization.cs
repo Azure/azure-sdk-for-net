@@ -144,7 +144,8 @@ namespace Azure.AI.Language.Text
                     List<EntitySynonym> array = new List<EntitySynonym>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EntitySynonym.DeserializeEntitySynonym(item, options));
+                        EntitySynonym entitySynonym = options.ShouldReadThroughProxy<EntitySynonym>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<EntitySynonym>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : EntitySynonym.DeserializeEntitySynonym(item, options);
+                        array.Add(entitySynonym);
                     }
                     synonyms = array;
                     continue;

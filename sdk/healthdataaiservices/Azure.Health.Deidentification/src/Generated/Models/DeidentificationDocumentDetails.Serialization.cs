@@ -156,7 +156,7 @@ namespace Azure.Health.Deidentification
                 }
                 if (prop.NameEquals("input"u8))
                 {
-                    inputLocation = DeidentificationDocumentLocation.DeserializeDeidentificationDocumentLocation(prop.Value, options);
+                    inputLocation = options.ShouldReadThroughProxy<DeidentificationDocumentLocation>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<DeidentificationDocumentLocation>(prop.Value.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : DeidentificationDocumentLocation.DeserializeDeidentificationDocumentLocation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output"u8))
@@ -165,7 +165,7 @@ namespace Azure.Health.Deidentification
                     {
                         continue;
                     }
-                    outputLocation = DeidentificationDocumentLocation.DeserializeDeidentificationDocumentLocation(prop.Value, options);
+                    outputLocation = options.ShouldReadThroughProxy<DeidentificationDocumentLocation>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<DeidentificationDocumentLocation>(prop.Value.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : DeidentificationDocumentLocation.DeserializeDeidentificationDocumentLocation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))

@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("submit_tool_approval"u8))
                 {
-                    submitToolApproval = SubmitToolApprovalDetails.DeserializeSubmitToolApprovalDetails(prop.Value, options);
+                    submitToolApproval = options.ShouldReadThroughProxy<SubmitToolApprovalDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<SubmitToolApprovalDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : SubmitToolApprovalDetails.DeserializeSubmitToolApprovalDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

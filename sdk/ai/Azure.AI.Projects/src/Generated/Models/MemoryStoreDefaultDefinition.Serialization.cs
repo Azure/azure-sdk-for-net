@@ -141,7 +141,7 @@ namespace Azure.AI.Projects.Memory
                     {
                         continue;
                     }
-                    options0 = MemoryStoreDefaultOptions.DeserializeMemoryStoreDefaultOptions(prop.Value, options);
+                    options0 = options.ShouldReadThroughProxy<MemoryStoreDefaultOptions>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<MemoryStoreDefaultOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : MemoryStoreDefaultOptions.DeserializeMemoryStoreDefaultOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -136,7 +136,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 }
                 if (prop.NameEquals("dataGenerationConnectionInfo"u8))
                 {
-                    dataGenerationConnectionInfo = AnalyzeConversationAuthoringDataGenerationConnectionInfo.DeserializeAnalyzeConversationAuthoringDataGenerationConnectionInfo(prop.Value, options);
+                    dataGenerationConnectionInfo = options.ShouldReadThroughProxy<AnalyzeConversationAuthoringDataGenerationConnectionInfo>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<AnalyzeConversationAuthoringDataGenerationConnectionInfo>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : AnalyzeConversationAuthoringDataGenerationConnectionInfo.DeserializeAnalyzeConversationAuthoringDataGenerationConnectionInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

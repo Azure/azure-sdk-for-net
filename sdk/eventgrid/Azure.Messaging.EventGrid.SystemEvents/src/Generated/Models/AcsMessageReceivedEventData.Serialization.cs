@@ -197,7 +197,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    errorInternal = AcsMessageChannelEventError.DeserializeAcsMessageChannelEventError(prop.Value, options);
+                    errorInternal = options.ShouldReadThroughProxy<AcsMessageChannelEventError>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMessageChannelEventError>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMessageChannelEventError.DeserializeAcsMessageChannelEventError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("content"u8))
@@ -235,7 +235,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    mediaContent = AcsMessageMediaContent.DeserializeAcsMessageMediaContent(prop.Value, options);
+                    mediaContent = options.ShouldReadThroughProxy<AcsMessageMediaContent>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMessageMediaContent>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMessageMediaContent.DeserializeAcsMessageMediaContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("reaction"u8))
@@ -244,7 +244,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    reaction = AcsMessageReactionContent.DeserializeAcsMessageReactionContent(prop.Value, options);
+                    reaction = options.ShouldReadThroughProxy<AcsMessageReactionContent>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMessageReactionContent>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMessageReactionContent.DeserializeAcsMessageReactionContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("context"u8))
@@ -253,7 +253,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    context = AcsMessageContext.DeserializeAcsMessageContext(prop.Value, options);
+                    context = options.ShouldReadThroughProxy<AcsMessageContext>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMessageContext>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMessageContext.DeserializeAcsMessageContext(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("button"u8))
@@ -262,7 +262,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    button = AcsMessageButtonContent.DeserializeAcsMessageButtonContent(prop.Value, options);
+                    button = options.ShouldReadThroughProxy<AcsMessageButtonContent>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMessageButtonContent>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMessageButtonContent.DeserializeAcsMessageButtonContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("interactive"u8))
@@ -271,7 +271,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    interactiveContent = AcsMessageInteractiveContent.DeserializeAcsMessageInteractiveContent(prop.Value, options);
+                    interactiveContent = options.ShouldReadThroughProxy<AcsMessageInteractiveContent>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMessageInteractiveContent>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMessageInteractiveContent.DeserializeAcsMessageInteractiveContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
