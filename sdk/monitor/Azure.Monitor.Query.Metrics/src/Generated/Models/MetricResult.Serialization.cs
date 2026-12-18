@@ -174,7 +174,7 @@ namespace Azure.Monitor.Query.Metrics.Models
                 }
                 if (prop.NameEquals("name"u8))
                 {
-                    localizedName = LocalizableString.DeserializeLocalizableString(prop.Value, options);
+                    localizedName = options.ShouldReadThroughProxy<LocalizableString>(AzureMonitorQueryMetricsContext.Default) ? ModelReaderWriter.Read<LocalizableString>(prop.Value.GetUtf8Bytes(), options, AzureMonitorQueryMetricsContext.Default) : LocalizableString.DeserializeLocalizableString(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("displayDescription"u8))
@@ -202,7 +202,8 @@ namespace Azure.Monitor.Query.Metrics.Models
                     List<MetricTimeSeriesElement> array = new List<MetricTimeSeriesElement>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetricTimeSeriesElement.DeserializeMetricTimeSeriesElement(item, options));
+                        MetricTimeSeriesElement metricTimeSeriesElement = options.ShouldReadThroughProxy<MetricTimeSeriesElement>(AzureMonitorQueryMetricsContext.Default) ? ModelReaderWriter.Read<MetricTimeSeriesElement>(item.GetUtf8Bytes(), options, AzureMonitorQueryMetricsContext.Default) : MetricTimeSeriesElement.DeserializeMetricTimeSeriesElement(item, options);
+                        array.Add(metricTimeSeriesElement);
                     }
                     timeSeries = array;
                     continue;
