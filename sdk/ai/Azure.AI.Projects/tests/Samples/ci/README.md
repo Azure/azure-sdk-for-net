@@ -22,6 +22,8 @@ a sample index, documents, or an embedding deployment. It also does not
 deploy a Function App, queues, Bing, Playwright, MCP, or OpenAPI integrations.
 There are no new managed identities or Azure IAM role assignments. Workers
 read their assets from the SDK checkout and do not fetch them from another repo.
+The Foundry account disables local authentication; the pipeline and samples use
+Microsoft Entra credentials.
 
 ## Prerequisites
 

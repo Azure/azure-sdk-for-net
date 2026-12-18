@@ -125,6 +125,10 @@ foreach ($binding in @(
     if ($serviceResources.Count -ne 1) { throw 'The Standard template must create one account, one project, and one Search service.' }
     Assert-SharedIdentity -Resource $serviceResources[0].Definition -ParameterName $binding.Parameter
 }
+$accountResource = @($standardResources | Where-Object { $_.Type -ieq 'Microsoft.CognitiveServices/accounts' })
+if ($accountResource.Count -ne 1 -or $accountResource[0].Definition['properties']['disableLocalAuth'] -ne $true) {
+    throw 'The Foundry account must disable local authentication to comply with the Safe Secrets policy.'
+}
 if (@($standardResources | Where-Object { $_.Type -ieq 'Microsoft.ManagedIdentity/userAssignedIdentities' -or
         $_.Type -ieq 'Microsoft.CognitiveServices/accounts/deployments' -or
         $_.Type -ieq 'Microsoft.Insights/components' -or $_.Type -ieq 'Microsoft.OperationalInsights/workspaces' }).Count -ne 0) {
