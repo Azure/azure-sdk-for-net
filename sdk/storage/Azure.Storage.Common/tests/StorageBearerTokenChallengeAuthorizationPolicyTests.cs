@@ -106,6 +106,34 @@ namespace Azure.Storage.Tests
         }
 
         [Test]
+        public async Task DstsAuthorizationUriExtractsTenantId()
+        {
+            // Regression test for https://github.com/Azure/azure-sdk-for-net/issues/65305
+            // A dSTS authority URI is https://<host>.dsts.core.windows.net/dstsv2/<tenant-guid>,
+            // so the discovered tenant must be the second segment, not the literal "dstsv2".
+            expectedTenantId = "72f988bf-86f1-41af-91ab-2d7cd011db47";
+            bool firstRequest = true;
+            var challengeResponse = new MockResponse((int)HttpStatusCode.Unauthorized);
+            challengeResponse.AddHeader(
+                new HttpHeader(
+                    HttpHeader.Names.WwwAuthenticate,
+                    $"Bearer authorization_uri=https://usnorth-passive-dsts.dsts.core.windows.net/dstsv2/{expectedTenantId}/oauth2/authorize resource_id=https://storage.azure.com"));
+
+            var policy = new StorageBearerTokenChallengeAuthorizationPolicy(cred, scopes, true);
+            MockTransport transport = CreateMockTransport(_ =>
+            {
+                var response = firstRequest ? challengeResponse : new MockResponse(200);
+                firstRequest = false;
+                return response;
+            });
+
+            await SendGetRequest(transport, policy, uri: new Uri("https://example.com"));
+            await SendGetRequest(transport, policy, uri: new Uri("https://example.com"));
+
+            Assert.True(transport.Requests[1].Headers.TryGetValue("Authorization", out _));
+        }
+
+        [Test]
         public async Task UsesScopeFromBearerChallange()
         {
             // Arrange
