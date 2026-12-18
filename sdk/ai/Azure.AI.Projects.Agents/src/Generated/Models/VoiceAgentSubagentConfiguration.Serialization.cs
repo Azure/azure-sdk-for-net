@@ -155,18 +155,10 @@ namespace Azure.AI.Projects.Agents
             {
                 switch (discriminator.GetString())
                 {
-                    List<VoiceAgentSubagent> array = new List<VoiceAgentSubagent>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        VoiceAgentSubagent voiceAgentSubagent = options.ShouldReadThroughProxy<VoiceAgentSubagent>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSubagent>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSubagent.DeserializeVoiceAgentSubagent(item, options);
-                        array.Add(voiceAgentSubagent);
-                    }
-                    subagents = array;
-                    continue;
-                }
-                if (options.Format != "W")
-                {
-                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
+                    case "delegate":
+                        return VoiceAgentDelegateSubagentConfiguration.DeserializeVoiceAgentDelegateSubagentConfiguration(element, options);
+                    case "inline":
+                        return VoiceAgentInlineSubagentConfiguration.DeserializeVoiceAgentInlineSubagentConfiguration(element, options);
                 }
             }
             return UnknownVoiceAgentSubagentConfiguration.DeserializeUnknownVoiceAgentSubagentConfiguration(element, options);

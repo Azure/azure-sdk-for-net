@@ -268,7 +268,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    schedule = ScheduleTrigger.DeserializeScheduleTrigger(prop.Value, options);
+                    schedule = options.ShouldReadThroughProxy<ScheduleTrigger>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ScheduleTrigger>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ScheduleTrigger.DeserializeScheduleTrigger(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningStatus"u8))
@@ -286,7 +286,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    error = ProjectsError.DeserializeProjectsError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<ProjectsError>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ProjectsError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ProjectsError.DeserializeProjectsError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("enabled"u8))

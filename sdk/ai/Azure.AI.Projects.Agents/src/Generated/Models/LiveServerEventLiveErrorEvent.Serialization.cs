@@ -136,7 +136,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    error = LiveLiveError.DeserializeLiveLiveError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<LiveLiveError>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveLiveError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveLiveError.DeserializeLiveLiveError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

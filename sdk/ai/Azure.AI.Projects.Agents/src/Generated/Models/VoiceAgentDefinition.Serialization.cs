@@ -288,7 +288,8 @@ namespace Azure.AI.Projects.Agents
                     Dictionary<string, StructuredInputDefinition> dictionary = new Dictionary<string, StructuredInputDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options));
+                        StructuredInputDefinition structuredInputDefinition = options.ShouldReadThroughProxy<StructuredInputDefinition>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<StructuredInputDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options);
+                        dictionary.Add(prop0.Name, structuredInputDefinition);
                     }
                     structuredInputs = dictionary;
                     continue;
@@ -440,28 +441,13 @@ namespace Azure.AI.Projects.Agents
                     parallelToolCalls = prop.Value.GetBoolean();
                     continue;
                 }
-                if (prop.NameEquals("structured_inputs"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    Dictionary<string, StructuredInputDefinition> dictionary = new Dictionary<string, StructuredInputDefinition>();
-                    foreach (var prop0 in prop.Value.EnumerateObject())
-                    {
-                        StructuredInputDefinition structuredInputDefinition = options.ShouldReadThroughProxy<StructuredInputDefinition>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<StructuredInputDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options);
-                        dictionary.Add(prop0.Name, structuredInputDefinition);
-                    }
-                    structuredInputs = dictionary;
-                    continue;
-                }
                 if (prop.NameEquals("subagent_config"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    subagentConfig = options.ShouldReadThroughProxy<VoiceAgentSubagentConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSubagentConfiguration.DeserializeVoiceAgentSubagentConfiguration(prop.Value, options);
+                    subagentConfiguration = options.ShouldReadThroughProxy<VoiceAgentSubagentConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentSubagentConfiguration.DeserializeVoiceAgentSubagentConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("post_call"u8))

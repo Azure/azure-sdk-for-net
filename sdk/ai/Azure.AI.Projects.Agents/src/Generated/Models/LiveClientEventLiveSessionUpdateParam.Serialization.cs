@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("session"u8))
                 {
-                    session = LiveSessionUpdateParams.DeserializeLiveSessionUpdateParams(prop.Value, options);
+                    session = options.ShouldReadThroughProxy<LiveSessionUpdateParams>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveSessionUpdateParams>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveSessionUpdateParams.DeserializeLiveSessionUpdateParams(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

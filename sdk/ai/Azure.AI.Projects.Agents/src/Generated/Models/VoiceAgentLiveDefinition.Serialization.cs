@@ -151,7 +151,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    contentFilterConfiguration = ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
+                    contentFilterConfiguration = options.ShouldReadThroughProxy<ContentFilterConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ContentFilterConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sub_protocol"u8))
@@ -173,7 +173,8 @@ namespace Azure.AI.Projects.Agents
                     Dictionary<string, StructuredInputDefinition> dictionary = new Dictionary<string, StructuredInputDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options));
+                        StructuredInputDefinition structuredInputDefinition = options.ShouldReadThroughProxy<StructuredInputDefinition>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<StructuredInputDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options);
+                        dictionary.Add(prop0.Name, structuredInputDefinition);
                     }
                     structuredInputs = dictionary;
                     continue;
@@ -203,7 +204,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    greeting = VoiceAgentTemplateGreetingConfiguration.DeserializeVoiceAgentTemplateGreetingConfiguration(prop.Value, options);
+                    greeting = options.ShouldReadThroughProxy<VoiceAgentTemplateGreetingConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentTemplateGreetingConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentTemplateGreetingConfiguration.DeserializeVoiceAgentTemplateGreetingConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("audio"u8))
@@ -212,7 +213,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    audio = LiveInitialSessionAudioParam.DeserializeLiveInitialSessionAudioParam(prop.Value, options);
+                    audio = options.ShouldReadThroughProxy<LiveInitialSessionAudioParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveInitialSessionAudioParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveInitialSessionAudioParam.DeserializeLiveInitialSessionAudioParam(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("delegation"u8))
@@ -221,7 +222,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    delegation = VoiceAgentLiveDelegation.DeserializeVoiceAgentLiveDelegation(prop.Value, options);
+                    delegation = options.ShouldReadThroughProxy<VoiceAgentLiveDelegation>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentLiveDelegation>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentLiveDelegation.DeserializeVoiceAgentLiveDelegation(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

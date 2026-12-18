@@ -242,7 +242,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    error = FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<FoundryOpenAIError>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<FoundryOpenAIError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("started_at"u8))
@@ -265,7 +265,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    executionSummary = AgentOptimizationSkillExecutionSummary.DeserializeAgentOptimizationSkillExecutionSummary(prop.Value, options);
+                    executionSummary = options.ShouldReadThroughProxy<AgentOptimizationSkillExecutionSummary>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationSkillExecutionSummary>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationSkillExecutionSummary.DeserializeAgentOptimizationSkillExecutionSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resolved_context"u8))
@@ -274,7 +274,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    resolvedContext = AgentOptimizationSkillResolvedContext.DeserializeAgentOptimizationSkillResolvedContext(prop.Value, options);
+                    resolvedContext = options.ShouldReadThroughProxy<AgentOptimizationSkillResolvedContext>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationSkillResolvedContext>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationSkillResolvedContext.DeserializeAgentOptimizationSkillResolvedContext(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rationale"u8))
@@ -291,7 +291,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationCandidateFile> array = new List<AgentOptimizationCandidateFile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationCandidateFile.DeserializeAgentOptimizationCandidateFile(item, options));
+                        AgentOptimizationCandidateFile agentOptimizationCandidateFile = options.ShouldReadThroughProxy<AgentOptimizationCandidateFile>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationCandidateFile>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationCandidateFile.DeserializeAgentOptimizationCandidateFile(item, options);
+                        array.Add(agentOptimizationCandidateFile);
                     }
                     files = array;
                     continue;

@@ -141,7 +141,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationSkillExecutionStep> array = new List<AgentOptimizationSkillExecutionStep>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationSkillExecutionStep.DeserializeAgentOptimizationSkillExecutionStep(item, options));
+                        AgentOptimizationSkillExecutionStep agentOptimizationSkillExecutionStep = options.ShouldReadThroughProxy<AgentOptimizationSkillExecutionStep>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationSkillExecutionStep>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationSkillExecutionStep.DeserializeAgentOptimizationSkillExecutionStep(item, options);
+                        array.Add(agentOptimizationSkillExecutionStep);
                     }
                     steps = array;
                     continue;

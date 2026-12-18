@@ -18,7 +18,7 @@ namespace Azure.AI.Projects.Agents
         private readonly Uri _endpoint;
         private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         /// <summary> The OAuth2 flows supported by the service. </summary>
-        private static readonly Dictionary<string, object>[] _flows = new Dictionary<string, object>[]
+        private static readonly Dictionary<string, object>[] _flows = new Dictionary<string, object>[] 
         {
             new Dictionary<string, object>
             {
@@ -56,29 +56,6 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> or <paramref name="tokenProvider"/> is null. </exception>
         public AgentAdministrationClient(Uri endpoint, AuthenticationTokenProvider tokenProvider) : this(endpoint, tokenProvider, new AgentAdministrationClientOptions())
         {
-        }
-
-        /// <summary> Initializes a new instance of AgentAdministrationClient. </summary>
-        /// <param name="authenticationPolicy"> The authentication policy to use for pipeline creation. </param>
-        /// <param name="endpoint"> Service endpoint. </param>
-        /// <param name="options"> The options for configuring the client. </param>
-        internal AgentAdministrationClient(AuthenticationPolicy authenticationPolicy, Uri endpoint, AgentAdministrationClientOptions options)
-        {
-            Argument.AssertNotNull(endpoint, nameof(endpoint));
-
-            options ??= new AgentAdministrationClientOptions();
-
-            _endpoint = endpoint;
-            if (authenticationPolicy != null)
-            {
-                Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly), authenticationPolicy }, Array.Empty<PipelinePolicy>());
-            }
-            else
-            {
-                Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly) }, Array.Empty<PipelinePolicy>());
-            }
-            _modelReaderWriterOptions = options.ToWireOptions();
-            ClientDiagnostics = new ClientDiagnostics(options, true);
         }
 
         /// <summary> Initializes a new instance of AgentAdministrationClient from a <see cref="AgentAdministrationClientSettings"/>. </summary>
@@ -298,9 +275,9 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(codeZipSha256, nameof(codeZipSha256));
             Argument.AssertNotNull(content, nameof(content));
 
-            using MultiPartFormContent content0 = content.ToMultipartFormContent();
+            using MultiPartFormContent content0 = content.ToMultipartFormContent(_modelReaderWriterOptions);
             ClientResult result = CreateAgentFromCode(agentName, codeZipSha256, content0, content0.MediaType, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -325,9 +302,9 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(codeZipSha256, nameof(codeZipSha256));
             Argument.AssertNotNull(content, nameof(content));
 
-            using MultiPartFormContent content0 = content.ToMultipartFormContent();
+            using MultiPartFormContent content0 = content.ToMultipartFormContent(_modelReaderWriterOptions);
             ClientResult result = await CreateAgentFromCodeAsync(agentName, codeZipSha256, content0, content0.MediaType, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -444,9 +421,9 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(codeZipSha256, nameof(codeZipSha256));
             Argument.AssertNotNull(content, nameof(content));
 
-            using MultiPartFormContent content0 = content.ToMultipartFormContent();
+            using MultiPartFormContent content0 = content.ToMultipartFormContent(_modelReaderWriterOptions);
             ClientResult result = UpdateAgentFromCode(agentName, codeZipSha256, content0, content0.MediaType, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -473,9 +450,9 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(codeZipSha256, nameof(codeZipSha256));
             Argument.AssertNotNull(content, nameof(content));
 
-            using MultiPartFormContent content0 = content.ToMultipartFormContent();
+            using MultiPartFormContent content0 = content.ToMultipartFormContent(_modelReaderWriterOptions);
             ClientResult result = await UpdateAgentFromCodeAsync(agentName, codeZipSha256, content0, content0.MediaType, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -575,8 +552,8 @@ namespace Azure.AI.Projects.Agents
                 manifestId,
                 parameterValues ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 default);
-            ClientResult result = CreateAgentFromManifest(spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            ClientResult result = CreateAgentFromManifest(spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Imports the provided manifest to create an agent and returns the created resource. </summary>
@@ -612,8 +589,8 @@ namespace Azure.AI.Projects.Agents
                 manifestId,
                 parameterValues ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 default);
-            ClientResult result = await CreateAgentFromManifestAsync(spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            ClientResult result = await CreateAgentFromManifestAsync(spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -715,8 +692,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(parameterValues, nameof(parameterValues));
 
             UpdateAgentFromManifestContent spreadModel = new UpdateAgentFromManifestContent(metadata ?? new ChangeTrackingDictionary<string, string>(), description, manifestId, parameterValues ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
-            ClientResult result = UpdateAgentFromManifest(agentName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            ClientResult result = UpdateAgentFromManifest(agentName, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -746,8 +723,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(parameterValues, nameof(parameterValues));
 
             UpdateAgentFromManifestContent spreadModel = new UpdateAgentFromManifestContent(metadata ?? new ChangeTrackingDictionary<string, string>(), description, manifestId, parameterValues ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
-            ClientResult result = await UpdateAgentFromManifestAsync(agentName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
+            ClientResult result = await UpdateAgentFromManifestAsync(agentName, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(ProjectsAgentRecord.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -853,8 +830,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(parameterValues, nameof(parameterValues));
 
             AgentManifestOptions spreadModel = new AgentManifestOptions(metadata ?? new ChangeTrackingDictionary<string, string>(), description, manifestId, parameterValues ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
-            ClientResult result = CreateAgentVersionFromManifest(agentName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsAgentVersion)result, result.GetRawResponse());
+            ClientResult result = CreateAgentVersionFromManifest(agentName, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(ProjectsAgentVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Imports the provided manifest to create a new version for the specified agent. </summary>
@@ -884,8 +861,8 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNull(parameterValues, nameof(parameterValues));
 
             AgentManifestOptions spreadModel = new AgentManifestOptions(metadata ?? new ChangeTrackingDictionary<string, string>(), description, manifestId, parameterValues ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
-            ClientResult result = await CreateAgentVersionFromManifestAsync(agentName, spreadModel, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsAgentVersion)result, result.GetRawResponse());
+            ClientResult result = await CreateAgentVersionFromManifestAsync(agentName, spreadModel.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(ProjectsAgentVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -1046,7 +1023,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<ProjectsAgentVersion> CreateAgentVersionFromCode(string agentName, string codeZipSha256, CreateAgentVersionFromCodeContent content, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             using MultiPartFormContent content0 = content.ToMultipartFormContent(_modelReaderWriterOptions);
-            ClientResult result = CreateAgentVersionFromCode(agentName, codeZipSha256, content0, content0.MediaType, cancellationToken.ToRequestOptions());
+            ClientResult result = CreateAgentVersionFromCode(agentName, codeZipSha256, content0, content0.MediaType, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(ProjectsAgentVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
@@ -1070,7 +1047,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<ProjectsAgentVersion>> CreateAgentVersionFromCodeAsync(string agentName, string codeZipSha256, CreateAgentVersionFromCodeContent content, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             using MultiPartFormContent content0 = content.ToMultipartFormContent(_modelReaderWriterOptions);
-            ClientResult result = await CreateAgentVersionFromCodeAsync(agentName, codeZipSha256, content0, content0.MediaType, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await CreateAgentVersionFromCodeAsync(agentName, codeZipSha256, content0, content0.MediaType, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(ProjectsAgentVersion.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 

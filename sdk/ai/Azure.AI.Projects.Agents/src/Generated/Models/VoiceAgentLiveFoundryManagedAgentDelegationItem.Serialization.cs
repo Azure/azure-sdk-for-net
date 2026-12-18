@@ -193,7 +193,8 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentLiveDelegationResultItem> array = new List<VoiceAgentLiveDelegationResultItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentLiveDelegationResultItem.DeserializeVoiceAgentLiveDelegationResultItem(item, options));
+                        VoiceAgentLiveDelegationResultItem voiceAgentLiveDelegationResultItem = options.ShouldReadThroughProxy<VoiceAgentLiveDelegationResultItem>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentLiveDelegationResultItem>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentLiveDelegationResultItem.DeserializeVoiceAgentLiveDelegationResultItem(item, options);
+                        array.Add(voiceAgentLiveDelegationResultItem);
                     }
                     output = array;
                     continue;

@@ -214,7 +214,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    scoring = RubricScoring.DeserializeRubricScoring(prop.Value, options);
+                    scoring = options.ShouldReadThroughProxy<RubricScoring>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RubricScoring>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RubricScoring.DeserializeRubricScoring(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -160,7 +160,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("cached_tokens_details"u8))
                 {
-                    cachedTokensDetails = CachedTokenDetails.DeserializeCachedTokenDetails(prop.Value, options);
+                    cachedTokensDetails = options.ShouldReadThroughProxy<CachedTokenDetails>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<CachedTokenDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : CachedTokenDetails.DeserializeCachedTokenDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

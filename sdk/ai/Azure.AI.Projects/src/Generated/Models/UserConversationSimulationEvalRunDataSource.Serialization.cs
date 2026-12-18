@@ -163,7 +163,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("target"u8))
                 {
-                    target = EvaluationTarget.DeserializeEvaluationTarget(prop.Value, options);
+                    target = options.ShouldReadThroughProxy<EvaluationTarget>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationTarget>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationTarget.DeserializeEvaluationTarget(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("model_configuration"u8))
@@ -177,7 +177,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    defaultSimulationConfiguration = UserConversationSimulationDefaultConfiguration.DeserializeUserConversationSimulationDefaultConfiguration(prop.Value, options);
+                    defaultSimulationConfiguration = options.ShouldReadThroughProxy<UserConversationSimulationDefaultConfiguration>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<UserConversationSimulationDefaultConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : UserConversationSimulationDefaultConfiguration.DeserializeUserConversationSimulationDefaultConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("data_mapping"u8))

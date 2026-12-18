@@ -173,7 +173,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("actor"u8))
                 {
-                    actor = EvaluatorDiagnosticActor.DeserializeEvaluatorDiagnosticActor(prop.Value, options);
+                    actor = options.ShouldReadThroughProxy<EvaluatorDiagnosticActor>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorDiagnosticActor>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorDiagnosticActor.DeserializeEvaluatorDiagnosticActor(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dimension_id"u8))
@@ -183,12 +183,12 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("before"u8))
                 {
-                    before = EvaluationsDimension.DeserializeEvaluationsDimension(prop.Value, options);
+                    before = options.ShouldReadThroughProxy<EvaluationsDimension>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationsDimension>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationsDimension.DeserializeEvaluationsDimension(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("after"u8))
                 {
-                    after = EvaluationsDimension.DeserializeEvaluationsDimension(prop.Value, options);
+                    after = options.ShouldReadThroughProxy<EvaluationsDimension>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationsDimension>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationsDimension.DeserializeEvaluationsDimension(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("changed_fields"u8))

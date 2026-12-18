@@ -125,7 +125,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    traceWindow = AgentOptimizationTraceWindow.DeserializeAgentOptimizationTraceWindow(prop.Value, options);
+                    traceWindow = options.ShouldReadThroughProxy<AgentOptimizationTraceWindow>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationTraceWindow>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationTraceWindow.DeserializeAgentOptimizationTraceWindow(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

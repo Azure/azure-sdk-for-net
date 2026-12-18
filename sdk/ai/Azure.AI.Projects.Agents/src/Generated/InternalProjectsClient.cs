@@ -95,14 +95,14 @@ namespace Azure.AI.Projects.Agents
         [Experimental("AAIP001")]
         public virtual BetaVoiceAgentsLiveConversations GetBetaVoiceAgentsLiveConversationsClient()
         {
-            return Volatile.Read(ref _cachedBetaVoiceAgentsLiveConversations) ?? Interlocked.CompareExchange(ref _cachedBetaVoiceAgentsLiveConversations, new BetaVoiceAgentsLiveConversations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedBetaVoiceAgentsLiveConversations;
+            return Volatile.Read(ref _cachedBetaVoiceAgentsLiveConversations) ?? Interlocked.CompareExchange(ref _cachedBetaVoiceAgentsLiveConversations, new BetaVoiceAgentsLiveConversations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedBetaVoiceAgentsLiveConversations;
         }
 
         /// <summary> Initializes a new instance of TelephonyCampaigns. </summary>
         [Experimental("AAIP001")]
         public virtual TelephonyCampaigns GetTelephonyCampaignsClient()
         {
-            return Volatile.Read(ref _cachedTelephonyCampaigns) ?? Interlocked.CompareExchange(ref _cachedTelephonyCampaigns, new TelephonyCampaigns(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedTelephonyCampaigns;
+            return Volatile.Read(ref _cachedTelephonyCampaigns) ?? Interlocked.CompareExchange(ref _cachedTelephonyCampaigns, new TelephonyCampaigns(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedTelephonyCampaigns;
         }
 
         /// <summary> Initializes a new instance of AgentToolboxes. </summary>

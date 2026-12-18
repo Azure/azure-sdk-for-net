@@ -85,10 +85,12 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts the model to BinaryContent using the specified options. </summary>
         /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
         {
             return BinaryContent.Create(this, options);
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

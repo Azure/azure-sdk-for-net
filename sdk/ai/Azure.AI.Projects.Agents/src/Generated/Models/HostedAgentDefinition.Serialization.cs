@@ -308,7 +308,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    egressPolicy = EgressPolicy.DeserializeEgressPolicy(prop.Value, options);
+                    egressPolicy = options.ShouldReadThroughProxy<EgressPolicy>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<EgressPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : EgressPolicy.DeserializeEgressPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

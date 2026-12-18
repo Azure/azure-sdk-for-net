@@ -19,6 +19,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetDiagnosticsCollectionResult : CollectionResult
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly string _after;
             private readonly string _before;
@@ -52,9 +53,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="dimensionId"> Filter completed diagnostics for one public rubric dimension identifier. </param>
             /// <param name="type"> Filter by one or more completed diagnostic types by repeating the query parameter. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDiagnosticsCollectionResult(ProjectEvaluators client, string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> @type, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDiagnosticsCollectionResult(ProjectEvaluators client, string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> @type, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _after = after;
                 _before = before;
@@ -79,7 +82,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((CompletedEvaluatorDiagnosticsPage)result).LastId;
+                    nextToken = CompletedEvaluatorDiagnosticsPage.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -93,7 +96,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((CompletedEvaluatorDiagnosticsPage)page).LastId;
+                string nextPage = CompletedEvaluatorDiagnosticsPage.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -126,6 +129,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetDiagnosticsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly string _after;
             private readonly string _before;
@@ -159,9 +163,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="dimensionId"> Filter completed diagnostics for one public rubric dimension identifier. </param>
             /// <param name="type"> Filter by one or more completed diagnostic types by repeating the query parameter. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDiagnosticsAsyncCollectionResult(ProjectEvaluators client, string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> @type, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDiagnosticsAsyncCollectionResult(ProjectEvaluators client, string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> @type, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _after = after;
                 _before = before;
@@ -186,7 +192,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((CompletedEvaluatorDiagnosticsPage)result).LastId;
+                    nextToken = CompletedEvaluatorDiagnosticsPage.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -200,7 +206,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((CompletedEvaluatorDiagnosticsPage)page).LastId;
+                string nextPage = CompletedEvaluatorDiagnosticsPage.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -234,6 +240,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetDiagnosticsCollectionResultOfT : CollectionResult<EvaluatorDiagnostic>
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly string _after;
             private readonly string _before;
@@ -267,9 +274,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="dimensionId"> Filter completed diagnostics for one public rubric dimension identifier. </param>
             /// <param name="type"> Filter by one or more completed diagnostic types by repeating the query parameter. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDiagnosticsCollectionResultOfT(ProjectEvaluators client, string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> @type, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDiagnosticsCollectionResultOfT(ProjectEvaluators client, string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> @type, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _after = after;
                 _before = before;
@@ -294,7 +303,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((CompletedEvaluatorDiagnosticsPage)result).LastId;
+                    nextToken = CompletedEvaluatorDiagnosticsPage.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -308,7 +317,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((CompletedEvaluatorDiagnosticsPage)page).LastId;
+                string nextPage = CompletedEvaluatorDiagnosticsPage.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -324,7 +333,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<EvaluatorDiagnostic> GetValuesFromPage(ClientResult page)
             {
-                return ((CompletedEvaluatorDiagnosticsPage)page).Data;
+                return CompletedEvaluatorDiagnosticsPage.FromClientResult(page, _modelReaderWriterOptions).Data;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -351,6 +360,7 @@ namespace Azure.AI.Projects.Evaluation
         internal partial class GetDiagnosticsAsyncCollectionResultOfT : AsyncCollectionResult<EvaluatorDiagnostic>
         {
             private readonly ProjectEvaluators _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly string _after;
             private readonly string _before;
@@ -384,9 +394,11 @@ namespace Azure.AI.Projects.Evaluation
             /// <param name="dimensionId"> Filter completed diagnostics for one public rubric dimension identifier. </param>
             /// <param name="type"> Filter by one or more completed diagnostic types by repeating the query parameter. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDiagnosticsAsyncCollectionResultOfT(ProjectEvaluators client, string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> @type, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDiagnosticsAsyncCollectionResultOfT(ProjectEvaluators client, string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> @type, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _after = after;
                 _before = before;
@@ -411,7 +423,7 @@ namespace Azure.AI.Projects.Evaluation
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((CompletedEvaluatorDiagnosticsPage)result).LastId;
+                    nextToken = CompletedEvaluatorDiagnosticsPage.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -425,7 +437,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((CompletedEvaluatorDiagnosticsPage)page).LastId;
+                string nextPage = CompletedEvaluatorDiagnosticsPage.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -441,7 +453,7 @@ namespace Azure.AI.Projects.Evaluation
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<EvaluatorDiagnostic> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (EvaluatorDiagnostic item in ((CompletedEvaluatorDiagnosticsPage)page).Data)
+                foreach (EvaluatorDiagnostic item in CompletedEvaluatorDiagnosticsPage.FromClientResult(page, _modelReaderWriterOptions).Data)
                 {
                     yield return item;
                     await Task.Yield();

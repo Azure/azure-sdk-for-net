@@ -134,7 +134,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("function"u8))
                 {
-                    function = FunctionDefinition.DeserializeFunctionDefinition(prop.Value, options);
+                    function = options.ShouldReadThroughProxy<FunctionDefinition>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<FunctionDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : FunctionDefinition.DeserializeFunctionDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

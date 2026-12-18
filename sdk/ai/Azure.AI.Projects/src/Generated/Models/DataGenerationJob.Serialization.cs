@@ -83,6 +83,7 @@ namespace Azure.AI.Projects
 
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="DataGenerationJob"/> from. </param>
         /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal static DataGenerationJob FromClientResult(ClientResult result, ModelReaderWriterOptions options)
         {
             PipelineResponse response = result.GetRawResponse();
@@ -93,6 +94,7 @@ namespace Azure.AI.Projects
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeDataGenerationJob(document.RootElement, options);
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

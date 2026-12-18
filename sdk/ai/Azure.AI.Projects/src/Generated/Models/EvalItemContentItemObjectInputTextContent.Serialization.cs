@@ -132,7 +132,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    promptCacheBreakpoint = PromptCacheBreakpointConfig.DeserializePromptCacheBreakpointConfig(prop.Value, options);
+                    promptCacheBreakpoint = options.ShouldReadThroughProxy<PromptCacheBreakpointConfig>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<PromptCacheBreakpointConfig>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : PromptCacheBreakpointConfig.DeserializePromptCacheBreakpointConfig(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

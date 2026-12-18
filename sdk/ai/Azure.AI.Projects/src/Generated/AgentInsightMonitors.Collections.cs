@@ -437,7 +437,7 @@ namespace Azure.AI.Projects
             /// <param name="includeDetails"> Whether to include expanded insight details such as evidence and run links in the response. Defaults to false. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
-            public GetInsightsCollectionResultOfT(AgentInsightMonitors client, string monitorId, string after, string before, int? limit, string order, string category, string severity, string status, bool? includeDetails, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
+            public GetInsightsCollectionResult(AgentInsightMonitors client, string monitorId, string after, string before, int? limit, string order, IEnumerable<string> categories, IEnumerable<AgentInsightSeverity> severities, IEnumerable<AgentInsightStatus> statuses, bool? includeDetails, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
                 _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
@@ -478,7 +478,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultAgentInsight)page).LastId;
+                string nextPage = AgentsPagedResultAgentInsight.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -510,6 +510,7 @@ namespace Azure.AI.Projects
         internal partial class GetInsightsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AgentInsightMonitors _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _monitorId;
             private readonly string _after;
             private readonly string _before;
@@ -533,9 +534,11 @@ namespace Azure.AI.Projects
             /// <param name="statuses"> Match any listed status. </param>
             /// <param name="includeDetails"> Whether to include expanded insight details such as evidence and run links in the response. Defaults to false. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetInsightsAsyncCollectionResult(AgentInsightMonitors client, string monitorId, string after, string before, int? limit, string order, IEnumerable<string> categories, IEnumerable<AgentInsightSeverity> severities, IEnumerable<AgentInsightStatus> statuses, bool? includeDetails, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetInsightsAsyncCollectionResult(AgentInsightMonitors client, string monitorId, string after, string before, int? limit, string order, IEnumerable<string> categories, IEnumerable<AgentInsightSeverity> severities, IEnumerable<AgentInsightStatus> statuses, bool? includeDetails, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _monitorId = monitorId;
                 _after = after;
                 _before = before;
@@ -559,7 +562,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultAgentInsight)result).LastId;
+                    nextToken = AgentsPagedResultAgentInsight.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -573,7 +576,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultAgentInsight)page).LastId;
+                string nextPage = AgentsPagedResultAgentInsight.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -605,6 +608,7 @@ namespace Azure.AI.Projects
         internal partial class GetInsightsCollectionResultOfT : CollectionResult<AgentInsight>
         {
             private readonly AgentInsightMonitors _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _monitorId;
             private readonly string _after;
             private readonly string _before;
@@ -628,9 +632,11 @@ namespace Azure.AI.Projects
             /// <param name="statuses"> Match any listed status. </param>
             /// <param name="includeDetails"> Whether to include expanded insight details such as evidence and run links in the response. Defaults to false. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetInsightsCollectionResultOfT(AgentInsightMonitors client, string monitorId, string after, string before, int? limit, string order, IEnumerable<string> categories, IEnumerable<AgentInsightSeverity> severities, IEnumerable<AgentInsightStatus> statuses, bool? includeDetails, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetInsightsCollectionResultOfT(AgentInsightMonitors client, string monitorId, string after, string before, int? limit, string order, IEnumerable<string> categories, IEnumerable<AgentInsightSeverity> severities, IEnumerable<AgentInsightStatus> statuses, bool? includeDetails, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _monitorId = monitorId;
                 _after = after;
                 _before = before;
@@ -654,7 +660,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultAgentInsight)result).LastId;
+                    nextToken = AgentsPagedResultAgentInsight.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -733,7 +739,7 @@ namespace Azure.AI.Projects
             /// <param name="includeDetails"> Whether to include expanded insight details such as evidence and run links in the response. Defaults to false. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
-            public GetInsightsAsyncCollectionResultOfT(AgentInsightMonitors client, string monitorId, string after, string before, int? limit, string order, string category, string severity, string status, bool? includeDetails, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
+            public GetInsightsAsyncCollectionResultOfT(AgentInsightMonitors client, string monitorId, string after, string before, int? limit, string order, IEnumerable<string> categories, IEnumerable<AgentInsightSeverity> severities, IEnumerable<AgentInsightStatus> statuses, bool? includeDetails, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
                 _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;

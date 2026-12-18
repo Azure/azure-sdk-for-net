@@ -238,7 +238,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    inputs = options.ShouldReadThroughProxy<AgentInsightRunCreate>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightRunCreate>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightRunCreate.DeserializeAgentInsightRunCreate(prop.Value, options);
+                    inputs = options.ShouldReadThroughProxy<AgentInsightRunInputs>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightRunInputs>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightRunInputs.DeserializeAgentInsightRunInputs(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("result"u8))

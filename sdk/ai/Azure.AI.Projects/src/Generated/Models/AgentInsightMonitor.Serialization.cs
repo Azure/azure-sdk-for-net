@@ -262,7 +262,16 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    overview = options.ShouldReadThroughProxy<AgentInsightsOverview>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightsOverview>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightsOverview.DeserializeAgentInsightsOverview(prop.Value, options);
+                    agentSummary = options.ShouldReadThroughProxy<AgentInsightSummary>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightSummary>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightSummary.DeserializeAgentInsightSummary(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("priorities"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    priorities = options.ShouldReadThroughProxy<AgentInsightPrioritiesDetails>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightPrioritiesDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightPrioritiesDetails.DeserializeAgentInsightPrioritiesDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("updated_at"u8))

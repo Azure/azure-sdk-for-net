@@ -30,7 +30,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
         /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
-        internal BetaVoiceAgentsTelephony(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
+        internal VoiceAgentsTelephony(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
@@ -113,7 +113,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyBinding> CreateTelephonyBinding(string agentName, TelephonyBinding binding, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = CreateTelephonyBinding(agentName, telephonyBinding.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            ClientResult result = CreateTelephonyBinding(agentName, binding.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(TelephonyBinding.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyBinding>> CreateTelephonyBindingAsync(string agentName, TelephonyBinding binding, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await CreateTelephonyBindingAsync(agentName, telephonyBinding.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await CreateTelephonyBindingAsync(agentName, binding.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(TelephonyBinding.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
@@ -361,222 +361,6 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult> DeleteTelephonyBindingAsync(string agentName, string bindingId, string ifMatch, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
             return await DeleteTelephonyBindingAsync(agentName, bindingId, ifMatch, foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// [Protocol Method] Returns the durable inbound call history for the voice agent named in the path.
-        /// <list type="bullet">
-        /// <item>
-        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="agentName"> The name of the voice agent whose calls are listed. </param>
-        /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
-        /// <param name="provider"> Filters calls by provider. </param>
-        /// <param name="status"> Filters calls by lifecycle status. </param>
-        /// <param name="startedAfter"> Includes calls that started at or after this Unix timestamp in seconds. </param>
-        /// <param name="startedBefore"> Includes calls that started at or before this Unix timestamp in seconds. </param>
-        /// <param name="limit">
-        /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
-        /// default is 20.
-        /// </param>
-        /// <param name="order">
-        /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-        /// for descending order.
-        /// </param>
-        /// <param name="after">
-        /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
-        /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-        /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
-        /// </param>
-        /// <param name="before">
-        /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
-        /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-        /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
-        /// </param>
-        /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-        /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        /// <returns> The response returned from the service. </returns>
-        internal virtual CollectionResult GetTelephonyCalls(string agentName, string foundryFeatures, string provider, string status, DateTimeOffset? startedAfter, DateTimeOffset? startedBefore, int? limit, string order, string after, string before, RequestOptions options)
-        {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCalls");
-            scope.Start();
-            try
-            {
-                return new GetTelephonyCallsCollectionResult(
-                    this,
-                    agentName,
-                    foundryFeatures,
-                    provider,
-                    status,
-                    startedAfter,
-                    startedBefore,
-                    limit,
-                    order,
-                    after,
-                    before,
-                    options,
-                    _modelReaderWriterOptions);
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// [Protocol Method] Returns the durable inbound call history for the voice agent named in the path.
-        /// <list type="bullet">
-        /// <item>
-        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="agentName"> The name of the voice agent whose calls are listed. </param>
-        /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
-        /// <param name="provider"> Filters calls by provider. </param>
-        /// <param name="status"> Filters calls by lifecycle status. </param>
-        /// <param name="startedAfter"> Includes calls that started at or after this Unix timestamp in seconds. </param>
-        /// <param name="startedBefore"> Includes calls that started at or before this Unix timestamp in seconds. </param>
-        /// <param name="limit">
-        /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
-        /// default is 20.
-        /// </param>
-        /// <param name="order">
-        /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-        /// for descending order.
-        /// </param>
-        /// <param name="after">
-        /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
-        /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-        /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
-        /// </param>
-        /// <param name="before">
-        /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
-        /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-        /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
-        /// </param>
-        /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-        /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        /// <returns> The response returned from the service. </returns>
-        internal virtual AsyncCollectionResult GetTelephonyCallsAsync(string agentName, string foundryFeatures, string provider, string status, DateTimeOffset? startedAfter, DateTimeOffset? startedBefore, int? limit, string order, string after, string before, RequestOptions options)
-        {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCalls");
-            scope.Start();
-            try
-            {
-                return new GetTelephonyCallsAsyncCollectionResult(
-                    this,
-                    agentName,
-                    foundryFeatures,
-                    provider,
-                    status,
-                    startedAfter,
-                    startedBefore,
-                    limit,
-                    order,
-                    after,
-                    before,
-                    options,
-                    _modelReaderWriterOptions);
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary> Returns the durable inbound call history for the voice agent named in the path. </summary>
-        /// <param name="agentName"> The name of the voice agent whose calls are listed. </param>
-        /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
-        /// <param name="provider"> Filters calls by provider. </param>
-        /// <param name="status"> Filters calls by lifecycle status. </param>
-        /// <param name="startedAfter"> Includes calls that started at or after this Unix timestamp in seconds. </param>
-        /// <param name="startedBefore"> Includes calls that started at or before this Unix timestamp in seconds. </param>
-        /// <param name="limit">
-        /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
-        /// default is 20.
-        /// </param>
-        /// <param name="order">
-        /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-        /// for descending order.
-        /// </param>
-        /// <param name="after">
-        /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
-        /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-        /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
-        /// </param>
-        /// <param name="before">
-        /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
-        /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-        /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
-        /// </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        internal virtual CollectionResult<TelephonyCallSummary> GetTelephonyCalls(string agentName, AgentDefinitionOptInKeys? foundryFeatures = default, TelephonyProvider? provider = default, TelephonyCallStatus? status = default, DateTimeOffset? startedAfter = default, DateTimeOffset? startedBefore = default, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
-        {
-            return new GetTelephonyCallsCollectionResultOfT(
-                this,
-                agentName,
-                foundryFeatures?.ToSerialString(),
-                provider?.ToString(),
-                status?.ToString(),
-                startedAfter,
-                startedBefore,
-                limit,
-                order?.ToString(),
-                after,
-                before,
-                cancellationToken.ToRequestOptions(),
-                _modelReaderWriterOptions);
-        }
-
-        /// <summary> Returns the durable inbound call history for the voice agent named in the path. </summary>
-        /// <param name="agentName"> The name of the voice agent whose calls are listed. </param>
-        /// <param name="foundryFeatures"> A feature flag opt-in required when using preview operations or modifying persisted preview resources. </param>
-        /// <param name="provider"> Filters calls by provider. </param>
-        /// <param name="status"> Filters calls by lifecycle status. </param>
-        /// <param name="startedAfter"> Includes calls that started at or after this Unix timestamp in seconds. </param>
-        /// <param name="startedBefore"> Includes calls that started at or before this Unix timestamp in seconds. </param>
-        /// <param name="limit">
-        /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
-        /// default is 20.
-        /// </param>
-        /// <param name="order">
-        /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-        /// for descending order.
-        /// </param>
-        /// <param name="after">
-        /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
-        /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-        /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
-        /// </param>
-        /// <param name="before">
-        /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
-        /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-        /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
-        /// </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        internal virtual AsyncCollectionResult<TelephonyCallSummary> GetTelephonyCallsAsync(string agentName, AgentDefinitionOptInKeys? foundryFeatures = default, TelephonyProvider? provider = default, TelephonyCallStatus? status = default, DateTimeOffset? startedAfter = default, DateTimeOffset? startedBefore = default, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
-        {
-            return new GetTelephonyCallsAsyncCollectionResultOfT(
-                this,
-                agentName,
-                foundryFeatures?.ToSerialString(),
-                provider?.ToString(),
-                status?.ToString(),
-                startedAfter,
-                startedBefore,
-                limit,
-                order?.ToString(),
-                after,
-                before,
-                cancellationToken.ToRequestOptions(),
-                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1078,7 +862,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual ClientResult<TelephonyCallJob> CreateTelephonyCallJob(string agentName, string idempotencyKey, TelephonyCallJobCreate job, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = CreateTelephonyCallJob(agentName, idempotencyKey, body.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
+            ClientResult result = CreateTelephonyCallJob(agentName, idempotencyKey, job.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(TelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
@@ -1091,7 +875,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual async Task<ClientResult<TelephonyCallJob>> CreateTelephonyCallJobAsync(string agentName, string idempotencyKey, TelephonyCallJobCreate job, AgentDefinitionOptInKeys? foundryFeatures = default, CancellationToken cancellationToken = default)
         {
-            ClientResult result = await CreateTelephonyCallJobAsync(agentName, idempotencyKey, body.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await CreateTelephonyCallJobAsync(agentName, idempotencyKey, job.ToBinaryContent(_modelReaderWriterOptions), foundryFeatures?.ToSerialString(), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(TelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
@@ -1142,7 +926,8 @@ namespace Azure.AI.Projects.Agents
                     before,
                     status,
                     campaignName,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -1198,7 +983,8 @@ namespace Azure.AI.Projects.Agents
                     before,
                     status,
                     campaignName,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -1242,7 +1028,8 @@ namespace Azure.AI.Projects.Agents
                 before,
                 status?.ToString(),
                 campaignName,
-                cancellationToken.ToRequestOptions());
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists current direct/Campaign jobs, excluding deleted or superseded rounds. Pages are live. Campaign cursors survive boundary deletion/cancel, not replacement/name reuse (400 invalid_cursor). </summary>
@@ -1280,7 +1067,8 @@ namespace Azure.AI.Projects.Agents
                 before,
                 status?.ToString(),
                 campaignName,
-                cancellationToken.ToRequestOptions());
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary>

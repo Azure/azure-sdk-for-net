@@ -196,7 +196,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    priorities = AgentInsightPriorities.DeserializeAgentInsightPriorities(prop.Value, options);
+                    priorities = options.ShouldReadThroughProxy<AgentInsightPriorities>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightPriorities>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightPriorities.DeserializeAgentInsightPriorities(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

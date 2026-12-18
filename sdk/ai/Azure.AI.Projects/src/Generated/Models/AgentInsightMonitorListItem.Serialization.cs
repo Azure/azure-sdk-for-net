@@ -234,7 +234,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    priorities = AgentInsightPrioritiesDetails.DeserializeAgentInsightPrioritiesDetails(prop.Value, options);
+                    priorities = options.ShouldReadThroughProxy<AgentInsightPrioritiesDetails>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightPrioritiesDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightPrioritiesDetails.DeserializeAgentInsightPrioritiesDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("updated_at"u8))

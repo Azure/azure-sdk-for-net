@@ -120,7 +120,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("source"u8))
                 {
-                    source = EvalCsvFileIdSource.DeserializeEvalCsvFileIdSource(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<EvalCsvFileIdSource>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvalCsvFileIdSource>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvalCsvFileIdSource.DeserializeEvalCsvFileIdSource(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -66,17 +66,17 @@ namespace Azure.AI.Projects.Agents
             return DeserializeAgentsPagedResultTelephonyCallJob(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultTelephonyCallSummary"/> from. </param>
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultTelephonyCallJob"/> from. </param>
         /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
-        internal static AgentsPagedResultTelephonyCallSummary FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        internal static AgentsPagedResultTelephonyCallJob FromClientResult(ClientResult result, ModelReaderWriterOptions options)
         {
             PipelineResponse response = result.GetRawResponse();
-            if (options.ShouldReadThroughProxy<AgentsPagedResultTelephonyCallSummary>(AzureAIProjectsAgentsContext.Default))
+            if (options.ShouldReadThroughProxy<AgentsPagedResultTelephonyCallJob>(AzureAIProjectsAgentsContext.Default))
             {
-                return ModelReaderWriter.Read<AgentsPagedResultTelephonyCallSummary>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+                return ModelReaderWriter.Read<AgentsPagedResultTelephonyCallJob>(response.Content, options, AzureAIProjectsAgentsContext.Default);
             }
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAgentsPagedResultTelephonyCallSummary(document.RootElement, options);
+            return DeserializeAgentsPagedResultTelephonyCallJob(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -170,8 +170,8 @@ namespace Azure.AI.Projects.Agents
                     List<TelephonyCallJob> array = new List<TelephonyCallJob>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        TelephonyCallSummary telephonyCallSummary = options.ShouldReadThroughProxy<TelephonyCallSummary>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallSummary>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallSummary.DeserializeTelephonyCallSummary(item, options);
-                        array.Add(telephonyCallSummary);
+                        TelephonyCallJob telephonyCallJob = options.ShouldReadThroughProxy<TelephonyCallJob>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallJob>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallJob.DeserializeTelephonyCallJob(item, options);
+                        array.Add(telephonyCallJob);
                     }
                     data = array;
                     continue;

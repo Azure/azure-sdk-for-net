@@ -133,7 +133,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("decision"u8))
                 {
-                    decision = DecisionResult.DeserializeDecisionResult(prop.Value, options);
+                    decision = options.ShouldReadThroughProxy<DecisionResult>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<DecisionResult>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : DecisionResult.DeserializeDecisionResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

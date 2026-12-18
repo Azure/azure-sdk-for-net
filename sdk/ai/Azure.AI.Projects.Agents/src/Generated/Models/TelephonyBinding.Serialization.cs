@@ -83,6 +83,15 @@ namespace Azure.AI.Projects.Agents
         }
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
+
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="TelephonyBinding"/> from. </param>
 #pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         public static explicit operator TelephonyBinding(ClientResult result)
@@ -95,6 +104,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="TelephonyBinding"/> from. </param>
         /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal static TelephonyBinding FromClientResult(ClientResult result, ModelReaderWriterOptions options)
         {
             PipelineResponse response = result.GetRawResponse();
@@ -105,6 +115,7 @@ namespace Azure.AI.Projects.Agents
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeTelephonyBinding(document.RootElement, options);
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

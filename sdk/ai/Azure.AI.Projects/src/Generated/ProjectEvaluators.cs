@@ -34,6 +34,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
         /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal ProjectEvaluators(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
@@ -105,7 +106,8 @@ namespace Azure.AI.Projects.Evaluation
                     evaluatorVersion,
                     dimensionId,
                     @type,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -169,7 +171,8 @@ namespace Azure.AI.Projects.Evaluation
                     evaluatorVersion,
                     dimensionId,
                     @type,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -223,7 +226,8 @@ namespace Azure.AI.Projects.Evaluation
                 evaluatorVersion,
                 dimensionId,
                 @type,
-                cancellationToken.ToRequestOptions());
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -271,7 +275,8 @@ namespace Azure.AI.Projects.Evaluation
                 evaluatorVersion,
                 dimensionId,
                 @type,
-                cancellationToken.ToRequestOptions());
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary>

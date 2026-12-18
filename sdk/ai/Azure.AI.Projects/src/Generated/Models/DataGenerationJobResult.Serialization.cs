@@ -211,7 +211,8 @@ namespace Azure.AI.Projects
                     List<DataGenerationWarning> array = new List<DataGenerationWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DataGenerationWarning.DeserializeDataGenerationWarning(item, options));
+                        DataGenerationWarning dataGenerationWarning = options.ShouldReadThroughProxy<DataGenerationWarning>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<DataGenerationWarning>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DataGenerationWarning.DeserializeDataGenerationWarning(item, options);
+                        array.Add(dataGenerationWarning);
                     }
                     warnings = array;
                     continue;

@@ -144,7 +144,7 @@ namespace Azure.AI.Vision.ImageAnalysis
                 }
                 if (prop.NameEquals("boundingBox"u8))
                 {
-                    boundingBox = ImageBoundingBox.DeserializeImageBoundingBox(prop.Value, options);
+                    boundingBox = options.ShouldReadThroughProxy<ImageBoundingBox>(AzureAIVisionImageAnalysisContext.Default) ? ModelReaderWriter.Read<ImageBoundingBox>(prop.Value.GetUtf8Bytes(), options, AzureAIVisionImageAnalysisContext.Default) : ImageBoundingBox.DeserializeImageBoundingBox(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

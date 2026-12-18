@@ -122,7 +122,14 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(modelDeploymentName, nameof(modelDeploymentName));
 
-            ClientResult result = Create(monitor.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
+            CreateContent spreadModel = new CreateContent(
+                agentName,
+                enabled,
+                runIntervalHours,
+                modelDeploymentName,
+                priorities,
+                default);
+            ClientResult result = Create(spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(AgentInsightMonitor.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
@@ -141,7 +148,14 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(modelDeploymentName, nameof(modelDeploymentName));
 
-            ClientResult result = await CreateAsync(monitor.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            CreateContent spreadModel = new CreateContent(
+                agentName,
+                enabled,
+                runIntervalHours,
+                modelDeploymentName,
+                priorities,
+                default);
+            ClientResult result = await CreateAsync(spreadModel.ToBinaryContent(_modelReaderWriterOptions), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(AgentInsightMonitor.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
@@ -556,7 +570,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-            OperationResult result = CreateRun(waitUntilCompleted, monitorId, run.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions());
+            CreateRunContent spreadModel = new CreateRunContent(lookbackHours, default);
+            OperationResult result = CreateRun(waitUntilCompleted, monitorId, spreadModel.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue(AgentInsightRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
@@ -573,7 +588,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-            OperationResult result = await CreateRunAsync(waitUntilCompleted, monitorId, run.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            CreateRunContent spreadModel = new CreateRunContent(lookbackHours, default);
+            OperationResult result = await CreateRunAsync(waitUntilCompleted, monitorId, spreadModel.ToBinaryContent(_modelReaderWriterOptions), operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue(AgentInsightRun.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
@@ -818,7 +834,8 @@ namespace Azure.AI.Projects
                     severities,
                     statuses,
                     includeDetails,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -868,7 +885,8 @@ namespace Azure.AI.Projects
                     severities,
                     statuses,
                     includeDetails,
-                    options);
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {

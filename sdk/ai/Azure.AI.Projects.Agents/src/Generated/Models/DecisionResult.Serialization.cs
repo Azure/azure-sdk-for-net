@@ -144,14 +144,15 @@ namespace Azure.AI.Projects.Agents
                     List<AnswerResource> array = new List<AnswerResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnswerResource.DeserializeAnswerResource(item, options));
+                        AnswerResource answerResource = options.ShouldReadThroughProxy<AnswerResource>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AnswerResource>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AnswerResource.DeserializeAnswerResource(item, options);
+                        array.Add(answerResource);
                     }
                     answers = array;
                     continue;
                 }
                 if (prop.NameEquals("usage"u8))
                 {
-                    usage = ResponseUsageResource.DeserializeResponseUsageResource(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<ResponseUsageResource>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ResponseUsageResource>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ResponseUsageResource.DeserializeResponseUsageResource(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -191,7 +191,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("destination"u8))
                 {
-                    destination = options.ShouldReadThroughProxy<TelephonyOutboundDestination>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyOutboundDestination>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyOutboundDestination.DeserializeTelephonyOutboundDestination(prop.Value, options);
+                    destination = options.ShouldReadThroughProxy<TelephonyAddress>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyAddress>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("connection_name"u8))
@@ -245,7 +245,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("source"u8))
                 {
-                    source = TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<TelephonyAddress>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyAddress>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

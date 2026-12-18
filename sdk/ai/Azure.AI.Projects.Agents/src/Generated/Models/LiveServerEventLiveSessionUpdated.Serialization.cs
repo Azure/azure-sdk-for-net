@@ -136,7 +136,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("session"u8))
                 {
-                    session = VoiceAgentLiveSessionResource.DeserializeVoiceAgentLiveSessionResource(prop.Value, options);
+                    session = options.ShouldReadThroughProxy<VoiceAgentLiveSessionResource>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentLiveSessionResource>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentLiveSessionResource.DeserializeVoiceAgentLiveSessionResource(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

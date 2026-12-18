@@ -15,7 +15,7 @@ namespace Azure.AI.Projects.Agents
     {
         internal partial class GetTelephonyCallJobsCollectionResult : CollectionResult
         {
-            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly VoiceAgentsTelephony _client;
             private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _agentName;
             private readonly int? _limit;
@@ -51,7 +51,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
-            public GetTelephonyCallsCollectionResult(BetaVoiceAgentsTelephony client, string agentName, string foundryFeatures, string provider, string status, DateTimeOffset? startedAfter, DateTimeOffset? startedBefore, int? limit, string order, string after, string before, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
+            public GetTelephonyCallJobsCollectionResult(VoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
                 _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
@@ -76,7 +76,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = AgentsPagedResultTelephonyCallSummary.FromClientResult(result, _modelReaderWriterOptions).LastId;
+                    nextToken = AgentsPagedResultTelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -90,7 +90,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = AgentsPagedResultTelephonyCallSummary.FromClientResult(page, _modelReaderWriterOptions).LastId;
+                string nextPage = AgentsPagedResultTelephonyCallJob.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -121,7 +121,7 @@ namespace Azure.AI.Projects.Agents
 
         internal partial class GetTelephonyCallJobsAsyncCollectionResult : AsyncCollectionResult
         {
-            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly VoiceAgentsTelephony _client;
             private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _agentName;
             private readonly int? _limit;
@@ -157,7 +157,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
-            public GetTelephonyCallsAsyncCollectionResult(BetaVoiceAgentsTelephony client, string agentName, string foundryFeatures, string provider, string status, DateTimeOffset? startedAfter, DateTimeOffset? startedBefore, int? limit, string order, string after, string before, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
+            public GetTelephonyCallJobsAsyncCollectionResult(VoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
                 _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
@@ -182,7 +182,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = AgentsPagedResultTelephonyCallSummary.FromClientResult(result, _modelReaderWriterOptions).LastId;
+                    nextToken = AgentsPagedResultTelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -196,7 +196,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = AgentsPagedResultTelephonyCallSummary.FromClientResult(page, _modelReaderWriterOptions).LastId;
+                string nextPage = AgentsPagedResultTelephonyCallJob.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -227,7 +227,7 @@ namespace Azure.AI.Projects.Agents
 
         internal partial class GetTelephonyCallJobsCollectionResultOfT : CollectionResult<TelephonyCallJob>
         {
-            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly VoiceAgentsTelephony _client;
             private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _agentName;
             private readonly int? _limit;
@@ -263,7 +263,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
-            public GetTelephonyCallsCollectionResultOfT(BetaVoiceAgentsTelephony client, string agentName, string foundryFeatures, string provider, string status, DateTimeOffset? startedAfter, DateTimeOffset? startedBefore, int? limit, string order, string after, string before, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
+            public GetTelephonyCallJobsCollectionResultOfT(VoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
                 _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
@@ -288,7 +288,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = AgentsPagedResultTelephonyCallSummary.FromClientResult(result, _modelReaderWriterOptions).LastId;
+                    nextToken = AgentsPagedResultTelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -302,7 +302,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = AgentsPagedResultTelephonyCallSummary.FromClientResult(page, _modelReaderWriterOptions).LastId;
+                string nextPage = AgentsPagedResultTelephonyCallJob.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -318,7 +318,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<TelephonyCallJob> GetValuesFromPage(ClientResult page)
             {
-                return AgentsPagedResultTelephonyCallSummary.FromClientResult(page, _modelReaderWriterOptions).Data;
+                return AgentsPagedResultTelephonyCallJob.FromClientResult(page, _modelReaderWriterOptions).Data;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -341,7 +341,7 @@ namespace Azure.AI.Projects.Agents
 
         internal partial class GetTelephonyCallJobsAsyncCollectionResultOfT : AsyncCollectionResult<TelephonyCallJob>
         {
-            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly VoiceAgentsTelephony _client;
             private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _agentName;
             private readonly int? _limit;
@@ -377,7 +377,7 @@ namespace Azure.AI.Projects.Agents
             /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
-            public GetTelephonyCallsAsyncCollectionResultOfT(BetaVoiceAgentsTelephony client, string agentName, string foundryFeatures, string provider, string status, DateTimeOffset? startedAfter, DateTimeOffset? startedBefore, int? limit, string order, string after, string before, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
+            public GetTelephonyCallJobsAsyncCollectionResultOfT(VoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
                 _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
@@ -402,7 +402,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = AgentsPagedResultTelephonyCallSummary.FromClientResult(result, _modelReaderWriterOptions).LastId;
+                    nextToken = AgentsPagedResultTelephonyCallJob.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -416,7 +416,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = AgentsPagedResultTelephonyCallSummary.FromClientResult(page, _modelReaderWriterOptions).LastId;
+                string nextPage = AgentsPagedResultTelephonyCallJob.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -432,7 +432,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<TelephonyCallJob> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (TelephonyCallSummary item in AgentsPagedResultTelephonyCallSummary.FromClientResult(page, _modelReaderWriterOptions).Data)
+                foreach (TelephonyCallJob item in AgentsPagedResultTelephonyCallJob.FromClientResult(page, _modelReaderWriterOptions).Data)
                 {
                     yield return item;
                     await Task.Yield();

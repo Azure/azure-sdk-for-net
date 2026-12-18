@@ -202,7 +202,7 @@ namespace Azure.AI.Projects
                         metadata = null;
                         continue;
                     }
-                    metadata = ProjectsMetadata.DeserializeProjectsMetadata(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<ProjectsMetadata>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ProjectsMetadata>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ProjectsMetadata.DeserializeProjectsMetadata(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("model"u8))

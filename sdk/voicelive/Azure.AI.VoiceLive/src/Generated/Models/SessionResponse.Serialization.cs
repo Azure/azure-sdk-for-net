@@ -242,7 +242,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    statusDetails = ResponseStatusDetails.DeserializeResponseStatusDetails(prop.Value, options);
+                    statusDetails = options.ShouldReadThroughProxy<ResponseStatusDetails>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<ResponseStatusDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : ResponseStatusDetails.DeserializeResponseStatusDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output"u8))
@@ -254,7 +254,8 @@ namespace Azure.AI.VoiceLive
                     List<SessionResponseItem> array = new List<SessionResponseItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SessionResponseItem.DeserializeSessionResponseItem(item, options));
+                        SessionResponseItem sessionResponseItem = options.ShouldReadThroughProxy<SessionResponseItem>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<SessionResponseItem>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : SessionResponseItem.DeserializeSessionResponseItem(item, options);
+                        array.Add(sessionResponseItem);
                     }
                     output = array;
                     continue;
@@ -265,7 +266,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    usage = ResponseTokenStatistics.DeserializeResponseTokenStatistics(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<ResponseTokenStatistics>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<ResponseTokenStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : ResponseTokenStatistics.DeserializeResponseTokenStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("conversation_id"u8))
