@@ -68,6 +68,18 @@ namespace Azure.Health.Deidentification
             return DeserializePagedDeidentificationJob(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDeidentificationJob"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDeidentificationJob FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDeidentificationJob>(AzureHealthDeidentificationContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDeidentificationJob>(response.Content, options, AzureHealthDeidentificationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDeidentificationJob(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDeidentificationJob>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Health.Deidentification
                     List<DeidentificationJob> array = new List<DeidentificationJob>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeidentificationJob.DeserializeDeidentificationJob(item, options));
+                        DeidentificationJob deidentificationJob = options.ShouldReadThroughProxy<DeidentificationJob>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<DeidentificationJob>(item.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : DeidentificationJob.DeserializeDeidentificationJob(item, options);
+                        array.Add(deidentificationJob);
                     }
                     value = array;
                     continue;
