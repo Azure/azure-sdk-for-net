@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchPoolNodeCountsListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchPoolNodeCountsListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchPoolNodeCountsListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchPoolNodeCountsListResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchPoolNodeCountsListResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchPoolNodeCountsListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchPoolNodeCountsListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Compute.Batch
                     List<BatchPoolNodeCounts> array = new List<BatchPoolNodeCounts>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchPoolNodeCounts.DeserializeBatchPoolNodeCounts(item, options));
+                        BatchPoolNodeCounts batchPoolNodeCounts = options.ShouldReadThroughProxy<BatchPoolNodeCounts>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPoolNodeCounts>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPoolNodeCounts.DeserializeBatchPoolNodeCounts(item, options);
+                        array.Add(batchPoolNodeCounts);
                     }
                     value = array;
                     continue;

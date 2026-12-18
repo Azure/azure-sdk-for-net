@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Security.CodeTransparency
     public partial class CodeTransparencyClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Authorization";
         private const string AuthorizationApiKeyPrefix = "Bearer";
         private readonly string _apiVersion;
@@ -55,6 +57,7 @@ namespace Azure.Security.CodeTransparency
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }

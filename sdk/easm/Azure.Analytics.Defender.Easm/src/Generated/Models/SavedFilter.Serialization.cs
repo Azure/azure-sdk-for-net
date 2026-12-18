@@ -63,6 +63,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeSavedFilter(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SavedFilter"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SavedFilter FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SavedFilter>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<SavedFilter>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSavedFilter(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SavedFilter>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

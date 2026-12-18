@@ -139,7 +139,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<KnowledgeBaseAnswer> array = new List<KnowledgeBaseAnswer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBaseAnswer.DeserializeKnowledgeBaseAnswer(item, options));
+                        KnowledgeBaseAnswer knowledgeBaseAnswer = options.ShouldReadThroughProxy<KnowledgeBaseAnswer>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseAnswer>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : KnowledgeBaseAnswer.DeserializeKnowledgeBaseAnswer(item, options);
+                        array.Add(knowledgeBaseAnswer);
                     }
                     answers = array;
                     continue;

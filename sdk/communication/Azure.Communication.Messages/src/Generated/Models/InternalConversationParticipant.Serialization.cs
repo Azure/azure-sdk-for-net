@@ -132,7 +132,7 @@ namespace Azure.Communication.Messages
                 }
                 if (prop.NameEquals("contact"u8))
                 {
-                    contact = ConversationContact.DeserializeConversationContact(prop.Value, options);
+                    contact = options.ShouldReadThroughProxy<ConversationContact>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<ConversationContact>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : ConversationContact.DeserializeConversationContact(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

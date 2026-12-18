@@ -133,7 +133,7 @@ namespace Azure.Storage.Files.Shares.Models
                 }
                 if (localName == "AccessPolicy")
                 {
-                    accessPolicy = ShareAccessPolicy.DeserializeShareAccessPolicy(child, options);
+                    accessPolicy = options.ShouldReadThroughProxy<ShareAccessPolicy>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareAccessPolicy>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareAccessPolicy.DeserializeShareAccessPolicy(child, options);
                     continue;
                 }
             }

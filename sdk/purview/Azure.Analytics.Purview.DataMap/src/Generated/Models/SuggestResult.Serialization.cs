@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeSuggestResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SuggestResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SuggestResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SuggestResult>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<SuggestResult>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSuggestResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SuggestResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,7 +158,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SuggestResultValue> array = new List<SuggestResultValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SuggestResultValue.DeserializeSuggestResultValue(item, options));
+                        SuggestResultValue suggestResultValue = options.ShouldReadThroughProxy<SuggestResultValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SuggestResultValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SuggestResultValue.DeserializeSuggestResultValue(item, options);
+                        array.Add(suggestResultValue);
                     }
                     value = array;
                     continue;

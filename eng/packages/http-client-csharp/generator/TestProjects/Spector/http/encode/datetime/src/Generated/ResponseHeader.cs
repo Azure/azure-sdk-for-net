@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,7 +18,7 @@ namespace Encode.Datetime._ResponseHeader
     {
         protected ResponseHeader() => throw null;
 
-        internal ResponseHeader(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint) => throw null;
+        internal ResponseHeader(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, ModelReaderWriterOptions modelReaderWriterOptions = null) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 

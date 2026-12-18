@@ -73,11 +73,30 @@ namespace Azure.Health.Deidentification
             return RequestContent.Create(deidentificationJob, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeidentificationJob"/> from. </param>
         public static explicit operator DeidentificationJob(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeDeidentificationJob(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeidentificationJob"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeidentificationJob FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeidentificationJob>(AzureHealthDeidentificationContext.Default))
+            {
+                return ModelReaderWriter.Read<DeidentificationJob>(response.Content, options, AzureHealthDeidentificationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeidentificationJob(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -219,12 +238,12 @@ namespace Azure.Health.Deidentification
                 }
                 if (prop.NameEquals("sourceLocation"u8))
                 {
-                    sourceLocation = SourceStorageLocation.DeserializeSourceStorageLocation(prop.Value, options);
+                    sourceLocation = options.ShouldReadThroughProxy<SourceStorageLocation>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<SourceStorageLocation>(prop.Value.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : SourceStorageLocation.DeserializeSourceStorageLocation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("targetLocation"u8))
                 {
-                    targetLocation = TargetStorageLocation.DeserializeTargetStorageLocation(prop.Value, options);
+                    targetLocation = options.ShouldReadThroughProxy<TargetStorageLocation>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<TargetStorageLocation>(prop.Value.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : TargetStorageLocation.DeserializeTargetStorageLocation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("customizations"u8))
@@ -233,7 +252,7 @@ namespace Azure.Health.Deidentification
                     {
                         continue;
                     }
-                    customizations = DeidentificationJobCustomizationOptions.DeserializeDeidentificationJobCustomizationOptions(prop.Value, options);
+                    customizations = options.ShouldReadThroughProxy<DeidentificationJobCustomizationOptions>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<DeidentificationJobCustomizationOptions>(prop.Value.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : DeidentificationJobCustomizationOptions.DeserializeDeidentificationJobCustomizationOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -275,7 +294,7 @@ namespace Azure.Health.Deidentification
                     {
                         continue;
                     }
-                    summary = DeidentificationJobSummary.DeserializeDeidentificationJobSummary(prop.Value, options);
+                    summary = options.ShouldReadThroughProxy<DeidentificationJobSummary>(AzureHealthDeidentificationContext.Default) ? ModelReaderWriter.Read<DeidentificationJobSummary>(prop.Value.GetUtf8Bytes(), options, AzureHealthDeidentificationContext.Default) : DeidentificationJobSummary.DeserializeDeidentificationJobSummary(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Azure.Monitor.Query.Logs
     public partial class LogsQueryClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://api.loganalytics.io/.default" };
         private readonly string _apiVersion;
 
@@ -54,6 +56,7 @@ namespace Azure.Monitor.Query.Logs
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -159,8 +162,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<LogsQueryResult> QueryWorkspace(string workspaceId, QueryBody body, string prefer = default, CancellationToken cancellationToken = default)
         {
-            Response result = QueryWorkspace(workspaceId, body, prefer, cancellationToken.ToRequestContext());
-            return Response.FromValue((LogsQueryResult)result, result);
+            Response result = QueryWorkspace(workspaceId, body.ToRequestContent(_modelReaderWriterOptions), prefer, cancellationToken.ToRequestContext());
+            return Response.FromValue(LogsQueryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -181,8 +184,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<LogsQueryResult>> QueryWorkspaceAsync(string workspaceId, QueryBody body, string prefer = default, CancellationToken cancellationToken = default)
         {
-            Response result = await QueryWorkspaceAsync(workspaceId, body, prefer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LogsQueryResult)result, result);
+            Response result = await QueryWorkspaceAsync(workspaceId, body.ToRequestContent(_modelReaderWriterOptions), prefer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(LogsQueryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -273,8 +276,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<LogsQueryResult> QueryResource(string resourceId, QueryBody body, string prefer = default, CancellationToken cancellationToken = default)
         {
-            Response result = QueryResource(resourceId, body, prefer, cancellationToken.ToRequestContext());
-            return Response.FromValue((LogsQueryResult)result, result);
+            Response result = QueryResource(resourceId, body.ToRequestContent(_modelReaderWriterOptions), prefer, cancellationToken.ToRequestContext());
+            return Response.FromValue(LogsQueryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -295,8 +298,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<LogsQueryResult>> QueryResourceAsync(string resourceId, QueryBody body, string prefer = default, CancellationToken cancellationToken = default)
         {
-            Response result = await QueryResourceAsync(resourceId, body, prefer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LogsQueryResult)result, result);
+            Response result = await QueryResourceAsync(resourceId, body.ToRequestContent(_modelReaderWriterOptions), prefer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(LogsQueryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -369,8 +372,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<BatchResult> QueryBatch(BatchContent body, CancellationToken cancellationToken = default)
         {
-            Response result = QueryBatch(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchResult)result, result);
+            Response result = QueryBatch(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(BatchResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -383,8 +386,8 @@ namespace Azure.Monitor.Query.Logs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<BatchResult>> QueryBatchAsync(BatchContent body, CancellationToken cancellationToken = default)
         {
-            Response result = await QueryBatchAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchResult)result, result);
+            Response result = await QueryBatchAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(BatchResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

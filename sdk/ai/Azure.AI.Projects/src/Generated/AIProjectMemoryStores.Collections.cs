@@ -17,6 +17,7 @@ namespace Azure.AI.Projects.Memory
         internal partial class GetMemoriesAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectMemoryStores _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly BinaryContent _content;
             private readonly string _kind;
@@ -50,9 +51,11 @@ namespace Azure.AI.Projects.Memory
             /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetMemoriesAsyncCollectionResult(AIProjectMemoryStores client, string name, BinaryContent content, string kind, int? limit, string order, string after, string before, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetMemoriesAsyncCollectionResult(AIProjectMemoryStores client, string name, BinaryContent content, string kind, int? limit, string order, string after, string before, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _content = content;
                 _kind = kind;
@@ -74,7 +77,7 @@ namespace Azure.AI.Projects.Memory
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultMemoryItem)result).LastId;
+                    nextToken = AgentsPagedResultMemoryItem.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -88,7 +91,7 @@ namespace Azure.AI.Projects.Memory
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultMemoryItem)page).LastId;
+                string nextPage = AgentsPagedResultMemoryItem.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));

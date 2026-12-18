@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure.Core;
@@ -17,6 +18,7 @@ namespace Azure.AI.Discovery
     public partial class WorkspaceClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://discovery.azure.com/.default" };
         private readonly string _apiVersion;
         private DiscoveryInvestigationsClient _cachedDiscoveryInvestigationsClient;
@@ -56,6 +58,7 @@ namespace Azure.AI.Discovery
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -85,25 +88,25 @@ namespace Azure.AI.Discovery
         /// <summary> Initializes a new instance of DiscoveryInvestigationsClient. </summary>
         public virtual DiscoveryInvestigationsClient GetDiscoveryInvestigationsClient()
         {
-            return Volatile.Read(ref _cachedDiscoveryInvestigationsClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryInvestigationsClient, new DiscoveryInvestigationsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryInvestigationsClient;
+            return Volatile.Read(ref _cachedDiscoveryInvestigationsClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryInvestigationsClient, new DiscoveryInvestigationsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedDiscoveryInvestigationsClient;
         }
 
         /// <summary> Initializes a new instance of DiscoveryConversationsClient. </summary>
         public virtual DiscoveryConversationsClient GetDiscoveryConversationsClient()
         {
-            return Volatile.Read(ref _cachedDiscoveryConversationsClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryConversationsClient, new DiscoveryConversationsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryConversationsClient;
+            return Volatile.Read(ref _cachedDiscoveryConversationsClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryConversationsClient, new DiscoveryConversationsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedDiscoveryConversationsClient;
         }
 
         /// <summary> Initializes a new instance of DiscoveryToolsClient. </summary>
         public virtual DiscoveryToolsClient GetDiscoveryToolsClient()
         {
-            return Volatile.Read(ref _cachedDiscoveryToolsClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryToolsClient, new DiscoveryToolsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryToolsClient;
+            return Volatile.Read(ref _cachedDiscoveryToolsClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryToolsClient, new DiscoveryToolsClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedDiscoveryToolsClient;
         }
 
         /// <summary> Initializes a new instance of DiscoveryTasksClient. </summary>
         public virtual DiscoveryTasksClient GetDiscoveryTasksClient()
         {
-            return Volatile.Read(ref _cachedDiscoveryTasksClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryTasksClient, new DiscoveryTasksClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDiscoveryTasksClient;
+            return Volatile.Read(ref _cachedDiscoveryTasksClient) ?? Interlocked.CompareExchange(ref _cachedDiscoveryTasksClient, new DiscoveryTasksClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedDiscoveryTasksClient;
         }
     }
 }

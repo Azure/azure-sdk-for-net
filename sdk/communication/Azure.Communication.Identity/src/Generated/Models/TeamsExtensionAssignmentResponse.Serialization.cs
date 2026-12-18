@@ -67,6 +67,18 @@ namespace Azure.Communication.Identity
             return DeserializeTeamsExtensionAssignmentResponse(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TeamsExtensionAssignmentResponse"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TeamsExtensionAssignmentResponse FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TeamsExtensionAssignmentResponse>(AzureCommunicationIdentityContext.Default))
+            {
+                return ModelReaderWriter.Read<TeamsExtensionAssignmentResponse>(response.Content, options, AzureCommunicationIdentityContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTeamsExtensionAssignmentResponse(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TeamsExtensionAssignmentResponse>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

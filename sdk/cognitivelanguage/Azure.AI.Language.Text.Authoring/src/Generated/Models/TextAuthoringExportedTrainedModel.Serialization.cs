@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Text.Authoring
             return DeserializeTextAuthoringExportedTrainedModel(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TextAuthoringExportedTrainedModel"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TextAuthoringExportedTrainedModel FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TextAuthoringExportedTrainedModel>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<TextAuthoringExportedTrainedModel>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTextAuthoringExportedTrainedModel(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TextAuthoringExportedTrainedModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

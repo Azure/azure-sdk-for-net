@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeUpdateOperation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UpdateOperation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UpdateOperation FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UpdateOperation>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<UpdateOperation>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUpdateOperation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UpdateOperation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -189,7 +201,7 @@ namespace Azure.IoT.DeviceUpdate
                     {
                         continue;
                     }
-                    update = UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
+                    update = options.ShouldReadThroughProxy<UpdateInfo>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<UpdateInfo>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resourceLocation"u8))
@@ -203,7 +215,7 @@ namespace Azure.IoT.DeviceUpdate
                     {
                         continue;
                     }
-                    error = Error.DeserializeError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<Error>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<Error>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : Error.DeserializeError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("traceId"u8))

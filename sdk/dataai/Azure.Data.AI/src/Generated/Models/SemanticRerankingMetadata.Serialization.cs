@@ -148,7 +148,7 @@ namespace Azure.Data.AI
                     {
                         continue;
                     }
-                    tokenUsage = TokenUsageResult.DeserializeTokenUsageResult(prop.Value, options);
+                    tokenUsage = options.ShouldReadThroughProxy<TokenUsageResult>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<TokenUsageResult>(prop.Value.GetUtf8Bytes(), options, AzureDataAIContext.Default) : TokenUsageResult.DeserializeTokenUsageResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("latency"u8))
@@ -157,7 +157,7 @@ namespace Azure.Data.AI
                     {
                         continue;
                     }
-                    latency = LatencyResult.DeserializeLatencyResult(prop.Value, options);
+                    latency = options.ShouldReadThroughProxy<LatencyResult>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<LatencyResult>(prop.Value.GetUtf8Bytes(), options, AzureDataAIContext.Default) : LatencyResult.DeserializeLatencyResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modelName"u8))

@@ -69,6 +69,18 @@ namespace Azure.AI.Language.Text.Authoring
             return DeserializeTextAuthoringEvaluationState(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TextAuthoringEvaluationState"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TextAuthoringEvaluationState FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TextAuthoringEvaluationState>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<TextAuthoringEvaluationState>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTextAuthoringEvaluationState(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TextAuthoringEvaluationState>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -261,7 +273,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("result"u8))
                 {
-                    result = TextAuthoringEvaluationJobResult.DeserializeTextAuthoringEvaluationJobResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<TextAuthoringEvaluationJobResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringEvaluationJobResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringEvaluationJobResult.DeserializeTextAuthoringEvaluationJobResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

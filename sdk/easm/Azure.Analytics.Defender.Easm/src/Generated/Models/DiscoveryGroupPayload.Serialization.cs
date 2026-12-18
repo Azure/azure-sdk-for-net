@@ -66,6 +66,13 @@ namespace Azure.Analytics.Defender.Easm
             return RequestContent.Create(discoveryGroupPayload, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DiscoveryGroupPayload>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -230,7 +237,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoverySource> array = new List<DiscoverySource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoverySource.DeserializeDiscoverySource(item, options));
+                        DiscoverySource discoverySource = options.ShouldReadThroughProxy<DiscoverySource>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoverySource>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoverySource.DeserializeDiscoverySource(item, options);
+                        array.Add(discoverySource);
                     }
                     seeds = array;
                     continue;
@@ -265,7 +273,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DiscoverySource> array = new List<DiscoverySource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoverySource.DeserializeDiscoverySource(item, options));
+                        DiscoverySource discoverySource = options.ShouldReadThroughProxy<DiscoverySource>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DiscoverySource>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DiscoverySource.DeserializeDiscoverySource(item, options);
+                        array.Add(discoverySource);
                     }
                     excludes = array;
                     continue;

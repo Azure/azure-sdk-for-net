@@ -208,7 +208,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    contentFilterConfiguration = ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
+                    contentFilterConfiguration = options.ShouldReadThroughProxy<ContentFilterConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ContentFilterConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("cpu"u8))
@@ -248,7 +248,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    containerConfiguration = ContainerConfiguration.DeserializeContainerConfiguration(prop.Value, options);
+                    containerConfiguration = options.ShouldReadThroughProxy<ContainerConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ContainerConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ContainerConfiguration.DeserializeContainerConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("protocol_versions"u8))
@@ -260,7 +260,8 @@ namespace Azure.AI.Projects.Agents
                     List<ProtocolVersionRecord> array = new List<ProtocolVersionRecord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ProtocolVersionRecord.DeserializeProtocolVersionRecord(item, options));
+                        ProtocolVersionRecord protocolVersionRecord = options.ShouldReadThroughProxy<ProtocolVersionRecord>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ProtocolVersionRecord>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ProtocolVersionRecord.DeserializeProtocolVersionRecord(item, options);
+                        array.Add(protocolVersionRecord);
                     }
                     versions = array;
                     continue;
@@ -271,7 +272,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    codeConfiguration = CodeConfiguration.DeserializeCodeConfiguration(prop.Value, options);
+                    codeConfiguration = options.ShouldReadThroughProxy<CodeConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<CodeConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : CodeConfiguration.DeserializeCodeConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("telemetry_config"u8))
@@ -280,7 +281,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    telemetryConfig = TelemetryConfiguration.DeserializeTelemetryConfiguration(prop.Value, options);
+                    telemetryConfig = options.ShouldReadThroughProxy<TelemetryConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelemetryConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelemetryConfiguration.DeserializeTelemetryConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("session_configuration"u8))
@@ -289,7 +290,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    sessionConfiguration = SessionConfiguration.DeserializeSessionConfiguration(prop.Value, options);
+                    sessionConfiguration = options.ShouldReadThroughProxy<SessionConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<SessionConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : SessionConfiguration.DeserializeSessionConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("enable_memory_snapshot"u8))
@@ -307,7 +308,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    egressPolicy = EgressPolicy.DeserializeEgressPolicy(prop.Value, options);
+                    egressPolicy = options.ShouldReadThroughProxy<EgressPolicy>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<EgressPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : EgressPolicy.DeserializeEgressPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

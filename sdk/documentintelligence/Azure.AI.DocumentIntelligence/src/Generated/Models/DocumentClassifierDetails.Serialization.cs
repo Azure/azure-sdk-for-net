@@ -68,6 +68,18 @@ namespace Azure.AI.DocumentIntelligence
             return DeserializeDocumentClassifierDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DocumentClassifierDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DocumentClassifierDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DocumentClassifierDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<DocumentClassifierDetails>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDocumentClassifierDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DocumentClassifierDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -232,7 +244,8 @@ namespace Azure.AI.DocumentIntelligence
                     Dictionary<string, ClassifierDocumentTypeDetails> dictionary = new Dictionary<string, ClassifierDocumentTypeDetails>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ClassifierDocumentTypeDetails.DeserializeClassifierDocumentTypeDetails(prop0.Value, options));
+                        ClassifierDocumentTypeDetails classifierDocumentTypeDetails = options.ShouldReadThroughProxy<ClassifierDocumentTypeDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<ClassifierDocumentTypeDetails>(prop0.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : ClassifierDocumentTypeDetails.DeserializeClassifierDocumentTypeDetails(prop0.Value, options);
+                        dictionary.Add(prop0.Name, classifierDocumentTypeDetails);
                     }
                     documentTypes = dictionary;
                     continue;
@@ -246,7 +259,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentIntelligenceWarning> array = new List<DocumentIntelligenceWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentIntelligenceWarning.DeserializeDocumentIntelligenceWarning(item, options));
+                        DocumentIntelligenceWarning documentIntelligenceWarning = options.ShouldReadThroughProxy<DocumentIntelligenceWarning>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentIntelligenceWarning>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentIntelligenceWarning.DeserializeDocumentIntelligenceWarning(item, options);
+                        array.Add(documentIntelligenceWarning);
                     }
                     warnings = array;
                     continue;
@@ -271,10 +285,16 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Converts a response to a DocumentClassifierDetails using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static DocumentClassifierDetails FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DocumentClassifierDetails FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDocumentClassifierDetails(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<DocumentClassifierDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<DocumentClassifierDetails>(element.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            return DeserializeDocumentClassifierDetails(element, options);
         }
     }
 }

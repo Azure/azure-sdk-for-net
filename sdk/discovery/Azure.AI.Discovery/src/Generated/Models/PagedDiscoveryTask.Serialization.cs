@@ -68,6 +68,18 @@ namespace Azure.AI.Discovery
             return DeserializePagedDiscoveryTask(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDiscoveryTask"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDiscoveryTask FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDiscoveryTask>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDiscoveryTask>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDiscoveryTask(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDiscoveryTask>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Discovery
                     List<DiscoveryTask> array = new List<DiscoveryTask>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryTask.DeserializeDiscoveryTask(item, options));
+                        DiscoveryTask discoveryTask = options.ShouldReadThroughProxy<DiscoveryTask>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<DiscoveryTask>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : DiscoveryTask.DeserializeDiscoveryTask(item, options);
+                        array.Add(discoveryTask);
                     }
                     value = array;
                     continue;

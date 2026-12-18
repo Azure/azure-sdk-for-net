@@ -71,6 +71,13 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return RequestContent.Create(synonymAssets, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SynonymAssets>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -153,7 +160,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<WordAlterations> array = new List<WordAlterations>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WordAlterations.DeserializeWordAlterations(item, options));
+                        WordAlterations wordAlterations = options.ShouldReadThroughProxy<WordAlterations>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<WordAlterations>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : WordAlterations.DeserializeWordAlterations(item, options);
+                        array.Add(wordAlterations);
                     }
                     value = array;
                     continue;

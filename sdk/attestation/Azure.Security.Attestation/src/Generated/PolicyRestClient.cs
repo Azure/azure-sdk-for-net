@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Security.Attestation
     internal partial class PolicyRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of PolicyRestClient for mocking. </summary>
@@ -29,12 +31,14 @@ namespace Azure.Security.Attestation
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal PolicyRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal PolicyRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -106,7 +110,7 @@ namespace Azure.Security.Attestation
         internal virtual Response<PolicyResponse> Get(AttestationType attestationType, CancellationToken cancellationToken = default)
         {
             Response result = Get(attestationType.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyResponse)result, result);
+            return Response.FromValue(PolicyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves the current policy for an attestation type. </summary>
@@ -116,7 +120,7 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<PolicyResponse>> GetAsync(AttestationType attestationType, CancellationToken cancellationToken = default)
         {
             Response result = await GetAsync(attestationType.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyResponse)result, result);
+            return Response.FromValue(PolicyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -186,7 +190,7 @@ namespace Azure.Security.Attestation
         {
             using RequestContent content = RequestContent.Create(BinaryData.FromString(newAttestationPolicy));
             Response result = Set(attestationType.ToString(), content, cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyResponse)result, result);
+            return Response.FromValue(PolicyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Sets the policy for a given attestation type. </summary>
@@ -198,7 +202,7 @@ namespace Azure.Security.Attestation
         {
             using RequestContent content = RequestContent.Create(BinaryData.FromString(newAttestationPolicy));
             Response result = await SetAsync(attestationType.ToString(), content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyResponse)result, result);
+            return Response.FromValue(PolicyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -273,7 +277,7 @@ namespace Azure.Security.Attestation
         {
             using RequestContent content = RequestContent.Create(BinaryData.FromString(policyJws));
             Response result = Reset(attestationType.ToString(), content, cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyResponse)result, result);
+            return Response.FromValue(PolicyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -288,7 +292,7 @@ namespace Azure.Security.Attestation
         {
             using RequestContent content = RequestContent.Create(BinaryData.FromString(policyJws));
             Response result = await ResetAsync(attestationType.ToString(), content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyResponse)result, result);
+            return Response.FromValue(PolicyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

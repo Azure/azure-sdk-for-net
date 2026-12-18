@@ -167,7 +167,8 @@ namespace Azure.Compute.Batch
                     List<ExitCodeMapping> array = new List<ExitCodeMapping>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExitCodeMapping.DeserializeExitCodeMapping(item, options));
+                        ExitCodeMapping exitCodeMapping = options.ShouldReadThroughProxy<ExitCodeMapping>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ExitCodeMapping>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ExitCodeMapping.DeserializeExitCodeMapping(item, options);
+                        array.Add(exitCodeMapping);
                     }
                     exitCodes = array;
                     continue;
@@ -181,7 +182,8 @@ namespace Azure.Compute.Batch
                     List<ExitCodeRangeMapping> array = new List<ExitCodeRangeMapping>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExitCodeRangeMapping.DeserializeExitCodeRangeMapping(item, options));
+                        ExitCodeRangeMapping exitCodeRangeMapping = options.ShouldReadThroughProxy<ExitCodeRangeMapping>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ExitCodeRangeMapping>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ExitCodeRangeMapping.DeserializeExitCodeRangeMapping(item, options);
+                        array.Add(exitCodeRangeMapping);
                     }
                     exitCodeRanges = array;
                     continue;
@@ -192,7 +194,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    preProcessingError = ExitOptions.DeserializeExitOptions(prop.Value, options);
+                    preProcessingError = options.ShouldReadThroughProxy<ExitOptions>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ExitOptions>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ExitOptions.DeserializeExitOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fileUploadError"u8))
@@ -201,7 +203,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    fileUploadError = ExitOptions.DeserializeExitOptions(prop.Value, options);
+                    fileUploadError = options.ShouldReadThroughProxy<ExitOptions>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ExitOptions>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ExitOptions.DeserializeExitOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("default"u8))
@@ -210,7 +212,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    defaultExitOptions = ExitOptions.DeserializeExitOptions(prop.Value, options);
+                    defaultExitOptions = options.ShouldReadThroughProxy<ExitOptions>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ExitOptions>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ExitOptions.DeserializeExitOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

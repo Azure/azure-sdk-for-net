@@ -306,7 +306,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    intersects = GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
+                    intersects = options.ShouldReadThroughProxy<GeoJsonGeometry>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<GeoJsonGeometry>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : GeoJsonGeometry.DeserializeGeoJsonGeometry(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("query"u8))
@@ -365,7 +365,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<StacSortExtension> array = new List<StacSortExtension>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(StacSortExtension.DeserializeStacSortExtension(item, options));
+                        StacSortExtension stacSortExtension = options.ShouldReadThroughProxy<StacSortExtension>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacSortExtension>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : StacSortExtension.DeserializeStacSortExtension(item, options);
+                        array.Add(stacSortExtension);
                     }
                     sortBy = array;
                     continue;
@@ -385,7 +386,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    metadata = MosaicMetadata.DeserializeMosaicMetadata(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<MosaicMetadata>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<MosaicMetadata>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : MosaicMetadata.DeserializeMosaicMetadata(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

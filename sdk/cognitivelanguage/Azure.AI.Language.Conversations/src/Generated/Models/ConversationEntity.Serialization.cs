@@ -195,7 +195,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ResolutionBase> array = new List<ResolutionBase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResolutionBase.DeserializeResolutionBase(item, options));
+                        ResolutionBase resolutionBase = options.ShouldReadThroughProxy<ResolutionBase>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ResolutionBase>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ResolutionBase.DeserializeResolutionBase(item, options);
+                        array.Add(resolutionBase);
                     }
                     resolutions = array;
                     continue;
@@ -209,7 +210,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ConversationEntityExtraInformation> array = new List<ConversationEntityExtraInformation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationEntityExtraInformation.DeserializeConversationEntityExtraInformation(item, options));
+                        ConversationEntityExtraInformation conversationEntityExtraInformation = options.ShouldReadThroughProxy<ConversationEntityExtraInformation>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationEntityExtraInformation>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationEntityExtraInformation.DeserializeConversationEntityExtraInformation(item, options);
+                        array.Add(conversationEntityExtraInformation);
                     }
                     extraInformation = array;
                     continue;

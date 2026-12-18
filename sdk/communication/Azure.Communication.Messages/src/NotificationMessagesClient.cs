@@ -106,6 +106,7 @@ namespace Azure.Communication.Messages
         private NotificationMessagesClient(Uri endpoint, HttpPipeline httpPipeline, CommunicationMessagesClientOptions options)
         {
             ClientDiagnostics = new ClientDiagnostics(options);
+            _modelReaderWriterOptions = options.ToWireOptions();
             Pipeline = httpPipeline;
             _endpoint = endpoint;
             _apiVersion = options.Version;

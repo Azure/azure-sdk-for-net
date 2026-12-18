@@ -132,7 +132,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("customMultiLabelClassificationResult"u8))
                 {
-                    customMultiLabelClassificationResult = DocumentMultiLabelClassificationEvalResult.DeserializeDocumentMultiLabelClassificationEvalResult(prop.Value, options);
+                    customMultiLabelClassificationResult = options.ShouldReadThroughProxy<DocumentMultiLabelClassificationEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentMultiLabelClassificationEvalResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentMultiLabelClassificationEvalResult.DeserializeDocumentMultiLabelClassificationEvalResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

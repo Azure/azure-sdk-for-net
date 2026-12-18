@@ -144,7 +144,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("delegation"u8))
                 {
-                    delegation = VoiceAgentLiveDelegationItem.DeserializeVoiceAgentLiveDelegationItem(prop.Value, options);
+                    delegation = options.ShouldReadThroughProxy<VoiceAgentLiveDelegationItem>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentLiveDelegationItem>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentLiveDelegationItem.DeserializeVoiceAgentLiveDelegationItem(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

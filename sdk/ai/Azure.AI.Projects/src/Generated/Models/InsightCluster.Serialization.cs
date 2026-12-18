@@ -200,7 +200,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<InsightCluster> array = new List<InsightCluster>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeInsightCluster(item, options));
+                        InsightCluster insightCluster = options.ShouldReadThroughProxy<InsightCluster>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InsightCluster>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DeserializeInsightCluster(item, options);
+                        array.Add(insightCluster);
                     }
                     subClusters = array;
                     continue;
@@ -214,7 +215,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<InsightSample> array = new List<InsightSample>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InsightSample.DeserializeInsightSample(item, options));
+                        InsightSample insightSample = options.ShouldReadThroughProxy<InsightSample>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InsightSample>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : InsightSample.DeserializeInsightSample(item, options);
+                        array.Add(insightSample);
                     }
                     samples = array;
                     continue;

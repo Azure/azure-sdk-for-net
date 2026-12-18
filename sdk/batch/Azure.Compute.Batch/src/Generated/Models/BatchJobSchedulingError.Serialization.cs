@@ -173,7 +173,8 @@ namespace Azure.Compute.Batch
                     List<BatchNameValuePair> array = new List<BatchNameValuePair>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchNameValuePair.DeserializeBatchNameValuePair(item, options));
+                        BatchNameValuePair batchNameValuePair = options.ShouldReadThroughProxy<BatchNameValuePair>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchNameValuePair>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchNameValuePair.DeserializeBatchNameValuePair(item, options);
+                        array.Add(batchNameValuePair);
                     }
                     details = array;
                     continue;

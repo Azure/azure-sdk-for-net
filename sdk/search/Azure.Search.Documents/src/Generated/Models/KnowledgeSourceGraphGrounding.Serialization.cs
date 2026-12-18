@@ -146,7 +146,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    index = KnowledgeSourceGraphGroundingIndex.DeserializeKnowledgeSourceGraphGroundingIndex(prop.Value, options);
+                    index = options.ShouldReadThroughProxy<KnowledgeSourceGraphGroundingIndex>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceGraphGroundingIndex>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceGraphGroundingIndex.DeserializeKnowledgeSourceGraphGroundingIndex(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

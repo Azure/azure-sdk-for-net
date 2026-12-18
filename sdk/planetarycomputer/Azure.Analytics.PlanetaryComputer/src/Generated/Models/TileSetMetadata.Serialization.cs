@@ -63,6 +63,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeTileSetMetadata(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TileSetMetadata"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TileSetMetadata FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TileSetMetadata>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<TileSetMetadata>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTileSetMetadata(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TileSetMetadata>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -202,7 +214,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<TileSetLink> array = new List<TileSetLink>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TileSetLink.DeserializeTileSetLink(item, options));
+                        TileSetLink tileSetLink = options.ShouldReadThroughProxy<TileSetLink>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TileSetLink>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TileSetLink.DeserializeTileSetLink(item, options);
+                        array.Add(tileSetLink);
                     }
                     links = array;
                     continue;
@@ -213,7 +226,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    boundingBox = TileSetBoundingBox.DeserializeTileSetBoundingBox(prop.Value, options);
+                    boundingBox = options.ShouldReadThroughProxy<TileSetBoundingBox>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TileSetBoundingBox>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TileSetBoundingBox.DeserializeTileSetBoundingBox(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("accessConstraints"u8))
@@ -230,7 +243,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<TileMatrixSetLimitsEntry> array = new List<TileMatrixSetLimitsEntry>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TileMatrixSetLimitsEntry.DeserializeTileMatrixSetLimitsEntry(item, options));
+                        TileMatrixSetLimitsEntry tileMatrixSetLimitsEntry = options.ShouldReadThroughProxy<TileMatrixSetLimitsEntry>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<TileMatrixSetLimitsEntry>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : TileMatrixSetLimitsEntry.DeserializeTileMatrixSetLimitsEntry(item, options);
+                        array.Add(tileMatrixSetLimitsEntry);
                     }
                     tileMatrixSetLimits = array;
                     continue;

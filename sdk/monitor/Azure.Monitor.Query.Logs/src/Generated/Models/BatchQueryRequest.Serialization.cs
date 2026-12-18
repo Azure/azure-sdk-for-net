@@ -183,7 +183,7 @@ namespace Azure.Monitor.Query.Logs.Models
                 }
                 if (prop.NameEquals("body"u8))
                 {
-                    body = QueryBody.DeserializeQueryBody(prop.Value, options);
+                    body = options.ShouldReadThroughProxy<QueryBody>(AzureMonitorQueryLogsContext.Default) ? ModelReaderWriter.Read<QueryBody>(prop.Value.GetUtf8Bytes(), options, AzureMonitorQueryLogsContext.Default) : QueryBody.DeserializeQueryBody(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("path"u8))

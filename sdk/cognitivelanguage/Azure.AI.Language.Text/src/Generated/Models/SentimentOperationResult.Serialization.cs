@@ -138,7 +138,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("results"u8))
                 {
-                    results = SentimentResult.DeserializeSentimentResult(prop.Value, options);
+                    results = options.ShouldReadThroughProxy<SentimentResult>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<SentimentResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : SentimentResult.DeserializeSentimentResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

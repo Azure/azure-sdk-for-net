@@ -159,7 +159,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("actor"u8))
                 {
-                    actor = EvaluatorDiagnosticActor.DeserializeEvaluatorDiagnosticActor(prop.Value, options);
+                    actor = options.ShouldReadThroughProxy<EvaluatorDiagnosticActor>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorDiagnosticActor>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorDiagnosticActor.DeserializeEvaluatorDiagnosticActor(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("prior_version"u8))

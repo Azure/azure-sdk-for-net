@@ -202,7 +202,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    entities = ConversationAuthoringExportedEntityList.DeserializeConversationAuthoringExportedEntityList(prop.Value, options);
+                    entities = options.ShouldReadThroughProxy<ConversationAuthoringExportedEntityList>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringExportedEntityList>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringExportedEntityList.DeserializeConversationAuthoringExportedEntityList(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("prebuilts"u8))
@@ -214,7 +214,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ConversationAuthoringExportedPrebuiltEntity> array = new List<ConversationAuthoringExportedPrebuiltEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringExportedPrebuiltEntity.DeserializeConversationAuthoringExportedPrebuiltEntity(item, options));
+                        ConversationAuthoringExportedPrebuiltEntity conversationAuthoringExportedPrebuiltEntity = options.ShouldReadThroughProxy<ConversationAuthoringExportedPrebuiltEntity>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringExportedPrebuiltEntity>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringExportedPrebuiltEntity.DeserializeConversationAuthoringExportedPrebuiltEntity(item, options);
+                        array.Add(conversationAuthoringExportedPrebuiltEntity);
                     }
                     prebuilts = array;
                     continue;
@@ -225,7 +226,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    regex = ExportedEntityRegex.DeserializeExportedEntityRegex(prop.Value, options);
+                    regex = options.ShouldReadThroughProxy<ExportedEntityRegex>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedEntityRegex>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ExportedEntityRegex.DeserializeExportedEntityRegex(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("requiredComponents"u8))

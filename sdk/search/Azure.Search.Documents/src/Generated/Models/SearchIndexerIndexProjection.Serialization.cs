@@ -143,7 +143,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexerIndexProjectionSelector> array = new List<SearchIndexerIndexProjectionSelector>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexerIndexProjectionSelector.DeserializeSearchIndexerIndexProjectionSelector(item, options));
+                        SearchIndexerIndexProjectionSelector searchIndexerIndexProjectionSelector = options.ShouldReadThroughProxy<SearchIndexerIndexProjectionSelector>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerIndexProjectionSelector>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerIndexProjectionSelector.DeserializeSearchIndexerIndexProjectionSelector(item, options);
+                        array.Add(searchIndexerIndexProjectionSelector);
                     }
                     selectors = array;
                     continue;
@@ -154,7 +155,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    parameters = SearchIndexerIndexProjectionsParameters.DeserializeSearchIndexerIndexProjectionsParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<SearchIndexerIndexProjectionsParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerIndexProjectionsParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerIndexProjectionsParameters.DeserializeSearchIndexerIndexProjectionsParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

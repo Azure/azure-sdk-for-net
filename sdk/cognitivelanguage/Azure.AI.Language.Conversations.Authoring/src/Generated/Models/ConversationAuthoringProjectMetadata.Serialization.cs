@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializeConversationAuthoringProjectMetadata(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConversationAuthoringProjectMetadata"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ConversationAuthoringProjectMetadata FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ConversationAuthoringProjectMetadata>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<ConversationAuthoringProjectMetadata>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeConversationAuthoringProjectMetadata(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ConversationAuthoringProjectMetadata>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -221,7 +233,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    settings = ConversationAuthoringProjectSettings.DeserializeConversationAuthoringProjectSettings(prop.Value, options);
+                    settings = options.ShouldReadThroughProxy<ConversationAuthoringProjectSettings>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringProjectSettings>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringProjectSettings.DeserializeConversationAuthoringProjectSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageInputContainerName"u8))

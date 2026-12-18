@@ -132,7 +132,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("connected_agent"u8))
                 {
-                    connectedAgent = RunStepConnectedAgent.DeserializeRunStepConnectedAgent(prop.Value, options);
+                    connectedAgent = options.ShouldReadThroughProxy<RunStepConnectedAgent>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepConnectedAgent>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepConnectedAgent.DeserializeRunStepConnectedAgent(prop.Value, options);
                     continue;
                 }
             }

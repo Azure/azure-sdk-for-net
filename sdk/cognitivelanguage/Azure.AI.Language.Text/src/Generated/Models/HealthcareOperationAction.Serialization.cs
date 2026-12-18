@@ -128,7 +128,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    parameters = HealthcareTaskParameters.DeserializeHealthcareTaskParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<HealthcareTaskParameters>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<HealthcareTaskParameters>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : HealthcareTaskParameters.DeserializeHealthcareTaskParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

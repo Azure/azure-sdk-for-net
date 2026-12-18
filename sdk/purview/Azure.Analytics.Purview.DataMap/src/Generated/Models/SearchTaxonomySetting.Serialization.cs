@@ -167,7 +167,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    facet = SearchFacetItem.DeserializeSearchFacetItem(prop.Value, options);
+                    facet = options.ShouldReadThroughProxy<SearchFacetItem>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetItem>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetItem.DeserializeSearchFacetItem(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

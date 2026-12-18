@@ -138,7 +138,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ExportedEntityRegexExpression> array = new List<ExportedEntityRegexExpression>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedEntityRegexExpression.DeserializeExportedEntityRegexExpression(item, options));
+                        ExportedEntityRegexExpression exportedEntityRegexExpression = options.ShouldReadThroughProxy<ExportedEntityRegexExpression>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedEntityRegexExpression>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ExportedEntityRegexExpression.DeserializeExportedEntityRegexExpression(item, options);
+                        array.Add(exportedEntityRegexExpression);
                     }
                     expressions = array;
                     continue;

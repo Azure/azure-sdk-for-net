@@ -216,7 +216,8 @@ namespace Azure.Compute.Batch
                     List<IPTag> array = new List<IPTag>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IPTag.DeserializeIPTag(item, options));
+                        IPTag ipTag = options.ShouldReadThroughProxy<IPTag>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<IPTag>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : IPTag.DeserializeIPTag(item, options);
+                        array.Add(ipTag);
                     }
                     ipTags = array;
                     continue;

@@ -124,7 +124,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    azureOpenAIParameters = AzureOpenAIVectorizerParameters.DeserializeAzureOpenAIVectorizerParameters(prop.Value, options);
+                    azureOpenAIParameters = options.ShouldReadThroughProxy<AzureOpenAIVectorizerParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AzureOpenAIVectorizerParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AzureOpenAIVectorizerParameters.DeserializeAzureOpenAIVectorizerParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

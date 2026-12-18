@@ -148,7 +148,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("confidenceScores"u8))
                 {
-                    confidenceScores = TargetConfidenceScoreLabel.DeserializeTargetConfidenceScoreLabel(prop.Value, options);
+                    confidenceScores = options.ShouldReadThroughProxy<TargetConfidenceScoreLabel>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<TargetConfidenceScoreLabel>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : TargetConfidenceScoreLabel.DeserializeTargetConfidenceScoreLabel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("offset"u8))

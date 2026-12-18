@@ -145,7 +145,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<MetadataRecord> array = new List<MetadataRecord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetadataRecord.DeserializeMetadataRecord(item, options));
+                        MetadataRecord metadataRecord = options.ShouldReadThroughProxy<MetadataRecord>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<MetadataRecord>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : MetadataRecord.DeserializeMetadataRecord(item, options);
+                        array.Add(metadataRecord);
                     }
                     metadata = array;
                     continue;

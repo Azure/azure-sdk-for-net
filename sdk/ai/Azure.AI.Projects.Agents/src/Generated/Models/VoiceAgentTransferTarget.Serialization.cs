@@ -155,14 +155,15 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentTransferDestination> array = new List<VoiceAgentTransferDestination>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceAgentTransferDestination.DeserializeVoiceAgentTransferDestination(item, options));
+                        VoiceAgentTransferDestination voiceAgentTransferDestination = options.ShouldReadThroughProxy<VoiceAgentTransferDestination>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentTransferDestination>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentTransferDestination.DeserializeVoiceAgentTransferDestination(item, options);
+                        array.Add(voiceAgentTransferDestination);
                     }
                     destinations = array;
                     continue;
                 }
                 if (prop.NameEquals("routing"u8))
                 {
-                    routing = VoiceAgentTransferRouting.DeserializeVoiceAgentTransferRouting(prop.Value, options);
+                    routing = options.ShouldReadThroughProxy<VoiceAgentTransferRouting>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentTransferRouting>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentTransferRouting.DeserializeVoiceAgentTransferRouting(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -41,6 +41,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             Argument.AssertNotNull(endpoint, nameof(endpoint));
             Argument.AssertNotNull(credential, nameof(credential));
             options ??= new QuestionAnsweringClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             ClientOptions = options;
             ClientDiagnostics = new ClientDiagnostics(options, true);
@@ -79,6 +80,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             Argument.AssertNotNull(endpoint, nameof(endpoint));
             Argument.AssertNotNull(credential, nameof(credential));
             options ??= new QuestionAnsweringClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             var audience = options.Audience ?? QuestionAnsweringAudience.AzurePublicCloud;
             var authorizationScope = $"{audience}/.default";

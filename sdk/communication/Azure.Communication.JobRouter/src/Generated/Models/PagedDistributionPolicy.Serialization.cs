@@ -68,6 +68,18 @@ namespace Azure.Communication.JobRouter
             return DeserializePagedDistributionPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDistributionPolicy"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDistributionPolicy FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDistributionPolicy>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDistributionPolicy>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDistributionPolicy(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDistributionPolicy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Communication.JobRouter
                     List<DistributionPolicy> array = new List<DistributionPolicy>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DistributionPolicy.DeserializeDistributionPolicy(item, options));
+                        DistributionPolicy distributionPolicy = options.ShouldReadThroughProxy<DistributionPolicy>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<DistributionPolicy>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : DistributionPolicy.DeserializeDistributionPolicy(item, options);
+                        array.Add(distributionPolicy);
                     }
                     value = array;
                     continue;

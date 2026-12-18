@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("input_tokens_details"u8))
                 {
-                    inputTokensDetails = InputTokensDetailsResource.DeserializeInputTokensDetailsResource(prop.Value, options);
+                    inputTokensDetails = options.ShouldReadThroughProxy<InputTokensDetailsResource>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<InputTokensDetailsResource>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : InputTokensDetailsResource.DeserializeInputTokensDetailsResource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_tokens"u8))
@@ -152,7 +152,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("output_tokens_details"u8))
                 {
-                    outputTokensDetails = OutputTokensDetailsResource.DeserializeOutputTokensDetailsResource(prop.Value, options);
+                    outputTokensDetails = options.ShouldReadThroughProxy<OutputTokensDetailsResource>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<OutputTokensDetailsResource>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : OutputTokensDetailsResource.DeserializeOutputTokensDetailsResource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("total_tokens"u8))

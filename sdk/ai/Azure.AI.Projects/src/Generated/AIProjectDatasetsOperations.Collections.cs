@@ -17,6 +17,7 @@ namespace Azure.AI.Projects
         internal partial class GetDatasetVersionsCollectionResult : CollectionResult
         {
             private readonly AIProjectDatasetsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
@@ -24,9 +25,11 @@ namespace Azure.AI.Projects
             /// <param name="client"> The AIProjectDatasetsOperations client used to send requests. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDatasetVersionsCollectionResult(AIProjectDatasetsOperations client, string name, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDatasetVersionsCollectionResult(AIProjectDatasetsOperations client, string name, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _options = options;
             }
@@ -42,7 +45,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDataset)result).NextLink;
+                    nextPageUri = PagedAIProjectDataset.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -56,7 +59,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDataset)page).NextLink;
+                Uri nextPage = PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -88,6 +91,7 @@ namespace Azure.AI.Projects
         internal partial class GetDatasetVersionsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectDatasetsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
@@ -95,9 +99,11 @@ namespace Azure.AI.Projects
             /// <param name="client"> The AIProjectDatasetsOperations client used to send requests. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDatasetVersionsAsyncCollectionResult(AIProjectDatasetsOperations client, string name, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDatasetVersionsAsyncCollectionResult(AIProjectDatasetsOperations client, string name, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _options = options;
             }
@@ -113,7 +119,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDataset)result).NextLink;
+                    nextPageUri = PagedAIProjectDataset.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -127,7 +133,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDataset)page).NextLink;
+                Uri nextPage = PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -159,6 +165,7 @@ namespace Azure.AI.Projects
         internal partial class GetDatasetVersionsCollectionResultOfT : CollectionResult<AIProjectDataset>
         {
             private readonly AIProjectDatasetsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
@@ -166,9 +173,11 @@ namespace Azure.AI.Projects
             /// <param name="client"> The AIProjectDatasetsOperations client used to send requests. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDatasetVersionsCollectionResultOfT(AIProjectDatasetsOperations client, string name, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDatasetVersionsCollectionResultOfT(AIProjectDatasetsOperations client, string name, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _options = options;
             }
@@ -184,7 +193,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDataset)result).NextLink;
+                    nextPageUri = PagedAIProjectDataset.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -198,7 +207,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDataset)page).NextLink;
+                Uri nextPage = PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -214,7 +223,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<AIProjectDataset> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedAIProjectDataset)page).Value;
+                return PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -238,6 +247,7 @@ namespace Azure.AI.Projects
         internal partial class GetDatasetVersionsAsyncCollectionResultOfT : AsyncCollectionResult<AIProjectDataset>
         {
             private readonly AIProjectDatasetsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly RequestOptions _options;
 
@@ -245,9 +255,11 @@ namespace Azure.AI.Projects
             /// <param name="client"> The AIProjectDatasetsOperations client used to send requests. </param>
             /// <param name="name"> The name of the resource. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDatasetVersionsAsyncCollectionResultOfT(AIProjectDatasetsOperations client, string name, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDatasetVersionsAsyncCollectionResultOfT(AIProjectDatasetsOperations client, string name, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _options = options;
             }
@@ -263,7 +275,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDataset)result).NextLink;
+                    nextPageUri = PagedAIProjectDataset.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -277,7 +289,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDataset)page).NextLink;
+                Uri nextPage = PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -293,7 +305,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<AIProjectDataset> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (AIProjectDataset item in ((PagedAIProjectDataset)page).Value)
+                foreach (AIProjectDataset item in PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();
@@ -321,14 +333,17 @@ namespace Azure.AI.Projects
         internal partial class GetDatasetsCollectionResult : CollectionResult
         {
             private readonly AIProjectDatasetsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetDatasetsCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectDatasetsOperations client used to send requests. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDatasetsCollectionResult(AIProjectDatasetsOperations client, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDatasetsCollectionResult(AIProjectDatasetsOperations client, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _options = options;
             }
 
@@ -343,7 +358,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDataset)result).NextLink;
+                    nextPageUri = PagedAIProjectDataset.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -357,7 +372,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDataset)page).NextLink;
+                Uri nextPage = PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -389,14 +404,17 @@ namespace Azure.AI.Projects
         internal partial class GetDatasetsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AIProjectDatasetsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetDatasetsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectDatasetsOperations client used to send requests. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDatasetsAsyncCollectionResult(AIProjectDatasetsOperations client, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDatasetsAsyncCollectionResult(AIProjectDatasetsOperations client, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _options = options;
             }
 
@@ -411,7 +429,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDataset)result).NextLink;
+                    nextPageUri = PagedAIProjectDataset.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -425,7 +443,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDataset)page).NextLink;
+                Uri nextPage = PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -457,14 +475,17 @@ namespace Azure.AI.Projects
         internal partial class GetDatasetsCollectionResultOfT : CollectionResult<AIProjectDataset>
         {
             private readonly AIProjectDatasetsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetDatasetsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectDatasetsOperations client used to send requests. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDatasetsCollectionResultOfT(AIProjectDatasetsOperations client, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDatasetsCollectionResultOfT(AIProjectDatasetsOperations client, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _options = options;
             }
 
@@ -479,7 +500,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDataset)result).NextLink;
+                    nextPageUri = PagedAIProjectDataset.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -493,7 +514,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDataset)page).NextLink;
+                Uri nextPage = PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -509,7 +530,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<AIProjectDataset> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedAIProjectDataset)page).Value;
+                return PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -533,14 +554,17 @@ namespace Azure.AI.Projects
         internal partial class GetDatasetsAsyncCollectionResultOfT : AsyncCollectionResult<AIProjectDataset>
         {
             private readonly AIProjectDatasetsOperations _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestOptions _options;
 
             /// <summary> Initializes a new instance of GetDatasetsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The AIProjectDatasetsOperations client used to send requests. </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetDatasetsAsyncCollectionResultOfT(AIProjectDatasetsOperations client, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDatasetsAsyncCollectionResultOfT(AIProjectDatasetsOperations client, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _options = options;
             }
 
@@ -555,7 +579,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedAIProjectDataset)result).NextLink;
+                    nextPageUri = PagedAIProjectDataset.FromClientResult(result, _modelReaderWriterOptions).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -569,7 +593,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedAIProjectDataset)page).NextLink;
+                Uri nextPage = PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -585,7 +609,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<AIProjectDataset> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (AIProjectDataset item in ((PagedAIProjectDataset)page).Value)
+                foreach (AIProjectDataset item in PagedAIProjectDataset.FromClientResult(page, _modelReaderWriterOptions).Value)
                 {
                     yield return item;
                     await Task.Yield();

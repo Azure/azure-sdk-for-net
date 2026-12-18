@@ -179,7 +179,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    shortAnswer = AnswerSpan.DeserializeAnswerSpan(prop.Value, options);
+                    shortAnswer = options.ShouldReadThroughProxy<AnswerSpan>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<AnswerSpan>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : AnswerSpan.DeserializeAnswerSpan(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("offset"u8))

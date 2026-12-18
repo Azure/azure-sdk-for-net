@@ -156,7 +156,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<ExportedDocumentClass> array = new List<ExportedDocumentClass>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExportedDocumentClass.DeserializeExportedDocumentClass(item, options));
+                        ExportedDocumentClass exportedDocumentClass = options.ShouldReadThroughProxy<ExportedDocumentClass>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<ExportedDocumentClass>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : ExportedDocumentClass.DeserializeExportedDocumentClass(item, options);
+                        array.Add(exportedDocumentClass);
                     }
                     classes = array;
                     continue;

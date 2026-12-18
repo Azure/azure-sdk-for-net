@@ -36,6 +36,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(credential, nameof(credential));
             options ??= new BatchClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             _namedKeyCredential = credential;
@@ -61,6 +62,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNull(endpoint, nameof(endpoint));
             Argument.AssertNotNull(credential, nameof(credential));
             options ??= new BatchClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             string scope = $"{options.Audience ?? BatchAudience.AzurePublicCloud}/.default";

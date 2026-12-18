@@ -63,6 +63,18 @@ namespace Azure.AI.AnomalyDetector
             return DeserializeMultivariateLastDetectionResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="MultivariateLastDetectionResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static MultivariateLastDetectionResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<MultivariateLastDetectionResult>(AzureAIAnomalyDetectorContext.Default))
+            {
+                return ModelReaderWriter.Read<MultivariateLastDetectionResult>(response.Content, options, AzureAIAnomalyDetectorContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeMultivariateLastDetectionResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<MultivariateLastDetectionResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +169,8 @@ namespace Azure.AI.AnomalyDetector
                     List<VariableState> array = new List<VariableState>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VariableState.DeserializeVariableState(item, options));
+                        VariableState variableState = options.ShouldReadThroughProxy<VariableState>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<VariableState>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : VariableState.DeserializeVariableState(item, options);
+                        array.Add(variableState);
                     }
                     variableStates = array;
                     continue;
@@ -171,7 +184,8 @@ namespace Azure.AI.AnomalyDetector
                     List<AnomalyState> array = new List<AnomalyState>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnomalyState.DeserializeAnomalyState(item, options));
+                        AnomalyState anomalyState = options.ShouldReadThroughProxy<AnomalyState>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<AnomalyState>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : AnomalyState.DeserializeAnomalyState(item, options);
+                        array.Add(anomalyState);
                     }
                     results = array;
                     continue;

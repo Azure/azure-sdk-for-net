@@ -21,6 +21,7 @@ namespace Azure.AI.Projects.Agents
     public partial class AgentSessionFiles
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AgentSessionFiles for mocking. </summary>
@@ -33,12 +34,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AgentSessionFiles(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal AgentSessionFiles(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -124,7 +127,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual ClientResult<SessionFileWriteResult> Upload(string agentName, string agentSessionId, string path, BinaryData content, CancellationToken cancellationToken = default)
         {
             ClientResult result = Upload(agentName, agentSessionId, path, BinaryContent.Create(content), cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((SessionFileWriteResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(SessionFileWriteResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -140,7 +143,7 @@ namespace Azure.AI.Projects.Agents
         internal virtual async Task<ClientResult<SessionFileWriteResult>> UploadAsync(string agentName, string agentSessionId, string path, BinaryData content, CancellationToken cancellationToken = default)
         {
             ClientResult result = await UploadAsync(agentName, agentSessionId, path, BinaryContent.Create(content), cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((SessionFileWriteResult)result, result.GetRawResponse());
+            return ClientResult.FromValue(SessionFileWriteResult.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>

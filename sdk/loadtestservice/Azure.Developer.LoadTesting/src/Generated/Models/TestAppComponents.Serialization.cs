@@ -63,6 +63,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeTestAppComponents(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TestAppComponents"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TestAppComponents FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TestAppComponents>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<TestAppComponents>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTestAppComponents(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TestAppComponents>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -170,7 +182,8 @@ namespace Azure.Developer.LoadTesting
                     Dictionary<string, LoadTestingAppComponent> dictionary = new Dictionary<string, LoadTestingAppComponent>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, LoadTestingAppComponent.DeserializeLoadTestingAppComponent(prop0.Value, options));
+                        LoadTestingAppComponent loadTestingAppComponent = options.ShouldReadThroughProxy<LoadTestingAppComponent>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<LoadTestingAppComponent>(prop0.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTestingAppComponent.DeserializeLoadTestingAppComponent(prop0.Value, options);
+                        dictionary.Add(prop0.Name, loadTestingAppComponent);
                     }
                     components = dictionary;
                     continue;

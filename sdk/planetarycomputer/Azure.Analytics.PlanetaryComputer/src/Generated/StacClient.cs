@@ -7,6 +7,7 @@
 
 using System;
 using System.ClientModel;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
@@ -22,6 +23,7 @@ namespace Azure.Analytics.PlanetaryComputer
     public partial class StacClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of StacClient for mocking. </summary>
@@ -34,12 +36,14 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal StacClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal StacClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -138,10 +142,10 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = CreateCollectionAsset(collectionId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -160,10 +164,10 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = await CreateCollectionAssetAsync(collectionId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -257,10 +261,10 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = ReplaceCollectionAsset(collectionId, assetId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update an existing asset in a given collection. </summary>
@@ -278,10 +282,10 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = await ReplaceCollectionAssetAsync(collectionId, assetId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -365,7 +369,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
             Response result = DeleteCollectionAsset(collectionId, assetId, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Delete an asset from a given collection. </summary>
@@ -381,7 +385,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
             Response result = await DeleteCollectionAssetAsync(collectionId, assetId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -459,7 +463,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = GetCollectionConfiguration(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((UserCollectionSettings)result, result);
+            return Response.FromValue(UserCollectionSettings.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the complete user configuration for a given collection. </summary>
@@ -473,7 +477,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await GetCollectionConfigurationAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UserCollectionSettings)result, result);
+            return Response.FromValue(UserCollectionSettings.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -556,8 +560,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = AddMosaic(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = AddMosaic(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(StacMosaic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Add a mosaic definition to a given collection. </summary>
@@ -572,8 +576,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await AddMosaicAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = await AddMosaicAsync(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(StacMosaic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -662,8 +666,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceMosaic(collectionId, mosaicId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = ReplaceMosaic(collectionId, mosaicId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(StacMosaic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update a mosaic definition from a given collection. </summary>
@@ -680,8 +684,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceMosaicAsync(collectionId, mosaicId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacMosaic)result, result);
+            Response result = await ReplaceMosaicAsync(collectionId, mosaicId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(StacMosaic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -863,7 +867,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
             Response result = GetMosaic(collectionId, mosaicId, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacMosaic)result, result);
+            return Response.FromValue(StacMosaic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a mosaic definition from a given collection. </summary>
@@ -879,7 +883,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(mosaicId, nameof(mosaicId));
 
             Response result = await GetMosaicAsync(collectionId, mosaicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacMosaic)result, result);
+            return Response.FromValue(StacMosaic.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -962,7 +966,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(StacMosaic.DeserializeStacMosaic(item, ModelSerializationExtensions.WireOptions));
+                StacMosaic stacMosaic = _modelReaderWriterOptions.ShouldReadThroughProxy<StacMosaic>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacMosaic>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : StacMosaic.DeserializeStacMosaic(item, _modelReaderWriterOptions);
+                value.Add(stacMosaic);
             }
             return Response.FromValue((IReadOnlyList<StacMosaic>)value, result);
         }
@@ -983,7 +988,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(StacMosaic.DeserializeStacMosaic(item, ModelSerializationExtensions.WireOptions));
+                StacMosaic stacMosaic = _modelReaderWriterOptions.ShouldReadThroughProxy<StacMosaic>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacMosaic>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : StacMosaic.DeserializeStacMosaic(item, _modelReaderWriterOptions);
+                value.Add(stacMosaic);
             }
             return Response.FromValue((IReadOnlyList<StacMosaic>)value, result);
         }
@@ -1045,7 +1051,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return CreateCollection(waitUntil, body, cancellationToken.ToRequestContext());
+            return CreateCollection(waitUntil, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Create a new collection in the GeoCatalog instance. </summary>
@@ -1057,7 +1063,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return await CreateCollectionAsync(waitUntil, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreateCollectionAsync(waitUntil, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1140,8 +1146,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceCollection(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            Response result = ReplaceCollection(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Replace an existing collection in the GeoCatalog instance. </summary>
@@ -1156,8 +1162,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceCollectionAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            Response result = await ReplaceCollectionAsync(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Delete a collection in the GeoCatalog instance. </summary>
@@ -1317,7 +1323,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = GetCollection(collectionId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCollection)result, result);
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a collection in the GeoCatalog instance. </summary>
@@ -1333,7 +1339,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await GetCollectionAsync(collectionId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCollection)result, result);
+            return Response.FromValue(StacCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1402,7 +1408,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual Response<StacCatalogCollections> GetCollections(StacAssetUrlSigningMode? sign = default, int? durationInMinutes = default, CancellationToken cancellationToken = default)
         {
             Response result = GetCollections(sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacCatalogCollections)result, result);
+            return Response.FromValue(StacCatalogCollections.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List all collections in the GeoCatalog instance. </summary>
@@ -1413,7 +1419,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual async Task<Response<StacCatalogCollections>> GetCollectionsAsync(StacAssetUrlSigningMode? sign = default, int? durationInMinutes = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetCollectionsAsync(sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacCatalogCollections)result, result);
+            return Response.FromValue(StacCatalogCollections.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1491,7 +1497,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = GetPartitionType(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PartitionKind)result, result);
+            return Response.FromValue(PartitionKind.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the partitiontype for a GeoCatalog Collection. </summary>
@@ -1505,7 +1511,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await GetPartitionTypeAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PartitionKind)result, result);
+            return Response.FromValue(PartitionKind.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1602,7 +1608,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return ReplacePartitionType(collectionId, body, cancellationToken.ToRequestContext());
+            return ReplacePartitionType(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1623,7 +1629,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await ReplacePartitionTypeAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ReplacePartitionTypeAsync(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1706,8 +1712,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateRenderOption(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = CreateRenderOption(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(RenderConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Add a render option for a given collection. </summary>
@@ -1722,8 +1728,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateRenderOptionAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = await CreateRenderOptionAsync(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(RenderConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1812,8 +1818,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceRenderOption(collectionId, renderOptionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = ReplaceRenderOption(collectionId, renderOptionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(RenderConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update a render option for a given collection. </summary>
@@ -1830,8 +1836,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceRenderOptionAsync(collectionId, renderOptionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RenderConfiguration)result, result);
+            Response result = await ReplaceRenderOptionAsync(collectionId, renderOptionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(RenderConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2013,7 +2019,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
             Response result = GetRenderOption(collectionId, renderOptionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RenderConfiguration)result, result);
+            return Response.FromValue(RenderConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a render option for a given collection. </summary>
@@ -2029,7 +2035,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(renderOptionId, nameof(renderOptionId));
 
             Response result = await GetRenderOptionAsync(collectionId, renderOptionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RenderConfiguration)result, result);
+            return Response.FromValue(RenderConfiguration.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2112,7 +2118,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(RenderConfiguration.DeserializeRenderConfiguration(item, ModelSerializationExtensions.WireOptions));
+                RenderConfiguration renderConfiguration = _modelReaderWriterOptions.ShouldReadThroughProxy<RenderConfiguration>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<RenderConfiguration>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : RenderConfiguration.DeserializeRenderConfiguration(item, _modelReaderWriterOptions);
+                value.Add(renderConfiguration);
             }
             return Response.FromValue((IReadOnlyList<RenderConfiguration>)value, result);
         }
@@ -2133,7 +2140,8 @@ namespace Azure.Analytics.PlanetaryComputer
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(RenderConfiguration.DeserializeRenderConfiguration(item, ModelSerializationExtensions.WireOptions));
+                RenderConfiguration renderConfiguration = _modelReaderWriterOptions.ShouldReadThroughProxy<RenderConfiguration>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<RenderConfiguration>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : RenderConfiguration.DeserializeRenderConfiguration(item, _modelReaderWriterOptions);
+                value.Add(renderConfiguration);
             }
             return Response.FromValue((IReadOnlyList<RenderConfiguration>)value, result);
         }
@@ -2275,7 +2283,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = GetTileSettings(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSettings)result, result);
+            return Response.FromValue(TileSettings.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the tile settings for a given collection. </summary>
@@ -2289,7 +2297,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await GetTileSettingsAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSettings)result, result);
+            return Response.FromValue(TileSettings.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2372,8 +2380,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceTileSettings(collectionId, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSettings)result, result);
+            Response result = ReplaceTileSettings(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(TileSettings.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update the tile settings for a given collection. </summary>
@@ -2388,8 +2396,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceTileSettingsAsync(collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSettings)result, result);
+            Response result = await ReplaceTileSettingsAsync(collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(TileSettings.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2452,7 +2460,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual Response<StacConformanceClasses> GetConformanceClasses(CancellationToken cancellationToken = default)
         {
             Response result = GetConformanceClasses(cancellationToken.ToRequestContext());
-            return Response.FromValue((StacConformanceClasses)result, result);
+            return Response.FromValue(StacConformanceClasses.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns the STAC conformance classes. </summary>
@@ -2461,7 +2469,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual async Task<Response<StacConformanceClasses>> GetConformanceClassesAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetConformanceClassesAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacConformanceClasses)result, result);
+            return Response.FromValue(StacConformanceClasses.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2524,7 +2532,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual Response<StacLandingPage> GetLandingPage(CancellationToken cancellationToken = default)
         {
             Response result = GetLandingPage(cancellationToken.ToRequestContext());
-            return Response.FromValue((StacLandingPage)result, result);
+            return Response.FromValue(StacLandingPage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return the STAC landing page. </summary>
@@ -2533,7 +2541,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual async Task<Response<StacLandingPage>> GetLandingPageAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetLandingPageAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacLandingPage)result, result);
+            return Response.FromValue(StacLandingPage.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a new STAC item or a set of items in a collection. </summary>
@@ -2611,7 +2619,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return CreateItem(waitUntil, collectionId, body, cancellationToken.ToRequestContext());
+            return CreateItem(waitUntil, collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Create a new STAC item or a set of items in a collection. </summary>
@@ -2635,7 +2643,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await CreateItemAsync(waitUntil, collectionId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreateItemAsync(waitUntil, collectionId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Replace a STAC item in a collection. </summary>
@@ -2710,7 +2718,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return ReplaceItem(waitUntil, collectionId, itemId, body, cancellationToken.ToRequestContext());
+            return ReplaceItem(waitUntil, collectionId, itemId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
         }
 
         /// <summary> Replace a STAC item in a collection. </summary>
@@ -2727,7 +2735,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
             Argument.AssertNotNull(body, nameof(body));
 
-            return await ReplaceItemAsync(waitUntil, collectionId, itemId, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ReplaceItemAsync(waitUntil, collectionId, itemId, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Delete a STAC item from a collection. </summary>
@@ -2901,7 +2909,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             Response result = GetItem(collectionId, itemId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItem)result, result);
+            return Response.FromValue(StacItem.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Fetch a single STAC Item. </summary>
@@ -2919,7 +2927,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(itemId, nameof(itemId));
 
             Response result = await GetItemAsync(collectionId, itemId, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItem)result, result);
+            return Response.FromValue(StacItem.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3005,7 +3013,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = GetItemCollection(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItemCollection)result, result);
+            return Response.FromValue(StacItemCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3023,7 +3031,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(options, nameof(options));
 
             Response result = await GetItemCollectionAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItemCollection)result, result);
+            return Response.FromValue(StacItemCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update a STAC item in a collection. </summary>
@@ -3164,14 +3172,15 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             Response result = CreateQueryables(collectionId, content, cancellationToken.ToRequestContext());
             List<StacQueryable> value = new List<StacQueryable>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(StacQueryable.DeserializeStacQueryable(item, ModelSerializationExtensions.WireOptions));
+                StacQueryable stacQueryable = _modelReaderWriterOptions.ShouldReadThroughProxy<StacQueryable>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacQueryable>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : StacQueryable.DeserializeStacQueryable(item, _modelReaderWriterOptions);
+                value.Add(stacQueryable);
             }
             return Response.FromValue((IReadOnlyList<StacQueryable>)value, result);
         }
@@ -3188,14 +3197,15 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = BinaryContentHelper.FromEnumerable(body);
+            using RequestContent content = BinaryContentHelper.FromEnumerable(body, _modelReaderWriterOptions);
             Response result = await CreateQueryablesAsync(collectionId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<StacQueryable> value = new List<StacQueryable>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                value.Add(StacQueryable.DeserializeStacQueryable(item, ModelSerializationExtensions.WireOptions));
+                StacQueryable stacQueryable = _modelReaderWriterOptions.ShouldReadThroughProxy<StacQueryable>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<StacQueryable>(item.GetUtf8Bytes(), _modelReaderWriterOptions, AzureAnalyticsPlanetaryComputerContext.Default) : StacQueryable.DeserializeStacQueryable(item, _modelReaderWriterOptions);
+                value.Add(stacQueryable);
             }
             return Response.FromValue((IReadOnlyList<StacQueryable>)value, result);
         }
@@ -3291,8 +3301,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ReplaceQueryable(collectionId, queryableName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacQueryable)result, result);
+            Response result = ReplaceQueryable(collectionId, queryableName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(StacQueryable.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3312,8 +3322,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(queryableName, nameof(queryableName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ReplaceQueryableAsync(collectionId, queryableName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacQueryable)result, result);
+            Response result = await ReplaceQueryableAsync(collectionId, queryableName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(StacQueryable.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3474,7 +3484,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual Response<QueryableDefinitionsResult> GetQueryables(CancellationToken cancellationToken = default)
         {
             Response result = GetQueryables(cancellationToken.ToRequestContext());
-            return Response.FromValue((QueryableDefinitionsResult)result, result);
+            return Response.FromValue(QueryableDefinitionsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List all queryables in the GeoCatalog instance. </summary>
@@ -3483,7 +3493,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public virtual async Task<Response<QueryableDefinitionsResult>> GetQueryablesAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetQueryablesAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueryableDefinitionsResult)result, result);
+            return Response.FromValue(QueryableDefinitionsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3561,7 +3571,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = GetCollectionQueryables(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((QueryableDefinitionsResult)result, result);
+            return Response.FromValue(QueryableDefinitionsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> List all queryables in a given collection. </summary>
@@ -3575,7 +3585,7 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
             Response result = await GetCollectionQueryablesAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((QueryableDefinitionsResult)result, result);
+            return Response.FromValue(QueryableDefinitionsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3655,8 +3665,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = Search(body, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItemCollection)result, result);
+            Response result = Search(body.ToRequestContent(_modelReaderWriterOptions), sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext());
+            return Response.FromValue(StacItemCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> STAC search operation. </summary>
@@ -3670,8 +3680,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await SearchAsync(body, sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItemCollection)result, result);
+            Response result = await SearchAsync(body.ToRequestContent(_modelReaderWriterOptions), sign?.ToString(), durationInMinutes, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(StacItemCollection.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

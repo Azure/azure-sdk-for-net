@@ -173,7 +173,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    accessCredentialsInternal = AzureActiveDirectoryApplicationCredentials.DeserializeAzureActiveDirectoryApplicationCredentials(prop.Value, options);
+                    accessCredentialsInternal = options.ShouldReadThroughProxy<AzureActiveDirectoryApplicationCredentials>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AzureActiveDirectoryApplicationCredentials>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AzureActiveDirectoryApplicationCredentials.DeserializeAzureActiveDirectoryApplicationCredentials(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))
@@ -184,7 +184,7 @@ namespace Azure.Search.Documents.Indexes.Models
                         identity = null;
                         continue;
                     }
-                    identity = SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
+                    identity = options.ShouldReadThroughProxy<SearchIndexerDataIdentity>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerDataIdentity>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerDataIdentity.DeserializeSearchIndexerDataIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("isServiceLevelKey"u8))

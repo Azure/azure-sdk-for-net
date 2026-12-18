@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Language.Text.Authoring
     public partial class TextAnalysisAuthoringClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
 
@@ -61,6 +63,7 @@ namespace Azure.AI.Language.Text.Authoring
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
 
@@ -108,7 +111,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetProjects");
+                "TextAnalysisAuthoringClient.GetProjects",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -133,7 +137,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetProjects");
+                "TextAnalysisAuthoringClient.GetProjects",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the existing projects. </summary>
@@ -150,7 +155,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetProjects");
+                "TextAnalysisAuthoringClient.GetProjects",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the existing projects. </summary>
@@ -167,7 +173,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetProjects");
+                "TextAnalysisAuthoringClient.GetProjects",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -198,7 +205,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetDeployments");
+                "TextAnalysisAuthoringClient.GetDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -229,7 +237,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetDeployments");
+                "TextAnalysisAuthoringClient.GetDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments belonging to a project. </summary>
@@ -252,7 +261,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetDeployments");
+                "TextAnalysisAuthoringClient.GetDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments belonging to a project. </summary>
@@ -275,7 +285,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetDeployments");
+                "TextAnalysisAuthoringClient.GetDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -306,7 +317,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetExportedModels");
+                "TextAnalysisAuthoringClient.GetExportedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -337,7 +349,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetExportedModels");
+                "TextAnalysisAuthoringClient.GetExportedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the exported models belonging to a project. </summary>
@@ -360,7 +373,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetExportedModels");
+                "TextAnalysisAuthoringClient.GetExportedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the exported models belonging to a project. </summary>
@@ -383,7 +397,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetExportedModels");
+                "TextAnalysisAuthoringClient.GetExportedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -414,7 +429,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetTrainedModels");
+                "TextAnalysisAuthoringClient.GetTrainedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -445,7 +461,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetTrainedModels");
+                "TextAnalysisAuthoringClient.GetTrainedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the trained models belonging to a project. </summary>
@@ -468,7 +485,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetTrainedModels");
+                "TextAnalysisAuthoringClient.GetTrainedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the trained models belonging to a project. </summary>
@@ -491,7 +509,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetTrainedModels");
+                "TextAnalysisAuthoringClient.GetTrainedModels",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -522,7 +541,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetDeploymentResources");
+                "TextAnalysisAuthoringClient.GetDeploymentResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -553,7 +573,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetDeploymentResources");
+                "TextAnalysisAuthoringClient.GetDeploymentResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments resources assigned to the project. </summary>
@@ -576,7 +597,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetDeploymentResources");
+                "TextAnalysisAuthoringClient.GetDeploymentResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments resources assigned to the project. </summary>
@@ -599,7 +621,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetDeploymentResources");
+                "TextAnalysisAuthoringClient.GetDeploymentResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -630,7 +653,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetTrainingJobs");
+                "TextAnalysisAuthoringClient.GetTrainingJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -661,7 +685,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetTrainingJobs");
+                "TextAnalysisAuthoringClient.GetTrainingJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the non-expired training jobs created for a project. </summary>
@@ -684,7 +709,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetTrainingJobs");
+                "TextAnalysisAuthoringClient.GetTrainingJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the non-expired training jobs created for a project. </summary>
@@ -707,7 +733,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetTrainingJobs");
+                "TextAnalysisAuthoringClient.GetTrainingJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -732,7 +759,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetAssignedResourceDeployments");
+                "TextAnalysisAuthoringClient.GetAssignedResourceDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -757,7 +785,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetAssignedResourceDeployments");
+                "TextAnalysisAuthoringClient.GetAssignedResourceDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments to which an Azure resource is assigned. This doesn't return deployments belonging to projects owned by this resource. It only returns deployments belonging to projects owned by other resources. </summary>
@@ -774,7 +803,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetAssignedResourceDeployments");
+                "TextAnalysisAuthoringClient.GetAssignedResourceDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the deployments to which an Azure resource is assigned. This doesn't return deployments belonging to projects owned by this resource. It only returns deployments belonging to projects owned by other resources. </summary>
@@ -791,7 +821,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetAssignedResourceDeployments");
+                "TextAnalysisAuthoringClient.GetAssignedResourceDeployments",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -818,7 +849,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetSupportedLanguages");
+                "TextAnalysisAuthoringClient.GetSupportedLanguages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -845,7 +877,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetSupportedLanguages");
+                "TextAnalysisAuthoringClient.GetSupportedLanguages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the supported languages. </summary>
@@ -864,7 +897,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetSupportedLanguages");
+                "TextAnalysisAuthoringClient.GetSupportedLanguages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the supported languages. </summary>
@@ -883,7 +917,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetSupportedLanguages");
+                "TextAnalysisAuthoringClient.GetSupportedLanguages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -899,7 +934,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSupportedPrebuiltEntities(RequestContext context)
         {
-            return new GetSupportedPrebuiltEntitiesCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new GetSupportedPrebuiltEntitiesCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -915,7 +950,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSupportedPrebuiltEntitiesAsync(RequestContext context)
         {
-            return new GetSupportedPrebuiltEntitiesAsyncCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new GetSupportedPrebuiltEntitiesAsyncCollectionResult(this, context, "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities", _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the supported prebuilt entities that can be used while creating composed entities. </summary>
@@ -923,7 +958,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<TextAuthoringPrebuiltEntity> GetSupportedPrebuiltEntities(CancellationToken cancellationToken = default)
         {
-            return new GetSupportedPrebuiltEntitiesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new GetSupportedPrebuiltEntitiesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities", _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the supported prebuilt entities that can be used while creating composed entities. </summary>
@@ -931,7 +966,7 @@ namespace Azure.AI.Language.Text.Authoring
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<TextAuthoringPrebuiltEntity> GetSupportedPrebuiltEntitiesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities");
+            return new GetSupportedPrebuiltEntitiesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "TextAnalysisAuthoringClient.GetSupportedPrebuiltEntities", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -958,7 +993,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetTrainingConfigVersions");
+                "TextAnalysisAuthoringClient.GetTrainingConfigVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -985,7 +1021,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 context,
-                "TextAnalysisAuthoringClient.GetTrainingConfigVersions");
+                "TextAnalysisAuthoringClient.GetTrainingConfigVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the support training config version for a given project type. </summary>
@@ -1004,7 +1041,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetTrainingConfigVersions");
+                "TextAnalysisAuthoringClient.GetTrainingConfigVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the support training config version for a given project type. </summary>
@@ -1023,7 +1061,8 @@ namespace Azure.AI.Language.Text.Authoring
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "TextAnalysisAuthoringClient.GetTrainingConfigVersions");
+                "TextAnalysisAuthoringClient.GetTrainingConfigVersions",
+                _modelReaderWriterOptions);
         }
     }
 }

@@ -76,6 +76,7 @@ namespace Azure.Communication.JobRouter
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>(), Array.Empty<HttpPipelinePolicy>(), new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
             _apiVersion = options.Version;
         }
@@ -1209,6 +1210,7 @@ namespace Azure.Communication.JobRouter
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
             options ??= new JobRouterClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             Pipeline = pipeline;

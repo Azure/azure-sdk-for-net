@@ -410,7 +410,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<CustomEntityAlias> array = new List<CustomEntityAlias>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CustomEntityAlias.DeserializeCustomEntityAlias(item, options));
+                        CustomEntityAlias customEntityAlias = options.ShouldReadThroughProxy<CustomEntityAlias>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CustomEntityAlias>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CustomEntityAlias.DeserializeCustomEntityAlias(item, options);
+                        array.Add(customEntityAlias);
                     }
                     aliases = array;
                     continue;

@@ -86,6 +86,7 @@ namespace Azure.AI.Projects
                 authenticationPolicy,
                 new FoundryFeaturesPolicy(null, endpoint)
             }, Array.Empty<PipelinePolicy>());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
             _cacheManager = new ClientConnectionCacheManager(_endpoint, Pipeline, tokenProvider);
@@ -131,6 +132,7 @@ namespace Azure.AI.Projects
             PipelinePolicyHelpers.OpenAI.AddAzureFinetuningParityPolicy(options);
 
             Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new BearerTokenPolicy(_tokenProvider, _flows) }, Array.Empty<PipelinePolicy>());
+            _modelReaderWriterOptions = options.ToWireOptions();
             ClientDiagnostics = new ClientDiagnostics(options, true);
 
             _cacheManager = new ClientConnectionCacheManager(_endpoint, Pipeline, tokenProvider);

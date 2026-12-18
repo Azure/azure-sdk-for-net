@@ -67,6 +67,19 @@ namespace Azure.AI.Projects.Memory
             return DeserializeMemoryUpdateResultDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="MemoryUpdateResultDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static MemoryUpdateResultDetails FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<MemoryUpdateResultDetails>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<MemoryUpdateResultDetails>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeMemoryUpdateResultDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<MemoryUpdateResultDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,14 +159,15 @@ namespace Azure.AI.Projects.Memory
                     List<MemoryOperation> array = new List<MemoryOperation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MemoryOperation.DeserializeMemoryOperation(item, options));
+                        MemoryOperation memoryOperation = options.ShouldReadThroughProxy<MemoryOperation>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<MemoryOperation>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : MemoryOperation.DeserializeMemoryOperation(item, options);
+                        array.Add(memoryOperation);
                     }
                     memoryOperations = array;
                     continue;
                 }
                 if (prop.NameEquals("usage"u8))
                 {
-                    usage = MemoryStoreOperationUsage.DeserializeMemoryStoreOperationUsage(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<MemoryStoreOperationUsage>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<MemoryStoreOperationUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : MemoryStoreOperationUsage.DeserializeMemoryStoreOperationUsage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

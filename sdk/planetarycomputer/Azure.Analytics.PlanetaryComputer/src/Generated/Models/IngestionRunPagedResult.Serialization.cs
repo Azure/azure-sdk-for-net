@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeIngestionRunPagedResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="IngestionRunPagedResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static IngestionRunPagedResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<IngestionRunPagedResult>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<IngestionRunPagedResult>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeIngestionRunPagedResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<IngestionRunPagedResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<IngestionRun> array = new List<IngestionRun>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IngestionRun.DeserializeIngestionRun(item, options));
+                        IngestionRun ingestionRun = options.ShouldReadThroughProxy<IngestionRun>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<IngestionRun>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : IngestionRun.DeserializeIngestionRun(item, options);
+                        array.Add(ingestionRun);
                     }
                     value = array;
                     continue;

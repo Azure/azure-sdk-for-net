@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeSharedAccessSignatureSignedLink(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SharedAccessSignatureSignedLink"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SharedAccessSignatureSignedLink FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SharedAccessSignatureSignedLink>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<SharedAccessSignatureSignedLink>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSharedAccessSignatureSignedLink(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SharedAccessSignatureSignedLink>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

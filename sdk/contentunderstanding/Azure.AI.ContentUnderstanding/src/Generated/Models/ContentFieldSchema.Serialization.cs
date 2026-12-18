@@ -171,7 +171,8 @@ namespace Azure.AI.ContentUnderstanding
                     Dictionary<string, ContentFieldDefinition> dictionary = new Dictionary<string, ContentFieldDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ContentFieldDefinition.DeserializeContentFieldDefinition(prop0.Value, options));
+                        ContentFieldDefinition contentFieldDefinition = options.ShouldReadThroughProxy<ContentFieldDefinition>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentFieldDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentFieldDefinition.DeserializeContentFieldDefinition(prop0.Value, options);
+                        dictionary.Add(prop0.Name, contentFieldDefinition);
                     }
                     fields = dictionary;
                     continue;
@@ -185,7 +186,8 @@ namespace Azure.AI.ContentUnderstanding
                     Dictionary<string, ContentFieldDefinition> dictionary = new Dictionary<string, ContentFieldDefinition>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ContentFieldDefinition.DeserializeContentFieldDefinition(prop0.Value, options));
+                        ContentFieldDefinition contentFieldDefinition = options.ShouldReadThroughProxy<ContentFieldDefinition>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentFieldDefinition>(prop0.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentFieldDefinition.DeserializeContentFieldDefinition(prop0.Value, options);
+                        dictionary.Add(prop0.Name, contentFieldDefinition);
                     }
                     definitions = dictionary;
                     continue;

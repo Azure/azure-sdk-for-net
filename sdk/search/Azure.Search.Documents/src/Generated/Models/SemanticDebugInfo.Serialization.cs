@@ -159,7 +159,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    titleField = QueryResultDocumentSemanticField.DeserializeQueryResultDocumentSemanticField(prop.Value, options);
+                    titleField = options.ShouldReadThroughProxy<QueryResultDocumentSemanticField>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryResultDocumentSemanticField>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryResultDocumentSemanticField.DeserializeQueryResultDocumentSemanticField(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("contentFields"u8))
@@ -171,7 +171,8 @@ namespace Azure.Search.Documents.Models
                     List<QueryResultDocumentSemanticField> array = new List<QueryResultDocumentSemanticField>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QueryResultDocumentSemanticField.DeserializeQueryResultDocumentSemanticField(item, options));
+                        QueryResultDocumentSemanticField queryResultDocumentSemanticField = options.ShouldReadThroughProxy<QueryResultDocumentSemanticField>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryResultDocumentSemanticField>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryResultDocumentSemanticField.DeserializeQueryResultDocumentSemanticField(item, options);
+                        array.Add(queryResultDocumentSemanticField);
                     }
                     contentFields = array;
                     continue;
@@ -185,7 +186,8 @@ namespace Azure.Search.Documents.Models
                     List<QueryResultDocumentSemanticField> array = new List<QueryResultDocumentSemanticField>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QueryResultDocumentSemanticField.DeserializeQueryResultDocumentSemanticField(item, options));
+                        QueryResultDocumentSemanticField queryResultDocumentSemanticField = options.ShouldReadThroughProxy<QueryResultDocumentSemanticField>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryResultDocumentSemanticField>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryResultDocumentSemanticField.DeserializeQueryResultDocumentSemanticField(item, options);
+                        array.Add(queryResultDocumentSemanticField);
                     }
                     keywordFields = array;
                     continue;
@@ -196,7 +198,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    rerankerInput = QueryResultDocumentRerankerInput.DeserializeQueryResultDocumentRerankerInput(prop.Value, options);
+                    rerankerInput = options.ShouldReadThroughProxy<QueryResultDocumentRerankerInput>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryResultDocumentRerankerInput>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryResultDocumentRerankerInput.DeserializeQueryResultDocumentRerankerInput(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

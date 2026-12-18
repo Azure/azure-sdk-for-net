@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.AI.ContentSafety
     public partial class ContentProvenanceClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -63,6 +65,7 @@ namespace Azure.AI.ContentSafety
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -155,8 +158,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Operation<BinaryData> result = Detect(waitUntil, options, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => DetectProvenanceResult.FromLroResponse(response), ClientDiagnostics, "ContentProvenanceClient.Detect");
+            Operation<BinaryData> result = Detect(waitUntil, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => DetectProvenanceResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentProvenanceClient.Detect");
         }
 
         /// <summary> Starts an asynchronous Content Provenance Detection operation that inspects the supplied media for Microsoft-issued C2PA and imperceptible watermark signals indicating the content was created or modified using AI. </summary>
@@ -168,8 +171,8 @@ namespace Azure.AI.ContentSafety
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Operation<BinaryData> result = await DetectAsync(waitUntil, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => DetectProvenanceResult.FromLroResponse(response), ClientDiagnostics, "ContentProvenanceClient.Detect");
+            Operation<BinaryData> result = await DetectAsync(waitUntil, options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => DetectProvenanceResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentProvenanceClient.Detect");
         }
 
         /// <summary>
@@ -247,7 +250,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = GetOperationStatus(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ProvenanceDetectOperation)result, result);
+            return Response.FromValue(ProvenanceDetectOperation.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status, result, or error of an asynchronous Content Provenance Detection operation. </summary>
@@ -261,7 +264,7 @@ namespace Azure.AI.ContentSafety
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             Response result = await GetOperationStatusAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ProvenanceDetectOperation)result, result);
+            return Response.FromValue(ProvenanceDetectOperation.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

@@ -159,7 +159,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<InputWarning> array = new List<InputWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InputWarning.DeserializeInputWarning(item, options));
+                        InputWarning inputWarning = options.ShouldReadThroughProxy<InputWarning>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<InputWarning>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : InputWarning.DeserializeInputWarning(item, options);
+                        array.Add(inputWarning);
                     }
                     warnings = array;
                     continue;
@@ -170,7 +171,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    statistics = ConversationStatistics.DeserializeConversationStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<ConversationStatistics>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationStatistics.DeserializeConversationStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("summaries"u8))
@@ -178,7 +179,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<SummaryResultItem> array = new List<SummaryResultItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SummaryResultItem.DeserializeSummaryResultItem(item, options));
+                        SummaryResultItem summaryResultItem = options.ShouldReadThroughProxy<SummaryResultItem>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<SummaryResultItem>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : SummaryResultItem.DeserializeSummaryResultItem(item, options);
+                        array.Add(summaryResultItem);
                     }
                     summaries = array;
                     continue;

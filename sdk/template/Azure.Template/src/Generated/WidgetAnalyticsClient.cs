@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure.Core;
@@ -17,6 +18,7 @@ namespace Azure.Template
     public partial class WidgetAnalyticsClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://azure.com/.default" };
         private readonly string _apiVersion;
         private AzureWidgets _cachedAzureWidgets;
@@ -53,6 +55,7 @@ namespace Azure.Template
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -82,7 +85,7 @@ namespace Azure.Template
         /// <summary> Initializes a new instance of AzureWidgets. </summary>
         public virtual AzureWidgets GetAzureWidgetsClient()
         {
-            return Volatile.Read(ref _cachedAzureWidgets) ?? Interlocked.CompareExchange(ref _cachedAzureWidgets, new AzureWidgets(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAzureWidgets;
+            return Volatile.Read(ref _cachedAzureWidgets) ?? Interlocked.CompareExchange(ref _cachedAzureWidgets, new AzureWidgets(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedAzureWidgets;
         }
     }
 }

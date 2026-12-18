@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("computer_use_preview"u8))
                 {
-                    computerUsePreview = ComputerUseToolParameters.DeserializeComputerUseToolParameters(prop.Value, options);
+                    computerUsePreview = options.ShouldReadThroughProxy<ComputerUseToolParameters>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ComputerUseToolParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ComputerUseToolParameters.DeserializeComputerUseToolParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

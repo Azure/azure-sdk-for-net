@@ -155,12 +155,12 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("input_token_details"u8))
                 {
-                    inputTokenDetails = InputTokenDetails.DeserializeInputTokenDetails(prop.Value, options);
+                    inputTokenDetails = options.ShouldReadThroughProxy<InputTokenDetails>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<InputTokenDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : InputTokenDetails.DeserializeInputTokenDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_token_details"u8))
                 {
-                    outputTokenDetails = OutputTokenDetails.DeserializeOutputTokenDetails(prop.Value, options);
+                    outputTokenDetails = options.ShouldReadThroughProxy<OutputTokenDetails>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<OutputTokenDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : OutputTokenDetails.DeserializeOutputTokenDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -137,7 +137,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    error = ConversationError.DeserializeConversationError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<ConversationError>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationError>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationError.DeserializeConversationError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

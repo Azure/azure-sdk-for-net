@@ -62,6 +62,18 @@ namespace Azure.Communication.JobRouter
             return DeserializeDeclineJobOfferResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeclineJobOfferResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeclineJobOfferResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeclineJobOfferResult>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<DeclineJobOfferResult>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeclineJobOfferResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeclineJobOfferResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

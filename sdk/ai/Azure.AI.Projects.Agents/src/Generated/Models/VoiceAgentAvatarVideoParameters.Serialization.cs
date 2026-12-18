@@ -160,7 +160,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    crop = VoiceAgentAvatarVideoCrop.DeserializeVoiceAgentAvatarVideoCrop(prop.Value, options);
+                    crop = options.ShouldReadThroughProxy<VoiceAgentAvatarVideoCrop>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAvatarVideoCrop>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAvatarVideoCrop.DeserializeVoiceAgentAvatarVideoCrop(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resolution"u8))
@@ -169,7 +169,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    resolution = VoiceAgentAvatarVideoResolution.DeserializeVoiceAgentAvatarVideoResolution(prop.Value, options);
+                    resolution = options.ShouldReadThroughProxy<VoiceAgentAvatarVideoResolution>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAvatarVideoResolution>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAvatarVideoResolution.DeserializeVoiceAgentAvatarVideoResolution(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("background"u8))
@@ -178,7 +178,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    background = VoiceAgentAvatarVideoBackground.DeserializeVoiceAgentAvatarVideoBackground(prop.Value, options);
+                    background = options.ShouldReadThroughProxy<VoiceAgentAvatarVideoBackground>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentAvatarVideoBackground>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentAvatarVideoBackground.DeserializeVoiceAgentAvatarVideoBackground(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("gop_size"u8))

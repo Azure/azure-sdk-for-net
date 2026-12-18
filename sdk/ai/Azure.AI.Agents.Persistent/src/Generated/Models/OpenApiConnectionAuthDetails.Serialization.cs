@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("security_scheme"u8))
                 {
-                    securityScheme = OpenApiConnectionSecurityScheme.DeserializeOpenApiConnectionSecurityScheme(prop.Value, options);
+                    securityScheme = options.ShouldReadThroughProxy<OpenApiConnectionSecurityScheme>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<OpenApiConnectionSecurityScheme>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : OpenApiConnectionSecurityScheme.DeserializeOpenApiConnectionSecurityScheme(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

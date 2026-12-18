@@ -63,6 +63,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeReportAssetSnapshotResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ReportAssetSnapshotResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ReportAssetSnapshotResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ReportAssetSnapshotResult>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<ReportAssetSnapshotResult>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeReportAssetSnapshotResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ReportAssetSnapshotResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -197,7 +209,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    assets = AssetPageResult.DeserializeAssetPageResult(prop.Value, options);
+                    assets = options.ShouldReadThroughProxy<AssetPageResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<AssetPageResult>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : AssetPageResult.DeserializeAssetPageResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

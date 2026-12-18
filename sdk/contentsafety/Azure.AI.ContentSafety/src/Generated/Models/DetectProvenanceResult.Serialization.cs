@@ -61,6 +61,18 @@ namespace Azure.AI.ContentSafety
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DetectProvenanceResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DetectProvenanceResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DetectProvenanceResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DetectProvenanceResult>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<DetectProvenanceResult>(response.Content, options, AzureAIContentSafetyContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDetectProvenanceResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DetectProvenanceResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.AI.ContentSafety
                     List<DetectedProvenance> array = new List<DetectedProvenance>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DetectedProvenance.DeserializeDetectedProvenance(item, options));
+                        DetectedProvenance detectedProvenance = options.ShouldReadThroughProxy<DetectedProvenance>(AzureAIContentSafetyContext.Default) ? ModelReaderWriter.Read<DetectedProvenance>(item.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default) : DetectedProvenance.DeserializeDetectedProvenance(item, options);
+                        array.Add(detectedProvenance);
                     }
                     results = array;
                     continue;
@@ -167,10 +180,16 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> Converts a response to a DetectProvenanceResult using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static DetectProvenanceResult FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DetectProvenanceResult FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDetectProvenanceResult(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<DetectProvenanceResult>(AzureAIContentSafetyContext.Default))
+            {
+                return ModelReaderWriter.Read<DetectProvenanceResult>(element.GetUtf8Bytes(), options, AzureAIContentSafetyContext.Default);
+            }
+            return DeserializeDetectProvenanceResult(element, options);
         }
     }
 }

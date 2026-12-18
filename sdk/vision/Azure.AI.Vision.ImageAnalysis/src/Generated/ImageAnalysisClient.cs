@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.AI.Vision.ImageAnalysis
     public partial class ImageAnalysisClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
@@ -64,6 +66,7 @@ namespace Azure.AI.Vision.ImageAnalysis
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -246,7 +249,7 @@ namespace Azure.AI.Vision.ImageAnalysis
         internal virtual Response<ImageAnalysisResult> AnalyzeFromImageData(IEnumerable<VisualFeaturesImpl> visualFeatures, BinaryData imageData, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
         {
             Response result = AnalyzeFromImageData(visualFeatures, RequestContent.Create(imageData), language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext());
-            return Response.FromValue((ImageAnalysisResult)result, result);
+            return Response.FromValue(ImageAnalysisResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Performs a single Image Analysis operation. </summary>
@@ -284,7 +287,7 @@ namespace Azure.AI.Vision.ImageAnalysis
         internal virtual async Task<Response<ImageAnalysisResult>> AnalyzeFromImageDataAsync(IEnumerable<VisualFeaturesImpl> visualFeatures, BinaryData imageData, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
         {
             Response result = await AnalyzeFromImageDataAsync(visualFeatures, RequestContent.Create(imageData), language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ImageAnalysisResult)result, result);
+            return Response.FromValue(ImageAnalysisResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -433,8 +436,8 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<ImageAnalysisResult> AnalyzeFromUri(IEnumerable<VisualFeaturesImpl> visualFeatures, ImageUrl imageUrl, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
         {
-            Response result = AnalyzeFromUri(visualFeatures, imageUrl, language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext());
-            return Response.FromValue((ImageAnalysisResult)result, result);
+            Response result = AnalyzeFromUri(visualFeatures, imageUrl.ToRequestContent(_modelReaderWriterOptions), language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext());
+            return Response.FromValue(ImageAnalysisResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Performs a single Image Analysis operation. </summary>
@@ -471,8 +474,8 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<ImageAnalysisResult>> AnalyzeFromUriAsync(IEnumerable<VisualFeaturesImpl> visualFeatures, ImageUrl imageUrl, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
         {
-            Response result = await AnalyzeFromUriAsync(visualFeatures, imageUrl, language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ImageAnalysisResult)result, result);
+            Response result = await AnalyzeFromUriAsync(visualFeatures, imageUrl.ToRequestContent(_modelReaderWriterOptions), language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ImageAnalysisResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

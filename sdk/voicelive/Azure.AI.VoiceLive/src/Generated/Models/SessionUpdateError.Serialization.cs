@@ -130,7 +130,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    error = SessionUpdateErrorDetails.DeserializeSessionUpdateErrorDetails(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<SessionUpdateErrorDetails>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<SessionUpdateErrorDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : SessionUpdateErrorDetails.DeserializeSessionUpdateErrorDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

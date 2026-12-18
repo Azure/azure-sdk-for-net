@@ -2865,7 +2865,7 @@ TypeName = "MICROSOFT.PERSONAL.IPADDRESS",
             DataMapEntity client = new DataMapClient(endpoint, credential).GetDataMapEntityClient();
 
             BusinessMetadataOptions body = null;
-            using BinaryContent content = body?.ToMultipartFormContent();
+            using BinaryContent content = body?.ToMultipartFormContent(ModelSerializationExtensions.WireOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response response = client.ImportBusinessMetadata(requestContent, "multipart/form-data");
         }
@@ -2879,7 +2879,7 @@ TypeName = "MICROSOFT.PERSONAL.IPADDRESS",
             DataMapEntity client = new DataMapClient(endpoint, credential).GetDataMapEntityClient();
 
             BusinessMetadataOptions body = null;
-            using BinaryContent content = body?.ToMultipartFormContent();
+            using BinaryContent content = body?.ToMultipartFormContent(ModelSerializationExtensions.WireOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response response = await client.ImportBusinessMetadataAsync(requestContent, "multipart/form-data");
         }

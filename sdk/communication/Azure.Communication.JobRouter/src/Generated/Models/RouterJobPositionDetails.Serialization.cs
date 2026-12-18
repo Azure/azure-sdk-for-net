@@ -68,6 +68,18 @@ namespace Azure.Communication.JobRouter
             return DeserializeRouterJobPositionDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RouterJobPositionDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static RouterJobPositionDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<RouterJobPositionDetails>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<RouterJobPositionDetails>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeRouterJobPositionDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<RouterJobPositionDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

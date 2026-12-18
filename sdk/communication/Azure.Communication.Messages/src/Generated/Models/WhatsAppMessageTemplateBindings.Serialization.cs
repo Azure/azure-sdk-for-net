@@ -164,7 +164,8 @@ namespace Azure.Communication.Messages.Models.Channels
                     List<WhatsAppMessageTemplateBindingsComponent> array = new List<WhatsAppMessageTemplateBindingsComponent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WhatsAppMessageTemplateBindingsComponent.DeserializeWhatsAppMessageTemplateBindingsComponent(item, options));
+                        WhatsAppMessageTemplateBindingsComponent whatsAppMessageTemplateBindingsComponent = options.ShouldReadThroughProxy<WhatsAppMessageTemplateBindingsComponent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<WhatsAppMessageTemplateBindingsComponent>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : WhatsAppMessageTemplateBindingsComponent.DeserializeWhatsAppMessageTemplateBindingsComponent(item, options);
+                        array.Add(whatsAppMessageTemplateBindingsComponent);
                     }
                     header = array;
                     continue;
@@ -178,7 +179,8 @@ namespace Azure.Communication.Messages.Models.Channels
                     List<WhatsAppMessageTemplateBindingsComponent> array = new List<WhatsAppMessageTemplateBindingsComponent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WhatsAppMessageTemplateBindingsComponent.DeserializeWhatsAppMessageTemplateBindingsComponent(item, options));
+                        WhatsAppMessageTemplateBindingsComponent whatsAppMessageTemplateBindingsComponent = options.ShouldReadThroughProxy<WhatsAppMessageTemplateBindingsComponent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<WhatsAppMessageTemplateBindingsComponent>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : WhatsAppMessageTemplateBindingsComponent.DeserializeWhatsAppMessageTemplateBindingsComponent(item, options);
+                        array.Add(whatsAppMessageTemplateBindingsComponent);
                     }
                     body = array;
                     continue;
@@ -192,7 +194,8 @@ namespace Azure.Communication.Messages.Models.Channels
                     List<WhatsAppMessageTemplateBindingsComponent> array = new List<WhatsAppMessageTemplateBindingsComponent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WhatsAppMessageTemplateBindingsComponent.DeserializeWhatsAppMessageTemplateBindingsComponent(item, options));
+                        WhatsAppMessageTemplateBindingsComponent whatsAppMessageTemplateBindingsComponent = options.ShouldReadThroughProxy<WhatsAppMessageTemplateBindingsComponent>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<WhatsAppMessageTemplateBindingsComponent>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : WhatsAppMessageTemplateBindingsComponent.DeserializeWhatsAppMessageTemplateBindingsComponent(item, options);
+                        array.Add(whatsAppMessageTemplateBindingsComponent);
                     }
                     footer = array;
                     continue;
@@ -206,7 +209,8 @@ namespace Azure.Communication.Messages.Models.Channels
                     List<WhatsAppMessageTemplateBindingsButton> array = new List<WhatsAppMessageTemplateBindingsButton>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WhatsAppMessageTemplateBindingsButton.DeserializeWhatsAppMessageTemplateBindingsButton(item, options));
+                        WhatsAppMessageTemplateBindingsButton whatsAppMessageTemplateBindingsButton = options.ShouldReadThroughProxy<WhatsAppMessageTemplateBindingsButton>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<WhatsAppMessageTemplateBindingsButton>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : WhatsAppMessageTemplateBindingsButton.DeserializeWhatsAppMessageTemplateBindingsButton(item, options);
+                        array.Add(whatsAppMessageTemplateBindingsButton);
                     }
                     buttons = array;
                     continue;

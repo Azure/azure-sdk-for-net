@@ -60,6 +60,7 @@ namespace Azure.Security.KeyVault.Administration
             _endpoint = vaultUri;
 
             options ??= new KeyVaultAdministrationClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
             string apiVersion = options.GetVersionString();
 
             _ownedPipeline = HttpPipelineBuilder.Build(
@@ -88,6 +89,7 @@ namespace Azure.Security.KeyVault.Administration
 
             _endpoint = endpoint;
             Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.GetVersionString();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }

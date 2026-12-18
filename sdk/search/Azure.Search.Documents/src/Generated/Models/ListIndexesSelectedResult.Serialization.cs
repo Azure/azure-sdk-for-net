@@ -64,6 +64,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListIndexesSelectedResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListIndexesSelectedResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListIndexesSelectedResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListIndexesSelectedResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListIndexesSelectedResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListIndexesSelectedResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListIndexesSelectedResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -164,7 +176,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexResponse> array = new List<SearchIndexResponse>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexResponse.DeserializeSearchIndexResponse(item, options));
+                        SearchIndexResponse searchIndexResponse = options.ShouldReadThroughProxy<SearchIndexResponse>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexResponse>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexResponse.DeserializeSearchIndexResponse(item, options);
+                        array.Add(searchIndexResponse);
                     }
                     value = array;
                     continue;

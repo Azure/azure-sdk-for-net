@@ -144,7 +144,7 @@ namespace Azure.Communication.JobRouter
                 }
                 if (prop.NameEquals("trigger"u8))
                 {
-                    trigger = ExceptionTrigger.DeserializeExceptionTrigger(prop.Value, options);
+                    trigger = options.ShouldReadThroughProxy<ExceptionTrigger>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<ExceptionTrigger>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : ExceptionTrigger.DeserializeExceptionTrigger(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("actions"u8))
@@ -152,7 +152,8 @@ namespace Azure.Communication.JobRouter
                     List<ExceptionAction> array = new List<ExceptionAction>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExceptionAction.DeserializeExceptionAction(item, options));
+                        ExceptionAction exceptionAction = options.ShouldReadThroughProxy<ExceptionAction>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<ExceptionAction>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : ExceptionAction.DeserializeExceptionAction(item, options);
+                        array.Add(exceptionAction);
                     }
                     actions = array;
                     continue;

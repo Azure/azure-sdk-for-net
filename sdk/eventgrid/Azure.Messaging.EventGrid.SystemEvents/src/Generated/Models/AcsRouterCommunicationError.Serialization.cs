@@ -171,7 +171,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("innererror"u8))
                 {
-                    innererror = DeserializeAcsRouterCommunicationError(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<AcsRouterCommunicationError>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRouterCommunicationError>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : DeserializeAcsRouterCommunicationError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("details"u8))
@@ -179,7 +179,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<AcsRouterCommunicationError> array = new List<AcsRouterCommunicationError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeAcsRouterCommunicationError(item, options));
+                        AcsRouterCommunicationError acsRouterCommunicationError = options.ShouldReadThroughProxy<AcsRouterCommunicationError>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRouterCommunicationError>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : DeserializeAcsRouterCommunicationError(item, options);
+                        array.Add(acsRouterCommunicationError);
                     }
                     details = array;
                     continue;

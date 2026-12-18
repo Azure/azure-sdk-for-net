@@ -172,7 +172,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("confidenceScores"u8))
                 {
-                    confidenceScores = SentimentConfidenceScores.DeserializeSentimentConfidenceScores(prop.Value, options);
+                    confidenceScores = options.ShouldReadThroughProxy<SentimentConfidenceScores>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<SentimentConfidenceScores>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : SentimentConfidenceScores.DeserializeSentimentConfidenceScores(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("offset"u8))
@@ -194,7 +194,8 @@ namespace Azure.AI.Language.Text
                     List<SentenceTarget> array = new List<SentenceTarget>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SentenceTarget.DeserializeSentenceTarget(item, options));
+                        SentenceTarget sentenceTarget = options.ShouldReadThroughProxy<SentenceTarget>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<SentenceTarget>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : SentenceTarget.DeserializeSentenceTarget(item, options);
+                        array.Add(sentenceTarget);
                     }
                     targets = array;
                     continue;
@@ -208,7 +209,8 @@ namespace Azure.AI.Language.Text
                     List<SentenceAssessment> array = new List<SentenceAssessment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SentenceAssessment.DeserializeSentenceAssessment(item, options));
+                        SentenceAssessment sentenceAssessment = options.ShouldReadThroughProxy<SentenceAssessment>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<SentenceAssessment>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : SentenceAssessment.DeserializeSentenceAssessment(item, options);
+                        array.Add(sentenceAssessment);
                     }
                     assessments = array;
                     continue;

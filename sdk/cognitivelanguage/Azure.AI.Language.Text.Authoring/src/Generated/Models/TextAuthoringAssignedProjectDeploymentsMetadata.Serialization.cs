@@ -147,7 +147,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringAssignedProjectDeploymentMetadata> array = new List<TextAuthoringAssignedProjectDeploymentMetadata>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringAssignedProjectDeploymentMetadata.DeserializeTextAuthoringAssignedProjectDeploymentMetadata(item, options));
+                        TextAuthoringAssignedProjectDeploymentMetadata textAuthoringAssignedProjectDeploymentMetadata = options.ShouldReadThroughProxy<TextAuthoringAssignedProjectDeploymentMetadata>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringAssignedProjectDeploymentMetadata>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringAssignedProjectDeploymentMetadata.DeserializeTextAuthoringAssignedProjectDeploymentMetadata(item, options);
+                        array.Add(textAuthoringAssignedProjectDeploymentMetadata);
                     }
                     deploymentsMetadata = array;
                     continue;

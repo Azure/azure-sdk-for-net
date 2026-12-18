@@ -129,7 +129,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("warning"u8))
                 {
-                    warning = ServerEventWarningDetails.DeserializeServerEventWarningDetails(prop.Value, options);
+                    warning = options.ShouldReadThroughProxy<ServerEventWarningDetails>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<ServerEventWarningDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : ServerEventWarningDetails.DeserializeServerEventWarningDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

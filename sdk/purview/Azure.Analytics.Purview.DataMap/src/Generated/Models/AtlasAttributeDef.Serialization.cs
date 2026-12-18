@@ -230,7 +230,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasConstraintDef> array = new List<AtlasConstraintDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasConstraintDef.DeserializeAtlasConstraintDef(item, options));
+                        AtlasConstraintDef atlasConstraintDef = options.ShouldReadThroughProxy<AtlasConstraintDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasConstraintDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasConstraintDef.DeserializeAtlasConstraintDef(item, options);
+                        array.Add(atlasConstraintDef);
                     }
                     constraints = array;
                     continue;

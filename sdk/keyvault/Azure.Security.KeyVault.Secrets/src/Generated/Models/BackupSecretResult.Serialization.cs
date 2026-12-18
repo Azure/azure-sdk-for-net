@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Secrets.Models
             return DeserializeBackupSecretResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BackupSecretResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BackupSecretResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BackupSecretResult>(AzureSecurityKeyVaultSecretsContext.Default))
+            {
+                return ModelReaderWriter.Read<BackupSecretResult>(response.Content, options, AzureSecurityKeyVaultSecretsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBackupSecretResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BackupSecretResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

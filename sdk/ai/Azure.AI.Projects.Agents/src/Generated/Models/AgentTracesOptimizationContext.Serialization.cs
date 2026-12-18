@@ -127,12 +127,12 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    traceConnectionConfiguration = AgentOptimizationTraceConnectionConfiguration.DeserializeAgentOptimizationTraceConnectionConfiguration(prop.Value, options);
+                    traceConnectionConfiguration = options.ShouldReadThroughProxy<AgentOptimizationTraceConnectionConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationTraceConnectionConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationTraceConnectionConfiguration.DeserializeAgentOptimizationTraceConnectionConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("trace_window"u8))
                 {
-                    traceWindow = AgentOptimizationTraceWindow.DeserializeAgentOptimizationTraceWindow(prop.Value, options);
+                    traceWindow = options.ShouldReadThroughProxy<AgentOptimizationTraceWindow>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationTraceWindow>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationTraceWindow.DeserializeAgentOptimizationTraceWindow(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -170,7 +170,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    managedDisk = ManagedDisk.DeserializeManagedDisk(prop.Value, options);
+                    managedDisk = options.ShouldReadThroughProxy<ManagedDisk>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<ManagedDisk>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : ManagedDisk.DeserializeManagedDisk(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

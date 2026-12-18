@@ -61,6 +61,18 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ConversationAuthoringEvaluationJobResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConversationAuthoringEvaluationJobResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ConversationAuthoringEvaluationJobResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ConversationAuthoringEvaluationJobResult>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<ConversationAuthoringEvaluationJobResult>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeConversationAuthoringEvaluationJobResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ConversationAuthoringEvaluationJobResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -138,7 +150,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 if (prop.NameEquals("evaluationOptions"u8))
                 {
-                    evaluationDetails = ConversationAuthoringEvaluationDetails.DeserializeConversationAuthoringEvaluationDetails(prop.Value, options);
+                    evaluationDetails = options.ShouldReadThroughProxy<ConversationAuthoringEvaluationDetails>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringEvaluationDetails>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringEvaluationDetails.DeserializeConversationAuthoringEvaluationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("modelLabel"u8))
@@ -166,10 +178,16 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Converts a response to a ConversationAuthoringEvaluationJobResult using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static ConversationAuthoringEvaluationJobResult FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ConversationAuthoringEvaluationJobResult FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeConversationAuthoringEvaluationJobResult(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<ConversationAuthoringEvaluationJobResult>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<ConversationAuthoringEvaluationJobResult>(element.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            return DeserializeConversationAuthoringEvaluationJobResult(element, options);
         }
     }
 }

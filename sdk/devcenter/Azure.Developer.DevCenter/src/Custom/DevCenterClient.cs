@@ -24,6 +24,7 @@ namespace Azure.Developer.DevCenter
 
             ClientDiagnostics = new ClientDiagnostics(_options, true);
             Pipeline = HttpPipelineBuilder.Build(_options, Array.Empty<HttpPipelinePolicy>(), new HttpPipelinePolicy[] { new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes) }, new ResponseClassifier());
+            _modelReaderWriterOptions = _options.ToWireOptions();
             _endpoint = endpoint;
             _apiVersion = _options.Version;
         }

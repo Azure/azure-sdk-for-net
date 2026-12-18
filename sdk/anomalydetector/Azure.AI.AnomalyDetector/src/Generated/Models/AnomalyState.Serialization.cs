@@ -154,7 +154,7 @@ namespace Azure.AI.AnomalyDetector
                     {
                         continue;
                     }
-                    value = AnomalyValue.DeserializeAnomalyValue(prop.Value, options);
+                    value = options.ShouldReadThroughProxy<AnomalyValue>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<AnomalyValue>(prop.Value.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : AnomalyValue.DeserializeAnomalyValue(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("errors"u8))
@@ -166,7 +166,8 @@ namespace Azure.AI.AnomalyDetector
                     List<ErrorResult> array = new List<ErrorResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ErrorResult.DeserializeErrorResult(item, options));
+                        ErrorResult errorResult = options.ShouldReadThroughProxy<ErrorResult>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<ErrorResult>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : ErrorResult.DeserializeErrorResult(item, options);
+                        array.Add(errorResult);
                     }
                     errors = array;
                     continue;

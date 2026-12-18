@@ -159,57 +159,57 @@ namespace Azure.Search.Documents.Indexes.Models
             {
                 if (prop.NameEquals("aliasesCount"u8))
                 {
-                    aliasCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    aliasCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("documentCount"u8))
                 {
-                    documentCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    documentCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("indexesCount"u8))
                 {
-                    indexCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    indexCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("indexersCount"u8))
                 {
-                    indexerCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    indexerCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dataSourcesCount"u8))
                 {
-                    dataSourceCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    dataSourceCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageSize"u8))
                 {
-                    storageSizeCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    storageSizeCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("synonymMaps"u8))
                 {
-                    synonymMapCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    synonymMapCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("skillsetCount"u8))
                 {
-                    skillsetCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    skillsetCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vectorIndexSize"u8))
                 {
-                    vectorIndexSizeCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    vectorIndexSizeCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("knowledgeBasesCount"u8))
                 {
-                    knowledgeBaseCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    knowledgeBaseCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("knowledgeSourcesCount"u8))
                 {
-                    knowledgeSourceCounter = SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
+                    knowledgeSourceCounter = options.ShouldReadThroughProxy<SearchResourceCounter>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchResourceCounter>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchResourceCounter.DeserializeSearchResourceCounter(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

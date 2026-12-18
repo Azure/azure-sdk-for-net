@@ -146,7 +146,7 @@ namespace Azure.AI.VoiceLive
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    error = VoiceLiveErrorDetails.DeserializeVoiceLiveErrorDetails(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<VoiceLiveErrorDetails>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VoiceLiveErrorDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VoiceLiveErrorDetails.DeserializeVoiceLiveErrorDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

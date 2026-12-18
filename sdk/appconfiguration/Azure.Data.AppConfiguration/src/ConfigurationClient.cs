@@ -126,6 +126,7 @@ namespace Azure.Data.AppConfiguration
             _apiVersion = options.Version;
             _syncTokenPolicy = new SyncTokenPolicy();
             Pipeline = CreatePipeline(options, new AuthenticationPolicy(credential, secret), _syncTokenPolicy);
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -147,6 +148,7 @@ namespace Azure.Data.AppConfiguration
             _endpoint = endpoint;
             _syncTokenPolicy = new SyncTokenPolicy();
             Pipeline = CreatePipeline(options, new BearerTokenAuthenticationPolicy(credential, options.GetDefaultScope(endpoint)), _syncTokenPolicy);
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
@@ -185,6 +187,7 @@ namespace Azure.Data.AppConfiguration
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>(), new HttpPipelinePolicy[] { new AzureKeyCredentialPolicy(credential, AuthorizationHeader) }, new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
             _syncToken = syncToken;
             _apiVersion = options.Version;
@@ -204,6 +207,7 @@ namespace Azure.Data.AppConfiguration
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>(), new HttpPipelinePolicy[] { new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes) }, new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
             _syncToken = syncToken;
             _apiVersion = options.Version;

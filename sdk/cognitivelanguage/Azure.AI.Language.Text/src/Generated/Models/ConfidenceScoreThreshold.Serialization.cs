@@ -151,7 +151,8 @@ namespace Azure.AI.Language.Text
                     List<ConfidenceScoreThresholdOverride> array = new List<ConfidenceScoreThresholdOverride>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConfidenceScoreThresholdOverride.DeserializeConfidenceScoreThresholdOverride(item, options));
+                        ConfidenceScoreThresholdOverride confidenceScoreThresholdOverride = options.ShouldReadThroughProxy<ConfidenceScoreThresholdOverride>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<ConfidenceScoreThresholdOverride>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : ConfidenceScoreThresholdOverride.DeserializeConfidenceScoreThresholdOverride(item, options);
+                        array.Add(confidenceScoreThresholdOverride);
                     }
                     overrides = array;
                     continue;

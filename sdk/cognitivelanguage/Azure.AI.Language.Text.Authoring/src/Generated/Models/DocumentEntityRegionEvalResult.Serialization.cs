@@ -150,7 +150,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<DocumentEntityLabelEvalResult> array = new List<DocumentEntityLabelEvalResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentEntityLabelEvalResult.DeserializeDocumentEntityLabelEvalResult(item, options));
+                        DocumentEntityLabelEvalResult documentEntityLabelEvalResult = options.ShouldReadThroughProxy<DocumentEntityLabelEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentEntityLabelEvalResult>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentEntityLabelEvalResult.DeserializeDocumentEntityLabelEvalResult(item, options);
+                        array.Add(documentEntityLabelEvalResult);
                     }
                     expectedEntities = array;
                     continue;
@@ -160,7 +161,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<DocumentEntityLabelEvalResult> array = new List<DocumentEntityLabelEvalResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentEntityLabelEvalResult.DeserializeDocumentEntityLabelEvalResult(item, options));
+                        DocumentEntityLabelEvalResult documentEntityLabelEvalResult = options.ShouldReadThroughProxy<DocumentEntityLabelEvalResult>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<DocumentEntityLabelEvalResult>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : DocumentEntityLabelEvalResult.DeserializeDocumentEntityLabelEvalResult(item, options);
+                        array.Add(documentEntityLabelEvalResult);
                     }
                     predictedEntities = array;
                     continue;

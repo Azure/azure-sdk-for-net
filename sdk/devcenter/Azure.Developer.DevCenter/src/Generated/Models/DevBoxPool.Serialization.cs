@@ -70,6 +70,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializeDevBoxPool(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DevBoxPool"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DevBoxPool FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DevBoxPool>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<DevBoxPool>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDevBoxPool(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DevBoxPool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -212,7 +224,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    hardwareProfile = DevBoxHardwareProfile.DeserializeDevBoxHardwareProfile(prop.Value, options);
+                    hardwareProfile = options.ShouldReadThroughProxy<DevBoxHardwareProfile>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxHardwareProfile>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxHardwareProfile.DeserializeDevBoxHardwareProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("hibernateSupport"u8))
@@ -230,7 +242,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    storageProfile = DevBoxStorageProfile.DeserializeDevBoxStorageProfile(prop.Value, options);
+                    storageProfile = options.ShouldReadThroughProxy<DevBoxStorageProfile>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxStorageProfile>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxStorageProfile.DeserializeDevBoxStorageProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("imageReference"u8))
@@ -239,7 +251,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    imageReference = DevBoxImageReference.DeserializeDevBoxImageReference(prop.Value, options);
+                    imageReference = options.ShouldReadThroughProxy<DevBoxImageReference>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxImageReference>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxImageReference.DeserializeDevBoxImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("localAdministrator"u8))
@@ -257,7 +269,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    stopOnDisconnect = StopOnDisconnectConfiguration.DeserializeStopOnDisconnectConfiguration(prop.Value, options);
+                    stopOnDisconnect = options.ShouldReadThroughProxy<StopOnDisconnectConfiguration>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<StopOnDisconnectConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : StopOnDisconnectConfiguration.DeserializeStopOnDisconnectConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("healthStatus"u8))

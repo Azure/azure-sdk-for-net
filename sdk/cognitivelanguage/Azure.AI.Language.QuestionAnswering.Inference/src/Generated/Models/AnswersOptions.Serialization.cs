@@ -66,6 +66,13 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             return RequestContent.Create(answersOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnswersOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -238,7 +245,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    answerContext = KnowledgeBaseAnswerContext.DeserializeKnowledgeBaseAnswerContext(prop.Value, options);
+                    answerContext = options.ShouldReadThroughProxy<KnowledgeBaseAnswerContext>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseAnswerContext>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : KnowledgeBaseAnswerContext.DeserializeKnowledgeBaseAnswerContext(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rankerType"u8))
@@ -256,7 +263,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    filters = QueryFilters.DeserializeQueryFilters(prop.Value, options);
+                    filters = options.ShouldReadThroughProxy<QueryFilters>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<QueryFilters>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : QueryFilters.DeserializeQueryFilters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("answerSpanRequest"u8))
@@ -265,7 +272,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    shortAnswerOptions = ShortAnswerOptions.DeserializeShortAnswerOptions(prop.Value, options);
+                    shortAnswerOptions = options.ShouldReadThroughProxy<ShortAnswerOptions>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<ShortAnswerOptions>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : ShortAnswerOptions.DeserializeShortAnswerOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("includeUnstructuredSources"u8))
@@ -283,7 +290,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    queryPreferences = QueryPreferences.DeserializeQueryPreferences(prop.Value, options);
+                    queryPreferences = options.ShouldReadThroughProxy<QueryPreferences>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<QueryPreferences>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : QueryPreferences.DeserializeQueryPreferences(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

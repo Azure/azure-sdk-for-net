@@ -70,6 +70,18 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             return DeserializeKnowledgeSourceStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="KnowledgeSourceStatus"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static KnowledgeSourceStatus FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<KnowledgeSourceStatus>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<KnowledgeSourceStatus>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeKnowledgeSourceStatus(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<KnowledgeSourceStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -237,7 +249,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                         currentSynchronizationState = null;
                         continue;
                     }
-                    currentSynchronizationState = SynchronizationState.DeserializeSynchronizationState(prop.Value, options);
+                    currentSynchronizationState = options.ShouldReadThroughProxy<SynchronizationState>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SynchronizationState>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SynchronizationState.DeserializeSynchronizationState(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("lastSynchronizationState"u8))
@@ -248,7 +260,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                         lastSynchronizationState = null;
                         continue;
                     }
-                    lastSynchronizationState = CompletedSynchronizationState.DeserializeCompletedSynchronizationState(prop.Value, options);
+                    lastSynchronizationState = options.ShouldReadThroughProxy<CompletedSynchronizationState>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<CompletedSynchronizationState>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : CompletedSynchronizationState.DeserializeCompletedSynchronizationState(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("statistics"u8))
@@ -259,7 +271,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                         statistics = null;
                         continue;
                     }
-                    statistics = KnowledgeSourceStatistics.DeserializeKnowledgeSourceStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<KnowledgeSourceStatistics>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceStatistics>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceStatistics.DeserializeKnowledgeSourceStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fileCapacity"u8))
@@ -268,7 +280,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     {
                         continue;
                     }
-                    fileCapacity = KnowledgeSourceFileCapacity.DeserializeKnowledgeSourceFileCapacity(prop.Value, options);
+                    fileCapacity = options.ShouldReadThroughProxy<KnowledgeSourceFileCapacity>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSourceFileCapacity>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSourceFileCapacity.DeserializeKnowledgeSourceFileCapacity(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

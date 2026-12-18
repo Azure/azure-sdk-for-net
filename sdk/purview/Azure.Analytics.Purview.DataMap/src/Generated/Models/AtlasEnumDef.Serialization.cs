@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeAtlasEnumDef(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasEnumDef"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AtlasEnumDef FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AtlasEnumDef>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AtlasEnumDef>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAtlasEnumDef(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AtlasEnumDef>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -267,7 +279,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    dateFormatter = AtlasDateFormat.DeserializeAtlasDateFormat(prop.Value, options);
+                    dateFormatter = options.ShouldReadThroughProxy<AtlasDateFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasDateFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasDateFormat.DeserializeAtlasDateFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -358,7 +370,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasEnumElementDef> array = new List<AtlasEnumElementDef>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasEnumElementDef.DeserializeAtlasEnumElementDef(item, options));
+                        AtlasEnumElementDef atlasEnumElementDef = options.ShouldReadThroughProxy<AtlasEnumElementDef>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasEnumElementDef>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasEnumElementDef.DeserializeAtlasEnumElementDef(item, options);
+                        array.Add(atlasEnumElementDef);
                     }
                     elementDefs = array;
                     continue;

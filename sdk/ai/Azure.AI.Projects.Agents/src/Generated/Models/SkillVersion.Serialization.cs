@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeSkillVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="SkillVersion"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SkillVersion FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<SkillVersion>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SkillVersion>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSkillVersion(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SkillVersion>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

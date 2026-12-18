@@ -144,7 +144,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("twin"u8))
                 {
-                    twin = DeviceTwinInfo.DeserializeDeviceTwinInfo(prop.Value, options);
+                    twin = options.ShouldReadThroughProxy<DeviceTwinInfo>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<DeviceTwinInfo>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : DeviceTwinInfo.DeserializeDeviceTwinInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

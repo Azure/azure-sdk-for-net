@@ -151,7 +151,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    filePath = MessageDeltaTextFilePathAnnotationObject.DeserializeMessageDeltaTextFilePathAnnotationObject(prop.Value, options);
+                    filePath = options.ShouldReadThroughProxy<MessageDeltaTextFilePathAnnotationObject>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageDeltaTextFilePathAnnotationObject>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageDeltaTextFilePathAnnotationObject.DeserializeMessageDeltaTextFilePathAnnotationObject(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("start_index"u8))

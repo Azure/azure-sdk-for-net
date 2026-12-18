@@ -133,7 +133,8 @@ namespace Azure.AI.Projects.Agents
                     List<TelemetryEndpoint> array = new List<TelemetryEndpoint>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TelemetryEndpoint.DeserializeTelemetryEndpoint(item, options));
+                        TelemetryEndpoint telemetryEndpoint = options.ShouldReadThroughProxy<TelemetryEndpoint>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelemetryEndpoint>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelemetryEndpoint.DeserializeTelemetryEndpoint(item, options);
+                        array.Add(telemetryEndpoint);
                     }
                     endpoints = array;
                     continue;

@@ -178,7 +178,8 @@ namespace Azure.AI.Language.Text
                     List<DocumentWarning> array = new List<DocumentWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentWarning.DeserializeDocumentWarning(item, options));
+                        DocumentWarning documentWarning = options.ShouldReadThroughProxy<DocumentWarning>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DocumentWarning>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DocumentWarning.DeserializeDocumentWarning(item, options);
+                        array.Add(documentWarning);
                     }
                     warnings = array;
                     continue;
@@ -189,7 +190,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    statistics = DocumentStatistics.DeserializeDocumentStatistics(prop.Value, options);
+                    statistics = options.ShouldReadThroughProxy<DocumentStatistics>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DocumentStatistics>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DocumentStatistics.DeserializeDocumentStatistics(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("entities"u8))
@@ -197,7 +198,8 @@ namespace Azure.AI.Language.Text
                     List<HealthcareEntity> array = new List<HealthcareEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(HealthcareEntity.DeserializeHealthcareEntity(item, options));
+                        HealthcareEntity healthcareEntity = options.ShouldReadThroughProxy<HealthcareEntity>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<HealthcareEntity>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : HealthcareEntity.DeserializeHealthcareEntity(item, options);
+                        array.Add(healthcareEntity);
                     }
                     entities = array;
                     continue;
@@ -207,7 +209,8 @@ namespace Azure.AI.Language.Text
                     List<HealthcareRelation> array = new List<HealthcareRelation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(HealthcareRelation.DeserializeHealthcareRelation(item, options));
+                        HealthcareRelation healthcareRelation = options.ShouldReadThroughProxy<HealthcareRelation>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<HealthcareRelation>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : HealthcareRelation.DeserializeHealthcareRelation(item, options);
+                        array.Add(healthcareRelation);
                     }
                     relations = array;
                     continue;
@@ -218,7 +221,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    fhirBundle = FhirBundle.DeserializeFhirBundle(prop.Value, options);
+                    fhirBundle = options.ShouldReadThroughProxy<FhirBundle>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<FhirBundle>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : FhirBundle.DeserializeFhirBundle(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("detectedLanguage"u8))
@@ -227,7 +230,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    detectedLanguage = DetectedLanguage.DeserializeDetectedLanguage(prop.Value, options);
+                    detectedLanguage = options.ShouldReadThroughProxy<DetectedLanguage>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<DetectedLanguage>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DetectedLanguage.DeserializeDetectedLanguage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

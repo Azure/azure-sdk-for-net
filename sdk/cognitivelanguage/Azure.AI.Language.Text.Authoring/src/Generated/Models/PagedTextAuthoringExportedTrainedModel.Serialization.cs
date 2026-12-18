@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Text.Authoring
             return DeserializePagedTextAuthoringExportedTrainedModel(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTextAuthoringExportedTrainedModel"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedTextAuthoringExportedTrainedModel FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedTextAuthoringExportedTrainedModel>(AzureAILanguageTextAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedTextAuthoringExportedTrainedModel>(response.Content, options, AzureAILanguageTextAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedTextAuthoringExportedTrainedModel(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedTextAuthoringExportedTrainedModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringExportedTrainedModel> array = new List<TextAuthoringExportedTrainedModel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringExportedTrainedModel.DeserializeTextAuthoringExportedTrainedModel(item, options));
+                        TextAuthoringExportedTrainedModel textAuthoringExportedTrainedModel = options.ShouldReadThroughProxy<TextAuthoringExportedTrainedModel>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringExportedTrainedModel>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringExportedTrainedModel.DeserializeTextAuthoringExportedTrainedModel(item, options);
+                        array.Add(textAuthoringExportedTrainedModel);
                     }
                     value = array;
                     continue;

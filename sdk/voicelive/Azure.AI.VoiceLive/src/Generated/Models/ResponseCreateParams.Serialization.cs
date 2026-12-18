@@ -317,7 +317,8 @@ namespace Azure.AI.VoiceLive
                     List<ConversationRequestItem> array = new List<ConversationRequestItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationRequestItem.DeserializeConversationRequestItem(item, options));
+                        ConversationRequestItem conversationRequestItem = options.ShouldReadThroughProxy<ConversationRequestItem>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<ConversationRequestItem>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : ConversationRequestItem.DeserializeConversationRequestItem(item, options);
+                        array.Add(conversationRequestItem);
                     }
                     appendInputItems = array;
                     continue;
@@ -331,7 +332,8 @@ namespace Azure.AI.VoiceLive
                     List<ConversationRequestItem> array = new List<ConversationRequestItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationRequestItem.DeserializeConversationRequestItem(item, options));
+                        ConversationRequestItem conversationRequestItem = options.ShouldReadThroughProxy<ConversationRequestItem>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<ConversationRequestItem>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : ConversationRequestItem.DeserializeConversationRequestItem(item, options);
+                        array.Add(conversationRequestItem);
                     }
                     inputItems = array;
                     continue;
@@ -382,7 +384,8 @@ namespace Azure.AI.VoiceLive
                     List<VoiceLiveToolDefinition> array = new List<VoiceLiveToolDefinition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VoiceLiveToolDefinition.DeserializeVoiceLiveToolDefinition(item, options));
+                        VoiceLiveToolDefinition voiceLiveToolDefinition = options.ShouldReadThroughProxy<VoiceLiveToolDefinition>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VoiceLiveToolDefinition>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VoiceLiveToolDefinition.DeserializeVoiceLiveToolDefinition(item, options);
+                        array.Add(voiceLiveToolDefinition);
                     }
                     tools = array;
                     continue;
@@ -416,7 +419,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    preGeneratedAssistantMessage = AssistantMessageItem.DeserializeAssistantMessageItem(prop.Value, options);
+                    preGeneratedAssistantMessage = options.ShouldReadThroughProxy<AssistantMessageItem>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<AssistantMessageItem>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : AssistantMessageItem.DeserializeAssistantMessageItem(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("reasoning_effort"u8))

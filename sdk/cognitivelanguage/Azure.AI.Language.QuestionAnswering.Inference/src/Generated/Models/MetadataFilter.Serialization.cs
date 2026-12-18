@@ -144,7 +144,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     List<MetadataRecord> array = new List<MetadataRecord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetadataRecord.DeserializeMetadataRecord(item, options));
+                        MetadataRecord metadataRecord = options.ShouldReadThroughProxy<MetadataRecord>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<MetadataRecord>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : MetadataRecord.DeserializeMetadataRecord(item, options);
+                        array.Add(metadataRecord);
                     }
                     metadata = array;
                     continue;

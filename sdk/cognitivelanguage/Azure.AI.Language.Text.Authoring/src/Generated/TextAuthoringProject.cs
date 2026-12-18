@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.Language.Text.Authoring
     public partial class TextAuthoringProject
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of TextAuthoringProject for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.AI.Language.Text.Authoring
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal TextAuthoringProject(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal TextAuthoringProject(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -119,7 +123,7 @@ namespace Azure.AI.Language.Text.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetProjectDeletionStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TextAuthoringProjectDeletionState)result, result);
+            return Response.FromValue(TextAuthoringProjectDeletionState.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets the status for a project deletion job. </summary>
@@ -133,7 +137,7 @@ namespace Azure.AI.Language.Text.Authoring
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetProjectDeletionStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TextAuthoringProjectDeletionState)result, result);
+            return Response.FromValue(TextAuthoringProjectDeletionState.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

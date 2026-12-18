@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeTelephonyCallJob(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="TelephonyCallJob"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TelephonyCallJob FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<TelephonyCallJob>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<TelephonyCallJob>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTelephonyCallJob(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TelephonyCallJob>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -245,7 +258,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("destination"u8))
                 {
-                    destination = TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
+                    destination = options.ShouldReadThroughProxy<TelephonyAddress>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyAddress>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("connection_name"u8))
@@ -285,7 +298,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    schedule = TelephonyCallJobSchedule.DeserializeTelephonyCallJobSchedule(prop.Value, options);
+                    schedule = options.ShouldReadThroughProxy<TelephonyCallJobSchedule>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallJobSchedule>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallJobSchedule.DeserializeTelephonyCallJobSchedule(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("id"u8))
@@ -309,12 +322,12 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    cancellation = TelephonyCallJobCancellation.DeserializeTelephonyCallJobCancellation(prop.Value, options);
+                    cancellation = options.ShouldReadThroughProxy<TelephonyCallJobCancellation>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallJobCancellation>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallJobCancellation.DeserializeTelephonyCallJobCancellation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("retry_policy"u8))
                 {
-                    retryPolicy = TelephonyOutboundRetryPolicy.DeserializeTelephonyOutboundRetryPolicy(prop.Value, options);
+                    retryPolicy = options.ShouldReadThroughProxy<TelephonyOutboundRetryPolicy>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyOutboundRetryPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyOutboundRetryPolicy.DeserializeTelephonyOutboundRetryPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("attempt_count"u8))
@@ -357,7 +370,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("source"u8))
                 {
-                    source = TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<TelephonyAddress>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyAddress>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("campaign_name"u8))

@@ -93,6 +93,7 @@ public partial class AgentAdministrationClient
             new BearerTokenPolicy(tokenProvider, _flows),
             new FoundryFeaturesPolicy("MemoryStores=V1Preview,WorkflowAgents=V1Preview,Evaluations=V1Preview,Schedules=V1Preview,RedTeams=V1Preview,AgentEndpoints=V1Preview,Skills=V1Preview,Insights=V1Preview,DataGenerationJobs=V1Preview,Models=V1Preview,Routines=V2Preview,DraftAgents=V1Preview,ModelRouterControls=V1Preview,DigitalWorker=V1Preview,GitHubCopilot=V1Preview,FineTuningSessions=V1Preview,MicrosoftCopilot=V1Preview", endpoint),
         }, Array.Empty<PipelinePolicy>());
+        _modelReaderWriterOptions = options.ToWireOptions();
         _apiVersion = options.Version;
         ClientDiagnostics = new ClientDiagnostics(options, true);
     }
@@ -112,6 +113,7 @@ public partial class AgentAdministrationClient
             new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly),
             new FoundryFeaturesPolicy(null, endpoint)
         }, Array.Empty<PipelinePolicy>());
+        _modelReaderWriterOptions = options.ToWireOptions();
         _apiVersion = options.Version;
         ClientDiagnostics = new ClientDiagnostics(options, true);
     }
@@ -126,6 +128,7 @@ public partial class AgentAdministrationClient
             ? [new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly), new FoundryFeaturesPolicy(null, endpoint)]
             : [new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly), authenticationPolicy, new FoundryFeaturesPolicy(null, endpoint)];
         Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), policies, Array.Empty<PipelinePolicy>());
+        _modelReaderWriterOptions = options.ToWireOptions();
         ClientDiagnostics = new ClientDiagnostics(options, true);
     }
 

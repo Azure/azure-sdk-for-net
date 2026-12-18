@@ -280,7 +280,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    networkConfiguration = BatchJobNetworkConfiguration.DeserializeBatchJobNetworkConfiguration(prop.Value, options);
+                    networkConfiguration = options.ShouldReadThroughProxy<BatchJobNetworkConfiguration>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobNetworkConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobNetworkConfiguration.DeserializeBatchJobNetworkConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("constraints"u8))
@@ -289,7 +289,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    constraints = BatchJobConstraints.DeserializeBatchJobConstraints(prop.Value, options);
+                    constraints = options.ShouldReadThroughProxy<BatchJobConstraints>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobConstraints>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobConstraints.DeserializeBatchJobConstraints(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("jobManagerTask"u8))
@@ -298,7 +298,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    jobManagerTask = BatchJobManagerTask.DeserializeBatchJobManagerTask(prop.Value, options);
+                    jobManagerTask = options.ShouldReadThroughProxy<BatchJobManagerTask>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobManagerTask>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobManagerTask.DeserializeBatchJobManagerTask(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("jobPreparationTask"u8))
@@ -307,7 +307,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    jobPreparationTask = BatchJobPreparationTask.DeserializeBatchJobPreparationTask(prop.Value, options);
+                    jobPreparationTask = options.ShouldReadThroughProxy<BatchJobPreparationTask>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobPreparationTask>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobPreparationTask.DeserializeBatchJobPreparationTask(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("jobReleaseTask"u8))
@@ -316,7 +316,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    jobReleaseTask = BatchJobReleaseTask.DeserializeBatchJobReleaseTask(prop.Value, options);
+                    jobReleaseTask = options.ShouldReadThroughProxy<BatchJobReleaseTask>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJobReleaseTask>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJobReleaseTask.DeserializeBatchJobReleaseTask(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("commonEnvironmentSettings"u8))
@@ -328,14 +328,15 @@ namespace Azure.Compute.Batch
                     List<EnvironmentSetting> array = new List<EnvironmentSetting>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EnvironmentSetting.DeserializeEnvironmentSetting(item, options));
+                        EnvironmentSetting environmentSetting = options.ShouldReadThroughProxy<EnvironmentSetting>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<EnvironmentSetting>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : EnvironmentSetting.DeserializeEnvironmentSetting(item, options);
+                        array.Add(environmentSetting);
                     }
                     commonEnvironmentSettings = array;
                     continue;
                 }
                 if (prop.NameEquals("poolInfo"u8))
                 {
-                    poolInfo = BatchPoolInfo.DeserializeBatchPoolInfo(prop.Value, options);
+                    poolInfo = options.ShouldReadThroughProxy<BatchPoolInfo>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchPoolInfo>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchPoolInfo.DeserializeBatchPoolInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))
@@ -347,7 +348,8 @@ namespace Azure.Compute.Batch
                     List<BatchMetadataItem> array = new List<BatchMetadataItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchMetadataItem.DeserializeBatchMetadataItem(item, options));
+                        BatchMetadataItem batchMetadataItem = options.ShouldReadThroughProxy<BatchMetadataItem>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchMetadataItem>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchMetadataItem.DeserializeBatchMetadataItem(item, options);
+                        array.Add(batchMetadataItem);
                     }
                     metadata = array;
                     continue;

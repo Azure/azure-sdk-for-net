@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Azure.Developer.DevCenter
     public partial class DevCenterClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://devcenter.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -55,6 +57,7 @@ namespace Azure.Developer.DevCenter
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -85,7 +88,7 @@ namespace Azure.Developer.DevCenter
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetProjects(RequestContext context)
         {
-            return new GetProjectsCollectionResult(this, context, "DevCenterClient.GetProjects");
+            return new GetProjectsCollectionResult(this, context, "DevCenterClient.GetProjects", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -101,7 +104,7 @@ namespace Azure.Developer.DevCenter
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetProjectsAsync(RequestContext context)
         {
-            return new GetProjectsAsyncCollectionResult(this, context, "DevCenterClient.GetProjects");
+            return new GetProjectsAsyncCollectionResult(this, context, "DevCenterClient.GetProjects", _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all projects. </summary>
@@ -109,7 +112,7 @@ namespace Azure.Developer.DevCenter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DevCenterProject> GetProjects(CancellationToken cancellationToken = default)
         {
-            return new GetProjectsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevCenterClient.GetProjects");
+            return new GetProjectsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevCenterClient.GetProjects", _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all projects. </summary>
@@ -117,7 +120,7 @@ namespace Azure.Developer.DevCenter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DevCenterProject> GetProjectsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetProjectsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevCenterClient.GetProjects");
+            return new GetProjectsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "DevCenterClient.GetProjects", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -195,7 +198,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = GetProject(projectName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DevCenterProject)result, result);
+            return Response.FromValue(DevCenterProject.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets a project. </summary>
@@ -209,7 +212,7 @@ namespace Azure.Developer.DevCenter
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = await GetProjectAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DevCenterProject)result, result);
+            return Response.FromValue(DevCenterProject.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

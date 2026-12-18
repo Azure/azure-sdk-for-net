@@ -69,6 +69,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializePagedEnvironmentDefinition(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedEnvironmentDefinition"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedEnvironmentDefinition FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedEnvironmentDefinition>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedEnvironmentDefinition>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedEnvironmentDefinition(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedEnvironmentDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Developer.DevCenter.Models
                     List<EnvironmentDefinition> array = new List<EnvironmentDefinition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EnvironmentDefinition.DeserializeEnvironmentDefinition(item, options));
+                        EnvironmentDefinition environmentDefinition = options.ShouldReadThroughProxy<EnvironmentDefinition>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<EnvironmentDefinition>(item.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : EnvironmentDefinition.DeserializeEnvironmentDefinition(item, options);
+                        array.Add(environmentDefinition);
                     }
                     value = array;
                     continue;

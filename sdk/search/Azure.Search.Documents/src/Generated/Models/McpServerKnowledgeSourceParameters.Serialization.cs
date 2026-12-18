@@ -152,7 +152,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    authentication = McpServerAuthentication.DeserializeMcpServerAuthentication(prop.Value, options);
+                    authentication = options.ShouldReadThroughProxy<McpServerAuthentication>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<McpServerAuthentication>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : McpServerAuthentication.DeserializeMcpServerAuthentication(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tools"u8))
@@ -160,7 +160,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<McpServerTool> array = new List<McpServerTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(McpServerTool.DeserializeMcpServerTool(item, options));
+                        McpServerTool mcpServerTool = options.ShouldReadThroughProxy<McpServerTool>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<McpServerTool>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : McpServerTool.DeserializeMcpServerTool(item, options);
+                        array.Add(mcpServerTool);
                     }
                     tools = array;
                     continue;

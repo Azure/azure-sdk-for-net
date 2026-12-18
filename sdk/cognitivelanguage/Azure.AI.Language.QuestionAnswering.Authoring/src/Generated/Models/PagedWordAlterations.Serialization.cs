@@ -68,6 +68,18 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return DeserializePagedWordAlterations(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedWordAlterations"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedWordAlterations FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedWordAlterations>(AzureAILanguageQuestionAnsweringAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedWordAlterations>(response.Content, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedWordAlterations(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedWordAlterations>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<WordAlterations> array = new List<WordAlterations>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WordAlterations.DeserializeWordAlterations(item, options));
+                        WordAlterations wordAlterations = options.ShouldReadThroughProxy<WordAlterations>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<WordAlterations>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : WordAlterations.DeserializeWordAlterations(item, options);
+                        array.Add(wordAlterations);
                     }
                     value = array;
                     continue;

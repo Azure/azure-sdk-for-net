@@ -139,7 +139,7 @@ namespace Azure.AI.Projects.Evaluation
             {
                 if (prop.NameEquals("dataset"u8))
                 {
-                    reference = VersionedDatasetReference.DeserializeVersionedDatasetReference(prop.Value, options);
+                    reference = options.ShouldReadThroughProxy<VersionedDatasetReference>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<VersionedDatasetReference>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : VersionedDatasetReference.DeserializeVersionedDatasetReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("kinds"u8))

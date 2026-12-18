@@ -190,7 +190,7 @@ namespace Azure.Storage.Blobs.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Name")
                 {
-                    name = BlobName.DeserializeBlobName(child, options);
+                    name = options.ShouldReadThroughProxy<BlobName>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobName>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobName.DeserializeBlobName(child, options);
                     continue;
                 }
                 if (localName == "Deleted")
@@ -215,7 +215,7 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "Properties")
                 {
-                    properties = BlobPropertiesInternal.DeserializeBlobPropertiesInternal(child, options);
+                    properties = options.ShouldReadThroughProxy<BlobPropertiesInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobPropertiesInternal>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobPropertiesInternal.DeserializeBlobPropertiesInternal(child, options);
                     continue;
                 }
                 if (localName == "Metadata")
@@ -230,7 +230,7 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "Tags")
                 {
-                    blobTags = BlobTags.DeserializeBlobTags(child, options);
+                    blobTags = options.ShouldReadThroughProxy<BlobTags>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobTags>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobTags.DeserializeBlobTags(child, options);
                     continue;
                 }
                 if (localName == "OrMetadata")

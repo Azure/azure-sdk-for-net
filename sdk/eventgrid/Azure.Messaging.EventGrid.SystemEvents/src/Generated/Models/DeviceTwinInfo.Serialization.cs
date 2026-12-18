@@ -198,7 +198,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = DeviceTwinInfoProperties.DeserializeDeviceTwinInfoProperties(prop.Value, options);
+                    properties = options.ShouldReadThroughProxy<DeviceTwinInfoProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<DeviceTwinInfoProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : DeviceTwinInfoProperties.DeserializeDeviceTwinInfoProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -222,7 +222,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("x509Thumbprint"u8))
                 {
-                    x509Thumbprint = DeviceTwinInfoX509Thumbprint.DeserializeDeviceTwinInfoX509Thumbprint(prop.Value, options);
+                    x509Thumbprint = options.ShouldReadThroughProxy<DeviceTwinInfoX509Thumbprint>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<DeviceTwinInfoX509Thumbprint>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : DeviceTwinInfoX509Thumbprint.DeserializeDeviceTwinInfoX509Thumbprint(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

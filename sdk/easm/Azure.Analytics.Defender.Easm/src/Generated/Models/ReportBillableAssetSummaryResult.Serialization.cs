@@ -63,6 +63,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializeReportBillableAssetSummaryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ReportBillableAssetSummaryResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ReportBillableAssetSummaryResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ReportBillableAssetSummaryResult>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<ReportBillableAssetSummaryResult>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeReportBillableAssetSummaryResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ReportBillableAssetSummaryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,7 +158,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ReportBillableAssetSnapshotResult> array = new List<ReportBillableAssetSnapshotResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReportBillableAssetSnapshotResult.DeserializeReportBillableAssetSnapshotResult(item, options));
+                        ReportBillableAssetSnapshotResult reportBillableAssetSnapshotResult = options.ShouldReadThroughProxy<ReportBillableAssetSnapshotResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ReportBillableAssetSnapshotResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ReportBillableAssetSnapshotResult.DeserializeReportBillableAssetSnapshotResult(item, options);
+                        array.Add(reportBillableAssetSnapshotResult);
                     }
                     assetSummaries = array;
                     continue;

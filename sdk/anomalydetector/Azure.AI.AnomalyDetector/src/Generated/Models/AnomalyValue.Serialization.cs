@@ -167,7 +167,8 @@ namespace Azure.AI.AnomalyDetector
                     List<AnomalyInterpretation> array = new List<AnomalyInterpretation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnomalyInterpretation.DeserializeAnomalyInterpretation(item, options));
+                        AnomalyInterpretation anomalyInterpretation = options.ShouldReadThroughProxy<AnomalyInterpretation>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<AnomalyInterpretation>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : AnomalyInterpretation.DeserializeAnomalyInterpretation(item, options);
+                        array.Add(anomalyInterpretation);
                     }
                     interpretation = array;
                     continue;

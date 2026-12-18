@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Secrets.Models
             return DeserializeDeletedSecretListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeletedSecretListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeletedSecretListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeletedSecretListResult>(AzureSecurityKeyVaultSecretsContext.Default))
+            {
+                return ModelReaderWriter.Read<DeletedSecretListResult>(response.Content, options, AzureSecurityKeyVaultSecretsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeletedSecretListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeletedSecretListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Security.KeyVault.Secrets.Models
                     List<DeletedSecretItem> array = new List<DeletedSecretItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeletedSecretItem.DeserializeDeletedSecretItem(item, options));
+                        DeletedSecretItem deletedSecretItem = options.ShouldReadThroughProxy<DeletedSecretItem>(AzureSecurityKeyVaultSecretsContext.Default) ? ModelReaderWriter.Read<DeletedSecretItem>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultSecretsContext.Default) : DeletedSecretItem.DeserializeDeletedSecretItem(item, options);
+                        array.Add(deletedSecretItem);
                     }
                     value = array;
                     continue;

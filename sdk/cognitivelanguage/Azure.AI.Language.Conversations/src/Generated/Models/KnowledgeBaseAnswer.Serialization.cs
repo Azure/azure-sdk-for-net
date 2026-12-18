@@ -264,7 +264,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    dialog = KnowledgeBaseAnswerDialog.DeserializeKnowledgeBaseAnswerDialog(prop.Value, options);
+                    dialog = options.ShouldReadThroughProxy<KnowledgeBaseAnswerDialog>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseAnswerDialog>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : KnowledgeBaseAnswerDialog.DeserializeKnowledgeBaseAnswerDialog(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("answerSpan"u8))
@@ -273,7 +273,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    shortAnswer = AnswerSpan.DeserializeAnswerSpan(prop.Value, options);
+                    shortAnswer = options.ShouldReadThroughProxy<AnswerSpan>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<AnswerSpan>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : AnswerSpan.DeserializeAnswerSpan(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

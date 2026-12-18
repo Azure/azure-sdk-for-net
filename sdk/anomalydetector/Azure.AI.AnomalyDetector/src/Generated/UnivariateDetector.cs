@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.AI.AnomalyDetector
     public partial class UnivariateDetector
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of UnivariateDetector for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.AI.AnomalyDetector
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal UnivariateDetector(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal UnivariateDetector(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -188,8 +192,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectUnivariateLastPoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((UnivariateLastDetectionResult)result, result);
+            Response result = DetectUnivariateLastPoint(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(UnivariateLastDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -204,8 +208,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectUnivariateLastPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UnivariateLastDetectionResult)result, result);
+            Response result = await DetectUnivariateLastPointAsync(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UnivariateLastDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -279,8 +283,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectUnivariateChangePoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((UnivariateChangePointDetectionResult)result, result);
+            Response result = DetectUnivariateChangePoint(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(UnivariateChangePointDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Evaluate the change point score of every series point. </summary>
@@ -292,8 +296,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectUnivariateChangePointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UnivariateChangePointDetectionResult)result, result);
+            Response result = await DetectUnivariateChangePointAsync(options.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UnivariateChangePointDetectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

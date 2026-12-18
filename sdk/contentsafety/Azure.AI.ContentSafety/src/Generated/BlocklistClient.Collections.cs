@@ -23,6 +23,7 @@ namespace Azure.AI.ContentSafety
         internal partial class GetTextBlocklistItemsCollectionResult : Pageable<BinaryData>
         {
             private readonly BlocklistClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -38,9 +39,11 @@ namespace Azure.AI.ContentSafety
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTextBlocklistItemsCollectionResult(BlocklistClient client, string name, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTextBlocklistItemsCollectionResult(BlocklistClient client, string name, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -102,6 +105,7 @@ namespace Azure.AI.ContentSafety
         internal partial class GetTextBlocklistItemsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BlocklistClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -117,9 +121,11 @@ namespace Azure.AI.ContentSafety
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTextBlocklistItemsAsyncCollectionResult(BlocklistClient client, string name, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTextBlocklistItemsAsyncCollectionResult(BlocklistClient client, string name, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -198,6 +204,7 @@ namespace Azure.AI.ContentSafety
         internal partial class GetTextBlocklistItemsCollectionResultOfT : Pageable<TextBlocklistItem>
         {
             private readonly BlocklistClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -213,9 +220,11 @@ namespace Azure.AI.ContentSafety
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTextBlocklistItemsCollectionResultOfT(BlocklistClient client, string name, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTextBlocklistItemsCollectionResultOfT(BlocklistClient client, string name, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -238,7 +247,7 @@ namespace Azure.AI.ContentSafety
                     {
                         yield break;
                     }
-                    PagedTextBlocklistItem result = (PagedTextBlocklistItem)response;
+                    PagedTextBlocklistItem result = PagedTextBlocklistItem.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TextBlocklistItem>.FromValues((IReadOnlyList<TextBlocklistItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -272,6 +281,7 @@ namespace Azure.AI.ContentSafety
         internal partial class GetTextBlocklistItemsAsyncCollectionResultOfT : AsyncPageable<TextBlocklistItem>
         {
             private readonly BlocklistClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly int? _maxCount;
             private readonly int? _skip;
@@ -287,9 +297,11 @@ namespace Azure.AI.ContentSafety
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTextBlocklistItemsAsyncCollectionResultOfT(BlocklistClient client, string name, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTextBlocklistItemsAsyncCollectionResultOfT(BlocklistClient client, string name, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _maxCount = maxCount;
                 _skip = skip;
@@ -320,7 +332,7 @@ namespace Azure.AI.ContentSafety
                     {
                         yield break;
                     }
-                    PagedTextBlocklistItem result = (PagedTextBlocklistItem)response;
+                    PagedTextBlocklistItem result = PagedTextBlocklistItem.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TextBlocklistItem>.FromValues((IReadOnlyList<TextBlocklistItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -363,6 +375,7 @@ namespace Azure.AI.ContentSafety
         internal partial class GetTextBlocklistsCollectionResult : Pageable<BinaryData>
         {
             private readonly BlocklistClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -370,9 +383,11 @@ namespace Azure.AI.ContentSafety
             /// <param name="client"> The BlocklistClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTextBlocklistsCollectionResult(BlocklistClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTextBlocklistsCollectionResult(BlocklistClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -429,6 +444,7 @@ namespace Azure.AI.ContentSafety
         internal partial class GetTextBlocklistsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly BlocklistClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -436,9 +452,11 @@ namespace Azure.AI.ContentSafety
             /// <param name="client"> The BlocklistClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTextBlocklistsAsyncCollectionResult(BlocklistClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTextBlocklistsAsyncCollectionResult(BlocklistClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -512,6 +530,7 @@ namespace Azure.AI.ContentSafety
         internal partial class GetTextBlocklistsCollectionResultOfT : Pageable<TextBlocklist>
         {
             private readonly BlocklistClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -519,9 +538,11 @@ namespace Azure.AI.ContentSafety
             /// <param name="client"> The BlocklistClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTextBlocklistsCollectionResultOfT(BlocklistClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTextBlocklistsCollectionResultOfT(BlocklistClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -540,7 +561,7 @@ namespace Azure.AI.ContentSafety
                     {
                         yield break;
                     }
-                    PagedTextBlocklist result = (PagedTextBlocklist)response;
+                    PagedTextBlocklist result = PagedTextBlocklist.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TextBlocklist>.FromValues((IReadOnlyList<TextBlocklist>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -573,6 +594,7 @@ namespace Azure.AI.ContentSafety
         internal partial class GetTextBlocklistsAsyncCollectionResultOfT : AsyncPageable<TextBlocklist>
         {
             private readonly BlocklistClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -580,9 +602,11 @@ namespace Azure.AI.ContentSafety
             /// <param name="client"> The BlocklistClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTextBlocklistsAsyncCollectionResultOfT(BlocklistClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTextBlocklistsAsyncCollectionResultOfT(BlocklistClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -609,7 +633,7 @@ namespace Azure.AI.ContentSafety
                     {
                         yield break;
                     }
-                    PagedTextBlocklist result = (PagedTextBlocklist)response;
+                    PagedTextBlocklist result = PagedTextBlocklist.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<TextBlocklist>.FromValues((IReadOnlyList<TextBlocklist>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

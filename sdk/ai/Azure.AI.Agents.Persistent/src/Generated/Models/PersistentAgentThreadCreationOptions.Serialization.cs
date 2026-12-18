@@ -176,7 +176,8 @@ namespace Azure.AI.Agents.Persistent
                     List<ThreadMessageOptions> array = new List<ThreadMessageOptions>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ThreadMessageOptions.DeserializeThreadMessageOptions(item, options));
+                        ThreadMessageOptions threadMessageOptions = options.ShouldReadThroughProxy<ThreadMessageOptions>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ThreadMessageOptions>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ThreadMessageOptions.DeserializeThreadMessageOptions(item, options);
+                        array.Add(threadMessageOptions);
                     }
                     messages = array;
                     continue;
@@ -189,7 +190,7 @@ namespace Azure.AI.Agents.Persistent
                         toolResources = null;
                         continue;
                     }
-                    toolResources = ToolResources.DeserializeToolResources(prop.Value, options);
+                    toolResources = options.ShouldReadThroughProxy<ToolResources>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ToolResources>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ToolResources.DeserializeToolResources(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))

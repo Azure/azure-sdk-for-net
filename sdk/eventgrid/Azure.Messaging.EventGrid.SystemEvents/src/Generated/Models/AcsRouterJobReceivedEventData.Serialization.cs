@@ -237,7 +237,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<AcsRouterWorkerSelector> array = new List<AcsRouterWorkerSelector>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsRouterWorkerSelector.DeserializeAcsRouterWorkerSelector(item, options));
+                        AcsRouterWorkerSelector acsRouterWorkerSelector = options.ShouldReadThroughProxy<AcsRouterWorkerSelector>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRouterWorkerSelector>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsRouterWorkerSelector.DeserializeAcsRouterWorkerSelector(item, options);
+                        array.Add(acsRouterWorkerSelector);
                     }
                     requestedWorkerSelectors = array;
                     continue;

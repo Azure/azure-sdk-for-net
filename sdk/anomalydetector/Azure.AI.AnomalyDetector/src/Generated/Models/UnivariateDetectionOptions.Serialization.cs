@@ -71,6 +71,13 @@ namespace Azure.AI.AnomalyDetector
             return RequestContent.Create(univariateDetectionOptions, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UnivariateDetectionOptions>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -189,7 +196,8 @@ namespace Azure.AI.AnomalyDetector
                     List<TimeSeriesPoint> array = new List<TimeSeriesPoint>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TimeSeriesPoint.DeserializeTimeSeriesPoint(item, options));
+                        TimeSeriesPoint timeSeriesPoint = options.ShouldReadThroughProxy<TimeSeriesPoint>(AzureAIAnomalyDetectorContext.Default) ? ModelReaderWriter.Read<TimeSeriesPoint>(item.GetUtf8Bytes(), options, AzureAIAnomalyDetectorContext.Default) : TimeSeriesPoint.DeserializeTimeSeriesPoint(item, options);
+                        array.Add(timeSeriesPoint);
                     }
                     series = array;
                     continue;

@@ -125,7 +125,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationTargetCompletionTestCase> array = new List<AgentOptimizationTargetCompletionTestCase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationTargetCompletionTestCase.DeserializeAgentOptimizationTargetCompletionTestCase(item, options));
+                        AgentOptimizationTargetCompletionTestCase agentOptimizationTargetCompletionTestCase = options.ShouldReadThroughProxy<AgentOptimizationTargetCompletionTestCase>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationTargetCompletionTestCase>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationTargetCompletionTestCase.DeserializeAgentOptimizationTargetCompletionTestCase(item, options);
+                        array.Add(agentOptimizationTargetCompletionTestCase);
                     }
                     testCases = array;
                     continue;

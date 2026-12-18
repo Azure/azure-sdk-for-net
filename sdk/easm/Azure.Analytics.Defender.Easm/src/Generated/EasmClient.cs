@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.Analytics.Defender.Easm
     public partial class EasmClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://easm.defender.microsoft.com/.default" };
         private readonly string _apiVersion;
 
@@ -55,6 +57,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -113,7 +116,8 @@ namespace Azure.Analytics.Defender.Easm
                 responseIncludes,
                 recentOnly,
                 context,
-                "EasmClient.GetAssetResources");
+                "EasmClient.GetAssetResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -148,7 +152,8 @@ namespace Azure.Analytics.Defender.Easm
                 responseIncludes,
                 recentOnly,
                 context,
-                "EasmClient.GetAssetResources");
+                "EasmClient.GetAssetResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of assets for the provided search parameters. </summary>
@@ -175,7 +180,8 @@ namespace Azure.Analytics.Defender.Easm
                 responseIncludes,
                 recentOnly,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetAssetResources");
+                "EasmClient.GetAssetResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of assets for the provided search parameters. </summary>
@@ -202,7 +208,8 @@ namespace Azure.Analytics.Defender.Easm
                 responseIncludes,
                 recentOnly,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetAssetResources");
+                "EasmClient.GetAssetResources",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -285,8 +292,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filter, nameof(filter));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateAssets(filter, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = UpdateAssets(filter, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update labels on assets matching the provided filter. </summary>
@@ -301,8 +308,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filter, nameof(filter));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateAssetsAsync(filter, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await UpdateAssetsAsync(filter, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -380,7 +387,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
             Response result = GetAssetResource(assetId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AssetResource)result, result);
+            return Response.FromValue(AssetResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve an asset by assetId. </summary>
@@ -394,7 +401,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
             Response result = await GetAssetResourceAsync(assetId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AssetResource)result, result);
+            return Response.FromValue(AssetResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -474,8 +481,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetAssetsExport(body, filter, @orderby, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = GetAssetsExport(body.ToRequestContent(_modelReaderWriterOptions), filter, @orderby, cancellationToken.ToRequestContext());
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Export a list of assets for the provided search parameters. </summary>
@@ -489,8 +496,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetAssetsExportAsync(body, filter, @orderby, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await GetAssetsExportAsync(body.ToRequestContent(_modelReaderWriterOptions), filter, @orderby, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -580,7 +587,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
             Response result = GetObservations(assetId, filter, @orderby, skip, maxpagesize, cancellationToken.ToRequestContext());
-            return Response.FromValue((ObservationPageResult)result, result);
+            return Response.FromValue(ObservationPageResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve observations on an asset. </summary>
@@ -598,7 +605,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(assetId, nameof(assetId));
 
             Response result = await GetObservationsAsync(assetId, filter, @orderby, skip, maxpagesize, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ObservationPageResult)result, result);
+            return Response.FromValue(ObservationPageResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -626,7 +633,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxpagesize,
                 context,
-                "EasmClient.GetDeltaDetails");
+                "EasmClient.GetDeltaDetails",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -654,7 +662,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxpagesize,
                 context,
-                "EasmClient.GetDeltaDetails");
+                "EasmClient.GetDeltaDetails",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of deltas for the provided time range. </summary>
@@ -670,11 +679,12 @@ namespace Azure.Analytics.Defender.Easm
 
             return new GetDeltaDetailsCollectionResultOfT(
                 this,
-                body,
+                body.ToRequestContent(_modelReaderWriterOptions),
                 skip,
                 maxpagesize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetDeltaDetails");
+                "EasmClient.GetDeltaDetails",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of deltas for the provided time range. </summary>
@@ -690,11 +700,12 @@ namespace Azure.Analytics.Defender.Easm
 
             return new GetDeltaDetailsAsyncCollectionResultOfT(
                 this,
-                body,
+                body.ToRequestContent(_modelReaderWriterOptions),
                 skip,
                 maxpagesize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetDeltaDetails");
+                "EasmClient.GetDeltaDetails",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -768,8 +779,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetDeltaSummary(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeltaSummaryResult)result, result);
+            Response result = GetDeltaSummary(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DeltaSummaryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve a list of deltas with overall summary changes for the provided time range. </summary>
@@ -781,8 +792,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetDeltaSummaryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeltaSummaryResult)result, result);
+            Response result = await GetDeltaSummaryAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DeltaSummaryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -800,7 +811,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetDataConnections(int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetDataConnectionsCollectionResult(this, skip, maxPageSize, context, "EasmClient.GetDataConnections");
+            return new GetDataConnectionsCollectionResult(
+                this,
+                skip,
+                maxPageSize,
+                context,
+                "EasmClient.GetDataConnections",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -818,7 +835,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetDataConnectionsAsync(int? skip, int? maxPageSize, RequestContext context)
         {
-            return new GetDataConnectionsAsyncCollectionResult(this, skip, maxPageSize, context, "EasmClient.GetDataConnections");
+            return new GetDataConnectionsAsyncCollectionResult(
+                this,
+                skip,
+                maxPageSize,
+                context,
+                "EasmClient.GetDataConnections",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of data connections. </summary>
@@ -828,7 +851,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<DataConnection> GetDataConnections(int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDataConnectionsCollectionResultOfT(this, skip, maxPageSize, cancellationToken.ToRequestContext(), "EasmClient.GetDataConnections");
+            return new GetDataConnectionsCollectionResultOfT(
+                this,
+                skip,
+                maxPageSize,
+                cancellationToken.ToRequestContext(),
+                "EasmClient.GetDataConnections",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of data connections. </summary>
@@ -838,7 +867,13 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<DataConnection> GetDataConnectionsAsync(int? skip = default, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDataConnectionsAsyncCollectionResultOfT(this, skip, maxPageSize, cancellationToken.ToRequestContext(), "EasmClient.GetDataConnections");
+            return new GetDataConnectionsAsyncCollectionResultOfT(
+                this,
+                skip,
+                maxPageSize,
+                cancellationToken.ToRequestContext(),
+                "EasmClient.GetDataConnections",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -912,8 +947,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ValidateDataConnection(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ValidateResult)result, result);
+            Response result = ValidateDataConnection(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ValidateResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Validate a data connection with a given dataConnectionName. </summary>
@@ -925,8 +960,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ValidateDataConnectionAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ValidateResult)result, result);
+            Response result = await ValidateDataConnectionAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ValidateResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1004,7 +1039,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
             Response result = GetDataConnection(dataConnectionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DataConnection)result, result);
+            return Response.FromValue(DataConnection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve a data connection with a given dataConnectionName. </summary>
@@ -1018,7 +1053,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
 
             Response result = await GetDataConnectionAsync(dataConnectionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DataConnection)result, result);
+            return Response.FromValue(DataConnection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1101,8 +1136,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrReplaceDataConnection(dataConnectionName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DataConnection)result, result);
+            Response result = CreateOrReplaceDataConnection(dataConnectionName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DataConnection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create or replace a data connection with a given dataConnectionName. </summary>
@@ -1117,8 +1152,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(dataConnectionName, nameof(dataConnectionName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrReplaceDataConnectionAsync(dataConnectionName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DataConnection)result, result);
+            Response result = await CreateOrReplaceDataConnectionAsync(dataConnectionName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DataConnection.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1233,7 +1268,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetDiscoveryGroups");
+                "EasmClient.GetDiscoveryGroups",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1258,7 +1294,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetDiscoveryGroups");
+                "EasmClient.GetDiscoveryGroups",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of discovery group for the provided search parameters. </summary>
@@ -1275,7 +1312,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetDiscoveryGroups");
+                "EasmClient.GetDiscoveryGroups",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of discovery group for the provided search parameters. </summary>
@@ -1292,7 +1330,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetDiscoveryGroups");
+                "EasmClient.GetDiscoveryGroups",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1366,8 +1405,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = ValidateDiscoveryGroup(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ValidateResult)result, result);
+            Response result = ValidateDiscoveryGroup(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ValidateResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Validate a discovery group with a given groupName. </summary>
@@ -1379,8 +1418,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await ValidateDiscoveryGroupAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ValidateResult)result, result);
+            Response result = await ValidateDiscoveryGroupAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ValidateResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1458,7 +1497,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
             Response result = GetDiscoveryGroup(groupName, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryGroup)result, result);
+            return Response.FromValue(DiscoveryGroup.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve a discovery group with a given groupName. </summary>
@@ -1472,7 +1511,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
 
             Response result = await GetDiscoveryGroupAsync(groupName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryGroup)result, result);
+            return Response.FromValue(DiscoveryGroup.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1645,8 +1684,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrReplaceDiscoveryGroup(groupName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryGroup)result, result);
+            Response result = CreateOrReplaceDiscoveryGroup(groupName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DiscoveryGroup.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a discovery group with a given groupName. </summary>
@@ -1661,8 +1700,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrReplaceDiscoveryGroupAsync(groupName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryGroup)result, result);
+            Response result = await CreateOrReplaceDiscoveryGroupAsync(groupName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DiscoveryGroup.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1783,7 +1822,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetDiscoveryGroupRuns");
+                "EasmClient.GetDiscoveryGroupRuns",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1814,7 +1854,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetDiscoveryGroupRuns");
+                "EasmClient.GetDiscoveryGroupRuns",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a collection of discovery run results for a discovery group with a given groupName. </summary>
@@ -1837,7 +1878,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetDiscoveryGroupRuns");
+                "EasmClient.GetDiscoveryGroupRuns",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a collection of discovery run results for a discovery group with a given groupName. </summary>
@@ -1860,7 +1902,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetDiscoveryGroupRuns");
+                "EasmClient.GetDiscoveryGroupRuns",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1934,8 +1977,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetAssetChainSummary(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AssetChainSummaryResult)result, result);
+            Response result = GetAssetChainSummary(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AssetChainSummaryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve an asset chain summary. </summary>
@@ -1947,8 +1990,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetAssetChainSummaryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AssetChainSummaryResult)result, result);
+            Response result = await GetAssetChainSummaryAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AssetChainSummaryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2022,8 +2065,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = DismissAssetChain(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = DismissAssetChain(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Dismiss discovery chain for a given asset chain source. </summary>
@@ -2035,8 +2078,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await DismissAssetChainAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await DismissAssetChainAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2061,7 +2104,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetDiscoveryTemplates");
+                "EasmClient.GetDiscoveryTemplates",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2086,7 +2130,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetDiscoveryTemplates");
+                "EasmClient.GetDiscoveryTemplates",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of disco templates for the provided search parameters. </summary>
@@ -2103,7 +2148,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetDiscoveryTemplates");
+                "EasmClient.GetDiscoveryTemplates",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of disco templates for the provided search parameters. </summary>
@@ -2120,7 +2166,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetDiscoveryTemplates");
+                "EasmClient.GetDiscoveryTemplates",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2198,7 +2245,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(templateId, nameof(templateId));
 
             Response result = GetDiscoveryTemplate(templateId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DiscoveryTemplate)result, result);
+            return Response.FromValue(DiscoveryTemplate.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve a disco template with a given templateId. </summary>
@@ -2212,7 +2259,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(templateId, nameof(templateId));
 
             Response result = await GetDiscoveryTemplateAsync(templateId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DiscoveryTemplate)result, result);
+            return Response.FromValue(DiscoveryTemplate.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2275,7 +2322,7 @@ namespace Azure.Analytics.Defender.Easm
         public virtual Response<ReportBillableAssetSummaryResult> GetBillable(CancellationToken cancellationToken = default)
         {
             Response result = GetBillable(cancellationToken.ToRequestContext());
-            return Response.FromValue((ReportBillableAssetSummaryResult)result, result);
+            return Response.FromValue(ReportBillableAssetSummaryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get billable assets summary for the workspace. </summary>
@@ -2284,7 +2331,7 @@ namespace Azure.Analytics.Defender.Easm
         public virtual async Task<Response<ReportBillableAssetSummaryResult>> GetBillableAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetBillableAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReportBillableAssetSummaryResult)result, result);
+            return Response.FromValue(ReportBillableAssetSummaryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2358,8 +2405,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetSnapshot(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReportAssetSnapshotResult)result, result);
+            Response result = GetSnapshot(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ReportAssetSnapshotResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the most recent snapshot of asset summary values for the snapshot request. </summary>
@@ -2371,8 +2418,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetSnapshotAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReportAssetSnapshotResult)result, result);
+            Response result = await GetSnapshotAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ReportAssetSnapshotResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2446,8 +2493,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetSummary(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReportAssetSummaryResult)result, result);
+            Response result = GetSummary(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ReportAssetSummaryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get asset summary details for the summary request. </summary>
@@ -2459,8 +2506,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetSummaryAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReportAssetSummaryResult)result, result);
+            Response result = await GetSummaryAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ReportAssetSummaryResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2534,8 +2581,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = GetSnapshotExport(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            Response result = GetSnapshotExport(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get the most recent snapshot of asset summary values for the snapshot request exported to a file. </summary>
@@ -2547,8 +2594,8 @@ namespace Azure.Analytics.Defender.Easm
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await GetSnapshotExportAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            Response result = await GetSnapshotExportAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2573,7 +2620,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetSavedFilters");
+                "EasmClient.GetSavedFilters",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2598,7 +2646,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetSavedFilters");
+                "EasmClient.GetSavedFilters",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of saved filters for the provided search parameters. </summary>
@@ -2615,7 +2664,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetSavedFilters");
+                "EasmClient.GetSavedFilters",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of saved filters for the provided search parameters. </summary>
@@ -2632,7 +2682,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetSavedFilters");
+                "EasmClient.GetSavedFilters",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2710,7 +2761,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
             Response result = GetSavedFilter(filterName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SavedFilter)result, result);
+            return Response.FromValue(SavedFilter.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve a saved filter by filterName. </summary>
@@ -2724,7 +2775,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
 
             Response result = await GetSavedFilterAsync(filterName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SavedFilter)result, result);
+            return Response.FromValue(SavedFilter.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2807,8 +2858,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrReplaceSavedFilter(filterName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((SavedFilter)result, result);
+            Response result = CreateOrReplaceSavedFilter(filterName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SavedFilter.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create or replace a saved filter with a given filterName. </summary>
@@ -2823,8 +2874,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(filterName, nameof(filterName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrReplaceSavedFilterAsync(filterName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SavedFilter)result, result);
+            Response result = await CreateOrReplaceSavedFilterAsync(filterName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SavedFilter.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2941,7 +2992,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetTasks");
+                "EasmClient.GetTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2968,7 +3020,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetTasks");
+                "EasmClient.GetTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of tasks for the provided search parameters. </summary>
@@ -2987,7 +3040,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetTasks");
+                "EasmClient.GetTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of tasks for the provided search parameters. </summary>
@@ -3006,7 +3060,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetTasks");
+                "EasmClient.GetTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3084,7 +3139,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = GetTask(taskId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve a task by taskId. </summary>
@@ -3098,7 +3153,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = await GetTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3176,7 +3231,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = CancelTask(taskId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Cancel a task by taskId. </summary>
@@ -3190,7 +3245,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = await CancelTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3268,7 +3323,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = RunTask(taskId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Run a task by taskId. </summary>
@@ -3282,7 +3337,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = await RunTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3360,7 +3415,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = DownloadTask(taskId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TaskResource)result, result);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Download a task. </summary>
@@ -3374,7 +3429,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = await DownloadTaskAsync(taskId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TaskResource)result, result);
+            return Response.FromValue(TaskResource.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3390,7 +3445,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetCisaCves(RequestContext context)
         {
-            return new GetCisaCvesCollectionResult(this, context, "EasmClient.GetCisaCves");
+            return new GetCisaCvesCollectionResult(this, context, "EasmClient.GetCisaCves", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3406,7 +3461,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetCisaCvesAsync(RequestContext context)
         {
-            return new GetCisaCvesAsyncCollectionResult(this, context, "EasmClient.GetCisaCves");
+            return new GetCisaCvesAsyncCollectionResult(this, context, "EasmClient.GetCisaCves", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of CisaCves for the provided search parameters. </summary>
@@ -3414,7 +3469,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<CisaCveResult> GetCisaCves(CancellationToken cancellationToken = default)
         {
-            return new GetCisaCvesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "EasmClient.GetCisaCves");
+            return new GetCisaCvesCollectionResultOfT(this, cancellationToken.ToRequestContext(), "EasmClient.GetCisaCves", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of CisaCves for the provided search parameters. </summary>
@@ -3422,7 +3477,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<CisaCveResult> GetCisaCvesAsync(CancellationToken cancellationToken = default)
         {
-            return new GetCisaCvesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "EasmClient.GetCisaCves");
+            return new GetCisaCvesAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "EasmClient.GetCisaCves", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3500,7 +3555,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(cveId, nameof(cveId));
 
             Response result = GetCisaCve(cveId, cancellationToken.ToRequestContext());
-            return Response.FromValue((CisaCveResult)result, result);
+            return Response.FromValue(CisaCveResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve details of CisaCve by cveId. </summary>
@@ -3514,7 +3569,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(cveId, nameof(cveId));
 
             Response result = await GetCisaCveAsync(cveId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CisaCveResult)result, result);
+            return Response.FromValue(CisaCveResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3539,7 +3594,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetPolicies");
+                "EasmClient.GetPolicies",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3564,7 +3620,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 context,
-                "EasmClient.GetPolicies");
+                "EasmClient.GetPolicies",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of policies for the provided search parameters. </summary>
@@ -3581,7 +3638,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetPolicies");
+                "EasmClient.GetPolicies",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieve a list of policies for the provided search parameters. </summary>
@@ -3598,7 +3656,8 @@ namespace Azure.Analytics.Defender.Easm
                 skip,
                 maxPageSize,
                 cancellationToken.ToRequestContext(),
-                "EasmClient.GetPolicies");
+                "EasmClient.GetPolicies",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3676,7 +3735,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
             Response result = GetPolicy(policyName, cancellationToken.ToRequestContext());
-            return Response.FromValue((EasmPolicy)result, result);
+            return Response.FromValue(EasmPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieve a policy with a given policyName. </summary>
@@ -3690,7 +3749,7 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
 
             Response result = await GetPolicyAsync(policyName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EasmPolicy)result, result);
+            return Response.FromValue(EasmPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3863,8 +3922,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateOrReplacePolicy(policyName, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((EasmPolicy)result, result);
+            Response result = CreateOrReplacePolicy(policyName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(EasmPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a policy with a given policyName. </summary>
@@ -3879,8 +3938,8 @@ namespace Azure.Analytics.Defender.Easm
             Argument.AssertNotNullOrEmpty(policyName, nameof(policyName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateOrReplacePolicyAsync(policyName, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EasmPolicy)result, result);
+            Response result = await CreateOrReplacePolicyAsync(policyName, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(EasmPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

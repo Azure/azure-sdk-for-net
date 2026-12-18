@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Administration.Models
             return DeserializeRoleAssignmentListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RoleAssignmentListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static RoleAssignmentListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<RoleAssignmentListResult>(AzureSecurityKeyVaultAdministrationContext.Default))
+            {
+                return ModelReaderWriter.Read<RoleAssignmentListResult>(response.Content, options, AzureSecurityKeyVaultAdministrationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeRoleAssignmentListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<RoleAssignmentListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Security.KeyVault.Administration.Models
                     List<KeyVaultRoleAssignment> array = new List<KeyVaultRoleAssignment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KeyVaultRoleAssignment.DeserializeKeyVaultRoleAssignment(item, options));
+                        KeyVaultRoleAssignment keyVaultRoleAssignment = options.ShouldReadThroughProxy<KeyVaultRoleAssignment>(AzureSecurityKeyVaultAdministrationContext.Default) ? ModelReaderWriter.Read<KeyVaultRoleAssignment>(item.GetUtf8Bytes(), options, AzureSecurityKeyVaultAdministrationContext.Default) : KeyVaultRoleAssignment.DeserializeKeyVaultRoleAssignment(item, options);
+                        array.Add(keyVaultRoleAssignment);
                     }
                     value = array;
                     continue;

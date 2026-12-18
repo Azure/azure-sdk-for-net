@@ -192,7 +192,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    latestPromotedCandidate = AgentOptimizationCandidatePromotion.DeserializeAgentOptimizationCandidatePromotion(prop.Value, options);
+                    latestPromotedCandidate = options.ShouldReadThroughProxy<AgentOptimizationCandidatePromotion>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationCandidatePromotion>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationCandidatePromotion.DeserializeAgentOptimizationCandidatePromotion(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

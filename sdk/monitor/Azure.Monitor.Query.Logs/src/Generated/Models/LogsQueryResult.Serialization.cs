@@ -69,6 +69,18 @@ namespace Azure.Monitor.Query.Logs.Models
             return DeserializeLogsQueryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LogsQueryResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static LogsQueryResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<LogsQueryResult>(AzureMonitorQueryLogsContext.Default))
+            {
+                return ModelReaderWriter.Read<LogsQueryResult>(response.Content, options, AzureMonitorQueryLogsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeLogsQueryResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<LogsQueryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -163,7 +175,8 @@ namespace Azure.Monitor.Query.Logs.Models
                     List<LogsTable> array = new List<LogsTable>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LogsTable.DeserializeLogsTable(item, options));
+                        LogsTable logsTable = options.ShouldReadThroughProxy<LogsTable>(AzureMonitorQueryLogsContext.Default) ? ModelReaderWriter.Read<LogsTable>(item.GetUtf8Bytes(), options, AzureMonitorQueryLogsContext.Default) : LogsTable.DeserializeLogsTable(item, options);
+                        array.Add(logsTable);
                     }
                     allTables = array;
                     continue;

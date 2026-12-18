@@ -154,7 +154,7 @@ namespace Azure.Storage.Files.Shares.Models
                 }
                 if (localName == "RetentionPolicy")
                 {
-                    retentionPolicy = ShareRetentionPolicy.DeserializeShareRetentionPolicy(child, options);
+                    retentionPolicy = options.ShouldReadThroughProxy<ShareRetentionPolicy>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareRetentionPolicy>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareRetentionPolicy.DeserializeShareRetentionPolicy(child, options);
                     continue;
                 }
             }

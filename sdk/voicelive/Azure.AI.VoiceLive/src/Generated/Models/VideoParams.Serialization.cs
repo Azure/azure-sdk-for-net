@@ -174,7 +174,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    crop = VideoCrop.DeserializeVideoCrop(prop.Value, options);
+                    crop = options.ShouldReadThroughProxy<VideoCrop>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VideoCrop>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VideoCrop.DeserializeVideoCrop(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resolution"u8))
@@ -183,7 +183,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    resolution = VideoResolution.DeserializeVideoResolution(prop.Value, options);
+                    resolution = options.ShouldReadThroughProxy<VideoResolution>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VideoResolution>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VideoResolution.DeserializeVideoResolution(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("background"u8))
@@ -192,7 +192,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    background = VideoBackground.DeserializeVideoBackground(prop.Value, options);
+                    background = options.ShouldReadThroughProxy<VideoBackground>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<VideoBackground>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : VideoBackground.DeserializeVideoBackground(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("gop_size"u8))

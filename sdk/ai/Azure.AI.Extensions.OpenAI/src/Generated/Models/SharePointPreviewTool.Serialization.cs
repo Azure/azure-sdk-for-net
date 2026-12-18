@@ -128,7 +128,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("sharepoint_grounding_preview"u8))
                 {
-                    toolOptions = SharePointGroundingToolOptions.DeserializeSharePointGroundingToolOptions(prop.Value, options);
+                    toolOptions = options.ShouldReadThroughProxy<SharePointGroundingToolOptions>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<SharePointGroundingToolOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : SharePointGroundingToolOptions.DeserializeSharePointGroundingToolOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

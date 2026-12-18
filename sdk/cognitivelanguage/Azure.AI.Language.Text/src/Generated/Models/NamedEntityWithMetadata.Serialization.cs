@@ -211,7 +211,8 @@ namespace Azure.AI.Language.Text
                     List<EntityTag> array = new List<EntityTag>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EntityTag.DeserializeEntityTag(item, options));
+                        EntityTag entityTag = options.ShouldReadThroughProxy<EntityTag>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<EntityTag>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : EntityTag.DeserializeEntityTag(item, options);
+                        array.Add(entityTag);
                     }
                     tags = array;
                     continue;
@@ -222,7 +223,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    metadata = BaseMetadata.DeserializeBaseMetadata(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<BaseMetadata>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<BaseMetadata>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : BaseMetadata.DeserializeBaseMetadata(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -68,6 +68,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializePersistentAgentThread(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PersistentAgentThread"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PersistentAgentThread FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PersistentAgentThread>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<PersistentAgentThread>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePersistentAgentThread(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PersistentAgentThread>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -193,7 +205,7 @@ namespace Azure.AI.Agents.Persistent
                         toolResources = null;
                         continue;
                     }
-                    toolResources = ToolResources.DeserializeToolResources(prop.Value, options);
+                    toolResources = options.ShouldReadThroughProxy<ToolResources>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ToolResources>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ToolResources.DeserializeToolResources(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))

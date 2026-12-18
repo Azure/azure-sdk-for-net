@@ -68,6 +68,18 @@ namespace Azure.AI.Language.Conversations.Authoring
             return DeserializePagedConversationAuthoringExportedTrainedModel(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedConversationAuthoringExportedTrainedModel"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedConversationAuthoringExportedTrainedModel FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedConversationAuthoringExportedTrainedModel>(AzureAILanguageConversationsAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedConversationAuthoringExportedTrainedModel>(response.Content, options, AzureAILanguageConversationsAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedConversationAuthoringExportedTrainedModel(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedConversationAuthoringExportedTrainedModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<ConversationAuthoringExportedTrainedModel> array = new List<ConversationAuthoringExportedTrainedModel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationAuthoringExportedTrainedModel.DeserializeConversationAuthoringExportedTrainedModel(item, options));
+                        ConversationAuthoringExportedTrainedModel conversationAuthoringExportedTrainedModel = options.ShouldReadThroughProxy<ConversationAuthoringExportedTrainedModel>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringExportedTrainedModel>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringExportedTrainedModel.DeserializeConversationAuthoringExportedTrainedModel(item, options);
+                        array.Add(conversationAuthoringExportedTrainedModel);
                     }
                     value = array;
                     continue;

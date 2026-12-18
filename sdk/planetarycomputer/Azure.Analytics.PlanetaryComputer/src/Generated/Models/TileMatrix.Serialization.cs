@@ -298,7 +298,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<VariableMatrixWidth> array = new List<VariableMatrixWidth>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VariableMatrixWidth.DeserializeVariableMatrixWidth(item, options));
+                        VariableMatrixWidth variableMatrixWidth = options.ShouldReadThroughProxy<VariableMatrixWidth>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<VariableMatrixWidth>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : VariableMatrixWidth.DeserializeVariableMatrixWidth(item, options);
+                        array.Add(variableMatrixWidth);
                     }
                     variableMatrixWidths = array;
                     continue;

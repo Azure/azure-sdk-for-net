@@ -164,7 +164,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    errorInternal = AcsMessageChannelEventError.DeserializeAcsMessageChannelEventError(prop.Value, options);
+                    errorInternal = options.ShouldReadThroughProxy<AcsMessageChannelEventError>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsMessageChannelEventError>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsMessageChannelEventError.DeserializeAcsMessageChannelEventError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("messageId"u8))

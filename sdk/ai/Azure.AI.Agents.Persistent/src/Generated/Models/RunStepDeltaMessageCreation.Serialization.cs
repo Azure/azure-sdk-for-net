@@ -122,7 +122,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    messageCreation = RunStepDeltaMessageCreationObject.DeserializeRunStepDeltaMessageCreationObject(prop.Value, options);
+                    messageCreation = options.ShouldReadThroughProxy<RunStepDeltaMessageCreationObject>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepDeltaMessageCreationObject>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepDeltaMessageCreationObject.DeserializeRunStepDeltaMessageCreationObject(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

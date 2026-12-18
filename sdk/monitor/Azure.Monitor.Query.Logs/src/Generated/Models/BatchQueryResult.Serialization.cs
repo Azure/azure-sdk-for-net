@@ -174,7 +174,7 @@ namespace Azure.Monitor.Query.Logs.Models
                     {
                         continue;
                     }
-                    body = LogsBatchQueryResult.DeserializeLogsBatchQueryResult(prop.Value, options);
+                    body = options.ShouldReadThroughProxy<LogsBatchQueryResult>(AzureMonitorQueryLogsContext.Default) ? ModelReaderWriter.Read<LogsBatchQueryResult>(prop.Value.GetUtf8Bytes(), options, AzureMonitorQueryLogsContext.Default) : LogsBatchQueryResult.DeserializeLogsBatchQueryResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("headers"u8))

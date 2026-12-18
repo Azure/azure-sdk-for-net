@@ -139,7 +139,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("parameters"u8))
                 {
-                    parameters = ActivityFunctionParameters.DeserializeActivityFunctionParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<ActivityFunctionParameters>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ActivityFunctionParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ActivityFunctionParameters.DeserializeActivityFunctionParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

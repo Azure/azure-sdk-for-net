@@ -71,6 +71,13 @@ namespace Azure.Compute.Batch
             return RequestContent.Create(batchTaskGroup, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchTaskGroup>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -147,7 +154,8 @@ namespace Azure.Compute.Batch
                     List<BatchTaskCreateOptions> array = new List<BatchTaskCreateOptions>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchTaskCreateOptions.DeserializeBatchTaskCreateOptions(item, options));
+                        BatchTaskCreateOptions batchTaskCreateOptions = options.ShouldReadThroughProxy<BatchTaskCreateOptions>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchTaskCreateOptions>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchTaskCreateOptions.DeserializeBatchTaskCreateOptions(item, options);
+                        array.Add(batchTaskCreateOptions);
                     }
                     tasks = array;
                     continue;

@@ -61,6 +61,18 @@ namespace Azure.AI.Discovery
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<RunResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RunResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static RunResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<RunResult>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<RunResult>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeRunResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<RunResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -207,7 +219,7 @@ namespace Azure.AI.Discovery
                     {
                         continue;
                     }
-                    toolReport = RunResultToolReport.DeserializeRunResultToolReport(prop.Value, options);
+                    toolReport = options.ShouldReadThroughProxy<RunResultToolReport>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<RunResultToolReport>(prop.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : RunResultToolReport.DeserializeRunResultToolReport(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("outputData"u8))
@@ -215,7 +227,8 @@ namespace Azure.AI.Discovery
                     List<OutputDataUri> array = new List<OutputDataUri>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OutputDataUri.DeserializeOutputDataUri(item, options));
+                        OutputDataUri outputDataUri = options.ShouldReadThroughProxy<OutputDataUri>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<OutputDataUri>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : OutputDataUri.DeserializeOutputDataUri(item, options);
+                        array.Add(outputDataUri);
                     }
                     outputData = array;
                     continue;
@@ -244,10 +257,16 @@ namespace Azure.AI.Discovery
 
         /// <summary> Converts a response to a RunResult using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static RunResult FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static RunResult FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeRunResult(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<RunResult>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<RunResult>(element.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default);
+            }
+            return DeserializeRunResult(element, options);
         }
     }
 }

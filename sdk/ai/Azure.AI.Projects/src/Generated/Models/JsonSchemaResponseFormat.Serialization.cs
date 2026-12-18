@@ -118,7 +118,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("json_schema"u8))
                 {
-                    jsonSchema = JsonSchemaDefinition.DeserializeJsonSchemaDefinition(prop.Value, options);
+                    jsonSchema = options.ShouldReadThroughProxy<JsonSchemaDefinition>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<JsonSchemaDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : JsonSchemaDefinition.DeserializeJsonSchemaDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

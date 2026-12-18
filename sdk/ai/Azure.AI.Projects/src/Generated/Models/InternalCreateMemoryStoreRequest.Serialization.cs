@@ -68,6 +68,13 @@ namespace Azure.AI.Projects
             return BinaryContent.Create(internalCreateMemoryStoreRequest, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<InternalCreateMemoryStoreRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -193,7 +200,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("definition"u8))
                 {
-                    definition = MemoryStoreDefinition.DeserializeMemoryStoreDefinition(prop.Value, options);
+                    definition = options.ShouldReadThroughProxy<MemoryStoreDefinition>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<MemoryStoreDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : MemoryStoreDefinition.DeserializeMemoryStoreDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

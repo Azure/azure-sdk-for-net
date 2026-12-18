@@ -129,7 +129,7 @@ namespace Azure.Search.Documents.Indexes.Models
             {
                 if (prop.NameEquals("entraAppAuthentication"u8))
                 {
-                    entraAppAuthentication = EntraAppAuthentication.DeserializeEntraAppAuthentication(prop.Value, options);
+                    entraAppAuthentication = options.ShouldReadThroughProxy<EntraAppAuthentication>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<EntraAppAuthentication>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : EntraAppAuthentication.DeserializeEntraAppAuthentication(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

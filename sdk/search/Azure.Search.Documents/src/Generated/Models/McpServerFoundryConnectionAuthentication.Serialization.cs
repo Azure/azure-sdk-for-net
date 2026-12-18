@@ -121,7 +121,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("foundryConnectionParameters"u8))
                 {
-                    foundryConnectionParameters = McpServerFoundryConnectionParameters.DeserializeMcpServerFoundryConnectionParameters(prop.Value, options);
+                    foundryConnectionParameters = options.ShouldReadThroughProxy<McpServerFoundryConnectionParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<McpServerFoundryConnectionParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : McpServerFoundryConnectionParameters.DeserializeMcpServerFoundryConnectionParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

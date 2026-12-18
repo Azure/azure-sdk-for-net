@@ -175,7 +175,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     names = array;
                     continue;
@@ -189,7 +190,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     organizations = array;
                     continue;
@@ -203,7 +205,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<SourceDetails> array = new List<SourceDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        SourceDetails sourceDetails = options.ShouldReadThroughProxy<SourceDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<SourceDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : SourceDetails.DeserializeSourceDetails(item, options);
+                        array.Add(sourceDetails);
                     }
                     sources = array;
                     continue;

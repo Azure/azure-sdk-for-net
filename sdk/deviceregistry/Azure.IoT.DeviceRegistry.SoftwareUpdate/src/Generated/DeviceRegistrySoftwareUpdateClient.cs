@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Azure.Core;
@@ -17,6 +18,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
     public partial class DeviceRegistrySoftwareUpdateClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://api.adu.microsoft.com/.default" };
         private readonly string _apiVersion;
         private DeviceClasses _cachedDeviceClasses;
@@ -54,6 +56,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -83,13 +86,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <summary> Initializes a new instance of DeviceClasses. </summary>
         public virtual DeviceClasses GetDeviceClassesClient()
         {
-            return Volatile.Read(ref _cachedDeviceClasses) ?? Interlocked.CompareExchange(ref _cachedDeviceClasses, new DeviceClasses(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDeviceClasses;
+            return Volatile.Read(ref _cachedDeviceClasses) ?? Interlocked.CompareExchange(ref _cachedDeviceClasses, new DeviceClasses(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedDeviceClasses;
         }
 
         /// <summary> Initializes a new instance of SoftwareUpdate. </summary>
         public virtual SoftwareUpdate GetSoftwareUpdateClient()
         {
-            return Volatile.Read(ref _cachedSoftwareUpdate) ?? Interlocked.CompareExchange(ref _cachedSoftwareUpdate, new SoftwareUpdate(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedSoftwareUpdate;
+            return Volatile.Read(ref _cachedSoftwareUpdate) ?? Interlocked.CompareExchange(ref _cachedSoftwareUpdate, new SoftwareUpdate(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _modelReaderWriterOptions), null) ?? _cachedSoftwareUpdate;
         }
     }
 }

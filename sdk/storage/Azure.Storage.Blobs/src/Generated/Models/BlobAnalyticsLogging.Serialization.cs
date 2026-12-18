@@ -157,7 +157,7 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "RetentionPolicy")
                 {
-                    retentionPolicy = BlobRetentionPolicy.DeserializeBlobRetentionPolicy(child, options);
+                    retentionPolicy = options.ShouldReadThroughProxy<BlobRetentionPolicy>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobRetentionPolicy>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobRetentionPolicy.DeserializeBlobRetentionPolicy(child, options);
                     continue;
                 }
             }

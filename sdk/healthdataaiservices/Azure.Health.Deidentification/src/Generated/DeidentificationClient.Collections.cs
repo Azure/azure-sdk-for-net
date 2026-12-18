@@ -23,6 +23,7 @@ namespace Azure.Health.Deidentification
         internal partial class GetJobsInternalCollectionResult : Pageable<BinaryData>
         {
             private readonly DeidentificationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -34,9 +35,11 @@ namespace Azure.Health.Deidentification
             /// <param name="continuationToken"> Token to continue a previous query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsInternalCollectionResult(DeidentificationClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsInternalCollectionResult(DeidentificationClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -96,6 +99,7 @@ namespace Azure.Health.Deidentification
         internal partial class GetJobsInternalAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeidentificationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -107,9 +111,11 @@ namespace Azure.Health.Deidentification
             /// <param name="continuationToken"> Token to continue a previous query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsInternalAsyncCollectionResult(DeidentificationClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsInternalAsyncCollectionResult(DeidentificationClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -186,6 +192,7 @@ namespace Azure.Health.Deidentification
         internal partial class GetJobsInternalCollectionResultOfT : Pageable<DeidentificationJob>
         {
             private readonly DeidentificationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -197,9 +204,11 @@ namespace Azure.Health.Deidentification
             /// <param name="continuationToken"> Token to continue a previous query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsInternalCollectionResultOfT(DeidentificationClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsInternalCollectionResultOfT(DeidentificationClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -220,7 +229,7 @@ namespace Azure.Health.Deidentification
                     {
                         yield break;
                     }
-                    PagedDeidentificationJob result = (PagedDeidentificationJob)response;
+                    PagedDeidentificationJob result = PagedDeidentificationJob.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DeidentificationJob>.FromValues((IReadOnlyList<DeidentificationJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -254,6 +263,7 @@ namespace Azure.Health.Deidentification
         internal partial class GetJobsInternalAsyncCollectionResultOfT : AsyncPageable<DeidentificationJob>
         {
             private readonly DeidentificationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
             private readonly RequestContext _context;
@@ -265,9 +275,11 @@ namespace Azure.Health.Deidentification
             /// <param name="continuationToken"> Token to continue a previous query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobsInternalAsyncCollectionResultOfT(DeidentificationClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobsInternalAsyncCollectionResultOfT(DeidentificationClient client, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
                 _context = context;
@@ -296,7 +308,7 @@ namespace Azure.Health.Deidentification
                     {
                         yield break;
                     }
-                    PagedDeidentificationJob result = (PagedDeidentificationJob)response;
+                    PagedDeidentificationJob result = PagedDeidentificationJob.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DeidentificationJob>.FromValues((IReadOnlyList<DeidentificationJob>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -339,6 +351,7 @@ namespace Azure.Health.Deidentification
         internal partial class GetJobDocumentsInternalCollectionResult : Pageable<BinaryData>
         {
             private readonly DeidentificationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobName;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -352,9 +365,11 @@ namespace Azure.Health.Deidentification
             /// <param name="continuationToken"> Token to continue a previous query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobDocumentsInternalCollectionResult(DeidentificationClient client, string jobName, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobDocumentsInternalCollectionResult(DeidentificationClient client, string jobName, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobName = jobName;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -415,6 +430,7 @@ namespace Azure.Health.Deidentification
         internal partial class GetJobDocumentsInternalAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeidentificationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobName;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -428,9 +444,11 @@ namespace Azure.Health.Deidentification
             /// <param name="continuationToken"> Token to continue a previous query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobDocumentsInternalAsyncCollectionResult(DeidentificationClient client, string jobName, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobDocumentsInternalAsyncCollectionResult(DeidentificationClient client, string jobName, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobName = jobName;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -508,6 +526,7 @@ namespace Azure.Health.Deidentification
         internal partial class GetJobDocumentsInternalCollectionResultOfT : Pageable<DeidentificationDocumentDetails>
         {
             private readonly DeidentificationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobName;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -521,9 +540,11 @@ namespace Azure.Health.Deidentification
             /// <param name="continuationToken"> Token to continue a previous query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobDocumentsInternalCollectionResultOfT(DeidentificationClient client, string jobName, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobDocumentsInternalCollectionResultOfT(DeidentificationClient client, string jobName, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobName = jobName;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -545,7 +566,7 @@ namespace Azure.Health.Deidentification
                     {
                         yield break;
                     }
-                    PagedDeidentificationDocumentDetails result = (PagedDeidentificationDocumentDetails)response;
+                    PagedDeidentificationDocumentDetails result = PagedDeidentificationDocumentDetails.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DeidentificationDocumentDetails>.FromValues((IReadOnlyList<DeidentificationDocumentDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -579,6 +600,7 @@ namespace Azure.Health.Deidentification
         internal partial class GetJobDocumentsInternalAsyncCollectionResultOfT : AsyncPageable<DeidentificationDocumentDetails>
         {
             private readonly DeidentificationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _jobName;
             private readonly int? _maxPageSize;
             private readonly string _continuationToken;
@@ -592,9 +614,11 @@ namespace Azure.Health.Deidentification
             /// <param name="continuationToken"> Token to continue a previous query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetJobDocumentsInternalAsyncCollectionResultOfT(DeidentificationClient client, string jobName, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetJobDocumentsInternalAsyncCollectionResultOfT(DeidentificationClient client, string jobName, int? maxPageSize, string continuationToken, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _jobName = jobName;
                 _maxPageSize = maxPageSize;
                 _continuationToken = continuationToken;
@@ -624,7 +648,7 @@ namespace Azure.Health.Deidentification
                     {
                         yield break;
                     }
-                    PagedDeidentificationDocumentDetails result = (PagedDeidentificationDocumentDetails)response;
+                    PagedDeidentificationDocumentDetails result = PagedDeidentificationDocumentDetails.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DeidentificationDocumentDetails>.FromValues((IReadOnlyList<DeidentificationDocumentDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

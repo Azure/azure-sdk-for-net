@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Azure.Data.SchemaRegistry
     public partial class SchemaRegistryClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://eventhubs.azure.net/.default" };
         private readonly string _apiVersion;
 
@@ -42,6 +44,7 @@ namespace Azure.Data.SchemaRegistry
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -72,7 +75,7 @@ namespace Azure.Data.SchemaRegistry
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetSchemaGroups(RequestContext context)
         {
-            return new GetSchemaGroupsCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups");
+            return new GetSchemaGroupsCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -88,7 +91,7 @@ namespace Azure.Data.SchemaRegistry
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetSchemaGroupsAsync(RequestContext context)
         {
-            return new GetSchemaGroupsAsyncCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups");
+            return new GetSchemaGroupsAsyncCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups", _modelReaderWriterOptions);
         }
 
         /// <summary> Gets the list of schema groups user is authorized to access. </summary>
@@ -96,7 +99,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<string> GetSchemaGroups(CancellationToken cancellationToken = default)
         {
-            return new GetSchemaGroupsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups");
+            return new GetSchemaGroupsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups", _modelReaderWriterOptions);
         }
 
         /// <summary> Gets the list of schema groups user is authorized to access. </summary>
@@ -104,7 +107,7 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<string> GetSchemaGroupsAsync(CancellationToken cancellationToken = default)
         {
-            return new GetSchemaGroupsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups");
+            return new GetSchemaGroupsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -122,7 +125,13 @@ namespace Azure.Data.SchemaRegistry
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetSchemaVersions(string groupName, string schemaName, RequestContext context)
         {
-            return new GetSchemaVersionsCollectionResult(this, groupName, schemaName, context, "SchemaRegistryClient.GetSchemaVersions");
+            return new GetSchemaVersionsCollectionResult(
+                this,
+                groupName,
+                schemaName,
+                context,
+                "SchemaRegistryClient.GetSchemaVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -140,7 +149,13 @@ namespace Azure.Data.SchemaRegistry
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetSchemaVersionsAsync(string groupName, string schemaName, RequestContext context)
         {
-            return new GetSchemaVersionsAsyncCollectionResult(this, groupName, schemaName, context, "SchemaRegistryClient.GetSchemaVersions");
+            return new GetSchemaVersionsAsyncCollectionResult(
+                this,
+                groupName,
+                schemaName,
+                context,
+                "SchemaRegistryClient.GetSchemaVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Gets the list of all versions of one schema. </summary>
@@ -150,7 +165,13 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<int> GetSchemaVersions(string groupName, string schemaName, CancellationToken cancellationToken = default)
         {
-            return new GetSchemaVersionsCollectionResultOfT(this, groupName, schemaName, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaVersions");
+            return new GetSchemaVersionsCollectionResultOfT(
+                this,
+                groupName,
+                schemaName,
+                cancellationToken.ToRequestContext(),
+                "SchemaRegistryClient.GetSchemaVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Gets the list of all versions of one schema. </summary>
@@ -160,7 +181,13 @@ namespace Azure.Data.SchemaRegistry
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<int> GetSchemaVersionsAsync(string groupName, string schemaName, CancellationToken cancellationToken = default)
         {
-            return new GetSchemaVersionsAsyncCollectionResultOfT(this, groupName, schemaName, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaVersions");
+            return new GetSchemaVersionsAsyncCollectionResultOfT(
+                this,
+                groupName,
+                schemaName,
+                cancellationToken.ToRequestContext(),
+                "SchemaRegistryClient.GetSchemaVersions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>

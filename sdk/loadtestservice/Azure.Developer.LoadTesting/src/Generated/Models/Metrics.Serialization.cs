@@ -68,6 +68,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializeMetrics(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Metrics"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static Metrics FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<Metrics>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<Metrics>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeMetrics(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<Metrics>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Developer.LoadTesting
                     List<TimeSeriesElement> array = new List<TimeSeriesElement>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TimeSeriesElement.DeserializeTimeSeriesElement(item, options));
+                        TimeSeriesElement timeSeriesElement = options.ShouldReadThroughProxy<TimeSeriesElement>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TimeSeriesElement>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TimeSeriesElement.DeserializeTimeSeriesElement(item, options);
+                        array.Add(timeSeriesElement);
                     }
                     value = array;
                     continue;

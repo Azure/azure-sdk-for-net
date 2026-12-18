@@ -451,7 +451,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     ipAddresses = array;
                     continue;
@@ -465,7 +466,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<WebComponent> array = new List<WebComponent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WebComponent.DeserializeWebComponent(item, options));
+                        WebComponent webComponent = options.ShouldReadThroughProxy<WebComponent>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<WebComponent>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : WebComponent.DeserializeWebComponent(item, options);
+                        array.Add(webComponent);
                     }
                     webComponents = array;
                     continue;
@@ -479,7 +481,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedHeader> array = new List<ObservedHeader>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedHeader.DeserializeObservedHeader(item, options));
+                        ObservedHeader observedHeader = options.ShouldReadThroughProxy<ObservedHeader>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedHeader>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedHeader.DeserializeObservedHeader(item, options);
+                        array.Add(observedHeader);
                     }
                     headers = array;
                     continue;
@@ -493,7 +496,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<AttributeDetails> array = new List<AttributeDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AttributeDetails.DeserializeAttributeDetails(item, options));
+                        AttributeDetails attributeDetails = options.ShouldReadThroughProxy<AttributeDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<AttributeDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : AttributeDetails.DeserializeAttributeDetails(item, options);
+                        array.Add(attributeDetails);
                     }
                     attributes = array;
                     continue;
@@ -507,7 +511,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<CookieDetails> array = new List<CookieDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CookieDetails.DeserializeCookieDetails(item, options));
+                        CookieDetails cookieDetails = options.ShouldReadThroughProxy<CookieDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<CookieDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : CookieDetails.DeserializeCookieDetails(item, options);
+                        array.Add(cookieDetails);
                     }
                     cookies = array;
                     continue;
@@ -521,7 +526,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<SslCertAsset> array = new List<SslCertAsset>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SslCertAsset.DeserializeSslCertAsset(item, options));
+                        SslCertAsset sslCertAsset = options.ShouldReadThroughProxy<SslCertAsset>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<SslCertAsset>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : SslCertAsset.DeserializeSslCertAsset(item, options);
+                        array.Add(sslCertAsset);
                     }
                     sslCerts = array;
                     continue;
@@ -535,7 +541,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     parentHosts = array;
                     continue;
@@ -549,7 +556,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     childHosts = array;
                     continue;
@@ -560,7 +568,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    hostCore = HostCore.DeserializeHostCore(prop.Value, options);
+                    hostCore = options.ShouldReadThroughProxy<HostCore>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<HostCore>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : HostCore.DeserializeHostCore(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("services"u8))
@@ -572,7 +580,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<AssetService> array = new List<AssetService>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AssetService.DeserializeAssetService(item, options));
+                        AssetService assetService = options.ShouldReadThroughProxy<AssetService>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<AssetService>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : AssetService.DeserializeAssetService(item, options);
+                        array.Add(assetService);
                     }
                     services = array;
                     continue;
@@ -586,7 +595,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     cnames = array;
                     continue;
@@ -600,7 +610,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<SourceDetails> array = new List<SourceDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        SourceDetails sourceDetails = options.ShouldReadThroughProxy<SourceDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<SourceDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : SourceDetails.DeserializeSourceDetails(item, options);
+                        array.Add(sourceDetails);
                     }
                     sources = array;
                     continue;
@@ -641,7 +652,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ResourceUri> array = new List<ResourceUri>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResourceUri.DeserializeResourceUri(item, options));
+                        ResourceUri resourceUri = options.ShouldReadThroughProxy<ResourceUri>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ResourceUri>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ResourceUri.DeserializeResourceUri(item, options);
+                        array.Add(resourceUri);
                     }
                     resourceUrls = array;
                     continue;
@@ -655,7 +667,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ScanMetadata> array = new List<ScanMetadata>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Easm.ScanMetadata.DeserializeScanMetadata(item, options));
+                        ScanMetadata scanMetadata0 = options.ShouldReadThroughProxy<ScanMetadata>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ScanMetadata>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : Easm.ScanMetadata.DeserializeScanMetadata(item, options);
+                        array.Add(scanMetadata0);
                     }
                     scanMetadata = array;
                     continue;
@@ -669,7 +682,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedLong> array = new List<ObservedLong>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedLong.DeserializeObservedLong(item, options));
+                        ObservedLong observedLong = options.ShouldReadThroughProxy<ObservedLong>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedLong>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedLong.DeserializeObservedLong(item, options);
+                        array.Add(observedLong);
                     }
                     asns = array;
                     continue;
@@ -683,7 +697,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<IPBlock> array = new List<IPBlock>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IPBlock.DeserializeIPBlock(item, options));
+                        IPBlock ipBlock = options.ShouldReadThroughProxy<IPBlock>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<IPBlock>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : IPBlock.DeserializeIPBlock(item, options);
+                        array.Add(ipBlock);
                     }
                     ipBlocks = array;
                     continue;
@@ -697,7 +712,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedString> array = new List<ObservedString>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedString.DeserializeObservedString(item, options));
+                        ObservedString observedString = options.ShouldReadThroughProxy<ObservedString>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedString>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedString.DeserializeObservedString(item, options);
+                        array.Add(observedString);
                     }
                     responseBodies = array;
                     continue;
@@ -708,7 +724,7 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    domainAsset = DomainAsset.DeserializeDomainAsset(prop.Value, options);
+                    domainAsset = options.ShouldReadThroughProxy<DomainAsset>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DomainAsset>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DomainAsset.DeserializeDomainAsset(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("nsRecord"u8))
@@ -720,7 +736,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedBoolean> array = new List<ObservedBoolean>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedBoolean.DeserializeObservedBoolean(item, options));
+                        ObservedBoolean observedBoolean = options.ShouldReadThroughProxy<ObservedBoolean>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedBoolean>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedBoolean.DeserializeObservedBoolean(item, options);
+                        array.Add(observedBoolean);
                     }
                     nsRecord = array;
                     continue;
@@ -734,7 +751,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedBoolean> array = new List<ObservedBoolean>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedBoolean.DeserializeObservedBoolean(item, options));
+                        ObservedBoolean observedBoolean = options.ShouldReadThroughProxy<ObservedBoolean>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedBoolean>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedBoolean.DeserializeObservedBoolean(item, options);
+                        array.Add(observedBoolean);
                     }
                     mxRecord = array;
                     continue;
@@ -748,7 +766,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedBoolean> array = new List<ObservedBoolean>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedBoolean.DeserializeObservedBoolean(item, options));
+                        ObservedBoolean observedBoolean = options.ShouldReadThroughProxy<ObservedBoolean>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedBoolean>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedBoolean.DeserializeObservedBoolean(item, options);
+                        array.Add(observedBoolean);
                     }
                     webserver = array;
                     continue;
@@ -762,7 +781,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedLocation> array = new List<ObservedLocation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedLocation.DeserializeObservedLocation(item, options));
+                        ObservedLocation observedLocation = options.ShouldReadThroughProxy<ObservedLocation>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedLocation>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedLocation.DeserializeObservedLocation(item, options);
+                        array.Add(observedLocation);
                     }
                     location = array;
                     continue;
@@ -776,7 +796,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedBoolean> array = new List<ObservedBoolean>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedBoolean.DeserializeObservedBoolean(item, options));
+                        ObservedBoolean observedBoolean = options.ShouldReadThroughProxy<ObservedBoolean>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedBoolean>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedBoolean.DeserializeObservedBoolean(item, options);
+                        array.Add(observedBoolean);
                     }
                     nxdomain = array;
                     continue;
@@ -790,7 +811,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<SslServerConfig> array = new List<SslServerConfig>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Easm.SslServerConfig.DeserializeSslServerConfig(item, options));
+                        SslServerConfig sslServerConfig0 = options.ShouldReadThroughProxy<SslServerConfig>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<SslServerConfig>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : Easm.SslServerConfig.DeserializeSslServerConfig(item, options);
+                        array.Add(sslServerConfig0);
                     }
                     sslServerConfig = array;
                     continue;
@@ -804,7 +826,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedBoolean> array = new List<ObservedBoolean>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedBoolean.DeserializeObservedBoolean(item, options));
+                        ObservedBoolean observedBoolean = options.ShouldReadThroughProxy<ObservedBoolean>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedBoolean>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedBoolean.DeserializeObservedBoolean(item, options);
+                        array.Add(observedBoolean);
                     }
                     isWildcard = array;
                     continue;
@@ -818,7 +841,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<BannerDetails> array = new List<BannerDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BannerDetails.DeserializeBannerDetails(item, options));
+                        BannerDetails bannerDetails = options.ShouldReadThroughProxy<BannerDetails>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<BannerDetails>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : BannerDetails.DeserializeBannerDetails(item, options);
+                        array.Add(bannerDetails);
                     }
                     banners = array;
                     continue;
@@ -832,7 +856,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedBoolean> array = new List<ObservedBoolean>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedBoolean.DeserializeObservedBoolean(item, options));
+                        ObservedBoolean observedBoolean = options.ShouldReadThroughProxy<ObservedBoolean>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedBoolean>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedBoolean.DeserializeObservedBoolean(item, options);
+                        array.Add(observedBoolean);
                     }
                     ipv4 = array;
                     continue;
@@ -846,7 +871,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ObservedBoolean> array = new List<ObservedBoolean>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ObservedBoolean.DeserializeObservedBoolean(item, options));
+                        ObservedBoolean observedBoolean = options.ShouldReadThroughProxy<ObservedBoolean>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ObservedBoolean>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ObservedBoolean.DeserializeObservedBoolean(item, options);
+                        array.Add(observedBoolean);
                     }
                     ipv6 = array;
                     continue;

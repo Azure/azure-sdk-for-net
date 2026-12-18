@@ -41,6 +41,7 @@ namespace Azure.Monitor.Ingestion
             var authorizationScope = $"{(string.IsNullOrEmpty(options.Audience?.ToString()) ? LogsIngestionAudience.AzurePublicCloud : options.Audience)}";
             var scopes = new List<string> { authorizationScope };
             Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>(), new HttpPipelinePolicy[] { new BearerTokenAuthenticationPolicy(credential, scopes) }, new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
             _apiVersion = options.Version;
         }

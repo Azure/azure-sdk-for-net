@@ -146,7 +146,8 @@ namespace Azure.AI.Projects.Agents
                     List<LiveDecisionQuestion> array = new List<LiveDecisionQuestion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LiveDecisionQuestion.DeserializeLiveDecisionQuestion(item, options));
+                        LiveDecisionQuestion liveDecisionQuestion = options.ShouldReadThroughProxy<LiveDecisionQuestion>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDecisionQuestion>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDecisionQuestion.DeserializeLiveDecisionQuestion(item, options);
+                        array.Add(liveDecisionQuestion);
                     }
                     questions = array;
                     continue;

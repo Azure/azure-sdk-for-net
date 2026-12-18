@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.Compute.Batch
     public partial class BatchClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://batch.core.windows.net//.default" };
         private readonly string _apiVersion;
 
@@ -55,6 +57,7 @@ namespace Azure.Compute.Batch
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -105,7 +108,8 @@ namespace Azure.Compute.Batch
                 requestDate,
                 maxResults,
                 context,
-                "BatchClient.GetApplications");
+                "BatchClient.GetApplications",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -141,7 +145,8 @@ namespace Azure.Compute.Batch
                 requestDate,
                 maxResults,
                 context,
-                "BatchClient.GetApplications");
+                "BatchClient.GetApplications",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -171,7 +176,8 @@ namespace Azure.Compute.Batch
                 requestDate,
                 maxResults,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetApplications");
+                "BatchClient.GetApplications",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -201,7 +207,8 @@ namespace Azure.Compute.Batch
                 requestDate,
                 maxResults,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetApplications");
+                "BatchClient.GetApplications",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -311,7 +318,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(applicationId, nameof(applicationId));
 
             Response result = GetApplication(applicationId, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchApplication)result, result);
+            return Response.FromValue(BatchApplication.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -337,7 +344,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(applicationId, nameof(applicationId));
 
             Response result = await GetApplicationAsync(applicationId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchApplication)result, result);
+            return Response.FromValue(BatchApplication.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -437,7 +444,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(pool, nameof(pool));
 
-            return CreatePool(pool, timeout, requestDate, cancellationToken.ToRequestContext());
+            return CreatePool(pool.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -459,7 +466,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(pool, nameof(pool));
 
-            return await CreatePoolAsync(pool, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreatePoolAsync(pool.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -500,7 +507,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetPools");
+                "BatchClient.GetPools",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -541,7 +549,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetPools");
+                "BatchClient.GetPools",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all of the Pools in the specified Account. </summary>
@@ -574,7 +583,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetPools");
+                "BatchClient.GetPools",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all of the Pools in the specified Account. </summary>
@@ -607,7 +617,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetPools");
+                "BatchClient.GetPools",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -932,7 +943,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
             Response result = GetPool(poolId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchPool)result, result);
+            return Response.FromValue(BatchPool.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets information about the specified Pool. </summary>
@@ -955,7 +966,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
             Response result = await GetPoolAsync(poolId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchPool)result, result);
+            return Response.FromValue(BatchPool.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1276,7 +1287,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(enableAutoScaleOptions, nameof(enableAutoScaleOptions));
 
-            return EnablePoolAutoScale(poolId, enableAutoScaleOptions, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return EnablePoolAutoScale(poolId, enableAutoScaleOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1305,7 +1316,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(enableAutoScaleOptions, nameof(enableAutoScaleOptions));
 
-            return await EnablePoolAutoScaleAsync(poolId, enableAutoScaleOptions, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await EnablePoolAutoScaleAsync(poolId, enableAutoScaleOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1414,8 +1425,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(evaluateAutoScaleOptions, nameof(evaluateAutoScaleOptions));
 
-            Response result = EvaluatePoolAutoScale(poolId, evaluateAutoScaleOptions, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((AutoScaleRun)result, result);
+            Response result = EvaluatePoolAutoScale(poolId, evaluateAutoScaleOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
+            return Response.FromValue(AutoScaleRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1440,8 +1451,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(evaluateAutoScaleOptions, nameof(evaluateAutoScaleOptions));
 
-            Response result = await EvaluatePoolAutoScaleAsync(poolId, evaluateAutoScaleOptions, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AutoScaleRun)result, result);
+            Response result = await EvaluatePoolAutoScaleAsync(poolId, evaluateAutoScaleOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AutoScaleRun.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1550,7 +1561,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response ResizePoolInternal(string poolId, BatchPoolResizeOptions resizeOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return ResizePoolInternal(poolId, resizeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return ResizePoolInternal(poolId, resizeOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1575,7 +1586,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> ResizePoolInternalAsync(string poolId, BatchPoolResizeOptions resizeOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await ResizePoolInternalAsync(poolId, resizeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ResizePoolInternalAsync(poolId, resizeOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1814,7 +1825,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(pool, nameof(pool));
 
-            return ReplacePoolProperties(poolId, pool, timeout, requestDate, cancellationToken.ToRequestContext());
+            return ReplacePoolProperties(poolId, pool.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1839,7 +1850,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNull(pool, nameof(pool));
 
-            return await ReplacePoolPropertiesAsync(poolId, pool, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ReplacePoolPropertiesAsync(poolId, pool.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1936,7 +1947,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response RemoveNodesInternal(string poolId, BatchNodeRemoveOptions removeOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return RemoveNodesInternal(poolId, removeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return RemoveNodesInternal(poolId, removeOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -1957,7 +1968,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> RemoveNodesInternalAsync(string poolId, BatchNodeRemoveOptions removeOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await RemoveNodesInternalAsync(poolId, removeOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await RemoveNodesInternalAsync(poolId, removeOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1994,7 +2005,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 filter,
                 context,
-                "BatchClient.GetSupportedImages");
+                "BatchClient.GetSupportedImages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2031,7 +2043,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 filter,
                 context,
-                "BatchClient.GetSupportedImages");
+                "BatchClient.GetSupportedImages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all Virtual Machine Images supported by the Azure Batch service. </summary>
@@ -2060,7 +2073,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 filter,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetSupportedImages");
+                "BatchClient.GetSupportedImages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all Virtual Machine Images supported by the Azure Batch service. </summary>
@@ -2089,7 +2103,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 filter,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetSupportedImages");
+                "BatchClient.GetSupportedImages",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2128,7 +2143,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 filter,
                 context,
-                "BatchClient.GetPoolNodeCounts");
+                "BatchClient.GetPoolNodeCounts",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2167,7 +2183,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 filter,
                 context,
-                "BatchClient.GetPoolNodeCounts");
+                "BatchClient.GetPoolNodeCounts",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2200,7 +2217,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 filter,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetPoolNodeCounts");
+                "BatchClient.GetPoolNodeCounts",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2233,7 +2251,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 filter,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetPoolNodeCounts");
+                "BatchClient.GetPoolNodeCounts",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -2476,7 +2495,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetJob(jobId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchJob)result, result);
+            return Response.FromValue(BatchJob.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets information about the specified Job. </summary>
@@ -2499,7 +2518,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetJobAsync(jobId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchJob)result, result);
+            return Response.FromValue(BatchJob.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2697,7 +2716,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(job, nameof(job));
 
-            return ReplaceJob(jobId, job, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return ReplaceJob(jobId, job.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -2723,7 +2742,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(job, nameof(job));
 
-            return await ReplaceJobAsync(jobId, job, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ReplaceJobAsync(jobId, job.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2835,7 +2854,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response DisableJobInternal(string jobId, BatchJobDisableOptions disableOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return DisableJobInternal(jobId, disableOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
+            return DisableJobInternal(jobId, disableOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -2861,7 +2880,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> DisableJobInternalAsync(string jobId, BatchJobDisableOptions disableOptions, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await DisableJobInternalAsync(jobId, disableOptions, timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await DisableJobInternalAsync(jobId, disableOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3096,7 +3115,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response TerminateJobInternal(string jobId, BatchJobTerminateOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return TerminateJobInternal(jobId, options, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
+            return TerminateJobInternal(jobId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -3121,7 +3140,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> TerminateJobInternalAsync(string jobId, BatchJobTerminateOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, RequestConditions requestConditions = default, bool? force = default, CancellationToken cancellationToken = default)
         {
-            return await TerminateJobInternalAsync(jobId, options, timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await TerminateJobInternalAsync(jobId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, requestConditions, force, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3239,7 +3258,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            return CreateJob(job, timeout, requestDate, cancellationToken.ToRequestContext());
+            return CreateJob(job.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -3267,7 +3286,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(job, nameof(job));
 
-            return await CreateJobAsync(job, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreateJobAsync(job.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -3308,7 +3327,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetJobs");
+                "BatchClient.GetJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3349,7 +3369,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetJobs");
+                "BatchClient.GetJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all of the Jobs in the specified Account. </summary>
@@ -3382,7 +3403,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetJobs");
+                "BatchClient.GetJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all of the Jobs in the specified Account. </summary>
@@ -3415,7 +3437,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetJobs");
+                "BatchClient.GetJobs",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3462,7 +3485,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetJobsFromSchedule");
+                "BatchClient.GetJobsFromSchedule",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3509,7 +3533,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetJobsFromSchedule");
+                "BatchClient.GetJobsFromSchedule",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the Jobs that have been created under the specified Job Schedule. </summary>
@@ -3548,7 +3573,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetJobsFromSchedule");
+                "BatchClient.GetJobsFromSchedule",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the Jobs that have been created under the specified Job Schedule. </summary>
@@ -3587,7 +3613,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetJobsFromSchedule");
+                "BatchClient.GetJobsFromSchedule",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3637,7 +3664,8 @@ namespace Azure.Compute.Batch
                 filter,
                 @select,
                 context,
-                "BatchClient.GetJobPreparationAndReleaseTaskStatuses");
+                "BatchClient.GetJobPreparationAndReleaseTaskStatuses",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3687,7 +3715,8 @@ namespace Azure.Compute.Batch
                 filter,
                 @select,
                 context,
-                "BatchClient.GetJobPreparationAndReleaseTaskStatuses");
+                "BatchClient.GetJobPreparationAndReleaseTaskStatuses",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3731,7 +3760,8 @@ namespace Azure.Compute.Batch
                 filter,
                 @select,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetJobPreparationAndReleaseTaskStatuses");
+                "BatchClient.GetJobPreparationAndReleaseTaskStatuses",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3775,7 +3805,8 @@ namespace Azure.Compute.Batch
                 filter,
                 @select,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetJobPreparationAndReleaseTaskStatuses");
+                "BatchClient.GetJobPreparationAndReleaseTaskStatuses",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -3882,7 +3913,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetJobTaskCounts(jobId, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchTaskCountsResult)result, result);
+            return Response.FromValue(BatchTaskCountsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3907,7 +3938,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetJobTaskCountsAsync(jobId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchTaskCountsResult)result, result);
+            return Response.FromValue(BatchTaskCountsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -4208,7 +4239,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
             Response result = GetJobSchedule(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchJobSchedule)result, result);
+            return Response.FromValue(BatchJobSchedule.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets information about the specified Job Schedule. </summary>
@@ -4231,7 +4262,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
             Response result = await GetJobScheduleAsync(jobScheduleId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchJobSchedule)result, result);
+            return Response.FromValue(BatchJobSchedule.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -4439,7 +4470,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
             Argument.AssertNotNull(jobSchedule, nameof(jobSchedule));
 
-            return ReplaceJobSchedule(jobScheduleId, jobSchedule, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return ReplaceJobSchedule(jobScheduleId, jobSchedule.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -4467,7 +4498,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
             Argument.AssertNotNull(jobSchedule, nameof(jobSchedule));
 
-            return await ReplaceJobScheduleAsync(jobScheduleId, jobSchedule, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ReplaceJobScheduleAsync(jobScheduleId, jobSchedule.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -4901,7 +4932,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(jobSchedule, nameof(jobSchedule));
 
-            return CreateJobSchedule(jobSchedule, timeout, requestDate, cancellationToken.ToRequestContext());
+            return CreateJobSchedule(jobSchedule.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a Job Schedule to the specified Account. </summary>
@@ -4919,7 +4950,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNull(jobSchedule, nameof(jobSchedule));
 
-            return await CreateJobScheduleAsync(jobSchedule, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreateJobScheduleAsync(jobSchedule.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -4960,7 +4991,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetJobSchedules");
+                "BatchClient.GetJobSchedules",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -5001,7 +5033,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetJobSchedules");
+                "BatchClient.GetJobSchedules",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all of the Job Schedules in the specified Account. </summary>
@@ -5034,7 +5067,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetJobSchedules");
+                "BatchClient.GetJobSchedules",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all of the Job Schedules in the specified Account. </summary>
@@ -5067,7 +5101,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetJobSchedules");
+                "BatchClient.GetJobSchedules",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -5176,7 +5211,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(task, nameof(task));
 
-            return CreateTask(jobId, task, timeout, requestDate, cancellationToken.ToRequestContext());
+            return CreateTask(jobId, task.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -5201,7 +5236,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(task, nameof(task));
 
-            return await CreateTaskAsync(jobId, task, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreateTaskAsync(jobId, task.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -5250,7 +5285,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetTasks");
+                "BatchClient.GetTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -5299,7 +5335,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 context,
-                "BatchClient.GetTasks");
+                "BatchClient.GetTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -5342,7 +5379,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetTasks");
+                "BatchClient.GetTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -5385,7 +5423,8 @@ namespace Azure.Compute.Batch
                 @select,
                 expand,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetTasks");
+                "BatchClient.GetTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -5527,8 +5566,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(taskCollection, nameof(taskCollection));
 
-            Response result = CreateTaskCollection(jobId, taskCollection, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchCreateTaskCollectionResult)result, result);
+            Response result = CreateTaskCollection(jobId, taskCollection.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
+            return Response.FromValue(BatchCreateTaskCollectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -5564,8 +5603,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNull(taskCollection, nameof(taskCollection));
 
-            Response result = await CreateTaskCollectionAsync(jobId, taskCollection, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchCreateTaskCollectionResult)result, result);
+            Response result = await CreateTaskCollectionAsync(jobId, taskCollection.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(BatchCreateTaskCollectionResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -5830,7 +5869,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = GetTask(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchTask)result, result);
+            return Response.FromValue(BatchTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -5859,7 +5898,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
             Response result = await GetTaskAsync(jobId, taskId, timeout, requestDate, requestConditions, @select, expand, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchTask)result, result);
+            return Response.FromValue(BatchTask.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -5969,7 +6008,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
             Argument.AssertNotNull(task, nameof(task));
 
-            return ReplaceTask(jobId, taskId, task, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
+            return ReplaceTask(jobId, taskId, task.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Updates the properties of the specified Task. </summary>
@@ -5993,7 +6032,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
             Argument.AssertNotNull(task, nameof(task));
 
-            return await ReplaceTaskAsync(jobId, taskId, task, timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ReplaceTaskAsync(jobId, taskId, task.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -6031,7 +6070,8 @@ namespace Azure.Compute.Batch
                 requestDate,
                 @select,
                 context,
-                "BatchClient.GetSubTasks");
+                "BatchClient.GetSubTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -6069,7 +6109,8 @@ namespace Azure.Compute.Batch
                 requestDate,
                 @select,
                 context,
-                "BatchClient.GetSubTasks");
+                "BatchClient.GetSubTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> If the Task is not a multi-instance Task then this returns an empty collection. </summary>
@@ -6099,7 +6140,8 @@ namespace Azure.Compute.Batch
                 requestDate,
                 @select,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetSubTasks");
+                "BatchClient.GetSubTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> If the Task is not a multi-instance Task then this returns an empty collection. </summary>
@@ -6129,7 +6171,8 @@ namespace Azure.Compute.Batch
                 requestDate,
                 @select,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetSubTasks");
+                "BatchClient.GetSubTasks",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -6924,7 +6967,8 @@ namespace Azure.Compute.Batch
                 filter,
                 recursive,
                 context,
-                "BatchClient.GetTaskFiles");
+                "BatchClient.GetTaskFiles",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -6975,7 +7019,8 @@ namespace Azure.Compute.Batch
                 filter,
                 recursive,
                 context,
-                "BatchClient.GetTaskFiles");
+                "BatchClient.GetTaskFiles",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the files in a Task's directory on its Compute Node. </summary>
@@ -7018,7 +7063,8 @@ namespace Azure.Compute.Batch
                 filter,
                 recursive,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetTaskFiles");
+                "BatchClient.GetTaskFiles",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the files in a Task's directory on its Compute Node. </summary>
@@ -7061,7 +7107,8 @@ namespace Azure.Compute.Batch
                 filter,
                 recursive,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetTaskFiles");
+                "BatchClient.GetTaskFiles",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -7173,7 +7220,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNull(user, nameof(user));
 
-            return CreateNodeUser(poolId, nodeId, user, timeout, requestDate, cancellationToken.ToRequestContext());
+            return CreateNodeUser(poolId, nodeId, user.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -7199,7 +7246,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNull(user, nameof(user));
 
-            return await CreateNodeUserAsync(poolId, nodeId, user, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreateNodeUserAsync(poolId, nodeId, user.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -7465,7 +7512,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(userName, nameof(userName));
             Argument.AssertNotNull(updateOptions, nameof(updateOptions));
 
-            return ReplaceNodeUser(poolId, nodeId, userName, updateOptions, timeout, requestDate, cancellationToken.ToRequestContext());
+            return ReplaceNodeUser(poolId, nodeId, userName, updateOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -7495,7 +7542,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(userName, nameof(userName));
             Argument.AssertNotNull(updateOptions, nameof(updateOptions));
 
-            return await ReplaceNodeUserAsync(poolId, nodeId, userName, updateOptions, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ReplaceNodeUserAsync(poolId, nodeId, userName, updateOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -7600,7 +7647,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
             Response result = GetNode(poolId, nodeId, timeout, requestDate, @select, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchNode)result, result);
+            return Response.FromValue(BatchNode.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets information about the specified Compute Node. </summary>
@@ -7623,7 +7670,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
             Response result = await GetNodeAsync(poolId, nodeId, timeout, requestDate, @select, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchNode)result, result);
+            return Response.FromValue(BatchNode.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -7712,7 +7759,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response RebootNodeInternal(string poolId, string nodeId, BatchNodeRebootOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return RebootNodeInternal(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext());
+            return RebootNodeInternal(poolId, nodeId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, cancellationToken.ToRequestContext());
         }
 
         /// <summary> You can restart a Compute Node only if it is in an idle or running state. </summary>
@@ -7729,7 +7776,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> RebootNodeInternalAsync(string poolId, string nodeId, BatchNodeRebootOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return await RebootNodeInternalAsync(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await RebootNodeInternalAsync(poolId, nodeId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -7928,7 +7975,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response ReimageNodeInternal(string poolId, string nodeId, BatchNodeReimageOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return ReimageNodeInternal(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext());
+            return ReimageNodeInternal(poolId, nodeId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -7949,7 +7996,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> ReimageNodeInternalAsync(string poolId, string nodeId, BatchNodeReimageOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return await ReimageNodeInternalAsync(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await ReimageNodeInternalAsync(poolId, nodeId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -8038,7 +8085,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response DeallocateNodeInternal(string poolId, string nodeId, BatchNodeDeallocateOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return DeallocateNodeInternal(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext());
+            return DeallocateNodeInternal(poolId, nodeId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, cancellationToken.ToRequestContext());
         }
 
         /// <summary> You can deallocate a Compute Node only if it is in an idle or running state. </summary>
@@ -8055,7 +8102,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response> DeallocateNodeInternalAsync(string poolId, string nodeId, BatchNodeDeallocateOptions options = default, TimeSpan? timeout = default, DateTimeOffset? requestOn = default, CancellationToken cancellationToken = default)
         {
-            return await DeallocateNodeInternalAsync(poolId, nodeId, options, timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await DeallocateNodeInternalAsync(poolId, nodeId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestOn, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -8164,7 +8211,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return DisableNodeScheduling(poolId, nodeId, options, timeout, requestDate, cancellationToken.ToRequestContext());
+            return DisableNodeScheduling(poolId, nodeId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
         }
 
         /// <summary>
@@ -8189,7 +8236,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return await DisableNodeSchedulingAsync(poolId, nodeId, options, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await DisableNodeSchedulingAsync(poolId, nodeId, options?.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -8421,7 +8468,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
             Response result = GetNodeRemoteLoginSettings(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchNodeRemoteLoginSettings)result, result);
+            return Response.FromValue(BatchNodeRemoteLoginSettings.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Before you can remotely login to a Compute Node using the remote login settings, you must create a user Account on the Compute Node and configure access ports for SSH and RDP. For more information, see https://learn.microsoft.com/azure/batch/pool-endpoint-configuration. </summary>
@@ -8443,7 +8490,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
             Response result = await GetNodeRemoteLoginSettingsAsync(poolId, nodeId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchNodeRemoteLoginSettings)result, result);
+            return Response.FromValue(BatchNodeRemoteLoginSettings.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -8570,8 +8617,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNull(uploadOptions, nameof(uploadOptions));
 
-            Response result = UploadNodeLogs(poolId, nodeId, uploadOptions, timeout, requestDate, cancellationToken.ToRequestContext());
-            return Response.FromValue((UploadBatchServiceLogsResult)result, result);
+            Response result = UploadNodeLogs(poolId, nodeId, uploadOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext());
+            return Response.FromValue(UploadBatchServiceLogsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -8602,8 +8649,8 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
             Argument.AssertNotNull(uploadOptions, nameof(uploadOptions));
 
-            Response result = await UploadNodeLogsAsync(poolId, nodeId, uploadOptions, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UploadBatchServiceLogsResult)result, result);
+            Response result = await UploadNodeLogsAsync(poolId, nodeId, uploadOptions.ToRequestContent(_modelReaderWriterOptions), timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(UploadBatchServiceLogsResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -8648,7 +8695,8 @@ namespace Azure.Compute.Batch
                 filter,
                 @select,
                 context,
-                "BatchClient.GetNodes");
+                "BatchClient.GetNodes",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -8693,7 +8741,8 @@ namespace Azure.Compute.Batch
                 filter,
                 @select,
                 context,
-                "BatchClient.GetNodes");
+                "BatchClient.GetNodes",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the Compute Nodes in the specified Pool. </summary>
@@ -8730,7 +8779,8 @@ namespace Azure.Compute.Batch
                 filter,
                 @select,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetNodes");
+                "BatchClient.GetNodes",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the Compute Nodes in the specified Pool. </summary>
@@ -8767,7 +8817,8 @@ namespace Azure.Compute.Batch
                 filter,
                 @select,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetNodes");
+                "BatchClient.GetNodes",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -8878,7 +8929,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(extensionName, nameof(extensionName));
 
             Response result = GetNodeExtension(poolId, nodeId, extensionName, timeout, requestDate, @select, cancellationToken.ToRequestContext());
-            return Response.FromValue((BatchNodeVMExtension)result, result);
+            return Response.FromValue(BatchNodeVMExtension.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Gets information about the specified Compute Node Extension. </summary>
@@ -8903,7 +8954,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(extensionName, nameof(extensionName));
 
             Response result = await GetNodeExtensionAsync(poolId, nodeId, extensionName, timeout, requestDate, @select, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BatchNodeVMExtension)result, result);
+            return Response.FromValue(BatchNodeVMExtension.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -8946,7 +8997,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 @select,
                 context,
-                "BatchClient.GetNodeExtensions");
+                "BatchClient.GetNodeExtensions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -8989,7 +9041,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 @select,
                 context,
-                "BatchClient.GetNodeExtensions");
+                "BatchClient.GetNodeExtensions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the Compute Nodes Extensions in the specified Pool. </summary>
@@ -9024,7 +9077,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 @select,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetNodeExtensions");
+                "BatchClient.GetNodeExtensions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists the Compute Nodes Extensions in the specified Pool. </summary>
@@ -9059,7 +9113,8 @@ namespace Azure.Compute.Batch
                 maxResults,
                 @select,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetNodeExtensions");
+                "BatchClient.GetNodeExtensions",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -9559,7 +9614,8 @@ namespace Azure.Compute.Batch
                 filter,
                 recursive,
                 context,
-                "BatchClient.GetNodeFiles");
+                "BatchClient.GetNodeFiles",
+                _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -9607,7 +9663,8 @@ namespace Azure.Compute.Batch
                 filter,
                 recursive,
                 context,
-                "BatchClient.GetNodeFiles");
+                "BatchClient.GetNodeFiles",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all of the files in Task directories on the specified Compute Node. </summary>
@@ -9647,7 +9704,8 @@ namespace Azure.Compute.Batch
                 filter,
                 recursive,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetNodeFiles");
+                "BatchClient.GetNodeFiles",
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Lists all of the files in Task directories on the specified Compute Node. </summary>
@@ -9687,7 +9745,8 @@ namespace Azure.Compute.Batch
                 filter,
                 recursive,
                 cancellationToken.ToRequestContext(),
-                "BatchClient.GetNodeFiles");
+                "BatchClient.GetNodeFiles",
+                _modelReaderWriterOptions);
         }
     }
 }

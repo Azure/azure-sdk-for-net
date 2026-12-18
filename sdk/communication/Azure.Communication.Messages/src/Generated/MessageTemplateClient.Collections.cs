@@ -23,6 +23,7 @@ namespace Azure.Communication.Messages
         internal partial class GetTemplatesCollectionResult : Pageable<BinaryData>
         {
             private readonly MessageTemplateClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly Guid _channelId;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
@@ -34,9 +35,11 @@ namespace Azure.Communication.Messages
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTemplatesCollectionResult(MessageTemplateClient client, Guid channelId, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTemplatesCollectionResult(MessageTemplateClient client, Guid channelId, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _channelId = channelId;
                 _maxpagesize = maxpagesize;
                 _context = context;
@@ -95,6 +98,7 @@ namespace Azure.Communication.Messages
         internal partial class GetTemplatesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly MessageTemplateClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly Guid _channelId;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
@@ -106,9 +110,11 @@ namespace Azure.Communication.Messages
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTemplatesAsyncCollectionResult(MessageTemplateClient client, Guid channelId, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTemplatesAsyncCollectionResult(MessageTemplateClient client, Guid channelId, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _channelId = channelId;
                 _maxpagesize = maxpagesize;
                 _context = context;
@@ -184,6 +190,7 @@ namespace Azure.Communication.Messages
         internal partial class GetTemplatesCollectionResultOfT : Pageable<MessageTemplateItem>
         {
             private readonly MessageTemplateClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly Guid _channelId;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
@@ -195,9 +202,11 @@ namespace Azure.Communication.Messages
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTemplatesCollectionResultOfT(MessageTemplateClient client, Guid channelId, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTemplatesCollectionResultOfT(MessageTemplateClient client, Guid channelId, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _channelId = channelId;
                 _maxpagesize = maxpagesize;
                 _context = context;
@@ -218,7 +227,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedMessageTemplateItem result = (PagedMessageTemplateItem)response;
+                    PagedMessageTemplateItem result = PagedMessageTemplateItem.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<MessageTemplateItem>.FromValues((IReadOnlyList<MessageTemplateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -251,6 +260,7 @@ namespace Azure.Communication.Messages
         internal partial class GetTemplatesAsyncCollectionResultOfT : AsyncPageable<MessageTemplateItem>
         {
             private readonly MessageTemplateClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly Guid _channelId;
             private readonly int? _maxpagesize;
             private readonly RequestContext _context;
@@ -262,9 +272,11 @@ namespace Azure.Communication.Messages
             /// <param name="maxpagesize"> Number of objects to return per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTemplatesAsyncCollectionResultOfT(MessageTemplateClient client, Guid channelId, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetTemplatesAsyncCollectionResultOfT(MessageTemplateClient client, Guid channelId, int? maxpagesize, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _channelId = channelId;
                 _maxpagesize = maxpagesize;
                 _context = context;
@@ -293,7 +305,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedMessageTemplateItem result = (PagedMessageTemplateItem)response;
+                    PagedMessageTemplateItem result = PagedMessageTemplateItem.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<MessageTemplateItem>.FromValues((IReadOnlyList<MessageTemplateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

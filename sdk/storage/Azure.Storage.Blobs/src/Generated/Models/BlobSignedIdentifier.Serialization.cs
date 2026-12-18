@@ -133,7 +133,7 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "AccessPolicy")
                 {
-                    accessPolicy = BlobAccessPolicy.DeserializeBlobAccessPolicy(child, options);
+                    accessPolicy = options.ShouldReadThroughProxy<BlobAccessPolicy>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobAccessPolicy>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobAccessPolicy.DeserializeBlobAccessPolicy(child, options);
                     continue;
                 }
             }

@@ -68,6 +68,13 @@ namespace Azure.AI.Projects.Agents
             return BinaryContent.Create(telephonyCallJobCreate, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TelephonyCallJobCreate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -184,7 +191,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("destination"u8))
                 {
-                    destination = TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
+                    destination = options.ShouldReadThroughProxy<TelephonyAddress>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyAddress>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("connection_name"u8))
@@ -224,7 +231,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    schedule = TelephonyCallJobSchedule.DeserializeTelephonyCallJobSchedule(prop.Value, options);
+                    schedule = options.ShouldReadThroughProxy<TelephonyCallJobSchedule>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallJobSchedule>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallJobSchedule.DeserializeTelephonyCallJobSchedule(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("retry_policy"u8))
@@ -233,12 +240,12 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    retryPolicy = TelephonyOutboundRetryPolicy.DeserializeTelephonyOutboundRetryPolicy(prop.Value, options);
+                    retryPolicy = options.ShouldReadThroughProxy<TelephonyOutboundRetryPolicy>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyOutboundRetryPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyOutboundRetryPolicy.DeserializeTelephonyOutboundRetryPolicy(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("source"u8))
                 {
-                    source = TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<TelephonyAddress>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyAddress>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

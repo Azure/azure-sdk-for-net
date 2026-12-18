@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeDeploymentDeviceStatesList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeploymentDeviceStatesList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeploymentDeviceStatesList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeploymentDeviceStatesList>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<DeploymentDeviceStatesList>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeploymentDeviceStatesList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeploymentDeviceStatesList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<DeploymentDeviceState> array = new List<DeploymentDeviceState>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeploymentDeviceState.DeserializeDeploymentDeviceState(item, options));
+                        DeploymentDeviceState deploymentDeviceState = options.ShouldReadThroughProxy<DeploymentDeviceState>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<DeploymentDeviceState>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : DeploymentDeviceState.DeserializeDeploymentDeviceState(item, options);
+                        array.Add(deploymentDeviceState);
                     }
                     value = array;
                     continue;

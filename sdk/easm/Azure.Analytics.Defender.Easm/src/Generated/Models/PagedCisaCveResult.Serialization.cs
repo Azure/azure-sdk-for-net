@@ -68,6 +68,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializePagedCisaCveResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedCisaCveResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedCisaCveResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedCisaCveResult>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedCisaCveResult>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedCisaCveResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedCisaCveResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -156,7 +168,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<CisaCveResult> array = new List<CisaCveResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CisaCveResult.DeserializeCisaCveResult(item, options));
+                        CisaCveResult cisaCveResult = options.ShouldReadThroughProxy<CisaCveResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<CisaCveResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : CisaCveResult.DeserializeCisaCveResult(item, options);
+                        array.Add(cisaCveResult);
                     }
                     value = array;
                     continue;

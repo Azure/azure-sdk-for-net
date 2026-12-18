@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("bing_custom_search"u8))
                 {
-                    bingCustomSearch = BingCustomSearchToolParameters.DeserializeBingCustomSearchToolParameters(prop.Value, options);
+                    bingCustomSearch = options.ShouldReadThroughProxy<BingCustomSearchToolParameters>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<BingCustomSearchToolParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : BingCustomSearchToolParameters.DeserializeBingCustomSearchToolParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

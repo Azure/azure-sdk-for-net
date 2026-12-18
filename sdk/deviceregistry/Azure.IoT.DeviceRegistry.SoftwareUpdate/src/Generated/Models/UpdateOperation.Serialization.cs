@@ -69,6 +69,18 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             return DeserializeUpdateOperation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UpdateOperation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UpdateOperation FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UpdateOperation>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<UpdateOperation>(response.Content, options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUpdateOperation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UpdateOperation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -190,7 +202,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         continue;
                     }
-                    update = UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
+                    update = options.ShouldReadThroughProxy<UpdateInfo>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<UpdateInfo>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : UpdateInfo.DeserializeUpdateInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("resourceLocation"u8))

@@ -200,7 +200,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    innererror = DeserializeInnerErrorModel(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<InnerErrorModel>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<InnerErrorModel>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : DeserializeInnerErrorModel(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

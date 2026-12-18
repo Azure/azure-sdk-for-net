@@ -129,7 +129,7 @@ namespace Azure.AI.Language.Conversations.Models
             {
                 if (prop.NameEquals("conversationItem"u8))
                 {
-                    conversationItem = TextConversationItem.DeserializeTextConversationItem(prop.Value, options);
+                    conversationItem = options.ShouldReadThroughProxy<TextConversationItem>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<TextConversationItem>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : TextConversationItem.DeserializeTextConversationItem(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

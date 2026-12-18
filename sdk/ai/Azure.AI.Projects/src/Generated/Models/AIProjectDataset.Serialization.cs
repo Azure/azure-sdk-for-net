@@ -69,6 +69,19 @@ namespace Azure.AI.Projects
             return DeserializeAIProjectDataset(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AIProjectDataset"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AIProjectDataset FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AIProjectDataset>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<AIProjectDataset>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAIProjectDataset(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AIProjectDataset>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

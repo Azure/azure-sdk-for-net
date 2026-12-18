@@ -63,6 +63,18 @@ namespace Azure.Search.Documents.Models
             return DeserializeSuggestDocumentsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SuggestDocumentsResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SuggestDocumentsResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SuggestDocumentsResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<SuggestDocumentsResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSuggestDocumentsResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SuggestDocumentsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +160,8 @@ namespace Azure.Search.Documents.Models
                     List<SuggestResult> array = new List<SuggestResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SuggestResult.DeserializeSuggestResult(item, options));
+                        SuggestResult suggestResult = options.ShouldReadThroughProxy<SuggestResult>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SuggestResult>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SuggestResult.DeserializeSuggestResult(item, options);
+                        array.Add(suggestResult);
                     }
                     results = array;
                     continue;

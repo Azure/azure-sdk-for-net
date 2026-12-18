@@ -157,7 +157,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    codeInterpreter = CodeInterpreterToolResource.DeserializeCodeInterpreterToolResource(prop.Value, options);
+                    codeInterpreter = options.ShouldReadThroughProxy<CodeInterpreterToolResource>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<CodeInterpreterToolResource>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : CodeInterpreterToolResource.DeserializeCodeInterpreterToolResource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("file_search"u8))
@@ -166,7 +166,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    fileSearch = FileSearchToolResource.DeserializeFileSearchToolResource(prop.Value, options);
+                    fileSearch = options.ShouldReadThroughProxy<FileSearchToolResource>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<FileSearchToolResource>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : FileSearchToolResource.DeserializeFileSearchToolResource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("azure_ai_search"u8))
@@ -175,7 +175,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    azureAISearch = AzureAISearchToolResource.DeserializeAzureAISearchToolResource(prop.Value, options);
+                    azureAISearch = options.ShouldReadThroughProxy<AzureAISearchToolResource>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<AzureAISearchToolResource>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : AzureAISearchToolResource.DeserializeAzureAISearchToolResource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("mcp"u8))
@@ -187,7 +187,8 @@ namespace Azure.AI.Agents.Persistent
                     List<MCPToolResource> array = new List<MCPToolResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MCPToolResource.DeserializeMCPToolResource(item, options));
+                        MCPToolResource mcpToolResource = options.ShouldReadThroughProxy<MCPToolResource>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MCPToolResource>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MCPToolResource.DeserializeMCPToolResource(item, options);
+                        array.Add(mcpToolResource);
                     }
                     mcp = array;
                     continue;

@@ -201,7 +201,8 @@ namespace Azure.AI.Agents.Persistent
                     List<MessageAttachment> array = new List<MessageAttachment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MessageAttachment.DeserializeMessageAttachment(item, options));
+                        MessageAttachment messageAttachment = options.ShouldReadThroughProxy<MessageAttachment>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<MessageAttachment>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : MessageAttachment.DeserializeMessageAttachment(item, options);
+                        array.Add(messageAttachment);
                     }
                     attachments = array;
                     continue;

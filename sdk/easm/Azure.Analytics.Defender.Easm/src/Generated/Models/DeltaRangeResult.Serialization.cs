@@ -168,7 +168,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<DeltaTypeResult> array = new List<DeltaTypeResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeltaTypeResult.DeserializeDeltaTypeResult(item, options));
+                        DeltaTypeResult deltaTypeResult = options.ShouldReadThroughProxy<DeltaTypeResult>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<DeltaTypeResult>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : DeltaTypeResult.DeserializeDeltaTypeResult(item, options);
+                        array.Add(deltaTypeResult);
                     }
                     kindSummaries = array;
                     continue;

@@ -148,7 +148,8 @@ namespace Azure.Monitor.Query.Logs.Models
                     List<LogsTableColumn> array = new List<LogsTableColumn>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LogsTableColumn.DeserializeLogsTableColumn(item, options));
+                        LogsTableColumn logsTableColumn = options.ShouldReadThroughProxy<LogsTableColumn>(AzureMonitorQueryLogsContext.Default) ? ModelReaderWriter.Read<LogsTableColumn>(item.GetUtf8Bytes(), options, AzureMonitorQueryLogsContext.Default) : LogsTableColumn.DeserializeLogsTableColumn(item, options);
+                        array.Add(logsTableColumn);
                     }
                     columns = array;
                     continue;

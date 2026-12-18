@@ -66,6 +66,18 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             return DeserializeDeviceClass(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeviceClass"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeviceClass FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeviceClass>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<DeviceClass>(response.Content, options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeviceClass(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeviceClass>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -154,7 +166,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                 }
                 if (prop.NameEquals("deviceClassProperties"u8))
                 {
-                    deviceClassProperties = DeviceClassProperties.DeserializeDeviceClassProperties(prop.Value, options);
+                    deviceClassProperties = options.ShouldReadThroughProxy<DeviceClassProperties>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<DeviceClassProperties>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : DeviceClassProperties.DeserializeDeviceClassProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("bestCompatibleUpdate"u8))
@@ -163,7 +175,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         continue;
                     }
-                    bestCompatibleUpdate = BestCompatibleUpdate.DeserializeBestCompatibleUpdate(prop.Value, options);
+                    bestCompatibleUpdate = options.ShouldReadThroughProxy<BestCompatibleUpdate>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<BestCompatibleUpdate>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : BestCompatibleUpdate.DeserializeBestCompatibleUpdate(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

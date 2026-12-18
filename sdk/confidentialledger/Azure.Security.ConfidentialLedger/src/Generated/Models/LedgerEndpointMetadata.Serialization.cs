@@ -138,7 +138,8 @@ namespace Azure.Security.ConfidentialLedger.Models
                     Dictionary<string, MethodToEndpointProperties> dictionary = new Dictionary<string, MethodToEndpointProperties>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, MethodToEndpointProperties.DeserializeMethodToEndpointProperties(prop0.Value, options));
+                        MethodToEndpointProperties methodToEndpointProperties = options.ShouldReadThroughProxy<MethodToEndpointProperties>(AzureSecurityConfidentialLedgerContext.Default) ? ModelReaderWriter.Read<MethodToEndpointProperties>(prop0.Value.GetUtf8Bytes(), options, AzureSecurityConfidentialLedgerContext.Default) : MethodToEndpointProperties.DeserializeMethodToEndpointProperties(prop0.Value, options);
+                        dictionary.Add(prop0.Name, methodToEndpointProperties);
                     }
                     endpoints = dictionary;
                     continue;

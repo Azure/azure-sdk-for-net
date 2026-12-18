@@ -68,6 +68,18 @@ namespace Azure.AI.Discovery
             return DeserializePagedKnowledgeBase(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedKnowledgeBase"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedKnowledgeBase FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedKnowledgeBase>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedKnowledgeBase>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedKnowledgeBase(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedKnowledgeBase>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Discovery
                     List<KnowledgeBase> array = new List<KnowledgeBase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBase.DeserializeKnowledgeBase(item, options));
+                        KnowledgeBase knowledgeBase = options.ShouldReadThroughProxy<KnowledgeBase>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<KnowledgeBase>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : KnowledgeBase.DeserializeKnowledgeBase(item, options);
+                        array.Add(knowledgeBase);
                     }
                     value = array;
                     continue;

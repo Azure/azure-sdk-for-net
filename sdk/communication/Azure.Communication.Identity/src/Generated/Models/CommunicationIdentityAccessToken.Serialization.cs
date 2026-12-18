@@ -62,6 +62,18 @@ namespace Azure.Communication.Identity
             return DeserializeCommunicationIdentityAccessToken(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CommunicationIdentityAccessToken"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CommunicationIdentityAccessToken FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CommunicationIdentityAccessToken>(AzureCommunicationIdentityContext.Default))
+            {
+                return ModelReaderWriter.Read<CommunicationIdentityAccessToken>(response.Content, options, AzureCommunicationIdentityContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeCommunicationIdentityAccessToken(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CommunicationIdentityAccessToken>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

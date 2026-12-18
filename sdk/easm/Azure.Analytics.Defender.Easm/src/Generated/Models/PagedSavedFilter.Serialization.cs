@@ -68,6 +68,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializePagedSavedFilter(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedSavedFilter"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedSavedFilter FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedSavedFilter>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedSavedFilter>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedSavedFilter(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedSavedFilter>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -156,7 +168,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<SavedFilter> array = new List<SavedFilter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SavedFilter.DeserializeSavedFilter(item, options));
+                        SavedFilter savedFilter = options.ShouldReadThroughProxy<SavedFilter>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<SavedFilter>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : SavedFilter.DeserializeSavedFilter(item, options);
+                        array.Add(savedFilter);
                     }
                     value = array;
                     continue;

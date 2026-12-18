@@ -141,7 +141,8 @@ namespace Azure.AI.Projects
                     List<EvalJsonlFileContentSourceContent> array = new List<EvalJsonlFileContentSourceContent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EvalJsonlFileContentSourceContent.DeserializeEvalJsonlFileContentSourceContent(item, options));
+                        EvalJsonlFileContentSourceContent evalJsonlFileContentSourceContent = options.ShouldReadThroughProxy<EvalJsonlFileContentSourceContent>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvalJsonlFileContentSourceContent>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvalJsonlFileContentSourceContent.DeserializeEvalJsonlFileContentSourceContent(item, options);
+                        array.Add(evalJsonlFileContentSourceContent);
                     }
                     content = array;
                     continue;

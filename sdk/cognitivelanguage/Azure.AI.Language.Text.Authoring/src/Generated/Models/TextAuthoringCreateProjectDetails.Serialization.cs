@@ -169,7 +169,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         continue;
                     }
-                    settings = TextAuthoringProjectSettings.DeserializeTextAuthoringProjectSettings(prop.Value, options);
+                    settings = options.ShouldReadThroughProxy<TextAuthoringProjectSettings>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringProjectSettings>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringProjectSettings.DeserializeTextAuthoringProjectSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("projectName"u8))

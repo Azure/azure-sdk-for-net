@@ -140,7 +140,7 @@ namespace Azure.AI.ContentUnderstanding
                 clientRequestId: default,
                 allowInputTruncation: options.AllowInputTruncation,
                 cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => AnalysisResult.FromLroResponse(response), ClientDiagnostics, "ContentUnderstandingClient.AnalyzeAsync");
+            return ProtocolOperationHelpers.Convert(result, response => AnalysisResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentUnderstandingClient.AnalyzeAsync");
         }
 
         /// <summary> Extract content and fields from input. </summary>
@@ -166,7 +166,7 @@ namespace Azure.AI.ContentUnderstanding
                 clientRequestId: default,
                 allowInputTruncation: options.AllowInputTruncation,
                 cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => AnalysisResult.FromLroResponse(response), ClientDiagnostics, "ContentUnderstandingClient.Analyze");
+            return ProtocolOperationHelpers.Convert(result, response => AnalysisResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentUnderstandingClient.Analyze");
         }
 
         /// <summary> Extract content and fields from binary input. </summary>
@@ -228,7 +228,7 @@ namespace Azure.AI.ContentUnderstanding
             string? processingLocation = options.ProcessingLocation?.ToString();
 
             Operation<BinaryData> result = await AnalyzeBinaryOperationAsync(waitUntil, options.AnalyzerId, effectiveContentType, RequestContent.Create(options.BinaryInput), DefaultStringEncoding, processingLocation!, contentRange!, clientRequestId: default, allowInputTruncation: options.AllowInputTruncation, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => AnalysisResult.FromLroResponse(response), ClientDiagnostics, "ContentUnderstandingClient.AnalyzeBinaryAsync");
+            return ProtocolOperationHelpers.Convert(result, response => AnalysisResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentUnderstandingClient.AnalyzeBinaryAsync");
         }
 
         /// <summary> Extract content and fields from binary input. </summary>
@@ -246,7 +246,7 @@ namespace Azure.AI.ContentUnderstanding
             string? processingLocation = options.ProcessingLocation?.ToString();
 
             Operation<BinaryData> result = AnalyzeBinaryOperation(waitUntil, options.AnalyzerId, effectiveContentType, RequestContent.Create(options.BinaryInput), DefaultStringEncoding, processingLocation!, contentRange!, clientRequestId: default, allowInputTruncation: options.AllowInputTruncation, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => AnalysisResult.FromLroResponse(response), ClientDiagnostics, "ContentUnderstandingClient.AnalyzeBinary");
+            return ProtocolOperationHelpers.Convert(result, response => AnalysisResult.FromLroResponse(response, _modelReaderWriterOptions), ClientDiagnostics, "ContentUnderstandingClient.AnalyzeBinary");
         }
 
         /// <summary> Extract content and fields from input. The analysis result is embedded inline in the JSON response body (HTTP 200) without creating a long-running operation. </summary>

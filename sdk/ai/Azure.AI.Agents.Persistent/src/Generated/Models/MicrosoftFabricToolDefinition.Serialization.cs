@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("fabric_dataagent"u8))
                 {
-                    fabricDataagent = FabricDataAgentToolParameters.DeserializeFabricDataAgentToolParameters(prop.Value, options);
+                    fabricDataagent = options.ShouldReadThroughProxy<FabricDataAgentToolParameters>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<FabricDataAgentToolParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : FabricDataAgentToolParameters.DeserializeFabricDataAgentToolParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

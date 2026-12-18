@@ -151,7 +151,8 @@ namespace Azure.AI.Language.Text
                     List<SummaryContext> array = new List<SummaryContext>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SummaryContext.DeserializeSummaryContext(item, options));
+                        SummaryContext summaryContext = options.ShouldReadThroughProxy<SummaryContext>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<SummaryContext>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : SummaryContext.DeserializeSummaryContext(item, options);
+                        array.Add(summaryContext);
                     }
                     contexts = array;
                     continue;

@@ -155,7 +155,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("destination"u8))
                 {
-                    destination = TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
+                    destination = options.ShouldReadThroughProxy<TelephonyAddress>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyAddress>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyAddress.DeserializeTelephonyAddress(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("structured_inputs"u8))

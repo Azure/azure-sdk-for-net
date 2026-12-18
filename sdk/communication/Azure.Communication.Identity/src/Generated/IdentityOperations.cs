@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Communication.Identity
     internal partial class IdentityOperations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of IdentityOperations for mocking. </summary>
@@ -29,12 +31,14 @@ namespace Azure.Communication.Identity
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal IdentityOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal IdentityOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -105,8 +109,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CommunicationUserIdentifierAndToken> Create(CommunicationIdentityCreateRequest body = default, CancellationToken cancellationToken = default)
         {
-            Response result = Create(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((CommunicationUserIdentifierAndToken)result, result);
+            Response result = Create(body?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(CommunicationUserIdentifierAndToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a new identity, and optionally, an access token. </summary>
@@ -115,8 +119,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CommunicationUserIdentifierAndToken>> CreateAsync(CommunicationIdentityCreateRequest body = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CommunicationUserIdentifierAndToken)result, result);
+            Response result = await CreateAsync(body?.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(CommunicationUserIdentifierAndToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -332,8 +336,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CommunicationIdentityAccessToken> IssueAccessToken(string id, CommunicationIdentityAccessTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = IssueAccessToken(id, body, cancellationToken.ToRequestContext());
-            return Response.FromValue((CommunicationIdentityAccessToken)result, result);
+            Response result = IssueAccessToken(id, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(CommunicationIdentityAccessToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Issue a new token for an identity. </summary>
@@ -343,8 +347,8 @@ namespace Azure.Communication.Identity
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CommunicationIdentityAccessToken>> IssueAccessTokenAsync(string id, CommunicationIdentityAccessTokenRequest body, CancellationToken cancellationToken = default)
         {
-            Response result = await IssueAccessTokenAsync(id, body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CommunicationIdentityAccessToken)result, result);
+            Response result = await IssueAccessTokenAsync(id, body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(CommunicationIdentityAccessToken.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

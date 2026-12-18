@@ -188,7 +188,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexFieldReference> array = new List<SearchIndexFieldReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexFieldReference.DeserializeSearchIndexFieldReference(item, options));
+                        SearchIndexFieldReference searchIndexFieldReference = options.ShouldReadThroughProxy<SearchIndexFieldReference>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexFieldReference>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexFieldReference.DeserializeSearchIndexFieldReference(item, options);
+                        array.Add(searchIndexFieldReference);
                     }
                     sourceDataFields = array;
                     continue;
@@ -202,7 +203,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexFieldReference> array = new List<SearchIndexFieldReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexFieldReference.DeserializeSearchIndexFieldReference(item, options));
+                        SearchIndexFieldReference searchIndexFieldReference = options.ShouldReadThroughProxy<SearchIndexFieldReference>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexFieldReference>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexFieldReference.DeserializeSearchIndexFieldReference(item, options);
+                        array.Add(searchIndexFieldReference);
                     }
                     searchFields = array;
                     continue;
@@ -223,7 +225,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    queryHints = SearchIndexKnowledgeSourceQueryHints.DeserializeSearchIndexKnowledgeSourceQueryHints(prop.Value, options);
+                    queryHints = options.ShouldReadThroughProxy<SearchIndexKnowledgeSourceQueryHints>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexKnowledgeSourceQueryHints>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexKnowledgeSourceQueryHints.DeserializeSearchIndexKnowledgeSourceQueryHints(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("topicGraph"u8))
@@ -232,7 +234,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    topicGraph = VectorQueryTopicGraph.DeserializeVectorQueryTopicGraph(prop.Value, options);
+                    topicGraph = options.ShouldReadThroughProxy<VectorQueryTopicGraph>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorQueryTopicGraph>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorQueryTopicGraph.DeserializeVectorQueryTopicGraph(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

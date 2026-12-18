@@ -170,7 +170,7 @@ namespace Azure.AI.ContentUnderstanding
                     {
                         continue;
                     }
-                    span = ContentSpan.DeserializeContentSpan(prop.Value, options);
+                    span = options.ShouldReadThroughProxy<ContentSpan>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentSpan>(prop.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentSpan.DeserializeContentSpan(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("elements"u8))

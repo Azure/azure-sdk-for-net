@@ -69,6 +69,18 @@ namespace Azure.Template
             return DeserializeResourceOperationStatusWidgetSuiteWidgetSuiteError(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ResourceOperationStatusWidgetSuiteWidgetSuiteError"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ResourceOperationStatusWidgetSuiteWidgetSuiteError FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ResourceOperationStatusWidgetSuiteWidgetSuiteError>(AzureTemplateContext.Default))
+            {
+                return ModelReaderWriter.Read<ResourceOperationStatusWidgetSuiteWidgetSuiteError>(response.Content, options, AzureTemplateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeResourceOperationStatusWidgetSuiteWidgetSuiteError(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ResourceOperationStatusWidgetSuiteWidgetSuiteError>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -175,7 +187,7 @@ namespace Azure.Template
                     {
                         continue;
                     }
-                    result = WidgetSuite.DeserializeWidgetSuite(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<WidgetSuite>(AzureTemplateContext.Default) ? ModelReaderWriter.Read<WidgetSuite>(prop.Value.GetUtf8Bytes(), options, AzureTemplateContext.Default) : WidgetSuite.DeserializeWidgetSuite(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

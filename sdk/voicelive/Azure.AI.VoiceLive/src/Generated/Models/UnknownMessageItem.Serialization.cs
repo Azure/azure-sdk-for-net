@@ -133,7 +133,8 @@ namespace Azure.AI.VoiceLive
                     List<MessageContentPart> array = new List<MessageContentPart>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MessageContentPart.DeserializeMessageContentPart(item, options));
+                        MessageContentPart messageContentPart = options.ShouldReadThroughProxy<MessageContentPart>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<MessageContentPart>(item.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : MessageContentPart.DeserializeMessageContentPart(item, options);
+                        array.Add(messageContentPart);
                     }
                     content = array;
                     continue;

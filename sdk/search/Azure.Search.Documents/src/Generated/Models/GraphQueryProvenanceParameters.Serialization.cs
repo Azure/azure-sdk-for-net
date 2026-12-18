@@ -159,7 +159,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    hydrateDocuments = GraphQueryProvenanceHydrateDocumentsParameters.DeserializeGraphQueryProvenanceHydrateDocumentsParameters(prop.Value, options);
+                    hydrateDocuments = options.ShouldReadThroughProxy<GraphQueryProvenanceHydrateDocumentsParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<GraphQueryProvenanceHydrateDocumentsParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : GraphQueryProvenanceHydrateDocumentsParameters.DeserializeGraphQueryProvenanceHydrateDocumentsParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

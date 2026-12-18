@@ -138,7 +138,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                 }
                 if (prop.NameEquals("circuitBreaker"u8))
                 {
-                    circuitBreaker = ApiManagementCircuitBreakerProperties.DeserializeApiManagementCircuitBreakerProperties(prop.Value, options);
+                    circuitBreaker = options.ShouldReadThroughProxy<ApiManagementCircuitBreakerProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<ApiManagementCircuitBreakerProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : ApiManagementCircuitBreakerProperties.DeserializeApiManagementCircuitBreakerProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

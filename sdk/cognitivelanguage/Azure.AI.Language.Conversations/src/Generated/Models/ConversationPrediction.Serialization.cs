@@ -143,7 +143,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ConversationIntent> array = new List<ConversationIntent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationIntent.DeserializeConversationIntent(item, options));
+                        ConversationIntent conversationIntent = options.ShouldReadThroughProxy<ConversationIntent>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationIntent>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationIntent.DeserializeConversationIntent(item, options);
+                        array.Add(conversationIntent);
                     }
                     intents = array;
                     continue;
@@ -153,7 +154,8 @@ namespace Azure.AI.Language.Conversations.Models
                     List<ConversationEntity> array = new List<ConversationEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationEntity.DeserializeConversationEntity(item, options));
+                        ConversationEntity conversationEntity = options.ShouldReadThroughProxy<ConversationEntity>(AzureAILanguageConversationsContext.Default) ? ModelReaderWriter.Read<ConversationEntity>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsContext.Default) : ConversationEntity.DeserializeConversationEntity(item, options);
+                        array.Add(conversationEntity);
                     }
                     entities = array;
                     continue;

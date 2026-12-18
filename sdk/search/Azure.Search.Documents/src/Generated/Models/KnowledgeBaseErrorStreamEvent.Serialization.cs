@@ -115,7 +115,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    value = KnowledgeBaseStreamErrorEvent.DeserializeKnowledgeBaseStreamErrorEvent(prop.Value, options);
+                    value = options.ShouldReadThroughProxy<KnowledgeBaseStreamErrorEvent>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseStreamErrorEvent>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBaseStreamErrorEvent.DeserializeKnowledgeBaseStreamErrorEvent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

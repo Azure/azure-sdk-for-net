@@ -49,6 +49,7 @@ namespace Azure.Search.Documents.KnowledgeBases
             Argument.AssertNotNullOrEmpty(knowledgeBaseName, nameof(knowledgeBaseName));
 
             options ??= new SearchClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             _endpoint = endpoint;
             _knowledgeBaseName = knowledgeBaseName;

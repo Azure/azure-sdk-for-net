@@ -167,7 +167,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                     {
                         continue;
                     }
-                    settings = ConversationAuthoringProjectSettings.DeserializeConversationAuthoringProjectSettings(prop.Value, options);
+                    settings = options.ShouldReadThroughProxy<ConversationAuthoringProjectSettings>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<ConversationAuthoringProjectSettings>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : ConversationAuthoringProjectSettings.DeserializeConversationAuthoringProjectSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageInputContainerName"u8))

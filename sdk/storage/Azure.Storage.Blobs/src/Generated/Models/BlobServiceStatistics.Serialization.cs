@@ -85,6 +85,23 @@ namespace Azure.Storage.Blobs.Models
             return DeserializeBlobServiceStatistics(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobServiceStatistics"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BlobServiceStatistics FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BlobServiceStatistics>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<BlobServiceStatistics>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeBlobServiceStatistics(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -137,7 +154,7 @@ namespace Azure.Storage.Blobs.Models
                 string localName = child.Name.LocalName;
                 if (localName == "GeoReplication")
                 {
-                    geoReplication = BlobGeoReplication.DeserializeBlobGeoReplication(child, options);
+                    geoReplication = options.ShouldReadThroughProxy<BlobGeoReplication>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobGeoReplication>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobGeoReplication.DeserializeBlobGeoReplication(child, options);
                     continue;
                 }
             }

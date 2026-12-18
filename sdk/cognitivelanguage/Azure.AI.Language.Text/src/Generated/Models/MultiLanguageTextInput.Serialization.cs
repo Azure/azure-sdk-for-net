@@ -138,7 +138,8 @@ namespace Azure.AI.Language.Text
                     List<MultiLanguageInput> array = new List<MultiLanguageInput>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MultiLanguageInput.DeserializeMultiLanguageInput(item, options));
+                        MultiLanguageInput multiLanguageInput = options.ShouldReadThroughProxy<MultiLanguageInput>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<MultiLanguageInput>(item.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : MultiLanguageInput.DeserializeMultiLanguageInput(item, options);
+                        array.Add(multiLanguageInput);
                     }
                     multiLanguageInputs = array;
                     continue;

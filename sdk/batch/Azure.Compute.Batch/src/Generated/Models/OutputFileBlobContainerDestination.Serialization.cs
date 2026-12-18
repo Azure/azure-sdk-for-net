@@ -165,7 +165,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    identityReference = BatchNodeIdentityReference.DeserializeBatchNodeIdentityReference(prop.Value, options);
+                    identityReference = options.ShouldReadThroughProxy<BatchNodeIdentityReference>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchNodeIdentityReference>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchNodeIdentityReference.DeserializeBatchNodeIdentityReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("uploadHeaders"u8))
@@ -177,7 +177,8 @@ namespace Azure.Compute.Batch
                     List<OutputFileUploadHeader> array = new List<OutputFileUploadHeader>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OutputFileUploadHeader.DeserializeOutputFileUploadHeader(item, options));
+                        OutputFileUploadHeader outputFileUploadHeader = options.ShouldReadThroughProxy<OutputFileUploadHeader>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<OutputFileUploadHeader>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : OutputFileUploadHeader.DeserializeOutputFileUploadHeader(item, options);
+                        array.Add(outputFileUploadHeader);
                     }
                     uploadHeaders = array;
                     continue;

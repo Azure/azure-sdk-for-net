@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Communication.JobRouter
     public partial class JobRouterAdministrationClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private static readonly string[] AuthorizationScopes = new string[] { "https://communication.azure.com/.default" };
         private readonly string _apiVersion;
 
@@ -49,6 +51,7 @@ namespace Azure.Communication.JobRouter
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -219,7 +222,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
             Response result = GetDistributionPolicy(distributionPolicyId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DistributionPolicy)result, result);
+            return Response.FromValue(DistributionPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an existing distribution policy by Id. </summary>
@@ -233,7 +236,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(distributionPolicyId, nameof(distributionPolicyId));
 
             Response result = await GetDistributionPolicyAsync(distributionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DistributionPolicy)result, result);
+            return Response.FromValue(DistributionPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -250,7 +253,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetDistributionPolicies(int? maxpagesize, RequestContext context)
         {
-            return new GetDistributionPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetDistributionPolicies");
+            return new GetDistributionPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetDistributionPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -267,7 +270,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetDistributionPoliciesAsync(int? maxpagesize, RequestContext context)
         {
-            return new GetDistributionPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetDistributionPolicies");
+            return new GetDistributionPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetDistributionPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves existing distribution policies. </summary>
@@ -276,7 +279,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<DistributionPolicy> GetDistributionPolicies(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDistributionPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetDistributionPolicies");
+            return new GetDistributionPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetDistributionPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves existing distribution policies. </summary>
@@ -285,7 +288,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<DistributionPolicy> GetDistributionPoliciesAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetDistributionPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetDistributionPolicies");
+            return new GetDistributionPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetDistributionPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -531,7 +534,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
             Response result = GetClassificationPolicy(classificationPolicyId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ClassificationPolicy)result, result);
+            return Response.FromValue(ClassificationPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an existing classification policy by Id. </summary>
@@ -545,7 +548,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(classificationPolicyId, nameof(classificationPolicyId));
 
             Response result = await GetClassificationPolicyAsync(classificationPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ClassificationPolicy)result, result);
+            return Response.FromValue(ClassificationPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -562,7 +565,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetClassificationPolicies(int? maxpagesize, RequestContext context)
         {
-            return new GetClassificationPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetClassificationPolicies");
+            return new GetClassificationPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetClassificationPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -579,7 +582,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetClassificationPoliciesAsync(int? maxpagesize, RequestContext context)
         {
-            return new GetClassificationPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetClassificationPolicies");
+            return new GetClassificationPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetClassificationPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves existing classification policies. </summary>
@@ -588,7 +591,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<ClassificationPolicy> GetClassificationPolicies(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetClassificationPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetClassificationPolicies");
+            return new GetClassificationPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetClassificationPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves existing classification policies. </summary>
@@ -597,7 +600,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<ClassificationPolicy> GetClassificationPoliciesAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetClassificationPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetClassificationPolicies");
+            return new GetClassificationPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetClassificationPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -843,7 +846,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
             Response result = GetExceptionPolicy(exceptionPolicyId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ExceptionPolicy)result, result);
+            return Response.FromValue(ExceptionPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an existing exception policy by Id. </summary>
@@ -857,7 +860,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(exceptionPolicyId, nameof(exceptionPolicyId));
 
             Response result = await GetExceptionPolicyAsync(exceptionPolicyId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ExceptionPolicy)result, result);
+            return Response.FromValue(ExceptionPolicy.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -874,7 +877,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetExceptionPolicies(int? maxpagesize, RequestContext context)
         {
-            return new GetExceptionPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetExceptionPolicies");
+            return new GetExceptionPoliciesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetExceptionPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -891,7 +894,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetExceptionPoliciesAsync(int? maxpagesize, RequestContext context)
         {
-            return new GetExceptionPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetExceptionPolicies");
+            return new GetExceptionPoliciesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetExceptionPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves existing exception policies. </summary>
@@ -900,7 +903,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<ExceptionPolicy> GetExceptionPolicies(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetExceptionPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetExceptionPolicies");
+            return new GetExceptionPoliciesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetExceptionPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves existing exception policies. </summary>
@@ -909,7 +912,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<ExceptionPolicy> GetExceptionPoliciesAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetExceptionPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetExceptionPolicies");
+            return new GetExceptionPoliciesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetExceptionPolicies", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1155,7 +1158,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
             Response result = GetQueue(queueId, cancellationToken.ToRequestContext());
-            return Response.FromValue((RouterQueue)result, result);
+            return Response.FromValue(RouterQueue.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves an existing queue by Id. </summary>
@@ -1169,7 +1172,7 @@ namespace Azure.Communication.JobRouter
             Argument.AssertNotNullOrEmpty(queueId, nameof(queueId));
 
             Response result = await GetQueueAsync(queueId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RouterQueue)result, result);
+            return Response.FromValue(RouterQueue.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1186,7 +1189,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual Pageable<BinaryData> GetQueues(int? maxpagesize, RequestContext context)
         {
-            return new GetQueuesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetQueues");
+            return new GetQueuesCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetQueues", _modelReaderWriterOptions);
         }
 
         /// <summary>
@@ -1203,7 +1206,7 @@ namespace Azure.Communication.JobRouter
         /// <returns> The response returned from the service. </returns>
         internal virtual AsyncPageable<BinaryData> GetQueuesAsync(int? maxpagesize, RequestContext context)
         {
-            return new GetQueuesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetQueues");
+            return new GetQueuesAsyncCollectionResult(this, maxpagesize, context, "JobRouterAdministrationClient.GetQueues", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves existing queues. </summary>
@@ -1212,7 +1215,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Pageable<RouterQueue> GetQueues(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetQueuesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetQueues");
+            return new GetQueuesCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetQueues", _modelReaderWriterOptions);
         }
 
         /// <summary> Retrieves existing queues. </summary>
@@ -1221,7 +1224,7 @@ namespace Azure.Communication.JobRouter
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual AsyncPageable<RouterQueue> GetQueuesAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
-            return new GetQueuesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetQueues");
+            return new GetQueuesAsyncCollectionResultOfT(this, maxpagesize, cancellationToken.ToRequestContext(), "JobRouterAdministrationClient.GetQueues", _modelReaderWriterOptions);
         }
 
         /// <summary>

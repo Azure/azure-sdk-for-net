@@ -169,14 +169,15 @@ namespace Azure.AI.Extensions.OpenAI
                     Dictionary<string, ToolConfig> dictionary = new Dictionary<string, ToolConfig>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ToolConfig.DeserializeToolConfig(prop0.Value, options));
+                        ToolConfig toolConfig = options.ShouldReadThroughProxy<ToolConfig>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<ToolConfig>(prop0.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : ToolConfig.DeserializeToolConfig(prop0.Value, options);
+                        dictionary.Add(prop0.Name, toolConfig);
                     }
                     toolConfigs = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("outputs"u8))
                 {
-                    outputDefinition = StructuredOutputDefinition.DeserializeStructuredOutputDefinition(prop.Value, options);
+                    outputDefinition = options.ShouldReadThroughProxy<StructuredOutputDefinition>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<StructuredOutputDefinition>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : StructuredOutputDefinition.DeserializeStructuredOutputDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

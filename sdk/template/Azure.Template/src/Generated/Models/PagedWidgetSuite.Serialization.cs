@@ -68,6 +68,18 @@ namespace Azure.Template
             return DeserializePagedWidgetSuite(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedWidgetSuite"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedWidgetSuite FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedWidgetSuite>(AzureTemplateContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedWidgetSuite>(response.Content, options, AzureTemplateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedWidgetSuite(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedWidgetSuite>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Template
                     List<WidgetSuite> array = new List<WidgetSuite>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WidgetSuite.DeserializeWidgetSuite(item, options));
+                        WidgetSuite widgetSuite = options.ShouldReadThroughProxy<WidgetSuite>(AzureTemplateContext.Default) ? ModelReaderWriter.Read<WidgetSuite>(item.GetUtf8Bytes(), options, AzureTemplateContext.Default) : WidgetSuite.DeserializeWidgetSuite(item, options);
+                        array.Add(widgetSuite);
                     }
                     value = array;
                     continue;

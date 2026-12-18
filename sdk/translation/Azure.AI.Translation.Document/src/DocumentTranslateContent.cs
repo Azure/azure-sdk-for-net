@@ -2,11 +2,12 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using Microsoft.TypeSpec.Generator.Customizations;
 namespace Azure.AI.Translation.Document
 {
-    [CodeGenSuppress("ToMultipartFormContent")]
+    [CodeGenSuppress("ToMultipartFormContent", typeof(ModelReaderWriterOptions))]
     public partial class DocumentTranslateContent
     {
         /// <summary> Document to be translated in the form. </summary>

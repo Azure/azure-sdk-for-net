@@ -71,6 +71,13 @@ namespace Azure.AI.Language.Text.Authoring
             return RequestContent.Create(textAuthoringExportedProject, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TextAuthoringExportedProject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -161,7 +168,7 @@ namespace Azure.AI.Language.Text.Authoring
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    metadata = TextAuthoringCreateProjectDetails.DeserializeTextAuthoringCreateProjectDetails(prop.Value, options);
+                    metadata = options.ShouldReadThroughProxy<TextAuthoringCreateProjectDetails>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringCreateProjectDetails>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringCreateProjectDetails.DeserializeTextAuthoringCreateProjectDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("assets"u8))
@@ -170,7 +177,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         continue;
                     }
-                    assets = TextAuthoringExportedProjectAsset.DeserializeTextAuthoringExportedProjectAsset(prop.Value, options);
+                    assets = options.ShouldReadThroughProxy<TextAuthoringExportedProjectAsset>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringExportedProjectAsset>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringExportedProjectAsset.DeserializeTextAuthoringExportedProjectAsset(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

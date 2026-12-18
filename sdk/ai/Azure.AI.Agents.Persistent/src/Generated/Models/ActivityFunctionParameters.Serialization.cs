@@ -164,7 +164,8 @@ namespace Azure.AI.Agents.Persistent
                     Dictionary<string, FunctionArgument> dictionary = new Dictionary<string, FunctionArgument>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, FunctionArgument.DeserializeFunctionArgument(prop0.Value, options));
+                        FunctionArgument functionArgument = options.ShouldReadThroughProxy<FunctionArgument>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<FunctionArgument>(prop0.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : FunctionArgument.DeserializeFunctionArgument(prop0.Value, options);
+                        dictionary.Add(prop0.Name, functionArgument);
                     }
                     properties = dictionary;
                     continue;

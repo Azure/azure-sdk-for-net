@@ -143,7 +143,8 @@ namespace Azure.AI.Agents.Persistent
                     List<RunStepCodeInterpreterToolCallOutput> array = new List<RunStepCodeInterpreterToolCallOutput>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RunStepCodeInterpreterToolCallOutput.DeserializeRunStepCodeInterpreterToolCallOutput(item, options));
+                        RunStepCodeInterpreterToolCallOutput runStepCodeInterpreterToolCallOutput = options.ShouldReadThroughProxy<RunStepCodeInterpreterToolCallOutput>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<RunStepCodeInterpreterToolCallOutput>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : RunStepCodeInterpreterToolCallOutput.DeserializeRunStepCodeInterpreterToolCallOutput(item, options);
+                        array.Add(runStepCodeInterpreterToolCallOutput);
                     }
                     outputs = array;
                     continue;

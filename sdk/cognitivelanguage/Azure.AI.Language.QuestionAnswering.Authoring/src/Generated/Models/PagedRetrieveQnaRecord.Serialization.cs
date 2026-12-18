@@ -68,6 +68,18 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             return DeserializePagedRetrieveQnaRecord(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedRetrieveQnaRecord"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedRetrieveQnaRecord FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedRetrieveQnaRecord>(AzureAILanguageQuestionAnsweringAuthoringContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedRetrieveQnaRecord>(response.Content, options, AzureAILanguageQuestionAnsweringAuthoringContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedRetrieveQnaRecord(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedRetrieveQnaRecord>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<RetrieveQnaRecord> array = new List<RetrieveQnaRecord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RetrieveQnaRecord.DeserializeRetrieveQnaRecord(item, options));
+                        RetrieveQnaRecord retrieveQnaRecord = options.ShouldReadThroughProxy<RetrieveQnaRecord>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<RetrieveQnaRecord>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : RetrieveQnaRecord.DeserializeRetrieveQnaRecord(item, options);
+                        array.Add(retrieveQnaRecord);
                     }
                     value = array;
                     continue;

@@ -153,7 +153,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("actor"u8))
                 {
-                    actor = EvaluatorDiagnosticActor.DeserializeEvaluatorDiagnosticActor(prop.Value, options);
+                    actor = options.ShouldReadThroughProxy<EvaluatorDiagnosticActor>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorDiagnosticActor>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorDiagnosticActor.DeserializeEvaluatorDiagnosticActor(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("generation_job_id"u8))
@@ -163,7 +163,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("health"u8))
                 {
-                    health = EvaluatorHealthMetrics.DeserializeEvaluatorHealthMetrics(prop.Value, options);
+                    health = options.ShouldReadThroughProxy<EvaluatorHealthMetrics>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorHealthMetrics>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorHealthMetrics.DeserializeEvaluatorHealthMetrics(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

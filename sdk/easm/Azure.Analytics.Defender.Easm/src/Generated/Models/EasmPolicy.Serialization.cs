@@ -72,11 +72,30 @@ namespace Azure.Analytics.Defender.Easm
             return RequestContent.Create(easmPolicy, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="EasmPolicy"/> from. </param>
         public static explicit operator EasmPolicy(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeEasmPolicy(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="EasmPolicy"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static EasmPolicy FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<EasmPolicy>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<EasmPolicy>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeEasmPolicy(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -263,7 +282,7 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("actionParameters"u8))
                 {
-                    actionParameters = ActionParametersContent.DeserializeActionParametersContent(prop.Value, options);
+                    actionParameters = options.ShouldReadThroughProxy<ActionParametersContent>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ActionParametersContent>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ActionParametersContent.DeserializeActionParametersContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -161,7 +161,8 @@ namespace Azure.AI.Projects
                     List<InternalContainerNetworkPolicyDomainSecretParam> array = new List<InternalContainerNetworkPolicyDomainSecretParam>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InternalContainerNetworkPolicyDomainSecretParam.DeserializeInternalContainerNetworkPolicyDomainSecretParam(item, options));
+                        InternalContainerNetworkPolicyDomainSecretParam internalContainerNetworkPolicyDomainSecretParam = options.ShouldReadThroughProxy<InternalContainerNetworkPolicyDomainSecretParam>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<InternalContainerNetworkPolicyDomainSecretParam>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : InternalContainerNetworkPolicyDomainSecretParam.DeserializeInternalContainerNetworkPolicyDomainSecretParam(item, options);
+                        array.Add(internalContainerNetworkPolicyDomainSecretParam);
                     }
                     domainSecrets = array;
                     continue;

@@ -199,7 +199,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
                     List<ServedImage> array = new List<ServedImage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ServedImage.DeserializeServedImage(item, options));
+                        ServedImage servedImage = options.ShouldReadThroughProxy<ServedImage>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<ServedImage>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : ServedImage.DeserializeServedImage(item, options);
+                        array.Add(servedImage);
                     }
                     servedImages = array;
                     continue;

@@ -81,6 +81,15 @@ namespace Azure.AI.Projects.Evaluation
         }
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
 #pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
@@ -216,7 +225,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<EvaluatorGenerationJobSource> array = new List<EvaluatorGenerationJobSource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EvaluatorGenerationJobSource.DeserializeEvaluatorGenerationJobSource(item, options));
+                        EvaluatorGenerationJobSource evaluatorGenerationJobSource = options.ShouldReadThroughProxy<EvaluatorGenerationJobSource>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluatorGenerationJobSource>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluatorGenerationJobSource.DeserializeEvaluatorGenerationJobSource(item, options);
+                        array.Add(evaluatorGenerationJobSource);
                     }
                     sources = array;
                     continue;
@@ -256,7 +266,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    scoring = RubricScoring.DeserializeRubricScoring(prop.Value, options);
+                    scoring = options.ShouldReadThroughProxy<RubricScoring>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<RubricScoring>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : RubricScoring.DeserializeRubricScoring(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("pass_threshold"u8))
@@ -277,7 +287,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<EvaluationsDimension> array = new List<EvaluationsDimension>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EvaluationsDimension.DeserializeEvaluationsDimension(item, options));
+                        EvaluationsDimension evaluationsDimension = options.ShouldReadThroughProxy<EvaluationsDimension>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationsDimension>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationsDimension.DeserializeEvaluationsDimension(item, options);
+                        array.Add(evaluationsDimension);
                     }
                     dimensions = array;
                     continue;

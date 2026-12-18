@@ -88,6 +88,7 @@ namespace Azure.Search.Documents.Indexes
 
             _endpoint = endpoint;
             Pipeline = options.Build(credential);
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version.ToVersionString();
             ClientDiagnostics = new ClientDiagnostics(options);
         }
@@ -113,6 +114,7 @@ namespace Azure.Search.Documents.Indexes
 
             _endpoint = endpoint;
             Pipeline = options.Build(tokenCredential);
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version.ToVersionString();
             ClientDiagnostics = new ClientDiagnostics(options);
         }
@@ -129,6 +131,7 @@ namespace Azure.Search.Documents.Indexes
 
             _endpoint = endpoint;
             Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version.ToVersionString();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }

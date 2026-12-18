@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializePlanetaryComputerOperation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PlanetaryComputerOperation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PlanetaryComputerOperation FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PlanetaryComputerOperation>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<PlanetaryComputerOperation>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePlanetaryComputerOperation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PlanetaryComputerOperation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -222,7 +234,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<PlanetaryComputerOperationStatusHistoryItem> array = new List<PlanetaryComputerOperationStatusHistoryItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PlanetaryComputerOperationStatusHistoryItem.DeserializePlanetaryComputerOperationStatusHistoryItem(item, options));
+                        PlanetaryComputerOperationStatusHistoryItem planetaryComputerOperationStatusHistoryItem = options.ShouldReadThroughProxy<PlanetaryComputerOperationStatusHistoryItem>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<PlanetaryComputerOperationStatusHistoryItem>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : PlanetaryComputerOperationStatusHistoryItem.DeserializePlanetaryComputerOperationStatusHistoryItem(item, options);
+                        array.Add(planetaryComputerOperationStatusHistoryItem);
                     }
                     statusHistory = array;
                     continue;
@@ -272,7 +285,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     {
                         continue;
                     }
-                    error = PlanetaryComputerErrorInfo.DeserializePlanetaryComputerErrorInfo(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<PlanetaryComputerErrorInfo>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<PlanetaryComputerErrorInfo>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : PlanetaryComputerErrorInfo.DeserializePlanetaryComputerErrorInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

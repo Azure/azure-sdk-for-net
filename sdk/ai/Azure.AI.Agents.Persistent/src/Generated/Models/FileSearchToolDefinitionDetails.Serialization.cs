@@ -145,7 +145,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    rankingOptions = FileSearchRankingOptions.DeserializeFileSearchRankingOptions(prop.Value, options);
+                    rankingOptions = options.ShouldReadThroughProxy<FileSearchRankingOptions>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<FileSearchRankingOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : FileSearchRankingOptions.DeserializeFileSearchRankingOptions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

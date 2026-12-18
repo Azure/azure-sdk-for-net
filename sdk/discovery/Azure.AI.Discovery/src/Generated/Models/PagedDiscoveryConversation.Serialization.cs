@@ -68,6 +68,18 @@ namespace Azure.AI.Discovery
             return DeserializePagedDiscoveryConversation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDiscoveryConversation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDiscoveryConversation FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDiscoveryConversation>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDiscoveryConversation>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDiscoveryConversation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDiscoveryConversation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Discovery
                     List<DiscoveryConversation> array = new List<DiscoveryConversation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryConversation.DeserializeDiscoveryConversation(item, options));
+                        DiscoveryConversation discoveryConversation = options.ShouldReadThroughProxy<DiscoveryConversation>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<DiscoveryConversation>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : DiscoveryConversation.DeserializeDiscoveryConversation(item, options);
+                        array.Add(discoveryConversation);
                     }
                     value = array;
                     continue;

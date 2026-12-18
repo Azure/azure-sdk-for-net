@@ -68,6 +68,18 @@ namespace Azure.Analytics.Defender.Easm
             return DeserializePagedAssetResource(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedAssetResource"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedAssetResource FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedAssetResource>(AzureAnalyticsDefenderEasmContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedAssetResource>(response.Content, options, AzureAnalyticsDefenderEasmContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedAssetResource(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedAssetResource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -162,7 +174,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<AssetResource> array = new List<AssetResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AssetResource.DeserializeAssetResource(item, options));
+                        AssetResource assetResource = options.ShouldReadThroughProxy<AssetResource>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<AssetResource>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : AssetResource.DeserializeAssetResource(item, options);
+                        array.Add(assetResource);
                     }
                     value = array;
                     continue;

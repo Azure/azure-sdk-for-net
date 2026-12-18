@@ -176,7 +176,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    threshold = VectorThreshold.DeserializeVectorThreshold(prop.Value, options);
+                    threshold = options.ShouldReadThroughProxy<VectorThreshold>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorThreshold>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorThreshold.DeserializeVectorThreshold(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("filterOverride"u8))
@@ -199,7 +199,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    topicGraph = VectorQueryTopicGraph.DeserializeVectorQueryTopicGraph(prop.Value, options);
+                    topicGraph = options.ShouldReadThroughProxy<VectorQueryTopicGraph>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorQueryTopicGraph>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorQueryTopicGraph.DeserializeVectorQueryTopicGraph(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("kind"u8))

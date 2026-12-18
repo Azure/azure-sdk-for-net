@@ -138,7 +138,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
             {
                 if (prop.NameEquals("startedBy"u8))
                 {
-                    startedBy = AcsCallParticipantProperties.DeserializeAcsCallParticipantProperties(prop.Value, options);
+                    startedBy = options.ShouldReadThroughProxy<AcsCallParticipantProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsCallParticipantProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsCallParticipantProperties.DeserializeAcsCallParticipantProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("serverCallId"u8))
@@ -152,7 +152,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    @group = AcsCallGroupProperties.DeserializeAcsCallGroupProperties(prop.Value, options);
+                    @group = options.ShouldReadThroughProxy<AcsCallGroupProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsCallGroupProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsCallGroupProperties.DeserializeAcsCallGroupProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("room"u8))
@@ -161,7 +161,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    room = AcsCallRoomProperties.DeserializeAcsCallRoomProperties(prop.Value, options);
+                    room = options.ShouldReadThroughProxy<AcsCallRoomProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsCallRoomProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsCallRoomProperties.DeserializeAcsCallRoomProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("isTwoParty"u8))
@@ -193,7 +193,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    endedBy = AcsCallEndedByProperties.DeserializeAcsCallEndedByProperties(prop.Value, options);
+                    endedBy = options.ShouldReadThroughProxy<AcsCallEndedByProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsCallEndedByProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsCallEndedByProperties.DeserializeAcsCallEndedByProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("reason"u8))
@@ -202,7 +202,7 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     {
                         continue;
                     }
-                    reason = AcsCallEndReasonProperties.DeserializeAcsCallEndReasonProperties(prop.Value, options);
+                    reason = options.ShouldReadThroughProxy<AcsCallEndReasonProperties>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsCallEndReasonProperties>(prop.Value.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsCallEndReasonProperties.DeserializeAcsCallEndReasonProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("callDurationInSeconds"u8))

@@ -66,6 +66,19 @@ namespace Azure.AI.Projects
             return DeserializePagedAIProjectConnection(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedAIProjectConnection"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedAIProjectConnection FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<PagedAIProjectConnection>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedAIProjectConnection>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedAIProjectConnection(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedAIProjectConnection>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -149,7 +162,8 @@ namespace Azure.AI.Projects
                     List<AIProjectConnection> array = new List<AIProjectConnection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AIProjectConnection.DeserializeAIProjectConnection(item, options));
+                        AIProjectConnection aiProjectConnection = options.ShouldReadThroughProxy<AIProjectConnection>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AIProjectConnection>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AIProjectConnection.DeserializeAIProjectConnection(item, options);
+                        array.Add(aiProjectConnection);
                     }
                     value = array;
                     continue;

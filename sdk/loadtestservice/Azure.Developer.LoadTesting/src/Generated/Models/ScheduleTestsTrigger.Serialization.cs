@@ -180,7 +180,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    stateDetails = StateDetails.DeserializeStateDetails(prop.Value, options);
+                    stateDetails = options.ShouldReadThroughProxy<StateDetails>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<StateDetails>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : StateDetails.DeserializeStateDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdDateTime"u8))
@@ -243,7 +243,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    recurrenceStatus = RecurrenceStatus.DeserializeRecurrenceStatus(prop.Value, options);
+                    recurrenceStatus = options.ShouldReadThroughProxy<RecurrenceStatus>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<RecurrenceStatus>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : RecurrenceStatus.DeserializeRecurrenceStatus(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("recurrence"u8))
@@ -252,7 +252,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    recurrence = LoadTestingRecurrence.DeserializeLoadTestingRecurrence(prop.Value, options);
+                    recurrence = options.ShouldReadThroughProxy<LoadTestingRecurrence>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<LoadTestingRecurrence>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTestingRecurrence.DeserializeLoadTestingRecurrence(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

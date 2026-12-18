@@ -63,6 +63,18 @@ namespace Azure.Compute.Batch
             return DeserializeBatchJobListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchJobListResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BatchJobListResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BatchJobListResult>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<BatchJobListResult>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeBatchJobListResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<BatchJobListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -152,7 +164,8 @@ namespace Azure.Compute.Batch
                     List<BatchJob> array = new List<BatchJob>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BatchJob.DeserializeBatchJob(item, options));
+                        BatchJob batchJob = options.ShouldReadThroughProxy<BatchJob>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<BatchJob>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : BatchJob.DeserializeBatchJob(item, options);
+                        array.Add(batchJob);
                     }
                     value = array;
                     continue;

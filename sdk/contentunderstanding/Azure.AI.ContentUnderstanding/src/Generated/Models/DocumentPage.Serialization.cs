@@ -231,7 +231,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<ContentSpan> array = new List<ContentSpan>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContentSpan.DeserializeContentSpan(item, options));
+                        ContentSpan contentSpan = options.ShouldReadThroughProxy<ContentSpan>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentSpan>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentSpan.DeserializeContentSpan(item, options);
+                        array.Add(contentSpan);
                     }
                     spans = array;
                     continue;
@@ -254,7 +255,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentWord> array = new List<DocumentWord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentWord.DeserializeDocumentWord(item, options));
+                        DocumentWord documentWord = options.ShouldReadThroughProxy<DocumentWord>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentWord>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentWord.DeserializeDocumentWord(item, options);
+                        array.Add(documentWord);
                     }
                     words = array;
                     continue;
@@ -268,7 +270,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentLine> array = new List<DocumentLine>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentLine.DeserializeDocumentLine(item, options));
+                        DocumentLine documentLine = options.ShouldReadThroughProxy<DocumentLine>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentLine>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentLine.DeserializeDocumentLine(item, options);
+                        array.Add(documentLine);
                     }
                     lines = array;
                     continue;
@@ -282,7 +285,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentBarcode> array = new List<DocumentBarcode>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentBarcode.DeserializeDocumentBarcode(item, options));
+                        DocumentBarcode documentBarcode = options.ShouldReadThroughProxy<DocumentBarcode>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentBarcode>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentBarcode.DeserializeDocumentBarcode(item, options);
+                        array.Add(documentBarcode);
                     }
                     barcodes = array;
                     continue;
@@ -296,7 +300,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentFormula> array = new List<DocumentFormula>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentFormula.DeserializeDocumentFormula(item, options));
+                        DocumentFormula documentFormula = options.ShouldReadThroughProxy<DocumentFormula>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentFormula>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentFormula.DeserializeDocumentFormula(item, options);
+                        array.Add(documentFormula);
                     }
                     formulas = array;
                     continue;

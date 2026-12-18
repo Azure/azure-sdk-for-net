@@ -68,6 +68,18 @@ namespace Azure.Communication.Messages
             return DeserializePagedMessageTemplateItem(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedMessageTemplateItem"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedMessageTemplateItem FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedMessageTemplateItem>(AzureCommunicationMessagesContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedMessageTemplateItem>(response.Content, options, AzureCommunicationMessagesContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedMessageTemplateItem(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedMessageTemplateItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Communication.Messages
                     List<MessageTemplateItem> array = new List<MessageTemplateItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MessageTemplateItem.DeserializeMessageTemplateItem(item, options));
+                        MessageTemplateItem messageTemplateItem = options.ShouldReadThroughProxy<MessageTemplateItem>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<MessageTemplateItem>(item.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : MessageTemplateItem.DeserializeMessageTemplateItem(item, options);
+                        array.Add(messageTemplateItem);
                     }
                     value = array;
                     continue;

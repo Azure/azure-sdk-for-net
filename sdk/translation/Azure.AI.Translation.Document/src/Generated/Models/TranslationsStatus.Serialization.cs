@@ -68,6 +68,18 @@ namespace Azure.AI.Translation.Document
             return DeserializeTranslationsStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="TranslationsStatus"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TranslationsStatus FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<TranslationsStatus>(AzureAITranslationDocumentContext.Default))
+            {
+                return ModelReaderWriter.Read<TranslationsStatus>(response.Content, options, AzureAITranslationDocumentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTranslationsStatus(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TranslationsStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.AI.Translation.Document
                     List<TranslationStatusResult> array = new List<TranslationStatusResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranslationStatusResult.DeserializeTranslationStatusResult(item, options));
+                        TranslationStatusResult translationStatusResult = options.ShouldReadThroughProxy<TranslationStatusResult>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<TranslationStatusResult>(item.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : TranslationStatusResult.DeserializeTranslationStatusResult(item, options);
+                        array.Add(translationStatusResult);
                     }
                     value = array;
                     continue;

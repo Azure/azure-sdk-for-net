@@ -168,7 +168,8 @@ namespace Azure.Analytics.Defender.Easm
                     List<ReportBillableAssetBreakdown> array = new List<ReportBillableAssetBreakdown>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReportBillableAssetBreakdown.DeserializeReportBillableAssetBreakdown(item, options));
+                        ReportBillableAssetBreakdown reportBillableAssetBreakdown = options.ShouldReadThroughProxy<ReportBillableAssetBreakdown>(AzureAnalyticsDefenderEasmContext.Default) ? ModelReaderWriter.Read<ReportBillableAssetBreakdown>(item.GetUtf8Bytes(), options, AzureAnalyticsDefenderEasmContext.Default) : ReportBillableAssetBreakdown.DeserializeReportBillableAssetBreakdown(item, options);
+                        array.Add(reportBillableAssetBreakdown);
                     }
                     assetBreakdown = array;
                     continue;

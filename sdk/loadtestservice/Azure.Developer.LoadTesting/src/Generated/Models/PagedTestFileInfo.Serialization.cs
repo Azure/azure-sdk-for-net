@@ -68,6 +68,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializePagedTestFileInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedTestFileInfo"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedTestFileInfo FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedTestFileInfo>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedTestFileInfo>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedTestFileInfo(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedTestFileInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Developer.LoadTesting
                     List<TestFileInfo> array = new List<TestFileInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TestFileInfo.DeserializeTestFileInfo(item, options));
+                        TestFileInfo testFileInfo = options.ShouldReadThroughProxy<TestFileInfo>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<TestFileInfo>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : TestFileInfo.DeserializeTestFileInfo(item, options);
+                        array.Add(testFileInfo);
                     }
                     value = array;
                     continue;

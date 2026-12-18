@@ -136,7 +136,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 if (prop.NameEquals("action"u8))
                 {
-                    action = ComputerUseAction.DeserializeComputerUseAction(prop.Value, options);
+                    action = options.ShouldReadThroughProxy<ComputerUseAction>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<ComputerUseAction>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : ComputerUseAction.DeserializeComputerUseAction(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("pending_safety_checks"u8))
@@ -144,7 +144,8 @@ namespace Azure.AI.Agents.Persistent
                     List<SafetyCheck> array = new List<SafetyCheck>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SafetyCheck.DeserializeSafetyCheck(item, options));
+                        SafetyCheck safetyCheck = options.ShouldReadThroughProxy<SafetyCheck>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<SafetyCheck>(item.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : SafetyCheck.DeserializeSafetyCheck(item, options);
+                        array.Add(safetyCheck);
                     }
                     pendingSafetyChecks = array;
                     continue;

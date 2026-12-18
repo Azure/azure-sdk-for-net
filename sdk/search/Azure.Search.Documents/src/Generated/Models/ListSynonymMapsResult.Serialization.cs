@@ -63,6 +63,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListSynonymMapsResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListSynonymMapsResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListSynonymMapsResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListSynonymMapsResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListSynonymMapsResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListSynonymMapsResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListSynonymMapsResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +160,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SynonymMap> array = new List<SynonymMap>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SynonymMap.DeserializeSynonymMap(item, options));
+                        SynonymMap synonymMap = options.ShouldReadThroughProxy<SynonymMap>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SynonymMap>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SynonymMap.DeserializeSynonymMap(item, options);
+                        array.Add(synonymMap);
                     }
                     value = array;
                     continue;

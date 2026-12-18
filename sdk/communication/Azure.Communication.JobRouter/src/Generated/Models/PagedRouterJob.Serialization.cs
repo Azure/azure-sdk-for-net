@@ -68,6 +68,18 @@ namespace Azure.Communication.JobRouter
             return DeserializePagedRouterJob(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedRouterJob"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedRouterJob FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedRouterJob>(AzureCommunicationJobRouterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedRouterJob>(response.Content, options, AzureCommunicationJobRouterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedRouterJob(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedRouterJob>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Communication.JobRouter
                     List<RouterJob> array = new List<RouterJob>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RouterJob.DeserializeRouterJob(item, options));
+                        RouterJob routerJob = options.ShouldReadThroughProxy<RouterJob>(AzureCommunicationJobRouterContext.Default) ? ModelReaderWriter.Read<RouterJob>(item.GetUtf8Bytes(), options, AzureCommunicationJobRouterContext.Default) : RouterJob.DeserializeRouterJob(item, options);
+                        array.Add(routerJob);
                     }
                     value = array;
                     continue;

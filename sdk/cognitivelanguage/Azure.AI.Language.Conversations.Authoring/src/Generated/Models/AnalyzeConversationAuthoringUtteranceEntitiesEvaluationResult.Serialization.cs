@@ -144,7 +144,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<UtteranceEntityEvaluationResult> array = new List<UtteranceEntityEvaluationResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UtteranceEntityEvaluationResult.DeserializeUtteranceEntityEvaluationResult(item, options));
+                        UtteranceEntityEvaluationResult utteranceEntityEvaluationResult = options.ShouldReadThroughProxy<UtteranceEntityEvaluationResult>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<UtteranceEntityEvaluationResult>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : UtteranceEntityEvaluationResult.DeserializeUtteranceEntityEvaluationResult(item, options);
+                        array.Add(utteranceEntityEvaluationResult);
                     }
                     expectedEntities = array;
                     continue;
@@ -154,7 +155,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<UtteranceEntityEvaluationResult> array = new List<UtteranceEntityEvaluationResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UtteranceEntityEvaluationResult.DeserializeUtteranceEntityEvaluationResult(item, options));
+                        UtteranceEntityEvaluationResult utteranceEntityEvaluationResult = options.ShouldReadThroughProxy<UtteranceEntityEvaluationResult>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<UtteranceEntityEvaluationResult>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : UtteranceEntityEvaluationResult.DeserializeUtteranceEntityEvaluationResult(item, options);
+                        array.Add(utteranceEntityEvaluationResult);
                     }
                     predictedEntities = array;
                     continue;

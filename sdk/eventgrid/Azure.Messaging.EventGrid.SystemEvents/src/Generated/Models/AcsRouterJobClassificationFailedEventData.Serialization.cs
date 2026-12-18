@@ -193,7 +193,8 @@ namespace Azure.Messaging.EventGrid.SystemEvents
                     List<AcsRouterCommunicationError> array = new List<AcsRouterCommunicationError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AcsRouterCommunicationError.DeserializeAcsRouterCommunicationError(item, options));
+                        AcsRouterCommunicationError acsRouterCommunicationError = options.ShouldReadThroughProxy<AcsRouterCommunicationError>(AzureMessagingEventGridSystemEventsContext.Default) ? ModelReaderWriter.Read<AcsRouterCommunicationError>(item.GetUtf8Bytes(), options, AzureMessagingEventGridSystemEventsContext.Default) : AcsRouterCommunicationError.DeserializeAcsRouterCommunicationError(item, options);
+                        array.Add(acsRouterCommunicationError);
                     }
                     errorsInternal = array;
                     continue;

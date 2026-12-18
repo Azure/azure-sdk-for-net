@@ -406,7 +406,8 @@ namespace Azure.AI.Projects.Agents
                     List<MCPToolboxRequestHeaderBinding> array = new List<MCPToolboxRequestHeaderBinding>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MCPToolboxRequestHeaderBinding.DeserializeMCPToolboxRequestHeaderBinding(item, options));
+                        MCPToolboxRequestHeaderBinding mcpToolboxRequestHeaderBinding = options.ShouldReadThroughProxy<MCPToolboxRequestHeaderBinding>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<MCPToolboxRequestHeaderBinding>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : MCPToolboxRequestHeaderBinding.DeserializeMCPToolboxRequestHeaderBinding(item, options);
+                        array.Add(mcpToolboxRequestHeaderBinding);
                     }
                     requestHeaderBindings = array;
                     continue;

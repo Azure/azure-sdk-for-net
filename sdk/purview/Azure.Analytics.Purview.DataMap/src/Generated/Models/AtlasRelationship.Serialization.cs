@@ -67,11 +67,30 @@ namespace Azure.Analytics.Purview.DataMap
             return RequestContent.Create(atlasRelationship, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasRelationship"/> from. </param>
         public static explicit operator AtlasRelationship(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeAtlasRelationship(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasRelationship"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AtlasRelationship FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AtlasRelationship>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AtlasRelationship>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAtlasRelationship(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -296,7 +315,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    end1 = AtlasObjectId.DeserializeAtlasObjectId(prop.Value, options);
+                    end1 = options.ShouldReadThroughProxy<AtlasObjectId>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasObjectId>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasObjectId.DeserializeAtlasObjectId(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("end2"u8))
@@ -305,7 +324,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    end2 = AtlasObjectId.DeserializeAtlasObjectId(prop.Value, options);
+                    end2 = options.ShouldReadThroughProxy<AtlasObjectId>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasObjectId>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasObjectId.DeserializeAtlasObjectId(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("guid"u8))

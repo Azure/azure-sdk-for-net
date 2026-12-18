@@ -126,7 +126,7 @@ namespace Azure.Storage.Blobs.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Format")
                 {
-                    format = QueryFormat.DeserializeQueryFormat(child, options);
+                    format = options.ShouldReadThroughProxy<QueryFormat>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<QueryFormat>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : QueryFormat.DeserializeQueryFormat(child, options);
                     continue;
                 }
             }

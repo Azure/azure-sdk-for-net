@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeAgentsPagedResultSkillVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultSkillVersion"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentsPagedResultSkillVersion FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentsPagedResultSkillVersion>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentsPagedResultSkillVersion>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentsPagedResultSkillVersion(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentsPagedResultSkillVersion>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +170,8 @@ namespace Azure.AI.Projects.Agents
                     List<SkillVersion> array = new List<SkillVersion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SkillVersion.DeserializeSkillVersion(item, options));
+                        SkillVersion skillVersion = options.ShouldReadThroughProxy<SkillVersion>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<SkillVersion>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : SkillVersion.DeserializeSkillVersion(item, options);
+                        array.Add(skillVersion);
                     }
                     data = array;
                     continue;

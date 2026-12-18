@@ -136,7 +136,8 @@ namespace Azure.Compute.Batch
                     List<InboundEndpoint> array = new List<InboundEndpoint>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InboundEndpoint.DeserializeInboundEndpoint(item, options));
+                        InboundEndpoint inboundEndpoint = options.ShouldReadThroughProxy<InboundEndpoint>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<InboundEndpoint>(item.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : InboundEndpoint.DeserializeInboundEndpoint(item, options);
+                        array.Add(inboundEndpoint);
                     }
                     inboundEndpoints = array;
                     continue;

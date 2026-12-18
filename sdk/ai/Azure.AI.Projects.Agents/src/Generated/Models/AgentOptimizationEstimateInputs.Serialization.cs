@@ -68,6 +68,13 @@ namespace Azure.AI.Projects.Agents
             return BinaryContent.Create(agentOptimizationEstimateInputs, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentOptimizationEstimateInputs>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -149,17 +156,17 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    targetConfiguration = AgentOptimizationTargetConfiguration.DeserializeAgentOptimizationTargetConfiguration(prop.Value, options);
+                    targetConfiguration = options.ShouldReadThroughProxy<AgentOptimizationTargetConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationTargetConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationTargetConfiguration.DeserializeAgentOptimizationTargetConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("optimization_model_configuration"u8))
                 {
-                    optimizationModelConfiguration = AgentOptimizationModelConfiguration.DeserializeAgentOptimizationModelConfiguration(prop.Value, options);
+                    optimizationModelConfiguration = options.ShouldReadThroughProxy<AgentOptimizationModelConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationModelConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationModelConfiguration.DeserializeAgentOptimizationModelConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("optimization_configuration"u8))
                 {
-                    optimizationConfiguration = AgentOptimizationConfiguration.DeserializeAgentOptimizationConfiguration(prop.Value, options);
+                    optimizationConfiguration = options.ShouldReadThroughProxy<AgentOptimizationConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationConfiguration.DeserializeAgentOptimizationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

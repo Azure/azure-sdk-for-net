@@ -278,7 +278,8 @@ namespace Azure.AI.ContentUnderstanding
                     Dictionary<string, ContentField> dictionary = new Dictionary<string, ContentField>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ContentField.DeserializeContentField(prop0.Value, options));
+                        ContentField contentField = options.ShouldReadThroughProxy<ContentField>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<ContentField>(prop0.Value.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : ContentField.DeserializeContentField(prop0.Value, options);
+                        dictionary.Add(prop0.Name, contentField);
                     }
                     fields = dictionary;
                     continue;
@@ -332,7 +333,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentPage> array = new List<DocumentPage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentPage.DeserializeDocumentPage(item, options));
+                        DocumentPage documentPage = options.ShouldReadThroughProxy<DocumentPage>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentPage>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentPage.DeserializeDocumentPage(item, options);
+                        array.Add(documentPage);
                     }
                     pages = array;
                     continue;
@@ -346,7 +348,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentParagraph> array = new List<DocumentParagraph>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentParagraph.DeserializeDocumentParagraph(item, options));
+                        DocumentParagraph documentParagraph = options.ShouldReadThroughProxy<DocumentParagraph>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentParagraph>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentParagraph.DeserializeDocumentParagraph(item, options);
+                        array.Add(documentParagraph);
                     }
                     paragraphs = array;
                     continue;
@@ -360,7 +363,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentSection> array = new List<DocumentSection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSection.DeserializeDocumentSection(item, options));
+                        DocumentSection documentSection = options.ShouldReadThroughProxy<DocumentSection>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentSection>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentSection.DeserializeDocumentSection(item, options);
+                        array.Add(documentSection);
                     }
                     sections = array;
                     continue;
@@ -374,7 +378,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentTable> array = new List<DocumentTable>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentTable.DeserializeDocumentTable(item, options));
+                        DocumentTable documentTable = options.ShouldReadThroughProxy<DocumentTable>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentTable>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentTable.DeserializeDocumentTable(item, options);
+                        array.Add(documentTable);
                     }
                     tables = array;
                     continue;
@@ -388,7 +393,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentFigure> array = new List<DocumentFigure>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentFigure.DeserializeDocumentFigure(item, options));
+                        DocumentFigure documentFigure = options.ShouldReadThroughProxy<DocumentFigure>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentFigure>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentFigure.DeserializeDocumentFigure(item, options);
+                        array.Add(documentFigure);
                     }
                     figures = array;
                     continue;
@@ -402,7 +408,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentAnnotation> array = new List<DocumentAnnotation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentAnnotation.DeserializeDocumentAnnotation(item, options));
+                        DocumentAnnotation documentAnnotation = options.ShouldReadThroughProxy<DocumentAnnotation>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentAnnotation>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentAnnotation.DeserializeDocumentAnnotation(item, options);
+                        array.Add(documentAnnotation);
                     }
                     annotations = array;
                     continue;
@@ -416,7 +423,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentSignature> array = new List<DocumentSignature>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSignature.DeserializeDocumentSignature(item, options));
+                        DocumentSignature documentSignature = options.ShouldReadThroughProxy<DocumentSignature>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentSignature>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentSignature.DeserializeDocumentSignature(item, options);
+                        array.Add(documentSignature);
                     }
                     signatures = array;
                     continue;
@@ -430,7 +438,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentHyperlink> array = new List<DocumentHyperlink>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentHyperlink.DeserializeDocumentHyperlink(item, options));
+                        DocumentHyperlink documentHyperlink = options.ShouldReadThroughProxy<DocumentHyperlink>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentHyperlink>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentHyperlink.DeserializeDocumentHyperlink(item, options);
+                        array.Add(documentHyperlink);
                     }
                     hyperlinks = array;
                     continue;
@@ -444,7 +453,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentContentSegment> array = new List<DocumentContentSegment>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentContentSegment.DeserializeDocumentContentSegment(item, options));
+                        DocumentContentSegment documentContentSegment = options.ShouldReadThroughProxy<DocumentContentSegment>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentContentSegment>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentContentSegment.DeserializeDocumentContentSegment(item, options);
+                        array.Add(documentContentSegment);
                     }
                     segments = array;
                     continue;
@@ -458,7 +468,8 @@ namespace Azure.AI.ContentUnderstanding
                     List<DocumentChunk> array = new List<DocumentChunk>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentChunk.DeserializeDocumentChunk(item, options));
+                        DocumentChunk documentChunk = options.ShouldReadThroughProxy<DocumentChunk>(AzureAIContentUnderstandingContext.Default) ? ModelReaderWriter.Read<DocumentChunk>(item.GetUtf8Bytes(), options, AzureAIContentUnderstandingContext.Default) : DocumentChunk.DeserializeDocumentChunk(item, options);
+                        array.Add(documentChunk);
                     }
                     chunks = array;
                     continue;

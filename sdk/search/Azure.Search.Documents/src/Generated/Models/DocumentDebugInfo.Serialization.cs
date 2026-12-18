@@ -159,7 +159,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    semantic = SemanticDebugInfo.DeserializeSemanticDebugInfo(prop.Value, options);
+                    semantic = options.ShouldReadThroughProxy<SemanticDebugInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SemanticDebugInfo>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SemanticDebugInfo.DeserializeSemanticDebugInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vectors"u8))
@@ -168,7 +168,7 @@ namespace Azure.Search.Documents.Models
                     {
                         continue;
                     }
-                    vectors = VectorsDebugInfo.DeserializeVectorsDebugInfo(prop.Value, options);
+                    vectors = options.ShouldReadThroughProxy<VectorsDebugInfo>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<VectorsDebugInfo>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : VectorsDebugInfo.DeserializeVectorsDebugInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("innerHits"u8))
@@ -189,7 +189,8 @@ namespace Azure.Search.Documents.Models
                             List<QueryResultDocumentInnerHit> array = new List<QueryResultDocumentInnerHit>();
                             foreach (var item in prop0.Value.EnumerateArray())
                             {
-                                array.Add(QueryResultDocumentInnerHit.DeserializeQueryResultDocumentInnerHit(item, options));
+                                QueryResultDocumentInnerHit queryResultDocumentInnerHit = options.ShouldReadThroughProxy<QueryResultDocumentInnerHit>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<QueryResultDocumentInnerHit>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : QueryResultDocumentInnerHit.DeserializeQueryResultDocumentInnerHit(item, options);
+                                array.Add(queryResultDocumentInnerHit);
                             }
                             dictionary.Add(prop0.Name, array);
                         }

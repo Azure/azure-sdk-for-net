@@ -68,12 +68,32 @@ namespace Azure.AI.Projects.Agents
             return BinaryContent.Create(agentOptimizationJob, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentOptimizationJob"/> from. </param>
         public static explicit operator AgentOptimizationJob(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeAgentOptimizationJob(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentOptimizationJob"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentOptimizationJob FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentOptimizationJob>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentOptimizationJob>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentOptimizationJob(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -226,7 +246,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    result = AgentOptimizationJobResult.DeserializeAgentOptimizationJobResult(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<AgentOptimizationJobResult>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationJobResult>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationJobResult.DeserializeAgentOptimizationJobResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -240,7 +260,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    error = FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<FoundryOpenAIError>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<FoundryOpenAIError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("display_name"u8))
@@ -254,17 +274,17 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    targetConfiguration = AgentOptimizationTargetConfiguration.DeserializeAgentOptimizationTargetConfiguration(prop.Value, options);
+                    targetConfiguration = options.ShouldReadThroughProxy<AgentOptimizationTargetConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationTargetConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationTargetConfiguration.DeserializeAgentOptimizationTargetConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("optimization_model_configuration"u8))
                 {
-                    optimizationModelConfiguration = AgentOptimizationModelConfiguration.DeserializeAgentOptimizationModelConfiguration(prop.Value, options);
+                    optimizationModelConfiguration = options.ShouldReadThroughProxy<AgentOptimizationModelConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationModelConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationModelConfiguration.DeserializeAgentOptimizationModelConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("optimization_configuration"u8))
                 {
-                    optimizationConfiguration = AgentOptimizationConfigurationBase.DeserializeAgentOptimizationConfigurationBase(prop.Value, options);
+                    optimizationConfiguration = options.ShouldReadThroughProxy<AgentOptimizationConfigurationBase>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationConfigurationBase>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationConfigurationBase.DeserializeAgentOptimizationConfigurationBase(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("run_duration_ms"u8))

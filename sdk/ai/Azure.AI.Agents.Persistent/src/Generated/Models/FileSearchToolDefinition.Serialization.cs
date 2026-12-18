@@ -122,7 +122,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    fileSearch = FileSearchToolDefinitionDetails.DeserializeFileSearchToolDefinitionDetails(prop.Value, options);
+                    fileSearch = options.ShouldReadThroughProxy<FileSearchToolDefinitionDetails>(AzureAIAgentsPersistentContext.Default) ? ModelReaderWriter.Read<FileSearchToolDefinitionDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentsPersistentContext.Default) : FileSearchToolDefinitionDetails.DeserializeFileSearchToolDefinitionDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

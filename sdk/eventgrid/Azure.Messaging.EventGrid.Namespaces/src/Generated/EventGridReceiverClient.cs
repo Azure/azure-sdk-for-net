@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
     public partial class EventGridReceiverClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Authorization";
         private const string AuthorizationApiKeyPrefix = "SharedAccessKey";
         private static readonly string[] AuthorizationScopes = new string[] { "https://eventgrid.azure.net/.default" };
@@ -108,7 +110,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual Response<ReceiveResult> Receive(string topicName, string eventSubscriptionName, int? maxEvents = default, TimeSpan? maxWaitTime = default, CancellationToken cancellationToken = default)
         {
             Response result = Receive(topicName, eventSubscriptionName, maxEvents, maxWaitTime, cancellationToken.ToRequestContext());
-            return Response.FromValue((ReceiveResult)result, result);
+            return Response.FromValue(ReceiveResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Receive a batch of Cloud Events from a subscription. </summary>
@@ -121,7 +123,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual async Task<Response<ReceiveResult>> ReceiveAsync(string topicName, string eventSubscriptionName, int? maxEvents = default, TimeSpan? maxWaitTime = default, CancellationToken cancellationToken = default)
         {
             Response result = await ReceiveAsync(topicName, eventSubscriptionName, maxEvents, maxWaitTime, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReceiveResult)result, result);
+            return Response.FromValue(ReceiveResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -193,8 +195,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual Response<AcknowledgeResult> Acknowledge(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
             AcknowledgeContent spreadModel = new AcknowledgeContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = Acknowledge(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((AcknowledgeResult)result, result);
+            Response result = Acknowledge(topicName, eventSubscriptionName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(AcknowledgeResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Acknowledge a batch of Cloud Events. The response will include the set of successfully acknowledged lock tokens, along with other failed lock tokens with their corresponding error information. Successfully acknowledged events will no longer be available to be received by any consumer. </summary>
@@ -206,8 +208,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual async Task<Response<AcknowledgeResult>> AcknowledgeAsync(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
             AcknowledgeContent spreadModel = new AcknowledgeContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = await AcknowledgeAsync(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AcknowledgeResult)result, result);
+            Response result = await AcknowledgeAsync(topicName, eventSubscriptionName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(AcknowledgeResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -282,8 +284,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual Response<ReleaseResult> Release(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, ReleaseDelay? releaseDelayInSeconds = default, CancellationToken cancellationToken = default)
         {
             ReleaseContent spreadModel = new ReleaseContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = Release(topicName, eventSubscriptionName, spreadModel, releaseDelayInSeconds?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((ReleaseResult)result, result);
+            Response result = Release(topicName, eventSubscriptionName, spreadModel.ToRequestContent(_modelReaderWriterOptions), releaseDelayInSeconds?.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(ReleaseResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Release a batch of Cloud Events. The response will include the set of successfully released lock tokens, along with other failed lock tokens with their corresponding error information. Successfully released events can be received by consumers. </summary>
@@ -296,8 +298,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual async Task<Response<ReleaseResult>> ReleaseAsync(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, ReleaseDelay? releaseDelayInSeconds = default, CancellationToken cancellationToken = default)
         {
             ReleaseContent spreadModel = new ReleaseContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = await ReleaseAsync(topicName, eventSubscriptionName, spreadModel, releaseDelayInSeconds?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReleaseResult)result, result);
+            Response result = await ReleaseAsync(topicName, eventSubscriptionName, spreadModel.ToRequestContent(_modelReaderWriterOptions), releaseDelayInSeconds?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ReleaseResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -369,8 +371,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual Response<RejectResult> Reject(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
             RejectContent spreadModel = new RejectContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = Reject(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((RejectResult)result, result);
+            Response result = Reject(topicName, eventSubscriptionName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(RejectResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Reject a batch of Cloud Events. The response will include the set of successfully rejected lock tokens, along with other failed lock tokens with their corresponding error information. Successfully rejected events will be dead-lettered and can no longer be received by a consumer. </summary>
@@ -382,8 +384,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual async Task<Response<RejectResult>> RejectAsync(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
             RejectContent spreadModel = new RejectContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = await RejectAsync(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RejectResult)result, result);
+            Response result = await RejectAsync(topicName, eventSubscriptionName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(RejectResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -455,8 +457,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual Response<RenewLocksResult> RenewLocks(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
             RenewLocksContent spreadModel = new RenewLocksContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = RenewLocks(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((RenewLocksResult)result, result);
+            Response result = RenewLocks(topicName, eventSubscriptionName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(RenewLocksResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Renew locks for a batch of Cloud Events. The response will include the set of successfully renewed lock tokens, along with other failed lock tokens with their corresponding error information. Successfully renewed locks will ensure that the associated event is only available to the consumer that holds the renewed lock. </summary>
@@ -468,8 +470,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual async Task<Response<RenewLocksResult>> RenewLocksAsync(string topicName, string eventSubscriptionName, IEnumerable<string> lockTokens, CancellationToken cancellationToken = default)
         {
             RenewLocksContent spreadModel = new RenewLocksContent(lockTokens?.ToList() as IList<string> ?? new ChangeTrackingList<string>(), default);
-            Response result = await RenewLocksAsync(topicName, eventSubscriptionName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RenewLocksResult)result, result);
+            Response result = await RenewLocksAsync(topicName, eventSubscriptionName, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(RenewLocksResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

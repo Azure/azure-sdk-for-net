@@ -262,7 +262,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexerError> array = new List<SearchIndexerError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexerError.DeserializeSearchIndexerError(item, options));
+                        SearchIndexerError searchIndexerError = options.ShouldReadThroughProxy<SearchIndexerError>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerError>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerError.DeserializeSearchIndexerError(item, options);
+                        array.Add(searchIndexerError);
                     }
                     errors = array;
                     continue;
@@ -272,7 +273,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<SearchIndexerWarning> array = new List<SearchIndexerWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchIndexerWarning.DeserializeSearchIndexerWarning(item, options));
+                        SearchIndexerWarning searchIndexerWarning = options.ShouldReadThroughProxy<SearchIndexerWarning>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<SearchIndexerWarning>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : SearchIndexerWarning.DeserializeSearchIndexerWarning(item, options);
+                        array.Add(searchIndexerWarning);
                     }
                     warnings = array;
                     continue;

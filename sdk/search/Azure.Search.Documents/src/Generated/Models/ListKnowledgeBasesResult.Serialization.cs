@@ -69,6 +69,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListKnowledgeBasesResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListKnowledgeBasesResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListKnowledgeBasesResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListKnowledgeBasesResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListKnowledgeBasesResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListKnowledgeBasesResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListKnowledgeBasesResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeBase> array = new List<KnowledgeBase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeBase.DeserializeKnowledgeBase(item, options));
+                        KnowledgeBase knowledgeBase = options.ShouldReadThroughProxy<KnowledgeBase>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeBase>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeBase.DeserializeKnowledgeBase(item, options);
+                        array.Add(knowledgeBase);
                     }
                     value = array;
                     continue;

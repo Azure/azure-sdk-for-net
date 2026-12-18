@@ -141,7 +141,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<OrchestrationExportedIntent> array = new List<OrchestrationExportedIntent>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OrchestrationExportedIntent.DeserializeOrchestrationExportedIntent(item, options));
+                        OrchestrationExportedIntent orchestrationExportedIntent = options.ShouldReadThroughProxy<OrchestrationExportedIntent>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<OrchestrationExportedIntent>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : OrchestrationExportedIntent.DeserializeOrchestrationExportedIntent(item, options);
+                        array.Add(orchestrationExportedIntent);
                     }
                     intents = array;
                     continue;
@@ -155,7 +156,8 @@ namespace Azure.AI.Language.Conversations.Authoring
                     List<OrchestrationExportedUtterance> array = new List<OrchestrationExportedUtterance>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OrchestrationExportedUtterance.DeserializeOrchestrationExportedUtterance(item, options));
+                        OrchestrationExportedUtterance orchestrationExportedUtterance = options.ShouldReadThroughProxy<OrchestrationExportedUtterance>(AzureAILanguageConversationsAuthoringContext.Default) ? ModelReaderWriter.Read<OrchestrationExportedUtterance>(item.GetUtf8Bytes(), options, AzureAILanguageConversationsAuthoringContext.Default) : OrchestrationExportedUtterance.DeserializeOrchestrationExportedUtterance(item, options);
+                        array.Add(orchestrationExportedUtterance);
                     }
                     utterances = array;
                     continue;

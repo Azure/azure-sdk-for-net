@@ -133,7 +133,7 @@ namespace Azure.AI.VoiceLive
                     {
                         continue;
                     }
-                    response = ResponseCreateParams.DeserializeResponseCreateParams(prop.Value, options);
+                    response = options.ShouldReadThroughProxy<ResponseCreateParams>(AzureAIVoiceLiveContext.Default) ? ModelReaderWriter.Read<ResponseCreateParams>(prop.Value.GetUtf8Bytes(), options, AzureAIVoiceLiveContext.Default) : ResponseCreateParams.DeserializeResponseCreateParams(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("additional_instructions"u8))

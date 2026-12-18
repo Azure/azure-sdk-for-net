@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.AI.Agents.Persistent
     internal partial class VectorStoreFiles
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of VectorStoreFiles for mocking. </summary>
@@ -29,12 +31,14 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal VectorStoreFiles(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal VectorStoreFiles(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -111,8 +115,8 @@ namespace Azure.AI.Agents.Persistent
         public virtual Response<VectorStoreFile> CreateVectorStoreFile(string vectorStoreId, string fileId = default, VectorStoreDataSource dataSource = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreFileContent spreadModel = new CreateVectorStoreFileContent(fileId, dataSource, chunkingStrategy, default);
-            Response result = CreateVectorStoreFile(vectorStoreId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFile)result, result);
+            Response result = CreateVectorStoreFile(vectorStoreId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(VectorStoreFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a vector store file by attaching a file to a vector store. </summary>
@@ -125,8 +129,8 @@ namespace Azure.AI.Agents.Persistent
         public virtual async Task<Response<VectorStoreFile>> CreateVectorStoreFileAsync(string vectorStoreId, string fileId = default, VectorStoreDataSource dataSource = default, VectorStoreChunkingStrategy chunkingStrategy = default, CancellationToken cancellationToken = default)
         {
             CreateVectorStoreFileContent spreadModel = new CreateVectorStoreFileContent(fileId, dataSource, chunkingStrategy, default);
-            Response result = await CreateVectorStoreFileAsync(vectorStoreId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFile)result, result);
+            Response result = await CreateVectorStoreFileAsync(vectorStoreId, spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(VectorStoreFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -195,7 +199,7 @@ namespace Azure.AI.Agents.Persistent
         public virtual Response<VectorStoreFile> GetVectorStoreFile(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
         {
             Response result = GetVectorStoreFile(vectorStoreId, fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((VectorStoreFile)result, result);
+            return Response.FromValue(VectorStoreFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves a vector store file. </summary>
@@ -206,7 +210,7 @@ namespace Azure.AI.Agents.Persistent
         public virtual async Task<Response<VectorStoreFile>> GetVectorStoreFileAsync(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
         {
             Response result = await GetVectorStoreFileAsync(vectorStoreId, fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((VectorStoreFile)result, result);
+            return Response.FromValue(VectorStoreFile.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -275,7 +279,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual Response<InternalVectorStoreFileDeletionStatus> InternalDeleteVectorStoreFile(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
         {
             Response result = InternalDeleteVectorStoreFile(vectorStoreId, fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalVectorStoreFileDeletionStatus)result, result);
+            return Response.FromValue(InternalVectorStoreFileDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Deletes a vector store file. This removes the file‐to‐store link (does not delete the file itself). </summary>
@@ -286,7 +290,7 @@ namespace Azure.AI.Agents.Persistent
         internal virtual async Task<Response<InternalVectorStoreFileDeletionStatus>> InternalDeleteVectorStoreFileAsync(string vectorStoreId, string fileId, CancellationToken cancellationToken = default)
         {
             Response result = await InternalDeleteVectorStoreFileAsync(vectorStoreId, fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalVectorStoreFileDeletionStatus)result, result);
+            return Response.FromValue(InternalVectorStoreFileDeletionStatus.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

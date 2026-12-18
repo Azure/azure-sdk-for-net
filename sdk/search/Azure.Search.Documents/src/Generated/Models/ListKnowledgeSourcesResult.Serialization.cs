@@ -69,6 +69,18 @@ namespace Azure.Search.Documents.Indexes.Models
             return DeserializeListKnowledgeSourcesResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListKnowledgeSourcesResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListKnowledgeSourcesResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListKnowledgeSourcesResult>(AzureSearchDocumentsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListKnowledgeSourcesResult>(response.Content, options, AzureSearchDocumentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListKnowledgeSourcesResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListKnowledgeSourcesResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Search.Documents.Indexes.Models
                     List<KnowledgeSource> array = new List<KnowledgeSource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(KnowledgeSource.DeserializeKnowledgeSource(item, options));
+                        KnowledgeSource knowledgeSource = options.ShouldReadThroughProxy<KnowledgeSource>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<KnowledgeSource>(item.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : KnowledgeSource.DeserializeKnowledgeSource(item, options);
+                        array.Add(knowledgeSource);
                     }
                     value = array;
                     continue;

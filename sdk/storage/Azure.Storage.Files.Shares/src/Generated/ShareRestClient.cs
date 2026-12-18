@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace Azure.Storage.Files.Shares
     internal partial class ShareRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _version;
         private readonly ShareTokenIntent? _fileRequestIntent;
 
@@ -33,13 +35,15 @@ namespace Azure.Storage.Files.Shares
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="version"></param>
         /// <param name="fileRequestIntent"></param>
-        internal ShareRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ShareTokenIntent? fileRequestIntent)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal ShareRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string version, ShareTokenIntent? fileRequestIntent, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _version = version;
             _fileRequestIntent = fileRequestIntent;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -911,7 +915,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response CreatePermission(SharePermission permission, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return CreatePermission(permission, timeout, cancellationToken.ToRequestContext());
+            return CreatePermission(permission.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Create a permission (a security descriptor). This is used to support file level ACLs for SMB shares. </summary>
@@ -921,7 +925,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CreatePermissionAsync(SharePermission permission, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await CreatePermissionAsync(permission, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await CreatePermissionAsync(permission.ToRequestContent(_modelReaderWriterOptions), timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -993,7 +997,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<SharePermission> GetPermission(string filePermissionKey, int? timeout = default, FilePermissionFormat? filePermissionFormat = default, CancellationToken cancellationToken = default)
         {
             Response result = GetPermission(filePermissionKey, timeout, filePermissionFormat?.ToSerialString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((SharePermission)result, result);
+            return Response.FromValue(SharePermission.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns the permission (security descriptor) for a given permission key. This is used to support file level ACLs for SMB shares. </summary>
@@ -1005,7 +1009,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<SharePermission>> GetPermissionAsync(string filePermissionKey, int? timeout = default, FilePermissionFormat? filePermissionFormat = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetPermissionAsync(filePermissionKey, timeout, filePermissionFormat?.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SharePermission)result, result);
+            return Response.FromValue(SharePermission.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1282,7 +1286,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<SignedIdentifiers> GetAccessPolicy(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
             Response result = GetAccessPolicy(timeout, leaseId, cancellationToken.ToRequestContext());
-            return Response.FromValue((SignedIdentifiers)result, result);
+            return Response.FromValue(SignedIdentifiers.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Returns information about stored access policies specified on the share that may be used with Shared Access Signatures. </summary>
@@ -1293,7 +1297,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<SignedIdentifiers>> GetAccessPolicyAsync(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetAccessPolicyAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SignedIdentifiers)result, result);
+            return Response.FromValue(SignedIdentifiers.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1364,7 +1368,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetAccessPolicy(SignedIdentifiers shareAcl = default, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return SetAccessPolicy(shareAcl, timeout, leaseId, cancellationToken.ToRequestContext());
+            return SetAccessPolicy(shareAcl?.ToRequestContent(_modelReaderWriterOptions), timeout, leaseId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets stored access policies for the share that may be used with Shared Access Signatures. </summary>
@@ -1375,7 +1379,7 @@ namespace Azure.Storage.Files.Shares
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetAccessPolicyAsync(SignedIdentifiers shareAcl = default, int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return await SetAccessPolicyAsync(shareAcl, timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await SetAccessPolicyAsync(shareAcl?.ToRequestContent(_modelReaderWriterOptions), timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1444,7 +1448,7 @@ namespace Azure.Storage.Files.Shares
         public virtual Response<ShareStatistics> GetStatistics(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
             Response result = GetStatistics(timeout, leaseId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ShareStatistics)result, result);
+            return Response.FromValue(ShareStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves statistics related to the share. </summary>
@@ -1455,7 +1459,7 @@ namespace Azure.Storage.Files.Shares
         public virtual async Task<Response<ShareStatistics>> GetStatisticsAsync(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
             Response result = await GetStatisticsAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ShareStatistics)result, result);
+            return Response.FromValue(ShareStatistics.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>

@@ -263,7 +263,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    dialog = KnowledgeBaseAnswerDialog.DeserializeKnowledgeBaseAnswerDialog(prop.Value, options);
+                    dialog = options.ShouldReadThroughProxy<KnowledgeBaseAnswerDialog>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<KnowledgeBaseAnswerDialog>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : KnowledgeBaseAnswerDialog.DeserializeKnowledgeBaseAnswerDialog(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("answerSpan"u8))
@@ -272,7 +272,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    shortAnswer = AnswerSpan.DeserializeAnswerSpan(prop.Value, options);
+                    shortAnswer = options.ShouldReadThroughProxy<AnswerSpan>(AzureAILanguageQuestionAnsweringInferenceContext.Default) ? ModelReaderWriter.Read<AnswerSpan>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringInferenceContext.Default) : AnswerSpan.DeserializeAnswerSpan(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

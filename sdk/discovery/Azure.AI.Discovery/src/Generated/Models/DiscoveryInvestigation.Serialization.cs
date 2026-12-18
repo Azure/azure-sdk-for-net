@@ -67,11 +67,30 @@ namespace Azure.AI.Discovery
             return RequestContent.Create(discoveryInvestigation, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryInvestigation"/> from. </param>
         public static explicit operator DiscoveryInvestigation(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeDiscoveryInvestigation(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DiscoveryInvestigation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DiscoveryInvestigation FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DiscoveryInvestigation>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<DiscoveryInvestigation>(response.Content, options, AzureAIDiscoveryContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDiscoveryInvestigation(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -293,7 +312,8 @@ namespace Azure.AI.Discovery
                     List<DiscoveryTag> array = new List<DiscoveryTag>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryTag.DeserializeDiscoveryTag(item, options));
+                        DiscoveryTag discoveryTag = options.ShouldReadThroughProxy<DiscoveryTag>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<DiscoveryTag>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : DiscoveryTag.DeserializeDiscoveryTag(item, options);
+                        array.Add(discoveryTag);
                     }
                     tags = array;
                     continue;
@@ -326,10 +346,16 @@ namespace Azure.AI.Discovery
 
         /// <summary> Converts a response to a DiscoveryInvestigation using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static DiscoveryInvestigation FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DiscoveryInvestigation FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeDiscoveryInvestigation(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("result");
+            if (options.ShouldReadThroughProxy<DiscoveryInvestigation>(AzureAIDiscoveryContext.Default))
+            {
+                return ModelReaderWriter.Read<DiscoveryInvestigation>(element.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default);
+            }
+            return DeserializeDiscoveryInvestigation(element, options);
         }
     }
 }

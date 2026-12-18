@@ -67,6 +67,18 @@ namespace Azure.AI.Agents.Persistent
             return DeserializeInternalVectorStoreFileDeletionStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="InternalVectorStoreFileDeletionStatus"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static InternalVectorStoreFileDeletionStatus FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<InternalVectorStoreFileDeletionStatus>(AzureAIAgentsPersistentContext.Default))
+            {
+                return ModelReaderWriter.Read<InternalVectorStoreFileDeletionStatus>(response.Content, options, AzureAIAgentsPersistentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeInternalVectorStoreFileDeletionStatus(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<InternalVectorStoreFileDeletionStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

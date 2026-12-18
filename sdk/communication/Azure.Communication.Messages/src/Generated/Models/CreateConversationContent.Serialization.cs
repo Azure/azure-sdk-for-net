@@ -71,6 +71,13 @@ namespace Azure.Communication.Messages
             return RequestContent.Create(createConversationContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<CreateConversationContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -145,7 +152,7 @@ namespace Azure.Communication.Messages
             {
                 if (prop.NameEquals("conversation"u8))
                 {
-                    conversation = CommunicationConversation.DeserializeCommunicationConversation(prop.Value, options);
+                    conversation = options.ShouldReadThroughProxy<CommunicationConversation>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<CommunicationConversation>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : CommunicationConversation.DeserializeCommunicationConversation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("initialMessage"u8))
@@ -154,7 +161,7 @@ namespace Azure.Communication.Messages
                     {
                         continue;
                     }
-                    initialMessage = ConversationMessage.DeserializeConversationMessage(prop.Value, options);
+                    initialMessage = options.ShouldReadThroughProxy<ConversationMessage>(AzureCommunicationMessagesContext.Default) ? ModelReaderWriter.Read<ConversationMessage>(prop.Value.GetUtf8Bytes(), options, AzureCommunicationMessagesContext.Default) : ConversationMessage.DeserializeConversationMessage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

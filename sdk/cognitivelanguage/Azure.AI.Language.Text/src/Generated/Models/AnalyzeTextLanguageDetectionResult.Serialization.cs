@@ -120,7 +120,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("results"u8))
                 {
-                    results = LanguageDetectionResult.DeserializeLanguageDetectionResult(prop.Value, options);
+                    results = options.ShouldReadThroughProxy<LanguageDetectionResult>(AzureAILanguageTextContext.Default) ? ModelReaderWriter.Read<LanguageDetectionResult>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextContext.Default) : LanguageDetectionResult.DeserializeLanguageDetectionResult(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

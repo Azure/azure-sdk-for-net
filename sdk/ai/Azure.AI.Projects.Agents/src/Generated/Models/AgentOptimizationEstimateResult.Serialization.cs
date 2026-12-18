@@ -61,6 +61,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeAgentOptimizationEstimateResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentOptimizationEstimateResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentOptimizationEstimateResult FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentOptimizationEstimateResult>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentOptimizationEstimateResult>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentOptimizationEstimateResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentOptimizationEstimateResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -148,7 +161,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    callCounts = AgentOptimizationStageEstimate.DeserializeAgentOptimizationStageEstimate(prop.Value, options);
+                    callCounts = options.ShouldReadThroughProxy<AgentOptimizationStageEstimate>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationStageEstimate>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationStageEstimate.DeserializeAgentOptimizationStageEstimate(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("cost"u8))
@@ -157,7 +170,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    cost = AgentOptimizationCostEstimate.DeserializeAgentOptimizationCostEstimate(prop.Value, options);
+                    cost = options.ShouldReadThroughProxy<AgentOptimizationCostEstimate>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationCostEstimate>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationCostEstimate.DeserializeAgentOptimizationCostEstimate(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("prices_as_of"u8))

@@ -153,7 +153,8 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     List<QnaPrompt> array = new List<QnaPrompt>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QnaPrompt.DeserializeQnaPrompt(item, options));
+                        QnaPrompt qnaPrompt = options.ShouldReadThroughProxy<QnaPrompt>(AzureAILanguageQuestionAnsweringAuthoringContext.Default) ? ModelReaderWriter.Read<QnaPrompt>(item.GetUtf8Bytes(), options, AzureAILanguageQuestionAnsweringAuthoringContext.Default) : QnaPrompt.DeserializeQnaPrompt(item, options);
+                        array.Add(qnaPrompt);
                     }
                     prompts = array;
                     continue;

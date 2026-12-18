@@ -197,7 +197,8 @@ namespace Azure.Monitor.Query.Metrics.Models
                     List<MetricResult> array = new List<MetricResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MetricResult.DeserializeMetricResult(item, options));
+                        MetricResult metricResult = options.ShouldReadThroughProxy<MetricResult>(AzureMonitorQueryMetricsContext.Default) ? ModelReaderWriter.Read<MetricResult>(item.GetUtf8Bytes(), options, AzureMonitorQueryMetricsContext.Default) : MetricResult.DeserializeMetricResult(item, options);
+                        array.Add(metricResult);
                     }
                     metrics = array;
                     continue;

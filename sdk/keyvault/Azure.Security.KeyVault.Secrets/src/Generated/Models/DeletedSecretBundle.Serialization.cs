@@ -63,6 +63,18 @@ namespace Azure.Security.KeyVault.Secrets.Models
             return DeserializeDeletedSecretBundle(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeletedSecretBundle"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeletedSecretBundle FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeletedSecretBundle>(AzureSecurityKeyVaultSecretsContext.Default))
+            {
+                return ModelReaderWriter.Read<DeletedSecretBundle>(response.Content, options, AzureSecurityKeyVaultSecretsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeletedSecretBundle(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeletedSecretBundle>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -224,7 +236,7 @@ namespace Azure.Security.KeyVault.Secrets.Models
                     {
                         continue;
                     }
-                    attributes = SecretAttributesBundle.DeserializeSecretAttributesBundle(prop.Value, options);
+                    attributes = options.ShouldReadThroughProxy<SecretAttributesBundle>(AzureSecurityKeyVaultSecretsContext.Default) ? ModelReaderWriter.Read<SecretAttributesBundle>(prop.Value.GetUtf8Bytes(), options, AzureSecurityKeyVaultSecretsContext.Default) : SecretAttributesBundle.DeserializeSecretAttributesBundle(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))

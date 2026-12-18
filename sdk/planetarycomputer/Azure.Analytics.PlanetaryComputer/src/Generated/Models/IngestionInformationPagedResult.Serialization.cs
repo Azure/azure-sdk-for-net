@@ -68,6 +68,18 @@ namespace Azure.Analytics.PlanetaryComputer
             return DeserializeIngestionInformationPagedResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="IngestionInformationPagedResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static IngestionInformationPagedResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<IngestionInformationPagedResult>(AzureAnalyticsPlanetaryComputerContext.Default))
+            {
+                return ModelReaderWriter.Read<IngestionInformationPagedResult>(response.Content, options, AzureAnalyticsPlanetaryComputerContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeIngestionInformationPagedResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<IngestionInformationPagedResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Analytics.PlanetaryComputer
                     List<IngestionInformation> array = new List<IngestionInformation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IngestionInformation.DeserializeIngestionInformation(item, options));
+                        IngestionInformation ingestionInformation = options.ShouldReadThroughProxy<IngestionInformation>(AzureAnalyticsPlanetaryComputerContext.Default) ? ModelReaderWriter.Read<IngestionInformation>(item.GetUtf8Bytes(), options, AzureAnalyticsPlanetaryComputerContext.Default) : IngestionInformation.DeserializeIngestionInformation(item, options);
+                        array.Add(ingestionInformation);
                     }
                     value = array;
                     continue;

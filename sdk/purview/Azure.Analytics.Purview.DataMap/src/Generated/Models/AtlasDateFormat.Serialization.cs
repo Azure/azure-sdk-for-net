@@ -218,7 +218,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    dateInstance = DeserializeAtlasDateFormat(prop.Value, options);
+                    dateInstance = options.ShouldReadThroughProxy<AtlasDateFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasDateFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasDateFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dateTimeInstance"u8))
@@ -227,7 +227,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    dateTimeInstance = DeserializeAtlasDateFormat(prop.Value, options);
+                    dateTimeInstance = options.ShouldReadThroughProxy<AtlasDateFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasDateFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasDateFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("instance"u8))
@@ -236,7 +236,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    instance = DeserializeAtlasDateFormat(prop.Value, options);
+                    instance = options.ShouldReadThroughProxy<AtlasDateFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasDateFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasDateFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("lenient"u8))
@@ -254,7 +254,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    numberFormat = AtlasNumberFormat.DeserializeAtlasNumberFormat(prop.Value, options);
+                    numberFormat = options.ShouldReadThroughProxy<AtlasNumberFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasNumberFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasNumberFormat.DeserializeAtlasNumberFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("timeInstance"u8))
@@ -263,7 +263,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    timeInstance = DeserializeAtlasDateFormat(prop.Value, options);
+                    timeInstance = options.ShouldReadThroughProxy<AtlasDateFormat>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasDateFormat>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasDateFormat(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("timeZone"u8))
@@ -272,7 +272,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    timeZone = AtlasTimeZone.DeserializeAtlasTimeZone(prop.Value, options);
+                    timeZone = options.ShouldReadThroughProxy<AtlasTimeZone>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasTimeZone>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasTimeZone.DeserializeAtlasTimeZone(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

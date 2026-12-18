@@ -148,7 +148,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("training_set"u8))
                 {
-                    trainingSet = AgentOptimizationEvaluationSet.DeserializeAgentOptimizationEvaluationSet(prop.Value, options);
+                    trainingSet = options.ShouldReadThroughProxy<AgentOptimizationEvaluationSet>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationEvaluationSet>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationEvaluationSet.DeserializeAgentOptimizationEvaluationSet(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("validation_set"u8))
@@ -157,7 +157,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    validationSet = AgentOptimizationEvaluationSet.DeserializeAgentOptimizationEvaluationSet(prop.Value, options);
+                    validationSet = options.ShouldReadThroughProxy<AgentOptimizationEvaluationSet>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationEvaluationSet>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationEvaluationSet.DeserializeAgentOptimizationEvaluationSet(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("evaluators"u8))
@@ -165,14 +165,15 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationEvaluator> array = new List<AgentOptimizationEvaluator>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationEvaluator.DeserializeAgentOptimizationEvaluator(item, options));
+                        AgentOptimizationEvaluator agentOptimizationEvaluator = options.ShouldReadThroughProxy<AgentOptimizationEvaluator>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationEvaluator>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationEvaluator.DeserializeAgentOptimizationEvaluator(item, options);
+                        array.Add(agentOptimizationEvaluator);
                     }
                     evaluators = array;
                     continue;
                 }
                 if (prop.NameEquals("evaluation_model"u8))
                 {
-                    evaluationModel = EvaluationModelConfiguration.DeserializeEvaluationModelConfiguration(prop.Value, options);
+                    evaluationModel = options.ShouldReadThroughProxy<EvaluationModelConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<EvaluationModelConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : EvaluationModelConfiguration.DeserializeEvaluationModelConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("max_concurrent_agent_runs"u8))

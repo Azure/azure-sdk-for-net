@@ -162,7 +162,7 @@ namespace Azure.AI.Language.Text.Authoring
                     {
                         continue;
                     }
-                    list = TextAuthoringExportedEntityList.DeserializeTextAuthoringExportedEntityList(prop.Value, options);
+                    list = options.ShouldReadThroughProxy<TextAuthoringExportedEntityList>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringExportedEntityList>(prop.Value.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringExportedEntityList.DeserializeTextAuthoringExportedEntityList(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("prebuilts"u8))
@@ -174,7 +174,8 @@ namespace Azure.AI.Language.Text.Authoring
                     List<TextAuthoringExportedPrebuiltEntity> array = new List<TextAuthoringExportedPrebuiltEntity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TextAuthoringExportedPrebuiltEntity.DeserializeTextAuthoringExportedPrebuiltEntity(item, options));
+                        TextAuthoringExportedPrebuiltEntity textAuthoringExportedPrebuiltEntity = options.ShouldReadThroughProxy<TextAuthoringExportedPrebuiltEntity>(AzureAILanguageTextAuthoringContext.Default) ? ModelReaderWriter.Read<TextAuthoringExportedPrebuiltEntity>(item.GetUtf8Bytes(), options, AzureAILanguageTextAuthoringContext.Default) : TextAuthoringExportedPrebuiltEntity.DeserializeTextAuthoringExportedPrebuiltEntity(item, options);
+                        array.Add(textAuthoringExportedPrebuiltEntity);
                     }
                     prebuilts = array;
                     continue;

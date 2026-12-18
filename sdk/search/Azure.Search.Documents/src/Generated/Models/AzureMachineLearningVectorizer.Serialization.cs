@@ -134,7 +134,7 @@ namespace Azure.Search.Documents.Indexes.Models
                     {
                         continue;
                     }
-                    amlParameters = AzureMachineLearningParameters.DeserializeAzureMachineLearningParameters(prop.Value, options);
+                    amlParameters = options.ShouldReadThroughProxy<AzureMachineLearningParameters>(AzureSearchDocumentsContext.Default) ? ModelReaderWriter.Read<AzureMachineLearningParameters>(prop.Value.GetUtf8Bytes(), options, AzureSearchDocumentsContext.Default) : AzureMachineLearningParameters.DeserializeAzureMachineLearningParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

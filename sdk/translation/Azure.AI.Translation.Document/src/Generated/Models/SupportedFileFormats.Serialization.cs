@@ -68,6 +68,18 @@ namespace Azure.AI.Translation.Document
             return DeserializeSupportedFileFormats(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SupportedFileFormats"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static SupportedFileFormats FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<SupportedFileFormats>(AzureAITranslationDocumentContext.Default))
+            {
+                return ModelReaderWriter.Read<SupportedFileFormats>(response.Content, options, AzureAITranslationDocumentContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeSupportedFileFormats(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<SupportedFileFormats>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +156,8 @@ namespace Azure.AI.Translation.Document
                     List<DocumentTranslationFileFormat> array = new List<DocumentTranslationFileFormat>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentTranslationFileFormat.DeserializeDocumentTranslationFileFormat(item, options));
+                        DocumentTranslationFileFormat documentTranslationFileFormat = options.ShouldReadThroughProxy<DocumentTranslationFileFormat>(AzureAITranslationDocumentContext.Default) ? ModelReaderWriter.Read<DocumentTranslationFileFormat>(item.GetUtf8Bytes(), options, AzureAITranslationDocumentContext.Default) : DocumentTranslationFileFormat.DeserializeDocumentTranslationFileFormat(item, options);
+                        array.Add(documentTranslationFileFormat);
                     }
                     value = array;
                     continue;

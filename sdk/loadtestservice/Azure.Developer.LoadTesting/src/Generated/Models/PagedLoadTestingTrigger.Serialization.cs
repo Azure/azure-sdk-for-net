@@ -68,6 +68,18 @@ namespace Azure.Developer.LoadTesting
             return DeserializePagedLoadTestingTrigger(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedLoadTestingTrigger"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedLoadTestingTrigger FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedLoadTestingTrigger>(AzureDeveloperLoadTestingContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedLoadTestingTrigger>(response.Content, options, AzureDeveloperLoadTestingContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedLoadTestingTrigger(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedLoadTestingTrigger>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.Developer.LoadTesting
                     List<LoadTestingTrigger> array = new List<LoadTestingTrigger>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LoadTestingTrigger.DeserializeLoadTestingTrigger(item, options));
+                        LoadTestingTrigger loadTestingTrigger = options.ShouldReadThroughProxy<LoadTestingTrigger>(AzureDeveloperLoadTestingContext.Default) ? ModelReaderWriter.Read<LoadTestingTrigger>(item.GetUtf8Bytes(), options, AzureDeveloperLoadTestingContext.Default) : LoadTestingTrigger.DeserializeLoadTestingTrigger(item, options);
+                        array.Add(loadTestingTrigger);
                     }
                     value = array;
                     continue;

@@ -68,6 +68,18 @@ namespace Azure.Compute.Batch
             return DeserializeAutoScaleRun(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AutoScaleRun"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AutoScaleRun FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AutoScaleRun>(AzureComputeBatchContext.Default))
+            {
+                return ModelReaderWriter.Read<AutoScaleRun>(response.Content, options, AzureComputeBatchContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAutoScaleRun(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AutoScaleRun>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -162,7 +174,7 @@ namespace Azure.Compute.Batch
                     {
                         continue;
                     }
-                    error = AutoScaleRunError.DeserializeAutoScaleRunError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<AutoScaleRunError>(AzureComputeBatchContext.Default) ? ModelReaderWriter.Read<AutoScaleRunError>(prop.Value.GetUtf8Bytes(), options, AzureComputeBatchContext.Default) : AutoScaleRunError.DeserializeAutoScaleRunError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
