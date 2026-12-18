@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    ContainerServiceFleetListResult result = ContainerServiceFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetData>.FromValues((IReadOnlyList<ContainerServiceFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    ContainerServiceFleetListResult result = ContainerServiceFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetData>.FromValues((IReadOnlyList<ContainerServiceFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    ContainerServiceFleetListResult result = ContainerServiceFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetData>.FromValues((IReadOnlyList<ContainerServiceFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    ContainerServiceFleetListResult result = ContainerServiceFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetData>.FromValues((IReadOnlyList<ContainerServiceFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

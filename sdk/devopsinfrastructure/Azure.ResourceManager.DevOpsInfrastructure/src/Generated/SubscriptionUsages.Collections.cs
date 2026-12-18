@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure
                     {
                         yield break;
                     }
-                    PagedQuota result = PagedQuota.FromResponse(response);
+                    PagedDevOpsResourceQuota result = PagedDevOpsResourceQuota.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevOpsResourceQuota>.FromValues((IReadOnlyList<DevOpsResourceQuota>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure
                     {
                         yield break;
                     }
-                    PagedQuota result = PagedQuota.FromResponse(response);
+                    PagedDevOpsResourceQuota result = PagedDevOpsResourceQuota.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DevOpsResourceQuota>.FromValues((IReadOnlyList<DevOpsResourceQuota>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

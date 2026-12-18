@@ -30,10 +30,10 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="kind"> The kind of user. </param>
         /// <param name="id"> User identifier. </param>
         /// <param name="nickname"> User's display nickname. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="roleName"> Global user role assigned to the user. Must start with `user.`. </param>
-        internal WebPubSubHumanChatUser(WebPubSubChatUserKind kind, string id, string nickname, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties, string roleName) : base(kind, id, nickname, etag, additionalBinaryDataProperties)
+        internal WebPubSubHumanChatUser(WebPubSubChatUserKind kind, string id, string nickname, ETag eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties, string roleName) : base(kind, id, nickname, eTag, additionalBinaryDataProperties)
         {
             RoleName = roleName;
         }

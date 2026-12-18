@@ -10,7 +10,7 @@ using Azure.AI.Projects;
 
 namespace Azure.AI.Projects.Evaluation
 {
-    /// <summary> Reference to a versioned Foundry Dataset. </summary>
+    /// <summary> Reference to a Dataset whose concrete version has already been resolved. </summary>
     public partial class VersionedDatasetReference : IJsonModel<VersionedDatasetReference>
     {
         /// <summary> Initializes a new instance of <see cref="VersionedDatasetReference"/> for deserialization. </summary>

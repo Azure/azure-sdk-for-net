@@ -24,14 +24,14 @@ namespace Azure.ResourceManager.PortalServicesCopilot.Models
         /// <summary> Initializes a new instance of <see cref="PortalServicesCopilotSettingPatch"/>. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PortalServicesCopilotSettingPatch(CopilotSettingsResourceUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PortalServicesCopilotSettingPatch(PortalServicesCopilotSettingUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal CopilotSettingsResourceUpdateProperties Properties { get; set; }
+        internal PortalServicesCopilotSettingUpdateProperties Properties { get; set; }
 
         /// <summary> Boolean indicating if role-based access control is enabled for copilot in this tenant. </summary>
         public bool? IsAccessControlEnabled
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.PortalServicesCopilot.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new CopilotSettingsResourceUpdateProperties();
+                    Properties = new PortalServicesCopilotSettingUpdateProperties();
                 }
                 Properties.IsAccessControlEnabled = value;
             }

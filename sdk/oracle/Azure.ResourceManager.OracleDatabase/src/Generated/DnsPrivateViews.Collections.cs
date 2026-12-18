@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    DnsPrivateViewListResult result = DnsPrivateViewListResult.FromResponse(response);
+                    OracleDnsPrivateViewListResult result = OracleDnsPrivateViewListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleDnsPrivateViewData>.FromValues((IReadOnlyList<OracleDnsPrivateViewData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    DnsPrivateViewListResult result = DnsPrivateViewListResult.FromResponse(response);
+                    OracleDnsPrivateViewListResult result = OracleDnsPrivateViewListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleDnsPrivateViewData>.FromValues((IReadOnlyList<OracleDnsPrivateViewData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

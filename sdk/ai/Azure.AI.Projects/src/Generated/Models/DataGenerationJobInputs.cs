@@ -22,6 +22,7 @@ namespace Azure.AI.Projects
         /// <param name="sources"> The sources used for the data generation job. </param>
         /// <param name="generationConfiguration"> The generation configuration for the data generation job. </param>
         /// <param name="scenario"> The scenario of the data generation job. Either for fine-tuning or evaluation. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         private protected DataGenerationJobInputs(string name, IEnumerable<DataGenerationJobSource> sources, DataGenerationJobConfiguration generationConfiguration, DataGenerationJobScenario scenario)
         {
             Name = name;
@@ -29,6 +30,7 @@ namespace Azure.AI.Projects
             GenerationConfiguration = generationConfiguration;
             Scenario = scenario;
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="DataGenerationJobInputs"/>. </summary>
         /// <param name="name"> The display name of the data generation job. </param>
@@ -36,6 +38,7 @@ namespace Azure.AI.Projects
         /// <param name="generationConfiguration"> The generation configuration for the data generation job. </param>
         /// <param name="scenario"> The scenario of the data generation job. Either for fine-tuning or evaluation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal DataGenerationJobInputs(string name, IList<DataGenerationJobSource> sources, DataGenerationJobConfiguration generationConfiguration, DataGenerationJobScenario scenario, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
@@ -44,6 +47,7 @@ namespace Azure.AI.Projects
             Scenario = scenario;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> The display name of the data generation job. </summary>
         public string Name { get; }

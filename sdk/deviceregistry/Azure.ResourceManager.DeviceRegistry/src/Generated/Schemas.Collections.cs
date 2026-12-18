@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DeviceRegistry
                     {
                         yield break;
                     }
-                    SchemaListResult result = SchemaListResult.FromResponse(response);
+                    DeviceRegistrySchemaListResult result = DeviceRegistrySchemaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeviceRegistrySchemaData>.FromValues((IReadOnlyList<DeviceRegistrySchemaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DeviceRegistry
                     {
                         yield break;
                     }
-                    SchemaListResult result = SchemaListResult.FromResponse(response);
+                    DeviceRegistrySchemaListResult result = DeviceRegistrySchemaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeviceRegistrySchemaData>.FromValues((IReadOnlyList<DeviceRegistrySchemaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

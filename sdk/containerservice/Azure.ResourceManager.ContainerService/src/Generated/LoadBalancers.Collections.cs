@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    LoadBalancerListResult result = LoadBalancerListResult.FromResponse(response);
+                    ManagedClusterLoadBalancerListResult result = ManagedClusterLoadBalancerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedClusterLoadBalancerData>.FromValues((IReadOnlyList<ManagedClusterLoadBalancerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    LoadBalancerListResult result = LoadBalancerListResult.FromResponse(response);
+                    ManagedClusterLoadBalancerListResult result = ManagedClusterLoadBalancerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedClusterLoadBalancerData>.FromValues((IReadOnlyList<ManagedClusterLoadBalancerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

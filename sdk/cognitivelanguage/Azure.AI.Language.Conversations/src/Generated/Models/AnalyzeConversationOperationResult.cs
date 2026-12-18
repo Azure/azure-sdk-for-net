@@ -55,6 +55,6 @@ namespace Azure.AI.Language.Conversations.Models
         public string Name { get; }
 
         /// <summary> discriminator kind. </summary>
-        internal AnalyzeConversationOperationResultsKind Kind { get; set; }
+        public AnalyzeConversationOperationResultsKind Kind { get; internal set; }
     }
 }

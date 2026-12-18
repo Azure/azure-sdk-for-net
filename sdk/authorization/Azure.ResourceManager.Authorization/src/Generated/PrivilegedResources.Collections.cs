@@ -358,7 +358,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    PagedRelatedResourceProjection result = PagedRelatedResourceProjection.FromResponse(response);
+                    PagedRelatedPrivilegedResourceProjection result = PagedRelatedPrivilegedResourceProjection.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RelatedPrivilegedResourceProjection>.FromValues((IReadOnlyList<RelatedPrivilegedResourceProjection>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    PagedRelatedResourceProjection result = PagedRelatedResourceProjection.FromResponse(response);
+                    PagedRelatedPrivilegedResourceProjection result = PagedRelatedPrivilegedResourceProjection.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RelatedPrivilegedResourceProjection>.FromValues((IReadOnlyList<RelatedPrivilegedResourceProjection>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

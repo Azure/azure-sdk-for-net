@@ -15,7 +15,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="endpoint"> The OTLP collector endpoint URL. </param>
         /// <param name="protocol"> The transport protocol for the OTLP endpoint. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="exportedDataTypes"/> or <paramref name="endpoint"/> is null. </exception>
-        public OtlpTelemetryEndpoint(IEnumerable<ExportedDataTypes> exportedDataTypes, Uri endpoint, TelemetryTransportProtocol protocol) : base(TelemetryEndpointKind.OTLP, exportedDataTypes)
+        public OtlpTelemetryEndpoint(IEnumerable<ExportedDataTypes> exportedDataTypes, Uri endpoint, TelemetryTransportProtocol protocol) : base(TelemetryEndpointKind.Otlp, exportedDataTypes)
         {
             Argument.AssertNotNull(exportedDataTypes, nameof(exportedDataTypes));
             Argument.AssertNotNull(endpoint, nameof(endpoint));

@@ -173,34 +173,19 @@ namespace Azure.ResourceManager.Authorization
         internal partial class GetAzurePermissionsForResourceCollectionResultOfT : Pageable<RoleDefinitionPermission>
         {
             private readonly Permissions _client;
-            private readonly string _subscriptionId;
-            private readonly string _resourceGroupName;
-            private readonly string _resourceProviderNamespace;
-            private readonly string _parentResourcePath;
-            private readonly string _resourceType;
-            private readonly string _resourceName;
+            private readonly string _scope;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAzurePermissionsForResourceCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Permissions client used to send requests. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. </param>
-            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="resourceProviderNamespace"> The namespace of the resource provider. </param>
-            /// <param name="parentResourcePath"> The parent resource identity. </param>
-            /// <param name="resourceType"> The resource type of the resource. </param>
-            /// <param name="resourceName"> The name of the resource to get the permissions for. </param>
+            /// <param name="scope"> The fully qualified Azure Resource manager identifier of the resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAzurePermissionsForResourceCollectionResultOfT(Permissions client, string subscriptionId, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAzurePermissionsForResourceCollectionResultOfT(Permissions client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _subscriptionId = subscriptionId;
-                _resourceGroupName = resourceGroupName;
-                _resourceProviderNamespace = resourceProviderNamespace;
-                _parentResourcePath = parentResourcePath;
-                _resourceType = resourceType;
-                _resourceName = resourceName;
+                _scope = scope;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -234,7 +219,7 @@ namespace Azure.ResourceManager.Authorization
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAzurePermissionsForResourceRequest(nextLink, _subscriptionId, _resourceGroupName, _resourceProviderNamespace, _parentResourcePath, _resourceType, _resourceName, _context) : _client.CreateGetAzurePermissionsForResourceRequest(_subscriptionId, _resourceGroupName, _resourceProviderNamespace, _parentResourcePath, _resourceType, _resourceName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAzurePermissionsForResourceRequest(nextLink, _scope, _context) : _client.CreateGetAzurePermissionsForResourceRequest(_scope, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -252,34 +237,19 @@ namespace Azure.ResourceManager.Authorization
         internal partial class GetAzurePermissionsForResourceAsyncCollectionResultOfT : AsyncPageable<RoleDefinitionPermission>
         {
             private readonly Permissions _client;
-            private readonly string _subscriptionId;
-            private readonly string _resourceGroupName;
-            private readonly string _resourceProviderNamespace;
-            private readonly string _parentResourcePath;
-            private readonly string _resourceType;
-            private readonly string _resourceName;
+            private readonly string _scope;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAzurePermissionsForResourceAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Permissions client used to send requests. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. </param>
-            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="resourceProviderNamespace"> The namespace of the resource provider. </param>
-            /// <param name="parentResourcePath"> The parent resource identity. </param>
-            /// <param name="resourceType"> The resource type of the resource. </param>
-            /// <param name="resourceName"> The name of the resource to get the permissions for. </param>
+            /// <param name="scope"> The fully qualified Azure Resource manager identifier of the resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAzurePermissionsForResourceAsyncCollectionResultOfT(Permissions client, string subscriptionId, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAzurePermissionsForResourceAsyncCollectionResultOfT(Permissions client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _subscriptionId = subscriptionId;
-                _resourceGroupName = resourceGroupName;
-                _resourceProviderNamespace = resourceProviderNamespace;
-                _parentResourcePath = parentResourcePath;
-                _resourceType = resourceType;
-                _resourceName = resourceName;
+                _scope = scope;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -322,7 +292,7 @@ namespace Azure.ResourceManager.Authorization
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAzurePermissionsForResourceRequest(nextLink, _subscriptionId, _resourceGroupName, _resourceProviderNamespace, _parentResourcePath, _resourceType, _resourceName, _context) : _client.CreateGetAzurePermissionsForResourceRequest(_subscriptionId, _resourceGroupName, _resourceProviderNamespace, _parentResourcePath, _resourceType, _resourceName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAzurePermissionsForResourceRequest(nextLink, _scope, _context) : _client.CreateGetAzurePermissionsForResourceRequest(_scope, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

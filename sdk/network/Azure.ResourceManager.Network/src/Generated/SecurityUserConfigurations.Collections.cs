@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    SecurityUserConfigurationListResult result = SecurityUserConfigurationListResult.FromResponse(response);
+                    NetworkManagerSecurityUserConfigurationListResult result = NetworkManagerSecurityUserConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkManagerSecurityUserConfigurationData>.FromValues((IReadOnlyList<NetworkManagerSecurityUserConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    SecurityUserConfigurationListResult result = SecurityUserConfigurationListResult.FromResponse(response);
+                    NetworkManagerSecurityUserConfigurationListResult result = NetworkManagerSecurityUserConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkManagerSecurityUserConfigurationData>.FromValues((IReadOnlyList<NetworkManagerSecurityUserConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -1062,16 +1062,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeConfigTemplateProperties(uniqueIdentifier, description, latestVersion, provisioningState, default);
         }
 
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="configTemplateUpdateDescription"> Description of config template. </param>
-        /// <returns> A new <see cref="Models.EdgeConfigTemplatePatch"/> instance for mocking. </returns>
-        public static EdgeConfigTemplatePatch EdgeConfigTemplatePatch(IDictionary<string, string> tags = default, string configTemplateUpdateDescription = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new EdgeConfigTemplatePatch(tags ?? new ChangeTrackingDictionary<string, string>(), configTemplateUpdateDescription is null ? default : new ConfigTemplateUpdateProperties(configTemplateUpdateDescription, default), default);
-        }
-
         /// <summary> Hierarchy Ids With Level for applying config Template which will further generate ARG objects. </summary>
         /// <param name="contextId"> Context Id. </param>
         /// <param name="hierarchyIds"> Hierarchy Ids. </param>

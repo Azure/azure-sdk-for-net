@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
                     {
                         yield break;
                     }
-                    StorageClassResourceListResult result = StorageClassResourceListResult.FromResponse(response);
+                    ConnectedClusterStorageClassListResult result = ConnectedClusterStorageClassListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConnectedClusterStorageClassData>.FromValues((IReadOnlyList<ConnectedClusterStorageClassData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
                     {
                         yield break;
                     }
-                    StorageClassResourceListResult result = StorageClassResourceListResult.FromResponse(response);
+                    ConnectedClusterStorageClassListResult result = ConnectedClusterStorageClassListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConnectedClusterStorageClassData>.FromValues((IReadOnlyList<ConnectedClusterStorageClassData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
