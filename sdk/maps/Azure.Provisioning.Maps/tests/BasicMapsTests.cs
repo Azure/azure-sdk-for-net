@@ -33,7 +33,7 @@ public class BasicMapsTests
     }
 
     [Test]
-    [Description("https://learn.microsoft.com/azure/templates/microsoft.maps/2026-12-01/accounts")]
+    [Description("https://learn.microsoft.com/azure/templates/microsoft.maps/accounts")]
     public async Task CreateMapsAccount()
     {
         await using Trycep test = CreateMapsAccountTest();
