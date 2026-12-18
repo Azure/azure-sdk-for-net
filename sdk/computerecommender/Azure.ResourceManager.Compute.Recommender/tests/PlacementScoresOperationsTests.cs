@@ -21,6 +21,8 @@ namespace Azure.ResourceManager.Compute.Recommender.Tests
         [TestCase("2025-06-05", true)]
         [TestCase("2026-10-05-preview", false)]
         [TestCase("2026-10-05-preview", true)]
+        [TestCase("2026-12-05", false)]
+        [TestCase("2026-12-05", true)]
         public async Task DiagnosticOperationsPreserveGaWireContract(string apiVersion, bool async)
         {
             ResourceIdentifier id = ComputeRecommenderDiagnosticResource.CreateResourceIdentifier(SubscriptionId, AzureLocation.EastUS);
@@ -78,7 +80,7 @@ namespace Azure.ResourceManager.Compute.Recommender.Tests
             Assert.IsTrue(result.Value.IsZonal);
             Assert.AreEqual("High", result.Value.PlacementScores[0].Score);
             Assert.AreEqual(8, result.Value.PlacementScores[0].PlacementPreference);
-            AssertRequests(transport, id, "2026-10-05-preview");
+            AssertRequests(transport, id, "2026-12-05");
         }
 
         [Test]
