@@ -596,6 +596,28 @@ namespace Azure.Messaging.ServiceBus.Tests.Processor
                 await processor.DisposeAsync();
             }
         }
+
+        [Test]
+        public void ProcessMessageEventArgsWithMaxValueLockedUntilDoesNotThrow()
+        {
+            var receiver = new Mock<ServiceBusReceiver>();
+            var message = ServiceBusModelFactory.ServiceBusReceivedMessage(lockedUntil: DateTimeOffset.MaxValue);
+
+            ProcessMessageEventArgs args = null;
+            Assert.DoesNotThrow(() => args = new ProcessMessageEventArgs(message, receiver.Object, CancellationToken.None));
+            Assert.That(args.MessageLockLostCancellationSource.IsCancellationRequested, Is.False);
+        }
+
+        [Test]
+        public void CancelAfterLockExpiredWithMaxValueSessionLockedUntilDoesNotThrow()
+        {
+            var sessionReceiver = new Mock<ServiceBusSessionReceiver>();
+            sessionReceiver.SetupGet(r => r.SessionLockedUntil).Returns(DateTimeOffset.MaxValue);
+
+            using var cts = new CancellationTokenSource();
+            Assert.DoesNotThrow(() => cts.CancelAfterLockExpired(sessionReceiver.Object));
+            Assert.That(cts.IsCancellationRequested, Is.False);
+        }
     }
 
 #pragma warning disable SA1402 // File may only contain a single type

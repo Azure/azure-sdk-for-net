@@ -9,6 +9,10 @@ namespace Azure.Messaging.ServiceBus
 {
     internal static class CancellationTokenSourceExtensions
     {
+        // CancellationTokenSource.CancelAfter(TimeSpan) throws ArgumentOutOfRangeException when delay exceeds
+        // int.MaxValue milliseconds on netstandard2.0 (~24.85 days) or uint.MaxValue - 1 ms on .NET 6+ (~49.71 days).
+        private static readonly TimeSpan MaxCancelAfterDelay = TimeSpan.FromMilliseconds(int.MaxValue);
+
         public static void CancelAfterLockExpired(
             this CancellationTokenSource? cancellationTokenSource,
             ServiceBusReceivedMessage receivedMessage)
@@ -18,15 +22,7 @@ namespace Azure.Messaging.ServiceBus
                 return;
             }
 
-            var delay = receivedMessage.LockedUntil.Subtract(DateTimeOffset.UtcNow);
-            if (delay > TimeSpan.Zero)
-            {
-                cancellationTokenSource.CancelAfter(delay);
-            }
-            else
-            {
-                cancellationTokenSource.Cancel();
-            }
+            CancelAfterDelay(cancellationTokenSource, receivedMessage.LockedUntil.Subtract(DateTimeOffset.UtcNow));
         }
 
         public static void CancelAfterLockExpired(
@@ -38,8 +34,16 @@ namespace Azure.Messaging.ServiceBus
                 return;
             }
 
-            var delay = sessionReceiver.SessionLockedUntil.Subtract(DateTimeOffset.UtcNow);
-            if (delay > TimeSpan.Zero)
+            CancelAfterDelay(cancellationTokenSource, sessionReceiver.SessionLockedUntil.Subtract(DateTimeOffset.UtcNow));
+        }
+
+        private static void CancelAfterDelay(CancellationTokenSource cancellationTokenSource, TimeSpan delay)
+        {
+            if (delay > MaxCancelAfterDelay)
+            {
+                cancellationTokenSource.CancelAfter(Timeout.InfiniteTimeSpan);
+            }
+            else if (delay > TimeSpan.Zero)
             {
                 cancellationTokenSource.CancelAfter(delay);
             }
