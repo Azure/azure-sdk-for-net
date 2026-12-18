@@ -127,7 +127,8 @@ namespace Azure.AI.Projects.Agents
                     List<OptimizationContext> array = new List<OptimizationContext>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OptimizationContext.DeserializeOptimizationContext(item, options));
+                        OptimizationContext optimizationContext = options.ShouldReadThroughProxy<OptimizationContext>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<OptimizationContext>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : OptimizationContext.DeserializeOptimizationContext(item, options);
+                        array.Add(optimizationContext);
                     }
                     context = array;
                     continue;

@@ -134,7 +134,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    decisions = LiveDecisionsSettingsUpdateParam.DeserializeLiveDecisionsSettingsUpdateParam(prop.Value, options);
+                    decisions = options.ShouldReadThroughProxy<LiveDecisionsSettingsUpdateParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDecisionsSettingsUpdateParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDecisionsSettingsUpdateParam.DeserializeLiveDecisionsSettingsUpdateParam(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

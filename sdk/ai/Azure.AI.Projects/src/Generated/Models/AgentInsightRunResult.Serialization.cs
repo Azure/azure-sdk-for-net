@@ -66,6 +66,19 @@ namespace Azure.AI.Projects
             return DeserializeAgentInsightRunResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentInsightRunResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentInsightRunResult FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentInsightRunResult>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentInsightRunResult>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentInsightRunResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentInsightRunResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -174,7 +187,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("token_usage"u8))
                 {
-                    tokenUsage = AgentInsightTokenUsage.DeserializeAgentInsightTokenUsage(prop.Value, options);
+                    tokenUsage = options.ShouldReadThroughProxy<AgentInsightTokenUsage>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<AgentInsightTokenUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : AgentInsightTokenUsage.DeserializeAgentInsightTokenUsage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

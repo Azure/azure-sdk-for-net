@@ -66,6 +66,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeAgentsPagedResultTelephonyCallJob(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultTelephonyCallJob"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AgentsPagedResultTelephonyCallJob FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<AgentsPagedResultTelephonyCallJob>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<AgentsPagedResultTelephonyCallJob>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAgentsPagedResultTelephonyCallJob(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AgentsPagedResultTelephonyCallJob>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -157,7 +170,8 @@ namespace Azure.AI.Projects.Agents
                     List<TelephonyCallJob> array = new List<TelephonyCallJob>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TelephonyCallJob.DeserializeTelephonyCallJob(item, options));
+                        TelephonyCallJob telephonyCallJob = options.ShouldReadThroughProxy<TelephonyCallJob>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyCallJob>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyCallJob.DeserializeTelephonyCallJob(item, options);
+                        array.Add(telephonyCallJob);
                     }
                     data = array;
                     continue;

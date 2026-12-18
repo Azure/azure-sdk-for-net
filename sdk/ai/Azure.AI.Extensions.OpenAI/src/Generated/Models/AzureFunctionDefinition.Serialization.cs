@@ -131,17 +131,17 @@ namespace Azure.AI.Extensions.OpenAI
             {
                 if (prop.NameEquals("function"u8))
                 {
-                    function = AzureFunctionDefinitionFunction.DeserializeAzureFunctionDefinitionFunction(prop.Value, options);
+                    function = options.ShouldReadThroughProxy<AzureFunctionDefinitionFunction>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<AzureFunctionDefinitionFunction>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : AzureFunctionDefinitionFunction.DeserializeAzureFunctionDefinitionFunction(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("input_binding"u8))
                 {
-                    inputBinding = AzureFunctionBinding.DeserializeAzureFunctionBinding(prop.Value, options);
+                    inputBinding = options.ShouldReadThroughProxy<AzureFunctionBinding>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<AzureFunctionBinding>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : AzureFunctionBinding.DeserializeAzureFunctionBinding(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_binding"u8))
                 {
-                    outputBinding = AzureFunctionBinding.DeserializeAzureFunctionBinding(prop.Value, options);
+                    outputBinding = options.ShouldReadThroughProxy<AzureFunctionBinding>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<AzureFunctionBinding>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : AzureFunctionBinding.DeserializeAzureFunctionBinding(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

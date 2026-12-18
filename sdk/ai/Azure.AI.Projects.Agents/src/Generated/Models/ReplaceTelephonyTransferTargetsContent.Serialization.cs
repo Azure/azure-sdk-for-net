@@ -68,6 +68,13 @@ namespace Azure.AI.Projects.Agents
             return BinaryContent.Create(replaceTelephonyTransferTargetsContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to BinaryContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual BinaryContent ToBinaryContent(ModelReaderWriterOptions options)
+        {
+            return BinaryContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ReplaceTelephonyTransferTargetsContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +151,8 @@ namespace Azure.AI.Projects.Agents
                     List<TelephonyTransferTarget> array = new List<TelephonyTransferTarget>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TelephonyTransferTarget.DeserializeTelephonyTransferTarget(item, options));
+                        TelephonyTransferTarget telephonyTransferTarget = options.ShouldReadThroughProxy<TelephonyTransferTarget>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<TelephonyTransferTarget>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : TelephonyTransferTarget.DeserializeTelephonyTransferTarget(item, options);
+                        array.Add(telephonyTransferTarget);
                     }
                     transferTargets = array;
                     continue;

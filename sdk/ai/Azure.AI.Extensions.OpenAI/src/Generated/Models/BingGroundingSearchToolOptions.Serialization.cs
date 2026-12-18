@@ -133,7 +133,8 @@ namespace Azure.AI.Extensions.OpenAI
                     List<BingGroundingSearchOptions> array = new List<BingGroundingSearchOptions>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BingGroundingSearchOptions.DeserializeBingGroundingSearchOptions(item, options));
+                        BingGroundingSearchOptions bingGroundingSearchOptions = options.ShouldReadThroughProxy<BingGroundingSearchOptions>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<BingGroundingSearchOptions>(item.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : BingGroundingSearchOptions.DeserializeBingGroundingSearchOptions(item, options);
+                        array.Add(bingGroundingSearchOptions);
                     }
                     searchConfigurations = array;
                     continue;

@@ -163,7 +163,8 @@ namespace Azure.AI.Projects.Agents
                     List<ChoiceProbabilityResource> array = new List<ChoiceProbabilityResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ChoiceProbabilityResource.DeserializeChoiceProbabilityResource(item, options));
+                        ChoiceProbabilityResource choiceProbabilityResource = options.ShouldReadThroughProxy<ChoiceProbabilityResource>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ChoiceProbabilityResource>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ChoiceProbabilityResource.DeserializeChoiceProbabilityResource(item, options);
+                        array.Add(choiceProbabilityResource);
                     }
                     probabilities = array;
                     continue;

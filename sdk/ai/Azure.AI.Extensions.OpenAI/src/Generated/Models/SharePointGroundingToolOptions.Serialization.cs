@@ -135,7 +135,8 @@ namespace Azure.AI.Extensions.OpenAI
                     List<ToolProjectConnection> array = new List<ToolProjectConnection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ToolProjectConnection.DeserializeToolProjectConnection(item, options));
+                        ToolProjectConnection toolProjectConnection = options.ShouldReadThroughProxy<ToolProjectConnection>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<ToolProjectConnection>(item.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : ToolProjectConnection.DeserializeToolProjectConnection(item, options);
+                        array.Add(toolProjectConnection);
                     }
                     projectConnections = array;
                     continue;

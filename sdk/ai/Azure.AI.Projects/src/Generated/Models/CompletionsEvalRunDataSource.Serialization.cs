@@ -179,7 +179,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    samplingParameters = CompletionsEvalRunSamplingParameters.DeserializeCompletionsEvalRunSamplingParameters(prop.Value, options);
+                    samplingParameters = options.ShouldReadThroughProxy<CompletionsEvalRunSamplingParameters>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<CompletionsEvalRunSamplingParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : CompletionsEvalRunSamplingParameters.DeserializeCompletionsEvalRunSamplingParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("model"u8))

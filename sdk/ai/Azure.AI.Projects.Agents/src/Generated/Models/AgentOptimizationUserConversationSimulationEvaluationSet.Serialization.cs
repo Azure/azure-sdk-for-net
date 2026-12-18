@@ -123,7 +123,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("source"u8))
                 {
-                    source = AgentOptimizationUserConversationSimulationDataSource.DeserializeAgentOptimizationUserConversationSimulationDataSource(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<AgentOptimizationUserConversationSimulationDataSource>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationUserConversationSimulationDataSource>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationUserConversationSimulationDataSource.DeserializeAgentOptimizationUserConversationSimulationDataSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("default_simulation_configuration"u8))
@@ -132,7 +132,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    defaultSimulationConfiguration = UserConversationSimulationConfiguration.DeserializeUserConversationSimulationConfiguration(prop.Value, options);
+                    defaultSimulationConfiguration = options.ShouldReadThroughProxy<UserConversationSimulationConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<UserConversationSimulationConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : UserConversationSimulationConfiguration.DeserializeUserConversationSimulationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

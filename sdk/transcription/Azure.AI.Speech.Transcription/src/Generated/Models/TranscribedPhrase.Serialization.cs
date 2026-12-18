@@ -203,7 +203,8 @@ namespace Azure.AI.Speech.Transcription
                     List<TranscribedWord> array = new List<TranscribedWord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TranscribedWord.DeserializeTranscribedWord(item, options));
+                        TranscribedWord transcribedWord = options.ShouldReadThroughProxy<TranscribedWord>(AzureAISpeechTranscriptionContext.Default) ? ModelReaderWriter.Read<TranscribedWord>(item.GetUtf8Bytes(), options, AzureAISpeechTranscriptionContext.Default) : TranscribedWord.DeserializeTranscribedWord(item, options);
+                        array.Add(transcribedWord);
                     }
                     words = array;
                     continue;

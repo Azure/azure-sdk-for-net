@@ -14,6 +14,7 @@ namespace Azure.AI.Projects
     public partial class AIProjectDeploymentsOperations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of AIProjectDeploymentsOperations for mocking. </summary>
@@ -26,12 +27,14 @@ namespace Azure.AI.Projects
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AIProjectDeploymentsOperations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal AIProjectDeploymentsOperations(ClientDiagnostics clientDiagnostics, ClientPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -115,7 +118,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = GetDeployment(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectDeployment)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectDeployment.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a deployed model. </summary>
@@ -129,7 +132,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             ClientResult result = await GetDeploymentAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectDeployment)result, result.GetRawResponse());
+            return ClientResult.FromValue(AIProjectDeployment.FromClientResult(result, _modelReaderWriterOptions), result.GetRawResponse());
         }
 
         /// <summary>
@@ -152,7 +155,13 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetDeploymentsCollectionResult(this, modelPublisher, modelName, deploymentType, options);
+                return new GetDeploymentsCollectionResult(
+                    this,
+                    modelPublisher,
+                    modelName,
+                    deploymentType,
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -181,7 +190,13 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new GetDeploymentsAsyncCollectionResult(this, modelPublisher, modelName, deploymentType, options);
+                return new GetDeploymentsAsyncCollectionResult(
+                    this,
+                    modelPublisher,
+                    modelName,
+                    deploymentType,
+                    options,
+                    _modelReaderWriterOptions);
             }
             catch (Exception e)
             {
@@ -198,7 +213,13 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectDeployment> GetDeployments(string modelPublisher = default, string modelName = default, AIProjectDeploymentType? deploymentType = default, CancellationToken cancellationToken = default)
         {
-            return new GetDeploymentsCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
+            return new GetDeploymentsCollectionResultOfT(
+                this,
+                modelPublisher,
+                modelName,
+                deploymentType?.ToString(),
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
 
         /// <summary> Returns the deployed models available in the current project, optionally filtered by publisher, model name, or deployment type. </summary>
@@ -209,7 +230,13 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectDeployment> GetDeploymentsAsync(string modelPublisher = default, string modelName = default, AIProjectDeploymentType? deploymentType = default, CancellationToken cancellationToken = default)
         {
-            return new GetDeploymentsAsyncCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
+            return new GetDeploymentsAsyncCollectionResultOfT(
+                this,
+                modelPublisher,
+                modelName,
+                deploymentType?.ToString(),
+                cancellationToken.ToRequestOptions(),
+                _modelReaderWriterOptions);
         }
     }
 }

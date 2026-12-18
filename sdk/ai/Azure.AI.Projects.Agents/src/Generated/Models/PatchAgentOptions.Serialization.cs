@@ -133,7 +133,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    agentEndpoint = AgentEndpointConfiguration.DeserializeAgentEndpointConfiguration(prop.Value, options);
+                    agentEndpoint = options.ShouldReadThroughProxy<AgentEndpointConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentEndpointConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentEndpointConfiguration.DeserializeAgentEndpointConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("agent_card"u8))
@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    agentCard = AgentCard.DeserializeAgentCard(prop.Value, options);
+                    agentCard = options.ShouldReadThroughProxy<AgentCard>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentCard>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentCard.DeserializeAgentCard(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

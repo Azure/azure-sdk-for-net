@@ -186,7 +186,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<TaxonomySubCategory> array = new List<TaxonomySubCategory>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TaxonomySubCategory.DeserializeTaxonomySubCategory(item, options));
+                        TaxonomySubCategory taxonomySubCategory = options.ShouldReadThroughProxy<TaxonomySubCategory>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<TaxonomySubCategory>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : TaxonomySubCategory.DeserializeTaxonomySubCategory(item, options);
+                        array.Add(taxonomySubCategory);
                     }
                     subCategories = array;
                     continue;

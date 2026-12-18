@@ -133,7 +133,7 @@ namespace Azure.AI.Extensions.OpenAI
                 }
                 if (prop.NameEquals("storage_queue"u8))
                 {
-                    storageQueue = AzureFunctionStorageQueue.DeserializeAzureFunctionStorageQueue(prop.Value, options);
+                    storageQueue = options.ShouldReadThroughProxy<AzureFunctionStorageQueue>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<AzureFunctionStorageQueue>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : AzureFunctionStorageQueue.DeserializeAzureFunctionStorageQueue(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

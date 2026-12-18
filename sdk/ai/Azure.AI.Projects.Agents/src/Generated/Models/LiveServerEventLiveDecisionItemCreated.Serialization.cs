@@ -136,7 +136,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("item"u8))
                 {
-                    item = LiveDecisionStoredInputItemParam.DeserializeLiveDecisionStoredInputItemParam(prop.Value, prop.Value.GetUtf8Bytes(), options);
+                    item = options.ShouldReadThroughProxy<LiveDecisionStoredInputItemParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDecisionStoredInputItemParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDecisionStoredInputItemParam.DeserializeLiveDecisionStoredInputItemParam(prop.Value, prop.Value.GetUtf8Bytes(), options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -149,7 +149,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("source"u8))
                 {
-                    source = LiveInlineSkillSourceParam.DeserializeLiveInlineSkillSourceParam(prop.Value, options);
+                    source = options.ShouldReadThroughProxy<LiveInlineSkillSourceParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveInlineSkillSourceParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveInlineSkillSourceParam.DeserializeLiveInlineSkillSourceParam(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

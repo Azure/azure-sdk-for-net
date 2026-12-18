@@ -166,12 +166,12 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    inputSkill = AgentOptimizationSkillReference.DeserializeAgentOptimizationSkillReference(prop.Value, options);
+                    inputSkill = options.ShouldReadThroughProxy<AgentOptimizationSkillReference>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationSkillReference>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationSkillReference.DeserializeAgentOptimizationSkillReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_skill"u8))
                 {
-                    outputSkill = AgentOptimizationSkillOutputReference.DeserializeAgentOptimizationSkillOutputReference(prop.Value, options);
+                    outputSkill = options.ShouldReadThroughProxy<AgentOptimizationSkillOutputReference>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationSkillOutputReference>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationSkillOutputReference.DeserializeAgentOptimizationSkillOutputReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rationale"u8))
@@ -188,7 +188,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentOptimizationSkillValidation> array = new List<AgentOptimizationSkillValidation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentOptimizationSkillValidation.DeserializeAgentOptimizationSkillValidation(item, options));
+                        AgentOptimizationSkillValidation agentOptimizationSkillValidation = options.ShouldReadThroughProxy<AgentOptimizationSkillValidation>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationSkillValidation>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationSkillValidation.DeserializeAgentOptimizationSkillValidation(item, options);
+                        array.Add(agentOptimizationSkillValidation);
                     }
                     validations = array;
                     continue;
@@ -199,7 +200,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    error = AgentOptimizationSkillResultError.DeserializeAgentOptimizationSkillResultError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<AgentOptimizationSkillResultError>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentOptimizationSkillResultError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentOptimizationSkillResultError.DeserializeAgentOptimizationSkillResultError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

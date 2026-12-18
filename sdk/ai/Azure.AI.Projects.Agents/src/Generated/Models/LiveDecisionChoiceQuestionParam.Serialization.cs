@@ -151,7 +151,8 @@ namespace Azure.AI.Projects.Agents
                     List<LiveDecisionChoiceParam> array = new List<LiveDecisionChoiceParam>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LiveDecisionChoiceParam.DeserializeLiveDecisionChoiceParam(item, options));
+                        LiveDecisionChoiceParam liveDecisionChoiceParam = options.ShouldReadThroughProxy<LiveDecisionChoiceParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDecisionChoiceParam>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDecisionChoiceParam.DeserializeLiveDecisionChoiceParam(item, options);
+                        array.Add(liveDecisionChoiceParam);
                     }
                     choices = array;
                     continue;

@@ -87,6 +87,7 @@ namespace Azure.AI.Projects
                 new FoundryFeaturesPolicy(null, endpoint)
             }, Array.Empty<PipelinePolicy>());
             _apiVersion = options.Version;
+            _modelReaderWriterOptions = options.ToWireOptions();
             ClientDiagnostics = new ClientDiagnostics(options, true);
             _cacheManager = new ClientConnectionCacheManager(_endpoint, Pipeline, tokenProvider);
         }
@@ -111,6 +112,7 @@ namespace Azure.AI.Projects
             Argument.AssertNotNull(tokenProvider, nameof(tokenProvider));
 
             options ??= new AIProjectClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             _apiVersion = options.Version;
             _endpoint = endpoint;
@@ -132,6 +134,7 @@ namespace Azure.AI.Projects
 
             Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new BearerTokenPolicy(_tokenProvider, _flows) }, Array.Empty<PipelinePolicy>());
             ClientDiagnostics = new ClientDiagnostics(options, true);
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             _cacheManager = new ClientConnectionCacheManager(_endpoint, Pipeline, tokenProvider);
         }

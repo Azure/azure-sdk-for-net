@@ -147,7 +147,8 @@ namespace Azure.AI.Projects.Agents
                     List<AgentCardSkill> array = new List<AgentCardSkill>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentCardSkill.DeserializeAgentCardSkill(item, options));
+                        AgentCardSkill agentCardSkill = options.ShouldReadThroughProxy<AgentCardSkill>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<AgentCardSkill>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : AgentCardSkill.DeserializeAgentCardSkill(item, options);
+                        array.Add(agentCardSkill);
                     }
                     skills = array;
                     continue;

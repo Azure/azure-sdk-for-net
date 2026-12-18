@@ -146,7 +146,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    samplingParams = ModelSamplingParams.DeserializeModelSamplingParams(prop.Value, options);
+                    samplingParams = options.ShouldReadThroughProxy<ModelSamplingParams>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ModelSamplingParams>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ModelSamplingParams.DeserializeModelSamplingParams(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("voice_model"u8))
@@ -155,7 +155,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    voiceModel = EvaluationVoiceModelConfiguration.DeserializeEvaluationVoiceModelConfiguration(prop.Value, options);
+                    voiceModel = options.ShouldReadThroughProxy<EvaluationVoiceModelConfiguration>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<EvaluationVoiceModelConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : EvaluationVoiceModelConfiguration.DeserializeEvaluationVoiceModelConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

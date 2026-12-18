@@ -151,7 +151,8 @@ namespace Azure.AI.Projects.Agents
                     List<LiveLocalSkillParam> array = new List<LiveLocalSkillParam>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LiveLocalSkillParam.DeserializeLiveLocalSkillParam(item, options));
+                        LiveLocalSkillParam liveLocalSkillParam = options.ShouldReadThroughProxy<LiveLocalSkillParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveLocalSkillParam>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveLocalSkillParam.DeserializeLiveLocalSkillParam(item, options);
+                        array.Add(liveLocalSkillParam);
                     }
                     skills = array;
                     continue;

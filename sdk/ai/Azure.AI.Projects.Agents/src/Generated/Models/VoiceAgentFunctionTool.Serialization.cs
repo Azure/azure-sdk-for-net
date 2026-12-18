@@ -138,7 +138,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    parameters = RealtimeFunctionToolParameters.DeserializeRealtimeFunctionToolParameters(prop.Value, options);
+                    parameters = options.ShouldReadThroughProxy<RealtimeFunctionToolParameters>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<RealtimeFunctionToolParameters>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : RealtimeFunctionToolParameters.DeserializeRealtimeFunctionToolParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("name"u8))

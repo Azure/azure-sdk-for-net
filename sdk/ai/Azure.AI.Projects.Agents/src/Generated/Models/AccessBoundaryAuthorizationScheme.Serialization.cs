@@ -123,7 +123,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("read"u8))
                 {
-                    read = ReadAccessPolicy.DeserializeReadAccessPolicy(prop.Value, options);
+                    read = options.ShouldReadThroughProxy<ReadAccessPolicy>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<ReadAccessPolicy>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : ReadAccessPolicy.DeserializeReadAccessPolicy(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -139,7 +139,7 @@ namespace Azure.Core.Foundations
                     {
                         continue;
                     }
-                    innererror = DeserializeInnerError(prop.Value, options);
+                    innererror = options.ShouldReadThroughProxy<InnerError>(AzureAISpeechTranscriptionContext.Default) ? ModelReaderWriter.Read<InnerError>(prop.Value.GetUtf8Bytes(), options, AzureAISpeechTranscriptionContext.Default) : DeserializeInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -194,7 +194,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("sku"u8))
                 {
-                    sku = ModelDeploymentSku.DeserializeModelDeploymentSku(prop.Value, options);
+                    sku = options.ShouldReadThroughProxy<ModelDeploymentSku>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ModelDeploymentSku>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ModelDeploymentSku.DeserializeModelDeploymentSku(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("connectionName"u8))

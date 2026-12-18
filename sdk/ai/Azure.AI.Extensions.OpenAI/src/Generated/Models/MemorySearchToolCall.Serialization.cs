@@ -176,7 +176,7 @@ namespace Azure.AI.Extensions.OpenAI
                     {
                         continue;
                     }
-                    agentReference = AgentReference.DeserializeAgentReference(prop.Value, options);
+                    agentReference = options.ShouldReadThroughProxy<AgentReference>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<AgentReference>(prop.Value.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : AgentReference.DeserializeAgentReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("response_id"u8))
@@ -199,7 +199,8 @@ namespace Azure.AI.Extensions.OpenAI
                     List<MemoryOutputItem> array = new List<MemoryOutputItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MemoryOutputItem.DeserializeMemoryOutputItem(item, options));
+                        MemoryOutputItem memoryOutputItem = options.ShouldReadThroughProxy<MemoryOutputItem>(AzureAIExtensionsOpenAIContext.Default) ? ModelReaderWriter.Read<MemoryOutputItem>(item.GetUtf8Bytes(), options, AzureAIExtensionsOpenAIContext.Default) : MemoryOutputItem.DeserializeMemoryOutputItem(item, options);
+                        array.Add(memoryOutputItem);
                     }
                     memories = array;
                     continue;

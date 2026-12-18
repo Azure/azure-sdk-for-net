@@ -171,13 +171,27 @@ namespace Client.Plugin
                     Expression: InvokeMethodExpression
                     {
                         MethodName: "FromValue",
-                        Arguments: [CastExpression castArgument, ..]
+                        Arguments: [ValueExpression value, ..]
                     }
-                }:
-                    return Return(castArgument.Inner);
+                } when TryGetProtocolResult(value, out ValueExpression? protocolResult):
+                    return Return(protocolResult);
             }
 
             return expressionStatement;
+        }
+
+        // The convenience method converts the protocol result to its value with `(T)result` or, when the client options
+        // support model proxies, with `T.FromClientResult(result, options)`. A long-running operation returns the protocol
+        // result itself.
+        private static bool TryGetProtocolResult(ValueExpression value, [NotNullWhen(true)] out ValueExpression? protocolResult)
+        {
+            protocolResult = value switch
+            {
+                CastExpression cast => cast.Inner,
+                InvokeMethodExpression { MethodName: "FromClientResult", Arguments: [ValueExpression result, _] } => result,
+                _ => null
+            };
+            return protocolResult != null;
         }
 
         protected override InvokeMethodExpression? VisitInvokeMethodExpression(

@@ -61,6 +61,19 @@ namespace Azure.AI.Projects.Agents
             return DeserializeTelephonyCampaignOperation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="TelephonyCampaignOperation"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static TelephonyCampaignOperation FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<TelephonyCampaignOperation>(AzureAIProjectsAgentsContext.Default))
+            {
+                return ModelReaderWriter.Read<TelephonyCampaignOperation>(response.Content, options, AzureAIProjectsAgentsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeTelephonyCampaignOperation(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<TelephonyCampaignOperation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -176,7 +189,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    error = FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<FoundryOpenAIError>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<FoundryOpenAIError>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : FoundryOpenAIError.DeserializeFoundryOpenAIError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("kind"u8))

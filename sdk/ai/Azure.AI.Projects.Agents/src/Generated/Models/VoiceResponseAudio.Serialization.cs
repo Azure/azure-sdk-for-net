@@ -127,7 +127,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    output = VoiceResponseAudioOutput.DeserializeVoiceResponseAudioOutput(prop.Value, options);
+                    output = options.ShouldReadThroughProxy<VoiceResponseAudioOutput>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceResponseAudioOutput>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceResponseAudioOutput.DeserializeVoiceResponseAudioOutput(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

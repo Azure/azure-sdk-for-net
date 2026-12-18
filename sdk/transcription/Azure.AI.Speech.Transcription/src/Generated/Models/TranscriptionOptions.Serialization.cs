@@ -255,7 +255,7 @@ namespace Azure.AI.Speech.Transcription
                     {
                         continue;
                     }
-                    diarizationOptions = TranscriptionDiarizationOptions.DeserializeTranscriptionDiarizationOptions(prop.Value, options);
+                    diarizationOptions = options.ShouldReadThroughProxy<TranscriptionDiarizationOptions>(AzureAISpeechTranscriptionContext.Default) ? ModelReaderWriter.Read<TranscriptionDiarizationOptions>(prop.Value.GetUtf8Bytes(), options, AzureAISpeechTranscriptionContext.Default) : TranscriptionDiarizationOptions.DeserializeTranscriptionDiarizationOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("channels"u8))
@@ -278,7 +278,7 @@ namespace Azure.AI.Speech.Transcription
                     {
                         continue;
                     }
-                    enhancedMode = EnhancedModeProperties.DeserializeEnhancedModeProperties(prop.Value, options);
+                    enhancedMode = options.ShouldReadThroughProxy<EnhancedModeProperties>(AzureAISpeechTranscriptionContext.Default) ? ModelReaderWriter.Read<EnhancedModeProperties>(prop.Value.GetUtf8Bytes(), options, AzureAISpeechTranscriptionContext.Default) : EnhancedModeProperties.DeserializeEnhancedModeProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("phraseList"u8))
@@ -287,7 +287,7 @@ namespace Azure.AI.Speech.Transcription
                     {
                         continue;
                     }
-                    phraseList = PhraseListProperties.DeserializePhraseListProperties(prop.Value, options);
+                    phraseList = options.ShouldReadThroughProxy<PhraseListProperties>(AzureAISpeechTranscriptionContext.Default) ? ModelReaderWriter.Read<PhraseListProperties>(prop.Value.GetUtf8Bytes(), options, AzureAISpeechTranscriptionContext.Default) : PhraseListProperties.DeserializePhraseListProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

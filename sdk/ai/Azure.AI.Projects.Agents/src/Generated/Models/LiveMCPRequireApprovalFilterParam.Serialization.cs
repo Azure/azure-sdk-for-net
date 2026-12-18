@@ -151,7 +151,7 @@ namespace Azure.AI.Projects.Agents
                         always = null;
                         continue;
                     }
-                    always = LiveMCPToolFilterParam.DeserializeLiveMCPToolFilterParam(prop.Value, options);
+                    always = options.ShouldReadThroughProxy<LiveMCPToolFilterParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveMCPToolFilterParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveMCPToolFilterParam.DeserializeLiveMCPToolFilterParam(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("never"u8))
@@ -162,7 +162,7 @@ namespace Azure.AI.Projects.Agents
                         never = null;
                         continue;
                     }
-                    never = LiveMCPToolFilterParam.DeserializeLiveMCPToolFilterParam(prop.Value, options);
+                    never = options.ShouldReadThroughProxy<LiveMCPToolFilterParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveMCPToolFilterParam>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveMCPToolFilterParam.DeserializeLiveMCPToolFilterParam(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

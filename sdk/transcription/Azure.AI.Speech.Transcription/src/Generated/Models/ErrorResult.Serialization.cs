@@ -127,7 +127,7 @@ namespace Azure.Core.Foundations
             {
                 if (prop.NameEquals("error"u8))
                 {
-                    error = Error.DeserializeError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<Error>(AzureAISpeechTranscriptionContext.Default) ? ModelReaderWriter.Read<Error>(prop.Value.GetUtf8Bytes(), options, AzureAISpeechTranscriptionContext.Default) : Error.DeserializeError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -244,7 +244,7 @@ namespace Azure.AI.Projects.Agents
                         endOfUtteranceDetection = null;
                         continue;
                     }
-                    endOfUtteranceDetection = VoiceAgentEndOfUtteranceDetection.DeserializeVoiceAgentEndOfUtteranceDetection(prop.Value, options);
+                    endOfUtteranceDetection = options.ShouldReadThroughProxy<VoiceAgentEndOfUtteranceDetection>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<VoiceAgentEndOfUtteranceDetection>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : VoiceAgentEndOfUtteranceDetection.DeserializeVoiceAgentEndOfUtteranceDetection(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

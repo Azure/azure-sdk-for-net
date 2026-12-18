@@ -119,14 +119,15 @@ namespace Azure.AI.Projects
                     List<DataGenerationJobSource> array = new List<DataGenerationJobSource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DataGenerationJobSource.DeserializeDataGenerationJobSource(item, options));
+                        DataGenerationJobSource dataGenerationJobSource = options.ShouldReadThroughProxy<DataGenerationJobSource>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<DataGenerationJobSource>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DataGenerationJobSource.DeserializeDataGenerationJobSource(item, options);
+                        array.Add(dataGenerationJobSource);
                     }
                     sources = array;
                     continue;
                 }
                 if (prop.NameEquals("generation_configuration"u8))
                 {
-                    generationConfiguration = DataGenerationJobConfiguration.DeserializeDataGenerationJobConfiguration(prop.Value, options);
+                    generationConfiguration = options.ShouldReadThroughProxy<DataGenerationJobConfiguration>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<DataGenerationJobConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DataGenerationJobConfiguration.DeserializeDataGenerationJobConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("scenario"u8))

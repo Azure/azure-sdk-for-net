@@ -142,7 +142,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    modelOptions = DataGenerationModelOptions.DeserializeDataGenerationModelOptions(prop.Value, options);
+                    modelOptions = options.ShouldReadThroughProxy<DataGenerationModelOptions>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<DataGenerationModelOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : DataGenerationModelOptions.DeserializeDataGenerationModelOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("max_samples"u8))

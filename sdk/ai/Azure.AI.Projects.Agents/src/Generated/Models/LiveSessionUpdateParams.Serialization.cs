@@ -148,7 +148,7 @@ namespace Azure.AI.Projects.Agents
                         delegation = null;
                         continue;
                     }
-                    delegation = LiveSessionUpdateParamsDelegation.DeserializeLiveSessionUpdateParamsDelegation(prop.Value, options);
+                    delegation = options.ShouldReadThroughProxy<LiveSessionUpdateParamsDelegation>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveSessionUpdateParamsDelegation>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveSessionUpdateParamsDelegation.DeserializeLiveSessionUpdateParamsDelegation(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("triggers"u8))
@@ -160,7 +160,8 @@ namespace Azure.AI.Projects.Agents
                     List<LiveDecisionTriggerInputParam> array = new List<LiveDecisionTriggerInputParam>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LiveDecisionTriggerInputParam.DeserializeLiveDecisionTriggerInputParam(item, options));
+                        LiveDecisionTriggerInputParam liveDecisionTriggerInputParam = options.ShouldReadThroughProxy<LiveDecisionTriggerInputParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveDecisionTriggerInputParam>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveDecisionTriggerInputParam.DeserializeLiveDecisionTriggerInputParam(item, options);
+                        array.Add(liveDecisionTriggerInputParam);
                     }
                     triggers = array;
                     continue;

@@ -158,7 +158,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("baselineRunSummary"u8))
                 {
-                    baselineRunSummary = EvalRunResultSummary.DeserializeEvalRunResultSummary(prop.Value, options);
+                    baselineRunSummary = options.ShouldReadThroughProxy<EvalRunResultSummary>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvalRunResultSummary>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvalRunResultSummary.DeserializeEvalRunResultSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("compareItems"u8))
@@ -166,7 +166,8 @@ namespace Azure.AI.Projects.Evaluation
                     List<EvalRunResultCompareItem> array = new List<EvalRunResultCompareItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EvalRunResultCompareItem.DeserializeEvalRunResultCompareItem(item, options));
+                        EvalRunResultCompareItem evalRunResultCompareItem = options.ShouldReadThroughProxy<EvalRunResultCompareItem>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvalRunResultCompareItem>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvalRunResultCompareItem.DeserializeEvalRunResultCompareItem(item, options);
+                        array.Add(evalRunResultCompareItem);
                     }
                     compareItems = array;
                     continue;

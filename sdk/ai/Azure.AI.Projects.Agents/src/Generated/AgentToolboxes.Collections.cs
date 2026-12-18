@@ -16,6 +16,7 @@ namespace Azure.AI.Projects.Agents
         internal partial class GetAllCollectionResult : CollectionResult
         {
             private readonly AgentToolboxes _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _limit;
             private readonly string _order;
             private readonly string _after;
@@ -43,9 +44,11 @@ namespace Azure.AI.Projects.Agents
             /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllCollectionResult(AgentToolboxes client, int? limit, string order, string after, string before, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllCollectionResult(AgentToolboxes client, int? limit, string order, string after, string before, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _limit = limit;
                 _order = order;
                 _after = after;
@@ -64,7 +67,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultToolboxObject)result).LastId;
+                    nextToken = AgentsPagedResultToolboxObject.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -78,7 +81,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultToolboxObject)page).LastId;
+                string nextPage = AgentsPagedResultToolboxObject.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -110,6 +113,7 @@ namespace Azure.AI.Projects.Agents
         internal partial class GetAllAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AgentToolboxes _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly int? _limit;
             private readonly string _order;
             private readonly string _after;
@@ -137,9 +141,11 @@ namespace Azure.AI.Projects.Agents
             /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetAllAsyncCollectionResult(AgentToolboxes client, int? limit, string order, string after, string before, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetAllAsyncCollectionResult(AgentToolboxes client, int? limit, string order, string after, string before, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _limit = limit;
                 _order = order;
                 _after = after;
@@ -158,7 +164,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultToolboxObject)result).LastId;
+                    nextToken = AgentsPagedResultToolboxObject.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -172,7 +178,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultToolboxObject)page).LastId;
+                string nextPage = AgentsPagedResultToolboxObject.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -204,6 +210,7 @@ namespace Azure.AI.Projects.Agents
         internal partial class GetVersionsCollectionResult : CollectionResult
         {
             private readonly AgentToolboxes _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly int? _limit;
             private readonly string _order;
@@ -233,9 +240,11 @@ namespace Azure.AI.Projects.Agents
             /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetVersionsCollectionResult(AgentToolboxes client, string name, int? limit, string order, string after, string before, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsCollectionResult(AgentToolboxes client, string name, int? limit, string order, string after, string before, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _limit = limit;
                 _order = order;
@@ -255,7 +264,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultToolboxVersionObject)result).LastId;
+                    nextToken = AgentsPagedResultToolboxVersionObject.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -269,7 +278,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultToolboxVersionObject)page).LastId;
+                string nextPage = AgentsPagedResultToolboxVersionObject.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -301,6 +310,7 @@ namespace Azure.AI.Projects.Agents
         internal partial class GetVersionsAsyncCollectionResult : AsyncCollectionResult
         {
             private readonly AgentToolboxes _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _name;
             private readonly int? _limit;
             private readonly string _order;
@@ -330,9 +340,11 @@ namespace Azure.AI.Projects.Agents
             /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            public GetVersionsAsyncCollectionResult(AgentToolboxes client, string name, int? limit, string order, string after, string before, RequestOptions options)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetVersionsAsyncCollectionResult(AgentToolboxes client, string name, int? limit, string order, string after, string before, RequestOptions options, ModelReaderWriterOptions modelReaderWriterOptions = null)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _name = name;
                 _limit = limit;
                 _order = order;
@@ -352,7 +364,7 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultToolboxVersionObject)result).LastId;
+                    nextToken = AgentsPagedResultToolboxVersionObject.FromClientResult(result, _modelReaderWriterOptions).LastId;
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
@@ -366,7 +378,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultToolboxVersionObject)page).LastId;
+                string nextPage = AgentsPagedResultToolboxVersionObject.FromClientResult(page, _modelReaderWriterOptions).LastId;
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));

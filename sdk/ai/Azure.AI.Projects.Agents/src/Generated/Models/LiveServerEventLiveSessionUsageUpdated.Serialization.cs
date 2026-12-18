@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("usage"u8))
                 {
-                    usage = LiveSessionUsage.DeserializeLiveSessionUsage(prop.Value, options);
+                    usage = options.ShouldReadThroughProxy<LiveSessionUsage>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveSessionUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveSessionUsage.DeserializeLiveSessionUsage(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("context_window"u8))
@@ -151,7 +151,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    contextWindow = LiveContextWindowUsage.DeserializeLiveContextWindowUsage(prop.Value, options);
+                    contextWindow = options.ShouldReadThroughProxy<LiveContextWindowUsage>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveContextWindowUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveContextWindowUsage.DeserializeLiveContextWindowUsage(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -190,7 +190,8 @@ namespace Azure.AI.Projects.Agents
                     List<LiveInitialInputTextContentPartParam> array = new List<LiveInitialInputTextContentPartParam>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LiveInitialInputTextContentPartParam.DeserializeLiveInitialInputTextContentPartParam(item, options));
+                        LiveInitialInputTextContentPartParam liveInitialInputTextContentPartParam = options.ShouldReadThroughProxy<LiveInitialInputTextContentPartParam>(AzureAIProjectsAgentsContext.Default) ? ModelReaderWriter.Read<LiveInitialInputTextContentPartParam>(item.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default) : LiveInitialInputTextContentPartParam.DeserializeLiveInitialInputTextContentPartParam(item, options);
+                        array.Add(liveInitialInputTextContentPartParam);
                     }
                     content = array;
                     continue;

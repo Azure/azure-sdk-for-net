@@ -143,7 +143,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("treatmentRunSummary"u8))
                 {
-                    treatmentRunSummary = EvalRunResultSummary.DeserializeEvalRunResultSummary(prop.Value, options);
+                    treatmentRunSummary = options.ShouldReadThroughProxy<EvalRunResultSummary>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvalRunResultSummary>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvalRunResultSummary.DeserializeEvalRunResultSummary(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("deltaEstimate"u8))

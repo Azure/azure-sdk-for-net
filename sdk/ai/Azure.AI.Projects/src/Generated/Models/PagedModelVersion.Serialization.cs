@@ -67,6 +67,19 @@ namespace Azure.Core
             return DeserializePagedModelVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedModelVersion"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedModelVersion FromClientResult(ClientResult result, ModelReaderWriterOptions options)
+        {
+            PipelineResponse response = result.GetRawResponse();
+            if (options.ShouldReadThroughProxy<PagedModelVersion>(AzureAIProjectsContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedModelVersion>(response.Content, options, AzureAIProjectsContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedModelVersion(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedModelVersion>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -149,7 +162,8 @@ namespace Azure.Core
                     List<ModelVersion> array = new List<ModelVersion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ModelVersion.DeserializeModelVersion(item, options));
+                        ModelVersion modelVersion = options.ShouldReadThroughProxy<ModelVersion>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ModelVersion>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ModelVersion.DeserializeModelVersion(item, options);
+                        array.Add(modelVersion);
                     }
                     value = array;
                     continue;

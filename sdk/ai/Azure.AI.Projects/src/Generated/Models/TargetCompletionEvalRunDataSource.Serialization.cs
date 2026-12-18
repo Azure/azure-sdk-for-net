@@ -147,7 +147,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    inputMessages = CompletionsEvalRunInputMessagesItemReference.DeserializeCompletionsEvalRunInputMessagesItemReference(prop.Value, options);
+                    inputMessages = options.ShouldReadThroughProxy<CompletionsEvalRunInputMessagesItemReference>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<CompletionsEvalRunInputMessagesItemReference>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : CompletionsEvalRunInputMessagesItemReference.DeserializeCompletionsEvalRunInputMessagesItemReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("source"u8))
@@ -157,7 +157,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("target"u8))
                 {
-                    target = EvaluationTarget.DeserializeEvaluationTarget(prop.Value, options);
+                    target = options.ShouldReadThroughProxy<EvaluationTarget>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<EvaluationTarget>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : EvaluationTarget.DeserializeEvaluationTarget(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("item_generation_params"u8))
@@ -166,7 +166,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    itemGenerationParams = ItemGenerationConfiguration.DeserializeItemGenerationConfiguration(prop.Value, options);
+                    itemGenerationParams = options.ShouldReadThroughProxy<ItemGenerationConfiguration>(AzureAIProjectsContext.Default) ? ModelReaderWriter.Read<ItemGenerationConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default) : ItemGenerationConfiguration.DeserializeItemGenerationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
