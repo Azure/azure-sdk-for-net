@@ -113,11 +113,11 @@ internal sealed class FoundryStorageProvider : ResponsesProvider
 
     /// <inheritdoc/>
     public override async Task CreateResponseAsync(
-        CreateResponsePersistRequest request,
+        CreateResponseContent content,
         PlatformContext context,
         CancellationToken cancellationToken = default)
     {
-        var body = StorageEnvelopeSerializer.SerializeCreateRequest(request);
+        var body = StorageEnvelopeSerializer.SerializeCreateRequest(content);
         using var message = CreateRequest(RequestMethod.Post, "responses");
         message.Request.Content = RequestContent.Create(body);
         message.Request.Headers.SetValue("Content-Type", JsonContentType);

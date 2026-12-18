@@ -643,7 +643,7 @@ public class SdkRoundTripTests
         yield return stream.EmitCreated();
         yield return stream.EmitInProgress();
 
-        var ig = stream.AddOutputItemImageGenCall();
+        var ig = stream.AddOutputItemImageGenerationCall();
         yield return ig.EmitAdded();
         yield return ig.EmitInProgress();
         yield return ig.EmitGenerating();

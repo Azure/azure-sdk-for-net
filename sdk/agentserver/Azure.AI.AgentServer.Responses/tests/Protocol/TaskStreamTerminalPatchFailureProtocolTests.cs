@@ -59,7 +59,7 @@ public class TaskStreamTerminalPatchFailureProtocolTests
             string responseId = IdGenerator.NewResponseId();
 
             using var factory = new TestWebApplicationFactory(
-                configureOptions: options => options.ResilientBackground = true,
+                configureOptions: options => options.IsResilientBackgroundEnabled = true,
                 configureTestServices: services =>
                 {
                     services.AddSingleton<ITaskStore>(store);

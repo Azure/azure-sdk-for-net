@@ -15,7 +15,7 @@ namespace Azure.AI.AgentServer.Responses;
 /// data URL strings.
 /// </para>
 /// </summary>
-public static class DataUrl
+public static class DataUri
 {
     private const string DataScheme = "data";
     private const string Base64Marker = ";base64";
@@ -25,7 +25,7 @@ public static class DataUrl
     /// </summary>
     /// <param name="uri">The URI to check.</param>
     /// <returns><c>true</c> if <paramref name="uri"/> uses the <c>data:</c> scheme; otherwise, <c>false</c>.</returns>
-    public static bool IsDataUrl(Uri? uri)
+    public static bool IsDataUri(Uri? uri)
         => uri is not null && string.Equals(uri.Scheme, DataScheme, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
@@ -33,7 +33,7 @@ public static class DataUrl
     /// </summary>
     /// <param name="value">The string to check.</param>
     /// <returns><c>true</c> if <paramref name="value"/> starts with <c>data:</c>; otherwise, <c>false</c>.</returns>
-    public static bool IsDataUrl(string? value)
+    public static bool IsDataUri(string? value)
         => value is not null && value.StartsWith("data:", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
@@ -54,16 +54,16 @@ public static class DataUrl
     /// <summary>
     /// Decodes the base64 payload from a data URL string.
     /// </summary>
-    /// <param name="dataUrl">A data URL string (e.g., <c>data:text/plain;base64,SGVs...</c>).</param>
+    /// <param name="dataUri">A data URL string (e.g., <c>data:text/plain;base64,SGVs...</c>).</param>
     /// <returns>The decoded bytes.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="dataUrl"/> is <c>null</c>.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="dataUri"/> is <c>null</c>.</exception>
     /// <exception cref="FormatException">
     /// The string is not a data URL or does not contain a valid base64 payload.
     /// </exception>
-    public static byte[] DecodeBytes(string dataUrl)
+    public static byte[] DecodeBytes(string dataUri)
     {
-        ArgumentNullException.ThrowIfNull(dataUrl);
-        return DecodeBytesCore(dataUrl);
+        ArgumentNullException.ThrowIfNull(dataUri);
+        return DecodeBytesCore(dataUri);
     }
 
     /// <summary>
@@ -83,15 +83,15 @@ public static class DataUrl
     /// <summary>
     /// Attempts to decode the base64 payload from a data URL string.
     /// </summary>
-    /// <param name="dataUrl">A data URL string, or <c>null</c>.</param>
+    /// <param name="dataUri">A data URL string, or <c>null</c>.</param>
     /// <param name="bytes">When this method returns <c>true</c>, contains the decoded bytes.</param>
     /// <returns><c>true</c> if decoding succeeded; otherwise, <c>false</c>.</returns>
-    public static bool TryDecodeBytes(string? dataUrl, out byte[] bytes)
+    public static bool TryDecodeBytes(string? dataUri, out byte[] bytes)
     {
         bytes = Array.Empty<byte>();
-        if (dataUrl is null)
+        if (dataUri is null)
             return false;
-        return TryDecodeBytesCore(dataUrl, out bytes);
+        return TryDecodeBytesCore(dataUri, out bytes);
     }
 
     /// <summary>
@@ -107,10 +107,10 @@ public static class DataUrl
     /// Extracts the media type from a data URL string
     /// (e.g., returns <c>"text/plain"</c> from <c>data:text/plain;base64,...</c>).
     /// </summary>
-    /// <param name="dataUrl">A data URL string.</param>
+    /// <param name="dataUri">A data URL string.</param>
     /// <returns>The media type string, or <c>null</c> if the string is not a data URL or has no media type.</returns>
-    public static string? GetMediaType(string? dataUrl)
-        => dataUrl is not null ? GetMediaTypeCore(dataUrl) : null;
+    public static string? GetMediaType(string? dataUri)
+        => dataUri is not null ? GetMediaTypeCore(dataUri) : null;
 
     // ─── Internal helpers ────────────────────────────────────────────
 

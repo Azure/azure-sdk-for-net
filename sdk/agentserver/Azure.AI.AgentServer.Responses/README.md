@@ -42,8 +42,8 @@ identity and managed identity) is used. To select the identity explicitly, set
 `AZURE_TOKEN_CREDENTIALS` to override the fallback chain. A `Credential` section that does not
 resolve still fails startup instead of falling back.
 
-Durable task execution is opt-in. Setting either `ResponsesServerOptions.ResilientBackground`
-or `SteerableConversations` to `true` enables the Core task runtime automatically.
+Durable task execution is opt-in. Setting either `ResponsesServerOptions.IsResilientBackgroundEnabled`
+or `IsSteeringEnabled` to `true` enables the Core task runtime automatically.
 Steering without resilience still uses durable tasks but marks interrupted background
 responses failed rather than re-invoking their handlers. With both options off, stored
 responses run in-process even when another protocol calls `SetResilientTasksEnabled()`.
@@ -101,7 +101,7 @@ public class EchoHandlerConvenience : ResponseHandler
 
         // One call emits all text output events automatically.
         var input = await context.GetInputTextAsync(cancellationToken: cancellationToken);
-        foreach (var evt in stream.OutputItemMessage($"Echo: {input}"))
+        foreach (var evt in stream.EmitOutputItemMessage($"Echo: {input}"))
             yield return evt;
 
         yield return stream.EmitCompleted();
@@ -113,14 +113,14 @@ Available convenience generators (commonly used):
 
 | Method | Description |
 |--------|-------------|
-| `OutputItemMessage(string)` | Emits a complete text message output item |
-| `OutputItemMessage(string, IEnumerable<ResponseMessageAnnotation>)` | Emits a text message with file annotations |
-| `OutputItemMessage(IAsyncEnumerable<string>, CancellationToken)` | Streams tokens as `response.output_text.delta` events |
-| `OutputItemFunctionCall(name, callId, arguments)` | Emits a complete function call output item |
-| `OutputItemFunctionCallOutput(callId, output)` | Emits a function call output (no deltas) |
-| `OutputItemReasoningItem(...)` | Emits a reasoning output item |
-| `OutputItemImageGenCall(resultBase64)` | Emits an image generation result with status transitions |
-| `OutputItemStructuredOutputs(output)` | Emits an arbitrary structured JSON output item |
+| `EmitOutputItemMessage(string)` | Emits a complete text message output item |
+| `EmitOutputItemMessage(string, IEnumerable<ResponseMessageAnnotation>)` | Emits a text message with file annotations |
+| `EmitOutputItemMessage(IAsyncEnumerable<string>, CancellationToken)` | Streams tokens as `response.output_text.delta` events |
+| `EmitOutputItemFunctionCall(name, callId, arguments)` | Emits a complete function call output item |
+| `EmitOutputItemFunctionCallOutput(callId, output)` | Emits a function call output (no deltas) |
+| `EmitOutputItemReasoningItem(...)` | Emits a reasoning output item |
+| `EmitOutputItemImageGenerationCall(resultBase64)` | Emits an image generation result with status transitions |
+| `EmitOutputItemStructuredOutputs(output)` | Emits an arbitrary structured JSON output item |
 
 Additional convenience generators are available for computer calls, local shell calls, function shell calls, apply-patch calls, custom tool call outputs, MCP approval requests/responses, and compaction. Each follows the same pattern — accepts domain parameters and yields the complete `output_item.added` → `output_item.done` event pair.
 

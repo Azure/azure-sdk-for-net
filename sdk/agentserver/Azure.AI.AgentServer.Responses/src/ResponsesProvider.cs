@@ -35,12 +35,12 @@ public abstract class ResponsesProvider
     /// <summary>
     /// Persists a newly created response along with its resolved input items and history item IDs.
     /// </summary>
-    /// <param name="request">The create-response request containing the response snapshot, input items, and history item IDs.</param>
+    /// <param name="content">The create-response content containing the response snapshot, input items, and history item IDs.</param>
     /// <param name="context">The platform context. Use <see cref="PlatformContext.Empty"/> when not applicable.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     [Experimental("OPENAI001")]
     public abstract Task CreateResponseAsync(
-        CreateResponsePersistRequest request,
+        CreateResponseContent content,
         PlatformContext context,
         CancellationToken cancellationToken = default);
 

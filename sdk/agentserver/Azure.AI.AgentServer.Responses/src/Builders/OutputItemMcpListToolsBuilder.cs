@@ -18,7 +18,7 @@ public class OutputItemMcpListToolsBuilder : OutputItemBuilder<OutputItemMcpList
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemMcpListToolsBuilder"/>.
     /// </summary>
-    internal OutputItemMcpListToolsBuilder(ResponseEventStream stream, long outputIndex, string itemId, string serverLabel)
+    internal OutputItemMcpListToolsBuilder(ResponseEventStream stream, int outputIndex, string itemId, string serverLabel)
         : base(stream, outputIndex, itemId)
     {
         _serverLabel = serverLabel;
@@ -55,7 +55,7 @@ public class OutputItemMcpListToolsBuilder : OutputItemBuilder<OutputItemMcpList
     /// <returns>A <see cref="ResponseMCPListToolsInProgressEvent"/>.</returns>
     public virtual ResponseMCPListToolsInProgressEvent EmitInProgress()
     {
-        return new ResponseMCPListToolsInProgressEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex) };
+        return new ResponseMCPListToolsInProgressEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex };
     }
 
     /// <summary>
@@ -65,7 +65,7 @@ public class OutputItemMcpListToolsBuilder : OutputItemBuilder<OutputItemMcpList
     /// <returns>A <see cref="ResponseMCPListToolsCompletedEvent"/>.</returns>
     public virtual ResponseMCPListToolsCompletedEvent EmitCompleted()
     {
-        return new ResponseMCPListToolsCompletedEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex) };
+        return new ResponseMCPListToolsCompletedEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex };
     }
 
     /// <summary>
@@ -75,7 +75,7 @@ public class OutputItemMcpListToolsBuilder : OutputItemBuilder<OutputItemMcpList
     /// <returns>A <see cref="ResponseMCPListToolsFailedEvent"/>.</returns>
     public virtual ResponseMCPListToolsFailedEvent EmitFailed()
     {
-        return new ResponseMCPListToolsFailedEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex) };
+        return new ResponseMCPListToolsFailedEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex };
     }
 
     /// <summary>

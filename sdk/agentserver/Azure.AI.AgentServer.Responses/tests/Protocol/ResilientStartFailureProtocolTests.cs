@@ -151,9 +151,9 @@ public class ResilientStartFailureProtocolTests
         return new TestWebApplicationFactory(
             configureOptions: o =>
             {
-                // ResilientBackground engages the local Core task subsystem for background responses,
+                // IsResilientBackgroundEnabled engages the local Core task subsystem for background responses,
                 // routing through StartResilientTurnAsync where the injected create-time failure occurs.
-                o.ResilientBackground = true;
+                o.IsResilientBackgroundEnabled = true;
             },
             configureTestServices: services =>
             {

@@ -94,7 +94,7 @@ public sealed class TestRecoveryDropPreconditionTests : CrashRecoveryE2ETestBase
         var handler = new TestHandler();
         using var factory = new TestWebApplicationFactory(
             handler,
-            configureOptions: o => o.ResilientBackground = true,
+            configureOptions: o => o.IsResilientBackgroundEnabled = true,
             configureTestServices: services =>
             {
                 services.AddSingleton<ResponsesProvider>(
@@ -128,7 +128,7 @@ public sealed class TestRecoveryDropPreconditionTests : CrashRecoveryE2ETestBase
             => throw new IOException("Simulated transient store read failure.");
 
         public override Task CreateResponseAsync(
-            CreateResponsePersistRequest request, PlatformContext context, CancellationToken cancellationToken = default)
+            CreateResponseContent request, PlatformContext context, CancellationToken cancellationToken = default)
             => _inner.CreateResponseAsync(request, context, cancellationToken);
 
         public override Task UpdateResponseAsync(

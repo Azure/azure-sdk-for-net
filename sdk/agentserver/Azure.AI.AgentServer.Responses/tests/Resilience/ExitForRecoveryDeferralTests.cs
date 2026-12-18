@@ -57,7 +57,7 @@ public sealed class ExitForRecoveryDeferralTests : IDisposable
     private TestWebApplicationFactory NewResilientFactory(TestHandler handler, CountingResponsesProvider provider)
         => new(
             handler,
-            configureOptions: o => o.ResilientBackground = true,
+            configureOptions: o => o.IsResilientBackgroundEnabled = true,
             configureTestServices: services =>
             {
                 services.AddSingleton<ResponsesProvider>(provider);
@@ -528,7 +528,7 @@ public sealed class ExitForRecoveryDeferralTests : IDisposable
         public int CreateCount => Volatile.Read(ref _createCount);
         public int UpdateCount => Volatile.Read(ref _updateCount);
 
-        public override Task CreateResponseAsync(CreateResponsePersistRequest request, PlatformContext context, CancellationToken cancellationToken = default)
+        public override Task CreateResponseAsync(CreateResponseContent request, PlatformContext context, CancellationToken cancellationToken = default)
         {
             Interlocked.Increment(ref _createCount);
             return _inner.CreateResponseAsync(request, context, cancellationToken);

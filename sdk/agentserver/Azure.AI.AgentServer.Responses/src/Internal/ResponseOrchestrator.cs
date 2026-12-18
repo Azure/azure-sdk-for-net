@@ -49,7 +49,7 @@ internal sealed class ResponseOrchestrator
         _eventStreamRegistry = eventStreamRegistry;
         _tracker = tracker;
         _logger = logger;
-        _resilientBackground = options.Value.ResilientBackground;
+        _resilientBackground = options.Value.IsResilientBackgroundEnabled;
     }
 
     // --- Status Helpers ---
@@ -490,7 +490,7 @@ internal sealed class ResponseOrchestrator
                         }
                         else
                         {
-                            await _provider.CreateResponseAsync(new CreateResponsePersistRequest(execution.Response!, inputItems, historyItemIds), context.PlatformContext);
+                            await _provider.CreateResponseAsync(new CreateResponseContent(execution.Response!, inputItems, historyItemIds), context.PlatformContext);
                         }
 
                         // FR-037: record the durable snapshot written at response.created so a
@@ -652,7 +652,7 @@ internal sealed class ResponseOrchestrator
     /// Persists a checkpoint snapshot yielded via <c>stream.Checkpoint()</c> (Row 11 / FR-030..037).
     /// Semantics (all Python-parity with <c>_do_checkpoint_persist</c>):
     /// <list type="bullet">
-    /// <item>No-op unless resilient background (<c>ResilientBackground</c> + <c>store</c> + <c>background</c>).</item>
+    /// <item>No-op unless resilient background (<c>IsResilientBackgroundEnabled</c> + <c>store</c> + <c>background</c>).</item>
     /// <item>Dropped after a terminal status — the terminal write is authoritative (C4/FR-034).</item>
     /// <item>Idempotent — a snapshot byte-identical to the last persisted one is skipped (FR-030).</item>
     /// <item>Status preserved — the response is persisted as-is; the checkpoint never rewrites status.</item>
@@ -811,7 +811,7 @@ internal sealed class ResponseOrchestrator
                             else
                             {
                                 var (inputItems, historyItemIds) = await ResolveItemsForPersistenceAsync(execution.Context);
-                                await _provider.CreateResponseAsync(new CreateResponsePersistRequest(execution.Response, inputItems, historyItemIds), execution.Context?.PlatformContext ?? PlatformContext.Empty);
+                                await _provider.CreateResponseAsync(new CreateResponseContent(execution.Response, inputItems, historyItemIds), execution.Context?.PlatformContext ?? PlatformContext.Empty);
                             }
                         }
                         catch (Exception ex)
@@ -1253,7 +1253,7 @@ internal sealed class ResponseOrchestrator
                     {
                         // Default mode: single persist at non-cancelled terminal state.
                         var (inputItems, historyItemIds) = await ResolveItemsForPersistenceAsync(execution.Context);
-                        await _provider.CreateResponseAsync(new CreateResponsePersistRequest(execution.Response, inputItems, historyItemIds), execution.Context?.PlatformContext ?? PlatformContext.Empty);
+                        await _provider.CreateResponseAsync(new CreateResponseContent(execution.Response, inputItems, historyItemIds), execution.Context?.PlatformContext ?? PlatformContext.Empty);
                     }
                 }
             }

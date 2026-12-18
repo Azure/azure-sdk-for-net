@@ -18,16 +18,16 @@ namespace Azure.AI.AgentServer.Responses;
 /// </para>
 /// </remarks>
 [Experimental("OPENAI001")]
-public sealed class CreateResponsePersistRequest
+public sealed class CreateResponseContent
 {
     /// <summary>
-    /// Initializes a new instance of <see cref="CreateResponsePersistRequest"/>.
+    /// Initializes a new instance of <see cref="CreateResponseContent"/>.
     /// </summary>
     /// <param name="response">The response snapshot to store. Must not be <c>null</c>.</param>
     /// <param name="inputItems">The resolved input items for this response, or <c>null</c> for empty.</param>
     /// <param name="historyItemIds">The resolved history item IDs, or <c>null</c> for empty.</param>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="response"/> is <c>null</c>.</exception>
-    public CreateResponsePersistRequest(
+    public CreateResponseContent(
         ResponseObject response,
         IEnumerable<OutputItem>? inputItems,
         IEnumerable<string>? historyItemIds)

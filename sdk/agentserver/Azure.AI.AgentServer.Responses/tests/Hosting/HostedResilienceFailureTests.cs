@@ -55,7 +55,7 @@ public class HostedResilienceFailureTests
 
         Assert.DoesNotThrow(() =>
             services.AddResponsesServerCore(
-                o => o.ResilientBackground = true,
+                o => o.IsResilientBackgroundEnabled = true,
                 CreateHostedStorage(credential)));
 
         using ServiceProvider provider = services.BuildServiceProvider();
@@ -82,7 +82,7 @@ public class HostedResilienceFailureTests
         services.AddLogging();
         var credential = new TestCredential();
         services.AddResponsesServerCore(
-            o => o.ResilientBackground = true,
+            o => o.IsResilientBackgroundEnabled = true,
             CreateHostedStorage(credential));
 
         Assert.That(
@@ -119,7 +119,7 @@ public class HostedResilienceFailureTests
 
         Assert.DoesNotThrow(() =>
             services.AddResponsesServerCore(
-                o => o.ResilientBackground = true,
+                o => o.IsResilientBackgroundEnabled = true,
                 CreateHostedStorage()));
     }
 
@@ -179,7 +179,7 @@ public class HostedResilienceFailureTests
         // this unit test drives the shared core directly with a fake credential and the hosted
         // storage endpoint so it can assert the hosted composition without a live backend.
         services.AddResponsesServerCore(
-            o => o.ResilientBackground = true,
+            o => o.IsResilientBackgroundEnabled = true,
             CreateHostedStorage());
 
         return services.BuildServiceProvider();

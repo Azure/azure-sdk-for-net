@@ -176,7 +176,7 @@ public class ResponseEventStreamTests
         var fs = stream.AddOutputItemFileSearchCall();
         var ws = stream.AddOutputItemWebSearchCall();
         var ci = stream.AddOutputItemCodeInterpreterCall();
-        var ig = stream.AddOutputItemImageGenCall();
+        var ig = stream.AddOutputItemImageGenerationCall();
         var mcp = stream.AddOutputItemMcpCall("server", "tool");
         var mcpl = stream.AddOutputItemMcpListTools("server");
         var ctc = stream.AddOutputItemCustomToolCall("c1", "tool");

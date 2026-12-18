@@ -751,7 +751,7 @@ public class GetInputItemsProtocolTests : IDisposable
     private sealed class PageWithoutObjectProvider(ResponsesProvider inner) : ResponsesProvider
     {
         public override Task CreateResponseAsync(
-            CreateResponsePersistRequest request, PlatformContext context, CancellationToken cancellationToken = default)
+            CreateResponseContent request, PlatformContext context, CancellationToken cancellationToken = default)
             => inner.CreateResponseAsync(request, context, cancellationToken);
 
         public override Task UpdateResponseAsync(
