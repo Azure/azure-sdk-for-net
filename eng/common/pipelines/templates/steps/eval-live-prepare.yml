@@ -1,0 +1,15 @@
+steps:
+  - script: node --experimental-strip-types --test integration-test/live-executor.test.ts
+    displayName: 'Test live executor registration'
+    workingDirectory: $(Build.SourcesDirectory)/eng/common/scripts/eval
+
+  - template: /eng/common/pipelines/templates/steps/create-authenticated-npmrc.yml
+    parameters:
+      npmrcPath: $(Agent.TempDirectory)/live-eval-specs.npmrc
+
+  - script: echo "##vso[task.setvariable variable=NPM_CONFIG_USERCONFIG]$(Agent.TempDirectory)/live-eval-specs.npmrc"
+    displayName: 'Use isolated specs npm configuration'
+
+  - template: /eng/common/pipelines/templates/steps/eval-live-cleanup.yml
+    parameters:
+      typeSpecProject: specification/contosowidgetmanager/Contoso.WidgetManager

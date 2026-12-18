@@ -51,6 +51,10 @@ parameters:
     # --tag does not filter Prepare's matrix; align evalGlobs so every eval has matching stimuli.
     type: object
     default: []
+  - name: evalEnvironment
+    # Additional environment variables for the eval process only.
+    type: object
+    default: {}
   - name: threshold
     # Pass-rate gate forwarded to `vally eval --threshold` and the shard verdict. Repos may override.
     type: number
@@ -112,6 +116,7 @@ extends:
               UseAzSdkAuthentication: ${{ parameters.UseAzSdkAuthentication }}
               azureSubscription: ${{ parameters.azureSubscription }}
               vallyArguments: ${{ parameters.vallyArguments }}
+              evalEnvironment: ${{ parameters.evalEnvironment }}
               failOnFailedTests: ${{ parameters.failOnFailedTests }}
               threshold: ${{ parameters.threshold }}
               preEvalTemplate: ${{ parameters.preEvalTemplate }}
