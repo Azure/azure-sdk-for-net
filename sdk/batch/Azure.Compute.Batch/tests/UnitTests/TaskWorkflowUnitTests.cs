@@ -263,6 +263,50 @@ namespace Azure.Compute.Batch.Tests.UnitTests
             Assert.AreEqual(0, result.FailCount);
         }
 
+        [TestCase(404, "JobNotFound", 2)]
+        [TestCase(403, "AuthorizationFailure", 2)]
+        [TestCase(413, "RequestBodyTooLarge", 1)]
+        public void ServerError_UnhandledError_IsNotSwallowed(int status, string errorCode, int tasksCount)
+        {
+            // Arrange
+            Mock<BatchClient> clientMock = new Mock<BatchClient>();
+
+            int CreateTaskCollectionAsyncCall = 0;
+            clientMock.Setup(c => c.CreateTaskCollectionAsync(
+               It.IsAny<string>(),
+               It.IsAny<BatchTaskGroup>(),
+               It.IsAny<TimeSpan?>(),
+               It.IsAny<DateTimeOffset?>(),
+               It.IsAny<CancellationToken>())
+           )
+           .ReturnsAsync((string jobId, BatchTaskGroup taskCollection, int? timeOutInSeconds, DateTimeOffset? ocpdate, CancellationToken cancellationToken) =>
+           {
+               CreateTaskCollectionAsyncCall++;
+               throw new RequestFailedException(status: status, message: "Request failed", errorCode: errorCode, null);
+           }
+           );
+
+            BatchClient batchClient = clientMock.Object;
+            TasksWorkflowManager addTasksWorkflowManager = new TasksWorkflowManager(batchClient, "jobId", null);
+
+            List<BatchTaskCreateOptions> tasks = new List<BatchTaskCreateOptions>();
+            for (int i = 0; i < tasksCount; i++)
+            {
+                tasks.Add(new BatchTaskCreateOptions($"task{i}", "cmd /c echo Hello World"));
+            }
+
+            // Act
+            ParallelOperationsException e = Assert.ThrowsAsync<ParallelOperationsException>(async () => await addTasksWorkflowManager.AddTasksAsync(tasks, "jobId"));
+
+            // Assert
+            Assert.AreEqual(1, CreateTaskCollectionAsyncCall);
+            Assert.AreEqual(1, e.InnerExceptions.Count);
+            RequestFailedException inner = e.InnerExceptions[0] as RequestFailedException;
+            Assert.NotNull(inner);
+            Assert.AreEqual(status, inner.Status);
+            Assert.AreEqual(errorCode, inner.ErrorCode);
+        }
+
         [Test]
         public async Task Tasks_10000_Parrellel_10()
         {

@@ -262,6 +262,11 @@ namespace Azure.Compute.Batch
                     }
                     return;
                 }
+
+                // Any other failure means none of the tasks in this request were added. Rethrow so the
+                // pending leg faults and the error surfaces from AddTasksAsync as a ParallelOperationsException,
+                // instead of the tasks being dropped silently.
+                throw;
             }
         }
 
