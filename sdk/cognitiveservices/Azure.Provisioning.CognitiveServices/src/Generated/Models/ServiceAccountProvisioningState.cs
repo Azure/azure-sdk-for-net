@@ -28,6 +28,8 @@ namespace Azure.Provisioning.CognitiveServices
         Canceled = 7,
         /// <summary> ResolvingDns. </summary>
         [DataMember(Name = "ResolvingDNS")]
-        ResolvingDns = 6
+        ResolvingDns = 6,
+        /// <summary> ExtensionUnreachable. </summary>
+        ExtensionUnreachable = 8
     }
 }

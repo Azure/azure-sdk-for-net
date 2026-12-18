@@ -50,7 +50,7 @@ public class BasicCognitiveServicesTests
             @description('The location for the resource(s) to be deployed.')
             param location string = resourceGroup().location
 
-            resource account 'Microsoft.CognitiveServices/accounts@2026-05-01' = {
+            resource account 'Microsoft.CognitiveServices/accounts@2026-11-15-preview' = {
               name: take('account-${uniqueString(resourceGroup().id)}', 64)
               location: location
               identity: {

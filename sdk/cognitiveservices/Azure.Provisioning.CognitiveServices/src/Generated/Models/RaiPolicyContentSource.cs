@@ -21,6 +21,14 @@ namespace Azure.Provisioning.CognitiveServices
         /// <summary> PreRun. </summary>
         PreRun = 4,
         /// <summary> PostRun. </summary>
-        PostRun = 5
+        PostRun = 5,
+        /// <summary> Content evaluated when an agent execution session starts. </summary>
+        AgentStartup = 6,
+        /// <summary> Content evaluated before a model call is made. </summary>
+        PreModelCall = 7,
+        /// <summary> Content evaluated after a model call returns. </summary>
+        PostModelCall = 8,
+        /// <summary> Content evaluated when an agent execution session shuts down. </summary>
+        AgentShutdown = 9
     }
 }

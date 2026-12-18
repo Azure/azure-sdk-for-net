@@ -173,6 +173,9 @@ namespace Azure.Provisioning.CognitiveServices
         GenericRest = 69,
         /// <summary> RemoteTool. </summary>
         RemoteTool = 109,
+        /// <summary> Connection to an endpoint described by an OpenAPI specification. </summary>
+        [DataMember(Name = "OpenAPI")]
+        OpenApi = 120,
         /// <summary> AmazonMws. </summary>
         AmazonMws = 70,
         /// <summary> Concur. </summary>

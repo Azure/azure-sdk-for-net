@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -15,6 +16,8 @@ namespace Azure.Provisioning.CognitiveServices
     {
         private BicepValue<CognitiveServicesAccountDeploymentProvisioningState> _provisioningState;
         private CognitiveServicesAccountDeploymentModel _model;
+        private BicepValue<ResourceIdentifier> _contextCacheContainerId;
+        private DeploymentSpeculativeDecoding _speculativeDecoding;
         private CognitiveServicesAccountDeploymentScaleSettings _scaleSettings;
         private BicepDictionary<string> _capabilities;
         private BicepValue<string> _raiPolicyName;
@@ -57,6 +60,36 @@ namespace Azure.Provisioning.CognitiveServices
             {
                 Initialize();
                 AssignOrReplace(ref _model, value);
+            }
+        }
+
+        /// <summary> Gets or sets the ContextCacheContainerId. </summary>
+        public BicepValue<ResourceIdentifier> ContextCacheContainerId
+        {
+            get
+            {
+                Initialize();
+                return _contextCacheContainerId;
+            }
+            set
+            {
+                Initialize();
+                _contextCacheContainerId.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the SpeculativeDecoding. </summary>
+        public DeploymentSpeculativeDecoding SpeculativeDecoding
+        {
+            get
+            {
+                Initialize();
+                return _speculativeDecoding;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _speculativeDecoding, value);
             }
         }
 
@@ -256,6 +289,8 @@ namespace Azure.Provisioning.CognitiveServices
             base.DefineProvisionableProperties();
             _provisioningState = DefineProperty<CognitiveServicesAccountDeploymentProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             _model = DefineModelProperty<CognitiveServicesAccountDeploymentModel>(nameof(Model), new string[] { "model" });
+            _contextCacheContainerId = DefineProperty<ResourceIdentifier>(nameof(ContextCacheContainerId), new string[] { "contextCacheContainerId" });
+            _speculativeDecoding = DefineModelProperty<DeploymentSpeculativeDecoding>(nameof(SpeculativeDecoding), new string[] { "speculativeDecoding" });
             _scaleSettings = DefineModelProperty<CognitiveServicesAccountDeploymentScaleSettings>(nameof(ScaleSettings), new string[] { "scaleSettings" });
             _capabilities = DefineDictionaryProperty<string>(nameof(Capabilities), new string[] { "capabilities" }, isOutput: true);
             _raiPolicyName = DefineProperty<string>(nameof(RaiPolicyName), new string[] { "raiPolicyName" });
