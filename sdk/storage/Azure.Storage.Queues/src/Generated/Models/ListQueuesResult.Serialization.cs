@@ -91,6 +91,23 @@ namespace Azure.Storage.Queues.Models
             return DeserializeListQueuesResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListQueuesResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListQueuesResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListQueuesResult>(AzureStorageQueuesContext.Default))
+            {
+                return ModelReaderWriter.Read<ListQueuesResult>(response.Content, options, AzureStorageQueuesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeListQueuesResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -199,7 +216,8 @@ namespace Azure.Storage.Queues.Models
                     List<QueueItem> array = new List<QueueItem>();
                     foreach (var e in child.Elements("Queue"))
                     {
-                        array.Add(QueueItem.DeserializeQueueItem(e, options));
+                        QueueItem queueItem = options.ShouldReadThroughProxy<QueueItem>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<QueueItem>(e.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : QueueItem.DeserializeQueueItem(e, options);
+                        array.Add(queueItem);
                     }
                     queueItems = array;
                     continue;

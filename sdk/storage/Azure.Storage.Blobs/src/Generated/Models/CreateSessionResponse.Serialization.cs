@@ -84,6 +84,23 @@ namespace Azure.Storage.Blobs.Models
             return DeserializeCreateSessionResponse(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CreateSessionResponse"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static CreateSessionResponse FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<CreateSessionResponse>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<CreateSessionResponse>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeCreateSessionResponse(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -172,7 +189,7 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "Credentials")
                 {
-                    credentials = SessionCredentials.DeserializeSessionCredentials(child, options);
+                    credentials = options.ShouldReadThroughProxy<SessionCredentials>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<SessionCredentials>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : SessionCredentials.DeserializeSessionCredentials(child, options);
                     continue;
                 }
             }

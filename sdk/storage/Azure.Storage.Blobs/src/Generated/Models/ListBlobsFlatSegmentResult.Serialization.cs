@@ -91,6 +91,23 @@ namespace Azure.Storage.Blobs.Models
             return DeserializeListBlobsFlatSegmentResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListBlobsFlatSegmentResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListBlobsFlatSegmentResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListBlobsFlatSegmentResult>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListBlobsFlatSegmentResult>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeListBlobsFlatSegmentResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -214,7 +231,8 @@ namespace Azure.Storage.Blobs.Models
                     List<BlobItemInternal> array = new List<BlobItemInternal>();
                     foreach (var e in child.Elements("Blob"))
                     {
-                        array.Add(BlobItemInternal.DeserializeBlobItemInternal(e, options));
+                        BlobItemInternal blobItemInternal = options.ShouldReadThroughProxy<BlobItemInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobItemInternal>(e.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobItemInternal.DeserializeBlobItemInternal(e, options);
+                        array.Add(blobItemInternal);
                     }
                     blobItems = array;
                     continue;

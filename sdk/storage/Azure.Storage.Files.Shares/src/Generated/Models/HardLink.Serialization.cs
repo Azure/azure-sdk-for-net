@@ -130,7 +130,7 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "FileName")
                 {
-                    fileName = StringEncoded.DeserializeStringEncoded(child, options);
+                    fileName = options.ShouldReadThroughProxy<StringEncoded>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<StringEncoded>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : StringEncoded.DeserializeStringEncoded(child, options);
                     continue;
                 }
                 if (localName == "ParentId")

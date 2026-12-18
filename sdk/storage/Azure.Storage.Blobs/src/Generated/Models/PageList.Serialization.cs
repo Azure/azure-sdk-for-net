@@ -86,6 +86,23 @@ namespace Azure.Storage.Blobs.Models
             return DeserializePageList(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PageList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PageList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PageList>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<PageList>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializePageList(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -162,7 +179,8 @@ namespace Azure.Storage.Blobs.Models
                     {
                         pageRange = new List<PageRange>();
                     }
-                    pageRange.Add(Models.PageRange.DeserializePageRange(child, options));
+                    PageRange pageRange0 = options.ShouldReadThroughProxy<PageRange>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<PageRange>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : Models.PageRange.DeserializePageRange(child, options);
+                    pageRange.Add(pageRange0);
                     continue;
                 }
                 if (localName == "ClearRange")
@@ -171,7 +189,8 @@ namespace Azure.Storage.Blobs.Models
                     {
                         clearRange = new List<ClearRange>();
                     }
-                    clearRange.Add(Models.ClearRange.DeserializeClearRange(child, options));
+                    ClearRange clearRange0 = options.ShouldReadThroughProxy<ClearRange>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<ClearRange>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : Models.ClearRange.DeserializeClearRange(child, options);
+                    clearRange.Add(clearRange0);
                     continue;
                 }
                 if (localName == "NextMarker")

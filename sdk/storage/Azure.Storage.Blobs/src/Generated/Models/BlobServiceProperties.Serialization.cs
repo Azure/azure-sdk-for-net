@@ -86,6 +86,15 @@ namespace Azure.Storage.Blobs.Models
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "StorageServiceProperties");
+            return content;
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobServiceProperties"/> from. </param>
         public static explicit operator BlobServiceProperties(Response response)
         {
@@ -96,6 +105,23 @@ namespace Azure.Storage.Blobs.Models
             }
 
             return DeserializeBlobServiceProperties(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobServiceProperties"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BlobServiceProperties FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BlobServiceProperties>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<BlobServiceProperties>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeBlobServiceProperties(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -197,17 +223,17 @@ namespace Azure.Storage.Blobs.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Logging")
                 {
-                    logging = BlobAnalyticsLogging.DeserializeBlobAnalyticsLogging(child, options);
+                    logging = options.ShouldReadThroughProxy<BlobAnalyticsLogging>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobAnalyticsLogging>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobAnalyticsLogging.DeserializeBlobAnalyticsLogging(child, options);
                     continue;
                 }
                 if (localName == "HourMetrics")
                 {
-                    hourMetrics = BlobMetrics.DeserializeBlobMetrics(child, options);
+                    hourMetrics = options.ShouldReadThroughProxy<BlobMetrics>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobMetrics>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobMetrics.DeserializeBlobMetrics(child, options);
                     continue;
                 }
                 if (localName == "MinuteMetrics")
                 {
-                    minuteMetrics = BlobMetrics.DeserializeBlobMetrics(child, options);
+                    minuteMetrics = options.ShouldReadThroughProxy<BlobMetrics>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobMetrics>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobMetrics.DeserializeBlobMetrics(child, options);
                     continue;
                 }
                 if (localName == "DefaultServiceVersion")
@@ -217,12 +243,12 @@ namespace Azure.Storage.Blobs.Models
                 }
                 if (localName == "DeleteRetentionPolicy")
                 {
-                    deleteRetentionPolicy = BlobRetentionPolicy.DeserializeBlobRetentionPolicy(child, options);
+                    deleteRetentionPolicy = options.ShouldReadThroughProxy<BlobRetentionPolicy>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobRetentionPolicy>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobRetentionPolicy.DeserializeBlobRetentionPolicy(child, options);
                     continue;
                 }
                 if (localName == "StaticWebsite")
                 {
-                    staticWebsite = BlobStaticWebsite.DeserializeBlobStaticWebsite(child, options);
+                    staticWebsite = options.ShouldReadThroughProxy<BlobStaticWebsite>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobStaticWebsite>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobStaticWebsite.DeserializeBlobStaticWebsite(child, options);
                     continue;
                 }
                 if (localName == "Cors")
@@ -230,7 +256,8 @@ namespace Azure.Storage.Blobs.Models
                     List<BlobCorsRule> array = new List<BlobCorsRule>();
                     foreach (var e in child.Elements("CorsRule"))
                     {
-                        array.Add(BlobCorsRule.DeserializeBlobCorsRule(e, options));
+                        BlobCorsRule blobCorsRule = options.ShouldReadThroughProxy<BlobCorsRule>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobCorsRule>(e.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobCorsRule.DeserializeBlobCorsRule(e, options);
+                        array.Add(blobCorsRule);
                     }
                     cors = array;
                     continue;

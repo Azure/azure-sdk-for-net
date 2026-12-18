@@ -91,6 +91,15 @@ namespace Azure.Storage.Blobs.Models
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "Tags");
+            return content;
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobTags"/> from. </param>
         public static explicit operator BlobTags(Response response)
         {
@@ -101,6 +110,23 @@ namespace Azure.Storage.Blobs.Models
             }
 
             return DeserializeBlobTags(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BlobTags"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static BlobTags FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<BlobTags>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<BlobTags>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeBlobTags(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -160,7 +186,8 @@ namespace Azure.Storage.Blobs.Models
                     List<BlobTag> array = new List<BlobTag>();
                     foreach (var e in child.Elements("Tag"))
                     {
-                        array.Add(BlobTag.DeserializeBlobTag(e, options));
+                        BlobTag blobTag = options.ShouldReadThroughProxy<BlobTag>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobTag>(e.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobTag.DeserializeBlobTag(e, options);
+                        array.Add(blobTag);
                     }
                     blobTagSet = array;
                     continue;

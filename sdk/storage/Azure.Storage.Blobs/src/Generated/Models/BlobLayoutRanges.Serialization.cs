@@ -131,7 +131,8 @@ namespace Azure.Storage.Blobs.Models
                     {
                         range = new List<BlobLayoutRangeInternal>();
                     }
-                    range.Add(BlobLayoutRangeInternal.DeserializeBlobLayoutRangeInternal(child, options));
+                    BlobLayoutRangeInternal blobLayoutRangeInternal = options.ShouldReadThroughProxy<BlobLayoutRangeInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<BlobLayoutRangeInternal>(child.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : BlobLayoutRangeInternal.DeserializeBlobLayoutRangeInternal(child, options);
+                    range.Add(blobLayoutRangeInternal);
                     continue;
                 }
             }

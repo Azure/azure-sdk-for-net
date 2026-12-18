@@ -91,6 +91,15 @@ namespace Azure.Storage.Queues.Models
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "SignedIdentifiers");
+            return content;
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="QueueSignedIdentifiers"/> from. </param>
         public static explicit operator QueueSignedIdentifiers(Response response)
         {
@@ -101,6 +110,23 @@ namespace Azure.Storage.Queues.Models
             }
 
             return DeserializeQueueSignedIdentifiers(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="QueueSignedIdentifiers"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static QueueSignedIdentifiers FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<QueueSignedIdentifiers>(AzureStorageQueuesContext.Default))
+            {
+                return ModelReaderWriter.Read<QueueSignedIdentifiers>(response.Content, options, AzureStorageQueuesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeQueueSignedIdentifiers(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -155,7 +181,8 @@ namespace Azure.Storage.Queues.Models
                 string localName = child.Name.LocalName;
                 if (localName == "SignedIdentifier")
                 {
-                    items.Add(QueueSignedIdentifier.DeserializeQueueSignedIdentifier(child, options));
+                    QueueSignedIdentifier queueSignedIdentifier = options.ShouldReadThroughProxy<QueueSignedIdentifier>(AzureStorageQueuesContext.Default) ? ModelReaderWriter.Read<QueueSignedIdentifier>(child.GetUtf8Bytes(), options, AzureStorageQueuesContext.Default) : QueueSignedIdentifier.DeserializeQueueSignedIdentifier(child, options);
+                    items.Add(queueSignedIdentifier);
                     continue;
                 }
             }

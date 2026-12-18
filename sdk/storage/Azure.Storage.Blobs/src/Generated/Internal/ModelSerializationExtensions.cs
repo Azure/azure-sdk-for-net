@@ -15,11 +15,13 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
+using System.Xml.Schema;
 using Azure.Core;
 
 #pragma warning disable SCME0004 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -44,6 +46,7 @@ namespace Azure.Storage.Blobs
             IgnoreProcessingInstructions = true,
             IgnoreComments = true
         };
+        private static readonly ConditionalWeakTable<ModelReaderWriterOptions, ModelReaderWriterOptions> ClientXmlOptions = new ConditionalWeakTable<ModelReaderWriterOptions, ModelReaderWriterOptions>();
 
         public static object GetObject(this JsonElement element)
         {
@@ -253,7 +256,11 @@ namespace Azure.Storage.Blobs
                     writer.WriteNullValue();
                     break;
                 case IJsonModel<T> jsonModel:
-                    jsonModel.Write(writer, options ?? WireOptions);
+                    options ??= WireOptions;
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+                    jsonModel = options.ResolveProxy(jsonModel);
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+                    jsonModel.Write(writer, options);
                     break;
                 case byte[] bytes:
                     writer.WriteBase64StringValue(bytes);
@@ -355,6 +362,26 @@ namespace Azure.Storage.Blobs
 #endif
         }
 
+        public static bool ShouldReadThroughProxy<T>(this ModelReaderWriterOptions options, ModelReaderWriterContext context)
+        {
+            return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml && context.TryGetTypeBuilder(typeof(T), out _);
+        }
+
+        public static ModelReaderWriterOptions ToWireOptions(this ClientOptions clientOptions)
+        {
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+            if (!clientOptions.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions options))
+            {
+                return WireOptions;
+            }
+            if (clientOptions.TryCreateModelReaderWriterOptions("X", out ModelReaderWriterOptions xmlOptions))
+            {
+                ClientXmlOptions.Add(options, xmlOptions);
+            }
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+            return options;
+        }
+
         public static DateTimeOffset GetDateTimeOffset(this XElement element, string format) => format switch
         {
             "U" => DateTimeOffset.FromUnixTimeSeconds((long)element),
@@ -369,6 +396,17 @@ namespace Azure.Storage.Blobs
             "D" => Convert.FromBase64String(element.Value),
             _ => throw new ArgumentException("Format is not supported: ", nameof(format))
         };
+
+        public static BinaryData GetUtf8Bytes(this XElement element) => BinaryData.FromString(element.ToString(SaveOptions.DisableFormatting));
+
+        public static ModelReaderWriterOptions ToXmlOptions(this ModelReaderWriterOptions options)
+        {
+            if (options.Format == "X")
+            {
+                return options;
+            }
+            return ClientXmlOptions.TryGetValue(options, out ModelReaderWriterOptions xmlOptions) ? xmlOptions : ModelReaderWriterOptions.Xml;
+        }
 
         public static void WriteStringValue(this XmlWriter writer, DateTimeOffset value, string format)
         {
@@ -387,13 +425,19 @@ namespace Azure.Storage.Blobs
 
         public static void WriteObjectValue<T>(this XmlWriter writer, T value, ModelReaderWriterOptions options = null, string nameHint = null)
         {
+            options ??= WireOptions;
             switch (value)
             {
-                case IXmlSerializable xmlSerializable:
+                case IXmlSerializable xmlSerializable when !options.ShouldWriteThroughProxy():
                     xmlSerializable.Write(writer, nameHint);
                     break;
                 case IPersistableModel<T> persistableModel:
-                    BinaryData data = ModelReaderWriter.Write(persistableModel, options ?? WireOptions, AzureStorageBlobsContext.Default);
+                    options ??= WireOptions;
+                    if (options.Format == "W" && persistableModel.GetFormatFromOptions(options) != "X")
+                    {
+                        options = options.ToXmlOptions();
+                    }
+                    BinaryData data = ModelReaderWriter.Write(persistableModel, options, AzureStorageBlobsContext.Default);
                     using (Stream stream = data.ToStream())
                     {
                         using (XmlReader reader = XmlReader.Create(stream, XmlReaderSettings))
@@ -401,23 +445,45 @@ namespace Azure.Storage.Blobs
                             reader.MoveToContent();
                             if (nameHint != null)
                             {
-                                writer.WriteStartElement(nameHint);
+                                writer.WriteStartElement(reader.Prefix, nameHint, reader.NamespaceURI);
                                 writer.WriteAttributes(reader, true);
-                                reader.ReadStartElement();
-                                while (reader.NodeType != XmlNodeType.EndElement)
-                                {
-                                    writer.WriteNode(reader, true);
-                                }
-                                writer.WriteEndElement();
                             }
                             else
                             {
-                                writer.WriteAttributes(reader, true);
+                                while (reader.MoveToNextAttribute())
+                                {
+                                    if (reader.NamespaceURI == XNamespace.Xmlns.NamespaceName)
+                                    {
+                                        continue;
+                                    }
+                                    if (reader.LocalName == "type" && reader.NamespaceURI == XmlSchema.InstanceNamespace)
+                                    {
+                                        string typeName = reader.Value;
+                                        int separator = typeName.IndexOf(':');
+                                        string typeNamespace = reader.LookupNamespace(separator < 0 ? string.Empty : typeName.Substring(0, separator));
+                                        if (typeNamespace != null)
+                                        {
+                                            writer.WriteStartAttribute(reader.Prefix, reader.LocalName, reader.NamespaceURI);
+                                            writer.WriteQualifiedName(typeName.Substring(separator + 1), typeNamespace);
+                                            writer.WriteEndAttribute();
+                                            continue;
+                                        }
+                                    }
+                                    writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
+                                }
+                                reader.MoveToElement();
+                            }
+                            if (!reader.IsEmptyElement)
+                            {
                                 reader.ReadStartElement();
                                 while (reader.NodeType != XmlNodeType.EndElement)
                                 {
                                     writer.WriteNode(reader, true);
                                 }
+                            }
+                            if (nameHint != null)
+                            {
+                                writer.WriteEndElement();
                             }
                         }
                     }
@@ -433,6 +499,11 @@ namespace Azure.Storage.Blobs
             using MemoryStream stream = new MemoryStream(capacity);
             value.WriteTo(stream);
             writer.WriteBase64StringValue(stream.GetBuffer().AsSpan(0, (int)stream.Position));
+        }
+
+        public static bool ShouldWriteThroughProxy(this ModelReaderWriterOptions options)
+        {
+            return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml;
         }
     }
 }

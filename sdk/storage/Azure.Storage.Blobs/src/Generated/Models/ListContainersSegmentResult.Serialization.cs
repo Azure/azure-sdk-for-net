@@ -91,6 +91,23 @@ namespace Azure.Storage.Blobs.Models
             return DeserializeListContainersSegmentResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListContainersSegmentResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListContainersSegmentResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListContainersSegmentResult>(AzureStorageBlobsContext.Default))
+            {
+                return ModelReaderWriter.Read<ListContainersSegmentResult>(response.Content, options, AzureStorageBlobsContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeListContainersSegmentResult(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
+        }
+
         /// <param name="writer"> The XML writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         /// <param name="nameHint"> An optional name hint. </param>
@@ -205,7 +222,8 @@ namespace Azure.Storage.Blobs.Models
                     List<ContainerItemInternal> array = new List<ContainerItemInternal>();
                     foreach (var e in child.Elements("Container"))
                     {
-                        array.Add(ContainerItemInternal.DeserializeContainerItemInternal(e, options));
+                        ContainerItemInternal containerItemInternal = options.ShouldReadThroughProxy<ContainerItemInternal>(AzureStorageBlobsContext.Default) ? ModelReaderWriter.Read<ContainerItemInternal>(e.GetUtf8Bytes(), options, AzureStorageBlobsContext.Default) : ContainerItemInternal.DeserializeContainerItemInternal(e, options);
+                        array.Add(containerItemInternal);
                     }
                     containerItems = array;
                     continue;

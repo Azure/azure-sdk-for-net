@@ -131,12 +131,12 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "SMB")
                 {
-                    smb = ShareSmbSettings.DeserializeShareSmbSettings(child, options);
+                    smb = options.ShouldReadThroughProxy<ShareSmbSettings>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareSmbSettings>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareSmbSettings.DeserializeShareSmbSettings(child, options);
                     continue;
                 }
                 if (localName == "NFS")
                 {
-                    nfs = ShareNfsSettings.DeserializeShareNfsSettings(child, options);
+                    nfs = options.ShouldReadThroughProxy<ShareNfsSettings>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareNfsSettings>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareNfsSettings.DeserializeShareNfsSettings(child, options);
                     continue;
                 }
             }

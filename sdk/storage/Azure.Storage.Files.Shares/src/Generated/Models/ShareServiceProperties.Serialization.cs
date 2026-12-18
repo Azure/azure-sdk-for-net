@@ -86,6 +86,15 @@ namespace Azure.Storage.Files.Shares.Models
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "StorageServiceProperties");
+            return content;
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ShareServiceProperties"/> from. </param>
         public static explicit operator ShareServiceProperties(Response response)
         {
@@ -96,6 +105,23 @@ namespace Azure.Storage.Files.Shares.Models
             }
 
             return DeserializeShareServiceProperties(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ShareServiceProperties"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ShareServiceProperties FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ShareServiceProperties>(AzureStorageFilesSharesContext.Default))
+            {
+                return ModelReaderWriter.Read<ShareServiceProperties>(response.Content, options, AzureStorageFilesSharesContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeShareServiceProperties(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -176,17 +202,17 @@ namespace Azure.Storage.Files.Shares.Models
                 string localName = child.Name.LocalName;
                 if (localName == "HourMetrics")
                 {
-                    hourMetrics = ShareMetrics.DeserializeShareMetrics(child, options);
+                    hourMetrics = options.ShouldReadThroughProxy<ShareMetrics>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareMetrics>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareMetrics.DeserializeShareMetrics(child, options);
                     continue;
                 }
                 if (localName == "MinuteMetrics")
                 {
-                    minuteMetrics = ShareMetrics.DeserializeShareMetrics(child, options);
+                    minuteMetrics = options.ShouldReadThroughProxy<ShareMetrics>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareMetrics>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareMetrics.DeserializeShareMetrics(child, options);
                     continue;
                 }
                 if (localName == "ProtocolSettings")
                 {
-                    protocol = ShareProtocolSettings.DeserializeShareProtocolSettings(child, options);
+                    protocol = options.ShouldReadThroughProxy<ShareProtocolSettings>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareProtocolSettings>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareProtocolSettings.DeserializeShareProtocolSettings(child, options);
                     continue;
                 }
                 if (localName == "Cors")
@@ -194,7 +220,8 @@ namespace Azure.Storage.Files.Shares.Models
                     List<ShareCorsRule> array = new List<ShareCorsRule>();
                     foreach (var e in child.Elements("CorsRule"))
                     {
-                        array.Add(ShareCorsRule.DeserializeShareCorsRule(e, options));
+                        ShareCorsRule shareCorsRule = options.ShouldReadThroughProxy<ShareCorsRule>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<ShareCorsRule>(e.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : ShareCorsRule.DeserializeShareCorsRule(e, options);
+                        array.Add(shareCorsRule);
                     }
                     cors = array;
                     continue;

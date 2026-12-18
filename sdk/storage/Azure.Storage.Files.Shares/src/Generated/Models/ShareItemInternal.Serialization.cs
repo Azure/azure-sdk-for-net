@@ -183,7 +183,7 @@ namespace Azure.Storage.Files.Shares.Models
                 }
                 if (localName == "Properties")
                 {
-                    properties = SharePropertiesInternal.DeserializeSharePropertiesInternal(child, options);
+                    properties = options.ShouldReadThroughProxy<SharePropertiesInternal>(AzureStorageFilesSharesContext.Default) ? ModelReaderWriter.Read<SharePropertiesInternal>(child.GetUtf8Bytes(), options, AzureStorageFilesSharesContext.Default) : SharePropertiesInternal.DeserializeSharePropertiesInternal(child, options);
                     continue;
                 }
                 if (localName == "Metadata")
