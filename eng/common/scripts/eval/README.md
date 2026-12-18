@@ -7,7 +7,7 @@ the committed `package-lock.json` instead of resolved fresh from semver ranges o
 It lives under `eng/common` so it syncs to every repo that consumes the shared eval pipeline
 templates.
 
-- This evaluator package's only dependency is `@microsoft/vally-cli`, pinned to the version CI should evaluate with.
+- Direct dev dependencies are `@microsoft/vally-cli`, matching-version `@microsoft/vally` for the live executor plugin, and `yaml` for integration tests.
 - `package-lock.json` must be committed so `npm ci` is deterministic.
 - Optional Blob publication is isolated in [publisher](publisher/), with
   its own pnpm package/lock for **fflate only** and CLI/PowerShell tests. Shard evaluator
@@ -295,7 +295,7 @@ The standalone Blob publisher uses the same execution model; it adds no compiler
 
 ## Updating the Vally CLI version
 
-1. Bump `@microsoft/vally-cli` in `package.json`.
+1. Bump `@microsoft/vally-cli` and `@microsoft/vally` together in `package.json`.
 2. Run `npm install --package-lock-only --registry https://registry.npmjs.org/` to refresh `package-lock.json`.
 3. Commit both files in the same PR. The eval pipelines' path triggers include
    `eng/common/scripts/eval/**`, so CI re-runs against the new version automatically.

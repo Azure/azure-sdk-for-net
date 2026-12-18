@@ -36,17 +36,21 @@ extends:
     vallyRoot: evals
     evalGlobs:
       - 'workflows/live/*.eval.yaml'
+    # CLI plugin paths resolve relative to the selected eval file.
+    vallyArguments:
+      - '--executor-plugin'
+      - '../../../eng/common/scripts/eval/live-executor.js'
     # Run each shard under AzureCLI@2 so the real MCP's DevOps calls are authenticated.
     UseAzSdkAuthentication: true
     azureSubscription: ${{ variables.EvalAzureSubscription }}
+    evalEnvironment:
+      GITHUB_PERSONAL_ACCESS_TOKEN: $(LIVE_EVAL_GITHUB_TOKEN)
+      GITHUB_COPILOT_API_TOKEN: $(COPILOT_GITHUB_TOKEN)
     failOnFailedTests: true
     # Live scenarios are end-to-end, so give each shard more headroom than the report-only tiers.
-    shardTimeoutInMinutes: 45
+    shardTimeoutInMinutes: 60
     # Pass-rate gate for `vally eval`. This tier gates (failOnFailedTests: true), so the threshold
     # is the real bar the nightly run must clear; raise it here as live coverage stabilizes.
     threshold: 0.8
-    # This repo needs no repo-specific setup (the live MCP is built by the common BuildMcp job).
-    # A spec/language repo that must start its own bot / server / MCP copies the example hook and
-    # points these at it — see eng/common/pipelines/templates/steps/eval-hook-example.yml.
-    # preEvalTemplate: /eng/pipelines/eval/start-my-bot.yml
-    # postEvalTemplate: /eng/pipelines/eval/stop-my-bot.yml
+    preEvalTemplate: /eng/common/pipelines/templates/steps/eval-live-prepare.yml
+    postEvalTemplate: /eng/common/pipelines/templates/steps/eval-live-cleanup.yml

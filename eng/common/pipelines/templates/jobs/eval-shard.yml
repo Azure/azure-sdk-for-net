@@ -14,6 +14,9 @@ parameters:
     # --tag does not filter the supplied matrix; each planned eval must retain matching stimuli.
     type: object
     default: []
+  - name: evalEnvironment
+    type: object
+    default: {}
   - name: failOnFailedTests
     # Match Summary's gate; multi-run gating is not currently supported.
     type: boolean
@@ -144,6 +147,8 @@ jobs:
           # Existing custom templates keep their contract unless opting into the argument list.
           ${{ if ne(length(parameters.vallyArguments), 0) }}:
             vallyArguments: ${{ parameters.vallyArguments }}
+          ${{ if ne(length(parameters.evalEnvironment), 0) }}:
+            evalEnvironment: ${{ parameters.evalEnvironment }}
 
       # Optional repo-specific teardown after the eval.
       - ${{ if parameters.postEvalTemplate }}:

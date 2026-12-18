@@ -108,6 +108,23 @@ describe("eval template authentication source contract", () => {
     assert.match(invokeStep, /^          \$\{\{ if ne\(parameters\.azureSubscription, ''\) \}\}:\r?\n            azureSubscription: \$\{\{ parameters\.azureSubscription \}\}\r?$/m);
   });
 
+  it("passes the live GitHub token through to the eval process without enabling it by default", () => {
+    const live = load("../../../pipelines/live-eval.yml");
+    const stage = load("../../../pipelines/templates/stages/archetype-eval.yml");
+    const shard = load("../../../pipelines/templates/jobs/eval-shard.yml");
+    assert.match(live, /^    evalEnvironment:\r?\n      GITHUB_PERSONAL_ACCESS_TOKEN: \$\(LIVE_EVAL_GITHUB_TOKEN\)\r?\n      GITHUB_COPILOT_API_TOKEN: \$\(COPILOT_GITHUB_TOKEN\)\r?$/m);
+    assert.doesNotMatch(live, /^\s+GITHUB_TOKEN:/m);
+    for (const template of [stage, shard, invoke]) {
+      assert.match(template, /^  - name: evalEnvironment\r?\n(?:    #[^\r\n]*\r?\n)*    type: object\r?\n    default: \{\}\r?$/m);
+      assert.doesNotMatch(template, /LIVE_EVAL_GITHUB_TOKEN/);
+    }
+    assert.match(stage, /^              evalEnvironment: \$\{\{ parameters\.evalEnvironment \}\}\r?$/m);
+    assert.match(shard, /^          \$\{\{ if ne\(length\(parameters\.evalEnvironment\), 0\) \}\}:\r?\n            evalEnvironment: \$\{\{ parameters\.evalEnvironment \}\}\r?$/m);
+    for (const branch of branches.slice(1)) {
+      assert.match(branch, /^      env:\r?\n(?:        [^\r\n]*\r?\n)*        \$\{\{ insert \}\}: \$\{\{ parameters\.evalEnvironment \}\}\r?$/m);
+    }
+  });
+
   it("preflights common shard arguments before setup and forwards the gate to both jobs", () => {
     const shard = load("../../../pipelines/templates/jobs/eval-shard.yml");
     const preflight = shard.indexOf("displayName: 'Validate eval run configuration'");
