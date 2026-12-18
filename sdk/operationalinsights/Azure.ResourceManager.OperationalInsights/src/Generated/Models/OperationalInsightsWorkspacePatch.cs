@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         /// <param name="properties"> Workspace properties. </param>
         /// <param name="identity"> The identity of the resource. </param>
         /// <param name="tags"> Resource tags. Optional. </param>
-        /// <param name="eTag"></param>
+        /// <param name="eTag"> Resource Etag. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal OperationalInsightsWorkspacePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, WorkspaceProperties properties, ManagedServiceIdentity identity, IDictionary<string, string> tags, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {

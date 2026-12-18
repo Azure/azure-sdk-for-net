@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of source selector for an MCP policy. </summary>
-    internal readonly partial struct McpPolicySourceType : IEquatable<McpPolicySourceType>
+    public readonly partial struct McpPolicySourceType : IEquatable<McpPolicySourceType>
     {
         private readonly string _value;
         /// <summary> Select sources by workload ID patterns. </summary>

@@ -1259,11 +1259,11 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && description is null && isBuiltIn is null && externalId is null ? default : new GroupContractProperties(
+                displayName is null && description is null && isBuiltIn is null && groupType is null && externalId is null ? default : new GroupContractProperties(
                     displayName,
                     description,
                     isBuiltIn,
-                    default,
+                    groupType,
                     externalId,
                     default),
                 default);
@@ -3732,13 +3732,13 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 name,
                 resourceType,
                 systemData,
-                hostname is null && certificateId is null && isClientCertificateRequired is null ? default : new GatewayHostnameConfigurationContractProperties(
+                hostname is null && certificateId is null && isClientCertificateRequired is null && isTls10Enabled is null && isTls11Enabled is null && isHttp20Enabled is null ? default : new GatewayHostnameConfigurationContractProperties(
                     hostname,
                     certificateId,
                     isClientCertificateRequired,
-                    default,
-                    default,
-                    default,
+                    isTls10Enabled,
+                    isTls11Enabled,
+                    isHttp20Enabled,
                     default),
                 default);
         }
@@ -5827,7 +5827,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
-        /// <param name="connectionState"></param>
+        /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <returns> A new <see cref="ApiManagement.ApiManagementPrivateEndpointConnectionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -5838,7 +5838,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 name,
                 resourceType,
                 systemData,
-                privateEndpointId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(default, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), default, provisioningState, default),
+                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(default, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
                 default);
         }
 

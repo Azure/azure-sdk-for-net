@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of source selector for a TLS inspection policy. </summary>
-    internal readonly partial struct TlsInspectionPolicySourceType : IEquatable<TlsInspectionPolicySourceType>
+    public readonly partial struct TlsInspectionPolicySourceType : IEquatable<TlsInspectionPolicySourceType>
     {
         private readonly string _value;
         /// <summary> Select sources by workload ID patterns. </summary>

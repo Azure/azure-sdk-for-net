@@ -8502,6 +8502,16 @@ namespace Azure.ResourceManager.AppService.Models
                     publicNetworkAccess,
                     default),
                 kind,
+                default,
+                apiDefinitionUri,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
                 default);
         }
 
@@ -8684,6 +8694,16 @@ namespace Azure.ResourceManager.AppService.Models
                     publicNetworkAccess,
                     default),
                 kind,
+                default,
+                apiDefinitionUri,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
                 default);
         }
 
@@ -8855,6 +8875,16 @@ namespace Azure.ResourceManager.AppService.Models
                 minimumElasticInstanceCount,
                 azureStorageAccounts ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(),
                 publicNetworkAccess,
+                default,
+                apiDefinitionUri,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
                 default);
         }
 
@@ -9025,6 +9055,16 @@ namespace Azure.ResourceManager.AppService.Models
                 minimumElasticInstanceCount,
                 azureStorageAccounts ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(),
                 publicNetworkAccess,
+                default,
+                apiDefinitionUri,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
                 default);
         }
 
@@ -9124,7 +9164,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="selfLink"> Self link. </param>
         /// <param name="issuer"> Certificate issuer. </param>
         /// <param name="issueOn"> Certificate issue Date. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> Certificate expiration date. </param>
         /// <param name="thumbprintString"> Certificate thumbprint. </param>
         /// <param name="isValid"> Is the certificate valid?. </param>
         /// <param name="cerBlob"></param>
@@ -9148,7 +9188,7 @@ namespace Azure.ResourceManager.AppService.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                password is null && friendlyName is null && subjectName is null && hostNames is null && siteName is null && selfLink is null && issuer is null && issueOn is null && thumbprintString is null && isValid is null && publicKeyHash is null && hostingEnvironmentProfile is null && keyVaultId is null && keyVaultSecretName is null && keyVaultSecretStatus is null && serverFarmId is null && canonicalName is null && domainValidationMethod is null ? default : new CertificateProperties(
+                password is null && friendlyName is null && subjectName is null && hostNames is null && siteName is null && selfLink is null && issuer is null && issueOn is null && expireOn is null && thumbprintString is null && isValid is null && publicKeyHash is null && hostingEnvironmentProfile is null && keyVaultId is null && keyVaultSecretName is null && keyVaultSecretStatus is null && serverFarmId is null && canonicalName is null && domainValidationMethod is null ? default : new CertificateProperties(
                     password,
                     friendlyName,
                     subjectName,
@@ -9158,7 +9198,7 @@ namespace Azure.ResourceManager.AppService.Models
                     selfLink,
                     issuer,
                     issueOn,
-                    default,
+                    expireOn,
                     thumbprintString,
                     isValid,
                     default,
@@ -9172,6 +9212,9 @@ namespace Azure.ResourceManager.AppService.Models
                     domainValidationMethod,
                     default),
                 kind,
+                default,
+                pfxBlob,
+                cerBlob,
                 default);
         }
 
@@ -9283,7 +9326,8 @@ namespace Azure.ResourceManager.AppService.Models
                 systemData,
                 publicCertificateLocation is null && thumbprintString is null ? default : new PublicCertificateProperties(default, publicCertificateLocation, thumbprintString, default),
                 kind,
-                default);
+                default,
+                blob);
         }
 
         /// <summary> Remote Private Endpoint Connection ARM resource. </summary>
@@ -9600,7 +9644,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="token"> OAuth access token. </param>
         /// <param name="tokenSecret"> OAuth access token secret. </param>
         /// <param name="refreshToken"> OAuth refresh token. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> OAuth token expiration. </param>
         /// <returns> A new <see cref="AppService.AppServiceSourceControlData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppServiceSourceControlData AppServiceSourceControlData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string token, string tokenSecret, string refreshToken, DateTimeOffset? expireOn)
@@ -9610,7 +9654,7 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 resourceType,
                 systemData,
-                token is null && tokenSecret is null && refreshToken is null ? default : new SourceControlProperties(token, tokenSecret, refreshToken, default, default),
+                token is null && tokenSecret is null && refreshToken is null && expireOn is null ? default : new SourceControlProperties(token, tokenSecret, refreshToken, expireOn, default),
                 kind,
                 default);
         }
@@ -9632,7 +9676,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="selfLink"> Self link. </param>
         /// <param name="issuer"> Certificate issuer. </param>
         /// <param name="issueOn"> Certificate issue Date. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> Certificate expiration date. </param>
         /// <param name="thumbprintString"> Certificate thumbprint. </param>
         /// <param name="isValid"> Is the certificate valid?. </param>
         /// <param name="cerBlob"></param>
@@ -9655,7 +9699,7 @@ namespace Azure.ResourceManager.AppService.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                password is null && friendlyName is null && subjectName is null && hostNames is null && siteName is null && selfLink is null && issuer is null && issueOn is null && thumbprintString is null && isValid is null && publicKeyHash is null && hostingEnvironmentProfile is null && keyVaultId is null && keyVaultSecretName is null && keyVaultSecretStatus is null && serverFarmId is null && canonicalName is null && domainValidationMethod is null ? default : new CertificateProperties(
+                password is null && friendlyName is null && subjectName is null && hostNames is null && siteName is null && selfLink is null && issuer is null && issueOn is null && expireOn is null && thumbprintString is null && isValid is null && publicKeyHash is null && hostingEnvironmentProfile is null && keyVaultId is null && keyVaultSecretName is null && keyVaultSecretStatus is null && serverFarmId is null && canonicalName is null && domainValidationMethod is null ? default : new CertificateProperties(
                     password,
                     friendlyName,
                     subjectName,
@@ -9665,7 +9709,7 @@ namespace Azure.ResourceManager.AppService.Models
                     selfLink,
                     issuer,
                     issueOn,
-                    default,
+                    expireOn,
                     thumbprintString,
                     isValid,
                     default,
@@ -9679,6 +9723,9 @@ namespace Azure.ResourceManager.AppService.Models
                     domainValidationMethod,
                     default),
                 kind,
+                default,
+                pfxBlob,
+                cerBlob,
                 default);
         }
 
@@ -9958,8 +10005,8 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
         /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
         /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
-        /// <param name="spotExpireOn"></param>
-        /// <param name="freeOfferExpireOn"></param>
+        /// <param name="spotExpireOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpireOn"> The time when the server farm free offer expires. </param>
         /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
         /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
         /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
@@ -9997,7 +10044,7 @@ namespace Azure.ResourceManager.AppService.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null && isAsyncScalingEnabled is null && planDefaultIdentity is null && isCustomMode is null && registryAdapters is null && installScripts is null && virtualNetworkSubnetId is null && storageMounts is null && rdpEnabled is null ? default : new AppServicePlanProperties(
+                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && spotExpireOn is null && freeOfferExpireOn is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null && isAsyncScalingEnabled is null && planDefaultIdentity is null && isCustomMode is null && registryAdapters is null && installScripts is null && virtualNetworkSubnetId is null && storageMounts is null && rdpEnabled is null ? default : new AppServicePlanProperties(
                     workerTierName,
                     status,
                     subscription,
@@ -10010,8 +10057,8 @@ namespace Azure.ResourceManager.AppService.Models
                     maximumElasticWorkerCount,
                     numberOfSites,
                     isSpot,
-                    default,
-                    default,
+                    spotExpireOn,
+                    freeOfferExpireOn,
                     resourceGroup,
                     isReserved,
                     isXenon,
@@ -10325,7 +10372,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="selfLink"> Self link. </param>
         /// <param name="issuer"> Certificate issuer. </param>
         /// <param name="issueOn"> Certificate issue Date. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> Certificate expiration date. </param>
         /// <param name="thumbprintString"> Certificate thumbprint. </param>
         /// <param name="isValid"> Is the certificate valid?. </param>
         /// <param name="cerBlob"></param>
@@ -10347,7 +10394,7 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 resourceType,
                 systemData,
-                password is null && friendlyName is null && subjectName is null && hostNames is null && siteName is null && selfLink is null && issuer is null && issueOn is null && thumbprintString is null && isValid is null && publicKeyHash is null && hostingEnvironmentProfile is null && keyVaultId is null && keyVaultSecretName is null && keyVaultSecretStatus is null && serverFarmId is null && canonicalName is null && domainValidationMethod is null ? default : new CertificatePatchResourceProperties(
+                password is null && friendlyName is null && subjectName is null && hostNames is null && siteName is null && selfLink is null && issuer is null && issueOn is null && expireOn is null && thumbprintString is null && isValid is null && publicKeyHash is null && hostingEnvironmentProfile is null && keyVaultId is null && keyVaultSecretName is null && keyVaultSecretStatus is null && serverFarmId is null && canonicalName is null && domainValidationMethod is null ? default : new CertificatePatchResourceProperties(
                     password,
                     friendlyName,
                     subjectName,
@@ -10357,7 +10404,7 @@ namespace Azure.ResourceManager.AppService.Models
                     selfLink,
                     issuer,
                     issueOn,
-                    default,
+                    expireOn,
                     thumbprintString,
                     isValid,
                     default,
@@ -10371,6 +10418,9 @@ namespace Azure.ResourceManager.AppService.Models
                     domainValidationMethod,
                     default),
                 kind,
+                default,
+                pfxBlob,
+                cerBlob,
                 default);
         }
 
@@ -10558,8 +10608,8 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
         /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
         /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
-        /// <param name="spotExpirationOn"></param>
-        /// <param name="freeOfferExpirationOn"></param>
+        /// <param name="spotExpirationOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpirationOn"> The time when the server farm free offer expires. </param>
         /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
         /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
         /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
@@ -10582,7 +10632,7 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 resourceType,
                 systemData,
-                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null ? default : new AppServicePlanPatchResourceProperties(
+                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && spotExpirationOn is null && freeOfferExpirationOn is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null ? default : new AppServicePlanPatchResourceProperties(
                     workerTierName,
                     status,
                     subscription,
@@ -10595,8 +10645,8 @@ namespace Azure.ResourceManager.AppService.Models
                     maximumElasticWorkerCount,
                     numberOfSites,
                     isSpot,
-                    default,
-                    default,
+                    spotExpirationOn,
+                    freeOfferExpirationOn,
                     resourceGroup,
                     isReserved,
                     isXenon,
@@ -10928,7 +10978,8 @@ namespace Azure.ResourceManager.AppService.Models
                     (alternateTxtRecords ?? new ChangeTrackingList<string>()).ToList(),
                     default),
                 kind,
-                default);
+                default,
+                customDomainVerificationFailureInfo);
         }
 
         /// <summary> Backup description. </summary>
@@ -11139,8 +11190,8 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="author"> Who authored the deployment. </param>
         /// <param name="deployer"> Who performed the deployment. </param>
         /// <param name="authorEmail"> Author email. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
+        /// <param name="startOn"> Start time. </param>
+        /// <param name="endOn"> End time. </param>
         /// <param name="isActive"> True if deployment is currently active, false if completed and null if not started. </param>
         /// <param name="details"> Details on deployment. </param>
         /// <returns> A new <see cref="AppService.WebAppDeploymentData"/> instance for mocking. </returns>
@@ -11152,14 +11203,14 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 resourceType,
                 systemData,
-                status is null && message is null && author is null && deployer is null && authorEmail is null && isActive is null && details is null ? default : new DeploymentProperties(
+                status is null && message is null && author is null && deployer is null && authorEmail is null && startOn is null && endOn is null && isActive is null && details is null ? default : new DeploymentProperties(
                     status,
                     message,
                     author,
                     deployer,
                     authorEmail,
-                    default,
-                    default,
+                    startOn,
+                    endOn,
                     isActive,
                     details,
                     default),
@@ -11199,8 +11250,8 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="deployer"> Username of deployer. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
+        /// <param name="startOn"> Start time of deploy operation. </param>
+        /// <param name="endOn"> End time of deploy operation. </param>
         /// <param name="isComplete"> Whether the deployment operation has completed. </param>
         /// <returns> A new <see cref="AppService.MSDeployStatusData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -11211,11 +11262,11 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 resourceType,
                 systemData,
-                deployer is null && provisioningState is null && isComplete is null ? default : new MSDeployStatusProperties(
+                deployer is null && provisioningState is null && startOn is null && endOn is null && isComplete is null ? default : new MSDeployStatusProperties(
                     deployer,
                     provisioningState,
-                    default,
-                    default,
+                    startOn,
+                    endOn,
                     isComplete,
                     default),
                 kind,
@@ -11313,9 +11364,9 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="waitEndOn"></param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
+        /// <param name="waitEndOn"> Gets the wait end time. </param>
+        /// <param name="startOn"> Gets the start time. </param>
+        /// <param name="endOn"> Gets the end time. </param>
         /// <param name="status"> Gets the status. </param>
         /// <param name="code"> Gets the code. </param>
         /// <param name="error"> Gets the error. </param>
@@ -11334,10 +11385,10 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 resourceType,
                 systemData,
-                status is null && code is null && error is null && correlationId is null && correlationClientTrackingId is null && workflow is null && trigger is null && outputs is null && response is null ? default : new WorkflowRunProperties(
-                    default,
-                    default,
-                    default,
+                waitEndOn is null && startOn is null && endOn is null && status is null && code is null && error is null && correlationId is null && correlationClientTrackingId is null && workflow is null && trigger is null && outputs is null && response is null ? default : new WorkflowRunProperties(
+                    waitEndOn,
+                    startOn,
+                    endOn,
                     status,
                     code,
                     error,
@@ -11356,8 +11407,8 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
+        /// <param name="startOn"> Gets the start time. </param>
+        /// <param name="endOn"> Gets the end time. </param>
         /// <param name="scheduledOn"> The scheduled time. </param>
         /// <param name="status"> Gets the status. </param>
         /// <param name="code"> Gets the code. </param>
@@ -11377,9 +11428,9 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 resourceType,
                 systemData,
-                scheduledOn is null && status is null && code is null && error is null && trackingId is null && correlationClientTrackingId is null && inputsLink is null && outputsLink is null && isFired is null && run is null ? default : new WorkflowTriggerHistoryProperties(
-                    default,
-                    default,
+                startOn is null && endOn is null && scheduledOn is null && status is null && code is null && error is null && trackingId is null && correlationClientTrackingId is null && inputsLink is null && outputsLink is null && isFired is null && run is null ? default : new WorkflowTriggerHistoryProperties(
+                    startOn,
+                    endOn,
                     scheduledOn,
                     status,
                     code,
@@ -11539,7 +11590,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="handleCount"> Handle count. </param>
         /// <param name="moduleCount"> Module count. </param>
         /// <param name="threadCount"> Thread count. </param>
-        /// <param name="startOn"></param>
+        /// <param name="startOn"> Start time. </param>
         /// <param name="totalCpuTime"> Total CPU time. </param>
         /// <param name="userCpuTime"> User CPU time. </param>
         /// <param name="privilegedCpuTime"> Privileged CPU time. </param>
@@ -11566,7 +11617,7 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 resourceType,
                 systemData,
-                identifier is null && deploymentName is null && href is null && minidump is null && isProfileRunning is null && isIisProfileRunning is null && iisProfileTimeoutInSeconds is null && parent is null && children is null && processThreads is null && openFileHandles is null && modules is null && fileName is null && commandLine is null && userName is null && handleCount is null && moduleCount is null && threadCount is null && totalCpuTime is null && userCpuTime is null && privilegedCpuTime is null && workingSet is null && peakWorkingSet is null && privateMemory is null && virtualMemory is null && peakVirtualMemory is null && pagedSystemMemory is null && nonPagedSystemMemory is null && pagedMemory is null && peakPagedMemory is null && timeStamp is null && environmentVariables is null && isScmSite is null && isWebjob is null && description is null ? default : new ProcessInfoProperties(
+                identifier is null && deploymentName is null && href is null && minidump is null && isProfileRunning is null && isIisProfileRunning is null && iisProfileTimeoutInSeconds is null && parent is null && children is null && processThreads is null && openFileHandles is null && modules is null && fileName is null && commandLine is null && userName is null && handleCount is null && moduleCount is null && threadCount is null && startOn is null && totalCpuTime is null && userCpuTime is null && privilegedCpuTime is null && workingSet is null && peakWorkingSet is null && privateMemory is null && virtualMemory is null && peakVirtualMemory is null && pagedSystemMemory is null && nonPagedSystemMemory is null && pagedMemory is null && peakPagedMemory is null && timeStamp is null && environmentVariables is null && isScmSite is null && isWebjob is null && description is null ? default : new ProcessInfoProperties(
                     identifier,
                     deploymentName,
                     href,
@@ -11585,7 +11636,7 @@ namespace Azure.ResourceManager.AppService.Models
                     handleCount,
                     moduleCount,
                     threadCount,
-                    default,
+                    startOn,
                     totalCpuTime,
                     userCpuTime,
                     privilegedCpuTime,
@@ -11762,7 +11813,8 @@ namespace Azure.ResourceManager.AppService.Models
                 systemData,
                 publicCertificateLocation is null && thumbprintString is null ? default : new PublicCertificateProperties(default, publicCertificateLocation, thumbprintString, default),
                 kind,
-                default);
+                default,
+                blob);
         }
 
         /// <summary> Container of a site. </summary>
@@ -12191,8 +12243,8 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
         /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
         /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
-        /// <param name="spotExpireOn"></param>
-        /// <param name="freeOfferExpireOn"></param>
+        /// <param name="spotExpireOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpireOn"> The time when the server farm free offer expires. </param>
         /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
         /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
         /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
@@ -12221,7 +12273,7 @@ namespace Azure.ResourceManager.AppService.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null && isAsyncScalingEnabled is null ? default : new AppServicePlanProperties(
+                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && spotExpireOn is null && freeOfferExpireOn is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null && isAsyncScalingEnabled is null ? default : new AppServicePlanProperties(
                     workerTierName,
                     status,
                     subscription,
@@ -12234,8 +12286,8 @@ namespace Azure.ResourceManager.AppService.Models
                     maximumElasticWorkerCount,
                     numberOfSites,
                     isSpot,
-                    default,
-                    default,
+                    spotExpireOn,
+                    freeOfferExpireOn,
                     resourceGroup,
                     isReserved,
                     isXenon,
@@ -12281,8 +12333,8 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
         /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
         /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
-        /// <param name="spotExpirationOn"></param>
-        /// <param name="freeOfferExpirationOn"></param>
+        /// <param name="spotExpirationOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpirationOn"> The time when the server farm free offer expires. </param>
         /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
         /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
         /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
@@ -12305,7 +12357,7 @@ namespace Azure.ResourceManager.AppService.Models
                 name,
                 resourceType,
                 systemData,
-                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null ? default : new AppServicePlanPatchResourceProperties(
+                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && spotExpirationOn is null && freeOfferExpirationOn is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null ? default : new AppServicePlanPatchResourceProperties(
                     workerTierName,
                     status,
                     subscription,
@@ -12318,8 +12370,8 @@ namespace Azure.ResourceManager.AppService.Models
                     maximumElasticWorkerCount,
                     numberOfSites,
                     isSpot,
-                    default,
-                    default,
+                    spotExpirationOn,
+                    freeOfferExpirationOn,
                     resourceGroup,
                     isReserved,
                     isXenon,
@@ -12530,8 +12582,8 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
         /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
         /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
-        /// <param name="spotExpireOn"></param>
-        /// <param name="freeOfferExpireOn"></param>
+        /// <param name="spotExpireOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpireOn"> The time when the server farm free offer expires. </param>
         /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
         /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
         /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
@@ -12556,7 +12608,7 @@ namespace Azure.ResourceManager.AppService.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null ? default : new AppServicePlanProperties(
+                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && spotExpireOn is null && freeOfferExpireOn is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null ? default : new AppServicePlanProperties(
                     workerTierName,
                     status,
                     subscription,
@@ -12569,8 +12621,8 @@ namespace Azure.ResourceManager.AppService.Models
                     maximumElasticWorkerCount,
                     numberOfSites,
                     isSpot,
-                    default,
-                    default,
+                    spotExpireOn,
+                    freeOfferExpireOn,
                     resourceGroup,
                     isReserved,
                     isXenon,

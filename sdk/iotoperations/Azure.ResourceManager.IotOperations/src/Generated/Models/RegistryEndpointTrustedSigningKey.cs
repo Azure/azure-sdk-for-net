@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> The trust type for the registry endpoint. </summary>
-        internal RegistryEndpointTrustedSigningKeyType Type { get; set; }
+        public RegistryEndpointTrustedSigningKeyType Type { get; internal set; }
     }
 }

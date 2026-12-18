@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> RegistryEndpointTrustedSigningKeyType values. </summary>
-    internal readonly partial struct RegistryEndpointTrustedSigningKeyType : IEquatable<RegistryEndpointTrustedSigningKeyType>
+    public readonly partial struct RegistryEndpointTrustedSigningKeyType : IEquatable<RegistryEndpointTrustedSigningKeyType>
     {
         private readonly string _value;
         /// <summary> Trust settings stored in a Kubernetes Secret. </summary>

@@ -2716,8 +2716,8 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="createdOn"> Gets or sets the creation time of the job. </param>
         /// <param name="status"> Gets or sets the status of the job. </param>
         /// <param name="statusDetails"> Gets or sets the status details of the job. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
+        /// <param name="startOn"> Gets or sets the start time of the job. </param>
+        /// <param name="endOn"> Gets or sets the end time of the job. </param>
         /// <param name="exception"> Gets or sets the exception of the job. </param>
         /// <param name="lastModifiedOn"> Gets or sets the last modified time of the job. </param>
         /// <param name="lastStatusModifiedOn"> Gets or sets the last status modified time of the job. </param>
@@ -2732,7 +2732,7 @@ namespace Azure.ResourceManager.Automation.Models
                 name,
                 resourceType,
                 systemData,
-                runbookName is null && startedBy is null && runOn is null && jobId is null && createdOn is null && status is null && statusDetails is null && exception is null && lastModifiedOn is null && lastStatusModifiedOn is null && parameters is null && provisioningState is null ? default : new JobProperties(
+                runbookName is null && startedBy is null && runOn is null && jobId is null && createdOn is null && status is null && statusDetails is null && startOn is null && endOn is null && exception is null && lastModifiedOn is null && lastStatusModifiedOn is null && parameters is null && provisioningState is null ? default : new JobProperties(
                     runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
                     startedBy,
                     runOn,
@@ -2741,8 +2741,8 @@ namespace Azure.ResourceManager.Automation.Models
                     createdOn,
                     status,
                     statusDetails,
-                    default,
-                    default,
+                    startOn,
+                    endOn,
                     exception,
                     lastModifiedOn,
                     lastStatusModifiedOn,
@@ -2761,8 +2761,8 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="jobId"> The id of the job. </param>
         /// <param name="createdOn"> The creation time of the job. </param>
         /// <param name="status"> The status of the job. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
+        /// <param name="startOn"> The start time of the job. </param>
+        /// <param name="endOn"> The end time of the job. </param>
         /// <param name="lastModifiedOn"> The last modified time of the job. </param>
         /// <param name="provisioningState"> The provisioning state of a resource. </param>
         /// <param name="runOn"> Specifies the runOn group name where the job was executed. </param>
@@ -2775,14 +2775,14 @@ namespace Azure.ResourceManager.Automation.Models
                 name,
                 resourceType,
                 systemData,
-                runbookName is null && jobId is null && createdOn is null && status is null && lastModifiedOn is null && provisioningState is null && runOn is null ? default : new JobCollectionItemProperties(
+                runbookName is null && jobId is null && createdOn is null && status is null && startOn is null && endOn is null && lastModifiedOn is null && provisioningState is null && runOn is null ? default : new JobCollectionItemProperties(
                     runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
                     jobId,
                     default,
                     createdOn,
                     status,
-                    default,
-                    default,
+                    startOn,
+                    endOn,
                     lastModifiedOn,
                     provisioningState,
                     default,
@@ -2798,8 +2798,8 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="status"> Status of the software update configuration run. </param>
         /// <param name="configuredDuration"> Configured duration for the software update configuration run. </param>
         /// <param name="osType"> Operating system target of the software update configuration triggered this run. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
+        /// <param name="startOn"> Start time of the software update configuration run. </param>
+        /// <param name="endOn"> End time of the software update configuration run. </param>
         /// <param name="computerCount"> Number of computers in the software update configuration run. </param>
         /// <param name="failedCount"> Number of computers with failed status. </param>
         /// <param name="createdOn"> Creation time of the resource, which only appears in the response. </param>
@@ -2811,13 +2811,13 @@ namespace Azure.ResourceManager.Automation.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SoftwareUpdateConfigurationRun SoftwareUpdateConfigurationRun(string name, ResourceIdentifier id, string softwareUpdateName, string status, TimeSpan? configuredDuration, string osType, DateTimeOffset? startOn, DateTimeOffset? endOn, int? computerCount, int? failedCount, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, SoftwareUpdateConfigurationRunTasks tasks)
         {
-            return new SoftwareUpdateConfigurationRun(name, id, softwareUpdateName is null && status is null && configuredDuration is null && osType is null && computerCount is null && failedCount is null && createdOn is null && createdBy is null && lastModifiedOn is null && lastModifiedBy is null && tasks is null ? default : new SoftwareUpdateConfigurationRunProperties(
+            return new SoftwareUpdateConfigurationRun(name, id, softwareUpdateName is null && status is null && configuredDuration is null && osType is null && startOn is null && endOn is null && computerCount is null && failedCount is null && createdOn is null && createdBy is null && lastModifiedOn is null && lastModifiedBy is null && tasks is null ? default : new SoftwareUpdateConfigurationRunProperties(
                 softwareUpdateName is null ? default : new UpdateConfigurationNavigation(softwareUpdateName, default),
                 status,
                 configuredDuration,
                 osType,
-                default,
-                default,
+                startOn,
+                endOn,
                 computerCount,
                 failedCount,
                 createdOn,
@@ -2838,8 +2838,8 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="osType"> Operating system target of the software update configuration triggered this run. </param>
         /// <param name="correlationId"> correlation id of the software update configuration machine run. </param>
         /// <param name="sourceComputerId"> source computer id of the software update configuration machine run. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
+        /// <param name="startOn"> Start time of the software update configuration machine run. </param>
+        /// <param name="endOn"> End time of the software update configuration machine run. </param>
         /// <param name="configuredDuration"> configured duration for the software update configuration run. </param>
         /// <param name="jobId"> Id of the job associated with the software update configuration run. </param>
         /// <param name="createdOn"> Creation time of the resource, which only appears in the response. </param>
@@ -2851,7 +2851,7 @@ namespace Azure.ResourceManager.Automation.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SoftwareUpdateConfigurationMachineRun SoftwareUpdateConfigurationMachineRun(string name, ResourceIdentifier id, ResourceIdentifier targetComputerId, string targetComputerType, string softwareUpdateName, string status, string osType, Guid? correlationId, Guid? sourceComputerId, DateTimeOffset? startOn, DateTimeOffset? endOn, TimeSpan? configuredDuration, Guid? jobId, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, AutomationResponseError error)
         {
-            return new SoftwareUpdateConfigurationMachineRun(name, id, targetComputerId is null && targetComputerType is null && softwareUpdateName is null && status is null && osType is null && correlationId is null && sourceComputerId is null && configuredDuration is null && jobId is null && createdOn is null && createdBy is null && lastModifiedOn is null && lastModifiedBy is null && error is null ? default : new UpdateConfigurationMachineRunProperties(
+            return new SoftwareUpdateConfigurationMachineRun(name, id, targetComputerId is null && targetComputerType is null && softwareUpdateName is null && status is null && osType is null && correlationId is null && sourceComputerId is null && startOn is null && endOn is null && configuredDuration is null && jobId is null && createdOn is null && createdBy is null && lastModifiedOn is null && lastModifiedBy is null && error is null ? default : new UpdateConfigurationMachineRunProperties(
                 targetComputerId,
                 targetComputerType,
                 softwareUpdateName is null ? default : new UpdateConfigurationNavigation(softwareUpdateName, default),
@@ -2859,8 +2859,8 @@ namespace Azure.ResourceManager.Automation.Models
                 osType,
                 correlationId,
                 sourceComputerId,
-                default,
-                default,
+                startOn,
+                endOn,
                 configuredDuration,
                 jobId is null ? default : new JobNavigation(jobId, default),
                 createdOn,
@@ -2961,7 +2961,7 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isEnabled"> Gets or sets the value of the enabled flag of the webhook. </param>
         /// <param name="uri"> Gets or sets the webhook uri. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> Gets or sets the expiry time. </param>
         /// <param name="lastInvokedOn"> Gets or sets the last invoked time. </param>
         /// <param name="parameters"> Gets or sets the parameters of the job that is created when the webhook calls the runbook it is associated with. </param>
         /// <param name="runbookName"> Gets or sets the name of the runbook. </param>
@@ -2979,10 +2979,10 @@ namespace Azure.ResourceManager.Automation.Models
                 name,
                 resourceType,
                 systemData,
-                isEnabled is null && uri is null && lastInvokedOn is null && parameters is null && runbookName is null && runOn is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WebhookProperties(
+                isEnabled is null && uri is null && expireOn is null && lastInvokedOn is null && parameters is null && runbookName is null && runOn is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WebhookProperties(
                     isEnabled,
                     uri,
-                    default,
+                    expireOn,
                     lastInvokedOn,
                     parameters ?? new ChangeTrackingDictionary<string, string>(),
                     runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),

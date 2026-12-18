@@ -2392,7 +2392,6 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="description"> The free-form description for this user. </param>
         /// <param name="keyData"> The SSH public key data. </param>
         /// <param name="userPrincipalName"> The user principal name (email format) used to validate this user's group membership. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="keyData"/> is null. </exception>
         /// <returns> A new <see cref="Models.KeySetUser"/> instance for mocking. </returns>
         public static KeySetUser KeySetUser(string azureUserName = default, string description = default, string keyData = default, string userPrincipalName = default)
         {
@@ -3181,7 +3180,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="runtimeProtectionEnforcementLevel"> The mode of operation for runtime protection. </param>
         /// <param name="secretArchive"> The configuration for use of a key vault to store secrets for later retrieval by the operator. </param>
         /// <param name="secretArchiveSettings"> The settings for the secret archive used to hold credentials for the cluster. </param>
-        /// <param name="supportExpireOn"></param>
+        /// <param name="supportExpireOn"> The support end date of the runtime version of the cluster. </param>
         /// <param name="updateStrategy"> The strategy for updating the cluster. </param>
         /// <param name="vulnerabilityScanningContainerScan"> The mode selection for container vulnerability scanning. </param>
         /// <param name="workloadResourceIds"> The list of workload resource IDs that are hosted within this cluster. </param>
@@ -3228,7 +3227,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                     default,
                     default,
                     manualActionCount,
-                    default,
+                    supportExpireOn,
                     (workloadResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                     provisioningState,
                     default),
@@ -3813,7 +3812,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="azureGroupId"> The object ID of Azure Active Directory group that all users in the list must be in for access to be granted. Users that are not in the group will not have access. </param>
         /// <param name="detailedStatus"> The more detailed status of the key set. </param>
         /// <param name="detailedStatusMessage"> The descriptive message about the current detailed status. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> The date and time after which the users in this key set will be removed from the bare metal machines. </param>
         /// <param name="jumpHostsAllowed"> The list of IP addresses of jump hosts with management network access from which a login will be allowed for the users. </param>
         /// <param name="lastValidatedOn"> The last time this key set was validated. </param>
         /// <param name="osGroupName"> The name of the group that users will be assigned to on the operating system of the machines. </param>
@@ -3835,7 +3834,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 location,
                 new BareMetalMachineKeySetProperties(
                     azureGroupId,
-                    default,
+                    expireOn,
                     (jumpHostsAllowed ?? new ChangeTrackingList<IPAddress>()).ToList(),
                     osGroupName,
                     privilegeLevel,
@@ -3864,7 +3863,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="azureGroupId"> The object ID of Azure Active Directory group that all users in the list must be in for access to be granted. Users that are not in the group will not have access. </param>
         /// <param name="detailedStatus"> The more detailed status of the key set. </param>
         /// <param name="detailedStatusMessage"> The descriptive message about the current detailed status. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> The date and time after which the users in this key set will be removed from the baseboard management controllers. </param>
         /// <param name="lastValidatedOn"> The last time this key set was validated. </param>
         /// <param name="privilegeLevel"> The access level allowed for the users in this key set. </param>
         /// <param name="provisioningState"> The provisioning state of the baseboard management controller key set. </param>
@@ -3883,7 +3882,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 location,
                 new BmcKeySetProperties(
                     azureGroupId,
-                    default,
+                    expireOn,
                     privilegeLevel,
                     (userList ?? new ChangeTrackingList<KeySetUser>()).ToList(),
                     detailedStatus,
@@ -4042,7 +4041,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="detailedStatus"> The more detailed status of the console. </param>
         /// <param name="detailedStatusMessage"> The descriptive message about the current detailed status. </param>
         /// <param name="enabled"> The indicator of whether the console access is enabled. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> The date and time after which the key will be disallowed access. </param>
         /// <param name="privateLinkServiceId"> The resource ID of the private link service that is used to provide virtual machine console access. </param>
         /// <param name="provisioningState"> The provisioning state of the virtual machine console. </param>
         /// <param name="keyData"> The SSH public key data. </param>
@@ -4060,7 +4059,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 location,
                 new ConsoleProperties(
                     enabled,
-                    default,
+                    expireOn,
                     new NetworkCloudSshPublicKey(keyData, default),
                     detailedStatus,
                     detailedStatusMessage,
@@ -4273,7 +4272,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="runtimeProtectionEnforcementLevel"> The mode of operation for runtime protection. </param>
         /// <param name="secretArchive"> The configuration for use of a key vault to store secrets for later retrieval by the operator. </param>
         /// <param name="secretArchiveSettings"> The settings for the secret archive used to hold credentials for the cluster. </param>
-        /// <param name="supportExpireOn"></param>
+        /// <param name="supportExpireOn"> The support end date of the runtime version of the cluster. </param>
         /// <param name="updateStrategy"> The strategy for updating the cluster. </param>
         /// <param name="vulnerabilityScanningContainerScan"> The mode selection for container vulnerability scanning. </param>
         /// <param name="workloadResourceIds"> The list of workload resource IDs that are hosted within this cluster. </param>
@@ -4320,7 +4319,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                     default,
                     default,
                     manualActionCount,
-                    default,
+                    supportExpireOn,
                     (workloadResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                     provisioningState,
                     default),
@@ -4531,7 +4530,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="azureGroupId"> The object ID of Azure Active Directory group that all users in the list must be in for access to be granted. Users that are not in the group will not have access. </param>
         /// <param name="detailedStatus"> The more detailed status of the key set. </param>
         /// <param name="detailedStatusMessage"> The descriptive message about the current detailed status. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> The date and time after which the users in this key set will be removed from the bare metal machines. </param>
         /// <param name="jumpHostsAllowed"> The list of IP addresses of jump hosts with management network access from which a login will be allowed for the users. </param>
         /// <param name="lastValidatedOn"> The last time this key set was validated. </param>
         /// <param name="osGroupName"> The name of the group that users will be assigned to on the operating system of the machines. </param>
@@ -4552,7 +4551,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 location,
                 new BareMetalMachineKeySetProperties(
                     azureGroupId,
-                    default,
+                    expireOn,
                     (jumpHostsAllowed ?? new ChangeTrackingList<IPAddress>()).ToList(),
                     osGroupName,
                     privilegeLevel,
@@ -4773,7 +4772,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="extendedLocation"> The extended location of the resource. This property is required when creating the resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="aggregatorOrSingleRackDefinition"> The rack definition that is intended to reflect only a single rack in a single rack cluster, or an aggregator rack in a multi-rack cluster. </param>
-        /// <param name="analyticsWorkspaceId"> The resource ID of the analytics workspace that is to be used by the specified identity. </param>
+        /// <param name="analyticsWorkspaceId"> Field Deprecated. The resource ID of the Log Analytics Workspace that will be used for storing relevant logs. </param>
         /// <param name="availableUpgradeVersions"> The list of cluster runtime version upgrades available for this cluster. </param>
         /// <param name="clusterCapacity"> The capacity supported by this cluster. </param>
         /// <param name="clusterConnectionStatus"> The latest heartbeat status between the cluster manager and the cluster. </param>
@@ -4796,7 +4795,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="provisioningState"> The provisioning state of the cluster. </param>
         /// <param name="runtimeProtectionEnforcementLevel"> The mode of operation for runtime protection. </param>
         /// <param name="secretArchive"> The configuration for use of a key vault to store secrets for later retrieval by the operator. </param>
-        /// <param name="supportExpireOn"></param>
+        /// <param name="supportExpireOn"> The support end date of the runtime version of the cluster. </param>
         /// <param name="updateStrategy"> The strategy for updating the cluster. </param>
         /// <param name="workloadResourceIds"> The list of workload resource IDs that are hosted within this cluster. </param>
         /// <returns> A new <see cref="NetworkCloud.NetworkCloudClusterData"/> instance for mocking. </returns>
@@ -4812,7 +4811,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 location,
                 new ClusterProperties(
                     aggregatorOrSingleRackDefinition,
-                    analyticsWorkspaceId is null ? default : new AnalyticsOutputSettings(analyticsWorkspaceId, default, default),
+                    default,
                     analyticsWorkspaceId,
                     clusterLocation,
                     clusterServicePrincipal,
@@ -4842,7 +4841,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                     default,
                     default,
                     manualActionCount,
-                    default,
+                    supportExpireOn,
                     (workloadResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                     provisioningState,
                     default),
@@ -5300,7 +5299,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="azureGroupId"> The object ID of Azure Active Directory group that all users in the list must be in for access to be granted. Users that are not in the group will not have access. </param>
         /// <param name="detailedStatus"> The more detailed status of the key set. </param>
         /// <param name="detailedStatusMessage"> The descriptive message about the current detailed status. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> The date and time after which the users in this key set will be removed from the bare metal machines. </param>
         /// <param name="jumpHostsAllowed"> The list of IP addresses of jump hosts with management network access from which a login will be allowed for the users. </param>
         /// <param name="lastValidatedOn"> The last time this key set was validated. </param>
         /// <param name="osGroupName"> The name of the group that users will be assigned to on the operating system of the machines. </param>
@@ -5321,7 +5320,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 location,
                 new BareMetalMachineKeySetProperties(
                     azureGroupId,
-                    default,
+                    expireOn,
                     (jumpHostsAllowed ?? new ChangeTrackingList<IPAddress>()).ToList(),
                     osGroupName,
                     privilegeLevel,
@@ -5349,7 +5348,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="azureGroupId"> The object ID of Azure Active Directory group that all users in the list must be in for access to be granted. Users that are not in the group will not have access. </param>
         /// <param name="detailedStatus"> The more detailed status of the key set. </param>
         /// <param name="detailedStatusMessage"> The descriptive message about the current detailed status. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> The date and time after which the users in this key set will be removed from the baseboard management controllers. </param>
         /// <param name="lastValidatedOn"> The last time this key set was validated. </param>
         /// <param name="privilegeLevel"> The access level allowed for the users in this key set. </param>
         /// <param name="provisioningState"> The provisioning state of the baseboard management controller key set. </param>
@@ -5368,7 +5367,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 location,
                 new BmcKeySetProperties(
                     azureGroupId,
-                    default,
+                    expireOn,
                     privilegeLevel,
                     (userList ?? new ChangeTrackingList<KeySetUser>()).ToList(),
                     detailedStatus,
@@ -5523,7 +5522,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="detailedStatus"> The more detailed status of the console. </param>
         /// <param name="detailedStatusMessage"> The descriptive message about the current detailed status. </param>
         /// <param name="enabled"> The indicator of whether the console access is enabled. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> The date and time after which the key will be disallowed access. </param>
         /// <param name="privateLinkServiceId"> The resource ID of the private link service that is used to provide virtual machine console access. </param>
         /// <param name="provisioningState"> The provisioning state of the virtual machine console. </param>
         /// <param name="keyData"> The SSH public key data. </param>
@@ -5541,7 +5540,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 location,
                 new ConsoleProperties(
                     enabled,
-                    default,
+                    expireOn,
                     new NetworkCloudSshPublicKey(keyData, default),
                     detailedStatus,
                     detailedStatusMessage,
@@ -5702,7 +5701,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="extendedLocation"> The extended location of the resource. This property is required when creating the resource. </param>
         /// <param name="aggregatorOrSingleRackDefinition"> The rack definition that is intended to reflect only a single rack in a single rack cluster, or an aggregator rack in a multi-rack cluster. </param>
-        /// <param name="analyticsWorkspaceId"> The resource ID of the analytics workspace that is to be used by the specified identity. </param>
+        /// <param name="analyticsWorkspaceId"> Field Deprecated. The resource ID of the Log Analytics Workspace that will be used for storing relevant logs. </param>
         /// <param name="availableUpgradeVersions"> The list of cluster runtime version upgrades available for this cluster. </param>
         /// <param name="clusterCapacity"> The capacity supported by this cluster. </param>
         /// <param name="clusterConnectionStatus"> The latest heartbeat status between the cluster manager and the cluster. </param>
@@ -5722,7 +5721,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="manualActionCount"> The count of Manual Action Taken (MAT) events that have not been validated. </param>
         /// <param name="networkFabricId"> The resource ID of the Network Fabric associated with the cluster. </param>
         /// <param name="provisioningState"> The provisioning state of the cluster. </param>
-        /// <param name="supportExpireOn"></param>
+        /// <param name="supportExpireOn"> The support end date of the runtime version of the cluster. </param>
         /// <param name="workloadResourceIds"> The list of workload resource IDs that are hosted within this cluster. </param>
         /// <returns> A new <see cref="NetworkCloud.NetworkCloudClusterData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -5737,7 +5736,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 location,
                 new ClusterProperties(
                     aggregatorOrSingleRackDefinition,
-                    analyticsWorkspaceId is null ? default : new AnalyticsOutputSettings(analyticsWorkspaceId, default, default),
+                    default,
                     analyticsWorkspaceId,
                     clusterLocation,
                     clusterServicePrincipal,
@@ -5767,7 +5766,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                     default,
                     default,
                     manualActionCount,
-                    default,
+                    supportExpireOn,
                     (workloadResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                     provisioningState,
                     default),

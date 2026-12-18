@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.CognitiveServices.Models
 
         /// <summary> Type of a managed network Outbound Rule of a cognitive services account. </summary>
         [WirePath("type")]
-        internal RuleType Type { get; set; }
+        public RuleType Type { get; internal set; }
 
         /// <summary> Error information about an outbound rule of a cognitive services account if RuleStatus is failed. </summary>
         [WirePath("errorInformation")]

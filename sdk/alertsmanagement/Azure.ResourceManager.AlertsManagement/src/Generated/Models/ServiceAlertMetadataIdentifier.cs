@@ -12,7 +12,7 @@ using Azure.ResourceManager.AlertsManagement;
 namespace Azure.ResourceManager.AlertsManagement.Models
 {
     /// <summary> Identification of the information to be retrieved by API call. </summary>
-    internal readonly partial struct ServiceAlertMetadataIdentifier : IEquatable<ServiceAlertMetadataIdentifier>
+    public readonly partial struct ServiceAlertMetadataIdentifier : IEquatable<ServiceAlertMetadataIdentifier>
     {
         private readonly string _value;
         /// <summary> MonitorServiceList. </summary>

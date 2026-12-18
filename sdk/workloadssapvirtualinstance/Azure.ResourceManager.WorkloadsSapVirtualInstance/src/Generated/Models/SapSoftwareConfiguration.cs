@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> The SAP software installation type. </summary>
-        internal SapSoftwareInstallationType SoftwareInstallationType { get; set; }
+        public SapSoftwareInstallationType SoftwareInstallationType { get; internal set; }
     }
 }

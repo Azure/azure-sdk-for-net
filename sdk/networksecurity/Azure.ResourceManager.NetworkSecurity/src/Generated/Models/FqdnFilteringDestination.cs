@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The type of destination selector. </summary>
-        internal FqdnFilteringDestinationType Type { get; set; }
+        public FqdnFilteringDestinationType Type { get; internal set; }
     }
 }

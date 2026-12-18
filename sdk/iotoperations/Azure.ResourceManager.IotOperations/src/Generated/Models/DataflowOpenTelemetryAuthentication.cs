@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> The authentication method. </summary>
-        internal DataflowOpenTelemetryAuthenticationMethod Method { get; set; }
+        public DataflowOpenTelemetryAuthenticationMethod Method { get; internal set; }
     }
 }

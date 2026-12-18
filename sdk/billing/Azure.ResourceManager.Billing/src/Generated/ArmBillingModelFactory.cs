@@ -3300,10 +3300,10 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="subscriptionId"> The ID of the subscription. </param>
         /// <param name="suspensionReasons"> The suspension reason for a subscription. This field is not available for Enterprise Agreement billing accounts. </param>
         /// <param name="termDuration"> The duration in ISO8601 format for which you can use the subscription. Example: P1M, P3M, P1Y. </param>
-        /// <param name="termStartOn"></param>
-        /// <param name="termEndOn"></param>
+        /// <param name="termStartOn"> Start date of the term in UTC time. </param>
+        /// <param name="termEndOn"> End date of the term in UTC time. </param>
         /// <param name="subscriptionEnrollmentAccountStatus"> The current enrollment account status of the subscription. This field is available only for the Enterprise Agreement Type. </param>
-        /// <param name="enrollmentAccountStartOn"></param>
+        /// <param name="enrollmentAccountStartOn"> The enrollment Account and the subscription association start date. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="billingSubscriptionId"></param>
         /// <returns> A new <see cref="Billing.BillingSubscriptionAliasData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -3314,7 +3314,7 @@ namespace Azure.ResourceManager.Billing.Models
                 name,
                 resourceType,
                 systemData,
-                autoRenew is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && termDuration is null && status is null && subscriptionId is null && suspensionReasons is null ? default : new BillingSubscriptionAliasProperties(
+                autoRenew is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && termDuration is null && termStartOn is null && termEndOn is null && status is null && subscriptionId is null && suspensionReasons is null ? default : new BillingSubscriptionAliasProperties(
                     autoRenew,
                     default,
                     default,
@@ -3330,7 +3330,7 @@ namespace Azure.ResourceManager.Billing.Models
                     displayName,
                     enrollmentAccountId,
                     enrollmentAccountDisplayName,
-                    subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
+                    enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(enrollmentAccountStartOn, subscriptionEnrollmentAccountStatus, default),
                     invoiceSectionId,
                     invoiceSectionDisplayName,
                     invoiceSectionName,
@@ -3350,8 +3350,8 @@ namespace Azure.ResourceManager.Billing.Models
                     default,
                     default,
                     termDuration,
-                    default,
-                    default,
+                    termStartOn,
+                    termEndOn,
                     default,
                     status,
                     default,
@@ -3361,6 +3361,10 @@ namespace Azure.ResourceManager.Billing.Models
                     default,
                     default,
                     default),
+                default,
+                default,
+                beneficiaryTenantId,
+                default,
                 default,
                 default);
         }
@@ -3403,10 +3407,10 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="subscriptionId"> The ID of the subscription. </param>
         /// <param name="suspensionReasons"> The suspension reason for a subscription. This field is not available for Enterprise Agreement billing accounts. </param>
         /// <param name="termDuration"> The duration in ISO8601 format for which you can use the subscription. Example: P1M, P3M, P1Y. </param>
-        /// <param name="termStartOn"></param>
-        /// <param name="termEndOn"></param>
+        /// <param name="termStartOn"> Start date of the term in UTC time. </param>
+        /// <param name="termEndOn"> End date of the term in UTC time. </param>
         /// <param name="subscriptionEnrollmentAccountStatus"> The current enrollment account status of the subscription. This field is available only for the Enterprise Agreement Type. </param>
-        /// <param name="enrollmentAccountStartOn"></param>
+        /// <param name="enrollmentAccountStartOn"> The enrollment Account and the subscription association start date. This field is available only for the Enterprise Agreement Type. </param>
         /// <returns> A new <see cref="Billing.BillingSubscriptionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BillingSubscriptionData BillingSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingSubscriptionAutoRenewState? autoRenew, string beneficiaryTenantId, string billingFrequency, ResourceIdentifier billingProfileId, IReadOnlyDictionary<string, string> billingPolicies, string billingProfileDisplayName, string billingProfileName, string consumptionCostCenter, string customerId, string customerDisplayName, string displayName, string enrollmentAccountId, string enrollmentAccountDisplayName, ResourceIdentifier invoiceSectionId, string invoiceSectionDisplayName, string invoiceSectionName, BillingAmount lastMonthCharges, BillingAmount monthToDateCharges, string nextBillingCycleBillingFrequency, string offerId, string productCategory, string productType, string productTypeId, DateTimeOffset? purchaseOn, long? quantity, CreatedSubscriptionReseller reseller, SubscriptionRenewalTermDetails renewalTermDetails, string skuDescription, string skuId, BillingSubscriptionStatus? status, string subscriptionId, IEnumerable<string> suspensionReasons, TimeSpan? termDuration, DateTimeOffset? termStartOn, DateTimeOffset? termEndOn, SubscriptionEnrollmentAccountStatus? subscriptionEnrollmentAccountStatus, DateTimeOffset? enrollmentAccountStartOn)
@@ -3416,7 +3420,7 @@ namespace Azure.ResourceManager.Billing.Models
                 name,
                 resourceType,
                 systemData,
-                autoRenew is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && termDuration is null && status is null && subscriptionId is null && suspensionReasons is null ? default : new BillingSubscriptionProperties(
+                autoRenew is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && termDuration is null && termStartOn is null && termEndOn is null && status is null && subscriptionId is null && suspensionReasons is null ? default : new BillingSubscriptionProperties(
                     autoRenew,
                     default,
                     default,
@@ -3432,7 +3436,7 @@ namespace Azure.ResourceManager.Billing.Models
                     displayName,
                     enrollmentAccountId,
                     enrollmentAccountDisplayName,
-                    subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
+                    enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(enrollmentAccountStartOn, subscriptionEnrollmentAccountStatus, default),
                     invoiceSectionId,
                     invoiceSectionDisplayName,
                     invoiceSectionName,
@@ -3452,8 +3456,8 @@ namespace Azure.ResourceManager.Billing.Models
                     default,
                     default,
                     termDuration,
-                    default,
-                    default,
+                    termStartOn,
+                    termEndOn,
                     default,
                     status,
                     default,
@@ -3462,6 +3466,10 @@ namespace Azure.ResourceManager.Billing.Models
                     (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
                     default,
                     default),
+                default,
+                default,
+                beneficiaryTenantId,
+                default,
                 default,
                 default);
         }
@@ -3490,7 +3498,7 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="billingAccountId"> Fully-qualified identifier of the billing account where the savings plan is applied. </param>
         /// <param name="term"> Represents the Savings plan term in ISO 8601 format. </param>
         /// <param name="billingPlan"> Represents the billing plan in ISO 8601 format. Required only for monthly purchases. </param>
-        /// <param name="benefitStartOn"></param>
+        /// <param name="benefitStartOn"> DateTime when the savings plan benefit started. </param>
         /// <param name="expiryOn"> DateTime when the savings plan will expire. </param>
         /// <param name="planInformation"> Information describing the type of billing plan for this savings plan. </param>
         /// <param name="savingsPlans"></param>
@@ -3506,7 +3514,7 @@ namespace Azure.ResourceManager.Billing.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && expiryOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanOrderModelProperties(
+                displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && benefitStartOn is null && expiryOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanOrderModelProperties(
                     displayName,
                     provisioningState,
                     billingScopeId,
@@ -3515,7 +3523,7 @@ namespace Azure.ResourceManager.Billing.Models
                     billingAccountId,
                     term,
                     billingPlan,
-                    default,
+                    benefitStartOn,
                     expiryOn,
                     planInformation,
                     (savingsPlans ?? new ChangeTrackingList<string>()).ToList(),
@@ -3551,7 +3559,7 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
         /// <param name="commitment"> Commitment towards the benefit. </param>
         /// <param name="effectiveOn"> DateTime of the savings plan starting when this version is effective from. </param>
-        /// <param name="benefitStartOn"></param>
+        /// <param name="benefitStartOn"> This is the DateTime when the savings plan benefit starts. </param>
         /// <param name="expiryOn"> This is the date-time when the savings plan will expire. </param>
         /// <param name="purchaseOn"> Date time when the savings plan was purchased. </param>
         /// <param name="utilization"> Savings plan utilization. </param>
@@ -3567,7 +3575,7 @@ namespace Azure.ResourceManager.Billing.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && provisioningState is null && displayProvisioningState is null && userFriendlyAppliedScopeType is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && isRenewed is null && renewSource is null && renewDestination is null && renewPurchaseProperties is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && commitment is null && effectiveOn is null && expiryOn is null && purchaseOn is null && utilization is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanModelProperties(
+                displayName is null && provisioningState is null && displayProvisioningState is null && userFriendlyAppliedScopeType is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && isRenewed is null && renewSource is null && renewDestination is null && renewPurchaseProperties is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && commitment is null && effectiveOn is null && benefitStartOn is null && expiryOn is null && purchaseOn is null && utilization is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanModelProperties(
                     displayName,
                     provisioningState,
                     displayProvisioningState,
@@ -3586,7 +3594,7 @@ namespace Azure.ResourceManager.Billing.Models
                     appliedScopeProperties,
                     commitment,
                     effectiveOn,
-                    default,
+                    benefitStartOn,
                     expiryOn,
                     purchaseOn,
                     utilization,
@@ -3604,7 +3612,7 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="autoRenew"> Indicates whether auto renewal is turned on or off for a product. </param>
-        /// <param name="subscriptionBeneficiaryTenantId"></param>
+        /// <param name="subscriptionBeneficiaryTenantId"> The provisioning tenant of the subscription. </param>
         /// <param name="beneficiary"> The beneficiary of the billing subscription. </param>
         /// <param name="billingFrequency"> The billing frequency in ISO8601 format of product in the subscription. Example: P1M, P3M, P1Y. </param>
         /// <param name="billingProfileId"> The fully qualified ID that uniquely identifies a billing profile. </param>
@@ -3612,7 +3620,7 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="billingProfileDisplayName"> The name of the billing profile. </param>
         /// <param name="billingProfileName"> The ID that uniquely identifies a billing profile. </param>
         /// <param name="consumptionCostCenter"> The cost center applied to the subscription. This field is only available for consumption subscriptions of Microsoft Customer Agreement or Enterprise Agreement Type billing accounts. </param>
-        /// <param name="subscriptionCustomerId"></param>
+        /// <param name="subscriptionCustomerId"> The fully qualified ID that uniquely identifies a customer. </param>
         /// <param name="customerDisplayName"> The name of the customer. </param>
         /// <param name="customerName"> The ID that uniquely identifies a customer. </param>
         /// <param name="displayName"> The name of the billing subscription. </param>
@@ -3637,8 +3645,8 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="systemOverrides"> System imposed policies that regulate behavior of the subscription. </param>
         /// <param name="resourceUri"> Unique identifier of the linked resource. </param>
         /// <param name="termDuration"> The duration in ISO8601 format for which you can use the subscription. Example: P1M, P3M, P1Y. </param>
-        /// <param name="termStartOn"></param>
-        /// <param name="termEndOn"></param>
+        /// <param name="termStartOn"> Start date of the term in UTC time. </param>
+        /// <param name="termEndOn"> End date of the term in UTC time. </param>
         /// <param name="provisioningTenantId"> The tenant in which the subscription is provisioned. </param>
         /// <param name="status"> The status of the subscription. This field is not available for Enterprise Agreement billing accounts. </param>
         /// <param name="operationStatus"> The status of an operation on the subscription. When None, there is no ongoing operation. When LockedForUpdate, write operations will be blocked on the Billing Subscription. Other is the default value and you may need to refer to the latest API version for more details. </param>
@@ -3646,7 +3654,7 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="subscriptionId"> The ID of the subscription. </param>
         /// <param name="suspensionReasons"> The suspension reason for a subscription. This field is not available for Enterprise Agreement billing accounts. </param>
         /// <param name="suspensionReasonDetails"> The suspension details for a subscription. This field is not available for Enterprise Agreement billing accounts. </param>
-        /// <param name="enrollmentAccountStartOn"></param>
+        /// <param name="enrollmentAccountStartOn"> The enrollment Account and the subscription association start date. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="subscriptionEnrollmentAccountStatus"> The current enrollment account status of the subscription. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingSubscriptionData"/> instance for mocking. </returns>
@@ -3658,9 +3666,9 @@ namespace Azure.ResourceManager.Billing.Models
                 name,
                 resourceType,
                 systemData,
-                autoRenew is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null ? default : new BillingSubscriptionProperties(
+                autoRenew is null && subscriptionBeneficiaryTenantId is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && subscriptionCustomerId is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && termStartOn is null && termEndOn is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null ? default : new BillingSubscriptionProperties(
                     autoRenew,
-                    default,
+                    subscriptionBeneficiaryTenantId,
                     beneficiary,
                     billingFrequency,
                     billingProfileId,
@@ -3668,13 +3676,13 @@ namespace Azure.ResourceManager.Billing.Models
                     billingProfileDisplayName,
                     billingProfileName,
                     consumptionCostCenter,
-                    default,
+                    subscriptionCustomerId,
                     customerDisplayName,
                     customerName,
                     displayName,
                     enrollmentAccountId,
                     enrollmentAccountDisplayName,
-                    subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
+                    enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(enrollmentAccountStartOn, subscriptionEnrollmentAccountStatus, default),
                     invoiceSectionId,
                     invoiceSectionDisplayName,
                     invoiceSectionName,
@@ -3694,8 +3702,8 @@ namespace Azure.ResourceManager.Billing.Models
                     systemOverrides,
                     resourceUri,
                     termDuration,
-                    default,
-                    default,
+                    termStartOn,
+                    termEndOn,
                     provisioningTenantId,
                     status,
                     operationStatus,
@@ -3714,7 +3722,7 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="autoRenew"> Indicates whether auto renewal is turned on or off for a product. </param>
-        /// <param name="subscriptionAliasBeneficiaryTenantId"></param>
+        /// <param name="subscriptionAliasBeneficiaryTenantId"> The provisioning tenant of the subscription. </param>
         /// <param name="beneficiary"> The beneficiary of the billing subscription. </param>
         /// <param name="billingFrequency"> The billing frequency in ISO8601 format of product in the subscription. Example: P1M, P3M, P1Y. </param>
         /// <param name="billingProfileId"> The fully qualified ID that uniquely identifies a billing profile. </param>
@@ -3722,7 +3730,7 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="billingProfileDisplayName"> The name of the billing profile. </param>
         /// <param name="billingProfileName"> The ID that uniquely identifies a billing profile. </param>
         /// <param name="consumptionCostCenter"> The cost center applied to the subscription. This field is only available for consumption subscriptions of Microsoft Customer Agreement or Enterprise Agreement Type billing accounts. </param>
-        /// <param name="subscriptionAliasCustomerId"></param>
+        /// <param name="subscriptionAliasCustomerId"> The fully qualified ID that uniquely identifies a customer. </param>
         /// <param name="customerDisplayName"> The name of the customer. </param>
         /// <param name="customerName"> The ID that uniquely identifies a customer. </param>
         /// <param name="displayName"> The name of the billing subscription. </param>
@@ -3747,8 +3755,8 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="systemOverrides"> System imposed policies that regulate behavior of the subscription. </param>
         /// <param name="resourceUri"> Unique identifier of the linked resource. </param>
         /// <param name="termDuration"> The duration in ISO8601 format for which you can use the subscription. Example: P1M, P3M, P1Y. </param>
-        /// <param name="termStartOn"></param>
-        /// <param name="termEndOn"></param>
+        /// <param name="termStartOn"> Start date of the term in UTC time. </param>
+        /// <param name="termEndOn"> End date of the term in UTC time. </param>
         /// <param name="provisioningTenantId"> The tenant in which the subscription is provisioned. </param>
         /// <param name="status"> The status of the subscription. This field is not available for Enterprise Agreement billing accounts. </param>
         /// <param name="operationStatus"> The status of an operation on the subscription. When None, there is no ongoing operation. When LockedForUpdate, write operations will be blocked on the Billing Subscription. Other is the default value and you may need to refer to the latest API version for more details. </param>
@@ -3756,7 +3764,7 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="subscriptionId"> The ID of the subscription. </param>
         /// <param name="suspensionReasons"> The suspension reason for a subscription. This field is not available for Enterprise Agreement billing accounts. </param>
         /// <param name="suspensionReasonDetails"> The suspension details for a subscription. This field is not available for Enterprise Agreement billing accounts. </param>
-        /// <param name="enrollmentAccountStartOn"></param>
+        /// <param name="enrollmentAccountStartOn"> The enrollment Account and the subscription association start date. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="subscriptionEnrollmentAccountStatus"> The current enrollment account status of the subscription. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="subscriptionAliasSubscriptionId"> The ID of the billing subscription with the subscription alias. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
@@ -3769,9 +3777,9 @@ namespace Azure.ResourceManager.Billing.Models
                 name,
                 resourceType,
                 systemData,
-                autoRenew is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null && subscriptionAliasSubscriptionId is null ? default : new BillingSubscriptionAliasProperties(
+                autoRenew is null && subscriptionAliasBeneficiaryTenantId is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && subscriptionAliasCustomerId is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && termStartOn is null && termEndOn is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null && subscriptionAliasSubscriptionId is null ? default : new BillingSubscriptionAliasProperties(
                     autoRenew,
-                    default,
+                    subscriptionAliasBeneficiaryTenantId,
                     beneficiary,
                     billingFrequency,
                     billingProfileId,
@@ -3779,13 +3787,13 @@ namespace Azure.ResourceManager.Billing.Models
                     billingProfileDisplayName,
                     billingProfileName,
                     consumptionCostCenter,
-                    default,
+                    subscriptionAliasCustomerId,
                     customerDisplayName,
                     customerName,
                     displayName,
                     enrollmentAccountId,
                     enrollmentAccountDisplayName,
-                    subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
+                    enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(enrollmentAccountStartOn, subscriptionEnrollmentAccountStatus, default),
                     invoiceSectionId,
                     invoiceSectionDisplayName,
                     invoiceSectionName,
@@ -3805,8 +3813,8 @@ namespace Azure.ResourceManager.Billing.Models
                     systemOverrides,
                     resourceUri,
                     termDuration,
-                    default,
-                    default,
+                    termStartOn,
+                    termEndOn,
                     provisioningTenantId,
                     status,
                     operationStatus,
@@ -3859,8 +3867,8 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="systemOverrides"> System imposed policies that regulate behavior of the subscription. </param>
         /// <param name="resourceUri"> Unique identifier of the linked resource. </param>
         /// <param name="termDuration"> The duration in ISO8601 format for which you can use the subscription. Example: P1M, P3M, P1Y. </param>
-        /// <param name="termStartOn"></param>
-        /// <param name="termEndOn"></param>
+        /// <param name="termStartOn"> Start date of the term in UTC time. </param>
+        /// <param name="termEndOn"> End date of the term in UTC time. </param>
         /// <param name="provisioningTenantId"> The tenant in which the subscription is provisioned. </param>
         /// <param name="status"> The status of the subscription. This field is not available for Enterprise Agreement billing accounts. </param>
         /// <param name="operationStatus"> The status of an operation on the subscription. When None, there is no ongoing operation. When LockedForUpdate, write operations will be blocked on the Billing Subscription. Other is the default value and you may need to refer to the latest API version for more details. </param>
@@ -3868,7 +3876,7 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="subscriptionId"> The ID of the subscription. </param>
         /// <param name="suspensionReasons"> The suspension reason for a subscription. This field is not available for Enterprise Agreement billing accounts. </param>
         /// <param name="suspensionReasonDetails"> The suspension details for a subscription. This field is not available for Enterprise Agreement billing accounts. </param>
-        /// <param name="enrollmentAccountStartOn"></param>
+        /// <param name="enrollmentAccountStartOn"> The enrollment Account and the subscription association start date. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="subscriptionEnrollmentAccountStatus"> The current enrollment account status of the subscription. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Models.BillingSubscriptionPatch"/> instance for mocking. </returns>
@@ -3880,7 +3888,7 @@ namespace Azure.ResourceManager.Billing.Models
                 name,
                 resourceType,
                 systemData,
-                autoRenew is null && beneficiaryTenantId is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null ? default : new BillingSubscriptionProperties(
+                autoRenew is null && beneficiaryTenantId is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && termStartOn is null && termEndOn is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null ? default : new BillingSubscriptionProperties(
                     autoRenew,
                     beneficiaryTenantId,
                     beneficiary,
@@ -3896,7 +3904,7 @@ namespace Azure.ResourceManager.Billing.Models
                     displayName,
                     enrollmentAccountId,
                     enrollmentAccountDisplayName,
-                    subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
+                    enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(enrollmentAccountStartOn, subscriptionEnrollmentAccountStatus, default),
                     invoiceSectionId,
                     invoiceSectionDisplayName,
                     invoiceSectionName,
@@ -3916,8 +3924,8 @@ namespace Azure.ResourceManager.Billing.Models
                     systemOverrides,
                     resourceUri,
                     termDuration,
-                    default,
-                    default,
+                    termStartOn,
+                    termEndOn,
                     provisioningTenantId,
                     status,
                     operationStatus,
@@ -3949,10 +3957,10 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="quantity"> The number of the reservation. </param>
         /// <param name="provisioningState"> The provisioning state of the reservation, e.g. Succeeded. </param>
         /// <param name="effectiveOn"> The effective date time of the reservation. </param>
-        /// <param name="benefitStartOn"></param>
+        /// <param name="benefitStartOn"> This is the DateTime when the reservation benefit started. </param>
         /// <param name="lastUpdatedOn"> DateTime of the last time the reservation was updated. </param>
-        /// <param name="expireOn"></param>
-        /// <param name="reservationExpireOn"></param>
+        /// <param name="expireOn"> The expiry date of the reservation. </param>
+        /// <param name="reservationExpireOn"> This is the date-time when the reservation will expire. </param>
         /// <param name="reviewOn"> This is the date-time when the Azure Hybrid Benefit needs to be reviewed. </param>
         /// <param name="skuDescription"> The sku description of the reservation. </param>
         /// <param name="extendedStatusInfo"> The message giving detailed information about the status code. </param>
@@ -3987,7 +3995,7 @@ namespace Azure.ResourceManager.Billing.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                reservedResourceType is null && instanceFlexibility is null && displayName is null && appliedScopes is null && appliedScopeType is null && isArchived is null && capabilities is null && quantity is null && provisioningState is null && effectiveOn is null && lastUpdatedOn is null && reviewOn is null && skuDescription is null && extendedStatusInfo is null && billingPlan is null && displayProvisioningState is null && provisioningSubState is null && purchaseOn is null && reservationPurchaseOn is null && splitProperties is null && mergeProperties is null && swapProperties is null && appliedScopeProperties is null && billingScopeId is null && isRenewed is null && renewSource is null && renewDestination is null && renewProperties is null && term is null && userFriendlyAppliedScopeType is null && userFriendlyRenewState is null && trend is null && aggregates is null && productCode is null ? default : new ReservationProperty(
+                reservedResourceType is null && instanceFlexibility is null && displayName is null && appliedScopes is null && appliedScopeType is null && isArchived is null && capabilities is null && quantity is null && provisioningState is null && effectiveOn is null && benefitStartOn is null && lastUpdatedOn is null && expireOn is null && reservationExpireOn is null && reviewOn is null && skuDescription is null && extendedStatusInfo is null && billingPlan is null && displayProvisioningState is null && provisioningSubState is null && purchaseOn is null && reservationPurchaseOn is null && splitProperties is null && mergeProperties is null && swapProperties is null && appliedScopeProperties is null && billingScopeId is null && isRenewed is null && renewSource is null && renewDestination is null && renewProperties is null && term is null && userFriendlyAppliedScopeType is null && userFriendlyRenewState is null && trend is null && aggregates is null && productCode is null ? default : new ReservationProperty(
                     reservedResourceType,
                     instanceFlexibility,
                     displayName,
@@ -3998,10 +4006,10 @@ namespace Azure.ResourceManager.Billing.Models
                     quantity,
                     provisioningState,
                     effectiveOn,
-                    default,
+                    benefitStartOn,
                     lastUpdatedOn,
-                    default,
-                    default,
+                    expireOn,
+                    reservationExpireOn,
                     reviewOn,
                     skuDescription,
                     extendedStatusInfo,
@@ -4044,9 +4052,9 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="billingAccountId"> Billing account Id associated to this reservation order. </param>
         /// <param name="requestOn"> This is the DateTime when the reservation order was initially requested for purchase. </param>
         /// <param name="createdOn"> This is the DateTime when the reservation order was created. </param>
-        /// <param name="expireOn"></param>
-        /// <param name="reservationExpireOn"></param>
-        /// <param name="benefitStartOn"></param>
+        /// <param name="expireOn"> This is the date when the reservation order will expire. </param>
+        /// <param name="reservationExpireOn"> This is the date-time when the reservation order will expire. </param>
+        /// <param name="benefitStartOn"> This is the DateTime when the reservation benefit started. </param>
         /// <param name="originalQuantity"> Total original quantity of the skus purchased in the reservation order. </param>
         /// <param name="term"> The term of the reservation, e.g. P1Y. </param>
         /// <param name="provisioningState"> The provisioning state of the reservation, e.g. Succeeded. </param>
@@ -4065,7 +4073,7 @@ namespace Azure.ResourceManager.Billing.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && enrollmentId is null && customerId is null && billingProfileId is null && billingAccountId is null && requestOn is null && createdOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewedOn is null && extendedStatusInfo is null && productCode is null ? default : new ReservationOrderProperty(
+                displayName is null && enrollmentId is null && customerId is null && billingProfileId is null && billingAccountId is null && requestOn is null && createdOn is null && expireOn is null && reservationExpireOn is null && benefitStartOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewedOn is null && extendedStatusInfo is null && productCode is null ? default : new ReservationOrderProperty(
                     displayName,
                     enrollmentId,
                     customerId,
@@ -4073,9 +4081,9 @@ namespace Azure.ResourceManager.Billing.Models
                     billingAccountId,
                     requestOn,
                     createdOn,
-                    default,
-                    default,
-                    default,
+                    expireOn,
+                    reservationExpireOn,
+                    benefitStartOn,
                     originalQuantity,
                     term,
                     provisioningState,

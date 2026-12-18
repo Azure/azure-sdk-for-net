@@ -12,7 +12,7 @@ using Azure.ResourceManager.ContainerService;
 namespace Azure.ResourceManager.ContainerService.Models
 {
     /// <summary> The category of a resource impacted by a detected upgrade issue. </summary>
-    internal readonly partial struct ImpactedResourceKind : IEquatable<ImpactedResourceKind>
+    public readonly partial struct ImpactedResourceKind : IEquatable<ImpactedResourceKind>
     {
         private readonly string _value;
         /// <summary> An Azure Resource Manager (ARM) resource. </summary>

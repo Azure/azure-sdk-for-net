@@ -39,6 +39,32 @@ namespace Azure.ResourceManager.AppService.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> CertificatePatchResource resource specific properties. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        /// <param name="pfxBlobCompatibilityValue"> Gets or sets the PfxBlob. </param>
+        /// <param name="cerBlobCompatibilityValue"> Gets or sets the CerBlob. </param>
+        /// <param name="passwordCompatibilityValue"> Gets or sets the Password. </param>
+        internal AppCertificatePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CertificatePatchResourceProperties properties, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, byte[] pfxBlobCompatibilityValue, byte[] cerBlobCompatibilityValue, string passwordCompatibilityValue) : this(id, name, resourceType, systemData, properties, kind, additionalBinaryDataProperties)
+        {
+            if (pfxBlobCompatibilityValue is not null)
+            {
+                PfxBlob = pfxBlobCompatibilityValue;
+            }
+            if (cerBlobCompatibilityValue is not null)
+            {
+                CerBlob = cerBlobCompatibilityValue;
+            }
+            if (passwordCompatibilityValue is not null)
+            {
+                Password = passwordCompatibilityValue;
+            }
+        }
+
         /// <summary> CertificatePatchResource resource specific properties. </summary>
         [WirePath("properties")]
         internal CertificatePatchResourceProperties Properties { get; set; }

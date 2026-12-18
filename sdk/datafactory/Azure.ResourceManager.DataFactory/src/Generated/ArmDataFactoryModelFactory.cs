@@ -563,7 +563,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 (annotations ?? new ChangeTrackingList<BinaryData>()).ToList(),
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 (pipelines ?? new ChangeTrackingList<TriggerPipelineReference>()).ToList(),
-                new BlobTriggerTypeProperties(folderPath, maxConcurrency, default, default),
+                new BlobTriggerTypeProperties(folderPath, maxConcurrency, linkedService, default),
                 linkedService0);
         }
 
@@ -1326,7 +1326,6 @@ namespace Azure.ResourceManager.DataFactory.Models
 
         /// <param name="variableName"> The name of the environment variable. </param>
         /// <param name="variableValue"> The value of the environment variable. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="variableName"/> or <paramref name="variableValue"/> is null. </exception>
         /// <returns> A new <see cref="Models.EnvironmentVariableSetup"/> instance for mocking. </returns>
         public static EnvironmentVariableSetup EnvironmentVariableSetup(string variableName = default, string variableValue = default)
         {
@@ -1335,7 +1334,6 @@ namespace Azure.ResourceManager.DataFactory.Models
 
         /// <param name="componentName"> The name of the 3rd party component. </param>
         /// <param name="licenseKey"> The license key to activate the component. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="componentName"/> is null. </exception>
         /// <returns> A new <see cref="Models.ComponentSetup"/> instance for mocking. </returns>
         public static ComponentSetup ComponentSetup(string componentName = default, DataFactorySecret licenseKey = default)
         {
@@ -1343,7 +1341,6 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <param name="version"> The required version of Azure PowerShell to install. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="version"/> is null. </exception>
         /// <returns> A new <see cref="Models.AzPowerShellSetup"/> instance for mocking. </returns>
         public static AzPowerShellSetup AzPowerShellSetup(string version = default)
         {
@@ -4895,12 +4892,12 @@ namespace Azure.ResourceManager.DataFactory.Models
                 parameters ?? new ChangeTrackingDictionary<string, EntityParameterSpecification>(),
                 (annotations ?? new ChangeTrackingList<BinaryData>()).ToList(),
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                accountName is null && accessKey is null && batchUri is null && poolName is null && encryptedCredential is null && credential is null ? default : new AzureBatchLinkedServiceTypeProperties(
+                accountName is null && accessKey is null && batchUri is null && poolName is null && linkedServiceName is null && encryptedCredential is null && credential is null ? default : new AzureBatchLinkedServiceTypeProperties(
                     accountName,
                     accessKey,
                     batchUri,
                     poolName,
-                    default,
+                    linkedServiceName,
                     encryptedCredential,
                     credential,
                     default),
@@ -4959,7 +4956,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 parameters ?? new ChangeTrackingDictionary<string, EntityParameterSpecification>(),
                 (annotations ?? new ChangeTrackingList<BinaryData>()).ToList(),
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                host is null && userId is null && encryptedCredential is null ? default : new FileServerLinkedServiceTypeProperties(host, userId, default, encryptedCredential, default),
+                host is null && userId is null && password is null && encryptedCredential is null ? default : new FileServerLinkedServiceTypeProperties(host, userId, password, encryptedCredential, default),
                 password0);
         }
 
@@ -4997,10 +4994,10 @@ namespace Azure.ResourceManager.DataFactory.Models
                 parameters ?? new ChangeTrackingDictionary<string, EntityParameterSpecification>(),
                 (annotations ?? new ChangeTrackingList<BinaryData>()).ToList(),
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                host is null && userId is null && connectionString is null && accountKey is null && sasUri is null && sasToken is null && fileShare is null && snapshot is null && encryptedCredential is null && serviceEndpoint is null && credential is null ? default : new AzureFileStorageLinkedServiceTypeProperties(
+                host is null && userId is null && password is null && connectionString is null && accountKey is null && sasUri is null && sasToken is null && fileShare is null && snapshot is null && encryptedCredential is null && serviceEndpoint is null && credential is null ? default : new AzureFileStorageLinkedServiceTypeProperties(
                     host,
                     userId,
-                    default,
+                    password,
                     connectionString,
                     accountKey,
                     sasUri,
@@ -5500,12 +5497,12 @@ namespace Azure.ResourceManager.DataFactory.Models
                 parameters ?? new ChangeTrackingDictionary<string, EntityParameterSpecification>(),
                 (annotations ?? new ChangeTrackingList<BinaryData>()).ToList(),
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                connectionString is null && server is null && authenticationType is null && userName is null && encryptedCredential is null ? default : new SapHanaLinkedServiceProperties(
+                connectionString is null && server is null && authenticationType is null && userName is null && password is null && encryptedCredential is null ? default : new SapHanaLinkedServiceProperties(
                     connectionString,
                     server,
                     authenticationType,
                     userName,
-                    default,
+                    password,
                     encryptedCredential,
                     default),
                 password0);

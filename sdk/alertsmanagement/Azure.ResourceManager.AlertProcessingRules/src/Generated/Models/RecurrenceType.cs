@@ -12,7 +12,7 @@ using Azure.ResourceManager.AlertProcessingRules;
 namespace Azure.ResourceManager.AlertProcessingRules.Models
 {
     /// <summary> Specifies when the recurrence should be applied. </summary>
-    internal readonly partial struct RecurrenceType : IEquatable<RecurrenceType>
+    public readonly partial struct RecurrenceType : IEquatable<RecurrenceType>
     {
         private readonly string _value;
         /// <summary> Daily. </summary>

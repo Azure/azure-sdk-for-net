@@ -1229,7 +1229,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="orderItemDetails"> Represents order item details. </param>
         /// <param name="addressDetails"> Represents shipping and return address for order item. </param>
-        /// <param name="startOn"></param>
+        /// <param name="startOn"> Start time of order item. </param>
         /// <param name="orderId"> Id of the order to which order item belongs to. </param>
         /// <returns> A new <see cref="EdgeOrder.EdgeOrderItemData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -1242,10 +1242,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                orderItemDetails is null && addressDetails is null && orderId is null ? default : new OrderItemProperties(
+                orderItemDetails is null && addressDetails is null && startOn is null && orderId is null ? default : new OrderItemProperties(
                     orderItemDetails,
                     addressDetails,
-                    default,
+                    startOn,
                     orderId,
                     default,
                     default),

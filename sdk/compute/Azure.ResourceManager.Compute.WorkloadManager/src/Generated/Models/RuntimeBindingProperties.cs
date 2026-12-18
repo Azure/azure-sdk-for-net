@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         public string Message { get; }
 
         /// <summary> Indicates whether Workload Manager owns or references the runtime. </summary>
-        internal RuntimeBindingProvisioningMode ProvisioningMode { get; set; }
+        public RuntimeBindingProvisioningMode ProvisioningMode { get; internal set; }
 
         /// <summary> The runtime identity configuration for a managed runtime. </summary>
         internal RuntimeIdentityProfile IdentityProfile { get; set; }

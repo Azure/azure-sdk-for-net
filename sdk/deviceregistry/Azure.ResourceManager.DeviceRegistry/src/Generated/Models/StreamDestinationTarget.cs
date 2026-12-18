@@ -12,7 +12,7 @@ using Azure.ResourceManager.DeviceRegistry;
 namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary> The set of supported stream destinations for an asset. </summary>
-    internal readonly partial struct StreamDestinationTarget : IEquatable<StreamDestinationTarget>
+    public readonly partial struct StreamDestinationTarget : IEquatable<StreamDestinationTarget>
     {
         private readonly string _value;
         /// <summary> MQTT target. </summary>

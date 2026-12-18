@@ -3746,8 +3746,8 @@ namespace Azure.ResourceManager.AppContainers.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="status"> Current running State of the job. </param>
-        /// <param name="startOn"></param>
-        /// <param name="endOn"></param>
+        /// <param name="startOn"> Job execution start time. </param>
+        /// <param name="endOn"> Job execution end time. </param>
         /// <param name="template"> Job's execution container. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppJobExecutionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -3758,10 +3758,10 @@ namespace Azure.ResourceManager.AppContainers.Models
                 name,
                 resourceType,
                 systemData,
-                status is null && template is null ? default : new JobExecutionProperties(
+                status is null && startOn is null && endOn is null && template is null ? default : new JobExecutionProperties(
                     status,
-                    default,
-                    default,
+                    startOn,
+                    endOn,
                     template,
                     default,
                     default,

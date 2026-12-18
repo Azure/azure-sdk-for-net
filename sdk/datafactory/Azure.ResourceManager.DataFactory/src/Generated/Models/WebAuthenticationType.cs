@@ -12,7 +12,7 @@ using Azure.ResourceManager.DataFactory;
 namespace Azure.ResourceManager.DataFactory.Models
 {
     /// <summary> Type of authentication used to connect to the web table source. </summary>
-    internal readonly partial struct WebAuthenticationType : IEquatable<WebAuthenticationType>
+    public readonly partial struct WebAuthenticationType : IEquatable<WebAuthenticationType>
     {
         private readonly string _value;
         /// <summary> Basic. </summary>

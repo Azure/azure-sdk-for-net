@@ -12,7 +12,7 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> Partner Connector type. </summary>
-    internal readonly partial struct PartnerConnectorType : IEquatable<PartnerConnectorType>
+    public readonly partial struct PartnerConnectorType : IEquatable<PartnerConnectorType>
     {
         private readonly string _value;
         private const string KafkaAzureBlobStorageSourceValue = "KafkaAzureBlobStorageSource";

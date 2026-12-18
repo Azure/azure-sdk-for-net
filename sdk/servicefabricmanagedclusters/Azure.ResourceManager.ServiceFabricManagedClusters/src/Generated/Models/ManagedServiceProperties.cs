@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         public string ProvisioningState { get; }
 
         /// <summary> The kind of service (Stateless or Stateful). </summary>
-        internal ServiceKind ServiceKind { get; set; }
+        public ServiceKind ServiceKind { get; internal set; }
 
         /// <summary> The name of the service type. </summary>
         public string ServiceTypeName { get; set; }

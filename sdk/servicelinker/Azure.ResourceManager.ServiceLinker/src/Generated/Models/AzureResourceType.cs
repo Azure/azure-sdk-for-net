@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceLinker;
 namespace Azure.ResourceManager.ServiceLinker.Models
 {
     /// <summary> The azure resource type. </summary>
-    internal readonly partial struct AzureResourceType : IEquatable<AzureResourceType>
+    public readonly partial struct AzureResourceType : IEquatable<AzureResourceType>
     {
         private readonly string _value;
         private const string KeyVaultValue = "KeyVault";

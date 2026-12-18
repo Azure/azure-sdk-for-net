@@ -121,7 +121,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// Gets or sets provider Authentication Token, obtained through your
         /// developer account
         /// </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> is null. </exception>
         /// <returns> A new <see cref="Models.NotificationHubApnsCredential"/> instance for mocking. </returns>
         public static NotificationHubApnsCredential NotificationHubApnsCredential(string apnsCertificate = default, string certificateKey = default, Uri endpoint = default, string thumbprintString = default, string keyId = default, string appName = default, string appId = default, string token = default)
         {
@@ -156,7 +155,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
 
         /// <param name="gcmEndpoint"> Gets or sets the GCM endpoint. </param>
         /// <param name="gcmApiKey"> Gets or sets the Google API key. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="gcmApiKey"/> is null. </exception>
         /// <returns> A new <see cref="Models.NotificationHubGcmCredential"/> instance for mocking. </returns>
         public static NotificationHubGcmCredential NotificationHubGcmCredential(Uri gcmEndpoint = default, string gcmApiKey = default)
         {
@@ -166,7 +164,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="mpnsCertificate"> Gets or sets the MPNS certificate. </param>
         /// <param name="certificateKey"> Gets or sets the certificate key for this credential. </param>
         /// <param name="thumbprintString"> Gets or sets the MPNS certificate Thumbprint. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="mpnsCertificate"/>, <paramref name="certificateKey"/> or <paramref name="thumbprintString"/> is null. </exception>
         /// <returns> A new <see cref="Models.NotificationHubMpnsCredential"/> instance for mocking. </returns>
         public static NotificationHubMpnsCredential NotificationHubMpnsCredential(string mpnsCertificate = default, string certificateKey = default, string thumbprintString = default)
         {
@@ -176,7 +173,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="clientId"> Gets or sets the client identifier. </param>
         /// <param name="clientSecret"> Gets or sets the credential secret access key. </param>
         /// <param name="authTokenUri"> Gets or sets the URL of the authorization token. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="clientId"/>, <paramref name="clientSecret"/> or <paramref name="authTokenUri"/> is null. </exception>
         /// <returns> A new <see cref="Models.NotificationHubAdmCredential"/> instance for mocking. </returns>
         public static NotificationHubAdmCredential NotificationHubAdmCredential(string clientId = default, string clientSecret = default, Uri authTokenUri = default)
         {
@@ -186,7 +182,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="baiduApiKey"> Gets or sets baidu Api Key. </param>
         /// <param name="baiduEndpoint"> Gets or sets baidu Endpoint. </param>
         /// <param name="baiduSecretKey"> Gets or sets baidu Secret Key. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="baiduApiKey"/>, <paramref name="baiduEndpoint"/> or <paramref name="baiduSecretKey"/> is null. </exception>
         /// <returns> A new <see cref="Models.NotificationHubBaiduCredential"/> instance for mocking. </returns>
         public static NotificationHubBaiduCredential NotificationHubBaiduCredential(string baiduApiKey = default, Uri baiduEndpoint = default, string baiduSecretKey = default)
         {
@@ -196,7 +191,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="subject"> Gets or sets web push subject. </param>
         /// <param name="vapidPrivateKey"> Gets or sets VAPID private key. </param>
         /// <param name="vapidPublicKey"> Gets or sets VAPID public key. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subject"/>, <paramref name="vapidPrivateKey"/> or <paramref name="vapidPublicKey"/> is null. </exception>
         /// <returns> A new <see cref="Models.BrowserCredential"/> instance for mocking. </returns>
         public static BrowserCredential BrowserCredential(string subject = default, string vapidPrivateKey = default, string vapidPublicKey = default)
         {
@@ -214,7 +208,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="clientEmail"> Gets or sets client email. </param>
         /// <param name="privateKey"> Gets or sets private key. </param>
         /// <param name="projectId"> Gets or sets project id. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="clientEmail"/>, <paramref name="privateKey"/> or <paramref name="projectId"/> is null. </exception>
         /// <returns> A new <see cref="Models.FcmV1Credential"/> instance for mocking. </returns>
         public static FcmV1Credential FcmV1Credential(string clientEmail = default, string privateKey = default, string projectId = default)
         {

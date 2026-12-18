@@ -66,7 +66,6 @@ namespace Azure.ResourceManager.ManagedOps.Models
         /// <param name="userAssignedManagedIdentityId"> User assigned Managed Identity used to perform operations on machines managed by Ops360. </param>
         /// <param name="defenderForServers"> Desired enablement state of the Defender For Servers service. </param>
         /// <param name="defenderCspm"> Desired enablement state of the Defender Cloud Security Posture Management (CSPM) service. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="changeTrackingAndInventoryLogAnalyticsWorkspaceId"/> or <paramref name="azureMonitorWorkspaceId"/> is null. </exception>
         /// <returns> A new <see cref="Models.ManagedOpsDesiredConfiguration"/> instance for mocking. </returns>
         public static ManagedOpsDesiredConfiguration ManagedOpsDesiredConfiguration(ResourceIdentifier changeTrackingAndInventoryLogAnalyticsWorkspaceId = default, ResourceIdentifier azureMonitorWorkspaceId = default, ResourceIdentifier userAssignedManagedIdentityId = default, ManagedOpsDesiredEnablementState? defenderForServers = default, ManagedOpsDesiredEnablementState? defenderCspm = default)
         {

@@ -361,7 +361,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
 
         /// <param name="authenticationType"> The authentication type. </param>
         /// <param name="certificate"> The base64 encoded certificate raw data. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="certificate"/> is null. </exception>
         /// <returns> A new <see cref="Models.UploadCertificateContent"/> instance for mocking. </returns>
         public static UploadCertificateContent UploadCertificateContent(DataBoxEdgeAuthenticationType? authenticationType = default, string certificate = default)
         {

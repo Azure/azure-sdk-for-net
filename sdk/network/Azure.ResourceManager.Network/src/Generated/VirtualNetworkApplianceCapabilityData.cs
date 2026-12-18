@@ -52,6 +52,6 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> The kind of capability (the top-level discriminator). </summary>
         [WirePath("kind")]
-        internal VirtualNetworkApplianceCapabilityKind Kind { get; set; }
+        public VirtualNetworkApplianceCapabilityKind Kind { get; internal set; }
     }
 }

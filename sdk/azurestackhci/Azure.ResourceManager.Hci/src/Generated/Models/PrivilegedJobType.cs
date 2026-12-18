@@ -12,7 +12,7 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> Job Type supported for disk privileged operations. </summary>
-    internal readonly partial struct PrivilegedJobType : IEquatable<PrivilegedJobType>
+    public readonly partial struct PrivilegedJobType : IEquatable<PrivilegedJobType>
     {
         private readonly string _value;
         /// <summary> Job to delete a volume from the disk. </summary>

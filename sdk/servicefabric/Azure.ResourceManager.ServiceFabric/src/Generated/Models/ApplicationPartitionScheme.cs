@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceFabric;
 namespace Azure.ResourceManager.ServiceFabric.Models
 {
     /// <summary> Enumerates the ways that a service can be partitioned. </summary>
-    internal readonly partial struct ApplicationPartitionScheme : IEquatable<ApplicationPartitionScheme>
+    public readonly partial struct ApplicationPartitionScheme : IEquatable<ApplicationPartitionScheme>
     {
         private readonly string _value;
         /// <summary> Indicates the partition kind is invalid. All Service Fabric enumerations have the invalid type. The value is zero. </summary>

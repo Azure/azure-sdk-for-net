@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The source of the certificate used for TLS inspection. </summary>
-    internal readonly partial struct TlsInspectionCertificateMode : IEquatable<TlsInspectionCertificateMode>
+    public readonly partial struct TlsInspectionCertificateMode : IEquatable<TlsInspectionCertificateMode>
     {
         private readonly string _value;
         /// <summary> Certificate issued by an Azure-managed certificate authority. </summary>

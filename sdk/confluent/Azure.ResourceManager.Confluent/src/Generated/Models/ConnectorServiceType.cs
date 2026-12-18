@@ -12,7 +12,7 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The connector service type. </summary>
-    internal readonly partial struct ConnectorServiceType : IEquatable<ConnectorServiceType>
+    public readonly partial struct ConnectorServiceType : IEquatable<ConnectorServiceType>
     {
         private readonly string _value;
         private const string AzureBlobStorageSinkConnectorValue = "AzureBlobStorageSinkConnector";

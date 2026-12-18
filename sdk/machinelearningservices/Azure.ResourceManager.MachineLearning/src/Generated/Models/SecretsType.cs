@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine the datastore secrets type. </summary>
-    internal readonly partial struct SecretsType : IEquatable<SecretsType>
+    public readonly partial struct SecretsType : IEquatable<SecretsType>
     {
         private readonly string _value;
         private const string AccountKeyValue = "AccountKey";

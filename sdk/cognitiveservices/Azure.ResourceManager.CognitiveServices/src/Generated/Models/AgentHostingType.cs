@@ -12,7 +12,7 @@ using Azure.ResourceManager.CognitiveServices;
 namespace Azure.ResourceManager.CognitiveServices.Models
 {
     /// <summary> Type of infrastructure used to host Foundry agents. </summary>
-    internal readonly partial struct AgentHostingType : IEquatable<AgentHostingType>
+    public readonly partial struct AgentHostingType : IEquatable<AgentHostingType>
     {
         private readonly string _value;
         /// <summary> Agents are hosted on an Azure Kubernetes Service managed cluster. </summary>

@@ -41,6 +41,28 @@ namespace Azure.ResourceManager.Sql.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="location"> The location of the data masking rule. </param>
+        /// <param name="kind"> The kind of Data Masking Rule. Metadata, used for Azure portal. </param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        /// <param name="maskingFunctionCompatibilityValue"> Gets or sets the MaskingFunction. </param>
+        /// <param name="ruleStateCompatibilityValue"> Gets or sets the RuleState. </param>
+        internal DataMaskingRule(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string kind, DataMaskingRuleProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties, DataMaskingFunction? maskingFunctionCompatibilityValue, DataMaskingRuleState? ruleStateCompatibilityValue) : this(id, name, resourceType, systemData, location, kind, properties, additionalBinaryDataProperties)
+        {
+            if (maskingFunctionCompatibilityValue is not null)
+            {
+                MaskingFunction = maskingFunctionCompatibilityValue;
+            }
+            if (ruleStateCompatibilityValue is not null)
+            {
+                RuleState = ruleStateCompatibilityValue;
+            }
+        }
+
         /// <summary> The location of the data masking rule. </summary>
         [WirePath("location")]
         public AzureLocation? Location { get; }

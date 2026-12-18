@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> 'All' to persist all retain messages, 'None' to not persist any, 'Custom' to persist only the specified topics. </summary>
-        internal BrokerPersistencePolicyMode Mode { get; set; }
+        public BrokerPersistencePolicyMode Mode { get; internal set; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.CloudHealth;
 namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary> Supported signal kinds as discriminator. </summary>
-    internal readonly partial struct EntitySignalKind : IEquatable<EntitySignalKind>
+    public readonly partial struct EntitySignalKind : IEquatable<EntitySignalKind>
     {
         private readonly string _value;
         private const string AzureResourceMetricValue = "AzureResourceMetric";

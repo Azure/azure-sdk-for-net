@@ -89,7 +89,6 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="subnetId"> Resource ID. </param>
         /// <param name="privateIPAddress"> Private IP address of the IP configuration. </param>
         /// <param name="privateIPAllocationMethod"> Private IP address allocation method. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subnetId"/> is null. </exception>
         /// <returns> A new <see cref="Models.InboundEndpointIPConfiguration"/> instance for mocking. </returns>
         public static InboundEndpointIPConfiguration InboundEndpointIPConfiguration(ResourceIdentifier subnetId = default, IPAddress privateIPAddress = default, InboundEndpointIPAllocationMethod? privateIPAllocationMethod = default)
         {

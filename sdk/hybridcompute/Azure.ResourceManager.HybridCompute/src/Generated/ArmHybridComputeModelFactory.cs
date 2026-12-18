@@ -1618,9 +1618,9 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="subscriptionStatus"> Indicates the subscription status of the product. </param>
         /// <param name="productType"> Indicates the product type of the license. </param>
         /// <param name="enrollmentOn"> The timestamp in UTC when the user enrolls the feature. </param>
-        /// <param name="billingStartOn"></param>
+        /// <param name="billingStartOn"> The timestamp in UTC when the billing starts. </param>
         /// <param name="disenrollmentOn"> The timestamp in UTC when the user disenrolled the feature. </param>
-        /// <param name="billingEndOn"></param>
+        /// <param name="billingEndOn"> The timestamp in UTC when the billing ends. </param>
         /// <param name="error"> The errors that were encountered during the feature enrollment or disenrollment. </param>
         /// <param name="productFeatures"> The list of product features. </param>
         /// <param name="isSoftwareAssuranceCustomer"> Specifies if this machine is licensed as part of a Software Assurance agreement. </param>
@@ -1633,13 +1633,13 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 licenseChannel,
                 isSoftwareAssuranceCustomer is null ? default : new LicenseProfileMachineInstanceViewSoftwareAssurance(isSoftwareAssuranceCustomer, default),
                 esuProfile,
-                subscriptionStatus is null && productType is null && enrollmentOn is null && disenrollmentOn is null && error is null && productFeatures is null ? default : new LicenseProfileArmProductProfileProperties(
+                subscriptionStatus is null && productType is null && enrollmentOn is null && billingStartOn is null && disenrollmentOn is null && billingEndOn is null && error is null && productFeatures is null ? default : new LicenseProfileArmProductProfileProperties(
                     subscriptionStatus,
                     productType,
                     enrollmentOn,
-                    default,
+                    billingStartOn,
                     disenrollmentOn,
-                    default,
+                    billingEndOn,
                     error,
                     (productFeatures ?? new ChangeTrackingList<HybridComputeProductFeature>()).ToList(),
                     default),
@@ -1666,9 +1666,9 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="subscriptionStatus"> Indicates the subscription status of the product. </param>
         /// <param name="productType"> Indicates the product type of the license. </param>
         /// <param name="enrollmentOn"> The timestamp in UTC when the user enrolls the feature. </param>
-        /// <param name="billingStartOn"></param>
+        /// <param name="billingStartOn"> The timestamp in UTC when the billing starts. </param>
         /// <param name="disenrollmentOn"> The timestamp in UTC when the user disenrolled the feature. </param>
-        /// <param name="billingEndOn"></param>
+        /// <param name="billingEndOn"> The timestamp in UTC when the billing ends. </param>
         /// <param name="error"> The errors that were encountered during the feature enrollment or disenrollment. </param>
         /// <param name="productFeatures"> The list of product features. </param>
         /// <param name="assignedLicenseImmutableId"> The guid id of the license. </param>
@@ -1689,20 +1689,20 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                softwareAssuranceCustomer is null && assignedLicenseImmutableId is null && esuKeys is null && serverType is null && esuEligibility is null && esuKeyState is null && assignedLicense is null && subscriptionStatus is null && productType is null && enrollmentOn is null && disenrollmentOn is null && error is null && productFeatures is null && provisioningState is null ? default : new LicenseProfileProperties(softwareAssuranceCustomer is null ? default : new LicenseProfilePropertiesSoftwareAssurance(softwareAssuranceCustomer, default), assignedLicenseImmutableId is null && esuKeys is null && serverType is null && esuEligibility is null && esuKeyState is null && assignedLicense is null ? default : new LicenseProfileArmEsuProperties(
+                softwareAssuranceCustomer is null && assignedLicenseImmutableId is null && esuKeys is null && serverType is null && esuEligibility is null && esuKeyState is null && assignedLicense is null && subscriptionStatus is null && productType is null && enrollmentOn is null && billingStartOn is null && disenrollmentOn is null && billingEndOn is null && error is null && productFeatures is null && provisioningState is null ? default : new LicenseProfileProperties(softwareAssuranceCustomer is null ? default : new LicenseProfilePropertiesSoftwareAssurance(softwareAssuranceCustomer, default), assignedLicenseImmutableId is null && esuKeys is null && serverType is null && esuEligibility is null && esuKeyState is null && assignedLicense is null ? default : new LicenseProfileArmEsuProperties(
                     assignedLicenseImmutableId,
                     (esuKeys ?? new ChangeTrackingList<EsuKey>()).ToList(),
                     default,
                     serverType,
                     esuEligibility,
                     esuKeyState,
-                    assignedLicense), subscriptionStatus is null && productType is null && enrollmentOn is null && disenrollmentOn is null && error is null && productFeatures is null ? default : new LicenseProfileArmProductProfileProperties(
+                    assignedLicense), subscriptionStatus is null && productType is null && enrollmentOn is null && billingStartOn is null && disenrollmentOn is null && billingEndOn is null && error is null && productFeatures is null ? default : new LicenseProfileArmProductProfileProperties(
                     subscriptionStatus,
                     productType,
                     enrollmentOn,
-                    default,
+                    billingStartOn,
                     disenrollmentOn,
-                    default,
+                    billingEndOn,
                     error,
                     (productFeatures ?? new ChangeTrackingList<HybridComputeProductFeature>()).ToList(),
                     default), provisioningState, default),
