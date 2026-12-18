@@ -17,7 +17,7 @@
         }
       },
       "ArmTemplateParameters": "@{ enableHsm = $true }",
-      "TestTargetFramework": [ "net6.0" ]
+      "TestTargetFramework": [ "net10.0" ]
     }
   ]
 }
