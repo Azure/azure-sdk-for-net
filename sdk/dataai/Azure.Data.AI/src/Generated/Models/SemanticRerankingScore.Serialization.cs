@@ -179,7 +179,8 @@ namespace Azure.Data.AI
                     List<SentenceScore> array = new List<SentenceScore>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SentenceScore.DeserializeSentenceScore(item, options));
+                        SentenceScore sentenceScore = options.ShouldReadThroughProxy<SentenceScore>(AzureDataAIContext.Default) ? ModelReaderWriter.Read<SentenceScore>(item.GetUtf8Bytes(), options, AzureDataAIContext.Default) : SentenceScore.DeserializeSentenceScore(item, options);
+                        array.Add(sentenceScore);
                     }
                     sentenceScores = array;
                     continue;

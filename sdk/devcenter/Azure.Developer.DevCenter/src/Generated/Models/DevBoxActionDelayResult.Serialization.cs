@@ -160,7 +160,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    action = DevBoxAction.DeserializeDevBoxAction(prop.Value, options);
+                    action = options.ShouldReadThroughProxy<DevBoxAction>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxAction>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxAction.DeserializeDevBoxAction(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("error"u8))

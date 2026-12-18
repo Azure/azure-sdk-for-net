@@ -66,6 +66,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializeDevBox(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DevBox"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DevBox FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DevBox>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<DevBox>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDevBox(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DevBox>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -326,7 +338,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    hardwareProfile = DevBoxHardwareProfile.DeserializeDevBoxHardwareProfile(prop.Value, options);
+                    hardwareProfile = options.ShouldReadThroughProxy<DevBoxHardwareProfile>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxHardwareProfile>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxHardwareProfile.DeserializeDevBoxHardwareProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageProfile"u8))
@@ -335,7 +347,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    storageProfile = DevBoxStorageProfile.DeserializeDevBoxStorageProfile(prop.Value, options);
+                    storageProfile = options.ShouldReadThroughProxy<DevBoxStorageProfile>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxStorageProfile>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxStorageProfile.DeserializeDevBoxStorageProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("imageReference"u8))
@@ -344,7 +356,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    imageReference = DevBoxImageReference.DeserializeDevBoxImageReference(prop.Value, options);
+                    imageReference = options.ShouldReadThroughProxy<DevBoxImageReference>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxImageReference>(prop.Value.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxImageReference.DeserializeDevBoxImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdTime"u8))

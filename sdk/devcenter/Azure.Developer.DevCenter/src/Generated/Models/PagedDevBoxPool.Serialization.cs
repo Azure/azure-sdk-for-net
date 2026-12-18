@@ -69,6 +69,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializePagedDevBoxPool(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevBoxPool"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDevBoxPool FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDevBoxPool>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDevBoxPool>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDevBoxPool(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDevBoxPool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Developer.DevCenter.Models
                     List<DevBoxPool> array = new List<DevBoxPool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevBoxPool.DeserializeDevBoxPool(item, options));
+                        DevBoxPool devBoxPool = options.ShouldReadThroughProxy<DevBoxPool>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxPool>(item.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxPool.DeserializeDevBoxPool(item, options);
+                        array.Add(devBoxPool);
                     }
                     value = array;
                     continue;

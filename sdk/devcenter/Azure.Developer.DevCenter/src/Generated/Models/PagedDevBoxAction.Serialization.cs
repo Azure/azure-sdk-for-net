@@ -69,6 +69,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializePagedDevBoxAction(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevBoxAction"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDevBoxAction FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDevBoxAction>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDevBoxAction>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDevBoxAction(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDevBoxAction>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Developer.DevCenter.Models
                     List<DevBoxAction> array = new List<DevBoxAction>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevBoxAction.DeserializeDevBoxAction(item, options));
+                        DevBoxAction devBoxAction = options.ShouldReadThroughProxy<DevBoxAction>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevBoxAction>(item.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevBoxAction.DeserializeDevBoxAction(item, options);
+                        array.Add(devBoxAction);
                     }
                     value = array;
                     continue;

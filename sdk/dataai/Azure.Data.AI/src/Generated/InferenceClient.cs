@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -20,6 +21,7 @@ namespace Azure.Data.AI
     public partial class InferenceClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://dbinference.azure.com/.default" };
         private readonly string _apiVersion;
@@ -64,6 +66,7 @@ namespace Azure.Data.AI
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
@@ -163,8 +166,8 @@ namespace Azure.Data.AI
         {
             Argument.AssertNotNull(request, nameof(request));
 
-            Response result = SemanticRerank(request, cancellationToken.ToRequestContext());
-            return Response.FromValue((SemanticRerankingResult)result, result);
+            Response result = SemanticRerank(request.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(SemanticRerankingResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Reranks documents by their relevance to a query. </summary>
@@ -176,8 +179,8 @@ namespace Azure.Data.AI
         {
             Argument.AssertNotNull(request, nameof(request));
 
-            Response result = await SemanticRerankAsync(request, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SemanticRerankingResult)result, result);
+            Response result = await SemanticRerankAsync(request.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(SemanticRerankingResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -299,8 +302,8 @@ namespace Azure.Data.AI
                 encodingFormat,
                 delivery,
                 default);
-            Response result = GetEmbeddings(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((EmbeddingResult)result, result);
+            Response result = GetEmbeddings(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(EmbeddingResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -354,8 +357,8 @@ namespace Azure.Data.AI
                 encodingFormat,
                 delivery,
                 default);
-            Response result = await GetEmbeddingsAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((EmbeddingResult)result, result);
+            Response result = await GetEmbeddingsAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(EmbeddingResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

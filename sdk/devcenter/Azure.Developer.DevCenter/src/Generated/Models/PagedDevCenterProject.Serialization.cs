@@ -69,6 +69,18 @@ namespace Azure.Developer.DevCenter.Models
             return DeserializePagedDevCenterProject(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDevCenterProject"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDevCenterProject FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDevCenterProject>(AzureDeveloperDevCenterContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDevCenterProject>(response.Content, options, AzureDeveloperDevCenterContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDevCenterProject(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDevCenterProject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.Developer.DevCenter.Models
                     List<DevCenterProject> array = new List<DevCenterProject>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterProject.DeserializeDevCenterProject(item, options));
+                        DevCenterProject devCenterProject = options.ShouldReadThroughProxy<DevCenterProject>(AzureDeveloperDevCenterContext.Default) ? ModelReaderWriter.Read<DevCenterProject>(item.GetUtf8Bytes(), options, AzureDeveloperDevCenterContext.Default) : DevCenterProject.DeserializeDevCenterProject(item, options);
+                        array.Add(devCenterProject);
                     }
                     value = array;
                     continue;
