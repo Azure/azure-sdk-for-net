@@ -9,5 +9,5 @@ public readonly partial struct VersionIndicatorType
     // match VersionReferenceIndicator. The wire value remains "version_ref".
     /// <summary> Direct reference to a specific agent version. </summary>
     [CodeGenMember("VersionRef")]
-    public static VersionIndicatorType VersionReference { get; } = new VersionIndicatorType(VersionRefValue);
+    public static VersionIndicatorType VersionReference { get; } = new VersionIndicatorType(VersionReferenceValue);
 }

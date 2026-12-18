@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    NspAccessRuleListResult result = NspAccessRuleListResult.FromResponse(response);
+                    NetworkSecurityPerimeterAccessRuleListResult result = NetworkSecurityPerimeterAccessRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkSecurityPerimeterAccessRuleData>.FromValues((IReadOnlyList<NetworkSecurityPerimeterAccessRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Network
                     {
                         yield break;
                     }
-                    NspAccessRuleListResult result = NspAccessRuleListResult.FromResponse(response);
+                    NetworkSecurityPerimeterAccessRuleListResult result = NetworkSecurityPerimeterAccessRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetworkSecurityPerimeterAccessRuleData>.FromValues((IReadOnlyList<NetworkSecurityPerimeterAccessRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

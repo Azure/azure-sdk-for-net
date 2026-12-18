@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ComputeLimit
                     {
                         yield break;
                     }
-                    SharedLimitListResult result = SharedLimitListResult.FromResponse(response);
+                    ComputeLimitSharedLimitListResult result = ComputeLimitSharedLimitListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeLimitSharedLimitData>.FromValues((IReadOnlyList<ComputeLimitSharedLimitData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ComputeLimit
                     {
                         yield break;
                     }
-                    SharedLimitListResult result = SharedLimitListResult.FromResponse(response);
+                    ComputeLimitSharedLimitListResult result = ComputeLimitSharedLimitListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeLimitSharedLimitData>.FromValues((IReadOnlyList<ComputeLimitSharedLimitData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

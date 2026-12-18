@@ -9,5 +9,5 @@ public readonly partial struct TelemetryEndpointKind
     // naming guidelines and matches OtlpTelemetryEndpoint. The wire value remains "OTLP".
     /// <summary> OpenTelemetry Protocol (OTLP) endpoint. </summary>
     [CodeGenMember("OTLP")]
-    public static TelemetryEndpointKind Otlp { get; } = new TelemetryEndpointKind(OTLPValue);
+    public static TelemetryEndpointKind Otlp { get; } = new TelemetryEndpointKind(OtlpValue);
 }

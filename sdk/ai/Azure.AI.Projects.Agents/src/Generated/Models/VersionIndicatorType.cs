@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Agents
     {
         private readonly string _value;
         /// <summary> Direct reference to a specific agent version. </summary>
-        private const string VersionRefValue = "version_ref";
+        private const string VersionReferenceValue = "version_ref";
 
         /// <summary> Initializes a new instance of <see cref="VersionIndicatorType"/>. </summary>
         /// <param name="value"> The value. </param>

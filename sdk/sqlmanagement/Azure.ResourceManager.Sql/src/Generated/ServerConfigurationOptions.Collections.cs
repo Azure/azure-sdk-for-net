@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerConfigurationOptionListResult result = ServerConfigurationOptionListResult.FromResponse(response);
+                    ManagedInstanceServerConfigurationOptionListResult result = ManagedInstanceServerConfigurationOptionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedInstanceServerConfigurationOptionData>.FromValues((IReadOnlyList<ManagedInstanceServerConfigurationOptionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerConfigurationOptionListResult result = ServerConfigurationOptionListResult.FromResponse(response);
+                    ManagedInstanceServerConfigurationOptionListResult result = ManagedInstanceServerConfigurationOptionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedInstanceServerConfigurationOptionData>.FromValues((IReadOnlyList<ManagedInstanceServerConfigurationOptionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
                     {
                         yield break;
                     }
-                    ExternalAuthListResult result = ExternalAuthListResult.FromResponse(response);
+                    HcpOpenShiftClusterExternalAuthListResult result = HcpOpenShiftClusterExternalAuthListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HcpOpenShiftClusterExternalAuthData>.FromValues((IReadOnlyList<HcpOpenShiftClusterExternalAuthData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
                     {
                         yield break;
                     }
-                    ExternalAuthListResult result = ExternalAuthListResult.FromResponse(response);
+                    HcpOpenShiftClusterExternalAuthListResult result = HcpOpenShiftClusterExternalAuthListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HcpOpenShiftClusterExternalAuthData>.FromValues((IReadOnlyList<HcpOpenShiftClusterExternalAuthData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.OperationalInsights
                     {
                         yield break;
                     }
-                    DataSourceListResult result = DataSourceListResult.FromResponse(response);
+                    OperationalInsightsDataSourceListResult result = OperationalInsightsDataSourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OperationalInsightsDataSourceData>.FromValues((IReadOnlyList<OperationalInsightsDataSourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.OperationalInsights
                     {
                         yield break;
                     }
-                    DataSourceListResult result = DataSourceListResult.FromResponse(response);
+                    OperationalInsightsDataSourceListResult result = OperationalInsightsDataSourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OperationalInsightsDataSourceData>.FromValues((IReadOnlyList<OperationalInsightsDataSourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

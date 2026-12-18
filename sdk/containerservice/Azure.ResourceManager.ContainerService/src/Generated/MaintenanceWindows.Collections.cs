@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    MaintenanceWindowResourceListResult result = MaintenanceWindowResourceListResult.FromResponse(response);
+                    ContainerServiceManagedMaintenanceWindowListResult result = ContainerServiceManagedMaintenanceWindowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceManagedMaintenanceWindowData>.FromValues((IReadOnlyList<ContainerServiceManagedMaintenanceWindowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    MaintenanceWindowResourceListResult result = MaintenanceWindowResourceListResult.FromResponse(response);
+                    ContainerServiceManagedMaintenanceWindowListResult result = ContainerServiceManagedMaintenanceWindowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceManagedMaintenanceWindowData>.FromValues((IReadOnlyList<ContainerServiceManagedMaintenanceWindowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    MaintenanceWindowResourceListResult result = MaintenanceWindowResourceListResult.FromResponse(response);
+                    ContainerServiceManagedMaintenanceWindowListResult result = ContainerServiceManagedMaintenanceWindowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceManagedMaintenanceWindowData>.FromValues((IReadOnlyList<ContainerServiceManagedMaintenanceWindowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    MaintenanceWindowResourceListResult result = MaintenanceWindowResourceListResult.FromResponse(response);
+                    ContainerServiceManagedMaintenanceWindowListResult result = ContainerServiceManagedMaintenanceWindowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceManagedMaintenanceWindowData>.FromValues((IReadOnlyList<ContainerServiceManagedMaintenanceWindowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

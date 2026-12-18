@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    PreRulesResourceListResult result = PreRulesResourceListResult.FromResponse(response);
+                    PreRulestackRuleListResult result = PreRulestackRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PreRulestackRuleData>.FromValues((IReadOnlyList<PreRulestackRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         yield break;
                     }
-                    PreRulesResourceListResult result = PreRulesResourceListResult.FromResponse(response);
+                    PreRulestackRuleListResult result = PreRulestackRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PreRulestackRuleData>.FromValues((IReadOnlyList<PreRulestackRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    PureStoragePolicyListResult result = PureStoragePolicyListResult.FromResponse(response);
+                    AvsPureStoragePolicyListResult result = AvsPureStoragePolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPureStoragePolicyData>.FromValues((IReadOnlyList<AvsPureStoragePolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    PureStoragePolicyListResult result = PureStoragePolicyListResult.FromResponse(response);
+                    AvsPureStoragePolicyListResult result = AvsPureStoragePolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPureStoragePolicyData>.FromValues((IReadOnlyList<AvsPureStoragePolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
