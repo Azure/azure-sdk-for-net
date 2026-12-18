@@ -60,6 +60,10 @@ namespace Azure.ResourceManager.AppService.Models
                 }
                 if (property.NameEquals("id"u8))
                 {
+                    if (property.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     id = new ResourceIdentifier(property.Value.GetString());
                     continue;
                 }
@@ -70,6 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
                 }
                 if (property.NameEquals("type"u8))
                 {
+                    if (property.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     type = new ResourceType(property.Value.GetString());
                     continue;
                 }

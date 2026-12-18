@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure;
 using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
@@ -21,7 +22,7 @@ namespace Azure.ResourceManager.AppService.Models
         internal CsmDeploymentStatusProperties()
         {
             FailedInstancesLogs = new ChangeTrackingList<string>();
-            Errors = new ChangeTrackingList<ErrorEntity>();
+            Errors = new ChangeTrackingList<ResponseError>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CsmDeploymentStatusProperties"/>. </summary>
@@ -33,7 +34,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="failedInstancesLogs"> List of URLs pointing to logs for instances which failed to provision. </param>
         /// <param name="errors"> List of errors. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CsmDeploymentStatusProperties(string deploymentId, DeploymentBuildStatus? status, int? numberOfInstancesInProgress, int? numberOfInstancesSuccessful, int? numberOfInstancesFailed, IList<string> failedInstancesLogs, IList<ErrorEntity> errors, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CsmDeploymentStatusProperties(string deploymentId, DeploymentBuildStatus? status, int? numberOfInstancesInProgress, int? numberOfInstancesSuccessful, int? numberOfInstancesFailed, IList<string> failedInstancesLogs, IList<ResponseError> errors, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DeploymentId = deploymentId;
             Status = status;
@@ -71,6 +72,6 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> List of errors. </summary>
         [WirePath("errors")]
-        public IList<ErrorEntity> Errors { get; } = new ChangeTrackingList<ErrorEntity>();
+        public IList<ResponseError> Errors { get; } = new ChangeTrackingList<ResponseError>();
     }
 }

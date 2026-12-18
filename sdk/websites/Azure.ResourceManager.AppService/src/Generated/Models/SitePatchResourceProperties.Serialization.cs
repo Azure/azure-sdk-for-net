@@ -180,10 +180,10 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("siteConfig"u8);
                 writer.WriteObjectValue(SiteConfig, options);
             }
-            if (Optional.IsDefined(AiIntegration))
+            if (Optional.IsDefined(AIIntegration))
             {
                 writer.WritePropertyName("aiIntegration"u8);
-                writer.WriteObjectValue(AiIntegration, options);
+                writer.WriteObjectValue(AIIntegration, options);
             }
             if (options.Format != "W" && Optional.IsCollectionDefined(TrafficManagerHostNames))
             {
@@ -398,7 +398,7 @@ namespace Azure.ResourceManager.AppService.Models
             DateTimeOffset? lastModifiedOn = default;
             SiteDnsConfig dnsConfiguration = default;
             SiteConfigProperties siteConfig = default;
-            AiIntegration aiIntegration = default;
+            AIIntegration aiIntegration = default;
             IReadOnlyList<string> trafficManagerHostNames = default;
             bool? isScmSiteAlsoStopped = default;
             string targetSwapSlot = default;
@@ -602,7 +602,7 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    aiIntegration = AiIntegration.DeserializeAiIntegration(prop.Value, options);
+                    aiIntegration = AIIntegration.DeserializeAIIntegration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("trafficManagerHostNames"u8))

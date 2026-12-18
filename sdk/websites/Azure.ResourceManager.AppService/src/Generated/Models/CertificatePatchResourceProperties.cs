@@ -72,10 +72,6 @@ namespace Azure.ResourceManager.AppService.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Certificate password. </summary>
-        [WirePath("password")]
-        public string Password { get; }
-
         /// <summary> Friendly name of the certificate. </summary>
         [WirePath("friendlyName")]
         public string FriendlyName { get; }

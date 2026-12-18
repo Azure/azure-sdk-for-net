@@ -367,24 +367,6 @@ namespace Azure.ResourceManager.AppService
             }
         }
 
-        /// <summary> Provisioning state. </summary>
-        [WirePath("properties.provisioningState")]
-        public string ProvisioningState
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ProvisioningState;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new SiteExtensionInfoProperties();
-                }
-                Properties.ProvisioningState = value;
-            }
-        }
-
         /// <summary> Site Extension comment. </summary>
         [WirePath("properties.comment")]
         public string Comment

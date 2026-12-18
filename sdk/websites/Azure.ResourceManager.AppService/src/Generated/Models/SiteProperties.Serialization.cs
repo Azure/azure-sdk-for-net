@@ -195,10 +195,10 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("daprConfig"u8);
                 writer.WriteObjectValue(DaprConfig, options);
             }
-            if (Optional.IsDefined(AiIntegration))
+            if (Optional.IsDefined(AIIntegration))
             {
                 writer.WritePropertyName("aiIntegration"u8);
-                writer.WriteObjectValue(AiIntegration, options);
+                writer.WriteObjectValue(AIIntegration, options);
             }
             if (Optional.IsDefined(WorkloadProfileName))
             {
@@ -466,7 +466,7 @@ namespace Azure.ResourceManager.AppService.Models
             SiteConfigProperties siteConfig = default;
             FunctionAppConfig functionAppConfig = default;
             AppDaprConfig daprConfig = default;
-            AiIntegration aiIntegration = default;
+            AIIntegration aiIntegration = default;
             string workloadProfileName = default;
             FunctionAppResourceConfig resourceConfig = default;
             IReadOnlyList<string> trafficManagerHostNames = default;
@@ -707,7 +707,7 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    aiIntegration = AiIntegration.DeserializeAiIntegration(prop.Value, options);
+                    aiIntegration = AIIntegration.DeserializeAIIntegration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("workloadProfileName"u8))
