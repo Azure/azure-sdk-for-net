@@ -66,6 +66,13 @@ namespace Azure.Security.Attestation
             return RequestContent.Create(attestTdxVmContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AttestTdxVmContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -168,7 +175,7 @@ namespace Azure.Security.Attestation
                     {
                         continue;
                     }
-                    runtimeData = RuntimeData.DeserializeRuntimeData(prop.Value, options);
+                    runtimeData = options.ShouldReadThroughProxy<RuntimeData>(AzureSecurityAttestationContext.Default) ? ModelReaderWriter.Read<RuntimeData>(prop.Value.GetUtf8Bytes(), options, AzureSecurityAttestationContext.Default) : RuntimeData.DeserializeRuntimeData(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("initTimeData"u8))
@@ -177,7 +184,7 @@ namespace Azure.Security.Attestation
                     {
                         continue;
                     }
-                    initTimeData = InitTimeData.DeserializeInitTimeData(prop.Value, options);
+                    initTimeData = options.ShouldReadThroughProxy<InitTimeData>(AzureSecurityAttestationContext.Default) ? ModelReaderWriter.Read<InitTimeData>(prop.Value.GetUtf8Bytes(), options, AzureSecurityAttestationContext.Default) : InitTimeData.DeserializeInitTimeData(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("nonce"u8))

@@ -71,11 +71,30 @@ namespace Azure.Data.AppConfiguration
             return RequestContent.Create(configurationSnapshot, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConfigurationSnapshot"/> from. </param>
         public static explicit operator ConfigurationSnapshot(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeConfigurationSnapshot(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ConfigurationSnapshot"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ConfigurationSnapshot FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ConfigurationSnapshot>(AzureDataAppConfigurationContext.Default))
+            {
+                return ModelReaderWriter.Read<ConfigurationSnapshot>(response.Content, options, AzureDataAppConfigurationContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeConfigurationSnapshot(document.RootElement, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>

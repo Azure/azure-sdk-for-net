@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,6 +18,7 @@ namespace Azure.Security.Attestation
     internal partial class PolicyCertificatesRestClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of PolicyCertificatesRestClient for mocking. </summary>
@@ -29,12 +31,14 @@ namespace Azure.Security.Attestation
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal PolicyCertificatesRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal PolicyCertificatesRestClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -103,7 +107,7 @@ namespace Azure.Security.Attestation
         internal virtual Response<PolicyCertificatesResponse> Get(CancellationToken cancellationToken = default)
         {
             Response result = Get(cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyCertificatesResponse)result, result);
+            return Response.FromValue(PolicyCertificatesResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Retrieves the set of certificates used to express policy for the current tenant. </summary>
@@ -112,7 +116,7 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<PolicyCertificatesResponse>> GetAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyCertificatesResponse)result, result);
+            return Response.FromValue(PolicyCertificatesResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -183,8 +187,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<PolicyCertificatesModifyResponse> Add(string policyCertificateToAdd, CancellationToken cancellationToken = default)
         {
             AddContent spreadModel = new AddContent(policyCertificateToAdd, default);
-            Response result = Add(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyCertificatesModifyResponse)result, result);
+            Response result = Add(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(PolicyCertificatesModifyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -197,8 +201,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<PolicyCertificatesModifyResponse>> AddAsync(string policyCertificateToAdd, CancellationToken cancellationToken = default)
         {
             AddContent spreadModel = new AddContent(policyCertificateToAdd, default);
-            Response result = await AddAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyCertificatesModifyResponse)result, result);
+            Response result = await AddAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(PolicyCertificatesModifyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -269,8 +273,8 @@ namespace Azure.Security.Attestation
         internal virtual Response<PolicyCertificatesModifyResponse> Remove(string policyCertificateToRemove, CancellationToken cancellationToken = default)
         {
             RemoveContent spreadModel = new RemoveContent(policyCertificateToRemove, default);
-            Response result = Remove(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PolicyCertificatesModifyResponse)result, result);
+            Response result = Remove(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(PolicyCertificatesModifyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -283,8 +287,8 @@ namespace Azure.Security.Attestation
         internal virtual async Task<Response<PolicyCertificatesModifyResponse>> RemoveAsync(string policyCertificateToRemove, CancellationToken cancellationToken = default)
         {
             RemoveContent spreadModel = new RemoveContent(policyCertificateToRemove, default);
-            Response result = await RemoveAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PolicyCertificatesModifyResponse)result, result);
+            Response result = await RemoveAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(PolicyCertificatesModifyResponse.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

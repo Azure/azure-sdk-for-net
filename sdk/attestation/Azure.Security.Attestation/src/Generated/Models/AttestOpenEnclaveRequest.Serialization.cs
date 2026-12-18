@@ -162,7 +162,7 @@ namespace Azure.Security.Attestation
                     {
                         continue;
                     }
-                    runtimeData = RuntimeData.DeserializeRuntimeData(prop.Value, options);
+                    runtimeData = options.ShouldReadThroughProxy<RuntimeData>(AzureSecurityAttestationContext.Default) ? ModelReaderWriter.Read<RuntimeData>(prop.Value.GetUtf8Bytes(), options, AzureSecurityAttestationContext.Default) : RuntimeData.DeserializeRuntimeData(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("initTimeData"u8))
@@ -171,7 +171,7 @@ namespace Azure.Security.Attestation
                     {
                         continue;
                     }
-                    initTimeData = InitTimeData.DeserializeInitTimeData(prop.Value, options);
+                    initTimeData = options.ShouldReadThroughProxy<InitTimeData>(AzureSecurityAttestationContext.Default) ? ModelReaderWriter.Read<InitTimeData>(prop.Value.GetUtf8Bytes(), options, AzureSecurityAttestationContext.Default) : InitTimeData.DeserializeInitTimeData(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("draftPolicyForAttestation"u8))
