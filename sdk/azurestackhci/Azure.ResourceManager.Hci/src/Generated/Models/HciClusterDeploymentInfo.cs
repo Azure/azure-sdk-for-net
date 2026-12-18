@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> OptionalServices config to deploy AzureStackHCI Cluster. </summary>
         [WirePath("optionalServices")]
-        internal OptionalServices OptionalServices { get; set; }
+        public OptionalServices OptionalServices { get; set; }
 
         /// <summary> Local Availability Zone information for HCI cluster. </summary>
         [WirePath("localAvailabilityZones")]
@@ -156,24 +156,6 @@ namespace Azure.ResourceManager.Hci.Models
                     SdnIntegration = new SdnIntegration();
                 }
                 SdnIntegration.NetworkController = value;
-            }
-        }
-
-        /// <summary> The name of custom location. </summary>
-        [WirePath("optionalServices.customLocation")]
-        public string OptionalServicesCustomLocation
-        {
-            get
-            {
-                return OptionalServices is null ? default : OptionalServices.CustomLocation;
-            }
-            set
-            {
-                if (OptionalServices is null)
-                {
-                    OptionalServices = new OptionalServices();
-                }
-                OptionalServices.CustomLocation = value;
             }
         }
     }

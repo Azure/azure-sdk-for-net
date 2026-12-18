@@ -14,7 +14,7 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> StorageProfile of edge machine. </summary>
-    internal partial class StorageProfile : IJsonModel<StorageProfile>
+    public partial class StorageProfile : IJsonModel<StorageProfile>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -79,6 +79,11 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("poolableDisksCount"u8);
                 writer.WriteNumberValue(PoolableDisksCount.Value);
             }
+            if (options.Format != "W" && Optional.IsDefined(LocalAvailabilityZoneName))
+            {
+                writer.WritePropertyName("localAvailabilityZoneName"u8);
+                writer.WriteStringValue(LocalAvailabilityZoneName);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -122,6 +127,7 @@ namespace Azure.ResourceManager.Hci.Models
                 return null;
             }
             long? poolableDisksCount = default;
+            string localAvailabilityZoneName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -134,12 +140,17 @@ namespace Azure.ResourceManager.Hci.Models
                     poolableDisksCount = prop.Value.GetInt64();
                     continue;
                 }
+                if (prop.NameEquals("localAvailabilityZoneName"u8))
+                {
+                    localAvailabilityZoneName = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new StorageProfile(poolableDisksCount, additionalBinaryDataProperties);
+            return new StorageProfile(poolableDisksCount, localAvailabilityZoneName, additionalBinaryDataProperties);
         }
     }
 }

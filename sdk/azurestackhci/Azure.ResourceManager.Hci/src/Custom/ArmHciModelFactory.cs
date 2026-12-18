@@ -15,8 +15,21 @@ namespace Azure.ResourceManager.Hci.Models
     // internal type ExtensionProfile (CS0051).
     // TODO: remove when https://github.com/Azure/azure-sdk-for-net/issues/57755 is resolved
     [CodeGenSuppress("HciReportedProperties", typeof(HciEdgeDeviceState?), typeof(ExtensionProfile), typeof(IDictionary<string, BinaryData>), typeof(HciNetworkProfile), typeof(HciOSProfile), typeof(SbeDeploymentPackageInfo), typeof(HciStorageProfile), typeof(HciHardwareProfile))]
+    // Suppress the generated HciClusterCapacitySettingPatch factory overload whose parameter uses the
+    // pre-rename flattened name capacitySettingPatchAppliedPolicy instead of appliedPolicy.
+    [CodeGenSuppress("HciClusterCapacitySettingPatch", typeof(AppliedCapacityPolicy))]
     public static partial class ArmHciModelFactory
     {
+        // Align the factory parameter name with the customized HciClusterCapacitySettingPatch.AppliedPolicy property
+        // (the generator still uses the pre-rename flattened name capacitySettingPatchAppliedPolicy).
+        /// <summary> Initializes a new instance of <see cref="Models.HciClusterCapacitySettingPatch"/>. </summary>
+        /// <param name="appliedPolicy"> Updated placement policy to apply to capacity calculations. </param>
+        /// <returns> A new <see cref="Models.HciClusterCapacitySettingPatch"/> instance for mocking. </returns>
+        public static HciClusterCapacitySettingPatch HciClusterCapacitySettingPatch(AppliedCapacityPolicy appliedPolicy = default)
+        {
+            return new HciClusterCapacitySettingPatch(appliedPolicy is null ? default : new CapacitySettingPatchProperties(appliedPolicy, default), default);
+        }
+
         /// <summary> Initializes a new instance of <see cref="Models.HciExtensionInstanceView"/>. </summary>
         /// <param name="name"> The extension instance view name. </param>
         /// <param name="extensionInstanceViewType"> Specifies the type of the extension. </param>

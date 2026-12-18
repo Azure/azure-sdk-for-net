@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary>
     /// Cluster Job properties
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="HciAddServerJobProperties"/>, <see cref="HciConfigureSdnIntegrationJobProperties"/>, and <see cref="HciRepairServerJobProperties"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="GpuCreatePartitionJobProperties"/>, <see cref="HciAddServerJobProperties"/>, <see cref="HciConfigureCvmJobProperties"/>, <see cref="HciConfigureLocalAvailabilityZoneJobProperties"/>, <see cref="HciConfigureSdnIntegrationJobProperties"/>, and <see cref="HciRepairServerJobProperties"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownClusterJobProperties))]
     public abstract partial class ClusterJobProperties : IJsonModel<ClusterJobProperties>
@@ -165,8 +165,14 @@ namespace Azure.ResourceManager.Hci.Models
             {
                 switch (discriminator.GetString())
                 {
+                    case "GpuCreatePartition":
+                        return GpuCreatePartitionJobProperties.DeserializeGpuCreatePartitionJobProperties(element, options);
                     case "AddServer":
                         return HciAddServerJobProperties.DeserializeHciAddServerJobProperties(element, options);
+                    case "ConfigureCVM":
+                        return HciConfigureCvmJobProperties.DeserializeHciConfigureCvmJobProperties(element, options);
+                    case "ConfigureLocalAvailabilityZone":
+                        return HciConfigureLocalAvailabilityZoneJobProperties.DeserializeHciConfigureLocalAvailabilityZoneJobProperties(element, options);
                     case "ConfigureSdnIntegration":
                         return HciConfigureSdnIntegrationJobProperties.DeserializeHciConfigureSdnIntegrationJobProperties(element, options);
                     case "RepairServer":

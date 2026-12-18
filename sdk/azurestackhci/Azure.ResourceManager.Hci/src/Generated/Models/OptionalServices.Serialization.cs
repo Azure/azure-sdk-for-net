@@ -14,7 +14,7 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> The OptionalServices of AzureStackHCI Cluster. </summary>
-    internal partial class OptionalServices : IJsonModel<OptionalServices>
+    public partial class OptionalServices : IJsonModel<OptionalServices>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -79,6 +79,16 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("customLocation"u8);
                 writer.WriteStringValue(CustomLocation);
             }
+            if (Optional.IsDefined(CapacityPolicy))
+            {
+                writer.WritePropertyName("capacityPolicy"u8);
+                writer.WriteObjectValue(CapacityPolicy, options);
+            }
+            if (Optional.IsDefined(ConfidentialVmIntent))
+            {
+                writer.WritePropertyName("confidentialVmIntent"u8);
+                writer.WriteStringValue(ConfidentialVmIntent.Value.ToString());
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -122,6 +132,8 @@ namespace Azure.ResourceManager.Hci.Models
                 return null;
             }
             string customLocation = default;
+            DeploymentCapacityPolicy capacityPolicy = default;
+            ConfidentialVmIntent? confidentialVmIntent = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -130,12 +142,30 @@ namespace Azure.ResourceManager.Hci.Models
                     customLocation = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("capacityPolicy"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    capacityPolicy = DeploymentCapacityPolicy.DeserializeDeploymentCapacityPolicy(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("confidentialVmIntent"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    confidentialVmIntent = new ConfidentialVmIntent(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new OptionalServices(customLocation, additionalBinaryDataProperties);
+            return new OptionalServices(customLocation, capacityPolicy, confidentialVmIntent, additionalBinaryDataProperties);
         }
     }
 }

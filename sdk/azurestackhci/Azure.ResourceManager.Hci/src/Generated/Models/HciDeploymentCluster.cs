@@ -30,8 +30,10 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="azureServiceEndpoint"> For Azure blob service endpoint type, select either Default or Custom domain. If you selected **Custom domain, enter the domain for the blob service in this format core.windows.net. </param>
         /// <param name="hardwareClass"> Hardware class of the cluster. </param>
         /// <param name="clusterPattern"> Cluster Pattern supported. </param>
+        /// <param name="witnessLunId"> Witness volume LUN ID (e.g. PURE1234567890ABCDEF). Required when witnessType is ClusterWitnessDisk. Minimum LUN size is 1 GB. </param>
+        /// <param name="useManagedIdentityForWitness"> Indicates the cluster's cloud witness authenticates using each node's managed identity (MSI) instead of a storage account access key. Set by the resource provider from the Validated Solution Recipe; read by the device to configure the witness in identity (passwordless) mode. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciDeploymentCluster(string name, string witnessType, string witnessPath, string cloudAccountName, string azureServiceEndpoint, HardwareClass? hardwareClass, ClusterPattern? clusterPattern, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HciDeploymentCluster(string name, string witnessType, string witnessPath, string cloudAccountName, string azureServiceEndpoint, HardwareClass? hardwareClass, ClusterPattern? clusterPattern, string witnessLunId, bool? useManagedIdentityForWitness, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             WitnessType = witnessType;
@@ -40,6 +42,8 @@ namespace Azure.ResourceManager.Hci.Models
             AzureServiceEndpoint = azureServiceEndpoint;
             HardwareClass = hardwareClass;
             ClusterPattern = clusterPattern;
+            WitnessLunId = witnessLunId;
+            UseManagedIdentityForWitness = useManagedIdentityForWitness;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -70,5 +74,13 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> Cluster Pattern supported. </summary>
         [WirePath("clusterPattern")]
         public ClusterPattern? ClusterPattern { get; set; }
+
+        /// <summary> Witness volume LUN ID (e.g. PURE1234567890ABCDEF). Required when witnessType is ClusterWitnessDisk. Minimum LUN size is 1 GB. </summary>
+        [WirePath("witnessLunId")]
+        public string WitnessLunId { get; set; }
+
+        /// <summary> Indicates the cluster's cloud witness authenticates using each node's managed identity (MSI) instead of a storage account access key. Set by the resource provider from the Validated Solution Recipe; read by the device to configure the witness in identity (passwordless) mode. </summary>
+        [WirePath("useManagedIdentityForWitness")]
+        public bool? UseManagedIdentityForWitness { get; set; }
     }
 }

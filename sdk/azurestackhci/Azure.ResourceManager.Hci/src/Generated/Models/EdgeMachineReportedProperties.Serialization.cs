@@ -109,6 +109,11 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("extensionProfile"u8);
                 writer.WriteObjectValue(ExtensionProfile, options);
             }
+            if (options.Format != "W" && Optional.IsDefined(ConfidentialVmProfile))
+            {
+                writer.WritePropertyName("confidentialVmProfile"u8);
+                writer.WriteObjectValue(ConfidentialVmProfile, options);
+            }
             if (options.Format != "W" && Optional.IsCollectionDefined(WorkloadInventory))
             {
                 writer.WritePropertyName("workloadInventory"u8);
@@ -183,6 +188,7 @@ namespace Azure.ResourceManager.Hci.Models
             StorageProfile storageProfile = default;
             SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default;
             ExtensionProfile extensionProfile = default;
+            ConfidentialVmProfile confidentialVmProfile = default;
             IReadOnlyList<EdgeMachineWorkloadInventoryItem> workloadInventory = default;
             DateTimeOffset? workloadInventoryLastUpdatedOn = default;
             IReadOnlyList<StorageInitiator> storageInitiators = default;
@@ -252,6 +258,15 @@ namespace Azure.ResourceManager.Hci.Models
                     extensionProfile = ExtensionProfile.DeserializeExtensionProfile(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("confidentialVmProfile"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    confidentialVmProfile = ConfidentialVmProfile.DeserializeConfidentialVmProfile(prop.Value, options);
+                    continue;
+                }
                 if (prop.NameEquals("workloadInventory"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -302,6 +317,7 @@ namespace Azure.ResourceManager.Hci.Models
                 storageProfile,
                 sbeDeploymentPackageInfo,
                 extensionProfile,
+                confidentialVmProfile,
                 workloadInventory ?? new ChangeTrackingList<EdgeMachineWorkloadInventoryItem>(),
                 workloadInventoryLastUpdatedOn,
                 storageInitiators ?? new ChangeTrackingList<StorageInitiator>(),
