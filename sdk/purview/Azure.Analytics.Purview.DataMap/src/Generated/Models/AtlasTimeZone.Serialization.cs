@@ -205,7 +205,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    @default = DeserializeAtlasTimeZone(prop.Value, options);
+                    @default = options.ShouldReadThroughProxy<AtlasTimeZone>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasTimeZone>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : DeserializeAtlasTimeZone(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("displayName"u8))

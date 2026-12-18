@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeAutoCompleteResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AutoCompleteResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AutoCompleteResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AutoCompleteResult>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AutoCompleteResult>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAutoCompleteResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AutoCompleteResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -146,7 +158,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AutoCompleteResultValue> array = new List<AutoCompleteResultValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AutoCompleteResultValue.DeserializeAutoCompleteResultValue(item, options));
+                        AutoCompleteResultValue autoCompleteResultValue = options.ShouldReadThroughProxy<AutoCompleteResultValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AutoCompleteResultValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AutoCompleteResultValue.DeserializeAutoCompleteResultValue(item, options);
+                        array.Add(autoCompleteResultValue);
                     }
                     value = array;
                     continue;

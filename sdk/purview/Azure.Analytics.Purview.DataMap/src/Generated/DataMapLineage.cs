@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace Azure.Analytics.Purview.DataMap
     public partial class DataMapLineage
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private readonly string _apiVersion;
 
         /// <summary> Initializes a new instance of DataMapLineage for mocking. </summary>
@@ -30,12 +32,14 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal DataMapLineage(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        /// <param name="modelReaderWriterOptions"> The options used to read and write models, including the model proxies configured on the client options. </param>
+        internal DataMapLineage(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion, ModelReaderWriterOptions modelReaderWriterOptions = null)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -125,7 +129,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetLineage(guid, direction.ToString(), depth, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            return Response.FromValue(AtlasLineageInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get lineage info of the entity specified by GUID. </summary>
@@ -141,7 +145,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetLineageAsync(guid, direction.ToString(), depth, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            return Response.FromValue(AtlasLineageInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -228,7 +232,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = GetNextPage(guid, direction.ToString(), offset, limit, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            return Response.FromValue(AtlasLineageInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return immediate next page lineage info about entity with pagination. </summary>
@@ -245,7 +249,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
             Response result = await GetNextPageAsync(guid, direction.ToString(), offset, limit, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            return Response.FromValue(AtlasLineageInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -373,7 +377,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             Response result = GetByUniqueAttribute(typeName, direction.ToString(), depth, attribute, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            return Response.FromValue(AtlasLineageInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -405,7 +409,7 @@ namespace Azure.Analytics.Purview.DataMap
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
             Response result = await GetByUniqueAttributeAsync(typeName, direction.ToString(), depth, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasLineageInfo)result, result);
+            return Response.FromValue(AtlasLineageInfo.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

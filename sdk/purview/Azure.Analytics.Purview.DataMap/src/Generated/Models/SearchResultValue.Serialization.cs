@@ -325,7 +325,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    searchHighlights = SearchHighlights.DeserializeSearchHighlights(prop.Value, options);
+                    searchHighlights = options.ShouldReadThroughProxy<SearchHighlights>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchHighlights>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchHighlights.DeserializeSearchHighlights(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("objectType"u8))
@@ -453,7 +453,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<TermSearchResultValue> array = new List<TermSearchResultValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TermSearchResultValue.DeserializeTermSearchResultValue(item, options));
+                        TermSearchResultValue termSearchResultValue = options.ShouldReadThroughProxy<TermSearchResultValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<TermSearchResultValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : TermSearchResultValue.DeserializeTermSearchResultValue(item, options);
+                        array.Add(termSearchResultValue);
                     }
                     term = array;
                     continue;
@@ -467,7 +468,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<ContactSearchResultValue> array = new List<ContactSearchResultValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContactSearchResultValue.DeserializeContactSearchResultValue(item, options));
+                        ContactSearchResultValue contactSearchResultValue = options.ShouldReadThroughProxy<ContactSearchResultValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<ContactSearchResultValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : ContactSearchResultValue.DeserializeContactSearchResultValue(item, options);
+                        array.Add(contactSearchResultValue);
                     }
                     contact = array;
                     continue;

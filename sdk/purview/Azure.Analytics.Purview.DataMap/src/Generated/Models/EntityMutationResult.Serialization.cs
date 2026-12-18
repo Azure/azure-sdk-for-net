@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeEntityMutationResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="EntityMutationResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static EntityMutationResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<EntityMutationResult>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<EntityMutationResult>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeEntityMutationResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<EntityMutationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -215,7 +227,8 @@ namespace Azure.Analytics.Purview.DataMap
                             List<AtlasEntityHeader> array = new List<AtlasEntityHeader>();
                             foreach (var item in prop0.Value.EnumerateArray())
                             {
-                                array.Add(AtlasEntityHeader.DeserializeAtlasEntityHeader(item, options));
+                                AtlasEntityHeader atlasEntityHeader = options.ShouldReadThroughProxy<AtlasEntityHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasEntityHeader>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasEntityHeader.DeserializeAtlasEntityHeader(item, options);
+                                array.Add(atlasEntityHeader);
                             }
                             dictionary.Add(prop0.Name, array);
                         }
@@ -232,7 +245,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<AtlasEntityHeader> array = new List<AtlasEntityHeader>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AtlasEntityHeader.DeserializeAtlasEntityHeader(item, options));
+                        AtlasEntityHeader atlasEntityHeader = options.ShouldReadThroughProxy<AtlasEntityHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasEntityHeader>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasEntityHeader.DeserializeAtlasEntityHeader(item, options);
+                        array.Add(atlasEntityHeader);
                     }
                     partialUpdatedEntities = array;
                     continue;

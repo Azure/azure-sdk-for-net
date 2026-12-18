@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeAtlasRelationshipWithExtInfo(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AtlasRelationshipWithExtInfo"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AtlasRelationshipWithExtInfo FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AtlasRelationshipWithExtInfo>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<AtlasRelationshipWithExtInfo>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAtlasRelationshipWithExtInfo(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AtlasRelationshipWithExtInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -153,7 +165,8 @@ namespace Azure.Analytics.Purview.DataMap
                     Dictionary<string, AtlasEntityHeader> dictionary = new Dictionary<string, AtlasEntityHeader>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AtlasEntityHeader.DeserializeAtlasEntityHeader(prop0.Value, options));
+                        AtlasEntityHeader atlasEntityHeader = options.ShouldReadThroughProxy<AtlasEntityHeader>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasEntityHeader>(prop0.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasEntityHeader.DeserializeAtlasEntityHeader(prop0.Value, options);
+                        dictionary.Add(prop0.Name, atlasEntityHeader);
                     }
                     referredEntities = dictionary;
                     continue;
@@ -164,7 +177,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    relationship = AtlasRelationship.DeserializeAtlasRelationship(prop.Value, options);
+                    relationship = options.ShouldReadThroughProxy<AtlasRelationship>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<AtlasRelationship>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : AtlasRelationship.DeserializeAtlasRelationship(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

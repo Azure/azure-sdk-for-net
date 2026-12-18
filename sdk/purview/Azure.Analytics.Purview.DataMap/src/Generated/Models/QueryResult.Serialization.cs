@@ -63,6 +63,18 @@ namespace Azure.Analytics.Purview.DataMap
             return DeserializeQueryResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="QueryResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static QueryResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<QueryResult>(AzureAnalyticsPurviewDataMapContext.Default))
+            {
+                return ModelReaderWriter.Read<QueryResult>(response.Content, options, AzureAnalyticsPurviewDataMapContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeQueryResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<QueryResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -190,7 +202,7 @@ namespace Azure.Analytics.Purview.DataMap
                     {
                         continue;
                     }
-                    searchFacets = SearchFacetResultValue.DeserializeSearchFacetResultValue(prop.Value, options);
+                    searchFacets = options.ShouldReadThroughProxy<SearchFacetResultValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchFacetResultValue>(prop.Value.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchFacetResultValue.DeserializeSearchFacetResultValue(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("value"u8))
@@ -202,7 +214,8 @@ namespace Azure.Analytics.Purview.DataMap
                     List<SearchResultValue> array = new List<SearchResultValue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchResultValue.DeserializeSearchResultValue(item, options));
+                        SearchResultValue searchResultValue = options.ShouldReadThroughProxy<SearchResultValue>(AzureAnalyticsPurviewDataMapContext.Default) ? ModelReaderWriter.Read<SearchResultValue>(item.GetUtf8Bytes(), options, AzureAnalyticsPurviewDataMapContext.Default) : SearchResultValue.DeserializeSearchResultValue(item, options);
+                        array.Add(searchResultValue);
                     }
                     value = array;
                     continue;
