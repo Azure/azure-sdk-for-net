@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Fixed a `MissingMethodException` thrown when querying entities as `TableEntity` from an application published with `PublishTrimmed` or Native AOT. Trim and AOT analysis warnings are unchanged. ([#65626](https://github.com/Azure/azure-sdk-for-net/issues/65626))
+
 ### Other Changes
 
 ## 12.13.0 (2026-09-23)

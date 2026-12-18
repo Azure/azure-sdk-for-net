@@ -117,7 +117,11 @@ namespace Azure.Data.Tables
         internal static List<T> ToTableEntityList<T>(this IReadOnlyList<IDictionary<string, object>> entityList) where T : class, ITableEntity
         {
             var result = new List<T>(entityList.Count);
-            var typeInfo = TablesTypeBinder.Shared.GetBinderInfo(typeof(T), typeof(ITableEntity));
+            // Dictionary-shaped entities copy properties directly, so the reflection-based binder is
+            // never used for them. Building it anyway makes the whole path trim/AOT hostile. See #65626.
+            var typeInfo = IsDictionaryEntity<T>()
+                ? null
+                : TablesTypeBinder.Shared.GetBinderInfo(typeof(T), typeof(ITableEntity));
 
             foreach (var entity in entityList)
             {
@@ -134,9 +138,11 @@ namespace Azure.Data.Tables
         /// </summary>
         internal static T ToTableEntity<T>(this IDictionary<string, object> entity, TablesTypeBinder.BoundTypeInfo? typeInfo = null) where T : class, ITableEntity
         {
-            if (typeof(IDictionary<string, object>).IsAssignableFrom(typeof(T)))
+            if (IsDictionaryEntity<T>())
             {
-                var result = Activator.CreateInstance<T>();
+                // TableEntity is constructed directly: Activator.CreateInstance<T>() needs reflection
+                // metadata that trimming removes, and TableEntity is by far the common case.
+                var result = typeof(T) == typeof(TableEntity) ? (T)(object)new TableEntity() : Activator.CreateInstance<T>();
                 var dictionary = (IDictionary<string, object>)result;
                 entity.CastAndRemoveAnnotations();
 
@@ -151,5 +157,7 @@ namespace Azure.Data.Tables
             typeInfo ??= TablesTypeBinder.Shared.GetBinderInfo(typeof(T), typeof(ITableEntity));
             return typeInfo.Deserialize<T>(entity);
         }
+
+        private static bool IsDictionaryEntity<T>() => typeof(IDictionary<string, object>).IsAssignableFrom(typeof(T));
     }
 }
