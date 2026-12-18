@@ -33,6 +33,7 @@ namespace Azure.AI.Language.Text
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { new BearerTokenAuthenticationPolicy(credential, authorizationScope) }, Array.Empty<HttpPipelinePolicy>(), new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
             _apiVersion = options.Version;
         }

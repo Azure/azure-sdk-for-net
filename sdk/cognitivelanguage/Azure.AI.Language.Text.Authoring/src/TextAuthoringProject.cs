@@ -723,7 +723,7 @@ namespace Azure.AI.Language.Text.Authoring
             using RequestContent content = details;
             RequestContext context = cancellationToken.ToRequestContext();
             Operation<BinaryData> response = await TrainAsync(waitUntil, content, context).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(response, TextAuthoringTrainingJobResult.FromLroResponse, ClientDiagnostics, "TextAuthoringProject.Train");
+            return ProtocolOperationHelpers.Convert(response, rawResponse => TextAuthoringTrainingJobResult.FromLroResponse(rawResponse, _modelReaderWriterOptions), ClientDiagnostics, "TextAuthoringProject.Train");
         }
 
         /// <summary> Triggers a training job for a project. </summary>
@@ -741,7 +741,7 @@ namespace Azure.AI.Language.Text.Authoring
             using RequestContent content = details;
             RequestContext context = cancellationToken.ToRequestContext();
             Operation<BinaryData> response = Train(waitUntil, content, context);
-            return ProtocolOperationHelpers.Convert(response, TextAuthoringTrainingJobResult.FromLroResponse, ClientDiagnostics, "TextAuthoringProject.Train");
+            return ProtocolOperationHelpers.Convert(response, rawResponse => TextAuthoringTrainingJobResult.FromLroResponse(rawResponse, _modelReaderWriterOptions), ClientDiagnostics, "TextAuthoringProject.Train");
         }
 
         /// <summary> Triggers a cancellation for a running training job. </summary>
@@ -758,7 +758,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             RequestContext context = cancellationToken.ToRequestContext();
             Operation<BinaryData> response = await CancelTrainingJobAsync(waitUntil, jobId, context).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(response, TextAuthoringTrainingJobResult.FromLroResponse, ClientDiagnostics, "TextAuthoringProject.CancelTrainingJob");
+            return ProtocolOperationHelpers.Convert(response, rawResponse => TextAuthoringTrainingJobResult.FromLroResponse(rawResponse, _modelReaderWriterOptions), ClientDiagnostics, "TextAuthoringProject.CancelTrainingJob");
         }
 
         /// <summary> Triggers a cancellation for a running training job. </summary>
@@ -775,7 +775,7 @@ namespace Azure.AI.Language.Text.Authoring
 
             RequestContext context = cancellationToken.ToRequestContext();
             Operation<BinaryData> response = CancelTrainingJob(waitUntil, jobId, context);
-            return ProtocolOperationHelpers.Convert(response, TextAuthoringTrainingJobResult.FromLroResponse, ClientDiagnostics, "TextAuthoringProject.CancelTrainingJob");
+            return ProtocolOperationHelpers.Convert(response, rawResponse => TextAuthoringTrainingJobResult.FromLroResponse(rawResponse, _modelReaderWriterOptions), ClientDiagnostics, "TextAuthoringProject.CancelTrainingJob");
         }
 
         /// <summary>

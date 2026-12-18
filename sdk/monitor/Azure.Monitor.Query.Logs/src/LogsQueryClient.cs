@@ -82,6 +82,7 @@ namespace Azure.Monitor.Query.Logs
             _apiVersion = options.Version;
 
             Pipeline = HttpPipelineBuilder.Build(options, [new BearerTokenAuthenticationPolicy(credential, scopes)]);
+            _modelReaderWriterOptions = options.ToWireOptions();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
 

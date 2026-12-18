@@ -18,6 +18,7 @@ namespace Azure.Developer.DevCenter
         internal DeploymentEnvironmentsClient(HttpPipeline pipeline, Uri endpoint, DevCenterClientOptions options)
         {
             options ??= new DevCenterClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = options.Version;

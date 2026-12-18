@@ -39,6 +39,7 @@ namespace Azure.Security.KeyVault.Administration
             Argument.AssertNotNull(endpoint, nameof(endpoint));
             Argument.AssertNotNull(credential, nameof(credential));
             options ??= new KeyVaultAdministrationClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             _ownedPipeline = HttpPipelineBuilder.Build(
@@ -64,6 +65,7 @@ namespace Azure.Security.KeyVault.Administration
 
             _endpoint = endpoint;
             Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.GetVersionString();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }

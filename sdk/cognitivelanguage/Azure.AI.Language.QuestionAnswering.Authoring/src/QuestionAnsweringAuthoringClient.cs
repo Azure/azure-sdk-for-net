@@ -38,6 +38,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             Argument.AssertNotNull(endpoint, nameof(endpoint));
             Argument.AssertNotNull(credential, nameof(credential));
             options ??= new QuestionAnsweringAuthoringClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             var audience = options.Audience ?? QuestionAnsweringAuthoringAudience.AzurePublicCloud;
             var authorizationScope = $"{audience}/.default";

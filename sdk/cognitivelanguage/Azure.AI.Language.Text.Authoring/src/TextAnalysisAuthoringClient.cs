@@ -39,6 +39,7 @@ namespace Azure.AI.Language.Text.Authoring
             _apiVersion = options.Version; // Store version from options
             ClientDiagnostics = new ClientDiagnostics(options, true);
             Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>(), new HttpPipelinePolicy[] { new AzureKeyCredentialPolicy(credential, AuthorizationHeader) }, new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
         }
 

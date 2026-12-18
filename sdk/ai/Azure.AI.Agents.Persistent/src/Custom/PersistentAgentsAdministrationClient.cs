@@ -45,6 +45,7 @@ namespace Azure.AI.Agents.Persistent
             Argument.AssertNotNull(endpoint, nameof(endpoint));
             Argument.AssertNotNull(credential, nameof(credential));
             options ??= new PersistentAgentsAdministrationClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             if (s_is_test_run && endpoint.Split(';').Length == 4)
             {

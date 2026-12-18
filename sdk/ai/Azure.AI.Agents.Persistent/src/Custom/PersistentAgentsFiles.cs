@@ -101,7 +101,7 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = await UploadFileAsync(requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((PersistentAgentFileInfo)result, result);
@@ -117,7 +117,7 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             Response result = UploadFile(requestContent, content.MediaType, cancellationToken.ToRequestContext());
             return Response.FromValue((PersistentAgentFileInfo)result, result);

@@ -84,6 +84,7 @@ namespace Azure.Security.ConfidentialLedger
             HttpPipelineTransportOptions transportOptions;
             HttpPipelinePolicy[] perRetryPolicies;
             ClientDiagnostics = new ClientDiagnostics(actualOptions);
+            _modelReaderWriterOptions = actualOptions.ToWireOptions();
             _tokenCredential = credential;
             _useLedgerGateway = actualOptions.UseLedgerGateway;
 

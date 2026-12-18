@@ -213,6 +213,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 ? Array.Empty<HttpPipelinePolicy>()
                 : new HttpPipelinePolicy[] { authenticationPolicy };
             Pipeline = HttpPipelineBuilder.Build(options, perCallPolicies, perRetryPolicies, new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             _apiVersion = options.Version;
             ClientDiagnostics = new ClientDiagnostics(options, true);

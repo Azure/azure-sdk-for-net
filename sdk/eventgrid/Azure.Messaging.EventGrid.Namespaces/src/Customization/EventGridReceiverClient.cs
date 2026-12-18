@@ -35,6 +35,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             Argument.AssertNotNull(endpoint, nameof(endpoint));
 
             options ??= new EventGridReceiverClientOptions();
+            _modelReaderWriterOptions = options.ToWireOptions();
 
             _endpoint = endpoint;
             if (authenticationPolicy != null)
@@ -103,6 +104,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>(), new HttpPipelinePolicy[] { new AzureKeyCredentialPolicy(credential, AuthorizationHeader, AuthorizationApiKeyPrefix) }, new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
             _apiVersion = options.Version;
             _topicName = topicName;
@@ -130,6 +132,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>(), new HttpPipelinePolicy[] { new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes) }, new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
             _apiVersion = options.Version;
             _topicName = topicName;

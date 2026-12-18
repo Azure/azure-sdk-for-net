@@ -95,6 +95,7 @@ namespace Azure.Communication.Messages
         private MessageTemplateClient(Uri endpoint, HttpPipeline httpPipeline, CommunicationMessagesClientOptions options)
         {
             ClientDiagnostics = new ClientDiagnostics(options);
+            _modelReaderWriterOptions = options.ToWireOptions();
             Pipeline = httpPipeline;
             _endpoint = endpoint;
             _apiVersion = options.Version;
@@ -120,6 +121,7 @@ namespace Azure.Communication.Messages
 
             ClientDiagnostics = new ClientDiagnostics(options, true);
             Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>(), Array.Empty<HttpPipelinePolicy>(), new ResponseClassifier());
+            _modelReaderWriterOptions = options.ToWireOptions();
             _endpoint = endpoint;
             _apiVersion = options.Version;
         }

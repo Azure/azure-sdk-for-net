@@ -101,6 +101,7 @@ namespace Azure.Search.Documents.Indexes
             _serializer = options.Serializer;
             ClientDiagnostics = new ClientDiagnostics(options);
             Pipeline = options.Build(credential);
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version.ToVersionString();
         }
 
@@ -129,6 +130,7 @@ namespace Azure.Search.Documents.Indexes
             _serializer = options.Serializer;
             ClientDiagnostics = new ClientDiagnostics(options);
             Pipeline = options.Build(tokenCredential);
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version.ToVersionString();
         }
 
@@ -189,6 +191,7 @@ namespace Azure.Search.Documents.Indexes
             _endpoint = endpoint;
             _serializer = options.Serializer;
             Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
+            _modelReaderWriterOptions = options.ToWireOptions();
             _apiVersion = options.Version.ToVersionString();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }

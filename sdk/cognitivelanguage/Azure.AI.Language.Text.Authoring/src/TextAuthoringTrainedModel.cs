@@ -241,7 +241,7 @@ namespace Azure.AI.Language.Text.Authoring
             using RequestContent content = details;
             RequestContext context = cancellationToken.ToRequestContext();
             Operation<BinaryData> response = await EvaluateModelAsync(waitUntil, content, context).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(response, TextAuthoringEvaluationJobResult.FromLroResponse, ClientDiagnostics, "TextAuthoringTrainedModel.EvaluateModel");
+            return ProtocolOperationHelpers.Convert(response, rawResponse => TextAuthoringEvaluationJobResult.FromLroResponse(rawResponse, _modelReaderWriterOptions), ClientDiagnostics, "TextAuthoringTrainedModel.EvaluateModel");
         }
 
         /// <summary> Triggers evaluation operation on a trained model. </summary>
@@ -260,7 +260,7 @@ namespace Azure.AI.Language.Text.Authoring
             using RequestContent content = details;
             RequestContext context = cancellationToken.ToRequestContext();
             Operation<BinaryData> response = EvaluateModel(waitUntil, content, context);
-            return ProtocolOperationHelpers.Convert(response, TextAuthoringEvaluationJobResult.FromLroResponse, ClientDiagnostics, "TextAuthoringTrainedModel.EvaluateModel");
+            return ProtocolOperationHelpers.Convert(response, rawResponse => TextAuthoringEvaluationJobResult.FromLroResponse(rawResponse, _modelReaderWriterOptions), ClientDiagnostics, "TextAuthoringTrainedModel.EvaluateModel");
         }
 
         /// <summary> Deletes a trained model. </summary>
