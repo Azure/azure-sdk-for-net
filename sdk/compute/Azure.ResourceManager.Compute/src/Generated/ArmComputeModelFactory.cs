@@ -1656,7 +1656,7 @@ namespace Azure.ResourceManager.Compute.Models
         /// <returns> A new <see cref="Models.VirtualMachineScaleSetScaleOutContent"/> instance for mocking. </returns>
         public static VirtualMachineScaleSetScaleOutContent VirtualMachineScaleSetScaleOutContent(long capacity = default, string virtualMachineScaleSetScaleOutInputZone = default)
         {
-            return new VirtualMachineScaleSetScaleOutContent(capacity, default, default);
+            return new VirtualMachineScaleSetScaleOutContent(capacity, virtualMachineScaleSetScaleOutInputZone is null ? default : new VMScaleSetScaleOutInputProperties(virtualMachineScaleSetScaleOutInputZone, default), default);
         }
 
         /// <summary> The input for MigrateVMAvailabilityZone. </summary>
@@ -3680,7 +3680,7 @@ namespace Azure.ResourceManager.Compute.Models
         {
             dataDiskList ??= new ChangeTrackingList<RestorePointSourceVmDataDisk>();
 
-            return new RestorePointSourceVmStorageProfile(osDisk, default, diskControllerType, default);
+            return new RestorePointSourceVmStorageProfile(osDisk, (dataDiskList ?? new ChangeTrackingList<RestorePointSourceVmDataDisk>()).ToList(), diskControllerType, default);
         }
 
         /// <summary> Describes an Operating System disk. </summary>

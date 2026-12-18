@@ -40,6 +40,41 @@ namespace Azure.ResourceManager.Billing
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The properties of a(n) BillingSubscriptionAlias. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        /// <param name="beneficiaryTenantIdCompatibilityValue"> Gets or sets the BeneficiaryTenantId. </param>
+        /// <param name="customerIdCompatibilityValue"> Gets or sets the CustomerId. </param>
+        /// <param name="subscriptionAliasBeneficiaryTenantIdCompatibilityValue"> Gets or sets the SubscriptionAliasBeneficiaryTenantId. </param>
+        /// <param name="subscriptionAliasCustomerIdCompatibilityValue"> Gets or sets the SubscriptionAliasCustomerId. </param>
+        internal BillingSubscriptionAliasData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingSubscriptionAliasProperties properties, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties, string beneficiaryTenantIdCompatibilityValue, string customerIdCompatibilityValue, Guid? subscriptionAliasBeneficiaryTenantIdCompatibilityValue, string subscriptionAliasCustomerIdCompatibilityValue) : this(id, name, resourceType, systemData, properties, tags, additionalBinaryDataProperties)
+        {
+#pragma warning disable CS0618 // Historical compatibility bridge assigns obsolete alias.
+            if (beneficiaryTenantIdCompatibilityValue is not null)
+            {
+                BeneficiaryTenantId = beneficiaryTenantIdCompatibilityValue;
+            }
+#pragma warning restore CS0618 // Historical compatibility bridge assigns obsolete alias.
+#pragma warning disable CS0618 // Historical compatibility bridge assigns obsolete alias.
+            if (customerIdCompatibilityValue is not null)
+            {
+                CustomerId = customerIdCompatibilityValue;
+            }
+#pragma warning restore CS0618 // Historical compatibility bridge assigns obsolete alias.
+            if (subscriptionAliasBeneficiaryTenantIdCompatibilityValue is not null)
+            {
+                SubscriptionAliasBeneficiaryTenantId = subscriptionAliasBeneficiaryTenantIdCompatibilityValue;
+            }
+            if (subscriptionAliasCustomerIdCompatibilityValue is not null)
+            {
+                SubscriptionAliasCustomerId = subscriptionAliasCustomerIdCompatibilityValue;
+            }
+        }
+
         /// <summary> The properties of a(n) BillingSubscriptionAlias. </summary>
         [WirePath("properties")]
         internal BillingSubscriptionAliasProperties Properties { get; set; }

@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         public string AdminPassword { get; set; }
 
         /// <summary> Database type to be created. </summary>
-        internal OracleDataBaseType DataBaseType { get; set; }
+        public OracleDataBaseType DataBaseType { get; internal set; }
 
         /// <summary> The maintenance schedule type of the Autonomous Database Serverless. </summary>
         public AutonomousMaintenanceScheduleType? AutonomousMaintenanceScheduleType { get; set; }

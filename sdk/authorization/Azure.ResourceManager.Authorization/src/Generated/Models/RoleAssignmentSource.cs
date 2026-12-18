@@ -47,6 +47,6 @@ namespace Azure.ResourceManager.Authorization.Models
         /// a group the user is a member of).
         /// </summary>
         [WirePath("memberType")]
-        internal PrivilegedResourceMemberType MemberType { get; set; }
+        public PrivilegedResourceMemberType MemberType { get; internal set; }
     }
 }

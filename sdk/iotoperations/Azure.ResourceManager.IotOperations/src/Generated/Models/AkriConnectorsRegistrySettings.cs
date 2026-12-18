@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.IotOperations.Models
         {
         }
 
-        /// <summary> Gets or sets the RegistrySettingsType. </summary>
-        internal AkriConnectorsRegistrySettingsType RegistrySettingsType { get; set; }
+        /// <summary> Gets the RegistrySettingsType. </summary>
+        public AkriConnectorsRegistrySettingsType RegistrySettingsType { get; internal set; }
     }
 }

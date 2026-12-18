@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The type of destination selector. </summary>
-        internal McpPolicyDestinationType Type { get; set; }
+        public McpPolicyDestinationType Type { get; internal set; }
     }
 }

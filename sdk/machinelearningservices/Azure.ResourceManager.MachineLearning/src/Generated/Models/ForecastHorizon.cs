@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Set forecast horizon value selection mode. </summary>
         [WirePath("mode")]
-        internal ForecastHorizonMode Mode { get; set; }
+        public ForecastHorizonMode Mode { get; internal set; }
     }
 }

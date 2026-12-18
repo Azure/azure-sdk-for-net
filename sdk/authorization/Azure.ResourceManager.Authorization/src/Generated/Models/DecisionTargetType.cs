@@ -12,7 +12,7 @@ using Azure.ResourceManager.Authorization;
 namespace Azure.ResourceManager.Authorization.Models
 {
     /// <summary> The type of decision target : User/ServicePrincipal. </summary>
-    internal readonly partial struct DecisionTargetType : IEquatable<DecisionTargetType>
+    public readonly partial struct DecisionTargetType : IEquatable<DecisionTargetType>
     {
         private readonly string _value;
         /// <summary> user. </summary>

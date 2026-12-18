@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.WorkloadManager;
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
     /// <summary> The ownership mode for a runtime binding. </summary>
-    internal readonly partial struct RuntimeBindingProvisioningMode : IEquatable<RuntimeBindingProvisioningMode>
+    public readonly partial struct RuntimeBindingProvisioningMode : IEquatable<RuntimeBindingProvisioningMode>
     {
         private readonly string _value;
         /// <summary> Workload Manager creates and owns the provider resource. </summary>

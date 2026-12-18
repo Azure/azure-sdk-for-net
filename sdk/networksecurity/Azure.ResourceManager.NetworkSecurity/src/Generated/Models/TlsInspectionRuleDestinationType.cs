@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of destination selector for a TLS inspection rule. </summary>
-    internal readonly partial struct TlsInspectionRuleDestinationType : IEquatable<TlsInspectionRuleDestinationType>
+    public readonly partial struct TlsInspectionRuleDestinationType : IEquatable<TlsInspectionRuleDestinationType>
     {
         private readonly string _value;
         /// <summary> Select destinations by fully qualified domain names. </summary>

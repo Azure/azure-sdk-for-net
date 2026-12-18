@@ -965,7 +965,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="lastModifiedBy"> Information on the client (user or application) that made some action. </param>
         /// <param name="createdBy"> Information on the client (user or application) that made some action. </param>
         /// <param name="etag"> Etag of the azure resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="displayName"/>, <paramref name="triggeringLogic"/> or <paramref name="actions"/> is null. </exception>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsAutomationRuleData"/> instance for mocking. </returns>
         public static SecurityInsightsAutomationRuleData SecurityInsightsAutomationRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, int order = default, SecurityInsightsAutomationRuleTriggeringLogic triggeringLogic = default, IEnumerable<SecurityInsightsAutomationRuleAction> actions = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? createdOn = default, SecurityInsightsClientInfo lastModifiedBy = default, SecurityInsightsClientInfo createdBy = default, ETag? etag = default)
         {
@@ -7039,8 +7038,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="updatedOn"> The last time the bookmark was updated. </param>
         /// <param name="updatedBy"> Describes a user that updated the bookmark. </param>
         /// <param name="eventOn"> The bookmark event time. </param>
-        /// <param name="queryStartOn"></param>
-        /// <param name="queryEndOn"></param>
+        /// <param name="queryStartOn"> The start time for the query. </param>
+        /// <param name="queryEndOn"> The end time for the query. </param>
         /// <param name="incidentInfo"> Describes an incident that relates to bookmark. </param>
         /// <param name="etag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsBookmarkData"/> instance for mocking. </returns>
@@ -7052,7 +7051,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 name,
                 resourceType,
                 systemData,
-                createdOn is null && createdBy is null && displayName is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && eventOn is null && incidentInfo is null ? default : new BookmarkProperties(
+                createdOn is null && createdBy is null && displayName is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && eventOn is null && queryStartOn is null && queryEndOn is null && incidentInfo is null ? default : new BookmarkProperties(
                     createdOn,
                     createdBy,
                     displayName,
@@ -7063,8 +7062,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                     updatedOn,
                     updatedBy,
                     eventOn,
-                    default,
-                    default,
+                    queryStartOn,
+                    queryEndOn,
                     incidentInfo,
                     default,
                     default,
@@ -7106,7 +7105,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 name,
                 resourceType,
                 systemData,
-                title is null && description is null && severity is null && status is null && classification is null && classificationReason is null && classificationComment is null && owner is null && labels is null && firstActivityOn is null && lastActivityOn is null && lastModifiedOn is null && createdOn is null && incidentNumber is null && additionalInfo is null && relatedAnalyticRuleIds is null && incidentUri is null && createdOn is null && description is null ? default : new IncidentProperties(
+                title is null && description is null && severity is null && status is null && classification is null && classificationReason is null && classificationComment is null && owner is null && labels is null && firstActivityOn is null && lastActivityOn is null && lastModifiedOn is null && createdOn is null && incidentNumber is null && additionalInfo is null && relatedAnalyticRuleIds is null && incidentUri is null ? default : new IncidentProperties(
                     title,
                     description,
                     severity.GetValueOrDefault(),
@@ -7126,13 +7125,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                     incidentUri,
                     default,
                     default,
-                    createdOn is null && description is null ? default : new TeamInformation(
-                        default,
-                        default,
-                        createdOn,
-                        default,
-                        description,
-                        default),
+                    default,
                     default),
                 etag,
                 default);

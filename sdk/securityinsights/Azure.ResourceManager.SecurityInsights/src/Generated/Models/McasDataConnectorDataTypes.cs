@@ -18,7 +18,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="alertsState"> Describe whether this data type connection is enabled or not. </param>
         public McasDataConnectorDataTypes(SecurityInsightsDataTypeConnectionState alertsState) : base(alertsState)
         {
-
         }
 
         /// <summary> Initializes a new instance of <see cref="McasDataConnectorDataTypes"/>. </summary>

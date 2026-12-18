@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.ContainerService.Models
     /// The type of upgrade an upgrade insight evaluates. Each upgrade insight resource
     /// represents exactly one of these scopes; the scope is encoded in the resource name.
     /// </summary>
-    internal readonly partial struct UpgradeType : IEquatable<UpgradeType>
+    public readonly partial struct UpgradeType : IEquatable<UpgradeType>
     {
         private readonly string _value;
         /// <summary> The control plane (managed cluster) Kubernetes version upgrade. </summary>

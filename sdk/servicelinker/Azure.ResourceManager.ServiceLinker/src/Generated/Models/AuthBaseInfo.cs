@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         }
 
         /// <summary> The authentication type. </summary>
-        internal LinkerAuthType AuthType { get; set; }
+        public LinkerAuthType AuthType { get; internal set; }
 
         /// <summary> Optional. Indicates how to configure authentication. If optInAllAuth, service linker configures authentication such as enabling identity on source resource and granting RBAC roles. If optOutAllAuth, opt out authentication setup. Default is optInAllAuth. </summary>
         public LinkerAuthMode? AuthMode { get; set; }

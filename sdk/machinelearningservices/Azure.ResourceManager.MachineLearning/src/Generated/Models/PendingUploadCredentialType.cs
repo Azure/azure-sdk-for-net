@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine the PendingUpload credentials type. </summary>
-    internal readonly partial struct PendingUploadCredentialType : IEquatable<PendingUploadCredentialType>
+    public readonly partial struct PendingUploadCredentialType : IEquatable<PendingUploadCredentialType>
     {
         private readonly string _value;
         private const string SASValue = "SAS";

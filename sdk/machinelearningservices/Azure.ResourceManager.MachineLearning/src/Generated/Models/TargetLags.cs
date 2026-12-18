@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Set target lags mode - Auto/Custom. </summary>
         [WirePath("mode")]
-        internal TargetLagsMode Mode { get; set; }
+        public TargetLagsMode Mode { get; internal set; }
     }
 }

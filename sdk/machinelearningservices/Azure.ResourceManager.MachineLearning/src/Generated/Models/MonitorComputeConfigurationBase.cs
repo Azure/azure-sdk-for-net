@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of signal to monitor. </summary>
         [WirePath("computeType")]
-        internal MonitorComputeType ComputeType { get; set; }
+        public MonitorComputeType ComputeType { get; internal set; }
     }
 }

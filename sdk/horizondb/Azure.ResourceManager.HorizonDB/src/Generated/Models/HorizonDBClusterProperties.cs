@@ -20,6 +20,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         /// <summary> Initializes a new instance of <see cref="HorizonDBClusterProperties"/>. </summary>
         public HorizonDBClusterProperties()
         {
+
         }
 
         /// <summary> Initializes a new instance of <see cref="HorizonDBClusterProperties"/>. </summary>

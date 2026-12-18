@@ -1284,7 +1284,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                administratorLogin is null && administratorLoginPassword is null && version is null && minorVersion is null && state is null && fullyQualifiedDomainName is null && storageSizeInGB is null && authConfig is null && dataEncryption is null && backup is null && network is null && highAvailability is null && maintenanceWindow is null && sourceServerResourceId is null && pointInTimeUtc is null && availabilityZone is null && replicationRole is null && replicaCapacity is null && replicationRole is null && replicaCapacity is null && createMode is null ? default : new ServerProperties(
+                administratorLogin is null && administratorLoginPassword is null && version is null && minorVersion is null && state is null && fullyQualifiedDomainName is null && storageSizeInGB is null && authConfig is null && dataEncryption is null && backup is null && network is null && highAvailability is null && maintenanceWindow is null && sourceServerResourceId is null && pointInTimeUtc is null && availabilityZone is null && replicationRole is null && replicaCapacity is null && createMode is null ? default : new ServerProperties(
                     administratorLogin,
                     administratorLoginPassword,
                     version,
@@ -1312,13 +1312,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                     availabilityZone,
                     replicationRole,
                     replicaCapacity,
-                    replicationRole is null && replicaCapacity is null ? default : new PostgreSqlFlexibleServersReplica(
-                        replicationRole,
-                        replicaCapacity,
-                        default,
-                        default,
-                        default,
-                        default),
+                    default,
                     createMode,
                     default,
                     default,

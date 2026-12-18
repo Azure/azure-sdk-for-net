@@ -2698,7 +2698,7 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// <param name="deliveryConfiguration"> Information about the delivery configuration of the event subscription. </param>
         /// <param name="eventDeliverySchema"> The event delivery schema for the event subscription. </param>
         /// <param name="filtersConfiguration"> Information about the filter for the event subscription. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> Expiration time of the event subscription. </param>
         /// <returns> A new <see cref="EventGrid.NamespaceTopicEventSubscriptionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NamespaceTopicEventSubscriptionData NamespaceTopicEventSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SubscriptionProvisioningState? provisioningState, DeliveryConfiguration deliveryConfiguration, DeliverySchema? eventDeliverySchema, FiltersConfiguration filtersConfiguration, DateTimeOffset? expireOn)
@@ -2708,12 +2708,12 @@ namespace Azure.ResourceManager.EventGrid.Models
                 name,
                 resourceType,
                 systemData,
-                provisioningState is null && deliveryConfiguration is null && eventDeliverySchema is null && filtersConfiguration is null ? default : new SubscriptionProperties(
+                provisioningState is null && deliveryConfiguration is null && eventDeliverySchema is null && filtersConfiguration is null && expireOn is null ? default : new SubscriptionProperties(
                     provisioningState,
                     deliveryConfiguration,
                     eventDeliverySchema,
                     filtersConfiguration,
-                    default,
+                    expireOn,
                     default,
                     default),
                 default);

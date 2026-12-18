@@ -12,7 +12,7 @@ using Azure.ResourceManager.DataFactory;
 namespace Azure.ResourceManager.DataFactory.Models
 {
     /// <summary> The type of integration runtime. </summary>
-    internal readonly partial struct IntegrationRuntimeType : IEquatable<IntegrationRuntimeType>
+    public readonly partial struct IntegrationRuntimeType : IEquatable<IntegrationRuntimeType>
     {
         private readonly string _value;
         /// <summary> Managed. </summary>

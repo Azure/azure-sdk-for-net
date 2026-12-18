@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> The category of the impacted resource. </summary>
         [WirePath("kind")]
-        internal ImpactedResourceKind Kind { get; set; }
+        public ImpactedResourceKind Kind { get; internal set; }
 
         /// <summary> The type of the impacted resource (for example, Microsoft.Network/virtualNetworks/subnets or PodDisruptionBudget). </summary>
         [WirePath("resourceType")]

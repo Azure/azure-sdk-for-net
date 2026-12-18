@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> The type of the security offering. </summary>
-        internal OfferingType OfferingType { get; set; }
+        public OfferingType OfferingType { get; internal set; }
 
         /// <summary> The offering description. </summary>
         public string Description { get; }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceLinker;
 namespace Azure.ResourceManager.ServiceLinker.Models
 {
     /// <summary> The secret type. </summary>
-    internal readonly partial struct LinkerSecretType : IEquatable<LinkerSecretType>
+    public readonly partial struct LinkerSecretType : IEquatable<LinkerSecretType>
     {
         private readonly string _value;
         private const string RawValueValue = "rawValue";

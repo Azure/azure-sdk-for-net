@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.OperationalInsights.Models
                 }
                 writer.WriteEndObject();
             }
-            if (Optional.IsDefined(ETag))
+            if (options.Format != "W" && Optional.IsDefined(ETag))
             {
                 writer.WritePropertyName("etag"u8);
                 writer.WriteStringValue(ETag.Value.ToString());
@@ -248,7 +248,6 @@ namespace Azure.ResourceManager.OperationalInsights.Models
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        eTag = null;
                         continue;
                     }
                     eTag = new ETag(prop.Value.GetString());

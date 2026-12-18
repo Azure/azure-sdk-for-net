@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of source selector for a URL filtering policy. </summary>
-    internal readonly partial struct UrlFilteringSourceType : IEquatable<UrlFilteringSourceType>
+    public readonly partial struct UrlFilteringSourceType : IEquatable<UrlFilteringSourceType>
     {
         private readonly string _value;
         /// <summary> Select sources by workload ID patterns. </summary>

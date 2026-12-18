@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
         }
 
         /// <summary> The type of update that triggers the notification. </summary>
-        internal IssueNotificationUpdateType UpdateType { get; set; }
+        public IssueNotificationUpdateType UpdateType { get; internal set; }
     }
 }

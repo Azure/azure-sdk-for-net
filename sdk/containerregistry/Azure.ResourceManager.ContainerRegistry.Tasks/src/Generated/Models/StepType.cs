@@ -12,7 +12,7 @@ using Azure.ResourceManager.ContainerRegistry.Tasks;
 namespace Azure.ResourceManager.ContainerRegistry.Tasks.Models
 {
     /// <summary> The type of the step. </summary>
-    internal readonly partial struct StepType : IEquatable<StepType>
+    public readonly partial struct StepType : IEquatable<StepType>
     {
         private readonly string _value;
         private const string DockerValue = "Docker";

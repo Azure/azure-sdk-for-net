@@ -1580,7 +1580,6 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <param name="plannedFailoverCustomProperties"> Planned failover model custom properties. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="plannedFailoverCustomProperties"/> is null. </exception>
         /// <returns> A new <see cref="Models.PlannedFailover"/> instance for mocking. </returns>
         public static PlannedFailover PlannedFailover(PlannedFailoverCustomProperties plannedFailoverCustomProperties = default)
         {

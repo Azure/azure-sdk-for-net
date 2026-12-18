@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Target destination. </summary>
-        internal DatasetDestinationTarget? Target { get; set; }
+        public DatasetDestinationTarget? Target { get; internal set; }
     }
 }

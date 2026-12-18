@@ -950,10 +950,13 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <summary> The details of the error. </summary>
         /// <param name="code"> Error code. </param>
         /// <param name="message"> Error message indicating why the operation failed. </param>
+        /// <param name="details"> The additional details of the error. </param>
         /// <returns> A new <see cref="Models.ErrorDetailsWithNestedDetails"/> instance for mocking. </returns>
-        public static ErrorDetailsWithNestedDetails ErrorDetailsWithNestedDetails(string code = default, string message = default)
+        public static ErrorDetailsWithNestedDetails ErrorDetailsWithNestedDetails(string code = default, string message = default, IEnumerable<ErrorDetailsWithNestedDetails> details = default)
         {
-            return new ErrorDetailsWithNestedDetails(code, message, default);
+            details ??= new ChangeTrackingList<ErrorDetailsWithNestedDetails>();
+
+            return new ErrorDetailsWithNestedDetails(code, message, default, (details ?? new ChangeTrackingList<ErrorDetailsWithNestedDetails>()).ToList());
         }
 
         /// <summary> The check availability request body. </summary>
@@ -1914,6 +1917,16 @@ namespace Azure.ResourceManager.CostManagement.Models
                 default);
         }
 
+        /// <summary> The details of the error. </summary>
+        /// <param name="code"> Error code. </param>
+        /// <param name="message"> Error message indicating why the operation failed. </param>
+        /// <returns> A new <see cref="Models.ErrorDetailsWithNestedDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ErrorDetailsWithNestedDetails ErrorDetailsWithNestedDetails(string code, string message)
+        {
+            return new ErrorDetailsWithNestedDetails(code, message, default, default);
+        }
+
         /// <summary> benefit plan recommendation details. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -2010,8 +2023,8 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="status"> The last known status of the export run. </param>
         /// <param name="submittedBy"> The identifier for the entity that triggered the export. For on-demand runs it is the user email. For scheduled runs it is 'System'. </param>
         /// <param name="submittedOn"> The time when export was queued to be run. </param>
-        /// <param name="processingStartOn"></param>
-        /// <param name="processingEndOn"></param>
+        /// <param name="processingStartOn"> The time when export was picked up to be run. </param>
+        /// <param name="processingEndOn"> The time when the export run finished. </param>
         /// <param name="fileName"> The name of the exported file. </param>
         /// <param name="runSettings"> The export settings that were in effect for this run. </param>
         /// <param name="error"> The details of any error. </param>
@@ -2025,13 +2038,13 @@ namespace Azure.ResourceManager.CostManagement.Models
                 name,
                 resourceType,
                 systemData,
-                executionType is null && status is null && submittedBy is null && submittedOn is null && fileName is null && runSettings is null && error is null ? default : new ExportRunProperties(
+                executionType is null && status is null && submittedBy is null && submittedOn is null && processingStartOn is null && processingEndOn is null && fileName is null && runSettings is null && error is null ? default : new ExportRunProperties(
                     executionType,
                     status,
                     submittedBy,
                     submittedOn,
-                    default,
-                    default,
+                    processingStartOn,
+                    processingEndOn,
                     default,
                     default,
                     fileName,

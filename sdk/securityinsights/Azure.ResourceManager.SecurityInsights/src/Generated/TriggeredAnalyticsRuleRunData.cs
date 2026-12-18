@@ -24,9 +24,8 @@ namespace Azure.ResourceManager.SecurityInsights
         /// <param name="executeOn"> Gets or sets the ExecuteOn. </param>
         /// <param name="ruleId"> Gets or sets the RuleId. </param>
         /// <param name="triggeredAnalyticsRuleRunId"> Gets or sets the TriggeredAnalyticsRuleRunId. </param>
-        /// <param name="provisioningState"> The triggered analytics rule run provisioning state. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ruleId"/> or <paramref name="triggeredAnalyticsRuleRunId"/> is null. </exception>
-        public TriggeredAnalyticsRuleRunData(DateTimeOffset executeOn, string ruleId, string triggeredAnalyticsRuleRunId, TriggeredAnalyticsRuleRunProvisioningState provisioningState)
+        public TriggeredAnalyticsRuleRunData(DateTimeOffset executeOn, string ruleId, string triggeredAnalyticsRuleRunId)
         {
             Argument.AssertNotNull(ruleId, nameof(ruleId));
             Argument.AssertNotNull(triggeredAnalyticsRuleRunId, nameof(triggeredAnalyticsRuleRunId));

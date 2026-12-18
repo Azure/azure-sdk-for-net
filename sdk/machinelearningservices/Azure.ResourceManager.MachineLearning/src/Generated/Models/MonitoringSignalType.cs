@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary></summary>
-    internal readonly partial struct MonitoringSignalType : IEquatable<MonitoringSignalType>
+    public readonly partial struct MonitoringSignalType : IEquatable<MonitoringSignalType>
     {
         private readonly string _value;
         /// <summary> Tracks model input data distribution change, comparing against training data or past production data. </summary>

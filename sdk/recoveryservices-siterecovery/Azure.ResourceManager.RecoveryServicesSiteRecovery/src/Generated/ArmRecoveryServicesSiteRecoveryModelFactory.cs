@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
             innerHealthErrors ??= new ChangeTrackingList<SiteRecoveryInnerHealthError>();
 
             return new SiteRecoveryHealthError(
-                default,
+                (innerHealthErrors ?? new ChangeTrackingList<SiteRecoveryInnerHealthError>()).ToList(),
                 errorSource,
                 errorType,
                 errorLevel,
@@ -9470,7 +9470,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         /// <param name="dataPendingInStagingStorageAccountInMB"> The data pending for replication in MB at staging account. </param>
         /// <param name="dataPendingAtSourceAgentInMB"> The data pending at source virtual machine in MB. </param>
         /// <param name="diskState"> The disk state. </param>
-        /// <param name="allowedDiskLevelOperation"></param>
+        /// <param name="allowedDiskLevelOperation"> The disk level operations list. </param>
         /// <param name="isDiskEncrypted"> A value indicating whether vm has encrypted os disk or not. </param>
         /// <param name="secretIdentifier"> The secret URL / identifier (BEK). </param>
         /// <param name="dekKeyVaultArmId"> The KeyVault resource id for secret (BEK). </param>
@@ -9503,7 +9503,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
                 dataPendingInStagingStorageAccountInMB,
                 dataPendingAtSourceAgentInMB,
                 diskState,
-                default,
+                (allowedDiskLevelOperation ?? new ChangeTrackingList<string>()).ToList(),
                 isDiskEncrypted,
                 secretIdentifier,
                 dekKeyVaultArmId,

@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Storage.Models
 
         /// <summary> Type of the authentication properties. Controls the type of the authProperties object. </summary>
         [WirePath("type")]
-        internal StorageConnectorAuthType Type { get; set; }
+        public StorageConnectorAuthType Type { get; internal set; }
     }
 }

@@ -3809,7 +3809,7 @@ namespace Azure.ResourceManager.Storage.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                provisioningState is null && primaryEndpoints is null && primaryLocation is null && statusOfPrimary is null && lastGeoFailoverOn is null && secondaryLocation is null && statusOfSecondary is null && createdOn is null && customDomain is null && sasPolicy is null && keyExpirationPeriodInDays is null && keyCreationTime is null && secondaryEndpoints is null && encryption is null && accessTier is null && azureFilesIdentityBasedAuthentication is null && enableHttpsTrafficOnly is null && networkRuleSet is null && isSftpEnabled is null && isLocalUserEnabled is null && isExtendedGroupEnabled is null && isHnsEnabled is null && geoReplicationStats is null && isFailoverInProgress is null && largeFileSharesState is null && privateEndpointConnections is null && routingPreference is null && isIPv6EndpointToBePublished is null && blobRestoreStatus is null && allowBlobPublicAccess is null && minimumTlsVersion is null && allowSharedKeyAccess is null && isNfsV3Enabled is null && allowCrossTenantReplication is null && isDefaultToOAuthAuthentication is null && publicNetworkAccess is null && immutableStorageWithVersioning is null && allowedCopyScope is null && storageAccountSkuConversionStatus is null && dnsEndpointType is null && isSkuConversionBlocked is null && isAccountMigrationInProgress is null && isBlobEnabled is null && isBlobEnabled is null ? default : new StorageAccountProperties(
+                provisioningState is null && primaryEndpoints is null && primaryLocation is null && statusOfPrimary is null && lastGeoFailoverOn is null && secondaryLocation is null && statusOfSecondary is null && createdOn is null && customDomain is null && sasPolicy is null && keyExpirationPeriodInDays is null && keyCreationTime is null && secondaryEndpoints is null && encryption is null && accessTier is null && azureFilesIdentityBasedAuthentication is null && enableHttpsTrafficOnly is null && networkRuleSet is null && isSftpEnabled is null && isLocalUserEnabled is null && isExtendedGroupEnabled is null && isHnsEnabled is null && geoReplicationStats is null && isFailoverInProgress is null && largeFileSharesState is null && privateEndpointConnections is null && routingPreference is null && isIPv6EndpointToBePublished is null && blobRestoreStatus is null && allowBlobPublicAccess is null && minimumTlsVersion is null && allowSharedKeyAccess is null && isNfsV3Enabled is null && allowCrossTenantReplication is null && isDefaultToOAuthAuthentication is null && publicNetworkAccess is null && immutableStorageWithVersioning is null && allowedCopyScope is null && storageAccountSkuConversionStatus is null && dnsEndpointType is null && isSkuConversionBlocked is null && isAccountMigrationInProgress is null && isBlobEnabled is null ? default : new StorageAccountProperties(
                     provisioningState,
                     primaryEndpoints,
                     primaryLocation,
@@ -3854,7 +3854,7 @@ namespace Azure.ResourceManager.Storage.Models
                     isSkuConversionBlocked,
                     isAccountMigrationInProgress,
                     isBlobEnabled is null ? default : new GeoPriorityReplicationStatus(isBlobEnabled, default),
-                    isBlobEnabled is null ? default : new StorageAccountSharedKeyAccessProperties(isBlobEnabled is null ? default : new ServiceSharedKeyAccessProperties(isBlobEnabled, default), default, default, default, default),
+                    default,
                     default,
                     default,
                     default),
@@ -3906,7 +3906,7 @@ namespace Azure.ResourceManager.Storage.Models
                 sku,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 identity,
-                customDomain is null && encryption is null && sasPolicy is null && keyExpirationPeriodInDays is null && accessTier is null && azureFilesIdentityBasedAuthentication is null && enableHttpsTrafficOnly is null && isSftpEnabled is null && isLocalUserEnabled is null && isExtendedGroupEnabled is null && networkRuleSet is null && largeFileSharesState is null && routingPreference is null && isIPv6EndpointToBePublished is null && allowBlobPublicAccess is null && minimumTlsVersion is null && allowSharedKeyAccess is null && allowCrossTenantReplication is null && isDefaultToOAuthAuthentication is null && publicNetworkAccess is null && immutableStorageWithVersioning is null && allowedCopyScope is null && dnsEndpointType is null && isBlobEnabled is null && isBlobEnabled is null ? default : new StorageAccountPropertiesUpdateParameters(
+                customDomain is null && encryption is null && sasPolicy is null && keyExpirationPeriodInDays is null && accessTier is null && azureFilesIdentityBasedAuthentication is null && enableHttpsTrafficOnly is null && isSftpEnabled is null && isLocalUserEnabled is null && isExtendedGroupEnabled is null && networkRuleSet is null && largeFileSharesState is null && routingPreference is null && isIPv6EndpointToBePublished is null && allowBlobPublicAccess is null && minimumTlsVersion is null && allowSharedKeyAccess is null && allowCrossTenantReplication is null && isDefaultToOAuthAuthentication is null && publicNetworkAccess is null && immutableStorageWithVersioning is null && allowedCopyScope is null && dnsEndpointType is null && isBlobEnabled is null ? default : new StorageAccountPropertiesUpdateParameters(
                     customDomain,
                     encryption,
                     sasPolicy,
@@ -3932,7 +3932,7 @@ namespace Azure.ResourceManager.Storage.Models
                     allowedCopyScope,
                     dnsEndpointType,
                     isBlobEnabled is null ? default : new GeoPriorityReplicationStatus(isBlobEnabled, default),
-                    isBlobEnabled is null ? default : new StorageAccountSharedKeyAccessProperties(isBlobEnabled is null ? default : new ServiceSharedKeyAccessProperties(isBlobEnabled, default), default, default, default, default),
+                    default,
                     default,
                     default,
                     default),
@@ -4078,7 +4078,7 @@ namespace Azure.ResourceManager.Storage.Models
                 zonePlacementPolicy is null ? default : new Placement(zonePlacementPolicy, default),
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 identity,
-                allowedCopyScope is null && publicNetworkAccess is null && sasPolicy is null && keyExpirationPeriodInDays is null && customDomain is null && encryption is null && networkRuleSet is null && accessTier is null && azureFilesIdentityBasedAuthentication is null && enableHttpsTrafficOnly is null && isSftpEnabled is null && isLocalUserEnabled is null && isExtendedGroupEnabled is null && isHnsEnabled is null && largeFileSharesState is null && routingPreference is null && isIPv6EndpointToBePublished is null && allowBlobPublicAccess is null && minimumTlsVersion is null && allowSharedKeyAccess is null && isNfsV3Enabled is null && allowCrossTenantReplication is null && isDefaultToOAuthAuthentication is null && immutableStorageWithVersioning is null && dnsEndpointType is null && isBlobEnabled is null && isBlobEnabled is null ? default : new StorageAccountPropertiesCreateParameters(
+                allowedCopyScope is null && publicNetworkAccess is null && sasPolicy is null && keyExpirationPeriodInDays is null && customDomain is null && encryption is null && networkRuleSet is null && accessTier is null && azureFilesIdentityBasedAuthentication is null && enableHttpsTrafficOnly is null && isSftpEnabled is null && isLocalUserEnabled is null && isExtendedGroupEnabled is null && isHnsEnabled is null && largeFileSharesState is null && routingPreference is null && isIPv6EndpointToBePublished is null && allowBlobPublicAccess is null && minimumTlsVersion is null && allowSharedKeyAccess is null && isNfsV3Enabled is null && allowCrossTenantReplication is null && isDefaultToOAuthAuthentication is null && immutableStorageWithVersioning is null && dnsEndpointType is null && isBlobEnabled is null ? default : new StorageAccountPropertiesCreateParameters(
                     allowedCopyScope,
                     publicNetworkAccess,
                     sasPolicy,
@@ -4106,7 +4106,7 @@ namespace Azure.ResourceManager.Storage.Models
                     immutableStorageWithVersioning,
                     dnsEndpointType,
                     isBlobEnabled is null ? default : new GeoPriorityReplicationStatus(isBlobEnabled, default),
-                    isBlobEnabled is null ? default : new StorageAccountSharedKeyAccessProperties(isBlobEnabled is null ? default : new ServiceSharedKeyAccessProperties(isBlobEnabled, default), default, default, default, default),
+                    default,
                     default,
                     default,
                     default),
@@ -4180,7 +4180,7 @@ namespace Azure.ResourceManager.Storage.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                storageAccountProvisioningState is null && primaryEndpoints is null && primaryLocation is null && statusOfPrimary is null && lastGeoFailoverOn is null && secondaryLocation is null && statusOfSecondary is null && createdOn is null && customDomain is null && sasPolicy is null && keyExpirationPeriodInDays is null && keyCreationTime is null && secondaryEndpoints is null && encryption is null && accessTier is null && azureFilesIdentityBasedAuthentication is null && enableHttpsTrafficOnly is null && networkRuleSet is null && isSftpEnabled is null && isLocalUserEnabled is null && isExtendedGroupEnabled is null && isHnsEnabled is null && geoReplicationStats is null && isFailoverInProgress is null && largeFileSharesState is null && privateEndpointConnections is null && routingPreference is null && isIPv6EndpointToBePublished is null && blobRestoreStatus is null && allowBlobPublicAccess is null && minimumTlsVersion is null && allowSharedKeyAccess is null && isNfsV3Enabled is null && allowCrossTenantReplication is null && isDefaultToOAuthAuthentication is null && publicNetworkAccess is null && immutableStorageWithVersioning is null && allowedCopyScope is null && storageAccountSkuConversionStatus is null && dnsEndpointType is null && isSkuConversionBlocked is null && isAccountMigrationInProgress is null && isBlobEnabled is null && isBlobEnabled is null ? default : new StorageAccountProperties(
+                storageAccountProvisioningState is null && primaryEndpoints is null && primaryLocation is null && statusOfPrimary is null && lastGeoFailoverOn is null && secondaryLocation is null && statusOfSecondary is null && createdOn is null && customDomain is null && sasPolicy is null && keyExpirationPeriodInDays is null && keyCreationTime is null && secondaryEndpoints is null && encryption is null && accessTier is null && azureFilesIdentityBasedAuthentication is null && enableHttpsTrafficOnly is null && networkRuleSet is null && isSftpEnabled is null && isLocalUserEnabled is null && isExtendedGroupEnabled is null && isHnsEnabled is null && geoReplicationStats is null && isFailoverInProgress is null && largeFileSharesState is null && privateEndpointConnections is null && routingPreference is null && isIPv6EndpointToBePublished is null && blobRestoreStatus is null && allowBlobPublicAccess is null && minimumTlsVersion is null && allowSharedKeyAccess is null && isNfsV3Enabled is null && allowCrossTenantReplication is null && isDefaultToOAuthAuthentication is null && publicNetworkAccess is null && immutableStorageWithVersioning is null && allowedCopyScope is null && storageAccountSkuConversionStatus is null && dnsEndpointType is null && isSkuConversionBlocked is null && isAccountMigrationInProgress is null && isBlobEnabled is null ? default : new StorageAccountProperties(
                     storageAccountProvisioningState,
                     primaryEndpoints,
                     primaryLocation,
@@ -4225,7 +4225,7 @@ namespace Azure.ResourceManager.Storage.Models
                     isSkuConversionBlocked,
                     isAccountMigrationInProgress,
                     isBlobEnabled is null ? default : new GeoPriorityReplicationStatus(isBlobEnabled, default),
-                    isBlobEnabled is null ? default : new StorageAccountSharedKeyAccessProperties(isBlobEnabled is null ? default : new ServiceSharedKeyAccessProperties(isBlobEnabled, default), default, default, default, default),
+                    default,
                     default,
                     default,
                     default),
@@ -4672,16 +4672,7 @@ namespace Azure.ResourceManager.Storage.Models
                 dfsUri,
                 microsoftEndpoints,
                 internetEndpoints,
-                microsoftEndpoints is null && internetEndpoints is null ? default : new StorageAccountIPv6Endpoints(
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    microsoftEndpoints,
-                    internetEndpoints,
-                    default),
+                default,
                 default);
         }
 
@@ -4700,7 +4691,7 @@ namespace Azure.ResourceManager.Storage.Models
         /// <param name="deletedOn"> The deleted time if the share was deleted. </param>
         /// <param name="remainingRetentionDays"> Remaining retention days for share that was soft deleted. </param>
         /// <param name="accessTier"> Access tier for specific share. GpV2 account can choose between TransactionOptimized (default), Hot, and Cool. FileStorage account can choose Premium. </param>
-        /// <param name="accessTierChangeOn"></param>
+        /// <param name="accessTierChangeOn"> Indicates the last modification time for share access tier. </param>
         /// <param name="accessTierStatus"> Indicates if there is a pending transition for access tier. </param>
         /// <param name="shareUsageBytes"> The approximate size of the data stored on the share. Note that this value may not include all recently created or recently resized files. </param>
         /// <param name="leaseStatus"> The lease status of the share. </param>
@@ -4718,7 +4709,7 @@ namespace Azure.ResourceManager.Storage.Models
                 name,
                 resourceType,
                 systemData,
-                lastModifiedOn is null && metadata is null && shareQuota is null && enabledProtocol is null && rootSquash is null && version is null && isDeleted is null && deletedOn is null && remainingRetentionDays is null && accessTier is null && accessTierStatus is null && shareUsageBytes is null && leaseStatus is null && leaseState is null && leaseDuration is null && signedIdentifiers is null && snapshotOn is null ? default : new FileShareProperties(
+                lastModifiedOn is null && metadata is null && shareQuota is null && enabledProtocol is null && rootSquash is null && version is null && isDeleted is null && deletedOn is null && remainingRetentionDays is null && accessTier is null && accessTierChangeOn is null && accessTierStatus is null && shareUsageBytes is null && leaseStatus is null && leaseState is null && leaseDuration is null && signedIdentifiers is null && snapshotOn is null ? default : new FileShareProperties(
                     lastModifiedOn,
                     metadata ?? new ChangeTrackingDictionary<string, string>(),
                     shareQuota,
@@ -4736,7 +4727,7 @@ namespace Azure.ResourceManager.Storage.Models
                     deletedOn,
                     remainingRetentionDays,
                     accessTier,
-                    default,
+                    accessTierChangeOn,
                     accessTierStatus,
                     shareUsageBytes,
                     leaseStatus,

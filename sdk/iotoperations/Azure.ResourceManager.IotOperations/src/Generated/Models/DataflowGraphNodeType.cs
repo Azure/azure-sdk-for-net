@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> DataflowGraph node types. </summary>
-    internal readonly partial struct DataflowGraphNodeType : IEquatable<DataflowGraphNodeType>
+    public readonly partial struct DataflowGraphNodeType : IEquatable<DataflowGraphNodeType>
     {
         private readonly string _value;
         /// <summary> Dataflow source node. </summary>

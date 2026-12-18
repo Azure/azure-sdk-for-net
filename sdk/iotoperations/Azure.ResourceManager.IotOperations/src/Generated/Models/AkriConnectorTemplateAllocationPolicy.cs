@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> AkriConnectorTemplateAllocationPolicy properties. </summary>
-    internal readonly partial struct AkriConnectorTemplateAllocationPolicy : IEquatable<AkriConnectorTemplateAllocationPolicy>
+    public readonly partial struct AkriConnectorTemplateAllocationPolicy : IEquatable<AkriConnectorTemplateAllocationPolicy>
     {
         private readonly string _value;
         /// <summary> Bucketized allocation policy. </summary>

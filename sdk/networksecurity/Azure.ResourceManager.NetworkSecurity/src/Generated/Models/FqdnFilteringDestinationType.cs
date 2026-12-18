@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of destination selector for an FQDN filtering policy. </summary>
-    internal readonly partial struct FqdnFilteringDestinationType : IEquatable<FqdnFilteringDestinationType>
+    public readonly partial struct FqdnFilteringDestinationType : IEquatable<FqdnFilteringDestinationType>
     {
         private readonly string _value;
         /// <summary> Select destinations by fully qualified domain names. </summary>
