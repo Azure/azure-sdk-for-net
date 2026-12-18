@@ -522,16 +522,16 @@
 # ServiceOwners: @rhurey @xitzhang @yulin-li
 
 # PRLabel: %WebPubSub
-/sdk/webpubsub/    @JialinXin @vicancy
+/sdk/webpubsub/    @chenkennt @JialinXin @vicancy
 
 # PRLabel: %WebPubSub
 /sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/    @Y-Sindo @vicancy @JialinXin @chenkennt
 
 # PRLabel: %WebPubSub
-/sdk/webpubsub/Microsoft.Azure.WebJobs.Extensions.WebPubSub/    @JialinXin @vicancy @Y-Sindo
+/sdk/webpubsub/Microsoft.Azure.WebJobs.Extensions.WebPubSub/    @chenkennt @JialinXin @vicancy @Y-Sindo
 
 # ServiceLabel: %WebPubSub
-# ServiceOwners: @JialinXin @vicancy
+# ServiceOwners: @chenkennt @JialinXin @vicancy
 
 # ServiceLabel: %Analysis Services
 # ServiceOwners: @minghan
