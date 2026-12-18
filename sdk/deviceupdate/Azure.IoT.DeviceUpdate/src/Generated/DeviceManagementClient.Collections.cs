@@ -23,6 +23,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeviceClassesCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -32,9 +33,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="filter"> Restricts the set of device classes returned. You can filter on friendly name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeviceClassesCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeviceClassesCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -92,6 +95,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeviceClassesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -101,9 +105,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="filter"> Restricts the set of device classes returned. You can filter on friendly name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeviceClassesAsyncCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeviceClassesAsyncCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -178,6 +184,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetInstallableUpdatesForDeviceClassesCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _deviceClassId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -187,9 +194,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="deviceClassId"> Device class identifier. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetInstallableUpdatesForDeviceClassesCollectionResult(DeviceManagementClient client, string deviceClassId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetInstallableUpdatesForDeviceClassesCollectionResult(DeviceManagementClient client, string deviceClassId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _deviceClassId = deviceClassId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -247,6 +256,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetInstallableUpdatesForDeviceClassesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _deviceClassId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -256,9 +266,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="deviceClassId"> Device class identifier. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetInstallableUpdatesForDeviceClassesAsyncCollectionResult(DeviceManagementClient client, string deviceClassId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetInstallableUpdatesForDeviceClassesAsyncCollectionResult(DeviceManagementClient client, string deviceClassId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _deviceClassId = deviceClassId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -333,6 +345,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDevicesCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -346,9 +359,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevicesCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDevicesCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -406,6 +421,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDevicesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -419,9 +435,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevicesAsyncCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDevicesAsyncCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -496,6 +514,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetGroupsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _orderBy;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -509,9 +528,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetGroupsCollectionResult(DeviceManagementClient client, string orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetGroupsCollectionResult(DeviceManagementClient client, string orderBy, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _orderBy = orderBy;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -569,6 +590,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetGroupsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _orderBy;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -582,9 +604,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetGroupsAsyncCollectionResult(DeviceManagementClient client, string orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetGroupsAsyncCollectionResult(DeviceManagementClient client, string orderBy, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _orderBy = orderBy;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -659,6 +683,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetBestUpdatesForGroupsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -668,9 +693,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="groupId"> Group identifier. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBestUpdatesForGroupsCollectionResult(DeviceManagementClient client, string groupId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetBestUpdatesForGroupsCollectionResult(DeviceManagementClient client, string groupId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -728,6 +755,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetBestUpdatesForGroupsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -737,9 +765,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="groupId"> Group identifier. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBestUpdatesForGroupsAsyncCollectionResult(DeviceManagementClient client, string groupId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetBestUpdatesForGroupsAsyncCollectionResult(DeviceManagementClient client, string groupId, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -814,6 +844,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeploymentsForGroupsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly string _orderBy;
             private readonly RequestContext _context;
@@ -825,9 +856,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="orderBy"> Orders the set of deployments returned. You can order by start date. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsForGroupsCollectionResult(DeviceManagementClient client, string groupId, string orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentsForGroupsCollectionResult(DeviceManagementClient client, string groupId, string orderBy, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _orderBy = orderBy;
                 _context = context;
@@ -886,6 +919,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeploymentsForGroupsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly string _orderBy;
             private readonly RequestContext _context;
@@ -897,9 +931,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="orderBy"> Orders the set of deployments returned. You can order by start date. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsForGroupsAsyncCollectionResult(DeviceManagementClient client, string groupId, string orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentsForGroupsAsyncCollectionResult(DeviceManagementClient client, string groupId, string orderBy, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _orderBy = orderBy;
                 _context = context;
@@ -975,6 +1011,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeviceClassSubgroupsForGroupsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -990,9 +1027,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeviceClassSubgroupsForGroupsCollectionResult(DeviceManagementClient client, string groupId, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeviceClassSubgroupsForGroupsCollectionResult(DeviceManagementClient client, string groupId, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _filter = filter;
                 _context = context;
@@ -1051,6 +1090,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeviceClassSubgroupsForGroupsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly string _filter;
             private readonly RequestContext _context;
@@ -1066,9 +1106,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeviceClassSubgroupsForGroupsAsyncCollectionResult(DeviceManagementClient client, string groupId, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeviceClassSubgroupsForGroupsAsyncCollectionResult(DeviceManagementClient client, string groupId, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _filter = filter;
                 _context = context;
@@ -1144,6 +1186,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeploymentsForDeviceClassSubgroupsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly string _deviceClassId;
             private readonly string _orderBy;
@@ -1157,9 +1200,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="orderBy"> Orders the set of deployments returned. You can order by start date. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsForDeviceClassSubgroupsCollectionResult(DeviceManagementClient client, string groupId, string deviceClassId, string orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentsForDeviceClassSubgroupsCollectionResult(DeviceManagementClient client, string groupId, string deviceClassId, string orderBy, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _deviceClassId = deviceClassId;
                 _orderBy = orderBy;
@@ -1219,6 +1264,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeploymentsForDeviceClassSubgroupsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly string _deviceClassId;
             private readonly string _orderBy;
@@ -1232,9 +1278,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="orderBy"> Orders the set of deployments returned. You can order by start date. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeploymentsForDeviceClassSubgroupsAsyncCollectionResult(DeviceManagementClient client, string groupId, string deviceClassId, string orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeploymentsForDeviceClassSubgroupsAsyncCollectionResult(DeviceManagementClient client, string groupId, string deviceClassId, string orderBy, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _deviceClassId = deviceClassId;
                 _orderBy = orderBy;
@@ -1311,6 +1359,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeviceStatesForDeviceClassSubgroupDeploymentsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly string _deviceClassId;
             private readonly string _deploymentId;
@@ -1329,9 +1378,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeviceStatesForDeviceClassSubgroupDeploymentsCollectionResult(DeviceManagementClient client, string groupId, string deviceClassId, string deploymentId, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeviceStatesForDeviceClassSubgroupDeploymentsCollectionResult(DeviceManagementClient client, string groupId, string deviceClassId, string deploymentId, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _deviceClassId = deviceClassId;
                 _deploymentId = deploymentId;
@@ -1392,6 +1443,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetDeviceStatesForDeviceClassSubgroupDeploymentsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _groupId;
             private readonly string _deviceClassId;
             private readonly string _deploymentId;
@@ -1410,9 +1462,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeviceStatesForDeviceClassSubgroupDeploymentsAsyncCollectionResult(DeviceManagementClient client, string groupId, string deviceClassId, string deploymentId, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetDeviceStatesForDeviceClassSubgroupDeploymentsAsyncCollectionResult(DeviceManagementClient client, string groupId, string deviceClassId, string deploymentId, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _groupId = groupId;
                 _deviceClassId = deviceClassId;
                 _deploymentId = deploymentId;
@@ -1490,6 +1544,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetOperationStatusesCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _top;
             private readonly RequestContext _context;
@@ -1508,9 +1563,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesCollectionResult(DeviceManagementClient client, string filter, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationStatusesCollectionResult(DeviceManagementClient client, string filter, int? top, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _top = top;
                 _context = context;
@@ -1569,6 +1626,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetOperationStatusesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly int? _top;
             private readonly RequestContext _context;
@@ -1587,9 +1645,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationStatusesAsyncCollectionResult(DeviceManagementClient client, string filter, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationStatusesAsyncCollectionResult(DeviceManagementClient client, string filter, int? top, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _top = top;
                 _context = context;
@@ -1665,6 +1725,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetLogCollectionsCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1672,9 +1733,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="client"> The DeviceManagementClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLogCollectionsCollectionResult(DeviceManagementClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLogCollectionsCollectionResult(DeviceManagementClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1731,6 +1794,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetLogCollectionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1738,9 +1802,11 @@ namespace Azure.IoT.DeviceUpdate
             /// <param name="client"> The DeviceManagementClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLogCollectionsAsyncCollectionResult(DeviceManagementClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetLogCollectionsAsyncCollectionResult(DeviceManagementClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1814,6 +1880,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetHealthOfDevicesCollectionResult : Pageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1826,9 +1893,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthOfDevicesCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetHealthOfDevicesCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -1886,6 +1955,7 @@ namespace Azure.IoT.DeviceUpdate
         internal partial class GetHealthOfDevicesAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DeviceManagementClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly string _filter;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
@@ -1898,9 +1968,11 @@ namespace Azure.IoT.DeviceUpdate
             /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthOfDevicesAsyncCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetHealthOfDevicesAsyncCollectionResult(DeviceManagementClient client, string filter, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _filter = filter;
                 _context = context;
                 _diagnosticScope = diagnosticScope;

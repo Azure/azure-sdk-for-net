@@ -68,6 +68,18 @@ namespace Azure.AI.DocumentIntelligence
             return DeserializePagedDocumentIntelligenceOperationDetails(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PagedDocumentIntelligenceOperationDetails"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static PagedDocumentIntelligenceOperationDetails FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<PagedDocumentIntelligenceOperationDetails>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<PagedDocumentIntelligenceOperationDetails>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializePagedDocumentIntelligenceOperationDetails(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<PagedDocumentIntelligenceOperationDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -151,7 +163,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentIntelligenceOperationDetails> array = new List<DocumentIntelligenceOperationDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentIntelligenceOperationDetails.DeserializeDocumentIntelligenceOperationDetails(item, options));
+                        DocumentIntelligenceOperationDetails documentIntelligenceOperationDetails = options.ShouldReadThroughProxy<DocumentIntelligenceOperationDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentIntelligenceOperationDetails>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentIntelligenceOperationDetails.DeserializeDocumentIntelligenceOperationDetails(item, options);
+                        array.Add(documentIntelligenceOperationDetails);
                     }
                     value = array;
                     continue;

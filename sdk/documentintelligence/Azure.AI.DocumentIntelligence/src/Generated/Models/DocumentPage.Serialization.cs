@@ -259,7 +259,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentSpan> array = new List<DocumentSpan>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSpan.DeserializeDocumentSpan(item, options));
+                        DocumentSpan documentSpan = options.ShouldReadThroughProxy<DocumentSpan>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentSpan>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentSpan.DeserializeDocumentSpan(item, options);
+                        array.Add(documentSpan);
                     }
                     spans = array;
                     continue;
@@ -273,7 +274,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentWord> array = new List<DocumentWord>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentWord.DeserializeDocumentWord(item, options));
+                        DocumentWord documentWord = options.ShouldReadThroughProxy<DocumentWord>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentWord>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentWord.DeserializeDocumentWord(item, options);
+                        array.Add(documentWord);
                     }
                     words = array;
                     continue;
@@ -287,7 +289,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentSelectionMark> array = new List<DocumentSelectionMark>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSelectionMark.DeserializeDocumentSelectionMark(item, options));
+                        DocumentSelectionMark documentSelectionMark = options.ShouldReadThroughProxy<DocumentSelectionMark>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentSelectionMark>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentSelectionMark.DeserializeDocumentSelectionMark(item, options);
+                        array.Add(documentSelectionMark);
                     }
                     selectionMarks = array;
                     continue;
@@ -301,7 +304,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentLine> array = new List<DocumentLine>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentLine.DeserializeDocumentLine(item, options));
+                        DocumentLine documentLine = options.ShouldReadThroughProxy<DocumentLine>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentLine>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentLine.DeserializeDocumentLine(item, options);
+                        array.Add(documentLine);
                     }
                     lines = array;
                     continue;
@@ -315,7 +319,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentBarcode> array = new List<DocumentBarcode>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentBarcode.DeserializeDocumentBarcode(item, options));
+                        DocumentBarcode documentBarcode = options.ShouldReadThroughProxy<DocumentBarcode>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentBarcode>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentBarcode.DeserializeDocumentBarcode(item, options);
+                        array.Add(documentBarcode);
                     }
                     barcodes = array;
                     continue;
@@ -329,7 +334,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentFormula> array = new List<DocumentFormula>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentFormula.DeserializeDocumentFormula(item, options));
+                        DocumentFormula documentFormula = options.ShouldReadThroughProxy<DocumentFormula>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentFormula>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentFormula.DeserializeDocumentFormula(item, options);
+                        array.Add(documentFormula);
                     }
                     formulas = array;
                     continue;

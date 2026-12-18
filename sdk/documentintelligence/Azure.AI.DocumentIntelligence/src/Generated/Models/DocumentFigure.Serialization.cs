@@ -190,7 +190,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<BoundingRegion> array = new List<BoundingRegion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BoundingRegion.DeserializeBoundingRegion(item, options));
+                        BoundingRegion boundingRegion = options.ShouldReadThroughProxy<BoundingRegion>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BoundingRegion>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BoundingRegion.DeserializeBoundingRegion(item, options);
+                        array.Add(boundingRegion);
                     }
                     boundingRegions = array;
                     continue;
@@ -200,7 +201,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentSpan> array = new List<DocumentSpan>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSpan.DeserializeDocumentSpan(item, options));
+                        DocumentSpan documentSpan = options.ShouldReadThroughProxy<DocumentSpan>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentSpan>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentSpan.DeserializeDocumentSpan(item, options);
+                        array.Add(documentSpan);
                     }
                     spans = array;
                     continue;
@@ -232,7 +234,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    caption = DocumentCaption.DeserializeDocumentCaption(prop.Value, options);
+                    caption = options.ShouldReadThroughProxy<DocumentCaption>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentCaption>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentCaption.DeserializeDocumentCaption(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("footnotes"u8))
@@ -244,7 +246,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentFootnote> array = new List<DocumentFootnote>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentFootnote.DeserializeDocumentFootnote(item, options));
+                        DocumentFootnote documentFootnote = options.ShouldReadThroughProxy<DocumentFootnote>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentFootnote>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentFootnote.DeserializeDocumentFootnote(item, options);
+                        array.Add(documentFootnote);
                     }
                     footnotes = array;
                     continue;

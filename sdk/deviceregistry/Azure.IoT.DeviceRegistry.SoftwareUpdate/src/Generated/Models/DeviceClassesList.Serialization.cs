@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             return DeserializeDeviceClassesList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeviceClassesList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeviceClassesList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeviceClassesList>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<DeviceClassesList>(response.Content, options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeviceClassesList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeviceClassesList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     List<DeviceClass> array = new List<DeviceClass>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeviceClass.DeserializeDeviceClass(item, options));
+                        DeviceClass deviceClass = options.ShouldReadThroughProxy<DeviceClass>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<DeviceClass>(item.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : DeviceClass.DeserializeDeviceClass(item, options);
+                        array.Add(deviceClass);
                     }
                     value = array;
                     continue;

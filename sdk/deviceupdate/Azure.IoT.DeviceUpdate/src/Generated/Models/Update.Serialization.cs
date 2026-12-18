@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeUpdate(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Update"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static Update FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<Update>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<Update>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUpdate(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<Update>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -212,7 +224,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 if (prop.NameEquals("updateId"u8))
                 {
-                    updateId = UpdateId.DeserializeUpdateId(prop.Value, options);
+                    updateId = options.ShouldReadThroughProxy<UpdateId>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<UpdateId>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : UpdateId.DeserializeUpdateId(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -249,7 +261,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<Compatibility> array = new List<Compatibility>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeviceUpdate.Compatibility.DeserializeCompatibility(item, options));
+                        Compatibility compatibility0 = options.ShouldReadThroughProxy<Compatibility>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<Compatibility>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : DeviceUpdate.Compatibility.DeserializeCompatibility(item, options);
+                        array.Add(compatibility0);
                     }
                     compatibility = array;
                     continue;
@@ -260,7 +273,7 @@ namespace Azure.IoT.DeviceUpdate
                     {
                         continue;
                     }
-                    instructions = Instructions.DeserializeInstructions(prop.Value, options);
+                    instructions = options.ShouldReadThroughProxy<Instructions>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<Instructions>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : Instructions.DeserializeInstructions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("referencedBy"u8))
@@ -272,7 +285,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<UpdateId> array = new List<UpdateId>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UpdateId.DeserializeUpdateId(item, options));
+                        UpdateId updateId0 = options.ShouldReadThroughProxy<UpdateId>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<UpdateId>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : UpdateId.DeserializeUpdateId(item, options);
+                        array.Add(updateId0);
                     }
                     referencedBy = array;
                     continue;

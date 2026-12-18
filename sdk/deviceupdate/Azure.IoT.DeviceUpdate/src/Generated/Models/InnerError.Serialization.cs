@@ -168,7 +168,7 @@ namespace Azure.IoT.DeviceUpdate
                     {
                         continue;
                     }
-                    innerErrorProperty = DeserializeInnerError(prop.Value, options);
+                    innerErrorProperty = options.ShouldReadThroughProxy<InnerError>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<InnerError>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : DeserializeInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

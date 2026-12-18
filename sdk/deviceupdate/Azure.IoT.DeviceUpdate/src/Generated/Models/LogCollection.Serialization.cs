@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeLogCollection(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="LogCollection"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static LogCollection FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<LogCollection>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<LogCollection>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeLogCollection(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<LogCollection>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -179,7 +191,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<DeviceUpdateAgentId> array = new List<DeviceUpdateAgentId>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeviceUpdateAgentId.DeserializeDeviceUpdateAgentId(item, options));
+                        DeviceUpdateAgentId deviceUpdateAgentId = options.ShouldReadThroughProxy<DeviceUpdateAgentId>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<DeviceUpdateAgentId>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : DeviceUpdateAgentId.DeserializeDeviceUpdateAgentId(item, options);
+                        array.Add(deviceUpdateAgentId);
                     }
                     deviceList = array;
                     continue;

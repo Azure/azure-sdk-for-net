@@ -61,6 +61,18 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AnalyzeResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AnalyzeResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<AnalyzeResult>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeResult>(response.Content, options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeAnalyzeResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<AnalyzeResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -283,7 +295,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentPage> array = new List<DocumentPage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentPage.DeserializeDocumentPage(item, options));
+                        DocumentPage documentPage = options.ShouldReadThroughProxy<DocumentPage>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentPage>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentPage.DeserializeDocumentPage(item, options);
+                        array.Add(documentPage);
                     }
                     pages = array;
                     continue;
@@ -297,7 +310,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentParagraph> array = new List<DocumentParagraph>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentParagraph.DeserializeDocumentParagraph(item, options));
+                        DocumentParagraph documentParagraph = options.ShouldReadThroughProxy<DocumentParagraph>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentParagraph>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentParagraph.DeserializeDocumentParagraph(item, options);
+                        array.Add(documentParagraph);
                     }
                     paragraphs = array;
                     continue;
@@ -311,7 +325,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentTable> array = new List<DocumentTable>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentTable.DeserializeDocumentTable(item, options));
+                        DocumentTable documentTable = options.ShouldReadThroughProxy<DocumentTable>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentTable>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentTable.DeserializeDocumentTable(item, options);
+                        array.Add(documentTable);
                     }
                     tables = array;
                     continue;
@@ -325,7 +340,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentFigure> array = new List<DocumentFigure>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentFigure.DeserializeDocumentFigure(item, options));
+                        DocumentFigure documentFigure = options.ShouldReadThroughProxy<DocumentFigure>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentFigure>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentFigure.DeserializeDocumentFigure(item, options);
+                        array.Add(documentFigure);
                     }
                     figures = array;
                     continue;
@@ -339,7 +355,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentSection> array = new List<DocumentSection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSection.DeserializeDocumentSection(item, options));
+                        DocumentSection documentSection = options.ShouldReadThroughProxy<DocumentSection>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentSection>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentSection.DeserializeDocumentSection(item, options);
+                        array.Add(documentSection);
                     }
                     sections = array;
                     continue;
@@ -353,7 +370,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentKeyValuePair> array = new List<DocumentKeyValuePair>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentKeyValuePair.DeserializeDocumentKeyValuePair(item, options));
+                        DocumentKeyValuePair documentKeyValuePair = options.ShouldReadThroughProxy<DocumentKeyValuePair>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentKeyValuePair>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentKeyValuePair.DeserializeDocumentKeyValuePair(item, options);
+                        array.Add(documentKeyValuePair);
                     }
                     keyValuePairs = array;
                     continue;
@@ -367,7 +385,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentStyle> array = new List<DocumentStyle>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentStyle.DeserializeDocumentStyle(item, options));
+                        DocumentStyle documentStyle = options.ShouldReadThroughProxy<DocumentStyle>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentStyle>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentStyle.DeserializeDocumentStyle(item, options);
+                        array.Add(documentStyle);
                     }
                     styles = array;
                     continue;
@@ -381,7 +400,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentLanguage> array = new List<DocumentLanguage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentLanguage.DeserializeDocumentLanguage(item, options));
+                        DocumentLanguage documentLanguage = options.ShouldReadThroughProxy<DocumentLanguage>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentLanguage>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentLanguage.DeserializeDocumentLanguage(item, options);
+                        array.Add(documentLanguage);
                     }
                     languages = array;
                     continue;
@@ -395,7 +415,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<AnalyzedDocument> array = new List<AnalyzedDocument>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzedDocument.DeserializeAnalyzedDocument(item, options));
+                        AnalyzedDocument analyzedDocument = options.ShouldReadThroughProxy<AnalyzedDocument>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<AnalyzedDocument>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : AnalyzedDocument.DeserializeAnalyzedDocument(item, options);
+                        array.Add(analyzedDocument);
                     }
                     documents = array;
                     continue;
@@ -409,7 +430,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentIntelligenceWarning> array = new List<DocumentIntelligenceWarning>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentIntelligenceWarning.DeserializeDocumentIntelligenceWarning(item, options));
+                        DocumentIntelligenceWarning documentIntelligenceWarning = options.ShouldReadThroughProxy<DocumentIntelligenceWarning>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentIntelligenceWarning>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentIntelligenceWarning.DeserializeDocumentIntelligenceWarning(item, options);
+                        array.Add(documentIntelligenceWarning);
                     }
                     warnings = array;
                     continue;
@@ -440,10 +462,16 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Converts a response to a AnalyzeResult using the LRO result path. </summary>
         /// <param name="response"> The response from the service. </param>
-        internal static AnalyzeResult FromLroResponse(Response response)
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static AnalyzeResult FromLroResponse(Response response, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAnalyzeResult(document.RootElement.GetProperty("analyzeResult"), ModelSerializationExtensions.WireOptions);
+            JsonElement element = document.RootElement.GetProperty("analyzeResult");
+            if (options.ShouldReadThroughProxy<AnalyzeResult>(AzureAIDocumentIntelligenceContext.Default))
+            {
+                return ModelReaderWriter.Read<AnalyzeResult>(element.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default);
+            }
+            return DeserializeAnalyzeResult(element, options);
         }
     }
 }

@@ -174,7 +174,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<HealthCheck> array = new List<HealthCheck>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(HealthCheck.DeserializeHealthCheck(item, options));
+                        HealthCheck healthCheck = options.ShouldReadThroughProxy<HealthCheck>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<HealthCheck>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : HealthCheck.DeserializeHealthCheck(item, options);
+                        array.Add(healthCheck);
                     }
                     healthChecks = array;
                     continue;

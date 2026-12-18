@@ -23,6 +23,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetModelsCollectionResult : Pageable<BinaryData>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -30,9 +31,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelsCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetModelsCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -89,6 +92,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetModelsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -96,9 +100,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelsAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetModelsAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -172,6 +178,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetModelsCollectionResultOfT : Pageable<DocumentModelDetails>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -179,9 +186,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelsCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetModelsCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -200,7 +209,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedDocumentModelDetails result = (PagedDocumentModelDetails)response;
+                    PagedDocumentModelDetails result = PagedDocumentModelDetails.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DocumentModelDetails>.FromValues((IReadOnlyList<DocumentModelDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -233,6 +242,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetModelsAsyncCollectionResultOfT : AsyncPageable<DocumentModelDetails>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -240,9 +250,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetModelsAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetModelsAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -269,7 +281,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedDocumentModelDetails result = (PagedDocumentModelDetails)response;
+                    PagedDocumentModelDetails result = PagedDocumentModelDetails.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DocumentModelDetails>.FromValues((IReadOnlyList<DocumentModelDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -311,6 +323,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetOperationsCollectionResult : Pageable<BinaryData>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -318,9 +331,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationsCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -377,6 +392,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetOperationsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -384,9 +400,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationsAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -460,6 +478,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetOperationsCollectionResultOfT : Pageable<DocumentIntelligenceOperationDetails>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -467,9 +486,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationsCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -488,7 +509,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedDocumentIntelligenceOperationDetails result = (PagedDocumentIntelligenceOperationDetails)response;
+                    PagedDocumentIntelligenceOperationDetails result = PagedDocumentIntelligenceOperationDetails.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DocumentIntelligenceOperationDetails>.FromValues((IReadOnlyList<DocumentIntelligenceOperationDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -521,6 +542,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetOperationsAsyncCollectionResultOfT : AsyncPageable<DocumentIntelligenceOperationDetails>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -528,9 +550,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetOperationsAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetOperationsAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -557,7 +581,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedDocumentIntelligenceOperationDetails result = (PagedDocumentIntelligenceOperationDetails)response;
+                    PagedDocumentIntelligenceOperationDetails result = PagedDocumentIntelligenceOperationDetails.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DocumentIntelligenceOperationDetails>.FromValues((IReadOnlyList<DocumentIntelligenceOperationDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -599,6 +623,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetClassifiersCollectionResult : Pageable<BinaryData>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -606,9 +631,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassifiersCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetClassifiersCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -665,6 +692,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetClassifiersAsyncCollectionResult : AsyncPageable<BinaryData>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -672,9 +700,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassifiersAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetClassifiersAsyncCollectionResult(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -748,6 +778,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetClassifiersCollectionResultOfT : Pageable<DocumentClassifierDetails>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -755,9 +786,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassifiersCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetClassifiersCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -776,7 +809,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedDocumentClassifierDetails result = (PagedDocumentClassifierDetails)response;
+                    PagedDocumentClassifierDetails result = PagedDocumentClassifierDetails.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DocumentClassifierDetails>.FromValues((IReadOnlyList<DocumentClassifierDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -809,6 +842,7 @@ namespace Azure.AI.DocumentIntelligence
         internal partial class GetClassifiersAsyncCollectionResultOfT : AsyncPageable<DocumentClassifierDetails>
         {
             private readonly DocumentIntelligenceAdministrationClient _client;
+            private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -816,9 +850,11 @@ namespace Azure.AI.DocumentIntelligence
             /// <param name="client"> The DocumentIntelligenceAdministrationClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetClassifiersAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
+            public GetClassifiersAsyncCollectionResultOfT(DocumentIntelligenceAdministrationClient client, RequestContext context, string diagnosticScope, ModelReaderWriterOptions modelReaderWriterOptions = null) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
+                _modelReaderWriterOptions = modelReaderWriterOptions ?? ModelSerializationExtensions.WireOptions;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -845,7 +881,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedDocumentClassifierDetails result = (PagedDocumentClassifierDetails)response;
+                    PagedDocumentClassifierDetails result = PagedDocumentClassifierDetails.FromResponse(response, _modelReaderWriterOptions);
                     nextPage = result.NextLink;
                     yield return Page<DocumentClassifierDetails>.FromValues((IReadOnlyList<DocumentClassifierDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -174,7 +174,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<BoundingRegion> array = new List<BoundingRegion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BoundingRegion.DeserializeBoundingRegion(item, options));
+                        BoundingRegion boundingRegion = options.ShouldReadThroughProxy<BoundingRegion>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<BoundingRegion>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : BoundingRegion.DeserializeBoundingRegion(item, options);
+                        array.Add(boundingRegion);
                     }
                     boundingRegions = array;
                     continue;
@@ -184,7 +185,8 @@ namespace Azure.AI.DocumentIntelligence
                     List<DocumentSpan> array = new List<DocumentSpan>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DocumentSpan.DeserializeDocumentSpan(item, options));
+                        DocumentSpan documentSpan = options.ShouldReadThroughProxy<DocumentSpan>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentSpan>(item.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentSpan.DeserializeDocumentSpan(item, options);
+                        array.Add(documentSpan);
                     }
                     spans = array;
                     continue;
@@ -198,7 +200,8 @@ namespace Azure.AI.DocumentIntelligence
                     Dictionary<string, DocumentField> dictionary = new Dictionary<string, DocumentField>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DocumentField.DeserializeDocumentField(prop0.Value, options));
+                        DocumentField documentField = options.ShouldReadThroughProxy<DocumentField>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentField>(prop0.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentField.DeserializeDocumentField(prop0.Value, options);
+                        dictionary.Add(prop0.Name, documentField);
                     }
                     fieldsPrivate = dictionary;
                     continue;

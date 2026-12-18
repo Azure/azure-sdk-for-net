@@ -222,7 +222,8 @@ namespace Azure.AI.DocumentIntelligence
                     Dictionary<string, DocumentFieldSchema> dictionary = new Dictionary<string, DocumentFieldSchema>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DocumentFieldSchema.DeserializeDocumentFieldSchema(prop0.Value, options));
+                        DocumentFieldSchema documentFieldSchema = options.ShouldReadThroughProxy<DocumentFieldSchema>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentFieldSchema>(prop0.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentFieldSchema.DeserializeDocumentFieldSchema(prop0.Value, options);
+                        dictionary.Add(prop0.Name, documentFieldSchema);
                     }
                     fieldSchema = dictionary;
                     continue;

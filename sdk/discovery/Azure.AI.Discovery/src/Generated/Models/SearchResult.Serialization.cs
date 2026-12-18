@@ -136,7 +136,8 @@ namespace Azure.AI.Discovery
                     List<SearchResultItem> array = new List<SearchResultItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SearchResultItem.DeserializeSearchResultItem(item, options));
+                        SearchResultItem searchResultItem = options.ShouldReadThroughProxy<SearchResultItem>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<SearchResultItem>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : SearchResultItem.DeserializeSearchResultItem(item, options);
+                        array.Add(searchResultItem);
                     }
                     searchResults = array;
                     continue;

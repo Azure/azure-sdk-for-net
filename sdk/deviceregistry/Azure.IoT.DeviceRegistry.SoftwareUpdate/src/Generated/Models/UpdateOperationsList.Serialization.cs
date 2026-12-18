@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             return DeserializeUpdateOperationsList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UpdateOperationsList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UpdateOperationsList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UpdateOperationsList>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<UpdateOperationsList>(response.Content, options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUpdateOperationsList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UpdateOperationsList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     List<UpdateOperation> array = new List<UpdateOperation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UpdateOperation.DeserializeUpdateOperation(item, options));
+                        UpdateOperation updateOperation = options.ShouldReadThroughProxy<UpdateOperation>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<UpdateOperation>(item.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : UpdateOperation.DeserializeUpdateOperation(item, options);
+                        array.Add(updateOperation);
                     }
                     value = array;
                     continue;

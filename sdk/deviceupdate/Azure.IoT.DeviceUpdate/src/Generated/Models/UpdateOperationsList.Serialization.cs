@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeUpdateOperationsList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UpdateOperationsList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UpdateOperationsList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UpdateOperationsList>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<UpdateOperationsList>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUpdateOperationsList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UpdateOperationsList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<UpdateOperation> array = new List<UpdateOperation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UpdateOperation.DeserializeUpdateOperation(item, options));
+                        UpdateOperation updateOperation = options.ShouldReadThroughProxy<UpdateOperation>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<UpdateOperation>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : UpdateOperation.DeserializeUpdateOperation(item, options);
+                        array.Add(updateOperation);
                     }
                     value = array;
                     continue;

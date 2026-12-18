@@ -196,7 +196,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    error = DocumentIntelligenceError.DeserializeDocumentIntelligenceError(prop.Value, options);
+                    error = options.ShouldReadThroughProxy<DocumentIntelligenceError>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentIntelligenceError>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentIntelligenceError.DeserializeDocumentIntelligenceError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("result"u8))
@@ -205,7 +205,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    result = DocumentModelDetails.DeserializeDocumentModelDetails(prop.Value, options);
+                    result = options.ShouldReadThroughProxy<DocumentModelDetails>(AzureAIDocumentIntelligenceContext.Default) ? ModelReaderWriter.Read<DocumentModelDetails>(prop.Value.GetUtf8Bytes(), options, AzureAIDocumentIntelligenceContext.Default) : DocumentModelDetails.DeserializeDocumentModelDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

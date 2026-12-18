@@ -149,7 +149,7 @@ namespace Azure.IoT.DeviceUpdate
                     {
                         continue;
                     }
-                    contractModel = ContractModel.DeserializeContractModel(prop.Value, options);
+                    contractModel = options.ShouldReadThroughProxy<ContractModel>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<ContractModel>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : ContractModel.DeserializeContractModel(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("compatProperties"u8))

@@ -71,6 +71,13 @@ namespace Azure.AI.Discovery
             return RequestContent.Create(runContent, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<RunContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -225,7 +232,8 @@ namespace Azure.AI.Discovery
                     List<InlineFile> array = new List<InlineFile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InlineFile.DeserializeInlineFile(item, options));
+                        InlineFile inlineFile = options.ShouldReadThroughProxy<InlineFile>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<InlineFile>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : InlineFile.DeserializeInlineFile(item, options);
+                        array.Add(inlineFile);
                     }
                     inlineFiles = array;
                     continue;
@@ -239,7 +247,8 @@ namespace Azure.AI.Discovery
                     List<InputDataMount> array = new List<InputDataMount>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InputDataMount.DeserializeInputDataMount(item, options));
+                        InputDataMount inputDataMount = options.ShouldReadThroughProxy<InputDataMount>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<InputDataMount>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : InputDataMount.DeserializeInputDataMount(item, options);
+                        array.Add(inputDataMount);
                     }
                     inputData = array;
                     continue;
@@ -253,7 +262,8 @@ namespace Azure.AI.Discovery
                     List<OutputDataMount> array = new List<OutputDataMount>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OutputDataMount.DeserializeOutputDataMount(item, options));
+                        OutputDataMount outputDataMount = options.ShouldReadThroughProxy<OutputDataMount>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<OutputDataMount>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : OutputDataMount.DeserializeOutputDataMount(item, options);
+                        array.Add(outputDataMount);
                     }
                     outputData = array;
                     continue;
@@ -281,7 +291,7 @@ namespace Azure.AI.Discovery
                     {
                         continue;
                     }
-                    infraOverrides = InfrastructureOverrides.DeserializeInfrastructureOverrides(prop.Value, options);
+                    infraOverrides = options.ShouldReadThroughProxy<InfrastructureOverrides>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<InfrastructureOverrides>(prop.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : InfrastructureOverrides.DeserializeInfrastructureOverrides(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("environmentVariables"u8))
@@ -293,7 +303,8 @@ namespace Azure.AI.Discovery
                     List<RunRequestEnvironmentVariable> array = new List<RunRequestEnvironmentVariable>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RunRequestEnvironmentVariable.DeserializeRunRequestEnvironmentVariable(item, options));
+                        RunRequestEnvironmentVariable runRequestEnvironmentVariable = options.ShouldReadThroughProxy<RunRequestEnvironmentVariable>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<RunRequestEnvironmentVariable>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : RunRequestEnvironmentVariable.DeserializeRunRequestEnvironmentVariable(item, options);
+                        array.Add(runRequestEnvironmentVariable);
                     }
                     environmentVariables = array;
                     continue;

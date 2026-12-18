@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             return DeserializeUpdateFile(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="UpdateFile"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static UpdateFile FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<UpdateFile>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<UpdateFile>(response.Content, options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeUpdateFile(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<UpdateFile>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -227,7 +239,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     List<UpdateFileBase> array = new List<UpdateFileBase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeUpdateFileBase(item, options));
+                        UpdateFileBase updateFileBase = options.ShouldReadThroughProxy<UpdateFileBase>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<UpdateFileBase>(item.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : DeserializeUpdateFileBase(item, options);
+                        array.Add(updateFileBase);
                     }
                     relatedFiles = array;
                     continue;
@@ -238,7 +251,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
                     {
                         continue;
                     }
-                    downloadHandler = UpdateFileDownloadHandler.DeserializeUpdateFileDownloadHandler(prop.Value, options);
+                    downloadHandler = options.ShouldReadThroughProxy<UpdateFileDownloadHandler>(AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) ? ModelReaderWriter.Read<UpdateFileDownloadHandler>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceRegistry_SoftwareUpdateContext.Default) : UpdateFileDownloadHandler.DeserializeUpdateFileDownloadHandler(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("etag"u8))

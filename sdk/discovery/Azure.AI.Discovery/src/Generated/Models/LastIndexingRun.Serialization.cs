@@ -173,7 +173,7 @@ namespace Azure.AI.Discovery
                     {
                         continue;
                     }
-                    indexingMetrics = IndexingMetrics.DeserializeIndexingMetrics(prop.Value, options);
+                    indexingMetrics = options.ShouldReadThroughProxy<IndexingMetrics>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<IndexingMetrics>(prop.Value.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : IndexingMetrics.DeserializeIndexingMetrics(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

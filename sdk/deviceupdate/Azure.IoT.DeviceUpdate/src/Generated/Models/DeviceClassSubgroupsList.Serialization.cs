@@ -68,6 +68,18 @@ namespace Azure.IoT.DeviceUpdate
             return DeserializeDeviceClassSubgroupsList(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DeviceClassSubgroupsList"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static DeviceClassSubgroupsList FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<DeviceClassSubgroupsList>(AzureIoTDeviceUpdateContext.Default))
+            {
+                return ModelReaderWriter.Read<DeviceClassSubgroupsList>(response.Content, options, AzureIoTDeviceUpdateContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeDeviceClassSubgroupsList(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<DeviceClassSubgroupsList>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace Azure.IoT.DeviceUpdate
                     List<DeviceClassSubgroup> array = new List<DeviceClassSubgroup>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeviceClassSubgroup.DeserializeDeviceClassSubgroup(item, options));
+                        DeviceClassSubgroup deviceClassSubgroup = options.ShouldReadThroughProxy<DeviceClassSubgroup>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<DeviceClassSubgroup>(item.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : DeviceClassSubgroup.DeserializeDeviceClassSubgroup(item, options);
+                        array.Add(deviceClassSubgroup);
                     }
                     value = array;
                     continue;

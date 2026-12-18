@@ -140,7 +140,7 @@ namespace Azure.IoT.DeviceUpdate
             {
                 if (prop.NameEquals("updateId"u8))
                 {
-                    updateId = UpdateId.DeserializeUpdateId(prop.Value, options);
+                    updateId = options.ShouldReadThroughProxy<UpdateId>(AzureIoTDeviceUpdateContext.Default) ? ModelReaderWriter.Read<UpdateId>(prop.Value.GetUtf8Bytes(), options, AzureIoTDeviceUpdateContext.Default) : UpdateId.DeserializeUpdateId(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("description"u8))

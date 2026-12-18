@@ -151,7 +151,8 @@ namespace Azure.AI.Discovery
                     List<DiscoveryCitation> array = new List<DiscoveryCitation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryCitation.DeserializeDiscoveryCitation(item, options));
+                        DiscoveryCitation discoveryCitation = options.ShouldReadThroughProxy<DiscoveryCitation>(AzureAIDiscoveryContext.Default) ? ModelReaderWriter.Read<DiscoveryCitation>(item.GetUtf8Bytes(), options, AzureAIDiscoveryContext.Default) : DiscoveryCitation.DeserializeDiscoveryCitation(item, options);
+                        array.Add(discoveryCitation);
                     }
                     citations = array;
                     continue;
