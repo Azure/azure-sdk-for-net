@@ -24,17 +24,17 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Initializes a new instance of <see cref="PureStorageAvsVmVolumePatch"/>. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStorageAvsVmVolumePatch(AvsVmVolumeUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageAvsVmVolumePatch(PureStorageAvsVmVolumeUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal AvsVmVolumeUpdateProperties Properties { get; set; }
+        internal PureStorageAvsVmVolumeUpdateProperties Properties { get; set; }
 
         /// <summary> Volume's soft-deletion state. </summary>
-        public PureStorageSoftDeletionState AvsVmVolumeUpdateSoftDeletion
+        public PureStorageSoftDeletionState PureStorageAvsVmVolumeUpdateSoftDeletion
         {
             get
             {
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new AvsVmVolumeUpdateProperties();
+                    Properties = new PureStorageAvsVmVolumeUpdateProperties();
                 }
                 Properties.SoftDeletion = value;
             }

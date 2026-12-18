@@ -1,14 +1,13 @@
 # Release History
 
-## 1.2.0-beta.4 (Unreleased)
+## 1.2.0-beta.4 (2026-12-16)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Upgraded API version to `2026-06-15-preview`.
+- Added namespace auto-scale support via `EventGridNamespaceAutoScaleConfiguration`, `EventGridNamespaceAutoScalePatch`, and the `AutoScaleConfiguration` property on `EventGridNamespaceData` and `EventGridNamespacePatch`.
+- Added namespace IP address type support via `EventGridNamespaceIPAddressType` and the `IPAddressType` property on `EventGridNamespaceData` and `EventGridNamespacePatch`.
+- Added `TlsVersion.One3` for TLS 1.3 support.
 
 ## 1.2.0-beta.3 (2026-06-06)
 

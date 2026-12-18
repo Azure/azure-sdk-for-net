@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    LoadTestMappingResourceListResult result = LoadTestMappingResourceListResult.FromResponse(response);
+                    LoadTestMappingListResult result = LoadTestMappingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LoadTestMappingData>.FromValues((IReadOnlyList<LoadTestMappingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    LoadTestMappingResourceListResult result = LoadTestMappingResourceListResult.FromResponse(response);
+                    LoadTestMappingListResult result = LoadTestMappingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LoadTestMappingData>.FromValues((IReadOnlyList<LoadTestMappingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

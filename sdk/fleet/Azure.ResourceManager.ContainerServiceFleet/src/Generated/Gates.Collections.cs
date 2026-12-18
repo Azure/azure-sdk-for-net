@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    GateListResult result = GateListResult.FromResponse(response);
+                    ContainerServiceFleetGateListResult result = ContainerServiceFleetGateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetGateData>.FromValues((IReadOnlyList<ContainerServiceFleetGateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    GateListResult result = GateListResult.FromResponse(response);
+                    ContainerServiceFleetGateListResult result = ContainerServiceFleetGateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetGateData>.FromValues((IReadOnlyList<ContainerServiceFleetGateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -8,12 +8,8 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    // ElasticCapacityPoolUpdateProperties is generated from the instantiated
-    // Azure.ResourceManager.Foundations.ResourceUpdateModel used by the PATCH operation,
-    // not from an addressable service model in the NetApp TypeSpec files. Because there is
-    // no TypeSpec declaration to target with @@clientName, use CodeGenType to keep the
-    // shorter v1.15-compatible SDK name.
-    [CodeGenType("ElasticCapacityPoolUpdateProperties")]
+    // Keep the existing SDK name when the generated update wrapper gains the NetApp prefix.
+    [CodeGenType("NetAppElasticCapacityPoolUpdateProperties")]
     [CodeGenSuppress("NetAppElasticCapacityPoolPatchProperties", typeof(long?), typeof(ElasticEncryptionConfiguration), typeof(ResourceIdentifier))]
     public partial class NetAppElasticCapacityPoolPatchProperties
     {

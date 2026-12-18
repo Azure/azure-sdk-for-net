@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Confluent
                     {
                         yield break;
                     }
-                    MonitorTagRuleListResult result = MonitorTagRuleListResult.FromResponse(response);
+                    ConfluentMonitorTagRuleListResult result = ConfluentMonitorTagRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConfluentMonitorTagRuleData>.FromValues((IReadOnlyList<ConfluentMonitorTagRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Confluent
                     {
                         yield break;
                     }
-                    MonitorTagRuleListResult result = MonitorTagRuleListResult.FromResponse(response);
+                    ConfluentMonitorTagRuleListResult result = ConfluentMonitorTagRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConfluentMonitorTagRuleData>.FromValues((IReadOnlyList<ConfluentMonitorTagRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

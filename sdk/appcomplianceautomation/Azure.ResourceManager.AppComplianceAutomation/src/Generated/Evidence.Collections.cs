@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
                     {
                         yield break;
                     }
-                    EvidenceResourceListResult result = EvidenceResourceListResult.FromResponse(response);
+                    AppComplianceReportEvidenceListResult result = AppComplianceReportEvidenceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppComplianceReportEvidenceData>.FromValues((IReadOnlyList<AppComplianceReportEvidenceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
                     {
                         yield break;
                     }
-                    EvidenceResourceListResult result = EvidenceResourceListResult.FromResponse(response);
+                    AppComplianceReportEvidenceListResult result = AppComplianceReportEvidenceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppComplianceReportEvidenceData>.FromValues((IReadOnlyList<AppComplianceReportEvidenceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

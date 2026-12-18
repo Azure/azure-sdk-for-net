@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    DBNodeListResult result = DBNodeListResult.FromResponse(response);
+                    CloudVmClusterDBNodeListResult result = CloudVmClusterDBNodeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CloudVmClusterDBNodeData>.FromValues((IReadOnlyList<CloudVmClusterDBNodeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    DBNodeListResult result = DBNodeListResult.FromResponse(response);
+                    CloudVmClusterDBNodeListResult result = CloudVmClusterDBNodeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CloudVmClusterDBNodeData>.FromValues((IReadOnlyList<CloudVmClusterDBNodeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

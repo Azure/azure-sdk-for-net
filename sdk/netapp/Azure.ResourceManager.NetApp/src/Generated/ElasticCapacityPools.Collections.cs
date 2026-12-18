@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticCapacityPoolListResult result = ElasticCapacityPoolListResult.FromResponse(response);
+                    NetAppElasticCapacityPoolListResult result = NetAppElasticCapacityPoolListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticCapacityPoolData>.FromValues((IReadOnlyList<NetAppElasticCapacityPoolData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticCapacityPoolListResult result = ElasticCapacityPoolListResult.FromResponse(response);
+                    NetAppElasticCapacityPoolListResult result = NetAppElasticCapacityPoolListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticCapacityPoolData>.FromValues((IReadOnlyList<NetAppElasticCapacityPoolData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

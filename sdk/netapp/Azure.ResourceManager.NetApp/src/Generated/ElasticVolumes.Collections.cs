@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticVolumeListResult result = ElasticVolumeListResult.FromResponse(response);
+                    NetAppElasticVolumeListResult result = NetAppElasticVolumeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticVolumeData>.FromValues((IReadOnlyList<NetAppElasticVolumeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticVolumeListResult result = ElasticVolumeListResult.FromResponse(response);
+                    NetAppElasticVolumeListResult result = NetAppElasticVolumeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticVolumeData>.FromValues((IReadOnlyList<NetAppElasticVolumeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

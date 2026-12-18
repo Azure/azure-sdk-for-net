@@ -27,9 +27,7 @@ namespace Azure.AI.Projects
             }
         };
         private readonly string _apiVersion;
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
         private AgentInsightMonitors _cachedAgentInsightMonitors;
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
         private AIProjectConnectionsOperations _cachedAIProjectConnectionsOperations;
         private AIProjectDatasetsOperations _cachedAIProjectDatasetsOperations;
         private AIProjectIndexesOperations _cachedAIProjectIndexesOperations;

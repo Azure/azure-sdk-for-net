@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    NeuroShieldResourceListResult result = NeuroShieldResourceListResult.FromResponse(response);
+                    NeuroShieldListResult result = NeuroShieldListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NeuroShieldData>.FromValues((IReadOnlyList<NeuroShieldData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    NeuroShieldResourceListResult result = NeuroShieldResourceListResult.FromResponse(response);
+                    NeuroShieldListResult result = NeuroShieldListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NeuroShieldData>.FromValues((IReadOnlyList<NeuroShieldData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    NeuroShieldResourceListResult result = NeuroShieldResourceListResult.FromResponse(response);
+                    NeuroShieldListResult result = NeuroShieldListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NeuroShieldData>.FromValues((IReadOnlyList<NeuroShieldData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    NeuroShieldResourceListResult result = NeuroShieldResourceListResult.FromResponse(response);
+                    NeuroShieldListResult result = NeuroShieldListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NeuroShieldData>.FromValues((IReadOnlyList<NeuroShieldData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

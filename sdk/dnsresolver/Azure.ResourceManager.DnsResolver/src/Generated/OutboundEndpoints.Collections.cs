@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DnsResolver
                     {
                         yield break;
                     }
-                    OutboundEndpointListResult result = OutboundEndpointListResult.FromResponse(response);
+                    DnsResolverOutboundEndpointListResult result = DnsResolverOutboundEndpointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsResolverOutboundEndpointData>.FromValues((IReadOnlyList<DnsResolverOutboundEndpointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DnsResolver
                     {
                         yield break;
                     }
-                    OutboundEndpointListResult result = OutboundEndpointListResult.FromResponse(response);
+                    DnsResolverOutboundEndpointListResult result = DnsResolverOutboundEndpointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsResolverOutboundEndpointData>.FromValues((IReadOnlyList<DnsResolverOutboundEndpointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

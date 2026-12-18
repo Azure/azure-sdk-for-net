@@ -1381,17 +1381,6 @@ namespace Azure.ResourceManager.NetApp.Models
             return new ElasticEncryptionIdentity(principalId, userAssignedIdentity, federatedClientId, default);
         }
 
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="elasticAccountUpdateEncryption"> Encryption settings. </param>
-        /// <returns> A new <see cref="Models.NetAppElasticAccountPatch"/> instance for mocking. </returns>
-        public static NetAppElasticAccountPatch NetAppElasticAccountPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, ElasticEncryption elasticAccountUpdateEncryption = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new NetAppElasticAccountPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), elasticAccountUpdateEncryption is null ? default : new ElasticAccountUpdateProperties(elasticAccountUpdateEncryption, default), default);
-        }
-
         /// <summary> NetApp Elastic Capacity Pool resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>

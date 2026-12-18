@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    MetadataSchemaListResult result = MetadataSchemaListResult.FromResponse(response);
+                    ApiCenterMetadataSchemaListResult result = ApiCenterMetadataSchemaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterMetadataSchemaData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    MetadataSchemaListResult result = MetadataSchemaListResult.FromResponse(response);
+                    ApiCenterMetadataSchemaListResult result = ApiCenterMetadataSchemaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterMetadataSchemaData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    ApprovalResourceListResult result = ApprovalResourceListResult.FromResponse(response);
+                    VirtualEnclaveApprovalListResult result = VirtualEnclaveApprovalListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveApprovalData>.FromValues((IReadOnlyList<VirtualEnclaveApprovalData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Enclave
                     {
                         yield break;
                     }
-                    ApprovalResourceListResult result = ApprovalResourceListResult.FromResponse(response);
+                    VirtualEnclaveApprovalListResult result = VirtualEnclaveApprovalListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VirtualEnclaveApprovalData>.FromValues((IReadOnlyList<VirtualEnclaveApprovalData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

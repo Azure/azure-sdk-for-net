@@ -210,7 +210,7 @@ namespace Azure.AI.Projects
                 return null;
             }
             string id = default;
-            AgentInsightRunCreate inputs = default;
+            AgentInsightRunInputs inputs = default;
             AgentInsightRunResult result = default;
             ProjectsJobStatus status = default;
             FoundryOpenAIError error = default;

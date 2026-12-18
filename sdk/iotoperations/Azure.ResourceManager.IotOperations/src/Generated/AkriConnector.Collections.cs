@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    AkriConnectorResourceListResult result = AkriConnectorResourceListResult.FromResponse(response);
+                    IotOperationsAkriConnectorListResult result = IotOperationsAkriConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsAkriConnectorData>.FromValues((IReadOnlyList<IotOperationsAkriConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    AkriConnectorResourceListResult result = AkriConnectorResourceListResult.FromResponse(response);
+                    IotOperationsAkriConnectorListResult result = IotOperationsAkriConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsAkriConnectorData>.FromValues((IReadOnlyList<IotOperationsAkriConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
