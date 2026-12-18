@@ -27,6 +27,7 @@ Set-StrictMode -Version 3
 . (Join-Path $PSScriptRoot common.ps1)
 . (Join-Path $PSScriptRoot Helpers\ApiView-Helpers.ps1)
 . (Join-Path $PSScriptRoot Helpers\DevOps-WorkItem-Helpers.ps1)
+. (Join-Path $PSScriptRoot ../brand-keeper/Resolve-PackageWorkItemNames.ps1)
 
 # Function to validate change log
 function ValidateChangeLog($changeLogPath, $versionString, $validationStatus)
@@ -132,7 +133,7 @@ function IsVersionShipped($packageName, $packageVersion, $groupId = $null)
     return $false
 }
 
-function CreateUpdatePackageWorkItem($pkgInfo)
+function CreateUpdatePackageWorkItem($pkgInfo, $packageInfoFile)
 {
     # This function will create or update package work item in Azure DevOps
     $versionString = $pkgInfo.Version
@@ -145,6 +146,17 @@ function CreateUpdatePackageWorkItem($pkgInfo)
         $plannedDate = "unknown"
     }
 
+    # Names are only used for a brand-new package; otherwise Update-DevOpsReleaseWorkItem copies
+    # them from the package's latest work item.
+    $names = [PSCustomObject]@{ DisplayName = 'unknown'; ServiceName = 'unknown' }
+    if (!(FindLatestPackageWorkItem -lang $LanguageDisplayName -packageName $packageName -groupId $pkgInfo.Group -outputCommand $false))
+    {
+        $names = Resolve-PackageWorkItemNames -PackageInfo $pkgInfo `
+            -PackageInfoFile $packageInfoFile `
+            -Language $Language `
+            -RepoRoot $RepoRoot
+    }
+
     # Create or update package work item
     $result = Update-DevOpsReleaseWorkItem -language $LanguageDisplayName `
         -packageName $packageName `
@@ -154,8 +166,8 @@ function CreateUpdatePackageWorkItem($pkgInfo)
         -packageRepoPath $pkgInfo.serviceDirectory `
         -packageType $pkgInfo.SDKType `
         -packageNewLibrary $pkgInfo.IsNewSDK `
-        -serviceName "unknown" `
-        -packageDisplayName "unknown" `
+        -serviceName $names.ServiceName `
+        -packageDisplayName $names.DisplayName `
         -inRelease $IsReleaseBuild `
         -specProjectPath $pkgInfo.SpecProjectPath
 
@@ -166,7 +178,7 @@ function CreateUpdatePackageWorkItem($pkgInfo)
     return [bool]$result
 }
 
-function ProcessPackage($packageInfo)
+function ProcessPackage($packageInfo, $packageInfoFile)
 {
     # Read package property file and identify all packages to process
     # $packageInfo.Name is the package name published to package managers, e.g. @azure/azure-template
@@ -222,7 +234,7 @@ function ProcessPackage($packageInfo)
     $output | Out-File -FilePath $tokenFile -Encoding utf8
 
     # Create DevOps work item
-    $updatedWi = CreateUpdatePackageWorkItem $packageInfo
+    $updatedWi = CreateUpdatePackageWorkItem $packageInfo $packageInfoFile
 
     # Update validation status in package work item
     if ($updatedWi) {
@@ -296,5 +308,5 @@ Write-Host "Processed Package Info Files: $($ProcessedPackageInfoFiles -join ', 
 foreach ($packageInfoFile in $ProcessedPackageInfoFiles)
 {
     $packageInfo = Get-Content $packageInfoFile | ConvertFrom-Json
-    ProcessPackage -packageInfo $packageInfo
+    ProcessPackage -packageInfo $packageInfo -packageInfoFile $packageInfoFile
 }
