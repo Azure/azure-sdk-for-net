@@ -1,12 +1,3 @@
-namespace Azure.Extensions.AspNetCore.DataProtection.Keys
-{
-    public partial class AzureKeyVaultKeyProtectionOptions
-    {
-        public AzureKeyVaultKeyProtectionOptions() { }
-        public string KeyWrapAlgorithm { get { throw null; } set { } }
-        public bool UseAuthenticatedEncryption { get { throw null; } set { } }
-    }
-}
 namespace Microsoft.AspNetCore.DataProtection
 {
     public static partial class AzureDataProtectionKeyVaultKeyBuilderExtensions
