@@ -19,8 +19,8 @@ namespace Azure.AI.Extensions.OpenAI.Tests;
 /// subtypes via the normalization bridge, without the caller having to invoke
 /// <c>AsAgentResponseItem()</c>. Each test targets a distinct response funnel
 /// (non-streaming create, retrieval, list, streaming) plus the conversation-item type-builder path,
-/// so that regressions are attributed to the funnel they affect. Live runs require an existing
-/// Bing grounding connection supplied through the test environment.
+/// so that regressions are attributed to the funnel they affect. All tests reuse the Bing grounding
+/// connection provisioned by the default test-resources scripts.
 /// </summary>
 public class ResponseNormalizationLiveTests : ProjectsOpenAITestBase
 {
