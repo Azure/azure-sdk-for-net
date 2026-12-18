@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (SvmPeerData item in Value)
+            foreach (NetAppSvmPeerData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 return null;
             }
-            IList<SvmPeerData> value = default;
+            IList<NetAppSvmPeerData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<SvmPeerData> array = new List<SvmPeerData>();
+                    List<NetAppSvmPeerData> array = new List<NetAppSvmPeerData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SvmPeerData.DeserializeSvmPeerData(item, options));
+                        array.Add(NetAppSvmPeerData.DeserializeNetAppSvmPeerData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SvmPeerListResult(value ?? new ChangeTrackingList<SvmPeerData>(), nextLink, additionalBinaryDataProperties);
+            return new SvmPeerListResult(value ?? new ChangeTrackingList<NetAppSvmPeerData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

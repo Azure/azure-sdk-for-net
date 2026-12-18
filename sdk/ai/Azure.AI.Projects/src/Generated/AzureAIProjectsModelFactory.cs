@@ -351,7 +351,7 @@ namespace Azure.AI.Projects
         /// <returns> A new <see cref="Projects.AIProjectConnectionSasCredential"/> instance for mocking. </returns>
         public static AIProjectConnectionSasCredential AIProjectConnectionSasCredential(string sasToken = default)
         {
-            return new AIProjectConnectionSasCredential(CredentialType.SAS, additionalBinaryDataProperties: null, sasToken);
+            return new AIProjectConnectionSasCredential(CredentialType.Sas, additionalBinaryDataProperties: null, sasToken);
         }
 
         /// <summary> Credentials that do not require authentication. </summary>

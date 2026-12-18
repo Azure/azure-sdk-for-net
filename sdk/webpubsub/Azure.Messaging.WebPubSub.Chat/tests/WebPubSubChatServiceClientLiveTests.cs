@@ -59,13 +59,13 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             {
                 // Create
                 WebPubSubChatRole created = await _client.CreateOrReplaceRoleAsync(roleName,
-                    new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                    new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
                 Assert.That(created.Name, Is.EqualTo(roleName));
 
                 // Get
                 WebPubSubChatRole fetched = await _client.GetRoleAsync(roleName);
                 Assert.That(fetched.Name, Is.EqualTo(roleName));
-                Assert.That(fetched.Permissions, Contains.Item(ChatPermission.UserCreateRoom));
+                Assert.That(fetched.Permissions, Contains.Item(WebPubSubChatPermission.UserCreateRoom));
             }
             finally
             {
@@ -80,9 +80,9 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             const string roomRoleName = "room.e2e_list_test";
 
             await _client.CreateOrReplaceRoleAsync(userRoleName,
-                new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
             await _client.CreateOrReplaceRoleAsync(roomRoleName,
-                new WebPubSubChatRole(new[] { ChatPermission.RoomPublishMessage }));
+                new WebPubSubChatRole(new[] { WebPubSubChatPermission.RoomPublishMessage }));
 
             try
             {
@@ -109,8 +109,8 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             const string role1 = "user.e2e_page1";
             const string role2 = "user.e2e_page2";
 
-            await _client.CreateOrReplaceRoleAsync(role1, new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
-            await _client.CreateOrReplaceRoleAsync(role2, new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+            await _client.CreateOrReplaceRoleAsync(role1, new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
+            await _client.CreateOrReplaceRoleAsync(role2, new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
 
             try
             {
@@ -163,12 +163,12 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
                 WebPubSubChatRoom room = await _client.CreateOrReplaceRoomAsync(roomId,
                     new WebPubSubChatRoom("Conversation Test Room"));
 
-                WebPubSubChatConversation conversation = await _client.GetConversationAsync(room.DefaultConversation);
-                Assert.That(conversation.Id, Is.EqualTo(room.DefaultConversation));
+                WebPubSubChatConversation conversation = await _client.GetConversationAsync(room.DefaultConversationId);
+                Assert.That(conversation.Id, Is.EqualTo(room.DefaultConversationId));
                 Assert.That(conversation.RoomId, Is.EqualTo(roomId));
 
                 var messages = new List<WebPubSubChatMessage>();
-                await foreach (WebPubSubChatMessage message in _client.GetMessagesAsync(room.DefaultConversation))
+                await foreach (WebPubSubChatMessage message in _client.GetMessagesAsync(room.DefaultConversationId))
                 {
                     messages.Add(message);
                 }
@@ -190,7 +190,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
                     new WebPubSubChatRoom("Empty Page Test Room"));
 
                 var messages = new List<WebPubSubChatMessage>();
-                await foreach (WebPubSubChatMessage message in _client.GetMessagesAsync(room.DefaultConversation))
+                await foreach (WebPubSubChatMessage message in _client.GetMessagesAsync(room.DefaultConversationId))
                 {
                     messages.Add(message);
                 }
@@ -227,7 +227,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
                     new WebPubSubHumanChatUser("Message Test User", BuiltInChatRoles.UserNormal));
                 WebPubSubChatRoom room = await _client.CreateOrReplaceRoomAsync(roomId,
                     new WebPubSubChatRoom("Message Test Room"));
-                conversationId = room.DefaultConversation;
+                conversationId = room.DefaultConversationId;
                 await _client.CreateOrReplaceRoomMemberAsync(roomId, userId,
                     new WebPubSubChatRoomMember(BuiltInChatRoles.RoomMember));
 
@@ -312,9 +312,9 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             try
             {
                 await _client.CreateOrReplaceRoleAsync(userRoleName,
-                    new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                    new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
                 await _client.CreateOrReplaceRoleAsync(roomRoleName,
-                    new WebPubSubChatRole(new[] { ChatPermission.RoomPublishMessage }));
+                    new WebPubSubChatRole(new[] { WebPubSubChatPermission.RoomPublishMessage }));
                 await _client.CreateOrReplaceUserAsync(userId,
                     new WebPubSubHumanChatUser("TestMemberUser", userRoleName));
                 await _client.CreateOrReplaceRoomAsync(roomId, new WebPubSubChatRoom("Member Test Room"));
@@ -361,7 +361,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             const string roleName = "user.e2e_user_role";
 
             await _client.CreateOrReplaceRoleAsync(roleName,
-                new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
 
             try
             {
@@ -397,7 +397,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             const string roleName = "user.e2e_access_role";
 
             await _client.CreateOrReplaceRoleAsync(roleName,
-                new WebPubSubChatRole(new[] { ChatPermission.UserCreateRoom }));
+                new WebPubSubChatRole(new[] { WebPubSubChatPermission.UserCreateRoom }));
             await _client.CreateOrReplaceUserAsync(userId,
                 new WebPubSubHumanChatUser("AccessUser", roleName));
 

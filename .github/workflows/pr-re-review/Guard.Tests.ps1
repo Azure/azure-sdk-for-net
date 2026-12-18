@@ -216,6 +216,8 @@ Describe 'Assert-PrReReviewOutput' {
         @{ Type = 'report_incomplete' }
         @{ Type = 'missing_tool' }
         @{ Type = 'missing_data' }
+        @{ Type = 'report_missing_tool' }
+        @{ Type = 'report_missing_data' }
     ) {
         $output = New-AgentOutput @((New-Review "Done.`n$script:Complete"), @{ type = $Type; reason = 'Thread page 2 failed.' })
         { Assert-PrReReviewOutput $output } | Should -Throw -ExpectedMessage '*reported incomplete work*'
@@ -225,6 +227,8 @@ Describe 'Assert-PrReReviewOutput' {
         @{ Type = 'report_incomplete' }
         @{ Type = 'missing_tool' }
         @{ Type = 'missing_data' }
+        @{ Type = 'report_missing_tool' }
+        @{ Type = 'report_missing_data' }
     ) {
         $output = New-AgentOutput @(
             @{ type = 'create_pull_request_review_comment'; path = 'src/Client.cs'; line = 10; body = 'Finding.' }
@@ -237,6 +241,8 @@ Describe 'Assert-PrReReviewOutput' {
         @{ Type = 'report_incomplete' }
         @{ Type = 'missing_tool' }
         @{ Type = 'missing_data' }
+        @{ Type = 'report_missing_tool' }
+        @{ Type = 'report_missing_data' }
     ) {
         $output = New-AgentOutput @(
             @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1; body = 'Fixed in abc1234.' }
@@ -715,14 +721,15 @@ Describe 'Compiled re-review publication guard' {
         $uploadWith | Should -Contain '          name: agent'
         $paths = @((Get-YamlBlock $uploadWith 'path: |' 10) | ForEach-Object Trim | Where-Object { $_ })
         $paths | Should -Contain $sessionLog
-        @($paths | Where-Object { !$_.StartsWith($directory, [StringComparison]::Ordinal) }) | Should -BeNullOrEmpty
+        $logPaths = @($paths | Where-Object { $_ -cne '${{ env.GH_AW_OTEL_METRICS == ''true'' && ''/tmp/gh-aw/otel-metrics.jsonl'' || '''' }}' })
+        @($logPaths | Where-Object { !$_.StartsWith($directory, [StringComparison]::Ordinal) }) | Should -BeNullOrEmpty
         $download = Get-StepMapping (Get-Step 'Download agent output artifact') 'with'
         $download['pattern'].Trim('"') -split '[{},]' | Should -Contain 'agent'
         $download['path'] | Should -BeExactly $directory
     }
 
     It 'grants the publishing job read access for that checkout' {
-        $permissions = Get-YamlBlock (Get-CompiledJob) 'permissions:' 4
+        $permissions = (Get-YamlBlock (Get-CompiledJob) 'permissions:' 4) -replace '\s+#.*$', ''
         $permissions | Should -Contain '      contents: read'
         $permissions | Should -Contain '      pull-requests: write'
     }
@@ -759,6 +766,13 @@ Describe 'Compiled re-review publication guard' {
         Get-StepProperty $guard 'continue-on-error' | Should -BeNullOrEmpty
         (Get-StepMapping (Get-Step 'Process Safe Outputs') 'env')['GH_AW_SAFE_OUTPUTS_STAGED'] | Should -BeExactly "`${{ github.event_name == 'workflow_dispatch' }}"
         Test-PrReReviewReplayStaged (Join-Path $script:RepoRoot '.github' 'workflows' 'pr-re-review.lock.yml') | Should -BeTrue
+    }
+
+    It 'keeps threat detection and its publication gate without detection-tracking issue writes' {
+        $conclusion = (Get-CompiledJob 'conclusion') -join "`n"
+        $conclusion | Should -Not -Match 'handle_detection_runs\.cjs|id: detection_runs'
+        (Get-CompiledJob 'detection') -join "`n" | Should -Match 'detection_conclusion:'
+        (Get-CompiledJob) -join "`n" | Should -Match "needs\.detection\.result == 'success'"
     }
 
     It 'lets Process Safe Outputs mention the .NET SDK owners, whom gh-aw would otherwise escape' {
@@ -989,7 +1003,7 @@ Describe 'Compiled re-review size gate' {
             $environment[$name] | Should -BeExactly $export[$name] -Because "the gate must measure what the agent job exports ($name)"
         }
 
-        $permissions = Get-YamlBlock (Get-CompiledJob 'size_gate') 'permissions:' 4
+        $permissions = (Get-YamlBlock (Get-CompiledJob 'size_gate') 'permissions:' 4) -replace '\s+#.*$', ''
         foreach ($scope in 'contents', 'issues', 'pull-requests') { $permissions | Should -Contain "      ${scope}: read" }
         @($permissions | Where-Object { $_ -match ': write$' }) | Should -BeNullOrEmpty
     }
@@ -1059,6 +1073,41 @@ Describe 'Re-review prompt' {
         $script:PromptBody | Should -Match '\bpull_request_read\b'
     }
 
+    It 'uses offline pinned source for context and omitted listings, never a gateway ref or current main' {
+        $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
+        $step1 | Should -Match 'source\.json'
+        $step1 | Should -Match 'source\.git show ''refs/review/head:'
+        $step1 | Should -Match 'refs/review/base'
+        $step1 | Should -Match 'every target framework''s API listing'
+        $step1 | Should -Match 'Do not use `get_file_contents`, raw URLs, or network Git commands'
+        $step1 | Should -Match 'required context cannot be read, call `report_incomplete`'
+        [regex]::Matches($script:PromptBody, '\bget_file_contents\b').Count | Should -Be 1
+        $script:PromptBody | Should -Match 'Read source only from the exported head and base trees'
+    }
+
+    It 'discloses filtered conversation comments and reviews even when their requests succeed' {
+        $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
+        $step1 | Should -Match 'Inspect every `get_comments` and `get_reviews` response.*including successful responses'
+        $step1 | Should -Match 'record every item identifier named by each notice'
+        $step1 | Should -Match "Record every withheld comment's identifier and link"
+        $step1 | Should -Match 'not missing review-thread history from `get_review_comments`, other tool errors, or unread changed files'
+        $script:Step4 | Should -Match 'except integrity-filtered `get_comments` and `get_reviews` items disclosed'
+        $script:Step4 | Should -Match 'Every item identifier named by `\[Filtered\] \.\.\. removed` notices'
+        $script:Step4 | Should -Match 'Every withheld comment identifier and link from `conversation-comments\.json`'
+        $script:Step4 | Should -Match 'unread items'' concerns were not verified'
+        $script:Step4 | Should -Match 'Step 3 read every changed file''s `readFiles` in full and reviewed it'
+    }
+
+    It 'continues filtered pagination without single-comment retries or treating withheld items as the end' {
+        $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
+        $step1 | Should -Match 'Do not retry one comment per page, bypass the filter, or trust additional authors'
+        $step1 | Should -Match 'Keep paging both methods with the same `perPage`'
+        $step1 | Should -Match 'continue until a successful empty page with no filtering notice'
+        $step1 | Should -Match 'integrity-policy error.*\n.*continue to the next page|integrity-policy error.*continue to the next page'
+        $step1 | Should -Not -Match 'originalPerPage|perPage: 1`'
+        $script:Step4 | Should -Match 'integrity-blocked requests without identifiers'
+    }
+
     It 'gives the agent no tool to resolve review threads, because its token cannot resolve them' {
         $script:Frontmatter | Should -Not -Match '(?m)^\s*resolve-pull-request-review-thread:'
         $script:PromptBody | Should -Not -Match 'resolve_pull_request_review_thread'
@@ -1101,6 +1150,14 @@ Describe 'Re-review prompt' {
         $step3 | Should -Match '(?i)plain `cat`, at most four parts per command'
         $step3 | Should -Match '(?i)never pipe them through `grep`, `cut`, `tail`, or any other filter'
         $step3 | Should -Match '(?i)generated files such as compiled `\*\.lock\.yml`'
+    }
+
+    It 'requires recovery from clipped long lines and reconciles actual reads before claiming coverage' {
+        $step3 = [regex]::Match($script:PromptBody, '(?ms)^## Step 3\b.*?(?=^## |\z)').Value
+        $step3 | Should -Match 'cut -c1-3000.*even when the command succeeds and the end marker remains visible'
+        $step3 | Should -Match 'reread that entire part with plain `cat`, one part per command'
+        $script:Step4 | Should -Match 'reconcile every `readFiles` entry in `files.json` with a successful, complete, unfiltered tool result'
+        $script:Step4 | Should -Match 'do not claim full coverage until this reconciliation succeeds'
     }
 
     It 'routes <Area> to the changelog rule even when the changelog is unchanged' -ForEach @(

@@ -92,7 +92,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             #endregion
 
             #region Snippet:WebPubSubChatDiscoverUserRooms
-            await foreach (ChatUserRoom room in client.GetRoomsForUserAsync("user1"))
+            await foreach (WebPubSubChatRoom room in client.GetRoomsForUserAsync("user1"))
             {
                 Console.WriteLine($"User belongs to {room.Title} ({room.Id})");
             }
@@ -104,14 +104,14 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             var client = new WebPubSubChatServiceClient(ConnectionString, "chat");
 
             #region Snippet:WebPubSubChatCreateTopic
-            ChatTopic topic = await client.CreateOrReplaceTopicAsync(
-                "room1", "planning", new ChatTopic("Planning"),
+            WebPubSubChatTopic topic = await client.CreateOrReplaceTopicAsync(
+                "room1", "planning", new WebPubSubChatTopic("Planning"),
                 new MatchConditions { IfNoneMatch = ETag.All });
             Console.WriteLine($"{topic.Id}: {topic.ConversationId}");
             #endregion
 
             #region Snippet:WebPubSubChatListTopics
-            await foreach (ChatTopic listedTopic in client.GetTopicsAsync("room1", maxPageSize: 20))
+            await foreach (WebPubSubChatTopic listedTopic in client.GetTopicsAsync("room1", maxPageSize: 20))
             {
                 Console.WriteLine($"{listedTopic.Id}: {listedTopic.Title} ({listedTopic.State})");
             }
@@ -125,14 +125,14 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             #region Snippet:WebPubSubChatUpdateTopic
             // Merge patch changes only the supplied properties.
             topic = await client.UpdateTopicAsync(
-                "room1", "planning", new UpdateTopicOptions { State = ChatTopicState.Archived },
-                new MatchConditions { IfMatch = topic.Etag });
+                "room1", "planning", new UpdateTopicOptions { State = WebPubSubChatTopicState.Archived },
+                new MatchConditions { IfMatch = topic.ETag });
             #endregion
 
             #region Snippet:WebPubSubChatDeleteTopic
             // Deleting a topic is a soft delete, not a permanent removal.
             await client.DeleteTopicAsync(
-                "room1", "planning", new MatchConditions { IfMatch = topic.Etag });
+                "room1", "planning", new MatchConditions { IfMatch = topic.ETag });
             #endregion
         }
 
@@ -173,9 +173,9 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             // <ChatDotNet_DefineCustomRole>
             var role = new WebPubSubChatRole(new[]
             {
-                ChatPermission.RoomPublishMessage,
-                ChatPermission.RoomHistory,
-                ChatPermission.RoomInvite,
+                WebPubSubChatPermission.RoomPublishMessage,
+                WebPubSubChatPermission.RoomHistory,
+                WebPubSubChatPermission.RoomInvite,
             });
 
             client.CreateOrReplaceRole("room.contributor", role);
@@ -203,7 +203,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             // <ChatDotNet_ReadMessageHistory>
             WebPubSubChatRoom room = client.GetRoom("room1").Value;
 
-            foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversation))
+            foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversationId))
             {
                 Console.WriteLine($"{message.CreatedBy}: {message.Content.Text}");
             }
@@ -236,7 +236,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             #region Snippet:WebPubSubChatCreateRoom
             WebPubSubChatRoom room = client.CreateOrReplaceRoom("room1", new WebPubSubChatRoom("General")).Value;
 
-            Console.WriteLine($"Room {room.Id} default conversation: {room.DefaultConversation}");
+            Console.WriteLine($"Room {room.Id} default conversation: {room.DefaultConversationId}");
             #endregion
         }
 
@@ -295,9 +295,9 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             #region Snippet:WebPubSubChatCreateCustomRole
             var role = new WebPubSubChatRole(new[]
             {
-                ChatPermission.RoomPublishMessage,
-                ChatPermission.RoomHistory,
-                ChatPermission.RoomInvite,
+                WebPubSubChatPermission.RoomPublishMessage,
+                WebPubSubChatPermission.RoomHistory,
+                WebPubSubChatPermission.RoomInvite,
             });
 
             WebPubSubChatRole created = client.CreateOrReplaceRole("room.contributor", role).Value;
@@ -344,7 +344,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             #region Snippet:WebPubSubChatReadDetailedMessageHistory
             WebPubSubChatRoom room = client.GetRoom("room1").Value;
 
-            foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversation))
+            foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversationId))
             {
                 Console.WriteLine($"[{message.CreatedOn}] {message.CreatedBy}: {message.Content.Text}");
             }
@@ -358,7 +358,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
 
             #region Snippet:WebPubSubChatPageMessageHistory
             Pageable<WebPubSubChatMessage> messages = client.GetMessages(
-                room.DefaultConversation,
+                room.DefaultConversationId,
                 new MessageQueryOptions { MaxPageSize = 50 });
 
             foreach (WebPubSubChatMessage message in messages)
@@ -374,7 +374,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             WebPubSubChatRoom room = client.GetRoom("room1").Value;
 
             #region Snippet:WebPubSubChatGetConversation
-            WebPubSubChatConversation conversation = client.GetConversation(room.DefaultConversation).Value;
+            WebPubSubChatConversation conversation = client.GetConversation(room.DefaultConversationId).Value;
 
             Console.WriteLine($"Conversation {conversation.Id} belongs to room {conversation.RoomId}");
             #endregion
@@ -392,7 +392,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             };
 
             client.UpdateMessage(
-                room.DefaultConversation,
+                room.DefaultConversationId,
                 "<message-id>",
                 updatedMessage);
             #endregion
@@ -404,7 +404,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             WebPubSubChatRoom room = client.GetRoom("room1").Value;
 
             #region Snippet:WebPubSubChatDeleteMessage
-            client.DeleteMessage(room.DefaultConversation, "<message-id>");
+            client.DeleteMessage(room.DefaultConversationId, "<message-id>");
             #endregion
         }
 
@@ -414,12 +414,12 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests.Samples
             WebPubSubChatRoom room = client.GetRoom("room1").Value;
 
             #region Snippet:WebPubSubChatManageMessagesAsync
-            await foreach (WebPubSubChatMessage message in client.GetMessagesAsync(room.DefaultConversation))
+            await foreach (WebPubSubChatMessage message in client.GetMessagesAsync(room.DefaultConversationId))
             {
                 Console.WriteLine($"{message.CreatedBy}: {message.Content.Text}");
             }
 
-            await client.DeleteMessageAsync(room.DefaultConversation, "<message-id>");
+            await client.DeleteMessageAsync(room.DefaultConversationId, "<message-id>");
             #endregion
         }
     }

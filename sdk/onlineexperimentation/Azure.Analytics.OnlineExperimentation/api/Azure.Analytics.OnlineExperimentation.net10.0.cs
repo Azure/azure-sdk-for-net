@@ -147,6 +147,7 @@ namespace Azure.Analytics.OnlineExperimentation
     public abstract partial class ExperimentMetricDefinition : System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition>
     {
         internal ExperimentMetricDefinition() { }
+        public Azure.Analytics.OnlineExperimentation.ExperimentMetricType Type { get { throw null; } }
         protected virtual Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -156,6 +157,28 @@ namespace Azure.Analytics.OnlineExperimentation
         Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ExperimentMetricType : System.IEquatable<Azure.Analytics.OnlineExperimentation.ExperimentMetricType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ExperimentMetricType(string value) { throw null; }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType Average { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType EventCount { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType EventRate { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType Percentile { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType Sum { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType UserCount { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType UserRate { get { throw null; } }
+        public bool Equals(Azure.Analytics.OnlineExperimentation.ExperimentMetricType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Analytics.OnlineExperimentation.ExperimentMetricType left, Azure.Analytics.OnlineExperimentation.ExperimentMetricType right) { throw null; }
+        public static implicit operator Azure.Analytics.OnlineExperimentation.ExperimentMetricType (string value) { throw null; }
+        public static implicit operator Azure.Analytics.OnlineExperimentation.ExperimentMetricType? (string value) { throw null; }
+        public static bool operator !=(Azure.Analytics.OnlineExperimentation.ExperimentMetricType left, Azure.Analytics.OnlineExperimentation.ExperimentMetricType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class ExperimentMetricUpdate : Azure.Analytics.OnlineExperimentation.ExperimentMetric
     {

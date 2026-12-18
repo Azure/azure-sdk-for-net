@@ -10,7 +10,6 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> Elastic Snapshot properties. </summary>
     internal partial class ElasticSnapshotProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -29,8 +28,5 @@ namespace Azure.ResourceManager.NetApp.Models
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> Azure lifecycle management. </summary>
-        public NetAppProvisioningState? ProvisioningState { get; }
     }
 }

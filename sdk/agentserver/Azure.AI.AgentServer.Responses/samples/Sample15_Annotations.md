@@ -12,7 +12,7 @@ The protocol supports several annotation types, and they can be mixed freely on 
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Implement the handler
