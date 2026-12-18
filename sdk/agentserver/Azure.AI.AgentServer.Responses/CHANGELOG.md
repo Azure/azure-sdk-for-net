@@ -46,7 +46,7 @@
   `BinaryData` as JSON: a JSON string is sent as its value and an array of content parts is sent
   as an array; any other value is sent as its UTF-8 text.
 - `CreateResponseRequest`, the argument of `ResponsesProvider.CreateResponseAsync`, is renamed to
-  `CreateResponseContent` (the old name is now used by a generated internal model), and the
+  `ResponseCreationContent` (the old name is now used by a generated internal model), and the
   parameter is renamed from `request` to `content`. Its
   `Response` is an `OpenAI.Responses.ResponseResult` and its `InputItems` are
   `OpenAI.Responses.ResponseItem`, so custom `ResponsesProvider` implementations must update their

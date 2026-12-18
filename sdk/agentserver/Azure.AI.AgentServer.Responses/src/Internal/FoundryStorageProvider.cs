@@ -113,7 +113,7 @@ internal sealed class FoundryStorageProvider : ResponsesProvider
 
     /// <inheritdoc/>
     public override async Task CreateResponseAsync(
-        CreateResponseContent content,
+        ResponseCreationContent content,
         PlatformContext context,
         CancellationToken cancellationToken = default)
     {

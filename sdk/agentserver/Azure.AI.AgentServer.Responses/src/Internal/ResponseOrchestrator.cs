@@ -490,7 +490,7 @@ internal sealed class ResponseOrchestrator
                         }
                         else
                         {
-                            await _provider.CreateResponseAsync(new CreateResponseContent(execution.Response!, inputItems, historyItemIds), context.PlatformContext);
+                            await _provider.CreateResponseAsync(new ResponseCreationContent(execution.Response!, inputItems, historyItemIds), context.PlatformContext);
                         }
 
                         // FR-037: record the durable snapshot written at response.created so a
@@ -811,7 +811,7 @@ internal sealed class ResponseOrchestrator
                             else
                             {
                                 var (inputItems, historyItemIds) = await ResolveItemsForPersistenceAsync(execution.Context);
-                                await _provider.CreateResponseAsync(new CreateResponseContent(execution.Response, inputItems, historyItemIds), execution.Context?.PlatformContext ?? PlatformContext.Empty);
+                                await _provider.CreateResponseAsync(new ResponseCreationContent(execution.Response, inputItems, historyItemIds), execution.Context?.PlatformContext ?? PlatformContext.Empty);
                             }
                         }
                         catch (Exception ex)
@@ -1253,7 +1253,7 @@ internal sealed class ResponseOrchestrator
                     {
                         // Default mode: single persist at non-cancelled terminal state.
                         var (inputItems, historyItemIds) = await ResolveItemsForPersistenceAsync(execution.Context);
-                        await _provider.CreateResponseAsync(new CreateResponseContent(execution.Response, inputItems, historyItemIds), execution.Context?.PlatformContext ?? PlatformContext.Empty);
+                        await _provider.CreateResponseAsync(new ResponseCreationContent(execution.Response, inputItems, historyItemIds), execution.Context?.PlatformContext ?? PlatformContext.Empty);
                     }
                 }
             }

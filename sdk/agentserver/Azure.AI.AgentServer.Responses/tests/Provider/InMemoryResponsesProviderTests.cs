@@ -32,7 +32,7 @@ public class InMemoryResponsesProviderTests : IDisposable
     {
         var response = new ResponseObject { Id = "resp_abc", Model = "gpt-4o", Status = ResponseStatus.InProgress };
 
-        await _provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await _provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         var retrieved = await _provider.GetResponseAsync("resp_abc", PlatformContext.Empty);
         Assert.That(retrieved, Is.Not.Null);
@@ -50,7 +50,7 @@ public class InMemoryResponsesProviderTests : IDisposable
     public async Task UpdateResponseAsync_PersistsChanges()
     {
         var response = new ResponseObject { Id = "resp_update", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await _provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await _provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         // Mutate and update
         response.Status = ResponseStatus.Completed;
@@ -67,9 +67,9 @@ public class InMemoryResponsesProviderTests : IDisposable
         var response1 = new ResponseObject { Id = "resp_dup", Model = "gpt-4o", Status = ResponseStatus.InProgress };
         var response2 = new ResponseObject { Id = "resp_dup", Model = "gpt-4o", Status = ResponseStatus.InProgress };
 
-        await _provider.CreateResponseAsync(new CreateResponseContent(response1, null, null), PlatformContext.Empty);
+        await _provider.CreateResponseAsync(new ResponseCreationContent(response1, null, null), PlatformContext.Empty);
         Assert.ThrowsAsync<InvalidOperationException>(
-            () => _provider.CreateResponseAsync(new CreateResponseContent(response2, null, null), PlatformContext.Empty));
+            () => _provider.CreateResponseAsync(new ResponseCreationContent(response2, null, null), PlatformContext.Empty));
     }
 
     [Test]
@@ -79,7 +79,7 @@ public class InMemoryResponsesProviderTests : IDisposable
         {
             var id = $"resp_{i}";
             var response = new ResponseObject { Id = id, Model = "gpt-4o", Status = ResponseStatus.InProgress };
-            await _provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+            await _provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
             var retrieved = await _provider.GetResponseAsync(id, PlatformContext.Empty);
             Assert.That(retrieved, Is.Not.Null);
             Assert.That(retrieved!.Id, Is.EqualTo(id));
@@ -102,7 +102,7 @@ public class InMemoryResponsesProviderTests : IDisposable
         };
         response.OutputItems.Add(MessageItemFactory.OutputMessage("output_1", MessageStatus.Completed, MessageRole.Assistant, Array.Empty<ResponseContentPart>()));
         await _provider.CreateResponseAsync(
-            new CreateResponseContent(response, new[] { input }, historyIds),
+            new ResponseCreationContent(response, new[] { input }, historyIds),
             PlatformContext.Empty);
 
         var unlimited = (await _provider.GetHistoryItemIdsAsync(
@@ -130,7 +130,7 @@ public class InMemoryResponsesProviderTests : IDisposable
         };
         first.OutputItems.Add(MessageItemFactory.OutputMessage("output_first", MessageStatus.Completed, MessageRole.Assistant, Array.Empty<ResponseContentPart>()));
         await _provider.CreateResponseAsync(
-            new CreateResponseContent(
+            new ResponseCreationContent(
                 first,
                 new[] { MessageItemFactory.OutputMessage("input_first", MessageStatus.Completed, MessageRole.User, Array.Empty<ResponseContentPart>()) },
                 Array.Empty<string>()),
@@ -145,7 +145,7 @@ public class InMemoryResponsesProviderTests : IDisposable
         };
         second.OutputItems.Add(MessageItemFactory.OutputMessage("output_second", MessageStatus.Completed, MessageRole.Assistant, Array.Empty<ResponseContentPart>()));
         await _provider.CreateResponseAsync(
-            new CreateResponseContent(
+            new ResponseCreationContent(
                 second,
                 new[] { MessageItemFactory.OutputMessage("input_second", MessageStatus.Completed, MessageRole.User, Array.Empty<ResponseContentPart>()) },
                 new[] { "input_first", "output_first" }),
@@ -165,7 +165,7 @@ public class InMemoryResponsesProviderTests : IDisposable
     public async Task CancelResponseAsync_FiresCancellationToken()
     {
         var response = new ResponseObject { Id = "resp_cancel", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await _provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await _provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         var ct = await _provider.GetResponseCancellationTokenAsync("resp_cancel");
         Assert.That(ct.IsCancellationRequested, Is.False);
@@ -179,7 +179,7 @@ public class InMemoryResponsesProviderTests : IDisposable
     public async Task CancelResponseAsync_IsFireAndForget()
     {
         var response = new ResponseObject { Id = "resp_fandf", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await _provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await _provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         _ = await _provider.GetResponseCancellationTokenAsync("resp_fandf");
 
@@ -192,7 +192,7 @@ public class InMemoryResponsesProviderTests : IDisposable
     public async Task CancelResponseAsync_IdempotentDoubleCancel()
     {
         var response = new ResponseObject { Id = "resp_idem", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await _provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await _provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
         _ = await _provider.GetResponseCancellationTokenAsync("resp_idem");
 
         // First cancel
@@ -215,7 +215,7 @@ public class InMemoryResponsesProviderTests : IDisposable
     public async Task GetResponseCancellationTokenAsync_CreatesIfAbsent()
     {
         var response = new ResponseObject { Id = "resp_ct", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await _provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await _provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         // First call creates
         var ct1 = await _provider.GetResponseCancellationTokenAsync("resp_ct");
@@ -238,7 +238,7 @@ public class InMemoryResponsesProviderTests : IDisposable
         using var provider = new InMemoryResponsesProvider(options, timeProvider);
 
         var response = new ResponseObject { Id = "resp_persist", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         response.Status = ResponseStatus.Completed;
         await provider.UpdateResponseAsync(response, PlatformContext.Empty);
@@ -258,7 +258,7 @@ public class InMemoryResponsesProviderTests : IDisposable
         using var provider = new InMemoryResponsesProvider(options, timeProvider);
 
         var response = new ResponseObject { Id = "resp_progress", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         // Advance way past TTL — but response never reached terminal status
         timeProvider.Advance(TimeSpan.FromHours(1));
@@ -275,7 +275,7 @@ public class InMemoryResponsesProviderTests : IDisposable
         using var provider = new InMemoryResponsesProvider(options, timeProvider);
 
         var response = new ResponseObject { Id = "resp_cleanup", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
         var ct = await provider.GetResponseCancellationTokenAsync("resp_cleanup");
 
         response.Status = ResponseStatus.Completed;

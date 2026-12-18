@@ -155,7 +155,7 @@ public class TestSteerableConversationContractTests
         var antecedent = new ResponseObject { Id = antecedentId, Model = "test-model" };
         antecedent.SetCompleted();
         await seedProvider.CreateResponseAsync(
-            new CreateResponseContent(antecedent, null, null), PlatformContext.Empty);
+            new ResponseCreationContent(antecedent, null, null), PlatformContext.Empty);
 
         var spy = new SpyTaskStore(new LocalTaskStore(tasksDir))
         {
@@ -371,7 +371,7 @@ public class TestSteerableConversationContractTests
         var antecedent = new ResponseObject { Id = antecedentId, Model = "test-model" };
         antecedent.SetCompleted();
         await seedProvider.CreateResponseAsync(
-            new CreateResponseContent(antecedent, null, null), PlatformContext.Empty);
+            new ResponseCreationContent(antecedent, null, null), PlatformContext.Empty);
 
         var spy = new SpyTaskStore(new LocalTaskStore(tasksDir))
         {
@@ -552,7 +552,7 @@ public class TestSteerableConversationContractTests
         var antecedent = new ResponseObject { Id = antecedentId, Model = "test-model" };
         antecedent.SetCompleted();
         await seedProvider.CreateResponseAsync(
-            new CreateResponseContent(antecedent, null, null), PlatformContext.Empty);
+            new ResponseCreationContent(antecedent, null, null), PlatformContext.Empty);
 
         var spy = new SpyTaskStore(new LocalTaskStore(tasksDir));
         try

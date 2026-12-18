@@ -49,7 +49,7 @@ internal sealed class FileResponsesProvider : ResponsesProvider
             new Lazy<FileResponseStore>(() => new FileResponseStore(Path.Combine(_root, key.DirectoryName)))).Value;
     }
 
-    public override Task CreateResponseAsync(CreateResponseContent content, PlatformContext context, CancellationToken cancellationToken = default)
+    public override Task CreateResponseAsync(ResponseCreationContent content, PlatformContext context, CancellationToken cancellationToken = default)
     {
         var store = GetStore(context, cancellationToken);
         lock (store)
@@ -158,7 +158,7 @@ internal sealed class FileResponseStore : ResponsesProvider
 
     /// <inheritdoc/>
     public override Task CreateResponseAsync(
-        CreateResponseContent content,
+        ResponseCreationContent content,
         PlatformContext context,
         CancellationToken cancellationToken = default)
     {

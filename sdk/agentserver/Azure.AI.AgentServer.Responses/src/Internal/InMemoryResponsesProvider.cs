@@ -82,7 +82,7 @@ internal sealed class InMemoryResponsesProvider : ResponsesProvider, IDisposable
 
     /// <inheritdoc/>
     public override Task CreateResponseAsync(
-        CreateResponseContent content,
+        ResponseCreationContent content,
         PlatformContext context,
         CancellationToken cancellationToken = default)
     {

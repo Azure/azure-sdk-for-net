@@ -308,7 +308,7 @@ public class ServiceRegistrationTests
 
     private sealed class StubResponsesProvider : ResponsesProvider
     {
-        public override Task CreateResponseAsync(CreateResponseContent request, PlatformContext isolation, CancellationToken ct = default) => Task.CompletedTask;
+        public override Task CreateResponseAsync(ResponseCreationContent request, PlatformContext isolation, CancellationToken ct = default) => Task.CompletedTask;
         public override Task<ResponseObject> GetResponseAsync(string responseId, PlatformContext isolation, CancellationToken ct = default)
             => throw new ResourceNotFoundException("not found");
         public override Task UpdateResponseAsync(ResponseObject response, PlatformContext isolation, CancellationToken ct = default) => Task.CompletedTask;
@@ -337,7 +337,7 @@ public class ServiceRegistrationTests
         private readonly ConcurrentDictionary<string, ResponseObject> _responses = new();
         public ConcurrentBag<string> Calls { get; } = new();
 
-        public override Task CreateResponseAsync(CreateResponseContent request, PlatformContext isolation, CancellationToken ct = default)
+        public override Task CreateResponseAsync(ResponseCreationContent request, PlatformContext isolation, CancellationToken ct = default)
         {
             Calls.Add("CreateResponseAsync");
             _responses.TryAdd(request.Response.Id, request.Response);

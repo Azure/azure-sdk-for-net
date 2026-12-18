@@ -57,7 +57,7 @@ public class ResponseStoreIsolationTests
     }
 
     private static Task CreateAsync(ResponsesProvider provider, PlatformContext context, string label, string id = "resp_shared") =>
-        provider.CreateResponseAsync(new CreateResponseContent(Response(id, label),
+        provider.CreateResponseAsync(new ResponseCreationContent(Response(id, label),
             new OutputItem[] { MessageItemFactory.OutputMessage("msg_input", MessageStatus.Completed, MessageRole.User, Array.Empty<ResponseContentPart>()) },
             null), context);
 
@@ -124,7 +124,7 @@ public class ResponseStoreIsolationTests
         var first = new PlatformContext("user-a", null);
         var second = new PlatformContext("user-b", null);
         await CreateAsync(_provider, first, "first");
-        await _provider.CreateResponseAsync(new CreateResponseContent(
+        await _provider.CreateResponseAsync(new ResponseCreationContent(
             new ResponseObject { Id = "resp_other", Model = "test" }, null, new[] { "msg_input", "msg_output" }), second);
         Assert.That((await RestartIfDurable().GetInputItemsAsync("resp_other", second)).Data, Is.Empty);
     }
@@ -136,7 +136,7 @@ public class ResponseStoreIsolationTests
         await CreateAsync(_provider, context, "original");
         var cancelled = new CancellationToken(canceled: true);
         Assert.ThrowsAsync<OperationCanceledException>(() => _provider.CreateResponseAsync(
-            new CreateResponseContent(Response("resp_new", "new"), null, null), context, cancelled));
+            new ResponseCreationContent(Response("resp_new", "new"), null, null), context, cancelled));
         Assert.ThrowsAsync<OperationCanceledException>(() => _provider.UpdateResponseAsync(Response("resp_shared", "changed"), context, cancelled));
         Assert.ThrowsAsync<OperationCanceledException>(() => _provider.DeleteResponseAsync("resp_shared", context, cancelled));
         Assert.ThrowsAsync<OperationCanceledException>(() => _provider.GetResponseAsync("resp_shared", context, cancelled));

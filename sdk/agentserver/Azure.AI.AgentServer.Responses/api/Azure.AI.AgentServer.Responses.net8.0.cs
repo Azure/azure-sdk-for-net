@@ -15,14 +15,6 @@ namespace Azure.AI.AgentServer.Responses
         public string? Code { get { throw null; } }
         public string? ParamName { get { throw null; } }
     }
-    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-    public sealed partial class CreateResponseContent
-    {
-        public CreateResponseContent(OpenAI.Responses.ResponseResult response, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem>? inputItems, System.Collections.Generic.IEnumerable<string>? historyItemIds) { }
-        public System.Collections.Generic.IEnumerable<string> HistoryItemIds { get { throw null; } }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem> InputItems { get { throw null; } }
-        public OpenAI.Responses.ResponseResult Response { get { throw null; } }
-    }
     public static partial class DataUri
     {
         public static byte[] DecodeBytes(string dataUri) { throw null; }
@@ -261,6 +253,14 @@ namespace Azure.AI.AgentServer.Responses
         public static string NewWorkflowActionItemId(this Azure.AI.AgentServer.Responses.ResponseContext context) { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
+    public sealed partial class ResponseCreationContent
+    {
+        public ResponseCreationContent(OpenAI.Responses.ResponseResult response, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem>? inputItems, System.Collections.Generic.IEnumerable<string>? historyItemIds) { }
+        public System.Collections.Generic.IEnumerable<string> HistoryItemIds { get { throw null; } }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseItem> InputItems { get { throw null; } }
+        public OpenAI.Responses.ResponseResult Response { get { throw null; } }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
     public partial class ResponseEventStream
     {
         protected ResponseEventStream() { }
@@ -465,7 +465,7 @@ namespace Azure.AI.AgentServer.Responses
     {
         protected ResponsesProvider() { }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]
-        public abstract System.Threading.Tasks.Task CreateResponseAsync(Azure.AI.AgentServer.Responses.CreateResponseContent content, Azure.AI.AgentServer.Core.PlatformContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        public abstract System.Threading.Tasks.Task CreateResponseAsync(Azure.AI.AgentServer.Responses.ResponseCreationContent content, Azure.AI.AgentServer.Core.PlatformContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         public abstract System.Threading.Tasks.Task DeleteResponseAsync(string responseId, Azure.AI.AgentServer.Core.PlatformContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         public abstract System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<string>> GetHistoryItemIdsAsync(string? previousResponseId, string? conversationId, int limit, Azure.AI.AgentServer.Core.PlatformContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("OPENAI001")]

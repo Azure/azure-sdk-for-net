@@ -128,7 +128,7 @@ public sealed class ResilienceStartupValidationTests
 
     private sealed class DurableStubProvider : ResponsesProvider
     {
-        public override Task CreateResponseAsync(CreateResponseContent request, PlatformContext context, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public override Task CreateResponseAsync(ResponseCreationContent request, PlatformContext context, CancellationToken cancellationToken = default) => Task.CompletedTask;
         public override Task<ResponseObject> GetResponseAsync(string responseId, PlatformContext context, CancellationToken cancellationToken = default) => throw new ResourceNotFoundException(responseId);
         public override Task UpdateResponseAsync(ResponseObject response, PlatformContext context, CancellationToken cancellationToken = default) => Task.CompletedTask;
         public override Task DeleteResponseAsync(string responseId, PlatformContext context, CancellationToken cancellationToken = default) => Task.CompletedTask;

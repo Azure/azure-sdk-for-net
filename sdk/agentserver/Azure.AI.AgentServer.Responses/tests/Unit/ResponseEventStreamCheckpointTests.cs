@@ -210,7 +210,7 @@ public class ResponseEventStreamCheckpointTests : IDisposable
         public int FailUpdateCallNumber { get; init; }
 
         public override Task CreateResponseAsync(
-            CreateResponseContent request, PlatformContext context, CancellationToken cancellationToken = default)
+            ResponseCreationContent request, PlatformContext context, CancellationToken cancellationToken = default)
         {
             Interlocked.Increment(ref _createCount);
             return _inner.CreateResponseAsync(request, context, cancellationToken);

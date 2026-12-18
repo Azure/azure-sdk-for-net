@@ -40,7 +40,7 @@ public abstract class ResponsesProvider
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     [Experimental("OPENAI001")]
     public abstract Task CreateResponseAsync(
-        CreateResponseContent content,
+        ResponseCreationContent content,
         PlatformContext context,
         CancellationToken cancellationToken = default);
 

@@ -128,7 +128,7 @@ public sealed class TestRecoveryDropPreconditionTests : CrashRecoveryE2ETestBase
             => throw new IOException("Simulated transient store read failure.");
 
         public override Task CreateResponseAsync(
-            CreateResponseContent request, PlatformContext context, CancellationToken cancellationToken = default)
+            ResponseCreationContent request, PlatformContext context, CancellationToken cancellationToken = default)
             => _inner.CreateResponseAsync(request, context, cancellationToken);
 
         public override Task UpdateResponseAsync(

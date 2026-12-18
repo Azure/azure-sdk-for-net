@@ -18,10 +18,10 @@ internal static class StorageEnvelopeSerializer
     private static readonly ModelReaderWriterOptions JsonOptions = ModelReaderWriterOptions.Json;
 
     /// <summary>
-    /// Serializes a <see cref="CreateResponseContent"/> to a JSON byte array.
+    /// Serializes a <see cref="ResponseCreationContent"/> to a JSON byte array.
     /// Input items and history item IDs are always serialized as arrays, never null.
     /// </summary>
-    public static ReadOnlyMemory<byte> SerializeCreateRequest(CreateResponseContent request)
+    public static ReadOnlyMemory<byte> SerializeCreateRequest(ResponseCreationContent request)
     {
         using var ms = new System.IO.MemoryStream();
         using var writer = new Utf8JsonWriter(ms);

@@ -46,7 +46,7 @@ public class FileResponsesProviderTests : IDisposable
         var provider = NewProvider();
         var response = new ResponseObject { Id = "resp_rt", Model = "gpt-4o", Status = ResponseStatus.InProgress };
 
-        await provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         var retrieved = await provider.GetResponseAsync("resp_rt", PlatformContext.Empty);
         Assert.That(retrieved.Id, Is.EqualTo("resp_rt"));
@@ -59,7 +59,7 @@ public class FileResponsesProviderTests : IDisposable
         // Write with one instance.
         var writer = NewProvider();
         var response = new ResponseObject { Id = "resp_durable", Model = "gpt-4o", Status = ResponseStatus.Completed };
-        await writer.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await writer.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         // Read back with a fresh instance over the same directory (simulates process restart).
         var reader = NewProvider();
@@ -73,7 +73,7 @@ public class FileResponsesProviderTests : IDisposable
     {
         var writer = NewProvider();
         var response = new ResponseObject { Id = "resp_upd", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await writer.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await writer.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         response.Status = ResponseStatus.Completed;
         await writer.UpdateResponseAsync(response, PlatformContext.Empty);
@@ -88,7 +88,7 @@ public class FileResponsesProviderTests : IDisposable
     {
         var writer = NewProvider();
         var response = new ResponseObject { Id = "resp_del", Model = "gpt-4o", Status = ResponseStatus.Completed };
-        await writer.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await writer.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
         await writer.DeleteResponseAsync("resp_del", PlatformContext.Empty);
 
         Assert.ThrowsAsync<ResourceNotFoundException>(
@@ -113,9 +113,9 @@ public class FileResponsesProviderTests : IDisposable
     {
         var provider = NewProvider();
         var response = new ResponseObject { Id = "resp_dup", Model = "gpt-4o", Status = ResponseStatus.InProgress };
-        await provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty);
+        await provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty);
         Assert.ThrowsAsync<InvalidOperationException>(
-            () => provider.CreateResponseAsync(new CreateResponseContent(response, null, null), PlatformContext.Empty));
+            () => provider.CreateResponseAsync(new ResponseCreationContent(response, null, null), PlatformContext.Empty));
     }
 
     [Test]
@@ -124,7 +124,7 @@ public class FileResponsesProviderTests : IDisposable
         var writer = NewProvider();
         var response = new ResponseObject { Id = "resp_iso", Model = "gpt-4o", Status = ResponseStatus.Completed };
         var owner = new PlatformContext("user-owner", null);
-        await writer.CreateResponseAsync(new CreateResponseContent(response, null, null), owner);
+        await writer.CreateResponseAsync(new ResponseCreationContent(response, null, null), owner);
 
         var reader = NewProvider();
         var stranger = new PlatformContext("user-other", null);
@@ -143,7 +143,7 @@ public class FileResponsesProviderTests : IDisposable
         var response = new ResponseObject { Id = "resp_items", Model = "gpt-4o", Status = ResponseStatus.Completed };
         var inputItem = MessageItemFactory.OutputMessage("msg_in_1", MessageStatus.Completed, MessageRole.User, new[] { ResponseContentPart.CreateInputTextPart("hi") });
         await writer.CreateResponseAsync(
-            new CreateResponseContent(response, new OutputItem[] { inputItem }, null),
+            new ResponseCreationContent(response, new OutputItem[] { inputItem }, null),
             PlatformContext.Empty);
 
         var reader = NewProvider();
@@ -176,7 +176,7 @@ public class FileResponsesProviderTests : IDisposable
         };
         response.OutputItems.Add(MessageItemFactory.OutputMessage("output_1", MessageStatus.Completed, MessageRole.Assistant, Array.Empty<ResponseContentPart>()));
         await provider.CreateResponseAsync(
-            new CreateResponseContent(response, new[] { input }, historyIds),
+            new ResponseCreationContent(response, new[] { input }, historyIds),
             PlatformContext.Empty);
 
         var unlimited = (await provider.GetHistoryItemIdsAsync(
@@ -205,7 +205,7 @@ public class FileResponsesProviderTests : IDisposable
         };
         first.OutputItems.Add(MessageItemFactory.OutputMessage("output_first", MessageStatus.Completed, MessageRole.Assistant, Array.Empty<ResponseContentPart>()));
         await provider.CreateResponseAsync(
-            new CreateResponseContent(
+            new ResponseCreationContent(
                 first,
                 new[] { MessageItemFactory.OutputMessage("input_first", MessageStatus.Completed, MessageRole.User, Array.Empty<ResponseContentPart>()) },
                 Array.Empty<string>()),
@@ -220,7 +220,7 @@ public class FileResponsesProviderTests : IDisposable
         };
         second.OutputItems.Add(MessageItemFactory.OutputMessage("output_second", MessageStatus.Completed, MessageRole.Assistant, Array.Empty<ResponseContentPart>()));
         await provider.CreateResponseAsync(
-            new CreateResponseContent(
+            new ResponseCreationContent(
                 second,
                 new[] { MessageItemFactory.OutputMessage("input_second", MessageStatus.Completed, MessageRole.User, Array.Empty<ResponseContentPart>()) },
                 new[] { "input_first", "output_first" }),
@@ -237,7 +237,7 @@ public class FileResponsesProviderTests : IDisposable
     {
         var writer = NewProvider();
         var good = new ResponseObject { Id = "resp_good", Model = "gpt-4o", Status = ResponseStatus.Completed };
-        await writer.CreateResponseAsync(new CreateResponseContent(good, null, null), PlatformContext.Empty);
+        await writer.CreateResponseAsync(new ResponseCreationContent(good, null, null), PlatformContext.Empty);
 
         // Drop a corrupt file alongside the good one.
         var envelopesDir = Path.Combine(_dir, "partitions-v1", "anonymous", "envelopes");
@@ -257,8 +257,8 @@ public class FileResponsesProviderTests : IDisposable
         var provider = NewProvider();
         var a = new ResponseObject { Id = "resp_a", Model = "gpt-4o", Status = ResponseStatus.Completed };
         var b = new ResponseObject { Id = "resp_b", Model = "gpt-4o", Status = ResponseStatus.Completed };
-        await provider.CreateResponseAsync(new CreateResponseContent(a, null, null), PlatformContext.Empty);
-        await provider.CreateResponseAsync(new CreateResponseContent(b, null, null), PlatformContext.Empty);
+        await provider.CreateResponseAsync(new ResponseCreationContent(a, null, null), PlatformContext.Empty);
+        await provider.CreateResponseAsync(new ResponseCreationContent(b, null, null), PlatformContext.Empty);
         await provider.DeleteResponseAsync("resp_b", PlatformContext.Empty);
 
         var ids = provider.ListResponseIds();
@@ -311,7 +311,7 @@ public class FileResponsesProviderTests : IDisposable
         }
 
         var writer = NewProvider();
-        await writer.CreateResponseAsync(new CreateResponseContent(new ResponseObject { Id = "resp_legacy", Model = "new" }, null, null),
+        await writer.CreateResponseAsync(new ResponseCreationContent(new ResponseObject { Id = "resp_legacy", Model = "new" }, null, null),
             PlatformContext.Empty);
         await writer.DeleteResponseAsync("resp_legacy", PlatformContext.Empty);
         foreach (var pair in original)

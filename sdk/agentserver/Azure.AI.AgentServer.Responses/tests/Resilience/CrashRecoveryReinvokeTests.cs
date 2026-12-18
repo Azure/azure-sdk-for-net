@@ -59,7 +59,7 @@ public sealed class CrashRecoveryReinvokeTests : IDisposable
         var provider = new FileResponsesProvider(_responsesDir);
         var envelope = new ResponseObject { Id = responseId, Model = "test-model", Status = ResponseStatus.InProgress };
         envelope.BackgroundModeEnabled = true;
-        await provider.CreateResponseAsync(new CreateResponseContent(envelope, null, null), PlatformContext.Empty);
+        await provider.CreateResponseAsync(new ResponseCreationContent(envelope, null, null), PlatformContext.Empty);
 
         await CoreTaskRecoveryTestHelpers.SeedInterruptedTaskAsync(_tasksDir, new ResponseRecoveryPayload(
             responseId: responseId,
