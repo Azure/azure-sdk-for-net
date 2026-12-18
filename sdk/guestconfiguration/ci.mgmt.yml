@@ -9,6 +9,7 @@ trigger:
   paths:
     include:
     - sdk/guestconfiguration/Azure.ResourceManager.GuestConfiguration
+    - sdk/guestconfiguration/Azure.ResourceManager.GuestConfiguration.Inventory
 extends:
   template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
   parameters:
@@ -16,5 +17,7 @@ extends:
     BuildSnippets: false
     LimitForPullRequest: true
     Artifacts:
+    - name: Azure.ResourceManager.GuestConfiguration.Inventory
+      safeName: AzureResourceManagerGuestConfigurationInventory
     - name: Azure.ResourceManager.GuestConfiguration
       safeName: AzureResourceManagerGuestConfiguration
