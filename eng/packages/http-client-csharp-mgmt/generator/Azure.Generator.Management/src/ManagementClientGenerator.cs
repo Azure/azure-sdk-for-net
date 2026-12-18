@@ -47,6 +47,10 @@ namespace Azure.Generator.Management
         /// <inheritdoc/>
         public override ManagementTypeFactory TypeFactory { get; }
 
+        // Upstream owns projection; management retains ARM policy and historical repairs.
+        /// <inheritdoc/>
+        protected override bool EnableSafeFlatten() => true;
+
         internal MtgDateTimePropertyMatcher DateTimePropertyMatcher { get; } = new();
 
         private ResourceDataCustomizationResolver? _resourceDataCustomizationResolver;
@@ -62,10 +66,8 @@ namespace Azure.Generator.Management
             SerializationVisitor.UpdateSerializationMethods(provider);
             if (provider is ModelFactoryProvider modelFactory)
             {
-                // Run model-factory repairs at write time, after all visitors have finalized model constructor
-                // shape/order. This keeps both current factory bodies and EBV overloads aligned with the final constructors.
-                ModelFactoryBackwardCompatHelper.FixModelFactoryConstructorCalls(modelFactory.Methods);
-                ModelFactoryBackwardCompatHelper.FixModelFactoryBackwardCompatOverloads(modelFactory.Methods);
+                // MTG owns model-factory bodies. Management only validates historical overloads
+                // that it synthesized from the last contract.
                 ModelFactoryBackwardCompatHelper.RemoveUnsafeHistoricalFactoryOverloads(modelFactory);
             }
             else
@@ -87,6 +89,9 @@ namespace Azure.Generator.Management
         /// </summary>
         protected override void Configure()
         {
+            // Compile wire-path metadata with customizations, not only after
+            // generation. Otherwise Roslyn cannot bind its constructor argument.
+            AddCustomCodeAttributeProvider(OutputLibrary.WirePathAttributeDefinition);
             AddCustomCodeAttributeProvider(OutputLibrary.CodeGenResourceDataAttributeDefinition);
             AddCustomCodeAttributeProvider(OutputLibrary.CodeGenTagPatchHookAttributeDefinition);
             base.Configure();
@@ -99,7 +104,6 @@ namespace Azure.Generator.Management
             AddVisitor(new RawRequestUriBuilderVisitor());
             AddVisitor(new ResourceVisitor());
             AddVisitor(new InheritableSystemObjectModelVisitor());
-            AddVisitor(new FlattenPropertyVisitor());
             AddVisitor(new TypeFilterVisitor());
             AddVisitor(new PaginationVisitor());
             AddVisitor(new ModelFactoryVisitor());
@@ -113,7 +117,7 @@ namespace Azure.Generator.Management
         private const string EnableWirePathFeatureFlag = "enable-wire-path-attribute";
         private const string SkipApiVersionOverrideFlag = "skip-api-version-override";
 
-        private bool IsWirePathEnabled()
+        internal bool IsWirePathEnabled()
         {
             if (Configuration.AdditionalConfigurationOptions.TryGetValue(EnableWirePathFeatureFlag, out var value)
                 && bool.TryParse(value.ToString(), out var flag))

@@ -22,6 +22,90 @@ namespace Azure.Generator.Mgmt.Tests
 {
     public class ResourceDataModelProviderTests
     {
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ResourceDataSafeFlattenHonorsPerInnerModelPolicy(bool disableSafeFlatten)
+        {
+            var first = InputFactory.Model("FirstDetails", properties:
+                [InputFactory.Property("value", InputPrimitiveType.String, isRequired: true)]);
+            var second = InputFactory.Model("SecondDetails", properties:
+                [InputFactory.Property("label", InputPrimitiveType.String, isRequired: true)],
+                decorators:
+                [
+                    new InputDecoratorInfo("Azure.ClientGenerator.Core.@clientOption", new Dictionary<string, BinaryData>
+                    {
+                        ["name"] = BinaryData.FromObjectAsJson("disable-safe-flatten"),
+                        ["value"] = BinaryData.FromObjectAsJson(disableSafeFlatten),
+                        ["scope"] = BinaryData.FromObjectAsJson("csharp")
+                    })
+                ]);
+            var (client, models) = InputResourceData.ClientWithResource(isInputModel: true,
+                additionalProperties:
+                [
+                    InputFactory.Property("first", first, isRequired: true),
+                    InputFactory.Property("second", second, isRequired: true)
+                ]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [.. models, first, second], clients: () => [client]);
+
+            var model = plugin.Object.TypeFactory.CreateModel(models.Single())!;
+
+            Assert.That(model, Is.TypeOf<ResourceDataModelProvider>());
+            Assert.That(plugin.Object.InputLibrary.SafeFlattenDisabledModels.Contains(second), Is.EqualTo(disableSafeFlatten));
+            Assert.That(model.Properties.OfType<FlattenedPropertyProvider>().Select(p => p.Name),
+                Is.EqualTo(disableSafeFlatten ? new[] { "FirstValue" } : new[] { "FirstValue", "SecondLabel" }));
+            var firstWrapper = model.Properties.Single(p => p.Name == "First");
+            var secondWrapper = model.Properties.Single(p => p.Name == "Second");
+            Assert.That(firstWrapper.Modifiers, Is.EqualTo(MethodSignatureModifiers.Internal));
+            Assert.That(secondWrapper.Modifiers, Is.EqualTo(disableSafeFlatten
+                ? MethodSignatureModifiers.Public : MethodSignatureModifiers.Internal));
+            Assert.That(model.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public))
+                .Signature.Parameters.Select(p => p.Name),
+                Is.EqualTo(disableSafeFlatten ? new[] { "firstValue", "second" } : new[] { "firstValue", "secondLabel" }));
+            Assert.That(model.FullConstructor.Signature.Parameters.Any(p => p.Property == firstWrapper), Is.True);
+            Assert.That(model.FullConstructor.Signature.Parameters.Any(p => p.Property == secondWrapper), Is.True);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ResourceDataExplicitFlattenIgnoresSafeFlattenOptOut(bool multipleLeaves)
+        {
+            var value = InputFactory.Property("value", InputPrimitiveType.String, isRequired: true);
+            var inner = InputFactory.Model("PayloadDetails", properties: multipleLeaves
+                ? [value, InputFactory.Property("count", InputPrimitiveType.Int32, isRequired: true)]
+                : [value],
+                decorators:
+                [
+                    new InputDecoratorInfo("Azure.ClientGenerator.Core.@clientOption", new Dictionary<string, BinaryData>
+                    {
+                        ["name"] = BinaryData.FromObjectAsJson("disable-safe-flatten"),
+                        ["value"] = BinaryData.FromObjectAsJson(true),
+                        ["scope"] = BinaryData.FromObjectAsJson("csharp")
+                    })
+                ]);
+            var wrapper = InputFactory.Property("payload", inner, isRequired: true);
+            typeof(InputModelProperty).GetProperty(nameof(InputModelProperty.Flatten))!.SetValue(wrapper, true);
+            var (client, models) = InputResourceData.ClientWithResource(isInputModel: true,
+                additionalProperties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [.. models, inner], clients: () => [client]);
+
+            var model = plugin.Object.TypeFactory.CreateModel(models.Single())!;
+
+            Assert.That(model, Is.TypeOf<ResourceDataModelProvider>());
+            Assert.That(plugin.Object.InputLibrary.SafeFlattenDisabledModels, Has.Member(inner));
+            var projections = model.Properties.OfType<FlattenedPropertyProvider>().ToArray();
+            Assert.That(projections.Select(p => p.Name),
+                Is.EqualTo(multipleLeaves ? new[] { "Value", "Count" } : new[] { "Value" }));
+            var storage = model.Properties.Single(p => p.Name == "Payload");
+            Assert.That(storage.Modifiers, Is.EqualTo(MethodSignatureModifiers.Internal));
+            Assert.That(projections.All(p => p.Path[0] == storage), Is.True);
+            Assert.That(model.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public))
+                .Signature.Parameters.Select(p => p.Name),
+                Is.EqualTo(multipleLeaves ? new[] { "value", "count" } : new[] { "value" }));
+            Assert.That(model.FullConstructor.Signature.Parameters.Any(p => p.Property == storage), Is.True);
+        }
+
         [TestCase("J")]
         [TestCase("W")]
         public void GeneratedArmModelsPreserveInheritedIdentity(string format)

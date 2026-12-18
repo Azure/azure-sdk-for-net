@@ -15,7 +15,6 @@ namespace Azure.Generator.Management
     public class ManagementInputLibrary : InputLibrary
     {
         private const string ArmProviderSchemaDecoratorName = "Azure.ClientGenerator.Core.@armProviderSchema";
-        private const string FlattenPropertyDecoratorName = "Azure.ResourceManager.@flattenProperty";
         private const string ClientOptionDecoratorName = "Azure.ClientGenerator.Core.@clientOption";
         private const string HasClientNameOverrideDecoratorName = "Azure.ResourceManager.@hasClientNameOverride";
         private const string DisableSafeFlattenKey = "disable-safe-flatten";
@@ -59,35 +58,6 @@ namespace Azure.Generator.Management
                 }
 
                 result[model.CrossLanguageDefinitionId] = model;
-            }
-            return result;
-        }
-
-        private IReadOnlyDictionary<InputModelType, IList<InputModelProperty>>? _flattenPropertyMap;
-        internal IReadOnlyDictionary<InputModelType, IList<InputModelProperty>> FlattenPropertyMap => _flattenPropertyMap ??= BuildFlattenPropertyMap();
-        private IReadOnlyDictionary<InputModelType, IList<InputModelProperty>> BuildFlattenPropertyMap()
-        {
-            var result = new Dictionary<InputModelType, IList<InputModelProperty>>();
-            foreach (var model in InputNamespace.Models)
-            {
-                foreach (var property in model.Properties)
-                {
-                    if (property.Decorators.Any(d => d.Name == FlattenPropertyDecoratorName))
-                    {
-                        // skip discriminator property
-                        if (property.IsDiscriminator)
-                        {
-                            ManagementClientGenerator.Instance.Emitter.ReportDiagnostic("general-warning", "Discriminator property should not be flattened.", targetCrossLanguageDefinitionId: model.CrossLanguageDefinitionId);
-                            continue;
-                        }
-                        if (!result.TryGetValue(model, out var properties))
-                        {
-                            properties = new List<InputModelProperty>();
-                            result[model] = properties;
-                        }
-                        properties.Add(property);
-                    }
-                }
             }
             return result;
         }

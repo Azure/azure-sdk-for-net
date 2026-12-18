@@ -23,6 +23,14 @@ namespace Azure.Generator.Management.Providers
 
         internal string NormalizeRequestModelName(string name) => NormalizeTypeNameForNewContract(name);
 
+        // Preserve the existing management metadata contract through upstream's
+        // per-wrapper eligibility hook, without running the retired flatten visitor.
+        protected override bool SupportsSafePropertyFlattening(InputModelType model) =>
+            base.SupportsSafePropertyFlattening(model) &&
+            !ManagementClientGenerator.Instance.InputLibrary.SafeFlattenDisabledModels.Contains(model);
+
+        protected override bool SupportsReadOnlyPropertyFlattening => true;
+
         protected override IReadOnlyList<ConstructorProvider> BuildConstructorsForBackCompatibility(IEnumerable<ConstructorProvider> originalConstructors)
         {
             var original = originalConstructors.ToArray();
