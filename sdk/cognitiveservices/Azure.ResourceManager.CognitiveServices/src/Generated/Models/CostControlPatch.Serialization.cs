@@ -15,8 +15,8 @@ using Azure.ResourceManager.CognitiveServices;
 namespace Azure.ResourceManager.CognitiveServices.Models
 {
     /// <summary>
-    /// A partial budget update. Omitting properties preserves all existing budget properties.
-    /// Setting properties to null or an empty object ({}) clears all existing budget properties.
+    /// A partial budget update. The properties member is required; omitting it returns HTTP 400.
+    /// Setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.
     /// A non-empty properties object updates the supplied fields according to their merge semantics; omitted fields retain their existing values.
     /// </summary>
     public partial class CostControlPatch : IJsonModel<CostControlPatch>
