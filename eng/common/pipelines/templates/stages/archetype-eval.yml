@@ -79,9 +79,10 @@ parameters:
     default: false
 
 extends:
-  # 1es-redirect picks Official (internal) vs Unofficial; its Use1ESOfficial defaults true.
+  # Evaluation pipelines are non-production and use the Unofficial 1ES template.
   template: /eng/pipelines/templates/stages/1es-redirect.yml
   parameters:
+    Use1ESOfficial: false
     # The checkbox controls compile-time egress; the account variable gates upload at runtime.
     # Keep trust policy in YAML, without hardcoding DevOps definition IDs in shared code.
     ${{ if and(parameters.publishDashboardResults, eq(variables['System.CollectionUri'], 'https://dev.azure.com/azure-sdk/'), eq(variables['System.TeamProject'], 'internal'), startsWith(variables['Build.Repository.Name'], 'Azure/'), not(endsWith(variables['Build.Repository.Name'], '-pr')), eq(variables['Build.SourceBranch'], 'refs/heads/main'), in(variables['Build.Reason'], 'IndividualCI', 'BatchedCI', 'Schedule', 'Manual')) }}:
