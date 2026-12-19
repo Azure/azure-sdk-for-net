@@ -97,10 +97,10 @@ namespace Azure.ResourceManager.CloudHealth.Models
             writer.WriteStringValue(AddRecommendedSignals.ToString());
             writer.WritePropertyName("specification"u8);
             writer.WriteObjectValue(Specification, options);
-            if (Optional.IsDefined(AddResourceHealthSignal))
+            if (Optional.IsDefined(PlatformSignals))
             {
-                writer.WritePropertyName("addResourceHealthSignal"u8);
-                writer.WriteStringValue(AddResourceHealthSignal.Value.ToString());
+                writer.WritePropertyName("platformSignals"u8);
+                writer.WriteObjectValue(PlatformSignals, options);
             }
             if (options.Format != "W" && Optional.IsDefined(Error))
             {
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
             HealthModelDiscoveryRuleRelationshipDiscoveryBehavior discoverRelationships = default;
             HealthModelDiscoveryRuleRecommendedSignalsBehavior addRecommendedSignals = default;
             HealthModelDiscoveryRuleSpecification specification = default;
-            ResourceHealthAvailabilityStateSignalBehavior? addResourceHealthSignal = default;
+            PlatformSignals platformSignals = default;
             HealthModelDiscoveryError error = default;
             string entityName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -200,13 +200,13 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     specification = HealthModelDiscoveryRuleSpecification.DeserializeHealthModelDiscoveryRuleSpecification(prop.Value, options);
                     continue;
                 }
-                if (prop.NameEquals("addResourceHealthSignal"u8))
+                if (prop.NameEquals("platformSignals"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    addResourceHealthSignal = new ResourceHealthAvailabilityStateSignalBehavior(prop.Value.GetString());
+                    platformSignals = PlatformSignals.DeserializePlatformSignals(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("error"u8))
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 discoverRelationships,
                 addRecommendedSignals,
                 specification,
-                addResourceHealthSignal,
+                platformSignals,
                 error,
                 entityName,
                 additionalBinaryDataProperties);

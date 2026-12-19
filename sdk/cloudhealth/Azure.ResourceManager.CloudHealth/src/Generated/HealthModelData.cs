@@ -43,18 +43,9 @@ namespace Azure.ResourceManager.CloudHealth
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal HealthModelProperties Properties { get; set; }
+        public HealthModelProperties Properties { get; set; }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }
-
-        /// <summary> The status of the last operation. </summary>
-        public HealthModelProvisioningState? HealthModelProvisioningState
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ProvisioningState;
-            }
-        }
     }
 }

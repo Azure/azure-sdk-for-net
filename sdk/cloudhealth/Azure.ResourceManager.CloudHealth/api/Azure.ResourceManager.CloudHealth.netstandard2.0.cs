@@ -92,6 +92,7 @@ namespace Azure.ResourceManager.CloudHealth
         public HealthModelData(Azure.Core.AzureLocation location) { }
         public Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? HealthModelProvisioningState { get { throw null; } }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.HealthModelProperties Properties { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -213,6 +214,8 @@ namespace Azure.ResourceManager.CloudHealth
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.HealthModelEntityData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.CloudHealth.HealthModelEntityResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.CloudHealth.HealthModelEntityData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.CloudHealth.HealthModelEntityResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.CloudHealth.HealthModelEntityData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.CloudHealth.HealthModelEntityResource> UpdateProperties(Azure.WaitUntil waitUntil, Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.CloudHealth.HealthModelEntityResource>> UpdatePropertiesAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
     public partial class HealthModelRelationshipCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.CloudHealth.HealthModelRelationshipResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.HealthModelRelationshipResource>, System.Collections.IEnumerable
     {
@@ -412,10 +415,16 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public static Azure.ResourceManager.CloudHealth.Models.EntityHistoryContent EntityHistoryContent(System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), int? top = default(int?), string nextMarker = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.EntityHistoryResult EntityHistoryResult(string entityName = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.HealthStateTransition> history = null, string nextMarker = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.EntitySignalEvaluationRule EntitySignalEvaluationRule(Azure.ResourceManager.CloudHealth.Models.EntitySignalThresholdRule degradedRule = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalThresholdRule unhealthyRule = null) { throw null; }
-        public static Azure.ResourceManager.CloudHealth.Models.EntitySignalGroups EntitySignalGroups(Azure.ResourceManager.CloudHealth.Models.HealthModelResourceSignals azureResource = null, Azure.ResourceManager.CloudHealth.Models.LogAnalyticsSignals azureLogAnalytics = null, Azure.ResourceManager.CloudHealth.Models.MonitorWorkspaceSignals azureMonitorWorkspace = null, Azure.ResourceManager.CloudHealth.Models.HealthModelDependenciesSignalGroup dependencies = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.HealthModelExternalSignal> externalSignals = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.EntitySignalGroups EntitySignalGroups(Azure.ResourceManager.CloudHealth.Models.HealthModelResourceSignals azureResource = null, Azure.ResourceManager.CloudHealth.Models.LogAnalyticsSignals azureLogAnalytics = null, Azure.ResourceManager.CloudHealth.Models.MonitorWorkspaceSignals azureMonitorWorkspace = null, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals genevaMetrics = null, Azure.ResourceManager.CloudHealth.Models.HealthModelDependenciesSignalGroup dependencies = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.HealthModelExternalSignal> externalSignals = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.EntitySignalGroups EntitySignalGroups(Azure.ResourceManager.CloudHealth.Models.HealthModelResourceSignals azureResource, Azure.ResourceManager.CloudHealth.Models.LogAnalyticsSignals azureLogAnalytics, Azure.ResourceManager.CloudHealth.Models.MonitorWorkspaceSignals azureMonitorWorkspace, Azure.ResourceManager.CloudHealth.Models.HealthModelDependenciesSignalGroup dependencies, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.HealthModelExternalSignal> externalSignals) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.EntitySignalHistoryContent EntitySignalHistoryContent(string signalName = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), int? top = default(int?), string nextMarker = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.EntitySignalHistoryResult EntitySignalHistoryResult(string entityName = null, string signalName = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.HealthModelSignalHistoryDataPoint> history = null, string nextMarker = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.EntitySignalThresholdRule EntitySignalThresholdRule(Azure.ResourceManager.CloudHealth.Models.EntitySignalOperator signalOperator = default(Azure.ResourceManager.CloudHealth.Models.EntitySignalOperator), double? threshold = default(double?), Azure.ResourceManager.CloudHealth.Models.EntityDynamicThresholdSensitivity? sensitivity = default(Azure.ResourceManager.CloudHealth.Models.EntityDynamicThresholdSensitivity?)) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties EntityUpdateProperties(string displayName = null, float? healthObjective = default(float?), Azure.ResourceManager.CloudHealth.Models.HealthModelEntityImpact? impact = default(Azure.ResourceManager.CloudHealth.Models.HealthModelEntityImpact?), System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent canvasPosition = null, Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent icon = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension GenevaMetricDimension(string name = null, Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator? filterOperator = default(Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator?), System.Collections.Generic.IEnumerable<string> values = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal GenevaMetricsSignal(string name = null, string signalDefinitionName = null, Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus status = null, string metricNamespace = null, string metricName = null, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType? samplingType = default(Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType?), System.TimeSpan? timeGrain = default(System.TimeSpan?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension> dimensions = null, string displayName = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval? refreshInterval = default(Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval?), string dataUnit = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalEvaluationRule evaluationRules = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties GenevaMetricsSignalDefinitionProperties(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? provisioningState = default(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState?), string displayName = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval? refreshInterval = default(Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval?), System.Collections.Generic.IDictionary<string, string> tags = null, string dataUnit = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalEvaluationRule evaluationRules = null, string metricNamespace = null, string metricName = null, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType samplingType = default(Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType), System.TimeSpan timeGrain = default(System.TimeSpan), System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension> dimensions = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals GenevaMetricsSignals(string authenticationSetting = null, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment environment = default(Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment), string account = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal> signals = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.HealthModelAuthenticationSettingData HealthModelAuthenticationSettingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.CloudHealth.Models.HealthModelAuthenticationSettingProperties properties = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelAuthenticationSettingProperties HealthModelAuthenticationSettingProperties(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? provisioningState = default(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState?), string displayName = null, string authenticationKind = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.HealthModelData HealthModelData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? healthModelProvisioningState = default(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState?), Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
@@ -425,11 +434,16 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryRuleProperties HealthModelDiscoveryRuleProperties(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? provisioningState = default(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState?), string displayName = null, string authenticationSetting = null, Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryRuleRelationshipDiscoveryBehavior discoverRelationships = default(Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryRuleRelationshipDiscoveryBehavior), Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryRuleRecommendedSignalsBehavior addRecommendedSignals = default(Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryRuleRecommendedSignalsBehavior), Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryRuleSpecification specification = null, Azure.ResourceManager.CloudHealth.Models.ResourceHealthAvailabilityStateSignalBehavior? addResourceHealthSignal = default(Azure.ResourceManager.CloudHealth.Models.ResourceHealthAvailabilityStateSignalBehavior?), Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryError error = null, string entityName = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryRuleSpecification HealthModelDiscoveryRuleSpecification(string kind = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinates HealthModelEntityCoordinates(float x = 0f, float y = 0f) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent HealthModelEntityCoordinatesContent(float? x = default(float?), float? y = default(float?)) { throw null; }
         public static Azure.ResourceManager.CloudHealth.HealthModelEntityData HealthModelEntityData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.CloudHealth.Models.HealthModelEntityProperties properties = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIcon HealthModelEntityIcon(string iconName = null, string customData = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent HealthModelEntityIconContent(string iconName = null, string customData = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch HealthModelEntityPatch(Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties properties = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelEntityProperties HealthModelEntityProperties(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? provisioningState = default(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState?), string displayName = null, Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinates canvasPosition = null, Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIcon icon = null, float? healthObjective = default(float?), Azure.ResourceManager.CloudHealth.Models.HealthModelEntityImpact? impact = default(Azure.ResourceManager.CloudHealth.Models.HealthModelEntityImpact?), System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalGroups signalGroups = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.HealthModelSignalAggregationGroup> signalAggregationGroups = null, string discoveredBy = null, Azure.ResourceManager.CloudHealth.Models.EntityHealthState? healthState = default(Azure.ResourceManager.CloudHealth.Models.EntityHealthState?), Azure.ResourceManager.CloudHealth.Models.EntityAlerts alerts = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelExternalSignal HealthModelExternalSignal(string name = null, string signalDefinitionName = null, Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus status = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalEvaluationRule evaluationRules = null) { throw null; }
-        public static Azure.ResourceManager.CloudHealth.Models.HealthModelPatch HealthModelPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.HealthModelPatch HealthModelPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity, System.Collections.Generic.IDictionary<string, string> tags) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.HealthModelPatch HealthModelPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.HealthModelProperties HealthModelProperties(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? provisioningState = default(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState?), System.Uri dataPlaneUri = null, Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess? publicNetworkAccess = default(Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess?), System.Collections.Generic.IEnumerable<string> dataPlaneIPAllowList = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.HealthModelRelationshipData HealthModelRelationshipData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.CloudHealth.Models.HealthModelRelationshipProperties properties = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelRelationshipProperties HealthModelRelationshipProperties(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? provisioningState = default(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState?), string displayName = null, string parentEntityName = null, string childEntityName = null, System.Collections.Generic.IDictionary<string, string> tags = null, string discoveredBy = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelResourceMetricSignal HealthModelResourceMetricSignal(string name = null, string signalDefinitionName = null, Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus status = null, string metricNamespace = null, string metricName = null, string timeGrain = null, Azure.ResourceManager.CloudHealth.Models.HealthModelMetricAggregationType? aggregationType = default(Azure.ResourceManager.CloudHealth.Models.HealthModelMetricAggregationType?), string dimensionFilter = null, string displayName = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval? refreshInterval = default(Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval?), string dataUnit = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalEvaluationRule evaluationRules = null) { throw null; }
@@ -442,6 +456,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelSignalInstanceProperties HealthModelSignalInstanceProperties(string signalKind = null, string name = null, string signalDefinitionName = null, Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus status = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelSignalRecommendationConfiguration HealthModelSignalRecommendationConfiguration(string signalKind = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus HealthModelSignalStatus(Azure.ResourceManager.CloudHealth.Models.EntityHealthState? healthState = default(Azure.ResourceManager.CloudHealth.Models.EntityHealthState?), double? value = default(double?), System.DateTimeOffset? reportedOn = default(System.DateTimeOffset?), string error = null, string additionalContext = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties HealthModelUpdateProperties(Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess? publicNetworkAccess = default(Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess?), System.Collections.Generic.IEnumerable<string> dataPlaneIPAllowList = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthReportEvaluationRule HealthReportEvaluationRule(Azure.ResourceManager.CloudHealth.Models.EntitySignalThresholdRule degradedRule = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalThresholdRule unhealthyRule = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.HealthStateTransition HealthStateTransition(Azure.ResourceManager.CloudHealth.Models.EntityHealthState previousState = default(Azure.ResourceManager.CloudHealth.Models.EntityHealthState), Azure.ResourceManager.CloudHealth.Models.EntityHealthState newState = default(Azure.ResourceManager.CloudHealth.Models.EntityHealthState), System.DateTimeOffset occurredOn = default(System.DateTimeOffset), string reason = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.LogAnalyticsQueryRecommendationConfiguration LogAnalyticsQueryRecommendationConfiguration(string queryText = null, string timeGrain = null, string valueColumnName = null, System.Collections.Generic.IEnumerable<string> requiredTables = null, System.Collections.Generic.IEnumerable<string> requiredDiagnosticSettingCategories = null) { throw null; }
@@ -450,6 +465,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public static Azure.ResourceManager.CloudHealth.Models.LogAnalyticsSignals LogAnalyticsSignals(string authenticationSetting = null, Azure.Core.ResourceIdentifier logAnalyticsWorkspaceResourceId = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.LogAnalyticsSignal> signals = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.ManagedIdentityAuthenticationSettingProperties ManagedIdentityAuthenticationSettingProperties(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? provisioningState = default(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState?), string displayName = null, string managedIdentityName = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.MonitorWorkspaceSignals MonitorWorkspaceSignals(string authenticationSetting = null, Azure.Core.ResourceIdentifier azureMonitorWorkspaceResourceId = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.CloudHealth.Models.PrometheusMetricsSignal> signals = null) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.PlatformSignals PlatformSignals(Azure.ResourceManager.CloudHealth.Models.ResourceHealthSignal azureResourceHealth = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.PrometheusMetricsRecommendationConfiguration PrometheusMetricsRecommendationConfiguration(string queryText = null, string timeGrain = null, System.Collections.Generic.IEnumerable<string> requiredMetrics = null, System.Collections.Generic.IEnumerable<string> requiredScrapeTargets = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.PrometheusMetricsSignal PrometheusMetricsSignal(string name = null, string signalDefinitionName = null, Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus status = null, string queryText = null, string timeGrain = null, string displayName = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval? refreshInterval = default(Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval?), string dataUnit = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalEvaluationRule evaluationRules = null) { throw null; }
         public static Azure.ResourceManager.CloudHealth.Models.PrometheusMetricsSignalDefinitionProperties PrometheusMetricsSignalDefinitionProperties(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? provisioningState = default(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState?), string displayName = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval? refreshInterval = default(Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval?), System.Collections.Generic.IDictionary<string, string> tags = null, string dataUnit = null, Azure.ResourceManager.CloudHealth.Models.EntitySignalEvaluationRule evaluationRules = null, string queryText = null, string timeGrain = null) { throw null; }
@@ -719,6 +735,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public Azure.ResourceManager.CloudHealth.Models.HealthModelResourceSignals AzureResource { get { throw null; } set { } }
         public Azure.ResourceManager.CloudHealth.Models.HealthModelDependenciesSignalGroup Dependencies { get { throw null; } set { } }
         public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.CloudHealth.Models.HealthModelExternalSignal> ExternalSignals { get { throw null; } }
+        public Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals GenevaMetrics { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.CloudHealth.Models.EntitySignalGroups JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.CloudHealth.Models.EntitySignalGroups PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -824,6 +841,170 @@ namespace Azure.ResourceManager.CloudHealth.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.EntitySignalThresholdRule>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.EntitySignalThresholdRule>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class EntityUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties>
+    {
+        public EntityUpdateProperties() { }
+        public Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent CanvasPosition { get { throw null; } set { } }
+        public string DisplayName { get { throw null; } set { } }
+        public float? HealthObjective { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent Icon { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.HealthModelEntityImpact? Impact { get { throw null; } set { } }
+        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class GenevaMetricDimension : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension>
+    {
+        public GenevaMetricDimension(string name) { }
+        public Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator? FilterOperator { get { throw null; } set { } }
+        public string Name { get { throw null; } set { } }
+        public System.Collections.Generic.IList<string> Values { get { throw null; } }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct GenevaMetricDimensionFilterOperator : System.IEquatable<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public GenevaMetricDimensionFilterOperator(string value) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator Exclude { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator Include { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator left, Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator right) { throw null; }
+        public static implicit operator Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator left, Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimensionFilterOperator right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct GenevaMetricsEnvironment : System.IEquatable<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public GenevaMetricsEnvironment(string value) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment Bleu { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment Delos { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment Fairfax { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment GovSG { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment Integration { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment InternalTest { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment Mooncake { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment Ppe { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment Production { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment USNat { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment USSec { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment left, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment right) { throw null; }
+        public static implicit operator Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment left, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct GenevaMetricsSamplingType : System.IEquatable<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public GenevaMetricsSamplingType(string value) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Average { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Count { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Maximum { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Minimum { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType NullableAverage { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Percentile50th { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Percentile75th { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Percentile90th { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Percentile95th { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Percentile9999th { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Percentile999th { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Percentile99th { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Rate { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType Sum { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType left, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType left, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class GenevaMetricsSignal : Azure.ResourceManager.CloudHealth.Models.HealthModelSignalInstanceProperties, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal>
+    {
+        public GenevaMetricsSignal(string name) { }
+        public string DataUnit { get { throw null; } set { } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension> Dimensions { get { throw null; } }
+        public string DisplayName { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.EntitySignalEvaluationRule EvaluationRules { get { throw null; } set { } }
+        public string MetricName { get { throw null; } set { } }
+        public string MetricNamespace { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.EntitySignalRefreshInterval? RefreshInterval { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType? SamplingType { get { throw null; } set { } }
+        public System.TimeSpan? TimeGrain { get { throw null; } set { } }
+        protected override Azure.ResourceManager.CloudHealth.Models.HealthModelSignalInstanceProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected override Azure.ResourceManager.CloudHealth.Models.HealthModelSignalInstanceProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class GenevaMetricsSignalDefinitionProperties : Azure.ResourceManager.CloudHealth.Models.HealthModelSignalDefinitionProperties, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties>
+    {
+        public GenevaMetricsSignalDefinitionProperties(Azure.ResourceManager.CloudHealth.Models.EntitySignalEvaluationRule evaluationRules, string metricNamespace, string metricName, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType samplingType, System.TimeSpan timeGrain) { }
+        public System.Collections.Generic.IList<Azure.ResourceManager.CloudHealth.Models.GenevaMetricDimension> Dimensions { get { throw null; } }
+        public string MetricName { get { throw null; } set { } }
+        public string MetricNamespace { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSamplingType SamplingType { get { throw null; } set { } }
+        public System.TimeSpan TimeGrain { get { throw null; } set { } }
+        protected override Azure.ResourceManager.CloudHealth.Models.HealthModelSignalDefinitionProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected override Azure.ResourceManager.CloudHealth.Models.HealthModelSignalDefinitionProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignalDefinitionProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class GenevaMetricsSignals : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals>
+    {
+        public GenevaMetricsSignals(string authenticationSetting, Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment environment, string account) { }
+        public string Account { get { throw null; } set { } }
+        public string AuthenticationSetting { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.GenevaMetricsEnvironment Environment { get { throw null; } set { } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignal> Signals { get { throw null; } }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.GenevaMetricsSignals>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public abstract partial class HealthModelAuthenticationSettingProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelAuthenticationSettingProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelAuthenticationSettingProperties>
     {
         internal HealthModelAuthenticationSettingProperties() { }
@@ -882,6 +1063,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public string DisplayName { get { throw null; } set { } }
         public string EntityName { get { throw null; } }
         public Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryError Error { get { throw null; } }
+        public Azure.ResourceManager.CloudHealth.Models.PlatformSignals PlatformSignals { get { throw null; } set { } }
         public Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? ProvisioningState { get { throw null; } }
         public Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryRuleSpecification Specification { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelDiscoveryRuleProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -956,6 +1138,21 @@ namespace Azure.ResourceManager.CloudHealth.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinates>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinates>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class HealthModelEntityCoordinatesContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent>
+    {
+        public HealthModelEntityCoordinatesContent() { }
+        public float? X { get { throw null; } set { } }
+        public float? Y { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityCoordinatesContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class HealthModelEntityIcon : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIcon>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIcon>
     {
         public HealthModelEntityIcon(string iconName) { }
@@ -970,6 +1167,21 @@ namespace Azure.ResourceManager.CloudHealth.Models
         Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIcon System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIcon>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIcon>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIcon>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class HealthModelEntityIconContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent>
+    {
+        public HealthModelEntityIconContent() { }
+        public string CustomData { get { throw null; } set { } }
+        public string IconName { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityIconContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct HealthModelEntityImpact : System.IEquatable<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityImpact>
@@ -988,6 +1200,20 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public static implicit operator Azure.ResourceManager.CloudHealth.Models.HealthModelEntityImpact? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.CloudHealth.Models.HealthModelEntityImpact left, Azure.ResourceManager.CloudHealth.Models.HealthModelEntityImpact right) { throw null; }
         public override string ToString() { throw null; }
+    }
+    public partial class HealthModelEntityPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch>
+    {
+        public HealthModelEntityPatch() { }
+        public Azure.ResourceManager.CloudHealth.Models.EntityUpdateProperties Properties { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class HealthModelEntityProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelEntityProperties>
     {
@@ -1053,6 +1279,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
     {
         public HealthModelPatch() { }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties Properties { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1063,6 +1290,23 @@ namespace Azure.ResourceManager.CloudHealth.Models
         Azure.ResourceManager.CloudHealth.Models.HealthModelPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class HealthModelProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelProperties>
+    {
+        public HealthModelProperties() { }
+        public System.Collections.Generic.IList<string> DataPlaneIPAllowList { get { throw null; } }
+        public System.Uri DataPlaneUri { get { throw null; } }
+        public Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess? PublicNetworkAccess { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct HealthModelProvisioningState : System.IEquatable<Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState>
@@ -1082,6 +1326,23 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public static implicit operator Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState (string value) { throw null; }
         public static implicit operator Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState left, Azure.ResourceManager.CloudHealth.Models.HealthModelProvisioningState right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct HealthModelPublicNetworkAccess : System.IEquatable<Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public HealthModelPublicNetworkAccess(string value) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess Disabled { get { throw null; } }
+        public static Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess Enabled { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess left, Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess right) { throw null; }
+        public static implicit operator Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess left, Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess right) { throw null; }
         public override string ToString() { throw null; }
     }
     public partial class HealthModelRelationshipProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelRelationshipProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelRelationshipProperties>
@@ -1131,6 +1392,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public string AuthenticationSetting { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier AzureResourceId { get { throw null; } set { } }
         public string AzureResourceKind { get { throw null; } set { } }
+        public Azure.ResourceManager.CloudHealth.Models.PlatformSignals PlatformSignals { get { throw null; } set { } }
         public Azure.ResourceManager.CloudHealth.Models.ResourceHealthSignal ResourceHealth { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.CloudHealth.Models.HealthModelResourceMetricSignal> Signals { get { throw null; } }
         protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelResourceSignals JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1269,6 +1531,21 @@ namespace Azure.ResourceManager.CloudHealth.Models
         Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelSignalStatus>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class HealthModelUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties>
+    {
+        public HealthModelUpdateProperties() { }
+        public System.Collections.Generic.IList<string> DataPlaneIPAllowList { get { throw null; } }
+        public Azure.ResourceManager.CloudHealth.Models.HealthModelPublicNetworkAccess? PublicNetworkAccess { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthModelUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class HealthReportEvaluationRule : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.HealthReportEvaluationRule>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.HealthReportEvaluationRule>
     {
@@ -1438,6 +1715,20 @@ namespace Azure.ResourceManager.CloudHealth.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.MonitorWorkspaceSignals>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.MonitorWorkspaceSignals>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class PlatformSignals : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.PlatformSignals>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.PlatformSignals>
+    {
+        public PlatformSignals() { }
+        public Azure.ResourceManager.CloudHealth.Models.ResourceHealthSignal AzureResourceHealth { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.PlatformSignals JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.CloudHealth.Models.PlatformSignals PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.CloudHealth.Models.PlatformSignals System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.PlatformSignals>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.PlatformSignals>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.CloudHealth.Models.PlatformSignals System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.PlatformSignals>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.PlatformSignals>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.PlatformSignals>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class PrometheusMetricsRecommendationConfiguration : Azure.ResourceManager.CloudHealth.Models.HealthModelSignalRecommendationConfiguration, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.PrometheusMetricsRecommendationConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.PrometheusMetricsRecommendationConfiguration>
     {
         internal PrometheusMetricsRecommendationConfiguration() { }
@@ -1528,6 +1819,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         private readonly object _dummy;
         private readonly int _dummyPrimitive;
         public ResourceHealthAvailabilityStateSignalBehavior(string value) { throw null; }
+        public static Azure.ResourceManager.CloudHealth.Models.ResourceHealthAvailabilityStateSignalBehavior Automatic { get { throw null; } }
         public static Azure.ResourceManager.CloudHealth.Models.ResourceHealthAvailabilityStateSignalBehavior Disabled { get { throw null; } }
         public static Azure.ResourceManager.CloudHealth.Models.ResourceHealthAvailabilityStateSignalBehavior Enabled { get { throw null; } }
         public bool Equals(Azure.ResourceManager.CloudHealth.Models.ResourceHealthAvailabilityStateSignalBehavior other) { throw null; }
@@ -1594,6 +1886,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
     public partial class ResourceHealthSignal : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.CloudHealth.Models.ResourceHealthSignal>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.CloudHealth.Models.ResourceHealthSignal>
     {
         public ResourceHealthSignal() { }
+        public Azure.ResourceManager.CloudHealth.Models.ResourceHealthAvailabilityStateSignalBehavior? Configuration { get { throw null; } set { } }
         public Azure.ResourceManager.CloudHealth.Models.ResourceHealthAvailabilityStateSignalBehavior? Enabled { get { throw null; } set { } }
         public string SignalName { get { throw null; } }
         public Azure.ResourceManager.CloudHealth.Models.ResourceHealthSignalStatus Status { get { throw null; } }

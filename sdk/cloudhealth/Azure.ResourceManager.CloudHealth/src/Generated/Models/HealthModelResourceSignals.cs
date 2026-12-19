@@ -37,15 +37,15 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <param name="azureResourceId"> Azure resource ID. </param>
         /// <param name="azureResourceKind"> Azure resource kind (e.g., 'functionapp'). Populated by the UI for icon rendering. Can be null if not populated. </param>
         /// <param name="signals"> Signals assigned to this group. </param>
-        /// <param name="resourceHealth"> Optional configuration for automatically adding a signal based on the resource's availability state in Azure Resource Health. </param>
+        /// <param name="platformSignals"> Configuration and system-managed details for platform signals. Omission uses automatic assignment; responses include the normalized policy. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HealthModelResourceSignals(string authenticationSetting, ResourceIdentifier azureResourceId, string azureResourceKind, IList<HealthModelResourceMetricSignal> signals, ResourceHealthSignal resourceHealth, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HealthModelResourceSignals(string authenticationSetting, ResourceIdentifier azureResourceId, string azureResourceKind, IList<HealthModelResourceMetricSignal> signals, PlatformSignals platformSignals, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AuthenticationSetting = authenticationSetting;
             AzureResourceId = azureResourceId;
             AzureResourceKind = azureResourceKind;
             Signals = signals;
-            ResourceHealth = resourceHealth;
+            PlatformSignals = platformSignals;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <summary> Signals assigned to this group. </summary>
         public IList<HealthModelResourceMetricSignal> Signals { get; }
 
-        /// <summary> Optional configuration for automatically adding a signal based on the resource's availability state in Azure Resource Health. </summary>
-        public ResourceHealthSignal ResourceHealth { get; set; }
+        /// <summary> Configuration and system-managed details for platform signals. Omission uses automatic assignment; responses include the normalized policy. </summary>
+        public PlatformSignals PlatformSignals { get; set; }
     }
 }

@@ -12,7 +12,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary>
     /// Additional properties for signal instances assigned to an entity
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="HealthModelExternalSignal"/>, <see cref="HealthModelResourceMetricSignal"/>, <see cref="LogAnalyticsSignal"/>, and <see cref="PrometheusMetricsSignal"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="GenevaMetricsSignal"/>, <see cref="HealthModelExternalSignal"/>, <see cref="HealthModelResourceMetricSignal"/>, <see cref="LogAnalyticsSignal"/>, and <see cref="PrometheusMetricsSignal"/>.
     /// </summary>
     public abstract partial class HealthModelSignalInstanceProperties
     {

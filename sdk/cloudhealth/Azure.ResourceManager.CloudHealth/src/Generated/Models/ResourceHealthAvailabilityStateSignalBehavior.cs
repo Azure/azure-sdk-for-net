@@ -15,10 +15,11 @@ namespace Azure.ResourceManager.CloudHealth.Models
     public readonly partial struct ResourceHealthAvailabilityStateSignalBehavior : IEquatable<ResourceHealthAvailabilityStateSignalBehavior>
     {
         private readonly string _value;
-        /// <summary> Automatically add resource health availability state signal. </summary>
-        private const string EnabledValue = "Enabled";
+        /// <summary> Apply Resource Health when the resource supports it. </summary>
+        private const string AutomaticValue = "Automatic";
         /// <summary> Do not automatically add resource health availability state signal. </summary>
         private const string DisabledValue = "Disabled";
+        private const string EnabledValue = "Enabled";
 
         /// <summary> Initializes a new instance of <see cref="ResourceHealthAvailabilityStateSignalBehavior"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -30,11 +31,14 @@ namespace Azure.ResourceManager.CloudHealth.Models
             _value = value;
         }
 
-        /// <summary> Automatically add resource health availability state signal. </summary>
-        public static ResourceHealthAvailabilityStateSignalBehavior Enabled { get; } = new ResourceHealthAvailabilityStateSignalBehavior(EnabledValue);
+        /// <summary> Apply Resource Health when the resource supports it. </summary>
+        public static ResourceHealthAvailabilityStateSignalBehavior Automatic { get; } = new ResourceHealthAvailabilityStateSignalBehavior(AutomaticValue);
 
         /// <summary> Do not automatically add resource health availability state signal. </summary>
         public static ResourceHealthAvailabilityStateSignalBehavior Disabled { get; } = new ResourceHealthAvailabilityStateSignalBehavior(DisabledValue);
+
+        /// <summary> Gets the Enabled. </summary>
+        public static ResourceHealthAvailabilityStateSignalBehavior Enabled { get; } = new ResourceHealthAvailabilityStateSignalBehavior(EnabledValue);
 
         /// <summary> Determines if two <see cref="ResourceHealthAvailabilityStateSignalBehavior"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
