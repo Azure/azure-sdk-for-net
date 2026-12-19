@@ -114,7 +114,9 @@ Set `EnableAuthenticationRefresh = true` on the negotiate binding for the same h
 
 The client sends its connection token in `X-SignalR-Connection-Token` by default. This token identifies the connection, not the user. `UserId` is forwarded for SignalR's same-user check; when it is omitted, include `sub` in `ClaimTypeList` to use the ID token subject, matching negotiate behavior. `AuthenticationExpiresOnClaimType` selects a Unix-seconds claim from `IdToken` and caps it at that token's `exp`. It defaults to `exp` for refresh. `ClaimTypeList` selects application claims from the same ID token; an empty list replaces the existing application claims with none.
 
-The binding returns `null` without calling SignalR if the connection token or the required verified identity claims are missing or invalid. Management SDK failures, including user mismatch and connection not found, fail the binding rather than being mapped to HTTP responses by the function.
+Bind to `SignalRRefreshResult` when the function needs to choose the HTTP response. `MissingConnectionToken` and `Unauthorized` report local input failures; `Forbidden` reports a user mismatch; and `ConnectionNotFound` reports a missing, disconnected, or unsupported connection. On success, `ConnectionInfo` contains the refreshed token. These known statuses are reported only for the result binding; binding directly to `SignalRConnectionInfo` preserves the existing `null`/exception behavior. Unknown Management SDK failures always fail the binding as 5xx.
+
+The function should normally map `MissingConnectionToken` to 400, `Unauthorized` to 401, `Forbidden` to 403, and `ConnectionNotFound` to 404.
 
 For negotiate, `EnableAuthenticationRefresh = true` defaults the deadline to `IdToken`'s `exp`. Set `AuthenticationExpiresOnClaimType` to another Unix-seconds claim when the application uses a shorter deadline.
 
