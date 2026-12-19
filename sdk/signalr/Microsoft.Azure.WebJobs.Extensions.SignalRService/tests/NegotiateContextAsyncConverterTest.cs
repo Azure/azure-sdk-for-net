@@ -1,8 +1,13 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Azure.SignalR;
 using Microsoft.Azure.SignalR.Management;
@@ -11,6 +16,7 @@ using Microsoft.Azure.WebJobs.Extensions.SignalRService;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using Moq;
 using Xunit;
 using Constants = Microsoft.Azure.WebJobs.Extensions.SignalRService.Constants;
 
@@ -52,7 +58,45 @@ namespace SignalRServiceExtension.Tests
             {
                 AddEndpointsToConfiguration(configuration, e);
             }
+
             return configuration;
+        }
+
+        [Fact]
+        public async Task ConvertAsync_RefreshEnabled_ForwardsOptionsToEachEndpoint()
+        {
+            var result = (NegotiationResult)Activator.CreateInstance(typeof(NegotiationResult),
+                BindingFlags.Instance | BindingFlags.NonPublic, binder: null,
+                args: new object[] { "https://example.test/client", "access-token", 111 }, culture: null);
+            var endpoints = PrimaryEndpoints.Take(2).ToArray();
+            var hub = new Mock<ServiceHubContext>(MockBehavior.Strict);
+            hub.Setup(c => c.GetServiceEndpoints()).Returns(endpoints);
+            var subHub = new Mock<ServiceHubContext>(MockBehavior.Strict);
+            hub.Setup(c => c.WithEndpoints(It.IsAny<IEnumerable<ServiceEndpoint>>())).Returns(subHub.Object);
+            var expiresOn = new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero);
+            subHub.Setup(c => c.NegotiateWithTokenLifetimeAsync(It.Is<NegotiationOptions>(options =>
+                options.TokenLifetime == TimeSpan.FromSeconds(300) &&
+                options.AuthenticationExpiresOn == expiresOn &&
+                options.CloseOnAuthenticationExpiration), It.IsAny<CancellationToken>())).ReturnsAsync(result);
+            var store = Mock.Of<IServiceManagerStore>(s =>
+                s.GetOrAddByConnectionStringKey(It.IsAny<string>()).GetAsync(HubName) == new ValueTask<IServiceHubContext>(hub.Object));
+            var converter = new NegotiationContextAsyncConverter(store);
+
+            var context = await converter.ConvertAsync(new SignalRNegotiationAttribute
+            {
+                HubName = HubName,
+                EnableAuthenticationRefresh = true,
+                TokenLifetimeSeconds = 300,
+                IdToken = new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
+                    claims: new[] { new Claim("deadline", expiresOn.ToUnixTimeSeconds().ToString()) },
+                    expires: expiresOn.AddHours(1).UtcDateTime)),
+                AuthenticationExpiresOnClaimType = "deadline",
+                CloseOnAuthenticationExpiration = true,
+            }, CancellationToken.None);
+
+            Assert.Equal(2, context.Endpoints.Count());
+            Assert.All(context.Endpoints, endpoint => Assert.Equal(111, endpoint.ConnectionInfo.TokenLifetimeSeconds));
+            subHub.Verify(c => c.NegotiateWithTokenLifetimeAsync(It.IsAny<NegotiationOptions>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
         }
 
         private static void AddEndpointsToConfiguration(IConfiguration configuration, ServiceEndpoint endpoint)

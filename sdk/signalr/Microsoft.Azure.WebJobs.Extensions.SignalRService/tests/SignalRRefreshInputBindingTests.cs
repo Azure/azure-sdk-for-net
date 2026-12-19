@@ -1,0 +1,289 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
+using System.Reflection;
+using System.Security.Claims;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Azure.SignalR.Common;
+using Microsoft.Azure.SignalR.Management;
+using Microsoft.Azure.WebJobs;
+using Microsoft.Azure.WebJobs.Extensions.SignalRService;
+using Microsoft.Azure.WebJobs.Host.Bindings;
+using Microsoft.Extensions.Configuration;
+using Moq;
+using Xunit;
+
+namespace SignalRServiceExtension.Tests
+{
+    [Collection("SignalR input binding tests")]
+    public class SignalRRefreshInputBindingTests
+    {
+        private const string HubName = "TestHub";
+        private const string HeaderName = "X-SignalR-Connection-Token";
+        private const string ConnectionToken = "connection-token";
+        private const string ConnectionSetting = Constants.AzureSignalRConnectionStringName;
+        private const string UserMismatchMessage = "The refreshed token resolves to a different user (ConnectionUserMismatch).";
+        private const string ConnectionNotFoundMessage = "The target connection was not found, is disconnected, or uses an unsupported negotiate version.";
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task BindAsync_UsesIdTokenForUserClaimsAndDeadline(bool explicitConnectionToken)
+        {
+            var deadline = DateTimeOffset.UtcNow.AddMinutes(30);
+            var tokenExpiration = deadline.AddMinutes(30);
+            var token = CreateToken(tokenExpiration,
+                new Claim("deadline", deadline.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture)),
+                new Claim("sub", "verified-user"),
+                new Claim("display", "verified-claim"),
+                new Claim("private", "not-requested"));
+            var (binding, service) = CreateBinding();
+            RefreshConnectionAuthenticationOptions captured = null;
+            service.Setup(c => c.RefreshConnectionAuthenticationAsync(
+                    explicitConnectionToken ? "explicit-token" : ConnectionToken,
+                    It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
+                .Callback<string, RefreshConnectionAuthenticationOptions, CancellationToken>((_, options, _) => captured = options)
+                .ReturnsAsync(CreateResult());
+            var attribute = new SignalRRefreshAttribute
+            {
+                HubName = HubName,
+                ConnectionToken = explicitConnectionToken ? "explicit-token" : null,
+                IdToken = token,
+                AuthenticationExpiresOnClaimType = "deadline",
+                ClaimTypeList = new[] { "sub", "display" },
+                TokenLifetimeSeconds = 300,
+            };
+
+            var provider = await binding.BuildForTestAsync(attribute, CreateRequest());
+            var info = Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
+            Assert.Equal("refreshed-token", info.AccessToken);
+            Assert.Equal(111, info.TokenLifetimeSeconds);
+            Assert.Equal(DateTimeOffset.FromUnixTimeSeconds(deadline.ToUnixTimeSeconds()), captured.AuthenticationExpiresOn);
+            Assert.Equal(TimeSpan.FromSeconds(300), captured.TokenLifetime);
+            Assert.Equal(new[] { ("sub", "verified-user"), ("display", "verified-claim") }, captured.Claims.Select(c => (c.Type, c.Value)));
+        }
+
+        [Fact]
+        public async Task BindAsync_ResultParameter_ReturnsSucceeded()
+        {
+            var (binding, service) = CreateBinding(useResultParameter: true);
+            service.Setup(c => c.RefreshConnectionAuthenticationAsync(ConnectionToken, It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(CreateResult());
+
+            var provider = await binding.BuildForTestAsync(
+                new SignalRRefreshAttribute { HubName = HubName, IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)) },
+                CreateRequest());
+
+            Assert.Equal(typeof(SignalRRefreshResult), provider.Type);
+            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
+            Assert.Equal(SignalRRefreshStatus.Succeeded, result.Status);
+            Assert.Equal("refreshed-token", result.ConnectionInfo.AccessToken);
+        }
+
+        [Theory]
+        [InlineData(UserMismatchMessage, SignalRRefreshStatus.Forbidden)]
+        [InlineData(ConnectionNotFoundMessage, SignalRRefreshStatus.ConnectionNotFound)]
+        public async Task BindAsync_ResultParameter_MapsKnownServiceRejection(string message, SignalRRefreshStatus expected)
+        {
+            var (binding, service) = CreateBinding(useResultParameter: true);
+            service.Setup(c => c.RefreshConnectionAuthenticationAsync(ConnectionToken, It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
+                .ThrowsAsync(new AzureSignalRException(message));
+
+            var provider = await binding.BuildForTestAsync(
+                new SignalRRefreshAttribute { HubName = HubName, IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)) },
+                CreateRequest());
+
+            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
+            Assert.Equal(expected, result.Status);
+            Assert.Null(result.ConnectionInfo);
+        }
+
+        [Theory]
+        [InlineData(true, SignalRRefreshStatus.MissingConnectionToken)]
+        [InlineData(false, SignalRRefreshStatus.Unauthorized)]
+        public async Task BindAsync_ResultParameter_ReportsLocalRejection(bool missingConnectionToken, SignalRRefreshStatus expected)
+        {
+            var (binding, service) = CreateBinding(useResultParameter: true);
+            var request = CreateRequest();
+            if (missingConnectionToken)
+            {
+                request.Headers.Remove(HeaderName);
+            }
+
+            var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
+            {
+                HubName = HubName,
+                IdToken = missingConnectionToken ? CreateToken(DateTimeOffset.UtcNow.AddHours(1)) : null,
+            }, request);
+
+            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
+            Assert.Equal(expected, result.Status);
+            Assert.Null(result.ConnectionInfo);
+            service.VerifyNoOtherCalls();
+        }
+
+        [Fact]
+        public async Task BindAsync_ExplicitUserIdIsForwardedForSameUserCheck()
+        {
+            var (binding, service) = CreateBinding();
+            RefreshConnectionAuthenticationOptions captured = null;
+            service.Setup(c => c.RefreshConnectionAuthenticationAsync(ConnectionToken, It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
+                .Callback<string, RefreshConnectionAuthenticationOptions, CancellationToken>((_, options, _) => captured = options)
+                .ReturnsAsync(CreateResult());
+
+            var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
+            {
+                HubName = HubName,
+                UserId = "configured-user",
+                IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)),
+            }, CreateRequest());
+
+            Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
+            var claim = Assert.Single(captured.Claims);
+            Assert.Equal("asrs.s.uid", claim.Type);
+            Assert.Equal("configured-user", claim.Value);
+        }
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", null)]
+        [InlineData(" ", null)]
+        [InlineData(ConnectionToken, "")]
+        [InlineData(ConnectionToken, " ")]
+        public async Task BindAsync_MissingOrBlankConnectionToken_DoesNotRefresh(string header, string configuredToken)
+        {
+            var (binding, service) = CreateBinding();
+            var request = CreateRequest();
+            request.Headers.Remove(HeaderName);
+            if (header != null)
+            {
+                request.Headers[HeaderName] = header;
+            }
+            request.QueryString = new QueryString("?id=query-token");
+
+            var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
+            {
+                HubName = HubName,
+                ConnectionToken = configuredToken,
+                IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)),
+            }, request);
+
+            Assert.Null(await provider.GetValueAsync());
+            service.VerifyNoOtherCalls();
+        }
+
+        [Theory]
+        [InlineData("missing-token")]
+        [InlineData("missing-claim")]
+        [InlineData("malformed-claim")]
+        [InlineData("expired")]
+        [InlineData("duplicate-claim")]
+        public async Task BindAsync_InvalidDeadlineClaim_DoesNotCallSignalR(string failure)
+        {
+            var expiration = failure == "expired" ? DateTimeOffset.UtcNow.AddHours(-1) : DateTimeOffset.UtcNow.AddHours(1);
+            var claims = new List<Claim>();
+            if (failure != "missing-claim")
+            {
+                claims.Add(new Claim("deadline", failure == "malformed-claim" ? "invalid" : expiration.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture)));
+            }
+            if (failure == "duplicate-claim")
+            {
+                claims.Add(new Claim("deadline", expiration.AddMinutes(-1).ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture)));
+            }
+            var (binding, service) = CreateBinding();
+            var attribute = new SignalRRefreshAttribute
+            {
+                HubName = HubName,
+                IdToken = failure == "missing-token" ? null : CreateToken(expiration, claims.ToArray()),
+                AuthenticationExpiresOnClaimType = "deadline",
+            };
+
+            await Assert.ThrowsAnyAsync<Exception>(() => binding.BuildForTestAsync(attribute, CreateRequest()));
+            service.VerifyNoOtherCalls();
+        }
+
+        [Theory]
+        [InlineData(UserMismatchMessage)]
+        [InlineData(ConnectionNotFoundMessage)]
+        [InlineData("The service timed out.")]
+        public async Task BindAsync_ManagementSdkFailure_PropagatesOriginalException(string message)
+        {
+            var (binding, service) = CreateBinding();
+            var failure = new AzureSignalRException(message);
+            service.Setup(c => c.RefreshConnectionAuthenticationAsync(ConnectionToken, It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
+                .ThrowsAsync(failure);
+
+            var thrown = await Assert.ThrowsAsync<AzureSignalRException>(() => binding.BuildForTestAsync(
+                new SignalRRefreshAttribute { HubName = HubName, IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)) },
+                CreateRequest()));
+
+            Assert.Same(failure, thrown);
+        }
+
+        [Fact]
+        public async Task BindAsync_WithoutHttpRequest_ThrowsConfigurationError()
+        {
+            var (binding, service) = CreateBinding();
+
+            var failure = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+                binding.BuildForTestAsync(new SignalRRefreshAttribute { HubName = HubName }, null));
+
+            Assert.Contains("HTTP-triggered", failure.Message);
+            service.VerifyNoOtherCalls();
+        }
+
+        private static string CreateToken(DateTimeOffset expiration, params Claim[] claims) =>
+            new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(claims: claims, expires: expiration.UtcDateTime));
+
+        private static HttpRequest CreateRequest()
+        {
+            var request = new DefaultHttpContext().Request;
+            request.Headers[HeaderName] = ConnectionToken;
+            return request;
+        }
+
+        private static RefreshConnectionAuthenticationResult CreateResult() =>
+            (RefreshConnectionAuthenticationResult)Activator.CreateInstance(
+                typeof(RefreshConnectionAuthenticationResult), BindingFlags.Instance | BindingFlags.NonPublic,
+                binder: null, args: new object[] { "refreshed-token", 111 }, culture: null);
+
+        private static (TestableRefreshBinding Binding, Mock<ServiceHubContext> Service) CreateBinding(bool useResultParameter = false)
+        {
+            var service = new Mock<ServiceHubContext>(MockBehavior.Strict);
+            StaticServiceHubContextStore.ServiceManagerStore = Mock.Of<IServiceManagerStore>(s =>
+                s.GetOrAddByConnectionStringKey(It.IsAny<string>()).GetAsync(It.IsAny<string>())
+                    == new ValueTask<IServiceHubContext>(service.Object));
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string>
+            {
+                [ConnectionSetting] = "Endpoint=http://localhost;AccessKey=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789;Version=1.0;",
+            }).Build();
+            var method = useResultParameter ? nameof(ParameterHolder.RefreshResult) : nameof(ParameterHolder.Refresh);
+            var parameter = typeof(ParameterHolder).GetMethod(method).GetParameters()[0];
+            var context = new BindingProviderContext(parameter,
+                new Dictionary<string, Type>(StringComparer.OrdinalIgnoreCase) { ["Headers"] = typeof(IDictionary<string, string>) }, CancellationToken.None);
+            return (new TestableRefreshBinding(context, configuration, Mock.Of<INameResolver>()), service);
+        }
+
+        private static class ParameterHolder
+        {
+            public static void Refresh([SignalRRefresh(HubName = HubName)] SignalRConnectionInfo info) { }
+            public static void RefreshResult([SignalRRefresh(HubName = HubName)] SignalRRefreshResult result) { }
+        }
+
+        private sealed class TestableRefreshBinding : SignalRRefreshInputBinding
+        {
+            public TestableRefreshBinding(BindingProviderContext context, IConfiguration configuration, INameResolver nameResolver)
+                : base(context, configuration, nameResolver) { }
+
+            public Task<IValueProvider> BuildForTestAsync(SignalRRefreshAttribute attribute, HttpRequest request) =>
+                BuildAsync(attribute, new Dictionary<string, object> { ["$request"] = request }, CancellationToken.None);
+        }
+    }
+}

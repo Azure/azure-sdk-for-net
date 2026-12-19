@@ -87,6 +87,7 @@ Please follow the [Azure SignalR trigger](https://learn.microsoft.com/azure/azur
 
 ## Supported scenarios
 - Negotiate for a SignalR client.
+- Refresh authentication for a live SignalR client connection.
 - Manage group like add/remove a single user/connection in a group.
 - Send messages to a single user/connection, to a group, to all users/connections.
 - Use multiple Azure SignalR Service instances for resiliency and disaster recovery in Azure Functions. See details in [Multiple Azure SignalR Service Instances Support in Azure Functions](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/signalr/Microsoft.Azure.WebJobs.Extensions.SignalRService/docs/sharding.md).
@@ -104,6 +105,27 @@ public static SignalRConnectionInfo Negotiate(
     [SignalRConnectionInfo(HubName = "<hub_name>", UserId = "<user_id>")] SignalRConnectionInfo connectionInfo)
 {
     return connectionInfo;
+}
+```
+
+### Authentication refresh
+
+Set `EnableAuthenticationRefresh = true` on the negotiate binding for the same hub. Negotiate and refresh both decode `IdToken` without validating it again. Supply only an ID token that your function app or trusted upstream authentication layer has already validated; don't bind an untrusted client token directly to `IdToken`.
+
+The client sends its connection token in `X-SignalR-Connection-Token` by default. This token identifies the connection, not the user. `UserId` is forwarded for SignalR's same-user check; when it is omitted, include `sub` in `ClaimTypeList` to use the ID token subject, matching negotiate behavior. `AuthenticationExpiresOnClaimType` selects a Unix-seconds claim from `IdToken` and caps it at that token's `exp`. It defaults to `exp` for refresh. `ClaimTypeList` selects application claims from the same ID token; an empty list replaces the existing application claims with none.
+
+Bind to `SignalRRefreshResult` when the function needs to choose the HTTP response. `MissingConnectionToken` and `Unauthorized` report local input failures; `Forbidden` reports a user mismatch; and `ConnectionNotFound` reports a missing, disconnected, or unsupported connection. On success, `ConnectionInfo` contains the refreshed token. These known statuses are reported only for the result binding; binding directly to `SignalRConnectionInfo` preserves the existing `null`/exception behavior. Unknown Management SDK failures always fail the binding as 5xx.
+
+The function should normally map `MissingConnectionToken` to 400, `Unauthorized` to 401, `Forbidden` to 403, and `ConnectionNotFound` to 404.
+
+For negotiate, `EnableAuthenticationRefresh = true` defaults the deadline to `IdToken`'s `exp`. Set `AuthenticationExpiresOnClaimType` to another Unix-seconds claim when the application uses a shorter deadline.
+
+On success, return `accessToken` and `tokenLifetimeSeconds` from the binding result. Refresh renews the existing connection, so the response does not need a new URL:
+
+```json
+{
+  "accessToken": "<refreshed-access-token>",
+  "tokenLifetimeSeconds": 300
 }
 ```
 
