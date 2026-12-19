@@ -25,7 +25,7 @@ namespace Azure.Provisioning.Sql
         /// <summary> Creates a new ManagedInstanceLongTermRetentionBackup. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal ManagedInstanceLongTermRetentionBackup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/longTermRetentionManagedInstances/longTermRetentionDatabases/longTermRetentionManagedInstanceBackups", resourceVersion ?? "2025-08-01-preview")
+        internal ManagedInstanceLongTermRetentionBackup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/longTermRetentionManagedInstances/longTermRetentionDatabases/longTermRetentionManagedInstanceBackups", resourceVersion ?? "2026-08-01-preview")
         {
         }
 
@@ -146,6 +146,42 @@ namespace Azure.Provisioning.Sql
             }
         }
 
+        /// <summary> Gets the IsBackupImmutable. </summary>
+        public BicepValue<bool> IsBackupImmutable
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IsBackupImmutable;
+            }
+        }
+
+        /// <summary> Gets the TimeBasedImmutability. </summary>
+        public BicepValue<TimeBasedImmutability> TimeBasedImmutability
+        {
+            get
+            {
+                return Properties is null ? default : Properties.TimeBasedImmutability;
+            }
+        }
+
+        /// <summary> Gets the TimeBasedImmutabilityMode. </summary>
+        public BicepValue<TimeBasedImmutabilityMode> TimeBasedImmutabilityMode
+        {
+            get
+            {
+                return Properties is null ? default : Properties.TimeBasedImmutabilityMode;
+            }
+        }
+
+        /// <summary> Gets the LegalHoldImmutability. </summary>
+        public BicepValue<SetLegalHoldImmutability> LegalHoldImmutability
+        {
+            get
+            {
+                return Properties is null ? default : Properties.LegalHoldImmutability;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for ManagedInstanceLongTermRetentionBackup. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -173,6 +209,9 @@ namespace Azure.Provisioning.Sql
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-08-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_08_01_PREVIEW = "2026-08-01-preview";
             /// <summary> API version "2025-08-01-preview". </summary>
             [Experimental("AZPROVISION001")]
             public static readonly string V2025_08_01_PREVIEW = "2025-08-01-preview";

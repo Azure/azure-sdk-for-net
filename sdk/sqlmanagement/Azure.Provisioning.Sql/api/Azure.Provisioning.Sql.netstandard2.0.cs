@@ -103,9 +103,11 @@ namespace Azure.Provisioning.Sql
         public BackupShortTermRetentionPolicy(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.BicepValue<int> DiffBackupIntervalInHours { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.ImmutabilityStatus> ImmutabilityStatus { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Sql.SqlDatabase Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> RetentionDays { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> ShouldLockImmutability { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Sql.BackupShortTermRetentionPolicy FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -116,6 +118,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum BlobAuditingPolicyName
@@ -172,6 +175,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class DatabaseIdentity : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -227,6 +231,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum DataMaskingState
@@ -271,6 +276,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class DeletedServer : Azure.Provisioning.Primitives.ProvisionableResource
@@ -292,6 +298,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     [System.ObsoleteAttribute("This type is obsolete and will be removed in a future release. Please use SqlDistributedAvailabilityGroup instead.", false)]
@@ -393,6 +400,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ElasticPoolLicenseType
@@ -439,6 +447,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum EncryptionProtectorName
@@ -462,6 +471,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class EndpointTrustedRootCertificateInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -483,6 +493,7 @@ namespace Azure.Provisioning.Sql
         public Azure.Provisioning.Sql.SqlDatabase Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PredicateExpression { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> QueueDelayMs { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<string> RequiredFields { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> RetentionDays { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.BlobAuditingPolicyState> State { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> StorageAccountAccessKey { get { throw null; } set { } }
@@ -501,6 +512,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ExtendedServerBlobAuditingPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -516,6 +528,7 @@ namespace Azure.Provisioning.Sql
         public Azure.Provisioning.Sql.SqlServer Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PredicateExpression { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> QueueDelayMs { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<string> RequiredFields { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> RetentionDays { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.BlobAuditingPolicyState> State { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> StorageAccountAccessKey { get { throw null; } set { } }
@@ -531,6 +544,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ExternalGovernanceStatus
@@ -563,6 +577,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum FailoverGroupDatabasesSecondaryType
@@ -617,6 +632,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum GeoBackupPolicyName
@@ -642,6 +658,12 @@ namespace Azure.Provisioning.Sql
     {
         Active = 0,
         Passive = 1,
+    }
+    public enum ImmutabilityStatus
+    {
+        Disabled = 0,
+        Enabled = 1,
+        Locked = 2,
     }
     public enum ImplementationMethod
     {
@@ -670,6 +692,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class InstanceFailoverGroupReadWriteEndpoint : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -707,6 +730,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum InstancePoolLicenseType
@@ -733,6 +757,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class JobAgentIdentity : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -873,6 +898,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum LedgerDigestUploadsName
@@ -909,6 +935,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class LongTermRetentionBackup : Azure.Provisioning.Primitives.ProvisionableResource
@@ -937,6 +964,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class LongTermRetentionPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -963,6 +991,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum LongTermRetentionPolicyName
@@ -991,6 +1020,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class MaintenanceWindows : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1008,6 +1038,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class MaintenanceWindowTimeRange : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1022,9 +1053,11 @@ namespace Azure.Provisioning.Sql
     {
         public ManagedBackupShortTermRetentionPolicy(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.ImmutabilityStatus> ImmutabilityStatus { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Sql.ManagedDatabase Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> RetentionDays { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> ShouldLockImmutability { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Sql.ManagedBackupShortTermRetentionPolicy FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -1035,6 +1068,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedDatabase : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1078,6 +1112,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedDatabaseAdvancedThreatProtection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1098,6 +1133,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedDatabaseColumn : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1118,6 +1154,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedDatabaseCreateMode
@@ -1179,6 +1216,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedDatabaseRestoreDetailBackupSetProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1212,6 +1250,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedDatabaseSecurityAlertPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1238,6 +1277,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedDatabaseSensitivityLabel : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1265,6 +1305,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedDatabaseStatus
@@ -1300,6 +1341,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedDatabaseVulnerabilityAssessment : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1322,6 +1364,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedDatabaseVulnerabilityAssessmentRuleBaseline : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1338,6 +1381,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedDatabaseVulnerabilityAssessmentScan : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1362,6 +1406,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstance : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1425,6 +1470,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstanceAdministrator : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1448,6 +1494,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedInstanceAdministratorPrincipalType
@@ -1478,6 +1525,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstanceAzureADOnlyAuthentication : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1497,6 +1545,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedInstanceDatabaseFormat
@@ -1529,6 +1578,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstanceDtcSecuritySettings : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1571,6 +1621,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstanceExternalAdministrator : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1606,6 +1657,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedInstanceLicenseType
@@ -1623,10 +1675,14 @@ namespace Azure.Provisioning.Sql
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> DatabaseDeletedOn { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> DatabaseName { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<bool> IsBackupImmutable { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.SetLegalHoldImmutability> LegalHoldImmutability { get { throw null; } }
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> ManagedInstanceCreateOn { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> ManagedInstanceName { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.TimeBasedImmutability> TimeBasedImmutability { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.TimeBasedImmutabilityMode> TimeBasedImmutabilityMode { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Sql.ManagedInstanceLongTermRetentionBackup FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
@@ -1634,6 +1690,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstanceLongTermRetentionPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1645,6 +1702,8 @@ namespace Azure.Provisioning.Sql
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Sql.ManagedDatabase Parent { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.TimeBasedImmutability> TimeBasedImmutability { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.TimeBasedImmutabilityMode> TimeBasedImmutabilityMode { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> WeeklyRetention { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> WeekOfYear { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> YearlyRetention { get { throw null; } set { } }
@@ -1657,6 +1716,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedInstanceLongTermRetentionPolicyName
@@ -1693,6 +1753,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstanceOperationParametersPair : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1745,6 +1806,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstancePrivateEndpointConnectionProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1770,6 +1832,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstancePrivateLinkProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1828,6 +1891,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstanceServerConfigurationOption : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1848,6 +1912,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedInstanceServerConfigurationOptionName
@@ -1874,6 +1939,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedInstanceStartStopSchedule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1897,6 +1963,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedInstanceStartStopScheduleName
@@ -1924,6 +1991,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedLedgerDigestUpload : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1944,6 +2012,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedLedgerDigestUploadsName
@@ -1960,9 +2029,11 @@ namespace Azure.Provisioning.Sql
     {
         public ManagedRestorableDroppedDbBackupShortTermRetentionPolicy(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.ImmutabilityStatus> ImmutabilityStatus { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Sql.RestorableDroppedManagedDatabase Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> RetentionDays { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> ShouldLockImmutability { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Sql.ManagedRestorableDroppedDbBackupShortTermRetentionPolicy FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -1971,6 +2042,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedServerCreateMode
@@ -1997,6 +2069,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class ManagedServerSecurityAlertPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2023,6 +2096,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagedShortTermRetentionPolicyName
@@ -2047,6 +2121,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ManagementOperationState
@@ -2077,6 +2152,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class PartnerRegionInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2143,6 +2219,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum RecommendedActionCurrentState
@@ -2228,6 +2305,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class RecoverableManagedDatabase : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2245,6 +2323,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ReplicationLinkState
@@ -2291,6 +2370,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class RestorableDroppedManagedDatabase : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2313,6 +2393,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum RestorePointType
@@ -2376,6 +2457,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum ServerConnectionType
@@ -2469,6 +2551,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlAgentConfigurationPropertiesState
@@ -2669,6 +2752,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseAdvisor : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2693,6 +2777,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseAutomaticTuning : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2712,6 +2797,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseBlobAuditingPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2726,6 +2812,7 @@ namespace Azure.Provisioning.Sql
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Sql.SqlDatabase Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> QueueDelayMs { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<string> RequiredFields { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> RetentionDays { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.BlobAuditingPolicyState> State { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> StorageAccountAccessKey { get { throw null; } set { } }
@@ -2741,6 +2828,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseColumn : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2761,6 +2849,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlDatabaseCreateMode
@@ -2804,6 +2893,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseSecurityAlertPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2832,6 +2922,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseSensitivityLabel : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2859,6 +2950,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseSqlVulnerabilityAssessment : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2876,6 +2968,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseSqlVulnerabilityAssessmentBaseline : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2894,6 +2987,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseSqlVulnerabilityAssessmentBaselineRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2912,6 +3006,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseSqlVulnerabilityAssessmentScan : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2945,6 +3040,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseSqlVulnerabilityAssessmentScanResult : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2969,6 +3065,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlDatabaseStatus
@@ -3014,6 +3111,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseVulnerabilityAssessment : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3036,6 +3134,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseVulnerabilityAssessmentRuleBaseline : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3052,6 +3151,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlDatabaseVulnerabilityAssessmentScan : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3076,6 +3176,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlDayOfWeek
@@ -3099,6 +3200,9 @@ namespace Azure.Provisioning.Sql
         public Azure.Provisioning.BicepValue<string> InstanceAvailabilityGroupName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.SqlServerSideLinkRole> InstanceLinkRole { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.LinkModeType> LinkMode { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> MostRecentErrorCode { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> MostRecentErrorMessage { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> MostRecentErrorOn { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Sql.ManagedInstance Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PartnerAvailabilityGroupName { get { throw null; } set { } }
@@ -3116,6 +3220,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlFirewallRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3137,6 +3242,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlInstancePoolOperation : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3166,6 +3272,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlInstancePoolOperationErrorType
@@ -3259,6 +3366,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlNetworkSecurityPerimeterProvisioningIssue : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3300,6 +3408,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlPrivateEndpointProvisioningState
@@ -3329,6 +3438,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlPrivateLinkResourceProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3433,6 +3543,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerAdvisor : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3457,6 +3568,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerAutomaticTuning : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3476,6 +3588,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerAzureADAdministrator : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3501,6 +3614,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerAzureADOnlyAuthentication : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3522,6 +3636,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerBlobAuditingPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3536,6 +3651,7 @@ namespace Azure.Provisioning.Sql
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Sql.SqlServer Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> QueueDelayMs { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<string> RequiredFields { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> RetentionDays { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Sql.BlobAuditingPolicyState> State { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> StorageAccountAccessKey { get { throw null; } set { } }
@@ -3551,6 +3667,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerCertificateInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3600,6 +3717,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlServerCreateMode
@@ -3640,6 +3758,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlServerDatabaseReplicationRole
@@ -3674,6 +3793,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerDevOpsAuditingSetting : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3698,6 +3818,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerDnsAlias : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3717,6 +3838,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlServerFailoverModeType
@@ -3743,6 +3865,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerJobAgent : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3767,6 +3890,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerJobCredential : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3787,6 +3911,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerJobExecution : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3824,6 +3949,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerJobExecutionStep : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3853,6 +3979,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerJobExecutionStepTarget : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3882,6 +4009,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerJobSchedule : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3925,6 +4053,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerJobTargetGroup : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3944,6 +4073,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerJobVersion : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3960,6 +4090,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerJobVersionStep : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3982,6 +4113,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerKey : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4009,6 +4141,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlServerKeyType
@@ -4053,6 +4186,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlServerSideLinkRole
@@ -4079,6 +4213,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerSqlVulnerabilityAssessmentBaseline : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4101,6 +4236,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerSqlVulnerabilityAssessmentBaselineRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4123,6 +4259,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerSqlVulnerabilityAssessmentScan : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4156,6 +4293,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerSqlVulnerabilityAssessmentScanResult : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4180,6 +4318,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerTrustGroup : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4199,6 +4338,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServerVirtualNetworkRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4220,6 +4360,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SqlServerVirtualNetworkRuleState
@@ -4251,6 +4392,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlServicePrincipal : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -4292,6 +4434,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SqlVulnerabilityAssessmentBaselineAdjustedResult : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -4403,6 +4546,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SyncAgent : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4430,6 +4574,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SyncAgentState
@@ -4479,6 +4624,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class SyncGroupSchema : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -4540,6 +4686,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum SyncMemberDbType
@@ -4650,6 +4797,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public enum VulnerabilityAssessmentName
@@ -4713,6 +4861,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
     public partial class WorkloadGroup : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4737,6 +4886,7 @@ namespace Azure.Provisioning.Sql
             public static readonly string V2025_01_01;
             public static readonly string V2025_02_01_PREVIEW;
             public static readonly string V2025_08_01_PREVIEW;
+            public static readonly string V2026_08_01_PREVIEW;
         }
     }
 }

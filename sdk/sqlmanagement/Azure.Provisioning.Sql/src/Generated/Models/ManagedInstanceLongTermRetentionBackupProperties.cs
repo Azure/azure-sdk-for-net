@@ -22,6 +22,10 @@ namespace Azure.Provisioning.Sql
         private BicepValue<DateTimeOffset> _backupExpiresOn;
         private BicepValue<SqlBackupStorageRedundancy> _backupStorageRedundancy;
         private BicepValue<SqlBackupStorageAccessTier> _backupStorageAccessTier;
+        private BicepValue<bool> _isBackupImmutable;
+        private BicepValue<TimeBasedImmutability> _timeBasedImmutability;
+        private BicepValue<TimeBasedImmutabilityMode> _timeBasedImmutabilityMode;
+        private BicepValue<SetLegalHoldImmutability> _legalHoldImmutability;
 
         /// <summary> Creates a new ManagedInstanceLongTermRetentionBackupProperties. </summary>
         public ManagedInstanceLongTermRetentionBackupProperties()
@@ -108,6 +112,46 @@ namespace Azure.Provisioning.Sql
             }
         }
 
+        /// <summary> Gets the IsBackupImmutable. </summary>
+        public BicepValue<bool> IsBackupImmutable
+        {
+            get
+            {
+                Initialize();
+                return _isBackupImmutable;
+            }
+        }
+
+        /// <summary> Gets the TimeBasedImmutability. </summary>
+        public BicepValue<TimeBasedImmutability> TimeBasedImmutability
+        {
+            get
+            {
+                Initialize();
+                return _timeBasedImmutability;
+            }
+        }
+
+        /// <summary> Gets the TimeBasedImmutabilityMode. </summary>
+        public BicepValue<TimeBasedImmutabilityMode> TimeBasedImmutabilityMode
+        {
+            get
+            {
+                Initialize();
+                return _timeBasedImmutabilityMode;
+            }
+        }
+
+        /// <summary> Gets the LegalHoldImmutability. </summary>
+        public BicepValue<SetLegalHoldImmutability> LegalHoldImmutability
+        {
+            get
+            {
+                Initialize();
+                return _legalHoldImmutability;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for ManagedInstanceLongTermRetentionBackupProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -120,6 +164,10 @@ namespace Azure.Provisioning.Sql
             _backupExpiresOn = DefineProperty<DateTimeOffset>(nameof(BackupExpiresOn), new string[] { "backupExpirationTime" }, isOutput: true, format: "O");
             _backupStorageRedundancy = DefineProperty<SqlBackupStorageRedundancy>(nameof(BackupStorageRedundancy), new string[] { "backupStorageRedundancy" }, isOutput: true);
             _backupStorageAccessTier = DefineProperty<SqlBackupStorageAccessTier>(nameof(BackupStorageAccessTier), new string[] { "backupStorageAccessTier" }, isOutput: true);
+            _isBackupImmutable = DefineProperty<bool>(nameof(IsBackupImmutable), new string[] { "isBackupImmutable" }, isOutput: true);
+            _timeBasedImmutability = DefineProperty<TimeBasedImmutability>(nameof(TimeBasedImmutability), new string[] { "timeBasedImmutability" }, isOutput: true);
+            _timeBasedImmutabilityMode = DefineProperty<TimeBasedImmutabilityMode>(nameof(TimeBasedImmutabilityMode), new string[] { "timeBasedImmutabilityMode" }, isOutput: true);
+            _legalHoldImmutability = DefineProperty<SetLegalHoldImmutability>(nameof(LegalHoldImmutability), new string[] { "legalHoldImmutability" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

@@ -25,7 +25,7 @@ namespace Azure.Provisioning.Sql
         /// <summary> Creates a new ManagedRestorableDroppedDbBackupShortTermRetentionPolicy. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public ManagedRestorableDroppedDbBackupShortTermRetentionPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/managedInstances/restorableDroppedDatabases/backupShortTermRetentionPolicies", resourceVersion ?? "2025-08-01-preview")
+        public ManagedRestorableDroppedDbBackupShortTermRetentionPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/managedInstances/restorableDroppedDatabases/backupShortTermRetentionPolicies", resourceVersion ?? "2026-08-01-preview")
         {
         }
 
@@ -111,6 +111,36 @@ namespace Azure.Provisioning.Sql
             }
         }
 
+        /// <summary> Gets or sets the ShouldLockImmutability. </summary>
+        public BicepValue<bool> ShouldLockImmutability
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ShouldLockImmutability;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ManagedBackupShortTermRetentionPolicyProperties();
+                }
+                Properties.ShouldLockImmutability = value;
+            }
+        }
+
+        /// <summary> Gets the ImmutabilityStatus. </summary>
+        public BicepValue<ImmutabilityStatus> ImmutabilityStatus
+        {
+            get
+            {
+                if (Properties is null)
+                {
+                    Properties = new ManagedBackupShortTermRetentionPolicyProperties();
+                }
+                return Properties.ImmutabilityStatus;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for ManagedRestorableDroppedDbBackupShortTermRetentionPolicy. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -139,6 +169,9 @@ namespace Azure.Provisioning.Sql
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-08-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_08_01_PREVIEW = "2026-08-01-preview";
             /// <summary> API version "2025-08-01-preview". </summary>
             [Experimental("AZPROVISION001")]
             public static readonly string V2025_08_01_PREVIEW = "2025-08-01-preview";

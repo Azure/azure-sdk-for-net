@@ -25,7 +25,7 @@ namespace Azure.Provisioning.Sql
         /// <summary> Creates a new ManagedInstanceLongTermRetentionPolicy. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public ManagedInstanceLongTermRetentionPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/managedInstances/databases/backupLongTermRetentionPolicies", resourceVersion ?? "2025-08-01-preview")
+        public ManagedInstanceLongTermRetentionPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/managedInstances/databases/backupLongTermRetentionPolicies", resourceVersion ?? "2026-08-01-preview")
         {
         }
 
@@ -108,6 +108,40 @@ namespace Azure.Provisioning.Sql
                     Properties = new ManagedInstanceLongTermRetentionPolicyProperties();
                 }
                 Properties.BackupStorageAccessTier = value;
+            }
+        }
+
+        /// <summary> Gets or sets the TimeBasedImmutability. </summary>
+        public BicepValue<TimeBasedImmutability> TimeBasedImmutability
+        {
+            get
+            {
+                return Properties is null ? default : Properties.TimeBasedImmutability;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ManagedInstanceLongTermRetentionPolicyProperties();
+                }
+                Properties.TimeBasedImmutability = value;
+            }
+        }
+
+        /// <summary> Gets or sets the TimeBasedImmutabilityMode. </summary>
+        public BicepValue<TimeBasedImmutabilityMode> TimeBasedImmutabilityMode
+        {
+            get
+            {
+                return Properties is null ? default : Properties.TimeBasedImmutabilityMode;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ManagedInstanceLongTermRetentionPolicyProperties();
+                }
+                Properties.TimeBasedImmutabilityMode = value;
             }
         }
 
@@ -207,6 +241,9 @@ namespace Azure.Provisioning.Sql
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-08-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_08_01_PREVIEW = "2026-08-01-preview";
             /// <summary> API version "2025-08-01-preview". </summary>
             [Experimental("AZPROVISION001")]
             public static readonly string V2025_08_01_PREVIEW = "2025-08-01-preview";
