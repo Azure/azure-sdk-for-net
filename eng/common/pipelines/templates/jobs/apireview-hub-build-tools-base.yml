@@ -11,6 +11,12 @@ parameters:
   - name: imageOverride
     type: string
     default: 'ubuntu-24.04'
+  - name: os
+    type: string
+    default: 'linux'
+    values:
+      - linux
+      - windows
   - name: stepList
     type: stepList
     default: []
@@ -21,7 +27,7 @@ jobs:
     pool:
       name: ${{ parameters.poolName }}
       image: ${{ parameters.imageOverride }}
-      os: linux
+      os: ${{ parameters.os }}
     variables:
       - template: /eng/pipelines/templates/variables/globals.yml
       - name: ToolsSourceDirectory
