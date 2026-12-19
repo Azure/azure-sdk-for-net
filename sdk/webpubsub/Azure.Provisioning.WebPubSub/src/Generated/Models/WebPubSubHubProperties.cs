@@ -17,6 +17,7 @@ namespace Azure.Provisioning.WebPubSub
         private BicepList<WebPubSubEventListener> _eventListeners;
         private BicepValue<string> _anonymousConnectPolicy;
         private BicepValue<int> _webSocketKeepAliveIntervalInSeconds;
+        private ChatSettings _chat;
 
         /// <summary> Creates a new WebPubSubHubProperties. </summary>
         public WebPubSubHubProperties()
@@ -83,6 +84,21 @@ namespace Azure.Provisioning.WebPubSub
             }
         }
 
+        /// <summary> Gets or sets the Chat. </summary>
+        public ChatSettings Chat
+        {
+            get
+            {
+                Initialize();
+                return _chat;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _chat, value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for WebPubSubHubProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -91,6 +107,7 @@ namespace Azure.Provisioning.WebPubSub
             _eventListeners = DefineListProperty<WebPubSubEventListener>(nameof(EventListeners), new string[] { "eventListeners" });
             _anonymousConnectPolicy = DefineProperty<string>(nameof(AnonymousConnectPolicy), new string[] { "anonymousConnectPolicy" });
             _webSocketKeepAliveIntervalInSeconds = DefineProperty<int>(nameof(WebSocketKeepAliveIntervalInSeconds), new string[] { "webSocketKeepAliveIntervalInSeconds" });
+            _chat = DefineModelProperty<ChatSettings>(nameof(Chat), new string[] { "chat" });
             DefineAdditionalProperties();
         }
 
