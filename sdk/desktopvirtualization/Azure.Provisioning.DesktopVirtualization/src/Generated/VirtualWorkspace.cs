@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -385,7 +384,6 @@ namespace Azure.Provisioning.DesktopVirtualization
         public static partial class ResourceVersions
         {
             /// <summary> API version "2026-04-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2026_04_01_PREVIEW = "2026-04-01-preview";
         }
     }

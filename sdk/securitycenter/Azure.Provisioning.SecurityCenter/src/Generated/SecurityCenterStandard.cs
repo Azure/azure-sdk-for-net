@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -273,7 +272,6 @@ namespace Azure.Provisioning.SecurityCenter
         public static partial class ResourceVersions
         {
             /// <summary> API version "2021-08-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2021_08_01_PREVIEW = "2021-08-01-preview";
         }
     }

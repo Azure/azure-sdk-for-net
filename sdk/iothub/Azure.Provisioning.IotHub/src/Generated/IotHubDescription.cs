@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -192,7 +191,6 @@ namespace Azure.Provisioning.IotHub
         public static partial class ResourceVersions
         {
             /// <summary> API version "2026-03-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2026_03_01_PREVIEW = "2026-03-01-preview";
         }
     }

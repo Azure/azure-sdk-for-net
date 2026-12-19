@@ -66,7 +66,10 @@ namespace Azure.Generator.Provisioning.Providers
                 name,
                 body,
                 enclosingType,
-                wireInfo: wireInfo)
+                wireInfo: wireInfo,
+                attributes: ApiVersionHelpers.HasExperimentalAttribute(enclosingType)
+                    ? []
+                    : ApiVersionHelpers.BuildExperimentalAttributes(inputProperty.ApiVersions))
         {
             InputProperty = inputProperty;
             BackingField = backingField;
@@ -104,7 +107,10 @@ namespace Azure.Generator.Provisioning.Providers
                 type: type,
                 name: name,
                 body: body,
-                wireInfo: wireInfo);
+                wireInfo: wireInfo,
+                attributes: ApiVersionHelpers.HasExperimentalAttribute(enclosingType)
+                    ? []
+                    : ApiVersionHelpers.BuildExperimentalAttributes(inputProperty.ApiVersions));
             BackingField = backingField;
             BicepPath = bicepPath;
             IsOutput = isOutput;

@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -22,7 +21,9 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         private SystemData _systemData;
         private BicepDictionary<string> _tags;
         private BicepValue<AzureLocation> _location;
+#pragma warning disable CUSTOMMODEL001 // This generated code depends on experimental functionality.
         private PreviewOnlyResourceProperties _properties;
+#pragma warning restore CUSTOMMODEL001 // This generated code depends on experimental functionality.
 
         /// <summary> Creates a new PreviewOnlyResource. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
@@ -96,6 +97,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
             }
         }
 
+#pragma warning disable CUSTOMMODEL001 // This generated code depends on experimental functionality.
         /// <summary> Gets or sets the Properties. </summary>
         internal PreviewOnlyResourceProperties Properties
         {
@@ -110,6 +112,7 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
                 AssignOrReplace(ref _properties, value);
             }
         }
+#pragma warning restore CUSTOMMODEL001 // This generated code depends on experimental functionality.
 
         /// <summary> Gets or sets the Value. </summary>
         public BicepValue<string> PreviewOnlyResourceValue
@@ -163,7 +166,6 @@ namespace Azure.Provisioning.ProvisioningTypeSpec.Preview
         public static partial class ResourceVersions
         {
             /// <summary> API version "2024-03-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2024_03_01_PREVIEW = "2024-03-01-preview";
         }
     }
