@@ -20,12 +20,13 @@ namespace Azure.Provisioning.OperationalInsights
         private BicepValue<string> _name;
         private SystemData _systemData;
         private SummaryLogsProperties _properties;
+        private SummaryLogsIdentity _identity;
         private ProvisioningResourceReference<OperationalInsightsWorkspace> _parent;
 
         /// <summary> Creates a new OperationalInsightsSummaryLogs. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public OperationalInsightsSummaryLogs(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.OperationalInsights/workspaces/summaryLogs", resourceVersion ?? "2025-07-01")
+        public OperationalInsightsSummaryLogs(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.OperationalInsights/workspaces/summaryLogs", resourceVersion ?? "2026-03-01")
         {
         }
 
@@ -76,6 +77,21 @@ namespace Azure.Provisioning.OperationalInsights
             {
                 Initialize();
                 AssignOrReplace(ref _properties, value);
+            }
+        }
+
+        /// <summary> Gets or sets the Identity. </summary>
+        public SummaryLogsIdentity Identity
+        {
+            get
+            {
+                Initialize();
+                return _identity;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _identity, value);
             }
         }
 
@@ -209,6 +225,7 @@ namespace Azure.Provisioning.OperationalInsights
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
             _properties = DefineModelProperty<SummaryLogsProperties>(nameof(Properties), new string[] { "properties" });
+            _identity = DefineModelProperty<SummaryLogsIdentity>(nameof(Identity), new string[] { "identity" });
             _parent = new ProvisioningResourceReference<OperationalInsightsWorkspace>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
@@ -234,6 +251,8 @@ namespace Azure.Provisioning.OperationalInsights
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-03-01". </summary>
+            public static readonly string V2026_03_01 = "2026-03-01";
             /// <summary> API version "2025-07-01". </summary>
             public static readonly string V2025_07_01 = "2025-07-01";
         }
