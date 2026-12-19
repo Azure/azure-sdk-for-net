@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NestedProxyResourceData, NestedProxyResource>(new NestedProxyResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NestedProxyResourceData, NestedProxyResource>(new Nested.GetByTopLevelTrackedResourceAsyncCollectionResultOfT(
                 _nestedRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NestedProxyResourceData, NestedProxyResource>(new NestedProxyResourceDataCollectionResultOfT(
+            return new PageableWrapper<NestedProxyResourceData, NestedProxyResource>(new Nested.GetByTopLevelTrackedResourceCollectionResultOfT(
                 _nestedRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

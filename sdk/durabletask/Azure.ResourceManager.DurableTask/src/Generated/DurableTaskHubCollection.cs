@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DurableTask
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DurableTaskHubData, DurableTaskHubResource>(new DurableTaskHubDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DurableTaskHubData, DurableTaskHubResource>(new TaskHubs.GetBySchedulerAsyncCollectionResultOfT(
                 _taskHubsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.DurableTask
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DurableTaskHubData, DurableTaskHubResource>(new DurableTaskHubDataCollectionResultOfT(
+            return new PageableWrapper<DurableTaskHubData, DurableTaskHubResource>(new TaskHubs.GetBySchedulerCollectionResultOfT(
                 _taskHubsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

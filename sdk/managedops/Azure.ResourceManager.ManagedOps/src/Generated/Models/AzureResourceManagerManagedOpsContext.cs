@@ -15,16 +15,25 @@ namespace Azure.ResourceManager.ManagedOps
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(AzureMonitorConfiguration))]
+    [ModelReaderWriterBuildable(typeof(ChangeTrackingConfiguration))]
     [ModelReaderWriterBuildable(typeof(ManagedOpData))]
     [ModelReaderWriterBuildable(typeof(ManagedOpPatch))]
     [ModelReaderWriterBuildable(typeof(ManagedOpResource))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsAzureMonitorInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsChangeTrackingInformation))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsDefenderCspmInformation))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsDefenderForServersInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsDesiredConfiguration))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsDesiredConfigurationPatch))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsErrorDetails))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsGuestConfigurationInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsServiceInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsSku))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsUpdateManagerInformation))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpUpdateProperties))]
+    [ModelReaderWriterBuildable(typeof(PolicyAssignmentProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerManagedOpsContext : ModelReaderWriterContext
     {

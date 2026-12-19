@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.Search.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SearchServiceData, SearchServiceResource>(new SearchServiceDataAsync0CollectionResultOfT(ServicesRestClient, Guid.Parse(Id.SubscriptionId), default, context, "MockableSearchSubscriptionResource.GetSearchServices"), data => new SearchServiceResource(Client, data));
+            return new AsyncPageableWrapper<SearchServiceData, SearchServiceResource>(new Services.GetBySubscriptionAsyncCollectionResultOfT(ServicesRestClient, Guid.Parse(Id.SubscriptionId), default, context, "MockableSearchSubscriptionResource.GetSearchServices"), data => new SearchServiceResource(Client, data));
         }
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.Search.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SearchServiceData, SearchServiceResource>(new SearchServiceData0CollectionResultOfT(ServicesRestClient, Guid.Parse(Id.SubscriptionId), default, context, "MockableSearchSubscriptionResource.GetSearchServices"), data => new SearchServiceResource(Client, data));
+            return new PageableWrapper<SearchServiceData, SearchServiceResource>(new Services.GetBySubscriptionCollectionResultOfT(ServicesRestClient, Guid.Parse(Id.SubscriptionId), default, context, "MockableSearchSubscriptionResource.GetSearchServices"), data => new SearchServiceResource(Client, data));
         }
 
         /// <summary>
@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.Search.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new QuotaUsageResultAsyncCollectionResultOfT(
+            return new Usages.GetUsagesBySubscriptionAsyncCollectionResultOfT(
                 UsagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,
@@ -379,7 +379,7 @@ namespace Azure.ResourceManager.Search.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new QuotaUsageResultCollectionResultOfT(
+            return new Usages.GetUsagesBySubscriptionCollectionResultOfT(
                 UsagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,

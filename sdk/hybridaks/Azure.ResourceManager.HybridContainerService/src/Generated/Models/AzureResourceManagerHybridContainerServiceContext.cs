@@ -16,9 +16,11 @@ namespace Azure.ResourceManager.HybridContainerService
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(AgentPoolListResult))]
+    [ModelReaderWriterBuildable(typeof(AgentPoolProperties))]
     [ModelReaderWriterBuildable(typeof(AgentPoolProvisioningStatus))]
     [ModelReaderWriterBuildable(typeof(AgentPoolUpdateProfile))]
+    [ModelReaderWriterBuildable(typeof(ClusterVMAccessProfile))]
+    [ModelReaderWriterBuildable(typeof(FeaturesStatus))]
     [ModelReaderWriterBuildable(typeof(HciInfraVnetProfile))]
     [ModelReaderWriterBuildable(typeof(HybridContainerServiceAgentPoolData))]
     [ModelReaderWriterBuildable(typeof(HybridContainerServiceAgentPoolProfile))]
@@ -39,6 +41,7 @@ namespace Azure.ResourceManager.HybridContainerService
     [ModelReaderWriterBuildable(typeof(HybridContainerServiceVmSkuProperties))]
     [ModelReaderWriterBuildable(typeof(HybridContainerServiceVmSkuResource))]
     [ModelReaderWriterBuildable(typeof(HybridIdentityMetadataData))]
+    [ModelReaderWriterBuildable(typeof(HybridIdentityMetadataProperties))]
     [ModelReaderWriterBuildable(typeof(HybridIdentityMetadataResource))]
     [ModelReaderWriterBuildable(typeof(InfraVnetProfile))]
     [ModelReaderWriterBuildable(typeof(KeyRotationStatus))]
@@ -55,6 +58,7 @@ namespace Azure.ResourceManager.HybridContainerService
     [ModelReaderWriterBuildable(typeof(ListCredentialResponseProperties))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterAddonStatusProfile))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterCloudProviderProfile))]
+    [ModelReaderWriterBuildable(typeof(ProvisionedClusterControlPlaneEndpoint))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterControlPlaneProfile))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterData))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterInfraNetworkProfile))]
@@ -69,14 +73,17 @@ namespace Azure.ResourceManager.HybridContainerService
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterSecurityProfile))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterStatus))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterUpgradeProfileData))]
+    [ModelReaderWriterBuildable(typeof(ProvisionedClusterUpgradeProfileProperties))]
     [ModelReaderWriterBuildable(typeof(ProvisionedClusterUpgradeProfileResource))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
+    [ModelReaderWriterBuildable(typeof(SecurityProfileFipsImage))]
     [ModelReaderWriterBuildable(typeof(StorageProfile))]
     [ModelReaderWriterBuildable(typeof(StorageProfileNfsCSIDriver))]
     [ModelReaderWriterBuildable(typeof(StorageProfileSmbCSIDriver))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(VirtualMachineIPItem))]
     [ModelReaderWriterBuildable(typeof(VirtualNetworkPropertiesStatusOperationStatus))]
+    [ModelReaderWriterBuildable(typeof(VmSkuProfileProperties))]
     public partial class AzureResourceManagerHybridContainerServiceContext : ModelReaderWriterContext
     {
     }

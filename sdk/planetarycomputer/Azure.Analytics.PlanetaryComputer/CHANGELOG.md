@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Exposed `GeoJsonGeometry.Type` (`GeometryKind`), `IngestionSource.Kind` (`IngestionSourceKind`), and `StacItemOrStacItemCollection.Kind` (`StacModelKind`).
+
 ### Breaking Changes
 
 ### Bugs Fixed

@@ -304,7 +304,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BackupProtectionPolicyData, BackupProtectionPolicyResource>(new BackupProtectionPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BackupProtectionPolicyData, BackupProtectionPolicyResource>(new BackupPolicies.GetAllAsyncCollectionResultOfT(
                 _backupPoliciesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -341,7 +341,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BackupProtectionPolicyData, BackupProtectionPolicyResource>(new BackupProtectionPolicyDataCollectionResultOfT(
+            return new PageableWrapper<BackupProtectionPolicyData, BackupProtectionPolicyResource>(new BackupPolicies.GetAllCollectionResultOfT(
                 _backupPoliciesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

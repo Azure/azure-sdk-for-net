@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 throw new FormatException($"The model {nameof(WebhookPropertiesCreateParameters)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("serviceUri"u8);
-            writer.WriteStringValue(ServiceUri.AbsoluteUri);
+            WriteServiceUri(writer, options);
             if (Optional.IsCollectionDefined(CustomHeaders))
             {
                 writer.WritePropertyName("customHeaders"u8);

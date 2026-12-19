@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MetricAlertData, MetricAlertResource>(new MetricAlertDataAsyncCollectionResultOfT(_metricAlertsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MetricAlertCollection.GetAll"), data => new MetricAlertResource(Client, data));
+            return new AsyncPageableWrapper<MetricAlertData, MetricAlertResource>(new MetricAlerts.GetByResourceGroupAsyncCollectionResultOfT(_metricAlertsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MetricAlertCollection.GetAll"), data => new MetricAlertResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MetricAlertData, MetricAlertResource>(new MetricAlertDataCollectionResultOfT(_metricAlertsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MetricAlertCollection.GetAll"), data => new MetricAlertResource(Client, data));
+            return new PageableWrapper<MetricAlertData, MetricAlertResource>(new MetricAlerts.GetByResourceGroupCollectionResultOfT(_metricAlertsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MetricAlertCollection.GetAll"), data => new MetricAlertResource(Client, data));
         }
 
         /// <summary>

@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConnectionMonitorData, ConnectionMonitorResource>(new ConnectionMonitorDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ConnectionMonitorData, ConnectionMonitorResource>(new ConnectionMonitors.GetAllAsyncCollectionResultOfT(
                 _connectionMonitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConnectionMonitorData, ConnectionMonitorResource>(new ConnectionMonitorDataCollectionResultOfT(
+            return new PageableWrapper<ConnectionMonitorData, ConnectionMonitorResource>(new ConnectionMonitors.GetAllCollectionResultOfT(
                 _connectionMonitorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.StorageCache
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutoExportJobData, AutoExportJobResource>(new AutoExportJobDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AutoExportJobData, AutoExportJobResource>(new AutoExportJobs.GetByAmlFilesystemAsyncCollectionResultOfT(
                 _autoExportJobsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.StorageCache
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutoExportJobData, AutoExportJobResource>(new AutoExportJobDataCollectionResultOfT(
+            return new PageableWrapper<AutoExportJobData, AutoExportJobResource>(new AutoExportJobs.GetByAmlFilesystemCollectionResultOfT(
                 _autoExportJobsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

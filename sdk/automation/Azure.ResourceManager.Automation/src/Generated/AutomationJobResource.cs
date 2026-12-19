@@ -530,7 +530,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AutomationJobStreamAsyncCollectionResultOfT(
+            return new JobStream.GetJobStreamsAsyncCollectionResultOfT(
                 _jobStreamRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -573,7 +573,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AutomationJobStreamCollectionResultOfT(
+            return new JobStream.GetJobStreamsCollectionResultOfT(
                 _jobStreamRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

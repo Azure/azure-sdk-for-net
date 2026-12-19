@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeviceProvisioningServicesCertificateData, DeviceProvisioningServicesCertificateResource>(new DeviceProvisioningServicesCertificateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DeviceProvisioningServicesCertificateData, DeviceProvisioningServicesCertificateResource>(new CertificateResponses.GetAllAsyncCollectionResultOfT(
                 _certificateResponsesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeviceProvisioningServicesCertificateData, DeviceProvisioningServicesCertificateResource>(new DeviceProvisioningServicesCertificateDataCollectionResultOfT(
+            return new PageableWrapper<DeviceProvisioningServicesCertificateData, DeviceProvisioningServicesCertificateResource>(new CertificateResponses.GetAllCollectionResultOfT(
                 _certificateResponsesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
