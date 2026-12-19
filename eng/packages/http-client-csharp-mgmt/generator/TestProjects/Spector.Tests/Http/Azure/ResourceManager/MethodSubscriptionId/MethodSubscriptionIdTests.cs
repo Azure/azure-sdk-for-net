@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -11,18 +12,38 @@ using Azure.ResourceManager;
 using Azure.ResourceManager.MethodSubscriptionId;
 using Azure.ResourceManager.MethodSubscriptionId.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.Resources;
+using Azure.ResourceManager.Resources.Models;
 using NUnit.Framework;
 using ResourceGroupResource = Azure.ResourceManager.Resources.ResourceGroupResource;
 using SubscriptionResource = Azure.ResourceManager.Resources.SubscriptionResource;
 
 namespace TestProjects.Spector.Tests.Http.Azure.ResourceManager.MethodSubscriptionId
 {
-    // Covers the twelve resource scenarios. ManagementInputLibrary intentionally omits
-    // the provider-operations listing API because Azure.ResourceManager already provides it.
+    // ManagementInputLibrary omits the provider-operations listing API because Azure.ResourceManager provides it.
     public class MethodSubscriptionIdTests : SpectorTestBase
     {
         private const string SubscriptionId = "00000000-0000-0000-0000-000000000000";
         private const string ResourceGroupName = "test-rg";
+
+        [SpectorTest]
+        public Task Operations() => Test(async host =>
+        {
+            var client = GetClient(host, configureOperationsApiVersion: true);
+            var subscription = client.GetSubscriptionResource(SubscriptionResource.CreateResourceIdentifier(SubscriptionId));
+            var operations = new List<ArmRestApi>();
+            await foreach (var operation in subscription.GetArmRestApis("Azure.ResourceManager.MethodSubscriptionId").GetAllAsync())
+            {
+                operations.Add(operation);
+            }
+
+            Assert.That(operations, Has.Count.EqualTo(1));
+            Assert.That(operations[0].Name, Is.EqualTo("Azure.ResourceManager.MethodSubscriptionId/services/read"));
+            Assert.That(operations[0].Provider, Is.EqualTo("Azure.ResourceManager.MethodSubscriptionId"));
+            Assert.That(operations[0].Resource, Is.EqualTo("services"));
+            Assert.That(operations[0].Operation, Is.EqualTo("Lists services"));
+            Assert.That(operations[0].Description, Is.EqualTo("Lists registered services"));
+        });
 
         [SpectorTest]
         public Task GetSubscriptionResource1() => Test(async host =>
@@ -160,13 +181,17 @@ namespace TestProjects.Spector.Tests.Http.Azure.ResourceManager.MethodSubscripti
             Assert.That(operation.GetRawResponse().Status, Is.EqualTo(204));
         });
 
-        private static ArmClient GetClient(Uri host)
+        private static ArmClient GetClient(Uri host, bool configureOperationsApiVersion = false)
         {
             ArmClientOptions options = new()
             {
                 Environment = new ArmEnvironment(new UriBuilder(host) { Scheme = Uri.UriSchemeHttps }.Uri, host.AbsoluteUri),
                 Transport = new InsecureTransport()
             };
+            if (configureOperationsApiVersion)
+            {
+                options.SetApiVersion(new ResourceType("Azure.ResourceManager.MethodSubscriptionId/operations"), "2023-12-01-preview");
+            }
             // Resource identifiers must select the request subscription, not the ArmClient default.
             return new ArmClient(new TestCredential(), "11111111-1111-1111-1111-111111111111", options);
         }
