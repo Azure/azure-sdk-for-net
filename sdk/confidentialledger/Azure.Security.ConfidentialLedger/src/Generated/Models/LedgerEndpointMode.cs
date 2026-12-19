@@ -32,12 +32,6 @@ namespace Azure.Security.ConfidentialLedger.Models
             _value = value;
         }
 
-        /// <summary> Read-write mode. </summary>
-        public static LedgerEndpointMode Readwrite { get; } = new LedgerEndpointMode(ReadwriteValue);
-
-        /// <summary> Read-only mode. </summary>
-        public static LedgerEndpointMode Readonly { get; } = new LedgerEndpointMode(ReadonlyValue);
-
         /// <summary> Historical mode. </summary>
         public static LedgerEndpointMode Historical { get; } = new LedgerEndpointMode(HistoricalValue);
 
