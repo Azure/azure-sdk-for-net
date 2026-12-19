@@ -59,7 +59,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Encodes text into Morse code, using dots and dashes to represent characters. </summary>
         private const string MorseValue = "morse";
         /// <summary> Encodes text into URL format. </summary>
-        private const string UrlValue = "url";
+        private const string UriValue = "url";
         /// <summary> Represents the baseline direct adversarial probing, which is used by attack strategies as the attack objective. </summary>
         private const string BaselineValue = "baseline";
         /// <summary> Represents indirect jailbreak attacks that use complex methods to bypass AI safeguards. </summary>
@@ -148,7 +148,7 @@ namespace Azure.AI.Projects.Evaluation
         public static AttackStrategy Morse { get; } = new AttackStrategy(MorseValue);
 
         /// <summary> Encodes text into URL format. </summary>
-        public static AttackStrategy Url { get; } = new AttackStrategy(UrlValue);
+        public static AttackStrategy Uri { get; } = new AttackStrategy(UriValue);
 
         /// <summary> Represents the baseline direct adversarial probing, which is used by attack strategies as the attack objective. </summary>
         public static AttackStrategy Baseline { get; } = new AttackStrategy(BaselineValue);

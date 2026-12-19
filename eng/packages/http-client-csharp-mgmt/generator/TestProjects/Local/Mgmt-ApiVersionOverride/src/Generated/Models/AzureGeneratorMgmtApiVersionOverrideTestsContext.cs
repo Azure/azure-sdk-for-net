@@ -6,6 +6,7 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
+using Azure.Generator.MgmtApiVersionOverride.Tests.Models;
 using Azure.ResourceManager.Models;
 
 namespace Azure.Generator.MgmtApiVersionOverride.Tests
@@ -22,6 +23,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
     [ModelReaderWriterBuildable(typeof(OrdinaryWireVersionTestResource))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(WireVersionTestData))]
+    [ModelReaderWriterBuildable(typeof(WireVersionTestProperties))]
     [ModelReaderWriterBuildable(typeof(WireVersionTestResource))]
     public partial class AzureGeneratorMgmtApiVersionOverrideTestsContext : ModelReaderWriterContext
     {

@@ -544,7 +544,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AutomationActivityAsyncCollectionResultOfT(
+            return new Activity.GetActivitiesAsyncCollectionResultOfT(
                 _activityRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -583,7 +583,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AutomationActivityCollectionResultOfT(
+            return new Activity.GetActivitiesCollectionResultOfT(
                 _activityRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -627,7 +627,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AutomationModuleFieldAsync1CollectionResultOfT(
+            return new Fields.GetFieldsByTypeAsyncCollectionResultOfT(
                 _fieldsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -672,7 +672,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AutomationModuleField1CollectionResultOfT(
+            return new Fields.GetFieldsByTypeCollectionResultOfT(
                 _fieldsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -717,7 +717,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AutomationModuleFieldAsync0CollectionResultOfT(
+            return new ObjectDataTypes.GetFieldsByModuleAndTypeAsyncCollectionResultOfT(
                 _objectDataTypesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -762,7 +762,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AutomationModuleField0CollectionResultOfT(
+            return new ObjectDataTypes.GetFieldsByModuleAndTypeCollectionResultOfT(
                 _objectDataTypesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

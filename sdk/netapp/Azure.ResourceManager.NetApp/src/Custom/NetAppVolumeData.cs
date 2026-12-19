@@ -9,14 +9,10 @@ using Azure.ResourceManager.NetApp.Models;
 
 namespace Azure.ResourceManager.NetApp
 {
-    // The spec now generates the GA ETag shape. The remaining custom member restores the
-    // GA setter for IsRestoring, which is read-only in the current service contract.
+    // The spec now generates the GA ETag shape and VolumeProperties members. The remaining custom
+    // members preserve obsolete subvolume/breakthrough-mode compatibility and the GA IsRestoring setter.
     public partial class NetAppVolumeData
     {
-        private NetAppVolumeLanguage? _language;
-        private NetAppLdapServerType? _ldapServerType;
-        private LargeVolumeType? _largeVolumeType;
-        private BreakthroughMode? _breakthroughMode;
         private BreakthroughMode? _breakthroughModeOld;
 
         // The current service API omits this field; retain it for callers using older versions.
@@ -43,34 +39,6 @@ namespace Azure.ResourceManager.NetApp
                 // Setter retained for backward compatibility; isRestoring is read-only on the
                 // service, so the value is not propagated to the request payload.
             }
-        }
-
-        /// <summary> Language supported for volume. </summary>
-        public NetAppVolumeLanguage? Language
-        {
-            get => _language;
-            set => _language = value;
-        }
-
-        /// <summary> The type of the LDAP server. </summary>
-        public NetAppLdapServerType? LdapServerType
-        {
-            get => _ldapServerType;
-            set => _ldapServerType = value;
-        }
-
-        /// <summary> Specifies whether volume is a Large Volume or Regular Volume. </summary>
-        public LargeVolumeType? LargeVolumeType
-        {
-            get => _largeVolumeType;
-            set => _largeVolumeType = value;
-        }
-
-        /// <summary> Breakthrough mode. </summary>
-        public BreakthroughMode? BreakthroughMode
-        {
-            get => _breakthroughMode;
-            set => _breakthroughMode = value;
         }
 
         /// <summary>

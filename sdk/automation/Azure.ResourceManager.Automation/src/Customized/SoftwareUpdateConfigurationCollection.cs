@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new SoftwareUpdateConfigurationsGetSoftwareUpdateConfigurationsAsyncCollectionResultOfT(
+            return new SoftwareUpdateConfigurations.GetSoftwareUpdateConfigurationsAsyncCollectionResultOfT(
                 _softwareUpdateConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new SoftwareUpdateConfigurationsGetSoftwareUpdateConfigurationsCollectionResultOfT(
+            return new SoftwareUpdateConfigurations.GetSoftwareUpdateConfigurationsCollectionResultOfT(
                 _softwareUpdateConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

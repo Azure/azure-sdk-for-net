@@ -44,6 +44,12 @@ namespace Azure.AI.AgentServer.Core
         public System.Collections.Generic.IReadOnlyDictionary<string, string> SessionEnvironmentOverrides { get { throw null; } }
         public string SessionId { get { throw null; } }
     }
+    public partial class AzureAIAgentServerCoreContext : System.ClientModel.Primitives.ModelReaderWriterContext
+    {
+        internal AzureAIAgentServerCoreContext() { }
+        public static Azure.AI.AgentServer.Core.AzureAIAgentServerCoreContext Default { get { throw null; } }
+        protected override bool TryGetTypeBuilderCore(System.Type type, out System.ClientModel.Primitives.ModelReaderWriterTypeBuilder builder) { throw null; }
+    }
     public sealed partial class FoundryAgentRequestContext
     {
         public FoundryAgentRequestContext() { }
@@ -151,12 +157,6 @@ namespace Azure.AI.AgentServer.Core
 }
 namespace Azure.AI.AgentServer.Core.Storage
 {
-    public partial class AzureAIAgentServerCoreStorageContext : System.ClientModel.Primitives.ModelReaderWriterContext
-    {
-        internal AzureAIAgentServerCoreStorageContext() { }
-        public static Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageContext Default { get { throw null; } }
-        protected override bool TryGetTypeBuilderCore(System.Type type, out System.ClientModel.Primitives.ModelReaderWriterTypeBuilder builder) { throw null; }
-    }
     public static partial class AzureAIAgentServerCoreStorageModelFactory
     {
         public static Azure.AI.AgentServer.Core.Storage.DeletedStateStore DeletedStateStore(string? id = null, string name = null, bool deleted = false) { throw null; }

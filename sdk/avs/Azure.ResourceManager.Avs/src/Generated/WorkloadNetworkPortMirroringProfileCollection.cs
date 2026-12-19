@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkloadNetworkPortMirroringProfileData, WorkloadNetworkPortMirroringProfileResource>(new WorkloadNetworkPortMirroringProfileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WorkloadNetworkPortMirroringProfileData, WorkloadNetworkPortMirroringProfileResource>(new WorkloadNetworks.ListPortMirroringAsyncCollectionResultOfT(
                 _workloadNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkloadNetworkPortMirroringProfileData, WorkloadNetworkPortMirroringProfileResource>(new WorkloadNetworkPortMirroringProfileDataCollectionResultOfT(
+            return new PageableWrapper<WorkloadNetworkPortMirroringProfileData, WorkloadNetworkPortMirroringProfileResource>(new WorkloadNetworks.ListPortMirroringCollectionResultOfT(
                 _workloadNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

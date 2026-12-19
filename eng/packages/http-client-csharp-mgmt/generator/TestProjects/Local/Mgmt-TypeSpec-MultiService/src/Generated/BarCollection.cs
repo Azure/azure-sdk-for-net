@@ -294,7 +294,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BarData, BarResource>(new BarDataAsyncCollectionResultOfT(_barsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "BarCollection.GetAll"), data => new BarResource(Client, data));
+            return new AsyncPageableWrapper<BarData, BarResource>(new Bars.GetAllAsyncCollectionResultOfT(_barsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "BarCollection.GetAll"), data => new BarResource(Client, data));
         }
 
         /// <summary>
@@ -322,7 +322,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BarData, BarResource>(new BarDataCollectionResultOfT(_barsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "BarCollection.GetAll"), data => new BarResource(Client, data));
+            return new PageableWrapper<BarData, BarResource>(new Bars.GetAllCollectionResultOfT(_barsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "BarCollection.GetAll"), data => new BarResource(Client, data));
         }
 
         /// <summary>

@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The source of a telephony lifecycle timestamp. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct TelephonyCallTimestampSource : IEquatable<TelephonyCallTimestampSource>
     {
         private readonly string _value;
@@ -55,7 +53,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallTimestampSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallTimestampSource?(string value) => value == null ? null : new TelephonyCallTimestampSource(value);
+        public static implicit operator TelephonyCallTimestampSource?(string value) => value == null ? (TelephonyCallTimestampSource?)null : new TelephonyCallTimestampSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

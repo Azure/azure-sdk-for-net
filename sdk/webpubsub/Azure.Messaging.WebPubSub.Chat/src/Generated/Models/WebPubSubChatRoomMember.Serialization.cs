@@ -107,7 +107,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             if (options.Format != "W")
             {
                 writer.WritePropertyName("etag"u8);
-                writer.WriteStringValue(Etag.ToString());
+                writer.WriteStringValue(ETag.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -153,7 +153,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             }
             string userId = default;
             string roleName = default;
-            ETag etag = default;
+            ETag eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -169,7 +169,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 }
                 if (prop.NameEquals("etag"u8))
                 {
-                    etag = new ETag(prop.Value.GetString());
+                    eTag = new ETag(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -177,7 +177,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WebPubSubChatRoomMember(userId, roleName, etag, additionalBinaryDataProperties);
+            return new WebPubSubChatRoomMember(userId, roleName, eTag, additionalBinaryDataProperties);
         }
     }
 }

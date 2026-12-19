@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MarketplaceRequestApprovalData, MarketplaceApprovalRequestResource>(new MarketplaceRequestApprovalDataAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceApprovalRequestCollection.GetAll"), data => new MarketplaceApprovalRequestResource(Client, new MarketplaceApprovalRequestData(data.Id, data.Name, data.ResourceType, data.SystemData, default, data.Properties)));
+            return new AsyncPageableWrapper<MarketplaceRequestApprovalData, MarketplaceApprovalRequestResource>(new PrivateStore.GetApprovalRequestsListAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceApprovalRequestCollection.GetAll"), data => new MarketplaceApprovalRequestResource(Client, new MarketplaceApprovalRequestData(data.Id, data.Name, data.ResourceType, data.SystemData, default, data.Properties)));
         }
 
         /// <summary>
@@ -313,7 +313,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MarketplaceRequestApprovalData, MarketplaceApprovalRequestResource>(new MarketplaceRequestApprovalDataCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceApprovalRequestCollection.GetAll"), data => new MarketplaceApprovalRequestResource(Client, new MarketplaceApprovalRequestData(data.Id, data.Name, data.ResourceType, data.SystemData, default, data.Properties)));
+            return new PageableWrapper<MarketplaceRequestApprovalData, MarketplaceApprovalRequestResource>(new PrivateStore.GetApprovalRequestsListCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceApprovalRequestCollection.GetAll"), data => new MarketplaceApprovalRequestResource(Client, new MarketplaceApprovalRequestData(data.Id, data.Name, data.ResourceType, data.SystemData, default, data.Properties)));
         }
 
         /// <summary>

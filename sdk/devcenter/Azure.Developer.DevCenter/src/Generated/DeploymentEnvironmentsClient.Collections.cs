@@ -55,7 +55,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironment result = (PagedEnvironment)response;
+                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -132,7 +132,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironment result = (PagedEnvironment)response;
+                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -210,7 +210,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironment result = (PagedEnvironment)response;
+                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironment>.FromValues((IReadOnlyList<DevCenterEnvironment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -282,7 +282,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironment result = (PagedEnvironment)response;
+                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironment>.FromValues((IReadOnlyList<DevCenterEnvironment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -358,7 +358,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironment result = (PagedEnvironment)response;
+                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -438,7 +438,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironment result = (PagedEnvironment)response;
+                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -519,7 +519,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironment result = (PagedEnvironment)response;
+                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironment>.FromValues((IReadOnlyList<DevCenterEnvironment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -594,7 +594,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironment result = (PagedEnvironment)response;
+                    PagedDevCenterEnvironment result = (PagedDevCenterEnvironment)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironment>.FromValues((IReadOnlyList<DevCenterEnvironment>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -667,7 +667,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedCatalog result = (PagedCatalog)response;
+                    PagedDevCenterCatalog result = (PagedDevCenterCatalog)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -744,7 +744,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedCatalog result = (PagedCatalog)response;
+                    PagedDevCenterCatalog result = (PagedDevCenterCatalog)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -822,7 +822,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedCatalog result = (PagedCatalog)response;
+                    PagedDevCenterCatalog result = (PagedDevCenterCatalog)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterCatalog>.FromValues((IReadOnlyList<DevCenterCatalog>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -894,7 +894,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedCatalog result = (PagedCatalog)response;
+                    PagedDevCenterCatalog result = (PagedDevCenterCatalog)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterCatalog>.FromValues((IReadOnlyList<DevCenterCatalog>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1579,7 +1579,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironmentType result = (PagedEnvironmentType)response;
+                    PagedDevCenterEnvironmentType result = (PagedDevCenterEnvironmentType)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1656,7 +1656,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironmentType result = (PagedEnvironmentType)response;
+                    PagedDevCenterEnvironmentType result = (PagedDevCenterEnvironmentType)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1734,7 +1734,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironmentType result = (PagedEnvironmentType)response;
+                    PagedDevCenterEnvironmentType result = (PagedDevCenterEnvironmentType)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironmentType>.FromValues((IReadOnlyList<DevCenterEnvironmentType>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1806,7 +1806,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedEnvironmentType result = (PagedEnvironmentType)response;
+                    PagedDevCenterEnvironmentType result = (PagedDevCenterEnvironmentType)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterEnvironmentType>.FromValues((IReadOnlyList<DevCenterEnvironmentType>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

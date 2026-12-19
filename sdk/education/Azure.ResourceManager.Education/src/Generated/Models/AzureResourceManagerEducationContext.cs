@@ -24,10 +24,15 @@ namespace Azure.ResourceManager.Education
     [ModelReaderWriterBuildable(typeof(EducationRedeemContent))]
     [ModelReaderWriterBuildable(typeof(EducationStudentData))]
     [ModelReaderWriterBuildable(typeof(EducationStudentResource))]
+    [ModelReaderWriterBuildable(typeof(GrantDetailProperties))]
     [ModelReaderWriterBuildable(typeof(GrantDetailsData))]
     [ModelReaderWriterBuildable(typeof(GrantDetailsResource))]
+    [ModelReaderWriterBuildable(typeof(JoinRequestProperties))]
+    [ModelReaderWriterBuildable(typeof(LabProperties))]
     [ModelReaderWriterBuildable(typeof(StudentLabDetailsData))]
     [ModelReaderWriterBuildable(typeof(StudentLabDetailsResource))]
+    [ModelReaderWriterBuildable(typeof(StudentLabProperties))]
+    [ModelReaderWriterBuildable(typeof(StudentProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerEducationContext : ModelReaderWriterContext
     {

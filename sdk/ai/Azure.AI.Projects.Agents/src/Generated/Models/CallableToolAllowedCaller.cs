@@ -46,7 +46,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="CallableToolAllowedCaller"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CallableToolAllowedCaller?(string value) => value == null ? null : new CallableToolAllowedCaller(value);
+        public static implicit operator CallableToolAllowedCaller?(string value) => value == null ? (CallableToolAllowedCaller?)null : new CallableToolAllowedCaller(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

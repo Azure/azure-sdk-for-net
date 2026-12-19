@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> When a tool invocation creates a follow-up response. Additional values may be added over time. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct VoiceAgentToolResponseScheduling : IEquatable<VoiceAgentToolResponseScheduling>
     {
         private readonly string _value;
@@ -60,7 +58,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentToolResponseScheduling"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentToolResponseScheduling?(string value) => value == null ? null : new VoiceAgentToolResponseScheduling(value);
+        public static implicit operator VoiceAgentToolResponseScheduling?(string value) => value == null ? (VoiceAgentToolResponseScheduling?)null : new VoiceAgentToolResponseScheduling(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

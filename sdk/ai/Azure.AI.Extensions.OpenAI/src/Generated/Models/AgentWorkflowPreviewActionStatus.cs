@@ -54,7 +54,7 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <summary> Converts a string to a <see cref="AgentWorkflowPreviewActionStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentWorkflowPreviewActionStatus?(string value) => value == null ? null : new AgentWorkflowPreviewActionStatus(value);
+        public static implicit operator AgentWorkflowPreviewActionStatus?(string value) => value == null ? (AgentWorkflowPreviewActionStatus?)null : new AgentWorkflowPreviewActionStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

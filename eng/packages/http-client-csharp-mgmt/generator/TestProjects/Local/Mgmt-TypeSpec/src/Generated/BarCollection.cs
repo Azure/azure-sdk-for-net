@@ -299,7 +299,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BarData, BarResource>(new BarDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BarData, BarResource>(new Bars.GetAllAsyncCollectionResultOfT(
                 _barsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BarData, BarResource>(new BarDataCollectionResultOfT(
+            return new PageableWrapper<BarData, BarResource>(new Bars.GetAllCollectionResultOfT(
                 _barsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

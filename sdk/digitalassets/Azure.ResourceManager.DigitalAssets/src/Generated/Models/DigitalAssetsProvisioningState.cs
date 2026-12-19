@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
 
         /// <summary> Converts a string to a <see cref="DigitalAssetsProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DigitalAssetsProvisioningState?(string value) => value == null ? null : new DigitalAssetsProvisioningState(value);
+        public static implicit operator DigitalAssetsProvisioningState?(string value) => value == null ? (DigitalAssetsProvisioningState?)null : new DigitalAssetsProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

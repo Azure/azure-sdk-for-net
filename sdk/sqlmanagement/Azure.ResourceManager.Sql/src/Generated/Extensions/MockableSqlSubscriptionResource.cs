@@ -474,7 +474,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerData, SqlServerResource>(new SqlServerDataAsync0CollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), expand, context, "MockableSqlSubscriptionResource.GetSqlServers"), data => new SqlServerResource(Client, data));
+            return new AsyncPageableWrapper<SqlServerData, SqlServerResource>(new Servers.GetAllAsyncCollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), expand, context, "MockableSqlSubscriptionResource.GetSqlServers"), data => new SqlServerResource(Client, data));
         }
 
         /// <summary>
@@ -503,7 +503,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerData, SqlServerResource>(new SqlServerData0CollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), expand, context, "MockableSqlSubscriptionResource.GetSqlServers"), data => new SqlServerResource(Client, data));
+            return new PageableWrapper<SqlServerData, SqlServerResource>(new Servers.GetAllCollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), expand, context, "MockableSqlSubscriptionResource.GetSqlServers"), data => new SqlServerResource(Client, data));
         }
 
         /// <summary>
@@ -532,7 +532,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedInstanceData, ManagedInstanceResource>(new ManagedInstanceDataAsync0CollectionResultOfT(ManagedInstancesRestClient, Guid.Parse(Id.SubscriptionId), expand, context, "MockableSqlSubscriptionResource.GetManagedInstances"), data => new ManagedInstanceResource(Client, data));
+            return new AsyncPageableWrapper<ManagedInstanceData, ManagedInstanceResource>(new ManagedInstances.GetAllAsyncCollectionResultOfT(ManagedInstancesRestClient, Guid.Parse(Id.SubscriptionId), expand, context, "MockableSqlSubscriptionResource.GetManagedInstances"), data => new ManagedInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -561,7 +561,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedInstanceData, ManagedInstanceResource>(new ManagedInstanceData0CollectionResultOfT(ManagedInstancesRestClient, Guid.Parse(Id.SubscriptionId), expand, context, "MockableSqlSubscriptionResource.GetManagedInstances"), data => new ManagedInstanceResource(Client, data));
+            return new PageableWrapper<ManagedInstanceData, ManagedInstanceResource>(new ManagedInstances.GetAllCollectionResultOfT(ManagedInstancesRestClient, Guid.Parse(Id.SubscriptionId), expand, context, "MockableSqlSubscriptionResource.GetManagedInstances"), data => new ManagedInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -589,7 +589,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<InstancePoolData, InstancePoolResource>(new InstancePoolDataAsync0CollectionResultOfT(InstancePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetInstancePools"), data => new InstancePoolResource(Client, data));
+            return new AsyncPageableWrapper<InstancePoolData, InstancePoolResource>(new InstancePools.GetAllAsyncCollectionResultOfT(InstancePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetInstancePools"), data => new InstancePoolResource(Client, data));
         }
 
         /// <summary>
@@ -617,7 +617,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<InstancePoolData, InstancePoolResource>(new InstancePoolData0CollectionResultOfT(InstancePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetInstancePools"), data => new InstancePoolResource(Client, data));
+            return new PageableWrapper<InstancePoolData, InstancePoolResource>(new InstancePools.GetAllCollectionResultOfT(InstancePoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetInstancePools"), data => new InstancePoolResource(Client, data));
         }
 
         /// <summary>
@@ -645,7 +645,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualClusterData, VirtualClusterResource>(new VirtualClusterDataAsync0CollectionResultOfT(VirtualClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetVirtualClusters"), data => new VirtualClusterResource(Client, data));
+            return new AsyncPageableWrapper<VirtualClusterData, VirtualClusterResource>(new VirtualClusters.GetAllAsyncCollectionResultOfT(VirtualClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetVirtualClusters"), data => new VirtualClusterResource(Client, data));
         }
 
         /// <summary>
@@ -673,7 +673,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualClusterData, VirtualClusterResource>(new VirtualClusterData0CollectionResultOfT(VirtualClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetVirtualClusters"), data => new VirtualClusterResource(Client, data));
+            return new PageableWrapper<VirtualClusterData, VirtualClusterResource>(new VirtualClusters.GetAllCollectionResultOfT(VirtualClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetVirtualClusters"), data => new VirtualClusterResource(Client, data));
         }
 
         /// <summary>
@@ -797,7 +797,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeletedServerData, DeletedServerResource>(new DeletedServerDataAsync0CollectionResultOfT(DeletedServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetDeletedServers"), data => new DeletedServerResource(Client, data));
+            return new AsyncPageableWrapper<DeletedServerData, DeletedServerResource>(new DeletedServers.GetDeletedServersAsyncCollectionResultOfT(DeletedServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetDeletedServers"), data => new DeletedServerResource(Client, data));
         }
 
         /// <summary>
@@ -825,7 +825,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeletedServerData, DeletedServerResource>(new DeletedServerData0CollectionResultOfT(DeletedServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetDeletedServers"), data => new DeletedServerResource(Client, data));
+            return new PageableWrapper<DeletedServerData, DeletedServerResource>(new DeletedServers.GetDeletedServersCollectionResultOfT(DeletedServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSqlSubscriptionResource.GetDeletedServers"), data => new DeletedServerResource(Client, data));
         }
 
         /// <summary>
@@ -858,7 +858,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new LongTermRetentionBackupDataAsync1CollectionResultOfT(
+            return new LongTermRetentionBackups.GetLongTermRetentionBackupsWithLocationAsyncCollectionResultOfT(
                 LongTermRetentionBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -900,7 +900,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new LongTermRetentionBackupData1CollectionResultOfT(
+            return new LongTermRetentionBackups.GetLongTermRetentionBackupsWithLocationCollectionResultOfT(
                 LongTermRetentionBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -947,7 +947,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new LongTermRetentionBackupDataAsync2CollectionResultOfT(
+            return new LongTermRetentionBackups.GetLongTermRetentionBackupsWithServerAsyncCollectionResultOfT(
                 LongTermRetentionBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -995,7 +995,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new LongTermRetentionBackupData2CollectionResultOfT(
+            return new LongTermRetentionBackups.GetLongTermRetentionBackupsWithServerCollectionResultOfT(
                 LongTermRetentionBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -1039,7 +1039,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedInstanceLongTermRetentionBackupDataAsync1CollectionResultOfT(
+            return new LongTermRetentionManagedInstanceBackups.GetLongTermRetentionManagedInstanceBackupsWithLocationAsyncCollectionResultOfT(
                 LongTermRetentionManagedInstanceBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -1083,7 +1083,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedInstanceLongTermRetentionBackupData1CollectionResultOfT(
+            return new LongTermRetentionManagedInstanceBackups.GetLongTermRetentionManagedInstanceBackupsWithLocationCollectionResultOfT(
                 LongTermRetentionManagedInstanceBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -1129,7 +1129,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedInstanceLongTermRetentionBackupDataAsync2CollectionResultOfT(
+            return new LongTermRetentionManagedInstanceBackups.GetLongTermRetentionManagedInstanceBackupsWithInstanceAsyncCollectionResultOfT(
                 LongTermRetentionManagedInstanceBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -1173,7 +1173,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedInstanceLongTermRetentionBackupData2CollectionResultOfT(
+            return new LongTermRetentionManagedInstanceBackups.GetLongTermRetentionManagedInstanceBackupsWithInstanceCollectionResultOfT(
                 LongTermRetentionManagedInstanceBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -1210,7 +1210,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SubResourceAsyncCollectionResultOfT(SyncGroupsRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableSqlSubscriptionResource.GetSyncDatabaseIdsSyncGroups");
+            return new SyncGroups.GetSyncDatabaseIdsSyncGroupsAsyncCollectionResultOfT(SyncGroupsRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableSqlSubscriptionResource.GetSyncDatabaseIdsSyncGroups");
         }
 
         /// <summary>
@@ -1239,7 +1239,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SubResourceCollectionResultOfT(SyncGroupsRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableSqlSubscriptionResource.GetSyncDatabaseIdsSyncGroups");
+            return new SyncGroups.GetSyncDatabaseIdsSyncGroupsCollectionResultOfT(SyncGroupsRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableSqlSubscriptionResource.GetSyncDatabaseIdsSyncGroups");
         }
 
         /// <summary>

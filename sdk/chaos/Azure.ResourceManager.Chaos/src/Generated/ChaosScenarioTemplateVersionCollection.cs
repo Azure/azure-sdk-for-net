@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChaosScenarioTemplateVersionData, ChaosScenarioTemplateVersionResource>(new ChaosScenarioTemplateVersionDataAsyncCollectionResultOfT(_scenarioTemplateVersionsRestClient, Id.Name, context, "ChaosScenarioTemplateVersionCollection.GetAll"), data => new ChaosScenarioTemplateVersionResource(Client, data));
+            return new AsyncPageableWrapper<ChaosScenarioTemplateVersionData, ChaosScenarioTemplateVersionResource>(new ScenarioTemplateVersions.GetAllAsyncCollectionResultOfT(_scenarioTemplateVersionsRestClient, Id.Name, context, "ChaosScenarioTemplateVersionCollection.GetAll"), data => new ChaosScenarioTemplateVersionResource(Client, data));
         }
 
         /// <summary>
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChaosScenarioTemplateVersionData, ChaosScenarioTemplateVersionResource>(new ChaosScenarioTemplateVersionDataCollectionResultOfT(_scenarioTemplateVersionsRestClient, Id.Name, context, "ChaosScenarioTemplateVersionCollection.GetAll"), data => new ChaosScenarioTemplateVersionResource(Client, data));
+            return new PageableWrapper<ChaosScenarioTemplateVersionData, ChaosScenarioTemplateVersionResource>(new ScenarioTemplateVersions.GetAllCollectionResultOfT(_scenarioTemplateVersionsRestClient, Id.Name, context, "ChaosScenarioTemplateVersionCollection.GetAll"), data => new ChaosScenarioTemplateVersionResource(Client, data));
         }
 
         /// <summary>

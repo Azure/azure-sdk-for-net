@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PacketCaptureData, PacketCaptureResource>(new PacketCaptureDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PacketCaptureData, PacketCaptureResource>(new PacketCaptures.GetAllAsyncCollectionResultOfT(
                 _packetCapturesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PacketCaptureData, PacketCaptureResource>(new PacketCaptureDataCollectionResultOfT(
+            return new PageableWrapper<PacketCaptureData, PacketCaptureResource>(new PacketCaptures.GetAllCollectionResultOfT(
                 _packetCapturesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -7,7 +7,7 @@ This sample demonstrates the foundational API: `AgentHost.CreateBuilder()` retur
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Core --prerelease
+dotnet add package Azure.AI.AgentServer.Core
 ```
 
 ## Create and run a server

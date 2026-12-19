@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The supported input-transcript profanity filtering modes. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct VoiceAgentProfanityFilterMode : IEquatable<VoiceAgentProfanityFilterMode>
     {
         private readonly string _value;
@@ -55,7 +53,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentProfanityFilterMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentProfanityFilterMode?(string value) => value == null ? null : new VoiceAgentProfanityFilterMode(value);
+        public static implicit operator VoiceAgentProfanityFilterMode?(string value) => value == null ? (VoiceAgentProfanityFilterMode?)null : new VoiceAgentProfanityFilterMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

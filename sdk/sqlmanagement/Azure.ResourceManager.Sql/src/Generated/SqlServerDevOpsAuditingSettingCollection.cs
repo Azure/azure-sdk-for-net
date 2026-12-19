@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerDevOpsAuditingSettingData, SqlServerDevOpsAuditingSettingResource>(new SqlServerDevOpsAuditingSettingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerDevOpsAuditingSettingData, SqlServerDevOpsAuditingSettingResource>(new ServerDevOpsAuditSettings.GetByServerAsyncCollectionResultOfT(
                 _serverDevOpsAuditSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerDevOpsAuditingSettingData, SqlServerDevOpsAuditingSettingResource>(new SqlServerDevOpsAuditingSettingDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerDevOpsAuditingSettingData, SqlServerDevOpsAuditingSettingResource>(new ServerDevOpsAuditSettings.GetByServerCollectionResultOfT(
                 _serverDevOpsAuditSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

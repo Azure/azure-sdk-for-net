@@ -563,7 +563,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new GallerySoftDeletedResourceDetailsAsyncCollectionResultOfT(
+            return new Galleries.GetSoftDeletedResourcesByArtifactNameAsyncCollectionResultOfT(
                 _galleriesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -610,7 +610,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new GallerySoftDeletedResourceDetailsCollectionResultOfT(
+            return new Galleries.GetSoftDeletedResourcesByArtifactNameCollectionResultOfT(
                 _galleriesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
