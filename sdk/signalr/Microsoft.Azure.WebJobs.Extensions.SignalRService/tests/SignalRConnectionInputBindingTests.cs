@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Reflection;
@@ -49,19 +50,21 @@ namespace SignalRServiceExtension.Tests
         [InlineData(false)]
         public async Task BuildAsync_ExplicitDeadline_ForwardsDeadlineWithOrWithoutValidator(bool useValidator)
         {
+            var expected = new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero);
             var (binding, capturedOptions) = CreateBinding(null, useValidator);
             var attr = new SignalRConnectionInfoAttribute
             {
                 HubName = HubName,
                 ConnectionStringSetting = ConnectionStringSetting,
                 CloseOnAuthenticationExpiration = true,
-                AuthenticationExpiresOn = "2030-01-02T03:04:05+02:00",
+                IdToken = CreateDeadlineToken(expected),
+                AuthenticationExpiresOnClaimType = "deadline",
             };
 
             var provider = await binding.InvokeBuildAsync(attr, CreateBindingData());
 
             Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
-            Assert.Equal(new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero), capturedOptions.Value.AuthenticationExpiresOn);
+            Assert.Equal(expected, capturedOptions.Value.AuthenticationExpiresOn);
         }
 
         [Theory]
@@ -71,6 +74,7 @@ namespace SignalRServiceExtension.Tests
         {
             const int requestedLifetimeSeconds = 300;
             const int effectiveLifetimeSeconds = 111;
+            var expected = new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero);
             var negotiationResult = (NegotiationResult)Activator.CreateInstance(
                 typeof(NegotiationResult),
                 BindingFlags.Instance | BindingFlags.NonPublic,
@@ -84,7 +88,8 @@ namespace SignalRServiceExtension.Tests
                 ConnectionStringSetting = ConnectionStringSetting,
                 EnableAuthenticationRefresh = true,
                 TokenLifetimeSeconds = requestedLifetimeSeconds,
-                AuthenticationExpiresOn = "2030-01-02T03:04:05+02:00",
+                IdToken = CreateDeadlineToken(expected),
+                AuthenticationExpiresOnClaimType = "deadline",
                 CloseOnAuthenticationExpiration = true,
             };
 
@@ -93,32 +98,48 @@ namespace SignalRServiceExtension.Tests
             var info = Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
             Assert.Equal(effectiveLifetimeSeconds, info.TokenLifetimeSeconds);
             Assert.Equal(TimeSpan.FromSeconds(requestedLifetimeSeconds), capturedOptions.Value.TokenLifetime);
-            Assert.Equal(new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero), capturedOptions.Value.AuthenticationExpiresOn);
+            Assert.Equal(expected, capturedOptions.Value.AuthenticationExpiresOn);
             Assert.True(capturedOptions.Value.CloseOnAuthenticationExpiration);
         }
 
         [Fact]
-        public async Task BuildAsync_ConfigurerReturnsReplacement_UsesReplacementUserClaimsAndExpiration()
+        public async Task BuildAsync_RefreshEnabled_DefaultsDeadlineToIdTokenExpiration()
+        {
+            var expiration = DateTimeOffset.UtcNow.AddHours(1);
+            var (binding, capturedOptions) = CreateBinding(null, useValidator: false, refreshNegotiationResult: CreateNegotiationResult());
+            var attribute = new SignalRConnectionInfoAttribute
+            {
+                HubName = HubName,
+                EnableAuthenticationRefresh = true,
+                IdToken = new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(expires: expiration.UtcDateTime)),
+            };
+
+            var provider = await binding.InvokeBuildAsync(attribute, CreateBindingData());
+
+            Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
+            Assert.Equal(DateTimeOffset.FromUnixTimeSeconds(expiration.ToUnixTimeSeconds()), capturedOptions.Value.AuthenticationExpiresOn);
+        }
+
+        [Fact]
+        public async Task BuildAsync_ConfigurerReturnsReplacement_PreservesLegacyNegotiationBehavior()
         {
             var originalExpiresOn = new DateTimeOffset(2030, 1, 2, 3, 4, 5, TimeSpan.Zero);
-            var replacementExpiresOn = originalExpiresOn.AddHours(1);
             var replacement = new SignalRConnectionDetail
             {
                 UserId = "replacement-user",
                 Claims = new List<Claim> { new Claim("replacement", "claim") },
-                AuthenticationExpiresOn = replacementExpiresOn,
             };
             var configurer = new Mock<ISignalRConnectionInfoConfigurer>();
             configurer.SetupGet(c => c.Configure).Returns((_, _, _) => replacement);
             var (binding, capturedOptions) = CreateBinding(configurer.Object);
             var attr = new SignalRConnectionInfoAttribute
             {
-                AuthenticationExpiresOn = originalExpiresOn.ToString("O"),
                 HubName = HubName,
                 ConnectionStringSetting = ConnectionStringSetting,
                 UserId = "original-user",
-                IdToken = IdToken,
+                IdToken = CreateDeadlineToken(originalExpiresOn, new Claim("name", "John Doe")),
                 ClaimTypeList = new[] { "name" },
+                AuthenticationExpiresOnClaimType = "deadline",
             };
 
             var provider = await binding.InvokeBuildAsync(attr, CreateBindingData());
@@ -126,11 +147,11 @@ namespace SignalRServiceExtension.Tests
 
             var info = Assert.IsType<SignalRConnectionInfo>(value);
             Assert.Equal("access-token", info.AccessToken);
-            Assert.Equal("replacement-user", capturedOptions.Value.UserId);
-            Assert.Equal(replacementExpiresOn, capturedOptions.Value.AuthenticationExpiresOn);
+            Assert.Equal("original-user", capturedOptions.Value.UserId);
+            Assert.Equal(originalExpiresOn, capturedOptions.Value.AuthenticationExpiresOn);
             var claim = Assert.Single(capturedOptions.Value.Claims);
-            Assert.Equal("replacement", claim.Type);
-            Assert.Equal("claim", claim.Value);
+            Assert.Equal("name", claim.Type);
+            Assert.Equal("John Doe", claim.Value);
         }
 
         [Fact]
@@ -162,7 +183,7 @@ namespace SignalRServiceExtension.Tests
         [Theory]
         [InlineData(true)]
         [InlineData(false)]
-        public async Task BuildAsync_ConfigurerFailure_RejectsIdentityAndPropagatesOtherErrors(bool rejectsIdentity)
+        public async Task BuildAsync_ConfigurerFailure_PropagatesOriginalException(bool rejectsIdentity)
         {
             var failure = rejectsIdentity
                 ? (Exception)new SecurityTokenValidationException("Missing user ID.")
@@ -172,18 +193,64 @@ namespace SignalRServiceExtension.Tests
             var (binding, capturedOptions) = CreateBinding(configurer.Object);
             var attr = new SignalRConnectionInfoAttribute { HubName = HubName, ConnectionStringSetting = ConnectionStringSetting };
 
-            if (rejectsIdentity)
-            {
-                var provider = await binding.InvokeBuildAsync(attr, CreateBindingData());
-                Assert.Null(await provider.GetValueAsync());
-            }
-            else
-            {
-                Assert.Same(failure, await Assert.ThrowsAsync<InvalidOperationException>(() => binding.InvokeBuildAsync(attr, CreateBindingData())));
-            }
-
+            Assert.Same(failure, await Record.ExceptionAsync(() => binding.InvokeBuildAsync(attr, CreateBindingData())));
             Assert.Null(capturedOptions.Value);
         }
+
+        [Fact]
+        public async Task BuildAsync_ClaimDeadline_CapsAtVerifiedTokenExpiration()
+        {
+            var (binding, options) = CreateBinding(null, useValidator: false);
+            var expires = DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds();
+            var attribute = new SignalRConnectionInfoAttribute
+            {
+                HubName = HubName,
+                IdToken = CreateDeadlineToken(
+                    DateTimeOffset.FromUnixTimeSeconds(expires + 60),
+                    DateTimeOffset.FromUnixTimeSeconds(expires)),
+                AuthenticationExpiresOnClaimType = "deadline",
+            };
+
+            var provider = await binding.InvokeBuildAsync(attribute, CreateBindingData());
+
+            Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
+            Assert.Equal(DateTimeOffset.FromUnixTimeSeconds(expires), options.Value.AuthenticationExpiresOn);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("missing")]
+        [InlineData("invalid")]
+        public async Task BuildAsync_ClaimDeadline_RejectsInvalidIdTokenClaim(string failure)
+        {
+            var (binding, options) = CreateBinding(null, useValidator: false);
+            var expires = DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture);
+            var attribute = new SignalRConnectionInfoAttribute
+            {
+                HubName = HubName,
+                IdToken = failure is null ? null : new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
+                    claims: failure == "missing"
+                        ? new[] { new Claim("exp", expires) }
+                        : new[] { new Claim("exp", expires), new Claim("deadline", "invalid") })),
+                AuthenticationExpiresOnClaimType = "deadline",
+            };
+
+            await Assert.ThrowsAnyAsync<Exception>(() => binding.InvokeBuildAsync(attribute, CreateBindingData()));
+            Assert.Null(options.Value);
+        }
+
+        private static string CreateDeadlineToken(DateTimeOffset deadline, params Claim[] claims) =>
+            CreateDeadlineToken(deadline, deadline.AddHours(1), claims);
+
+        private static string CreateDeadlineToken(DateTimeOffset deadline, DateTimeOffset expiration, params Claim[] claims) =>
+            new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
+                claims: new[] { new Claim("deadline", deadline.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture)) }.Concat(claims),
+                expires: expiration.UtcDateTime));
+
+        private static NegotiationResult CreateNegotiationResult() =>
+            (NegotiationResult)Activator.CreateInstance(
+                typeof(NegotiationResult), BindingFlags.Instance | BindingFlags.NonPublic,
+                binder: null, args: new object[] { "https://example.test/client", "access-token", 111 }, culture: null);
 
         private static (TestableConnectionBinding Binding, StrongBox<NegotiationOptions> CapturedOptions) CreateBinding(
             ISignalRConnectionInfoConfigurer configurer,

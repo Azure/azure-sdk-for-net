@@ -3,6 +3,8 @@
 
 using System;
 using System.Globalization;
+using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
 using Microsoft.Azure.WebJobs.Description;
 
 namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
@@ -43,25 +45,61 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         public string[] ClaimTypeList { get; set; }
 
         /// <summary>
-        /// Gets or sets the application authentication deadline as a timestamp parsed using the invariant culture.
-        /// A timestamp without a time zone offset is interpreted as UTC.
-        /// During refresh, omitting this value preserves the existing deadline.
+        /// Gets or sets whether negotiated connections support authentication refresh.
         /// </summary>
-        [AutoResolve]
-        public string AuthenticationExpiresOn { get; set; }
+        public bool EnableAuthenticationRefresh { get; set; }
+
+        /// <summary>
+        /// Gets or sets the maximum service access-token lifetime in seconds. Values less than one use the one-hour default.
+        /// </summary>
+        public int TokenLifetimeSeconds { get; set; }
+
+        /// <summary>
+        /// Gets or sets whether negotiated connections close when application authentication expires.
+        /// </summary>
+        public bool CloseOnAuthenticationExpiration { get; set; }
+
+        /// <summary>
+        /// Gets or sets the claim type in <see cref="IdToken"/> that contains the application authentication
+        /// deadline in Unix seconds. The deadline cannot extend beyond the token's <c>exp</c> claim.
+        /// </summary>
+        public string AuthenticationExpiresOnClaimType { get; set; }
 
         internal DateTimeOffset? ResolveAuthenticationExpiresOn()
         {
-            if (AuthenticationExpiresOn is null)
+            var claimType = AuthenticationExpiresOnClaimType;
+            if (claimType is null && EnableAuthenticationRefresh)
+            {
+                claimType = "exp";
+            }
+            if (claimType is null)
             {
                 return null;
             }
 
-            if (!DateTimeOffset.TryParse(AuthenticationExpiresOn, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var expiresOn))
+            if (string.IsNullOrWhiteSpace(IdToken))
             {
-                throw new FormatException($"{nameof(AuthenticationExpiresOn)} must be a valid timestamp in the invariant culture.");
+                throw new InvalidOperationException($"{nameof(IdToken)} is required when {nameof(AuthenticationExpiresOnClaimType)} is set.");
             }
-            return expiresOn;
+
+            var token = new JwtSecurityTokenHandler().ReadJwtToken(IdToken);
+            if (!TryGetExpiration(token, "exp", out var tokenExpiration) ||
+                !TryGetExpiration(token, claimType, out var requestedExpiration))
+            {
+                throw new FormatException($"{nameof(AuthenticationExpiresOnClaimType)} must identify one future Unix timestamp claim in {nameof(IdToken)}.");
+            }
+
+            return DateTimeOffset.FromUnixTimeSeconds(Math.Min(tokenExpiration, requestedExpiration));
+        }
+
+        private static bool TryGetExpiration(JwtSecurityToken token, string claimType, out long seconds)
+        {
+            seconds = default;
+            var claims = token.Claims.Where(claim => claim.Type == claimType).Take(2).ToArray();
+            return claims.Length == 1 &&
+                long.TryParse(claims[0].Value, NumberStyles.None, CultureInfo.InvariantCulture, out seconds) &&
+                seconds > DateTimeOffset.UtcNow.ToUnixTimeSeconds() &&
+                seconds <= DateTimeOffset.MaxValue.ToUnixTimeSeconds();
         }
     }
 }

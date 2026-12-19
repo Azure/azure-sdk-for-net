@@ -36,11 +36,12 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             IReadOnlyDictionary<string, object> bindingData,
             CancellationToken cancellationToken)
         {
-            var azureSignalRClient = await Utils.GetAzureSignalRClientAsync(attrResolved.ConnectionStringSetting, attrResolved.HubName, _managerStore).ConfigureAwait(false);
             bindingData.TryGetValue(HttpRequestName, out var requestObj);
             var request = requestObj as HttpRequest;
             var httpContext = request?.HttpContext;
             var authenticationExpiresOn = attrResolved.ResolveAuthenticationExpiresOn();
+
+            var azureSignalRClient = await Utils.GetAzureSignalRClientAsync(attrResolved.ConnectionStringSetting, attrResolved.HubName, _managerStore).ConfigureAwait(false);
 
             if (bindingData.ContainsKey(HttpRequestName) && _securityTokenValidator != null)
             {
@@ -54,17 +55,12 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 {
                     UserId = attrResolved.UserId,
                     Claims = azureSignalRClient.GetCustomClaims(attrResolved.IdToken, attrResolved.ClaimTypeList),
-                    AuthenticationExpiresOn = authenticationExpiresOn,
                 };
-                signalRConnectionDetail = _signalRConnectionInfoConfigurer.ConfigureAuthenticatedConnection(tokenResult, request, signalRConnectionDetail);
-                if (signalRConnectionDetail is null)
-                {
-                    return new SignalRConnectionInfoValueProvider(null, _userType, "");
-                }
+                _signalRConnectionInfoConfigurer?.Configure(tokenResult, request, signalRConnectionDetail);
 
                 var customizedInfo = await azureSignalRClient.GetClientConnectionInfoAsync(signalRConnectionDetail.UserId,
                     signalRConnectionDetail.Claims, httpContext, attrResolved.EnableAuthenticationRefresh,
-                    attrResolved.TokenLifetimeSeconds, signalRConnectionDetail.AuthenticationExpiresOn,
+                    attrResolved.TokenLifetimeSeconds, authenticationExpiresOn,
                     attrResolved.CloseOnAuthenticationExpiration, cancellationToken).ConfigureAwait(false);
                 return new SignalRConnectionInfoValueProvider(customizedInfo, _userType, "");
             }

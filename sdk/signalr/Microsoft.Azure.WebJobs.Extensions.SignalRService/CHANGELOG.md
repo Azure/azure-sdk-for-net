@@ -6,7 +6,7 @@
 
 - Added serverless authentication refresh support through the `[SignalRRefresh]` input binding so a Function App can extend a live SignalR client connection's authentication and application claims without reconnecting.
 - Added authentication-refresh options to negotiation bindings, including refresh opt-in, close-on-expiration, and the maximum service access-token lifetime.
-- Added `AuthenticationExpiresOn` to negotiate and refresh bindings so apps can explicitly set the authentication deadline instead of deriving it from the bearer token.
+- Added `AuthenticationExpiresOnClaimType` so negotiate and refresh can derive the authentication deadline from `IdToken`. Refresh uses the same `UserId`, `IdToken`, and `ClaimTypeList` projection rules as negotiate. Deadlines are capped at the ID token's `exp`.
 
 ### Breaking Changes
 

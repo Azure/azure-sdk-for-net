@@ -59,14 +59,16 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     public abstract partial class NegotiationBaseAttribute : System.Attribute
     {
         protected NegotiationBaseAttribute() { }
-        [Microsoft.Azure.WebJobs.Description.AutoResolveAttribute]
-        public string AuthenticationExpiresOn { get { throw null; } set { } }
+        public string AuthenticationExpiresOnClaimType { get { throw null; } set { } }
         public string[] ClaimTypeList { get { throw null; } set { } }
+        public bool CloseOnAuthenticationExpiration { get { throw null; } set { } }
         public string ConnectionStringSetting { get { throw null; } set { } }
+        public bool EnableAuthenticationRefresh { get { throw null; } set { } }
         [Microsoft.Azure.WebJobs.Description.AutoResolveAttribute]
         public string HubName { get { throw null; } set { } }
         [Microsoft.Azure.WebJobs.Description.AutoResolveAttribute]
         public string IdToken { get { throw null; } set { } }
+        public int TokenLifetimeSeconds { get { throw null; } set { } }
         [Microsoft.Azure.WebJobs.Description.AutoResolveAttribute]
         public string UserId { get { throw null; } set { } }
     }
@@ -150,7 +152,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     public partial class SignalRConnectionDetail
     {
         public SignalRConnectionDetail() { }
-        public System.DateTimeOffset? AuthenticationExpiresOn { get { throw null; } set { } }
         public System.Collections.Generic.IList<System.Security.Claims.Claim> Claims { get { throw null; } set { } }
         public string UserId { get { throw null; } set { } }
     }
@@ -169,9 +170,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     public partial class SignalRConnectionInfoAttribute : Microsoft.Azure.WebJobs.Extensions.SignalRService.NegotiationBaseAttribute
     {
         public SignalRConnectionInfoAttribute() { }
-        public bool CloseOnAuthenticationExpiration { get { throw null; } set { } }
-        public bool EnableAuthenticationRefresh { get { throw null; } set { } }
-        public int TokenLifetimeSeconds { get { throw null; } set { } }
     }
     [Microsoft.Azure.WebJobs.Description.BindingAttribute]
     [System.AttributeUsageAttribute(System.AttributeTargets.Parameter)]
@@ -238,9 +236,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     public partial class SignalRNegotiationAttribute : Microsoft.Azure.WebJobs.Extensions.SignalRService.NegotiationBaseAttribute
     {
         public SignalRNegotiationAttribute() { }
-        public bool CloseOnAuthenticationExpiration { get { throw null; } set { } }
-        public bool EnableAuthenticationRefresh { get { throw null; } set { } }
-        public int TokenLifetimeSeconds { get { throw null; } set { } }
     }
     public partial class SignalROptions : Microsoft.Azure.WebJobs.Hosting.IOptionsFormatter
     {
@@ -270,7 +265,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         public SignalRRefreshAttribute() { }
         [Microsoft.Azure.WebJobs.Description.AutoResolveAttribute]
         public string ConnectionToken { get { throw null; } set { } }
-        public int TokenLifetimeSeconds { get { throw null; } set { } }
     }
     [Microsoft.Azure.WebJobs.Description.BindingAttribute(TriggerHandlesReturnValue=true)]
     [System.AttributeUsageAttribute(System.AttributeTargets.Parameter)]

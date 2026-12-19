@@ -35,7 +35,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             }
             if (parameterInfo.GetCustomAttribute<SignalRRefreshAttribute>() != null)
             {
-                return Task.FromResult<IBinding>(new SignalRRefreshInputBinding(context, configuration, nameResolver, securityTokenValidator, signalRConnectionInfoConfigurer));
+                return Task.FromResult<IBinding>(new SignalRRefreshInputBinding(context, configuration, nameResolver));
             }
             if (parameterInfo.GetCustomAttribute<SecurityTokenValidationAttribute>() != null)
             {

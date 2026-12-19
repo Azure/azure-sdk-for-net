@@ -110,25 +110,20 @@ public static SignalRConnectionInfo Negotiate(
 
 ### Authentication refresh
 
-Set `EnableAuthenticationRefresh = true` on the negotiate binding for the same hub. The refresh binding reads the client's connection token from the `X-SignalR-Connection-Token` header. If your app requires additional authorization, enforce it before the input binding runs.
+Set `EnableAuthenticationRefresh = true` on the negotiate binding for the same hub. Negotiate and refresh both decode `IdToken` without validating it again. Supply only an ID token that your function app or trusted upstream authentication layer has already validated; don't bind an untrusted client token directly to `IdToken`.
 
-The binding returns refreshed connection information on success and `null` if the connection token is missing or an optional in-process validator or configurer rejects the request. Management SDK errors propagate as binding failures. The function app defines its HTTP response; for example, it can check the request header to distinguish a missing token from other rejections.
+The client sends its connection token in `X-SignalR-Connection-Token` by default. This token identifies the connection, not the user. `UserId` is forwarded for SignalR's same-user check; when it is omitted, include `sub` in `ClaimTypeList` to use the ID token subject, matching negotiate behavior. `AuthenticationExpiresOnClaimType` selects a Unix-seconds claim from `IdToken` and caps it at that token's `exp`. It defaults to `exp` for refresh. `ClaimTypeList` selects application claims from the same ID token; an empty list replaces the existing application claims with none.
 
-Set `AuthenticationExpiresOn` on negotiate or refresh to supply an application-controlled deadline, for example `2030-01-02T03:04:05Z`. Timestamps are parsed using the invariant culture and are interpreted as UTC if no offset is supplied. A binding expression must resolve to a trusted timestamp; do not bind it directly to an untrusted client value. If neither the refresh binding nor the application configurer supplies a deadline, the existing deadline is preserved.
+The binding returns `null` without calling SignalR if the connection token or the required verified identity claims are missing or invalid. Management SDK failures, including user mismatch and connection not found, fail the binding rather than being mapped to HTTP responses by the function.
 
-A successful refresh returns a new access token and its lifetime in seconds. It renews the existing connection, so the response does not need a connection URL.
+For negotiate, `EnableAuthenticationRefresh = true` defaults the deadline to `IdToken`'s `exp`. Set `AuthenticationExpiresOnClaimType` to another Unix-seconds claim when the application uses a shorter deadline.
 
-```csharp
-[FunctionName("Refresh")]
-public static object Refresh(
-    [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "chat/refresh")] HttpRequest request,
-    [SignalRRefresh(HubName = "chat")] SignalRConnectionInfo connectionInfo)
+On success, return `accessToken` and `tokenLifetimeSeconds` from the binding result. Refresh renews the existing connection, so the response does not need a new URL:
+
+```json
 {
-    return connectionInfo is null ? null : new
-    {
-        accessToken = connectionInfo.AccessToken,
-        tokenLifetimeSeconds = connectionInfo.TokenLifetimeSeconds
-    };
+  "accessToken": "<refreshed-access-token>",
+  "tokenLifetimeSeconds": 300
 }
 ```
 
