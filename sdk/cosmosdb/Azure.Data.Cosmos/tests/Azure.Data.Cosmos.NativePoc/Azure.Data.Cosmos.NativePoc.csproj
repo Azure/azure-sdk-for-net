@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- Folder containing the azurecosmosdriver native library (e.g. <rust-repo>\target\release). -->
+    <CosmosNativeDriverDir Condition="'$(CosmosNativeDriverDir)' == ''">$(COSMOS_NATIVE_DRIVER_DIR)</CosmosNativeDriverDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <ProjectReference Include="..\..\src\Azure.Data.Cosmos.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(CosmosNativeDriverDir)' != ''">
+    <None Include="$(CosmosNativeDriverDir)\azurecosmosdriver.dll" Condition="Exists('$(CosmosNativeDriverDir)\azurecosmosdriver.dll')" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CosmosNativeDriverDir)\libazurecosmosdriver.so" Condition="Exists('$(CosmosNativeDriverDir)\libazurecosmosdriver.so')" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CosmosNativeDriverDir)\libazurecosmosdriver.dylib" Condition="Exists('$(CosmosNativeDriverDir)\libazurecosmosdriver.dylib')" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <Target Name="ReportCosmosNativeDriver" BeforeTargets="Build">
+    <Message Importance="high" Condition="'$(CosmosNativeDriverDir)' == ''" Text="[NativePoc] CosmosNativeDriverDir / COSMOS_NATIVE_DRIVER_DIR not set; azurecosmosdriver won't be copied next to the executable." />
+    <Message Importance="high" Condition="'$(CosmosNativeDriverDir)' != ''" Text="[NativePoc] Copying azurecosmosdriver from '$(CosmosNativeDriverDir)'." />
+  </Target>
+</Project>
