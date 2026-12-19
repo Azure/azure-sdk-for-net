@@ -27,7 +27,7 @@ namespace Azure.Provisioning.RedisEnterprise
         /// <summary> Creates a new AccessPolicyAssignment. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public AccessPolicyAssignment(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments", resourceVersion ?? "2026-06-01-preview")
+        public AccessPolicyAssignment(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments", resourceVersion ?? "2026-10-01-preview")
         {
         }
 
@@ -202,6 +202,11 @@ namespace Azure.Provisioning.RedisEnterprise
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-10-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW = "2026-10-01-preview";
+            /// <summary> API version "2026-09-01". </summary>
+            public static readonly string V2026_09_01 = "2026-09-01";
             /// <summary> API version "2026-06-01-preview". </summary>
             [Experimental("AZPROVISION001")]
             public static readonly string V2026_06_01_PREVIEW = "2026-06-01-preview";
