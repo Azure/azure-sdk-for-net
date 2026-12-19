@@ -27,6 +27,12 @@ parameters:
   - name: imageOverride
     type: string
     default: 'ubuntu-24.04'
+  - name: os
+    type: string
+    default: 'linux'
+    values:
+      - linux
+      - windows
   - name: stepList
     type: stepList
     default: []
@@ -37,7 +43,7 @@ jobs:
     pool:
       name: ${{ parameters.poolName }}
       image: ${{ parameters.imageOverride }}
-      os: linux
+      os: ${{ parameters.os }}
     variables:
       - template: /eng/pipelines/templates/variables/globals.yml
       - name: BinDirectory
@@ -80,8 +86,10 @@ jobs:
             echo "SOURCE_DIRECTORY must be a non-root path." >&2
             exit 1
           fi
-          rm -rf -- "$SOURCE_DIRECTORY"
+          # Clear the contents rather than the directory itself: on Windows, the task host's working directory
+          # cannot be deleted while in use.
           mkdir -p "$SOURCE_DIRECTORY"
+          (shopt -s dotglob nullglob; rm -rf -- "$SOURCE_DIRECTORY"/*)
           git -C "$SOURCE_DIRECTORY" init
           git -C "$SOURCE_DIRECTORY" remote add origin "https://github.com/$REPOSITORY_FULL_NAME.git"
           git -C "$SOURCE_DIRECTORY" fetch --depth=1 origin "$SOURCE_COMMIT"
