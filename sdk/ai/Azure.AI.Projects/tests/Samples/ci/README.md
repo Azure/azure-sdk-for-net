@@ -115,9 +115,10 @@ Preflight checks do not reserve capacity across parallel workers.
   the sample does not set sampling parameters.
 - Build and live tests use the shared template's existing federated-auth
   `AzurePowerShell@5` task and its service connection. The samples'
-  `DefaultAzureCredential` uses the scoped Azure PowerShell login; the test
-  environments use `AzurePipelinesCredential` with the task's
-  service-connection tenant/client/connection IDs and runtime
+  `DefaultAzureCredential` is pinned to `AzurePowerShellCredential`, ensuring
+  it uses that task's Azure PowerShell login instead of falling back to an
+  agent credential. The test environments use `AzurePipelinesCredential` with
+  the task's service-connection tenant/client/connection IDs and runtime
   `SYSTEM_ACCESSTOKEN`. Missing metadata or a mismatched target tenant fails
   without falling back to the agent's managed identity. Tokens are not written
   to state or artifacts.

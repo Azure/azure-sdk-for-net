@@ -60,6 +60,7 @@ extends:
       MODEL_PUBLISHER: OpenAI
       AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
       AZURE_TENANT_ID: $(AZURE_TENANT_ID)
+      AZURE_TOKEN_CREDENTIALS: AzurePowerShellCredential
     PreSteps:
       - task: AzureCLI@2
         displayName: 'Provision Standard Foundry with shared identities'
