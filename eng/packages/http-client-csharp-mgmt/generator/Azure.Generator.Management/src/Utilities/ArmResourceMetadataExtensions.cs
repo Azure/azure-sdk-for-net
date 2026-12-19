@@ -147,14 +147,14 @@ namespace Azure.Generator.Management.Utilities
                             }
                             else
                             {
-                                if (method.Scope.Kind == resourceMetadata.Scope.Kind)
+                                if (!isSingleton && method.Scope.Kind == resourceMetadata.Scope.Kind)
                                 {
                                     // if the operation scope is the resource scope, it is a collection method
                                     methodsInCollection.Add(method);
                                 }
                                 else
                                 {
-                                    // otherwise, it is an extension method
+                                    // otherwise (including singleton resources, which have no collection class), it is an extension method
                                     methodsInExtension.Add(method);
                                 }
                             }

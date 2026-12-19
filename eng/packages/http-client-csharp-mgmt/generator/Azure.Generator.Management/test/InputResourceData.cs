@@ -10,7 +10,7 @@ namespace Azure.Generator.Management.Tests.Common
 {
     internal static class InputResourceData
     {
-        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithResource(bool includeCheckExistence = false, string resourceName = "ResponseType", bool includeZonesList = false, bool isInputModel = false, bool isTagsReadOnly = false, bool includeGetQueryParameter = false, bool isDynamicModel = false, IReadOnlyList<InputModelProperty>? additionalProperties = null, InputModelType? baseModel = null, bool? resourceNameIsExplicit = null, string? singletonResourceName = null, bool includeCheckExistenceQueryParameter = false, bool headResourceGroupIsGuid = false, bool headResourceGroupSkipEncoding = false, bool headNameSkipEncoding = false, bool headIsInternal = false, string resourceModelName = "ResponseType")
+        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithResource(bool includeCheckExistence = false, string resourceName = "ResponseType", bool includeZonesList = false, bool isInputModel = false, bool isTagsReadOnly = false, bool includeGetQueryParameter = false, bool isDynamicModel = false, IReadOnlyList<InputModelProperty>? additionalProperties = null, InputModelType? baseModel = null, bool? resourceNameIsExplicit = null, string? singletonResourceName = null, bool includeCheckExistenceQueryParameter = false, bool headResourceGroupIsGuid = false, bool headResourceGroupSkipEncoding = false, bool headNameSkipEncoding = false, bool headIsInternal = false, string resourceModelName = "ResponseType", bool includeListByResourceGroup = false, bool includeListBySubscription = false)
         {
             const string TestClientName = "TestClient";
             List<InputModelProperty> properties =
@@ -102,10 +102,60 @@ namespace Azure.Generator.Management.Tests.Common
                 new ResourceMethod(ResourceOperationKind.Update, updateMethod, new RequestPathPattern(updateMethod.Operation.Path), new ArmScopeInfo(ResourceScope.ResourceGroup, resourceIdPattern, null), null!)
             };
             var clientMethods = new List<InputServiceMethod> { getMethod, createMethod, updateMethod };
+            var models = new List<InputModelType> { responseModel };
+            if (baseModel is not null)
+            {
+                models.Add(baseModel);
+            }
             if (includeCheckExistence)
             {
                 resourceMethods.Add(new ResourceMethod(ResourceOperationKind.CheckExistence, checkExistenceMethod, new RequestPathPattern(checkExistenceMethod.Operation.Path), new ArmScopeInfo(ResourceScope.ResourceGroup, resourceIdPattern, null), null!));
                 clientMethods.Add(checkExistenceMethod);
+            }
+            InputModelType? listResultModel = null;
+            if (includeListByResourceGroup || includeListBySubscription)
+            {
+                listResultModel = InputFactory.Model(
+                    $"{resourceModelName}ListResult",
+                    usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                    properties:
+                    [
+                        InputFactory.Property("value", InputFactory.Array(responseModel), isRequired: true),
+                        InputFactory.Property("nextLink", InputPrimitiveType.Url, isRequired: false),
+                    ]);
+                models.Add(listResultModel);
+            }
+            if (includeListByResourceGroup)
+            {
+                var listOperation = InputFactory.Operation(
+                    name: "listByResourceGroup",
+                    responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: listResultModel)],
+                    parameters: [subsIdOpParameter, rgOpParameter],
+                    path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/tests");
+                var listMethod = InputFactory.PagingServiceMethod(
+                    "listByResourceGroup",
+                    listOperation,
+                    parameters: [subscriptionIdParameter, resourceGroupParameter],
+                    pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+                var rgScopePattern = new RequestPathPattern("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}");
+                resourceMethods.Add(new ResourceMethod(ResourceOperationKind.List, listMethod, new RequestPathPattern(listMethod.Operation.Path), new ArmScopeInfo(ResourceScope.ResourceGroup, rgScopePattern, null), null!));
+                clientMethods.Add(listMethod);
+            }
+            if (includeListBySubscription)
+            {
+                var listBySubOperation = InputFactory.Operation(
+                    name: "listBySubscription",
+                    responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: listResultModel)],
+                    parameters: [subsIdOpParameter],
+                    path: "/subscriptions/{subscriptionId}/providers/Microsoft.Tests/tests");
+                var listBySubMethod = InputFactory.PagingServiceMethod(
+                    "listBySubscription",
+                    listBySubOperation,
+                    parameters: [subscriptionIdParameter],
+                    pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+                var subScopePattern = new RequestPathPattern("/subscriptions/{subscriptionId}");
+                resourceMethods.Add(new ResourceMethod(ResourceOperationKind.List, listBySubMethod, new RequestPathPattern(listBySubMethod.Operation.Path), new ArmScopeInfo(ResourceScope.Subscription, subScopePattern, null), null!));
+                clientMethods.Add(listBySubMethod);
             }
 
             var armProviderDecorator = BuildArmProviderSchema(responseModel, resourceMethods, resourceIdPattern, "Microsoft.Tests/tests", singletonResourceName, ResourceScope.ResourceGroup, resourceName, resourceNameIsExplicit);
@@ -116,7 +166,7 @@ namespace Azure.Generator.Management.Tests.Common
                 decorators: [armProviderDecorator],
                 crossLanguageDefinitionId: $"Test.{TestClientName}");
 
-            return (client, baseModel is null ? [responseModel] : [responseModel, baseModel]);
+            return (client, models);
         }
 
         /// <summary>
@@ -1572,6 +1622,169 @@ namespace Azure.Generator.Management.Tests.Common
                 };
                 return result;
             }
+        }
+
+        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithMultiScopeExtensionSingletonList()
+        {
+            const string TestClientName = "Labs";
+            var labModel = InputFactory.Model("EducationLabData",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                properties:
+                [
+                    InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("type", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                ],
+                decorators: []);
+            var pageModel = InputFactory.Model("EducationLabListResult",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                properties:
+                [
+                    InputFactory.Property("value", InputFactory.Array(labModel)),
+                    InputFactory.Property("nextLink", InputPrimitiveType.Url),
+                ]);
+
+            const string billingProfileScope = "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}";
+            const string invoiceSectionScope = billingProfileScope + "/invoiceSections/{invoiceSectionName}";
+            const string resourcePath = invoiceSectionScope + "/providers/Microsoft.Education/labs/default";
+            const string listAtInvoiceSectionPath = invoiceSectionScope + "/providers/Microsoft.Education/labs";
+            const string listAtBillingProfilePath = billingProfileScope + "/providers/Microsoft.Education/labs";
+
+            var billingAccountOpParam = InputFactory.PathParameter("billingAccountName", InputPrimitiveType.String, isRequired: true);
+            var billingProfileOpParam = InputFactory.PathParameter("billingProfileName", InputPrimitiveType.String, isRequired: true);
+            var invoiceSectionOpParam = InputFactory.PathParameter("invoiceSectionName", InputPrimitiveType.String, isRequired: true);
+            var includeBudgetOpParam = InputFactory.QueryParameter("includeBudget", InputPrimitiveType.Boolean);
+            var includeDeletedOpParam = InputFactory.QueryParameter("includeDeleted", InputPrimitiveType.Boolean);
+
+            var getOp = InputFactory.Operation(
+                name: "get",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: labModel)],
+                parameters: [billingAccountOpParam, billingProfileOpParam, invoiceSectionOpParam],
+                path: resourcePath);
+            var listOp = InputFactory.Operation(
+                name: "list",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: pageModel)],
+                parameters: [billingAccountOpParam, billingProfileOpParam, invoiceSectionOpParam, includeBudgetOpParam],
+                path: listAtInvoiceSectionPath);
+            var listAllOp = InputFactory.Operation(
+                name: "listAll",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: pageModel)],
+                parameters: [billingAccountOpParam, billingProfileOpParam, includeBudgetOpParam, includeDeletedOpParam],
+                path: listAtBillingProfilePath);
+
+            var billingAccountParam = InputFactory.MethodParameter("billingAccountName", InputPrimitiveType.String, location: InputRequestLocation.Path, isRequired: true);
+            var billingProfileParam = InputFactory.MethodParameter("billingProfileName", InputPrimitiveType.String, location: InputRequestLocation.Path, isRequired: true);
+            var invoiceSectionParam = InputFactory.MethodParameter("invoiceSectionName", InputPrimitiveType.String, location: InputRequestLocation.Path, isRequired: true);
+            var includeBudgetParam = InputFactory.MethodParameter("includeBudget", InputPrimitiveType.Boolean, location: InputRequestLocation.Query);
+            var includeDeletedParam = InputFactory.MethodParameter("includeDeleted", InputPrimitiveType.Boolean, location: InputRequestLocation.Query);
+
+            var getMethod = InputFactory.BasicServiceMethod("get", getOp, parameters: [billingAccountParam, billingProfileParam, invoiceSectionParam], crossLanguageDefinitionId: Guid.NewGuid().ToString());
+            var listMethod = InputFactory.PagingServiceMethod("list", listOp, parameters: [billingAccountParam, billingProfileParam, invoiceSectionParam, includeBudgetParam], pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+            var listAllMethod = InputFactory.PagingServiceMethod("listAll", listAllOp, parameters: [billingAccountParam, billingProfileParam, includeBudgetParam, includeDeletedParam], pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+
+            var armProviderDecorator = BuildArmProviderSchemaMultiResource([
+                new ResourceSchemaInput(
+                    labModel,
+                    [
+                        new ResourceMethod(ResourceOperationKind.Read, getMethod, new RequestPathPattern(getOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern(invoiceSectionScope), "Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections"), null!),
+                        new ResourceMethod(ResourceOperationKind.List, listMethod, new RequestPathPattern(listOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern(invoiceSectionScope), "Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections"), null!),
+                        new ResourceMethod(ResourceOperationKind.List, listAllMethod, new RequestPathPattern(listAllOp.Path), new ArmScopeInfo(ResourceScope.Extension, new RequestPathPattern("/{billingProfileScope}"), "Microsoft.Billing/billingAccounts/billingProfiles"), null!),
+                    ],
+                    resourcePath,
+                    "Microsoft.Education/labs",
+                    SingletonResourceName: "default",
+                    ResourceScope: ResourceScope.Extension,
+                    ResourceName: "EducationLab",
+                    ParentResourceId: null,
+                    ScopeIdPattern: invoiceSectionScope,
+                    ScopeResourceType: "Microsoft.Billing/billingAccounts/billingProfiles/invoiceSections")
+            ]);
+
+            var client = InputFactory.Client(
+                TestClientName,
+                methods: [getMethod, listMethod, listAllMethod],
+                decorators: [armProviderDecorator],
+                crossLanguageDefinitionId: $"Test.{TestClientName}");
+
+            return (client, [labModel, pageModel]);
+        }
+
+        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithSameScopeMultiPathSingletonList()
+        {
+            const string TestClientName = "Widgets";
+            var widgetModel = InputFactory.Model("WidgetData",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                properties:
+                [
+                    InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("type", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                ],
+                decorators: []);
+            var pageModel = InputFactory.Model("WidgetListResult",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                properties:
+                [
+                    InputFactory.Property("value", InputFactory.Array(widgetModel)),
+                    InputFactory.Property("nextLink", InputPrimitiveType.Url),
+                ]);
+
+            const string subscriptionScope = "/subscriptions/{subscriptionId}";
+            const string resourcePath = subscriptionScope + "/providers/Microsoft.Tests/widgets/default";
+            const string listPath = subscriptionScope + "/providers/Microsoft.Tests/widgets";
+            const string listByLocationPath = subscriptionScope + "/providers/Microsoft.Tests/locations/{location}/widgets";
+
+            var uuidType = new InputPrimitiveType(InputPrimitiveTypeKind.String, "uuid", "Azure.Core.uuid");
+            var subscriptionIdOpParam = InputFactory.PathParameter("subscriptionId", uuidType, isRequired: true);
+            var locationOpParam = InputFactory.PathParameter("location", InputPrimitiveType.String, isRequired: true);
+
+            var getOp = InputFactory.Operation(
+                name: "get",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: widgetModel)],
+                parameters: [subscriptionIdOpParam],
+                path: resourcePath);
+            var listOp = InputFactory.Operation(
+                name: "list",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: pageModel)],
+                parameters: [subscriptionIdOpParam],
+                path: listPath);
+            var listByLocationOp = InputFactory.Operation(
+                name: "listByLocation",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: pageModel)],
+                parameters: [subscriptionIdOpParam, locationOpParam],
+                path: listByLocationPath);
+
+            var subscriptionIdParam = InputFactory.MethodParameter("subscriptionId", uuidType, location: InputRequestLocation.Path, isRequired: true);
+            var locationParam = InputFactory.MethodParameter("location", InputPrimitiveType.String, location: InputRequestLocation.Path, isRequired: true);
+
+            var getMethod = InputFactory.BasicServiceMethod("get", getOp, parameters: [subscriptionIdParam], crossLanguageDefinitionId: Guid.NewGuid().ToString());
+            var listMethod = InputFactory.PagingServiceMethod("list", listOp, parameters: [subscriptionIdParam], pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+            var listByLocationMethod = InputFactory.PagingServiceMethod("listByLocation", listByLocationOp, parameters: [subscriptionIdParam, locationParam], pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body));
+
+            var armProviderDecorator = BuildArmProviderSchemaMultiResource([
+                new ResourceSchemaInput(
+                    widgetModel,
+                    [
+                        new ResourceMethod(ResourceOperationKind.Read, getMethod, new RequestPathPattern(getOp.Path), new ArmScopeInfo(ResourceScope.Subscription, new RequestPathPattern(subscriptionScope), null), null!),
+                        new ResourceMethod(ResourceOperationKind.List, listMethod, new RequestPathPattern(listOp.Path), new ArmScopeInfo(ResourceScope.Subscription, new RequestPathPattern(subscriptionScope), null), null!),
+                        new ResourceMethod(ResourceOperationKind.List, listByLocationMethod, new RequestPathPattern(listByLocationOp.Path), new ArmScopeInfo(ResourceScope.Subscription, new RequestPathPattern(subscriptionScope), null), null!),
+                    ],
+                    resourcePath,
+                    "Microsoft.Tests/widgets",
+                    SingletonResourceName: "default",
+                    ResourceScope: ResourceScope.Subscription,
+                    ResourceName: "Widget",
+                    ParentResourceId: null,
+                    ScopeIdPattern: subscriptionScope)
+            ]);
+
+            var client = InputFactory.Client(
+                TestClientName,
+                methods: [getMethod, listMethod, listByLocationMethod],
+                decorators: [armProviderDecorator],
+                crossLanguageDefinitionId: $"Test.{TestClientName}");
+
+            return (client, [widgetModel, pageModel]);
         }
 
         private static string GetDefaultScopeIdPattern(ResourceScope scope) => scope switch
