@@ -1,0 +1,4 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)../../../Directory.Build.targets" />
+  <Target Name="ValidateReleaseNotes" Condition="'$(IsShippingLibrary)' == 'true'" />
+</Project>
