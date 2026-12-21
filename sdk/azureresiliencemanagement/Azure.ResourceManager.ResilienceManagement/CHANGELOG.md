@@ -7,12 +7,6 @@
 - Added support for API version `2026-11-30-preview`, including cyber recovery configuration profiles and regional resiliency goals.
 - Exposed the zonal and regional resiliency requirement models on unified resilience goals.
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
-
 ## 1.0.0 (2026-10-13)
 
 ### Features Added
