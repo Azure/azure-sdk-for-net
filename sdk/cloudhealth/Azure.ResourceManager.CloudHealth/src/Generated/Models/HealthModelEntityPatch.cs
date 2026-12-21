@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <summary> Initializes a new instance of <see cref="HealthModelEntityPatch"/>. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HealthModelEntityPatch(EntityUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HealthModelEntityPatch(HealthModelEntityUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public EntityUpdateProperties Properties { get; set; }
+        public HealthModelEntityUpdateProperties Properties { get; set; }
     }
 }

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    AddonList result = AddonList.FromResponse(response);
+                    AvsPrivateCloudAddonList result = AvsPrivateCloudAddonList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudAddonData>.FromValues((IReadOnlyList<AvsPrivateCloudAddonData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    AddonList result = AddonList.FromResponse(response);
+                    AvsPrivateCloudAddonList result = AvsPrivateCloudAddonList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudAddonData>.FromValues((IReadOnlyList<AvsPrivateCloudAddonData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

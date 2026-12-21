@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    ProtectedItemModelListResult result = ProtectedItemModelListResult.FromResponse(response);
+                    DataReplicationProtectedItemListResult result = DataReplicationProtectedItemListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationProtectedItemData>.FromValues((IReadOnlyList<DataReplicationProtectedItemData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    ProtectedItemModelListResult result = ProtectedItemModelListResult.FromResponse(response);
+                    DataReplicationProtectedItemListResult result = DataReplicationProtectedItemListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationProtectedItemData>.FromValues((IReadOnlyList<DataReplicationProtectedItemData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

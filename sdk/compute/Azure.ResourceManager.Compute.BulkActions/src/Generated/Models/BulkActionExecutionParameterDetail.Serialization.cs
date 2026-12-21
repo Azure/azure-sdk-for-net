@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("verifyVmAgentHealth"u8);
                 writer.WriteBooleanValue(ShouldVerifyVmAgentHealth.Value);
             }
-            if (Optional.IsDefined(CapacityRecommendationParameters))
+            if (Optional.IsDefined(CapacityRecommendationSettings))
             {
                 writer.WritePropertyName("capacityRecommendationParameters"u8);
-                writer.WriteObjectValue(CapacityRecommendationParameters, options);
+                writer.WriteObjectValue(CapacityRecommendationSettings, options);
             }
             if (Optional.IsCollectionDefined(AdditionalCreateParameters))
             {
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
             BulkOperationRetryPolicy retryPolicy = default;
             bool? shouldVerifyVmAgentHealth = default;
-            BulkActionsCapacityRecommendationParametersContent capacityRecommendationParameters = default;
+            BulkActionCapacityRecommendationSettings capacityRecommendationSettings = default;
             IDictionary<string, BinaryData> additionalCreateParameters = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    capacityRecommendationParameters = BulkActionsCapacityRecommendationParametersContent.DeserializeBulkActionsCapacityRecommendationParametersContent(prop.Value, options);
+                    capacityRecommendationSettings = BulkActionCapacityRecommendationSettings.DeserializeBulkActionCapacityRecommendationSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("additionalCreateParameters"u8))
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BulkActionExecutionParameterDetail(retryPolicy, shouldVerifyVmAgentHealth, capacityRecommendationParameters, additionalCreateParameters ?? new ChangeTrackingDictionary<string, BinaryData>(), additionalBinaryDataProperties);
+            return new BulkActionExecutionParameterDetail(retryPolicy, shouldVerifyVmAgentHealth, capacityRecommendationSettings, additionalCreateParameters ?? new ChangeTrackingDictionary<string, BinaryData>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    JobListResult result = JobListResult.FromResponse(response);
+                    EdgeJobListResult result = EdgeJobListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeJobData>.FromValues((IReadOnlyList<EdgeJobData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    JobListResult result = JobListResult.FromResponse(response);
+                    EdgeJobListResult result = EdgeJobListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeJobData>.FromValues((IReadOnlyList<EdgeJobData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

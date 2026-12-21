@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
                     {
                         yield break;
                     }
-                    ScopingConfigurationResourceListResult result = ScopingConfigurationResourceListResult.FromResponse(response);
+                    AppComplianceReportScopingConfigurationListResult result = AppComplianceReportScopingConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppComplianceReportScopingConfigurationData>.FromValues((IReadOnlyList<AppComplianceReportScopingConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
                     {
                         yield break;
                     }
-                    ScopingConfigurationResourceListResult result = ScopingConfigurationResourceListResult.FromResponse(response);
+                    AppComplianceReportScopingConfigurationListResult result = AppComplianceReportScopingConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppComplianceReportScopingConfigurationData>.FromValues((IReadOnlyList<AppComplianceReportScopingConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

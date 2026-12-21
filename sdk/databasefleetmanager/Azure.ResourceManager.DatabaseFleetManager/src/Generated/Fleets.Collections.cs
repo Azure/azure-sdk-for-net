@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    DatabaseFleetListResult result = DatabaseFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseFleetData>.FromValues((IReadOnlyList<DatabaseFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    DatabaseFleetListResult result = DatabaseFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseFleetData>.FromValues((IReadOnlyList<DatabaseFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    DatabaseFleetListResult result = DatabaseFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseFleetData>.FromValues((IReadOnlyList<DatabaseFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
                     {
                         yield break;
                     }
-                    FleetListResult result = FleetListResult.FromResponse(response);
+                    DatabaseFleetListResult result = DatabaseFleetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabaseFleetData>.FromValues((IReadOnlyList<DatabaseFleetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

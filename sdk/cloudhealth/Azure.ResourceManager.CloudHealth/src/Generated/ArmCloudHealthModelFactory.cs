@@ -612,7 +612,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <summary> Updates an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted or null properties preserve their stored values. Canvas position and icon properties merge recursively. A supplied tags dictionary replaces the stored dictionary; an empty dictionary clears it. Signal groups, signal aggregation groups, and alerts can only be changed through PUT. Use PUT for removals that cannot be represented by this update. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.HealthModelEntityPatch"/> instance for mocking. </returns>
-        public static HealthModelEntityPatch HealthModelEntityPatch(EntityUpdateProperties properties = default)
+        public static HealthModelEntityPatch HealthModelEntityPatch(HealthModelEntityUpdateProperties properties = default)
         {
             return new HealthModelEntityPatch(properties, default);
         }
@@ -624,12 +624,12 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <param name="tags"> Optional set of tags (key-value pairs). </param>
         /// <param name="canvasPosition"> Positioning properties to merge into the entity's model canvas position. </param>
         /// <param name="icon"> Icon properties to merge into the entity's visual icon definition. </param>
-        /// <returns> A new <see cref="Models.EntityUpdateProperties"/> instance for mocking. </returns>
-        public static EntityUpdateProperties EntityUpdateProperties(string displayName = default, float? healthObjective = default, HealthModelEntityImpact? impact = default, IDictionary<string, string> tags = default, HealthModelEntityCoordinatesContent canvasPosition = default, HealthModelEntityIconContent icon = default)
+        /// <returns> A new <see cref="Models.HealthModelEntityUpdateProperties"/> instance for mocking. </returns>
+        public static HealthModelEntityUpdateProperties HealthModelEntityUpdateProperties(string displayName = default, float? healthObjective = default, HealthModelEntityImpact? impact = default, IDictionary<string, string> tags = default, HealthModelEntityCoordinatesContent canvasPosition = default, HealthModelEntityIconContent icon = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new EntityUpdateProperties(
+            return new HealthModelEntityUpdateProperties(
                 displayName,
                 healthObjective,
                 impact,

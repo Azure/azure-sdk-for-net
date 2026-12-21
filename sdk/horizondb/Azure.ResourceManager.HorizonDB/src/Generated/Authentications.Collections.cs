@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    AuthenticationListResult result = AuthenticationListResult.FromResponse(response);
+                    HorizonDBAuthenticationListResult result = HorizonDBAuthenticationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBAuthentication>.FromValues((IReadOnlyList<HorizonDBAuthentication>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    AuthenticationListResult result = AuthenticationListResult.FromResponse(response);
+                    HorizonDBAuthenticationListResult result = HorizonDBAuthenticationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBAuthentication>.FromValues((IReadOnlyList<HorizonDBAuthentication>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

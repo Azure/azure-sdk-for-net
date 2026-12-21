@@ -1,10 +1,11 @@
 # Release History
 
-## 1.0.0 (2026-12-21)
+## 1.0.0 (Unreleased)
 
 ### Features Added
 
 - First stable release of the Azure Web PubSub Chat client library for .NET, targeting service API version `2026-11-01` by default.
+- Exposed `WebPubSubChatUser.Kind` and its `WebPubSubChatUserKind` discriminator type.
 
 ### Breaking Changes
 
@@ -14,6 +15,10 @@
 - Renamed `WebPubSubChatRoom.DefaultConversation` to `DefaultConversationId`.
 - Renamed `Etag` to `ETag` across all models.
 - Made `WebPubSubChatMessage` output-only by removing its public constructor and property setters; use `UpdateMessageOptions` to update messages.
+
+### Bugs Fixed
+
+- Fixed authentication in the settings-based client constructor, which did not authenticate requests in `1.0.0-beta.2`. Clients registered with `AddWebPubSubChatServiceClient` now authenticate correctly.
 
 ## 1.0.0-beta.2 (2026-11-25)
 

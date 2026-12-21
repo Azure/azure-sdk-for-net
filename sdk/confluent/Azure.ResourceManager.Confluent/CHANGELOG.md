@@ -1,5 +1,22 @@
 # Release History
 
+## 1.3.0-beta.5 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+
+### Other Changes
+
+## 1.3.0-beta.4 (2026-12-17)
+
+### Features Added
+
+- Upgraded the service API version to `2026-12-10-preview`.
+- Added `ConfluentOfferDetail.SaasResourceId` (`ResourceIdentifier`) and the corresponding `ArmConfluentModelFactory.ConfluentOfferDetail` parameter for the ARM SaaS resource ID.
+
 ## 1.3.0-beta.3 (2026-12-14)
 
 ### Features Added

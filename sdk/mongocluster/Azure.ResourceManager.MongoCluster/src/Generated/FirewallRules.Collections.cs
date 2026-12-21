@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.MongoCluster
                     {
                         yield break;
                     }
-                    FirewallRuleListResult result = FirewallRuleListResult.FromResponse(response);
+                    MongoClusterFirewallRuleListResult result = MongoClusterFirewallRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoClusterFirewallRuleData>.FromValues((IReadOnlyList<MongoClusterFirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.MongoCluster
                     {
                         yield break;
                     }
-                    FirewallRuleListResult result = FirewallRuleListResult.FromResponse(response);
+                    MongoClusterFirewallRuleListResult result = MongoClusterFirewallRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoClusterFirewallRuleData>.FromValues((IReadOnlyList<MongoClusterFirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

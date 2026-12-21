@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerTrustGroupListResult result = ServerTrustGroupListResult.FromResponse(response);
+                    SqlServerTrustGroupListResult result = SqlServerTrustGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerTrustGroupData>.FromValues((IReadOnlyList<SqlServerTrustGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerTrustGroupListResult result = ServerTrustGroupListResult.FromResponse(response);
+                    SqlServerTrustGroupListResult result = SqlServerTrustGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerTrustGroupData>.FromValues((IReadOnlyList<SqlServerTrustGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerTrustGroupListResult result = ServerTrustGroupListResult.FromResponse(response);
+                    SqlServerTrustGroupListResult result = SqlServerTrustGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerTrustGroupData>.FromValues((IReadOnlyList<SqlServerTrustGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    ServerTrustGroupListResult result = ServerTrustGroupListResult.FromResponse(response);
+                    SqlServerTrustGroupListResult result = SqlServerTrustGroupListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerTrustGroupData>.FromValues((IReadOnlyList<SqlServerTrustGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

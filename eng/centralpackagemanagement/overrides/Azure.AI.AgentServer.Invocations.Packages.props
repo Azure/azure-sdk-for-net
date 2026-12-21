@@ -1,4 +1,9 @@
 <Project>
+  <ItemGroup>
+    <!-- Depend on the released Core package so a prerelease Core version on main does not block 1.0.x releases. -->
+    <PackageVersion Include="Azure.AI.AgentServer.Core" Version="1.0.0" />
+  </ItemGroup>
+
   <ItemGroup Condition="'$(IsTestProject)' == 'true'">
     <PackageVersion Update="NUnit3TestAdapter" Version="5.1.0" />
     <PackageVersion Include="Microsoft.OpenTelemetry" Version="$(MicrosoftOpenTelemetryVersion)" />

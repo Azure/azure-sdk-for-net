@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    DrillResourceListResult result = DrillResourceListResult.FromResponse(response);
+                    DrillTargetListResult result = DrillTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DrillTargetData>.FromValues((IReadOnlyList<DrillTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    DrillResourceListResult result = DrillResourceListResult.FromResponse(response);
+                    DrillTargetListResult result = DrillTargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DrillTargetData>.FromValues((IReadOnlyList<DrillTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

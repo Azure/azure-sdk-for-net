@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
                     {
                         yield break;
                     }
-                    OnlineExperimentationPrivateLinkResourceListResult result = OnlineExperimentationPrivateLinkResourceListResult.FromResponse(response);
+                    OnlineExperimentationPrivateLinkListResult result = OnlineExperimentationPrivateLinkListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OnlineExperimentationPrivateLinkData>.FromValues((IReadOnlyList<OnlineExperimentationPrivateLinkData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
                     {
                         yield break;
                     }
-                    OnlineExperimentationPrivateLinkResourceListResult result = OnlineExperimentationPrivateLinkResourceListResult.FromResponse(response);
+                    OnlineExperimentationPrivateLinkListResult result = OnlineExperimentationPrivateLinkListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OnlineExperimentationPrivateLinkData>.FromValues((IReadOnlyList<OnlineExperimentationPrivateLinkData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

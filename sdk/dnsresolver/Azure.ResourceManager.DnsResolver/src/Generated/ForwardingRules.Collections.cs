@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DnsResolver
                     {
                         yield break;
                     }
-                    ForwardingRuleListResult result = ForwardingRuleListResult.FromResponse(response);
+                    DnsForwardingRuleListResult result = DnsForwardingRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsForwardingRuleData>.FromValues((IReadOnlyList<DnsForwardingRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DnsResolver
                     {
                         yield break;
                     }
-                    ForwardingRuleListResult result = ForwardingRuleListResult.FromResponse(response);
+                    DnsForwardingRuleListResult result = DnsForwardingRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsForwardingRuleData>.FromValues((IReadOnlyList<DnsForwardingRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

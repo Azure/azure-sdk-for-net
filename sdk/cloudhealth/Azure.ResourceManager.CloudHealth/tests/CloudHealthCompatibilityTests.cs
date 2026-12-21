@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.CloudHealth.Tests
             });
             HealthModelEntityPatch patch = new HealthModelEntityPatch
             {
-                Properties = new EntityUpdateProperties
+                Properties = new HealthModelEntityUpdateProperties
                 {
                     CanvasPosition = new HealthModelEntityCoordinatesContent { X = 3 },
                     Icon = new HealthModelEntityIconContent { CustomData = "icon" }

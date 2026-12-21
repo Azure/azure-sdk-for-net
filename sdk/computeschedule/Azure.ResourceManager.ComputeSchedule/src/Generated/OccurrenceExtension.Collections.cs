@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.ComputeSchedule
                     {
                         yield break;
                     }
-                    OccurrenceExtensionResourceListResult result = OccurrenceExtensionResourceListResult.FromResponse(response);
+                    OccurrenceExtensionDataListResult result = OccurrenceExtensionDataListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OccurrenceExtensionData>.FromValues((IReadOnlyList<OccurrenceExtensionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.ComputeSchedule
                     {
                         yield break;
                     }
-                    OccurrenceExtensionResourceListResult result = OccurrenceExtensionResourceListResult.FromResponse(response);
+                    OccurrenceExtensionDataListResult result = OccurrenceExtensionDataListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OccurrenceExtensionData>.FromValues((IReadOnlyList<OccurrenceExtensionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

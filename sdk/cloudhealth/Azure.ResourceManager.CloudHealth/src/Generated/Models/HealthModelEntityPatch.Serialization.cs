@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
             {
                 return null;
             }
-            EntityUpdateProperties properties = default;
+            HealthModelEntityUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     {
                         continue;
                     }
-                    properties = EntityUpdateProperties.DeserializeEntityUpdateProperties(prop.Value, options);
+                    properties = HealthModelEntityUpdateProperties.DeserializeHealthModelEntityUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

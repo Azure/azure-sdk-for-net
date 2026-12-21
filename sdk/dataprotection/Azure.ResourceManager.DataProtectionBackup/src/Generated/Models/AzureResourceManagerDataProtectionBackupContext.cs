@@ -141,7 +141,6 @@ namespace Azure.ResourceManager.DataProtectionBackup
     [ModelReaderWriterBuildable(typeof(DataStoreSettings))]
     [ModelReaderWriterBuildable(typeof(DefaultResourceProperties))]
     [ModelReaderWriterBuildable(typeof(DeletedBackupInstanceResourceList))]
-    [ModelReaderWriterBuildable(typeof(DeletedBackupVaultResourceListResult))]
     [ModelReaderWriterBuildable(typeof(DeletedDataProtectionBackupInstanceData))]
     [ModelReaderWriterBuildable(typeof(DeletedDataProtectionBackupInstanceProperties))]
     [ModelReaderWriterBuildable(typeof(DeletedDataProtectionBackupInstanceResource))]

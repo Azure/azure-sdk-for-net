@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    BrokerAuthenticationResourceListResult result = BrokerAuthenticationResourceListResult.FromResponse(response);
+                    IotOperationsBrokerAuthenticationListResult result = IotOperationsBrokerAuthenticationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsBrokerAuthenticationData>.FromValues((IReadOnlyList<IotOperationsBrokerAuthenticationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.IotOperations
                     {
                         yield break;
                     }
-                    BrokerAuthenticationResourceListResult result = BrokerAuthenticationResourceListResult.FromResponse(response);
+                    IotOperationsBrokerAuthenticationListResult result = IotOperationsBrokerAuthenticationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<IotOperationsBrokerAuthenticationData>.FromValues((IReadOnlyList<IotOperationsBrokerAuthenticationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

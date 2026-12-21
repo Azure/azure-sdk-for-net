@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.DependencyMap
                     {
                         yield break;
                     }
-                    MapsResourceListResult result = MapsResourceListResult.FromResponse(response);
+                    DependencyMapListResult result = DependencyMapListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DependencyMapData>.FromValues((IReadOnlyList<DependencyMapData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DependencyMap
                     {
                         yield break;
                     }
-                    MapsResourceListResult result = MapsResourceListResult.FromResponse(response);
+                    DependencyMapListResult result = DependencyMapListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DependencyMapData>.FromValues((IReadOnlyList<DependencyMapData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.DependencyMap
                     {
                         yield break;
                     }
-                    MapsResourceListResult result = MapsResourceListResult.FromResponse(response);
+                    DependencyMapListResult result = DependencyMapListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DependencyMapData>.FromValues((IReadOnlyList<DependencyMapData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.DependencyMap
                     {
                         yield break;
                     }
-                    MapsResourceListResult result = MapsResourceListResult.FromResponse(response);
+                    DependencyMapListResult result = DependencyMapListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DependencyMapData>.FromValues((IReadOnlyList<DependencyMapData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

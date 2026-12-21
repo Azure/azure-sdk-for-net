@@ -1,6 +1,16 @@
 # Release History
 
-## 1.18.0-beta.1 (Unreleased)
+## 1.19.0-beta.1 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+
+### Other Changes
+
+## 1.18.0 (2026-12-16)
 
 ### Features Added
 
@@ -15,8 +25,6 @@
 ### Bugs Fixed
 
 - Fixed `PipelineRequestHeaders.Add` and `PipelineRequestHeaders.Set` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
-
-### Other Changes
 
 ## 1.17.1 (2026-12-14)
 
