@@ -336,30 +336,35 @@ namespace Azure.AI.VoiceLive.Telemetry
         /// Temperature, max_output_tokens, instructions, tools, and audio formats are session-level
         /// attributes that belong on the connect span, not the transient send span.
         /// </summary>
-        public void EnrichSendSessionUpdate(Activity sendActivity, JsonElement root)
+        public void EnrichSendSessionUpdate(JsonElement root)
         {
             Activity connectActivity = _connectActivity;
 
-            if (root.TryGetProperty("session", out var session))
+            if (root.TryGetProperty("session", out var session) && session.ValueKind == JsonValueKind.Object)
             {
                 if (connectActivity?.IsAllDataRequested == true)
                 {
                     if (session.TryGetProperty("temperature", out var temp) && temp.ValueKind == JsonValueKind.Number)
                         connectActivity.SetTag(Keys.GenAiRequestTemperature, temp.GetDouble());
 
-                    if (session.TryGetProperty("max_response_output_tokens", out var maxTokens) && maxTokens.ValueKind == JsonValueKind.Number)
-                        connectActivity.SetTag(Keys.GenAiRequestMaxOutputTokens, maxTokens.GetInt32());
-
-                    // Attributes are always set when present; only the span event is content-recording gated.
-                    if (session.TryGetProperty("instructions", out var instructions) && instructions.ValueKind == JsonValueKind.String)
+                    if (session.TryGetProperty("max_response_output_tokens", out var maxTokens) &&
+                        maxTokens.ValueKind == JsonValueKind.Number && maxTokens.TryGetInt32(out int maxTokenCount))
                     {
-                        string instructionsText = instructions.GetString();
-                        connectActivity.SetTag(Keys.GenAiSystemMessage, instructionsText);
-                        EmitSystemInstructionsEvent(instructionsText);
+                        connectActivity.SetTag(Keys.GenAiRequestMaxOutputTokens, maxTokenCount);
                     }
 
-                    if (session.TryGetProperty("tools", out var tools) && tools.ValueKind != JsonValueKind.Null)
-                        connectActivity.SetTag(Keys.GenAiRequestTools, tools.GetRawText());
+                    if (_enableContentRecording)
+                    {
+                        if (session.TryGetProperty("instructions", out var instructions) && instructions.ValueKind == JsonValueKind.String)
+                        {
+                            string instructionsText = instructions.GetString();
+                            connectActivity.SetTag(Keys.GenAiSystemMessage, instructionsText);
+                            EmitSystemInstructionsEvent(instructionsText);
+                        }
+
+                        if (session.TryGetProperty("tools", out var tools) && tools.ValueKind == JsonValueKind.Array)
+                            connectActivity.SetTag(Keys.GenAiRequestTools, VoiceLiveTraceContent.GetToolDefinitions(tools));
+                    }
 
                     if (session.TryGetProperty("input_audio_format", out var inputFmt) && inputFmt.ValueKind == JsonValueKind.String)
                         connectActivity.SetTag(Keys.GenAiVoiceInputAudioFormat, inputFmt.GetString());
@@ -408,11 +413,10 @@ namespace Azure.AI.VoiceLive.Telemetry
         }
 
         /// <summary>
-        /// Adds a gen_ai.input.messages event to the send activity. Always emits gen_ai.system and
-        /// gen_ai.voice.event_type; conditionally adds gen_ai.event.content when content recording is on.
-        /// Only call for non-audio commands (audio content would be excessively large).
+        /// Enriches the send activity and adds a gen_ai.input.messages event. Message content
+        /// is filtered and included only when content recording is enabled.
         /// </summary>
-        public void AddSendContentEvent(Activity activity, string eventType, string jsonContent)
+        public void EnrichSendCommand(Activity activity, string eventType, BinaryData payload)
         {
             if (activity?.IsAllDataRequested != true)
                 return;
@@ -422,19 +426,28 @@ namespace Azure.AI.VoiceLive.Telemetry
                 { Keys.GenAiSystem, Keys.GenAiSystemValue },
                 { Keys.GenAiVoiceEventType, eventType }
             };
-            if (_enableContentRecording && !string.IsNullOrEmpty(jsonContent))
-                tags.Add(Keys.GenAiEventContent, jsonContent);
+
+            if (_enableContentRecording || eventType is "session.update" or "response.cancel" or "conversation.item.create")
+            {
+                using JsonDocument document = JsonDocument.Parse(payload);
+                JsonElement root = document.RootElement;
+                if (eventType == "session.update")
+                    EnrichSendSessionUpdate(root);
+                else if (eventType is "response.cancel" or "conversation.item.create")
+                    ExtractSendIds(activity, root, eventType);
+
+                if (_enableContentRecording)
+                    tags.Add(Keys.GenAiEventContent, VoiceLiveTraceContent.GetMessageContent(root));
+            }
+
             activity.AddEvent(new ActivityEvent("gen_ai.input.messages", tags: tags));
         }
 
         /// <summary>
-        /// Adds a gen_ai.output.messages event to the recv activity.
-        /// Always emits gen_ai.system and gen_ai.voice.event_type.
-        /// When <paramref name="forceContent"/> is non-null, includes it unconditionally (structured
-        /// content from done events is always useful regardless of the content recording flag).
-        /// Otherwise falls back to raw <paramref name="jsonContent"/> gated by the content recording flag.
+        /// Adds a gen_ai.output.messages event to the recv activity, with filtered message content
+        /// only when content recording is enabled.
         /// </summary>
-        public void AddRecvContentEvent(Activity activity, string eventType, string jsonContent, string forceContent = null)
+        public void AddRecvContentEvent(Activity activity, string eventType, JsonElement root)
         {
             if (activity?.IsAllDataRequested != true)
                 return;
@@ -446,9 +459,8 @@ namespace Azure.AI.VoiceLive.Telemetry
             };
             if (_enableContentRecording)
             {
-                string content = forceContent ?? jsonContent;
-                if (!string.IsNullOrEmpty(content))
-                    tags.Add(Keys.GenAiEventContent, content);
+                string content = ExtractDoneEventContent(eventType, root) ?? VoiceLiveTraceContent.GetMessageContent(root);
+                tags.Add(Keys.GenAiEventContent, content);
             }
             activity.AddEvent(new ActivityEvent("gen_ai.output.messages", tags: tags));
         }

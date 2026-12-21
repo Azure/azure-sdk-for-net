@@ -11,6 +11,8 @@
 
 ### Bugs Fixed
 
+- OpenTelemetry traces now honor the GenAI content capture setting for session instructions and only include diagnostic fields from tool definitions when content capture is enabled.
+
 ### Other Changes
 
 ## 1.2.1 (2026-10-28)
