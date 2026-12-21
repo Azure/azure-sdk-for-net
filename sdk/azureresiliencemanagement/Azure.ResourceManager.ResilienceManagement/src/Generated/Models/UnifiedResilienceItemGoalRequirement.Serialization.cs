@@ -13,7 +13,8 @@ using Azure.ResourceManager.ResilienceManagement;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
-    internal partial class UnifiedResilienceItemGoalRequirement : IJsonModel<UnifiedResilienceItemGoalRequirement>
+    /// <summary> Definition of a resilience goal requirement copied from the goal assignment. </summary>
+    public partial class UnifiedResilienceItemGoalRequirement : IJsonModel<UnifiedResilienceItemGoalRequirement>
     {
         /// <summary> Initializes a new instance of <see cref="UnifiedResilienceItemGoalRequirement"/> for deserialization. </summary>
         internal UnifiedResilienceItemGoalRequirement()

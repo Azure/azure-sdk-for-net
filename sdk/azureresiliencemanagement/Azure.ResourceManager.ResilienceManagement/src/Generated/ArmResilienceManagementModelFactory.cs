@@ -2335,6 +2335,24 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 default);
         }
 
+        /// <summary> Definition of goals data in unified resilience item. </summary>
+        /// <param name="assignmentId"> Arm id of the goal assignment. </param>
+        /// <param name="zonalResiliency"> Zonal resiliency goal copied from the goal assignment. </param>
+        /// <param name="regionalResiliency"> Regional resiliency goal copied from the goal assignment. </param>
+        /// <returns> A new <see cref="Models.ResilienceManagementGoalsInfo"/> instance for mocking. </returns>
+        public static ResilienceManagementGoalsInfo ResilienceManagementGoalsInfo(ResourceIdentifier assignmentId = default, UnifiedResilienceItemGoalRequirement zonalResiliency = default, UnifiedResilienceItemGoalRequirement regionalResiliency = default)
+        {
+            return new ResilienceManagementGoalsInfo(assignmentId, zonalResiliency, regionalResiliency, default);
+        }
+
+        /// <summary> Definition of a resilience goal requirement copied from the goal assignment. </summary>
+        /// <param name="isZonalResiliencyRequired"> Whether the goal is required for the service group. </param>
+        /// <returns> A new <see cref="Models.UnifiedResilienceItemGoalRequirement"/> instance for mocking. </returns>
+        public static UnifiedResilienceItemGoalRequirement UnifiedResilienceItemGoalRequirement(bool isZonalResiliencyRequired = default)
+        {
+            return new UnifiedResilienceItemGoalRequirement(isZonalResiliencyRequired, default);
+        }
+
         /// <summary> Definition of the resiliency posture computed for the unified resilience item. </summary>
         /// <param name="zonalResiliency"> The zonal resiliency section of the resiliency posture. </param>
         /// <param name="regionalResiliency"> The regional resiliency section of the resiliency posture. </param>

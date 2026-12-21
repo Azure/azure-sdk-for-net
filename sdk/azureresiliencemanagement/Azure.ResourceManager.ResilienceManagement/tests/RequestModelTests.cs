@@ -99,11 +99,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
         {
             var goals = ArmResilienceManagementModelFactory.ResilienceManagementGoalsInfo(
                 assignmentId: new ResourceIdentifier("/providers/Microsoft.Management/serviceGroups/test/providers/Microsoft.AzureResilienceManagement/goalAssignments/test"),
-                isZonalResiliencyRequired: zonal,
-                isRegionalResiliencyRequired: regional);
+                zonalResiliency: zonal.HasValue ? ArmResilienceManagementModelFactory.UnifiedResilienceItemGoalRequirement(zonal.Value) : null,
+                regionalResiliency: regional.HasValue ? ArmResilienceManagementModelFactory.UnifiedResilienceItemGoalRequirement(regional.Value) : null);
 
+            Assert.That(goals.ZonalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(zonal));
+            Assert.That(goals.RegionalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(regional));
             Assert.That(goals.IsZonalResiliencyRequired, Is.EqualTo(zonal));
-            Assert.That(goals.IsRegionalResiliencyRequired, Is.EqualTo(regional));
             BinaryData data = ModelReaderWriter.Write(goals, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
             using JsonDocument json = JsonDocument.Parse(data);
             if (zonal.HasValue)
@@ -124,8 +125,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             }
 
             var roundTrip = ModelReaderWriter.Read<ResilienceManagementGoalsInfo>(data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(roundTrip.ZonalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(zonal));
+            Assert.That(roundTrip.RegionalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(regional));
             Assert.That(roundTrip.IsZonalResiliencyRequired, Is.EqualTo(zonal));
-            Assert.That(roundTrip.IsRegionalResiliencyRequired, Is.EqualTo(regional));
         }
 
         [TestCase(true)]
@@ -139,8 +141,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             var goals = factory(assignmentId, zonal);
 
             Assert.That(goals.AssignmentId, Is.EqualTo(assignmentId));
+            Assert.That(goals.ZonalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(zonal));
             Assert.That(goals.IsZonalResiliencyRequired, Is.EqualTo(zonal));
-            Assert.That(goals.IsRegionalResiliencyRequired, Is.Null);
+            Assert.That(goals.RegionalResiliency, Is.Null);
             using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(goals, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
             Assert.That(json.RootElement.TryGetProperty("regionalResiliency", out _), Is.False);
             Assert.That(json.RootElement.TryGetProperty("zonalResiliency", out JsonElement requirement), Is.EqualTo(zonal.HasValue));

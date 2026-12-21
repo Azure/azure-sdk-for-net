@@ -10,7 +10,8 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
-    internal partial class UnifiedResilienceItemGoalRequirement
+    /// <summary> Definition of a resilience goal requirement copied from the goal assignment. </summary>
+    public partial class UnifiedResilienceItemGoalRequirement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

@@ -39,5 +39,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Arm id of the goal assignment. </summary>
         public ResourceIdentifier AssignmentId { get; }
+
+        /// <summary> Zonal resiliency goal copied from the goal assignment. </summary>
+        public UnifiedResilienceItemGoalRequirement ZonalResiliency { get; }
+
+        /// <summary> Regional resiliency goal copied from the goal assignment. </summary>
+        public UnifiedResilienceItemGoalRequirement RegionalResiliency { get; }
     }
 }

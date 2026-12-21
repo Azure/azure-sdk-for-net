@@ -18,21 +18,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     [CodeGenSuppress(nameof(OracleInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
     public static partial class ArmResilienceManagementModelFactory
     {
-        // Preserve the flattened factory API without coupling the two shared wire-model instances.
-        /// <summary> Definition of goals data in unified resilience item. </summary>
-        /// <param name="assignmentId"> Arm id of the goal assignment. </param>
-        /// <param name="isZonalResiliencyRequired"> Whether zonal resiliency is required. </param>
-        /// <param name="isRegionalResiliencyRequired"> Whether regional resiliency is required. </param>
-        /// <returns> A new <see cref="Models.ResilienceManagementGoalsInfo"/> instance for mocking. </returns>
-        public static ResilienceManagementGoalsInfo ResilienceManagementGoalsInfo(ResourceIdentifier assignmentId = default, bool? isZonalResiliencyRequired = default, bool? isRegionalResiliencyRequired = default)
-        {
-            return new ResilienceManagementGoalsInfo(
-                assignmentId,
-                isZonalResiliencyRequired.HasValue ? new UnifiedResilienceItemGoalRequirement(isZonalResiliencyRequired.Value) : null,
-                isRegionalResiliencyRequired.HasValue ? new UnifiedResilienceItemGoalRequirement(isRegionalResiliencyRequired.Value) : null,
-                default);
-        }
-
         // Retain the exact GA signature, including its absent regional requirement.
         /// <summary> Definition of goals data in unified resilience item. </summary>
         /// <param name="assignmentId"> Arm id of the goal assignment. </param>
@@ -41,7 +26,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ResilienceManagementGoalsInfo ResilienceManagementGoalsInfo(ResourceIdentifier assignmentId, bool? isZonalResiliencyRequired)
         {
-            return ResilienceManagementGoalsInfo(assignmentId, isZonalResiliencyRequired, default);
+            return new ResilienceManagementGoalsInfo(
+                assignmentId,
+                isZonalResiliencyRequired.HasValue ? new UnifiedResilienceItemGoalRequirement(isZonalResiliencyRequired.Value) : null,
+                null,
+                default);
         }
 
         // The generated compatibility overload constructs the abstract base instead of the unknown subtype.

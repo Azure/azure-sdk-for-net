@@ -167,6 +167,7 @@ namespace Azure.ResourceManager.ResilienceManagement
     [ModelReaderWriterBuildable(typeof(TestFailoverCleanupContent))]
     [ModelReaderWriterBuildable(typeof(UnifiedResilienceItemBillingInfo))]
     [ModelReaderWriterBuildable(typeof(UnifiedResilienceItemData))]
+    [ModelReaderWriterBuildable(typeof(UnifiedResilienceItemGoalRequirement))]
     [ModelReaderWriterBuildable(typeof(UnifiedResilienceItemProperties))]
     [ModelReaderWriterBuildable(typeof(UnifiedResilienceItemRegionalResiliencyPosture))]
     [ModelReaderWriterBuildable(typeof(UnifiedResilienceItemResiliencyPosture))]
