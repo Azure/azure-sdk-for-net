@@ -41,7 +41,7 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <summary> The role of the message origionator. </summary>
-        internal ResponseMessageRole Role { get; set; }
+        public ResponseMessageRole Role { get; internal set; }
 
         /// <summary> The content parts of the message. </summary>
         public IList<MessageContentPart> Content { get; }

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                     {
                         yield break;
                     }
-                    CapabilityListResult result = CapabilityListResult.FromResponse(response);
+                    WorkloadCapabilityListResult result = WorkloadCapabilityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WorkloadCapabilityData>.FromValues((IReadOnlyList<WorkloadCapabilityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                     {
                         yield break;
                     }
-                    CapabilityListResult result = CapabilityListResult.FromResponse(response);
+                    WorkloadCapabilityListResult result = WorkloadCapabilityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<WorkloadCapabilityData>.FromValues((IReadOnlyList<WorkloadCapabilityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

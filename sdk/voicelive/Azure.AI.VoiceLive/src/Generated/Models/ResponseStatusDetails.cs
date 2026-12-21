@@ -35,7 +35,7 @@ namespace Azure.AI.VoiceLive
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal SessionResponseStatus Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public SessionResponseStatus Type { get; internal set; }
     }
 }

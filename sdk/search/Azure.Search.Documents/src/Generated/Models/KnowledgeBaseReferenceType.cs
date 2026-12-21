@@ -12,7 +12,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.KnowledgeBases.Models
 {
     /// <summary> The type of reference. </summary>
-    internal readonly partial struct KnowledgeBaseReferenceType : IEquatable<KnowledgeBaseReferenceType>
+    public readonly partial struct KnowledgeBaseReferenceType : IEquatable<KnowledgeBaseReferenceType>
     {
         private readonly string _value;
         /// <summary> Graph result or hydrated graph-source document reference. </summary>

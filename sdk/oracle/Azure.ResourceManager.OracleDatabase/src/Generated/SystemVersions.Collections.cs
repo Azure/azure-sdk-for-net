@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    SystemVersionListResult result = SystemVersionListResult.FromResponse(response);
+                    OracleSystemVersionListResult result = OracleSystemVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleSystemVersionData>.FromValues((IReadOnlyList<OracleSystemVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    SystemVersionListResult result = SystemVersionListResult.FromResponse(response);
+                    OracleSystemVersionListResult result = OracleSystemVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleSystemVersionData>.FromValues((IReadOnlyList<OracleSystemVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

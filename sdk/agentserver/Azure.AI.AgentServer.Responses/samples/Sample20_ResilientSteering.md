@@ -31,6 +31,12 @@ When the cancellation token is signaled, inspect the context to find the cause:
 
 ## Handler
 
+`FoundryStateStore` is experimental and may change or be removed. Its `AAAS004` diagnostic is a compile-time error unless suppressed:
+
+```C#
+#pragma warning disable AAAS004
+```
+
 ```C# Snippet:Responses_Sample20_ResilientSteeringHandler
 // Sample 20 — steering composed with cancellation × recovery. A superseded turn
 // observes IsSteeredTurn on the re-entry and drains the enqueued input.
