@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OperationalInsightsTableData, OperationalInsightsTableResource>(new OperationalInsightsTableDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OperationalInsightsTableData, OperationalInsightsTableResource>(new Tables.GetByWorkspaceAsyncCollectionResultOfT(
                 _tablesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OperationalInsightsTableData, OperationalInsightsTableResource>(new OperationalInsightsTableDataCollectionResultOfT(
+            return new PageableWrapper<OperationalInsightsTableData, OperationalInsightsTableResource>(new Tables.GetByWorkspaceCollectionResultOfT(
                 _tablesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

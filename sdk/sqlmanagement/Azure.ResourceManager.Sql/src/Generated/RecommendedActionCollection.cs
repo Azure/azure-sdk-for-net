@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RecommendedActionData, RecommendedActionResource>(new RecommendedActionCollectionGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RecommendedActionData, RecommendedActionResource>(new DatabaseRecommendedActions.GetByDatabaseAdvisorAsyncCollectionResultOfT(
                 _databaseRecommendedActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RecommendedActionData, RecommendedActionResource>(new RecommendedActionCollectionGetAllCollectionResultOfT(
+            return new PageableWrapper<RecommendedActionData, RecommendedActionResource>(new DatabaseRecommendedActions.GetByDatabaseAdvisorCollectionResultOfT(
                 _databaseRecommendedActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

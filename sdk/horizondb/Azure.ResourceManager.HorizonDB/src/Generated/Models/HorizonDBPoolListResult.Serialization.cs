@@ -14,7 +14,7 @@ using Azure.ResourceManager.HorizonDB;
 
 namespace Azure.ResourceManager.HorizonDB.Models
 {
-    /// <summary> The response of a HorizonDbPool list operation. </summary>
+    /// <summary> The response of a Pool list operation. </summary>
     internal partial class HorizonDBPoolListResult : IJsonModel<HorizonDBPoolListResult>
     {
         /// <summary> Initializes a new instance of <see cref="HorizonDBPoolListResult"/> for deserialization. </summary>

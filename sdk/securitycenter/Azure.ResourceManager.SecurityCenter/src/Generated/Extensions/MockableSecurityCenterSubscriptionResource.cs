@@ -977,7 +977,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityAutomationData, SecurityAutomationResource>(new SecurityAutomationDataAsync0CollectionResultOfT(AutomationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityAutomations"), data => new SecurityAutomationResource(Client, data));
+            return new AsyncPageableWrapper<SecurityAutomationData, SecurityAutomationResource>(new Automations.GetAllAsyncCollectionResultOfT(AutomationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityAutomations"), data => new SecurityAutomationResource(Client, data));
         }
 
         /// <summary>
@@ -1005,7 +1005,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityAutomationData, SecurityAutomationResource>(new SecurityAutomationData0CollectionResultOfT(AutomationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityAutomations"), data => new SecurityAutomationResource(Client, data));
+            return new PageableWrapper<SecurityAutomationData, SecurityAutomationResource>(new Automations.GetAllCollectionResultOfT(AutomationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityAutomations"), data => new SecurityAutomationResource(Client, data));
         }
 
         /// <summary>
@@ -1033,7 +1033,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityConnectorData, SecurityConnectorResource>(new SecurityConnectorDataAsync0CollectionResultOfT(SecurityConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityConnectors"), data => new SecurityConnectorResource(Client, data));
+            return new AsyncPageableWrapper<SecurityConnectorData, SecurityConnectorResource>(new SecurityConnectors.GetAllAsyncCollectionResultOfT(SecurityConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityConnectors"), data => new SecurityConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -1061,7 +1061,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityConnectorData, SecurityConnectorResource>(new SecurityConnectorData0CollectionResultOfT(SecurityConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityConnectors"), data => new SecurityConnectorResource(Client, data));
+            return new PageableWrapper<SecurityConnectorData, SecurityConnectorResource>(new SecurityConnectors.GetAllCollectionResultOfT(SecurityConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityConnectors"), data => new SecurityConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -1090,7 +1090,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiscoveredSecuritySolutionData, DiscoveredSecuritySolutionResource>(new DiscoveredSecuritySolutionDataAsyncCollectionResultOfT(DiscoveredSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetDiscoveredSecuritySolutions"), data => new DiscoveredSecuritySolutionResource(Client, data));
+            return new AsyncPageableWrapper<DiscoveredSecuritySolutionData, DiscoveredSecuritySolutionResource>(new DiscoveredSecuritySolutions.GetByHomeRegionAsyncCollectionResultOfT(DiscoveredSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetDiscoveredSecuritySolutions"), data => new DiscoveredSecuritySolutionResource(Client, data));
         }
 
         /// <summary>
@@ -1119,7 +1119,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiscoveredSecuritySolutionData, DiscoveredSecuritySolutionResource>(new DiscoveredSecuritySolutionDataCollectionResultOfT(DiscoveredSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetDiscoveredSecuritySolutions"), data => new DiscoveredSecuritySolutionResource(Client, data));
+            return new PageableWrapper<DiscoveredSecuritySolutionData, DiscoveredSecuritySolutionResource>(new DiscoveredSecuritySolutions.GetByHomeRegionCollectionResultOfT(DiscoveredSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetDiscoveredSecuritySolutions"), data => new DiscoveredSecuritySolutionResource(Client, data));
         }
 
         /// <summary>
@@ -1148,7 +1148,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<JitNetworkAccessPolicyData, JitNetworkAccessPolicyResource>(new JitNetworkAccessPolicyDataAsync0CollectionResultOfT(JitNetworkAccessPoliciesRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetJitNetworkAccessPolicies"), data => new JitNetworkAccessPolicyResource(Client, data));
+            return new AsyncPageableWrapper<JitNetworkAccessPolicyData, JitNetworkAccessPolicyResource>(new JitNetworkAccessPolicies.GetByRegionAsyncCollectionResultOfT(JitNetworkAccessPoliciesRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetJitNetworkAccessPolicies"), data => new JitNetworkAccessPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1177,7 +1177,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<JitNetworkAccessPolicyData, JitNetworkAccessPolicyResource>(new JitNetworkAccessPolicyData0CollectionResultOfT(JitNetworkAccessPoliciesRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetJitNetworkAccessPolicies"), data => new JitNetworkAccessPolicyResource(Client, data));
+            return new PageableWrapper<JitNetworkAccessPolicyData, JitNetworkAccessPolicyResource>(new JitNetworkAccessPolicies.GetByRegionCollectionResultOfT(JitNetworkAccessPoliciesRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetJitNetworkAccessPolicies"), data => new JitNetworkAccessPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1206,7 +1206,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityTopologyData, SecurityTopologyResource>(new SecurityTopologyDataAsyncCollectionResultOfT(TopologyResourcesRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetSecurityTopologies"), data => new SecurityTopologyResource(Client, data));
+            return new AsyncPageableWrapper<SecurityTopologyData, SecurityTopologyResource>(new TopologyResources.GetByHomeRegionAsyncCollectionResultOfT(TopologyResourcesRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetSecurityTopologies"), data => new SecurityTopologyResource(Client, data));
         }
 
         /// <summary>
@@ -1235,7 +1235,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityTopologyData, SecurityTopologyResource>(new SecurityTopologyDataCollectionResultOfT(TopologyResourcesRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetSecurityTopologies"), data => new SecurityTopologyResource(Client, data));
+            return new PageableWrapper<SecurityTopologyData, SecurityTopologyResource>(new TopologyResources.GetByHomeRegionCollectionResultOfT(TopologyResourcesRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetSecurityTopologies"), data => new SecurityTopologyResource(Client, data));
         }
 
         /// <summary>
@@ -1263,7 +1263,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityCenterStandardData, SecurityCenterStandardResource>(new SecurityCenterStandardDataAsync0CollectionResultOfT(StandardsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterStandards"), data => new SecurityCenterStandardResource(Client, data));
+            return new AsyncPageableWrapper<SecurityCenterStandardData, SecurityCenterStandardResource>(new Standards.GetBySubscriptionAsyncCollectionResultOfT(StandardsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterStandards"), data => new SecurityCenterStandardResource(Client, data));
         }
 
         /// <summary>
@@ -1291,7 +1291,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityCenterStandardData, SecurityCenterStandardResource>(new SecurityCenterStandardData0CollectionResultOfT(StandardsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterStandards"), data => new SecurityCenterStandardResource(Client, data));
+            return new PageableWrapper<SecurityCenterStandardData, SecurityCenterStandardResource>(new Standards.GetBySubscriptionCollectionResultOfT(StandardsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterStandards"), data => new SecurityCenterStandardResource(Client, data));
         }
 
         /// <summary>
@@ -1319,7 +1319,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityCenterAssignmentData, SecurityCenterAssignmentResource>(new SecurityCenterAssignmentDataAsync0CollectionResultOfT(AssignmentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterAssignments"), data => new SecurityCenterAssignmentResource(Client, data));
+            return new AsyncPageableWrapper<SecurityCenterAssignmentData, SecurityCenterAssignmentResource>(new Assignments.GetBySubscriptionAsyncCollectionResultOfT(AssignmentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterAssignments"), data => new SecurityCenterAssignmentResource(Client, data));
         }
 
         /// <summary>
@@ -1347,7 +1347,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityCenterAssignmentData, SecurityCenterAssignmentResource>(new SecurityCenterAssignmentData0CollectionResultOfT(AssignmentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterAssignments"), data => new SecurityCenterAssignmentResource(Client, data));
+            return new PageableWrapper<SecurityCenterAssignmentData, SecurityCenterAssignmentResource>(new Assignments.GetBySubscriptionCollectionResultOfT(AssignmentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterAssignments"), data => new SecurityCenterAssignmentResource(Client, data));
         }
 
         /// <summary>
@@ -1376,7 +1376,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IotSecuritySolutionData, IotSecuritySolutionResource>(new IotSecuritySolutionDataAsync0CollectionResultOfT(IotSecuritySolutionRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableSecurityCenterSubscriptionResource.GetIotSecuritySolutions"), data => new IotSecuritySolutionResource(Client, data));
+            return new AsyncPageableWrapper<IotSecuritySolutionData, IotSecuritySolutionResource>(new IotSecuritySolution.GetBySubscriptionAsyncCollectionResultOfT(IotSecuritySolutionRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableSecurityCenterSubscriptionResource.GetIotSecuritySolutions"), data => new IotSecuritySolutionResource(Client, data));
         }
 
         /// <summary>
@@ -1405,7 +1405,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IotSecuritySolutionData, IotSecuritySolutionResource>(new IotSecuritySolutionData0CollectionResultOfT(IotSecuritySolutionRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableSecurityCenterSubscriptionResource.GetIotSecuritySolutions"), data => new IotSecuritySolutionResource(Client, data));
+            return new PageableWrapper<IotSecuritySolutionData, IotSecuritySolutionResource>(new IotSecuritySolution.GetBySubscriptionCollectionResultOfT(IotSecuritySolutionRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableSecurityCenterSubscriptionResource.GetIotSecuritySolutions"), data => new IotSecuritySolutionResource(Client, data));
         }
 
         /// <summary>
@@ -1433,7 +1433,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityCenterPrivateLinkResourceData, PrivateLinkResource>(new SecurityCenterPrivateLinkResourceDataAsync0CollectionResultOfT(PrivateLinksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetPrivateLinkResources"), data => new PrivateLinkResource(Client, data));
+            return new AsyncPageableWrapper<SecurityCenterPrivateLinkResourceData, PrivateLinkResource>(new PrivateLinks.GetBySubscriptionAsyncCollectionResultOfT(PrivateLinksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetPrivateLinkResources"), data => new PrivateLinkResource(Client, data));
         }
 
         /// <summary>
@@ -1461,7 +1461,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityCenterPrivateLinkResourceData, PrivateLinkResource>(new SecurityCenterPrivateLinkResourceData0CollectionResultOfT(PrivateLinksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetPrivateLinkResources"), data => new PrivateLinkResource(Client, data));
+            return new PageableWrapper<SecurityCenterPrivateLinkResourceData, PrivateLinkResource>(new PrivateLinks.GetBySubscriptionCollectionResultOfT(PrivateLinksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetPrivateLinkResources"), data => new PrivateLinkResource(Client, data));
         }
 
         /// <summary>
@@ -1490,7 +1490,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityCenterAllowedConnectionData, SecurityCenterAllowedConnectionResource>(new SecurityCenterAllowedConnectionDataAsyncCollectionResultOfT(AllowedConnectionsRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterAllowedConnections"), data => new SecurityCenterAllowedConnectionResource(Client, data));
+            return new AsyncPageableWrapper<SecurityCenterAllowedConnectionData, SecurityCenterAllowedConnectionResource>(new AllowedConnections.GetByHomeRegionAsyncCollectionResultOfT(AllowedConnectionsRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterAllowedConnections"), data => new SecurityCenterAllowedConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -1519,7 +1519,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityCenterAllowedConnectionData, SecurityCenterAllowedConnectionResource>(new SecurityCenterAllowedConnectionDataCollectionResultOfT(AllowedConnectionsRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterAllowedConnections"), data => new SecurityCenterAllowedConnectionResource(Client, data));
+            return new PageableWrapper<SecurityCenterAllowedConnectionData, SecurityCenterAllowedConnectionResource>(new AllowedConnections.GetByHomeRegionCollectionResultOfT(AllowedConnectionsRestClient, Guid.Parse(Id.SubscriptionId), ascLocation, context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterAllowedConnections"), data => new SecurityCenterAllowedConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -1635,7 +1635,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiscoveredSecuritySolutionData, DiscoveredSecuritySolutionResource>(new DiscoveredSecuritySolutionDataAsync0CollectionResultOfT(DiscoveredSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetDiscoveredSecuritySolutions"), data => new DiscoveredSecuritySolutionResource(Client, data));
+            return new AsyncPageableWrapper<DiscoveredSecuritySolutionData, DiscoveredSecuritySolutionResource>(new DiscoveredSecuritySolutions.GetDiscoveredSecuritySolutionsAsyncCollectionResultOfT(DiscoveredSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetDiscoveredSecuritySolutions"), data => new DiscoveredSecuritySolutionResource(Client, data));
         }
 
         /// <summary>
@@ -1663,7 +1663,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiscoveredSecuritySolutionData, DiscoveredSecuritySolutionResource>(new DiscoveredSecuritySolutionData0CollectionResultOfT(DiscoveredSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetDiscoveredSecuritySolutions"), data => new DiscoveredSecuritySolutionResource(Client, data));
+            return new PageableWrapper<DiscoveredSecuritySolutionData, DiscoveredSecuritySolutionResource>(new DiscoveredSecuritySolutions.GetDiscoveredSecuritySolutionsCollectionResultOfT(DiscoveredSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetDiscoveredSecuritySolutions"), data => new DiscoveredSecuritySolutionResource(Client, data));
         }
 
         /// <summary>
@@ -1691,7 +1691,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ExternalSecuritySolutionAsync0CollectionResultOfT(ExternalSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetExternalSecuritySolutions");
+            return new ExternalSecuritySolutions.GetExternalSecuritySolutionsAsyncCollectionResultOfT(ExternalSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetExternalSecuritySolutions");
         }
 
         /// <summary>
@@ -1719,7 +1719,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ExternalSecuritySolution0CollectionResultOfT(ExternalSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetExternalSecuritySolutions");
+            return new ExternalSecuritySolutions.GetExternalSecuritySolutionsCollectionResultOfT(ExternalSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetExternalSecuritySolutions");
         }
 
         /// <summary>
@@ -1747,7 +1747,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<JitNetworkAccessPolicyData, JitNetworkAccessPolicyResource>(new JitNetworkAccessPolicyDataAsync1CollectionResultOfT(JitNetworkAccessPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetJitNetworkAccessPolicies"), data => new JitNetworkAccessPolicyResource(Client, data));
+            return new AsyncPageableWrapper<JitNetworkAccessPolicyData, JitNetworkAccessPolicyResource>(new JitNetworkAccessPolicies.GetJitNetworkAccessPoliciesAsyncCollectionResultOfT(JitNetworkAccessPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetJitNetworkAccessPolicies"), data => new JitNetworkAccessPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1775,7 +1775,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<JitNetworkAccessPolicyData, JitNetworkAccessPolicyResource>(new JitNetworkAccessPolicyData1CollectionResultOfT(JitNetworkAccessPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetJitNetworkAccessPolicies"), data => new JitNetworkAccessPolicyResource(Client, data));
+            return new PageableWrapper<JitNetworkAccessPolicyData, JitNetworkAccessPolicyResource>(new JitNetworkAccessPolicies.GetJitNetworkAccessPoliciesCollectionResultOfT(JitNetworkAccessPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetJitNetworkAccessPolicies"), data => new JitNetworkAccessPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1803,7 +1803,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecuritySolutionData, SecuritySolutionResource>(new SecuritySolutionDataAsyncCollectionResultOfT(SecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecuritySolutions"), data => new SecuritySolutionResource(Client, data));
+            return new AsyncPageableWrapper<SecuritySolutionData, SecuritySolutionResource>(new SecuritySolutions.GetSecuritySolutionsAsyncCollectionResultOfT(SecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecuritySolutions"), data => new SecuritySolutionResource(Client, data));
         }
 
         /// <summary>
@@ -1831,7 +1831,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecuritySolutionData, SecuritySolutionResource>(new SecuritySolutionDataCollectionResultOfT(SecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecuritySolutions"), data => new SecuritySolutionResource(Client, data));
+            return new PageableWrapper<SecuritySolutionData, SecuritySolutionResource>(new SecuritySolutions.GetSecuritySolutionsCollectionResultOfT(SecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecuritySolutions"), data => new SecuritySolutionResource(Client, data));
         }
 
         /// <summary>
@@ -1948,7 +1948,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SecurityTaskDataAsync1CollectionResultOfT(TasksRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableSecurityCenterSubscriptionResource.GetTasks");
+            return new Tasks.GetTasksAsyncCollectionResultOfT(TasksRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableSecurityCenterSubscriptionResource.GetTasks");
         }
 
         /// <summary>
@@ -1977,7 +1977,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SecurityTaskData1CollectionResultOfT(TasksRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableSecurityCenterSubscriptionResource.GetTasks");
+            return new Tasks.GetTasksCollectionResultOfT(TasksRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableSecurityCenterSubscriptionResource.GetTasks");
         }
 
         /// <summary>
@@ -2005,7 +2005,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiCollectionData, ApiCollectionResource>(new ApiCollectionDataAsync0CollectionResultOfT(APICollectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterApiCollections"), data => new ApiCollectionResource(Client, data));
+            return new AsyncPageableWrapper<ApiCollectionData, ApiCollectionResource>(new APICollections.GetSecurityCenterApiCollectionsAsyncCollectionResultOfT(APICollectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterApiCollections"), data => new ApiCollectionResource(Client, data));
         }
 
         /// <summary>
@@ -2033,7 +2033,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiCollectionData, ApiCollectionResource>(new ApiCollectionData0CollectionResultOfT(APICollectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterApiCollections"), data => new ApiCollectionResource(Client, data));
+            return new PageableWrapper<ApiCollectionData, ApiCollectionResource>(new APICollections.GetSecurityCenterApiCollectionsCollectionResultOfT(APICollectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecurityCenterApiCollections"), data => new ApiCollectionResource(Client, data));
         }
 
         /// <summary>
@@ -2062,7 +2062,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SecureScoreControlDetailsAsync0CollectionResultOfT(SecureScoreControlsRestClient, Guid.Parse(Id.SubscriptionId), expand?.ToString(), context, "MockableSecurityCenterSubscriptionResource.GetSecureScoreControls");
+            return new SecureScoreControls.GetSecureScoreControlsAsyncCollectionResultOfT(SecureScoreControlsRestClient, Guid.Parse(Id.SubscriptionId), expand?.ToString(), context, "MockableSecurityCenterSubscriptionResource.GetSecureScoreControls");
         }
 
         /// <summary>
@@ -2091,7 +2091,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SecureScoreControlDetails0CollectionResultOfT(SecureScoreControlsRestClient, Guid.Parse(Id.SubscriptionId), expand?.ToString(), context, "MockableSecurityCenterSubscriptionResource.GetSecureScoreControls");
+            return new SecureScoreControls.GetSecureScoreControlsCollectionResultOfT(SecureScoreControlsRestClient, Guid.Parse(Id.SubscriptionId), expand?.ToString(), context, "MockableSecurityCenterSubscriptionResource.GetSecureScoreControls");
         }
 
         /// <summary>
@@ -2119,7 +2119,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SecureScoreControlDefinitionItemAsync0CollectionResultOfT(SecureScoreControlDefinitionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecureScoreControlDefinitionsBySubscription");
+            return new SecureScoreControlDefinitions.GetSecureScoreControlDefinitionsBySubscriptionAsyncCollectionResultOfT(SecureScoreControlDefinitionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecureScoreControlDefinitionsBySubscription");
         }
 
         /// <summary>
@@ -2147,7 +2147,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SecureScoreControlDefinitionItem0CollectionResultOfT(SecureScoreControlDefinitionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecureScoreControlDefinitionsBySubscription");
+            return new SecureScoreControlDefinitions.GetSecureScoreControlDefinitionsBySubscriptionCollectionResultOfT(SecureScoreControlDefinitionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetSecureScoreControlDefinitionsBySubscription");
         }
 
         /// <summary>
@@ -2175,7 +2175,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityCenterAllowedConnectionData, SecurityCenterAllowedConnectionResource>(new SecurityCenterAllowedConnectionDataAsync0CollectionResultOfT(AllowedConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetAllowedConnections"), data => new SecurityCenterAllowedConnectionResource(Client, data));
+            return new AsyncPageableWrapper<SecurityCenterAllowedConnectionData, SecurityCenterAllowedConnectionResource>(new AllowedConnections.GetAllowedConnectionsAsyncCollectionResultOfT(AllowedConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetAllowedConnections"), data => new SecurityCenterAllowedConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -2203,7 +2203,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityCenterAllowedConnectionData, SecurityCenterAllowedConnectionResource>(new SecurityCenterAllowedConnectionData0CollectionResultOfT(AllowedConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetAllowedConnections"), data => new SecurityCenterAllowedConnectionResource(Client, data));
+            return new PageableWrapper<SecurityCenterAllowedConnectionData, SecurityCenterAllowedConnectionResource>(new AllowedConnections.GetAllowedConnectionsCollectionResultOfT(AllowedConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetAllowedConnections"), data => new SecurityCenterAllowedConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -2231,7 +2231,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityTopologyData, SecurityTopologyResource>(new SecurityTopologyDataAsync0CollectionResultOfT(TopologyRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetTopologies"), data => new SecurityTopologyResource(Client, data));
+            return new AsyncPageableWrapper<SecurityTopologyData, SecurityTopologyResource>(new Topology.GetTopologiesAsyncCollectionResultOfT(TopologyRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetTopologies"), data => new SecurityTopologyResource(Client, data));
         }
 
         /// <summary>
@@ -2259,7 +2259,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityTopologyData, SecurityTopologyResource>(new SecurityTopologyData0CollectionResultOfT(TopologyRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetTopologies"), data => new SecurityTopologyResource(Client, data));
+            return new PageableWrapper<SecurityTopologyData, SecurityTopologyResource>(new Topology.GetTopologiesCollectionResultOfT(TopologyRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSecurityCenterSubscriptionResource.GetTopologies"), data => new SecurityTopologyResource(Client, data));
         }
     }
 }

@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// The AgentEndpointAuthorizationScheme.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BotServiceAuthorizationScheme"/>, <see cref="BotServiceRbacAuthorizationScheme"/>, <see cref="BotServiceTenantAuthorizationScheme"/>, and <see cref="EntraAuthorizationScheme"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AccessBoundaryAuthorizationScheme"/>, <see cref="BotServiceAuthorizationScheme"/>, <see cref="BotServiceRbacAuthorizationScheme"/>, <see cref="BotServiceTenantAuthorizationScheme"/>, and <see cref="EntraAuthorizationScheme"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownAgentEndpointAuthorizationScheme))]
     public abstract partial class AgentEndpointAuthorizationScheme : IJsonModel<AgentEndpointAuthorizationScheme>
@@ -22,6 +22,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected virtual AgentEndpointAuthorizationScheme PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AgentEndpointAuthorizationScheme>)this).GetFormatFromOptions(options) : options.Format;
@@ -36,8 +37,10 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(AgentEndpointAuthorizationScheme)} does not support reading '{options.Format}' format.");
             }
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AgentEndpointAuthorizationScheme>)this).GetFormatFromOptions(options) : options.Format;
@@ -49,28 +52,38 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(AgentEndpointAuthorizationScheme)} does not support writing '{options.Format}' format.");
             }
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         BinaryData IPersistableModel<AgentEndpointAuthorizationScheme>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         AgentEndpointAuthorizationScheme IPersistableModel<AgentEndpointAuthorizationScheme>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         string IPersistableModel<AgentEndpointAuthorizationScheme>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         void IJsonModel<AgentEndpointAuthorizationScheme>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AgentEndpointAuthorizationScheme>)this).GetFormatFromOptions(options) : options.Format;
@@ -96,13 +109,17 @@ namespace Azure.AI.Projects.Agents
                 }
             }
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         AgentEndpointAuthorizationScheme IJsonModel<AgentEndpointAuthorizationScheme>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected virtual AgentEndpointAuthorizationScheme JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AgentEndpointAuthorizationScheme>)this).GetFormatFromOptions(options) : options.Format;
@@ -113,9 +130,11 @@ namespace Azure.AI.Projects.Agents
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return DeserializeAgentEndpointAuthorizationScheme(document.RootElement, options);
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal static AgentEndpointAuthorizationScheme DeserializeAgentEndpointAuthorizationScheme(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
@@ -126,6 +145,8 @@ namespace Azure.AI.Projects.Agents
             {
                 switch (discriminator.GetString())
                 {
+                    case "AccessBoundary":
+                        return AccessBoundaryAuthorizationScheme.DeserializeAccessBoundaryAuthorizationScheme(element, options);
                     case "BotService":
                         return BotServiceAuthorizationScheme.DeserializeBotServiceAuthorizationScheme(element, options);
                     case "BotServiceRbac":
@@ -138,5 +159,6 @@ namespace Azure.AI.Projects.Agents
             }
             return UnknownAgentEndpointAuthorizationScheme.DeserializeUnknownAgentEndpointAuthorizationScheme(element, options);
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
     }
 }

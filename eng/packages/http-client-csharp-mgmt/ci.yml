@@ -21,6 +21,8 @@ pr:
       - eng/pipelines/templates/archetype-typespec-emitter.yml
       - eng/scripts/Prepare-RegenerationHistory.ps1
       - eng/scripts/typespec
+      # The management generator consumes shared generator version pins.
+      - eng/centralpackagemanagement/Directory.Generation.Packages.props
 
 parameters:
   - name: UseTypeSpecNext
@@ -63,6 +65,7 @@ extends:
       - /sdk/core/Azure.Core/src/Shared
       - /sdk/core/Azure.Core.TestFramework/src
       - /sdk/resourcemanager/Azure.ResourceManager/src/Shared
+      - /doc/GeneratorVersions/Emitter_Version_Dashboard.ps1
     BuildPrereleaseVersion: true
     UploadPlaygroundBundle: true
     UseTypeSpecNext: ${{ parameters.UseTypeSpecNext }}

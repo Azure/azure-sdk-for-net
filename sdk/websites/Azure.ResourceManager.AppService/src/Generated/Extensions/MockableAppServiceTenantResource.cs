@@ -352,7 +352,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationStackResourceAsyncCollectionResultOfT(ProviderOperationGroupRestClient, osTypeSelected?.ToString(), context, "MockableAppServiceTenantResource.GetAvailableStacksProviders");
+            return new ProviderOperationGroup.GetAvailableStacksProvidersAsyncCollectionResultOfT(ProviderOperationGroupRestClient, osTypeSelected?.ToString(), context, "MockableAppServiceTenantResource.GetAvailableStacksProviders");
         }
 
         /// <summary>
@@ -381,7 +381,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationStackResourceCollectionResultOfT(ProviderOperationGroupRestClient, osTypeSelected?.ToString(), context, "MockableAppServiceTenantResource.GetAvailableStacksProviders");
+            return new ProviderOperationGroup.GetAvailableStacksProvidersCollectionResultOfT(ProviderOperationGroupRestClient, osTypeSelected?.ToString(), context, "MockableAppServiceTenantResource.GetAvailableStacksProviders");
         }
 
         /// <summary>
@@ -410,7 +410,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new FunctionAppStackAsyncCollectionResultOfT(ProviderOperationGroupRestClient, stackOSType?.ToString(), context, "MockableAppServiceTenantResource.GetFunctionAppStacksProviders");
+            return new ProviderOperationGroup.GetFunctionAppStacksProvidersAsyncCollectionResultOfT(ProviderOperationGroupRestClient, stackOSType?.ToString(), context, "MockableAppServiceTenantResource.GetFunctionAppStacksProviders");
         }
 
         /// <summary>
@@ -439,7 +439,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new FunctionAppStackCollectionResultOfT(ProviderOperationGroupRestClient, stackOSType?.ToString(), context, "MockableAppServiceTenantResource.GetFunctionAppStacksProviders");
+            return new ProviderOperationGroup.GetFunctionAppStacksProvidersCollectionResultOfT(ProviderOperationGroupRestClient, stackOSType?.ToString(), context, "MockableAppServiceTenantResource.GetFunctionAppStacksProviders");
         }
 
         /// <summary>
@@ -468,7 +468,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppStackAsync0CollectionResultOfT(ProviderOperationGroupRestClient, stackOSType?.ToString(), context, "MockableAppServiceTenantResource.GetWebAppStacksProviders");
+            return new ProviderOperationGroup.GetWebAppStacksProvidersAsyncCollectionResultOfT(ProviderOperationGroupRestClient, stackOSType?.ToString(), context, "MockableAppServiceTenantResource.GetWebAppStacksProviders");
         }
 
         /// <summary>
@@ -497,7 +497,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppStack0CollectionResultOfT(ProviderOperationGroupRestClient, stackOSType?.ToString(), context, "MockableAppServiceTenantResource.GetWebAppStacksProviders");
+            return new ProviderOperationGroup.GetWebAppStacksProvidersCollectionResultOfT(ProviderOperationGroupRestClient, stackOSType?.ToString(), context, "MockableAppServiceTenantResource.GetWebAppStacksProviders");
         }
     }
 }

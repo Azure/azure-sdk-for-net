@@ -5,6 +5,7 @@ parameters:
   DevFeed: 'public/azure-sdk-for-net'
   PublicFeed: Nuget.org
   PublicPublishEnvironment: package-publish
+  ReleasePlanId: '0'
 
 stages:
   - stage: Signing
@@ -96,7 +97,9 @@ stages:
                 condition: ne(variables['Skip.TagRepository'], 'true')
 
                 steps:
+                  # Changelog verification evaluates service projects with cross-service imports.
                   - checkout: self
+                    fetchTags: ${{ eq(parameters.TestPipeline, true) }}
                     fetchDepth: 1
                   - download: current
                     displayName: Download ${{parameters.ArtifactName}}-signed
@@ -229,20 +232,16 @@ stages:
                     sdk-repo-path: $(Pipeline.Workspace)/s/azure-sdk-for-net
 
                   steps:
-                    # checkout azure-sdk-build-tools to $(Pipeline.Workspace)/s
-                    # As a "single repo" checkout, this will set $(Build.Repository.LocalPath), $(Build.SourcesDirectory)
-                    # and $(System.DefaultWorkingDirectory) to the repo path, even if a custom path is supplied
+                    # Preserve the default working directory when adding the second native checkout.
                     - checkout: azure-sdk-build-tools
                       path: s/azure-sdk-build-tools
-                    # checkout azure-sdk-for-net to $(Pipeline.Workspace)/azure-sdk-for-net
-                    # Sparse checkout defaults to $(System.DefaultWorkingDirectory) so we must specify a custom path
-                    - template: /eng/common/pipelines/templates/steps/sparse-checkout.yml
-                      parameters:
-                        SkipCheckoutNone: true
-                        Repositories:
-                          - Name: $(Build.Repository.Name)
-                            Commitish: $(Build.SourceVersion)
-                            WorkingDirectory: $(sdk-repo-path)
+                      workspaceRepo: true
+                    - checkout: self
+                      path: s/azure-sdk-for-net
+                      fetchFilter: tree:0
+                      fetchDepth: 1
+                      fetchTags: false
+                      sparseCheckoutPatterns: '/* !/*/ /eng /.config'
 
                     # download "packages" artifact to $(Pipeline.Workspace)/packages
                     - download: current
@@ -280,6 +279,7 @@ stages:
                         ConfigFileDir: '$(Pipeline.Workspace)/${{parameters.ArtifactName}}/PackageInfo'
                         PackageArtifactName: ${{artifact.name}}
                         SourceRootPath: $(sdk-repo-path)
+                        ReleasePlanId: ${{ parameters.ReleasePlanId }}
 
               - ${{if ne(artifact.skipPublishDocMs, 'true')}}:
                 - job: PublicDocsMS
@@ -298,11 +298,11 @@ stages:
                     os: linux
 
                   steps:
-                    - template: /eng/common/pipelines/templates/steps/sparse-checkout.yml
-                      parameters:
-                        Paths:
-                          - sdk/**/*.md
-                          - .github/CODEOWNERS
+                    - checkout: self
+                      fetchFilter: tree:0
+                      fetchTags: false
+                      fetchDepth: 1
+                      sparseCheckoutPatterns: '/* !/*/ /eng /.config sdk/**/*.md .github/CODEOWNERS'
                     - download: current
                       displayName: Download ${{parameters.ArtifactName}}
                       artifact: ${{parameters.ArtifactName}}
@@ -330,7 +330,11 @@ stages:
                   dependsOn: PublishPackage
 
                   steps:
-                    - template: /eng/common/pipelines/templates/steps/sparse-checkout.yml
+                    - checkout: self
+                      fetchFilter: tree:0
+                      fetchTags: false
+                      fetchDepth: 1
+                      sparseCheckoutPatterns: '/* !/*/ /eng /.config'
                     - download: current
                       displayName: Download ${{parameters.ArtifactName}}
                       artifact: ${{parameters.ArtifactName}}
@@ -347,10 +351,11 @@ stages:
                   dependsOn: PublishPackage
 
                   steps:
-                    - template: /eng/common/pipelines/templates/steps/sparse-checkout.yml
-                      parameters:
-                        paths:
-                          - /sdk
+                    - checkout: self
+                      fetchFilter: tree:0
+                      fetchTags: false
+                      fetchDepth: 0
+                      sparseCheckoutPatterns: '/* !/*/ /eng /.config /sdk'
 
                     - template: /eng/pipelines/templates/steps/install-dotnet.yml
                       parameters:
@@ -449,11 +454,11 @@ stages:
           image: $(LINUXVMIMAGE)
           os: linux
         steps:
-          - template: /eng/common/pipelines/templates/steps/sparse-checkout.yml
-            parameters:
-              Paths:
-                - sdk/**/*.md
-                - .github/CODEOWNERS
+          - checkout: self
+            fetchFilter: tree:0
+            fetchTags: false
+            fetchDepth: 1
+            sparseCheckoutPatterns: '/* !/*/ /eng /.config sdk/**/*.md .github/CODEOWNERS'
           - download: current
             displayName: Download ${{parameters.ArtifactName}}
             artifact: ${{parameters.ArtifactName}}
@@ -474,4 +479,3 @@ stages:
               SparseCheckoutPaths:
                 - /api/overview/azure/
                 - /metadata/
-

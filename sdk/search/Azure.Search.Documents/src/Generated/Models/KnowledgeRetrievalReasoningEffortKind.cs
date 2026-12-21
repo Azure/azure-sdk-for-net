@@ -12,7 +12,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.KnowledgeBases.Models
 {
     /// <summary> The amount of effort to use during retrieval. </summary>
-    internal readonly partial struct KnowledgeRetrievalReasoningEffortKind : IEquatable<KnowledgeRetrievalReasoningEffortKind>
+    public readonly partial struct KnowledgeRetrievalReasoningEffortKind : IEquatable<KnowledgeRetrievalReasoningEffortKind>
     {
         private readonly string _value;
         /// <summary> Does not perform any source selections, query planning, or iterative search. </summary>
@@ -21,6 +21,8 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         private const string LowValue = "low";
         /// <summary> Use a moderate amount of reasoning during retrieval. </summary>
         private const string MediumValue = "medium";
+        /// <summary> Automatically select the reasoning effort during retrieval, escalating from the cheapest tier only as far as needed. </summary>
+        private const string AutoValue = "auto";
 
         /// <summary> Initializes a new instance of <see cref="KnowledgeRetrievalReasoningEffortKind"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -40,6 +42,9 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
 
         /// <summary> Use a moderate amount of reasoning during retrieval. </summary>
         public static KnowledgeRetrievalReasoningEffortKind Medium { get; } = new KnowledgeRetrievalReasoningEffortKind(MediumValue);
+
+        /// <summary> Automatically select the reasoning effort during retrieval, escalating from the cheapest tier only as far as needed. </summary>
+        public static KnowledgeRetrievalReasoningEffortKind Auto { get; } = new KnowledgeRetrievalReasoningEffortKind(AutoValue);
 
         /// <summary> Determines if two <see cref="KnowledgeRetrievalReasoningEffortKind"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

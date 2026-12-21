@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.HybridConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HybridConnectivityEndpointData, HybridConnectivityEndpointResource>(new HybridConnectivityEndpointDataAsyncCollectionResultOfT(_endpointResourcesRestClient, Id.ToString(), context, "HybridConnectivityEndpointCollection.GetAll"), data => new HybridConnectivityEndpointResource(Client, data));
+            return new AsyncPageableWrapper<HybridConnectivityEndpointData, HybridConnectivityEndpointResource>(new EndpointResources.GetAllAsyncCollectionResultOfT(_endpointResourcesRestClient, Id.ToString(), context, "HybridConnectivityEndpointCollection.GetAll"), data => new HybridConnectivityEndpointResource(Client, data));
         }
 
         /// <summary>
@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.HybridConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HybridConnectivityEndpointData, HybridConnectivityEndpointResource>(new HybridConnectivityEndpointDataCollectionResultOfT(_endpointResourcesRestClient, Id.ToString(), context, "HybridConnectivityEndpointCollection.GetAll"), data => new HybridConnectivityEndpointResource(Client, data));
+            return new PageableWrapper<HybridConnectivityEndpointData, HybridConnectivityEndpointResource>(new EndpointResources.GetAllCollectionResultOfT(_endpointResourcesRestClient, Id.ToString(), context, "HybridConnectivityEndpointCollection.GetAll"), data => new HybridConnectivityEndpointResource(Client, data));
         }
 
         /// <summary>

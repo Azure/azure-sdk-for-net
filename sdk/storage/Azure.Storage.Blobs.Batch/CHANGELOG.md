@@ -1,9 +1,25 @@
 # Release History
 
+## 12.28.0-beta.3 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+- Fixed bug where container names passed to `BlobBatch` APIs could contain CR or LF characters that altered the sub-request sent in a `BlobBatchClient` batch. Sub-requests with whitespace or control characters in the request path or query, or CR or LF in header names or values, are now rejected with an `ArgumentException` when the operation is added to the batch, and again when the batch is submitted.
+
+### Other Changes
+
 ## 12.28.0-beta.2 (2026-11-19)
 
 ### Other Changes
 - Upgraded `Azure.Storage.Blobs` package dependency to 12.31.0-beta.2
+
+## 12.27.2 (2026-11-19)
+
+### Other Changes
+- Upgraded `Azure.Storage.Blobs` package dependency to 12.30.2
 
 ## 12.28.0-beta.1 (2026-11-05)
 

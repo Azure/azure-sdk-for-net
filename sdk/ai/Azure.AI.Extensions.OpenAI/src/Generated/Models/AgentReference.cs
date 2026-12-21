@@ -7,14 +7,14 @@ using System.Collections.Generic;
 
 namespace Azure.AI.Extensions.OpenAI
 {
-    /// <summary> The AgentReference. </summary>
+    /// <summary> Identifies an agent by name and, optionally, a specific version. </summary>
     public partial class AgentReference
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="AgentReference"/>. </summary>
-        /// <param name="type"></param>
+        /// <param name="type"> Identifies this object as an agent reference. </param>
         /// <param name="name"> The name of the agent. </param>
         /// <param name="version"> The version identifier of the agent. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
@@ -26,7 +26,7 @@ namespace Azure.AI.Extensions.OpenAI
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets the Type. </summary>
+        /// <summary> Identifies this object as an agent reference. </summary>
         public string Type { get; } = "agent_reference";
 
         /// <summary> The name of the agent. </summary>

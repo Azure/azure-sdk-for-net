@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new WorkloadItemResourceAsyncCollectionResultOfT(
+            return new BackupWorkloadItems.GetBackupWorkloadItemsAsyncCollectionResultOfT(
                 _backupWorkloadItemsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -377,7 +377,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new WorkloadItemResourceCollectionResultOfT(
+            return new BackupWorkloadItems.GetBackupWorkloadItemsCollectionResultOfT(
                 _backupWorkloadItemsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AIProjectModelsGetModelVersionsCollectionResult(this, name, options);
+                return new GetModelVersionsCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -93,7 +93,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AIProjectModelsGetModelVersionsAsyncCollectionResult(this, name, options);
+                return new GetModelVersionsAsyncCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -112,7 +112,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new AIProjectModelsGetModelVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetModelVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List all versions of the given ModelVersion. </summary>
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new AIProjectModelsGetModelVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetModelVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectModelsGetLatestModelVersionsCollectionResult(this, options);
+                return new GetLatestModelVersionsCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -171,7 +171,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectModelsGetLatestModelVersionsAsyncCollectionResult(this, options);
+                return new GetLatestModelVersionsAsyncCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -185,7 +185,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<ModelVersion> GetLatestModelVersions(CancellationToken cancellationToken = default)
         {
-            return new AIProjectModelsGetLatestModelVersionsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetLatestModelVersionsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List the latest version of each ModelVersion. </summary>
@@ -193,7 +193,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<ModelVersion> GetLatestModelVersionsAsync(CancellationToken cancellationToken = default)
         {
-            return new AIProjectModelsGetLatestModelVersionsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetLatestModelVersionsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>

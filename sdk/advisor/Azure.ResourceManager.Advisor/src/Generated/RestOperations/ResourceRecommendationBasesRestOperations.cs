@@ -17,6 +17,7 @@ namespace Azure.ResourceManager.Advisor
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
         private readonly TelemetryDetails _userAgent;
+        private readonly Func<ResourceType, string> _getApiVersion;
 
         /// <summary> Initializes a new instance of ResourceRecommendationBases for mocking. </summary>
         protected ResourceRecommendationBases()
@@ -29,12 +30,14 @@ namespace Azure.ResourceManager.Advisor
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal ResourceRecommendationBases(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        /// <param name="getApiVersion"> Resolves an explicit API-version override for the operation's resource type. </param>
+        internal ResourceRecommendationBases(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion, Func<ResourceType, string> getApiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
+            _getApiVersion = getApiVersion;
             _userAgent = new TelemetryDetails(typeof(ResourceRecommendationBases).Assembly, applicationId);
         }
 
@@ -52,10 +55,7 @@ namespace Azure.ResourceManager.Advisor
             uri.AppendPath(resourceUri, false);
             uri.AppendPath("/providers/Microsoft.Advisor/recommendations/", false);
             uri.AppendPath(recommendationId, true);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Advisor/recommendations") ?? "2026-08-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -65,12 +65,12 @@ namespace Azure.ResourceManager.Advisor
             return message;
         }
 
-        internal HttpMessage CreatePatchRequest(string resourceUri, string recommendationId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUpdateAdvisorRecommendationRequest(Guid subscriptionId, string recommendationId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
-            uri.AppendPath("/", false);
-            uri.AppendPath(resourceUri, false);
+            uri.AppendPath("/subscriptions/", false);
+            uri.AppendPath(subscriptionId.ToString(), true);
             uri.AppendPath("/providers/Microsoft.Advisor/recommendations/", false);
             uri.AppendPath(recommendationId, true);
             if (_apiVersion != null)
@@ -88,6 +88,60 @@ namespace Azure.ResourceManager.Advisor
             return message;
         }
 
+        internal HttpMessage CreateGetAdvisorRecommendationsRequest(Guid subscriptionId, string filter, string mode, int? top, string skipToken, RequestContext context)
+        {
+            RawRequestUriBuilder uri = new RawRequestUriBuilder();
+            uri.Reset(_endpoint);
+            uri.AppendPath("/subscriptions/", false);
+            uri.AppendPath(subscriptionId.ToString(), true);
+            uri.AppendPath("/providers/Microsoft.Advisor/recommendations", false);
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Advisor/recommendations") ?? "2026-08-01-preview", true);
+            if (filter != null)
+            {
+                uri.AppendQuery("$filter", filter, true);
+            }
+            if (mode != null)
+            {
+                uri.AppendQuery("mode", mode, true);
+            }
+            if (top != null)
+            {
+                uri.AppendQuery("$top", TypeFormatters.ConvertToString(top), true);
+            }
+            if (skipToken != null)
+            {
+                uri.AppendQuery("$skipToken", skipToken, true);
+            }
+            HttpMessage message = Pipeline.CreateMessage();
+            Request request = message.Request;
+            request.Uri = uri;
+            request.Method = RequestMethod.Get;
+            _userAgent.Apply(message);
+            request.Headers.SetValue("Accept", "application/json");
+            return message;
+        }
+
+        internal HttpMessage CreateNextGetAdvisorRecommendationsRequest(Uri nextPage, Guid subscriptionId, string filter, string mode, int? top, string skipToken, RequestContext context)
+        {
+            RawRequestUriBuilder uri = new RawRequestUriBuilder();
+            if (nextPage.IsAbsoluteUri)
+            {
+                uri.Reset(nextPage);
+            }
+            else
+            {
+                uri.Reset(new Uri(_endpoint, nextPage));
+            }
+            uri.UpdateQuery("api-version", _getApiVersion?.Invoke("Microsoft.Advisor/recommendations") ?? "2026-08-01-preview");
+            HttpMessage message = Pipeline.CreateMessage();
+            Request request = message.Request;
+            request.Uri = uri;
+            request.Method = RequestMethod.Get;
+            _userAgent.Apply(message);
+            request.Headers.SetValue("Accept", "application/json");
+            return message;
+        }
+
         internal HttpMessage CreateGetByTenantRequest(string resourceUri, string filter, int? top, string skipToken, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
@@ -95,10 +149,7 @@ namespace Azure.ResourceManager.Advisor
             uri.AppendPath("/", false);
             uri.AppendPath(resourceUri, false);
             uri.AppendPath("/providers/Microsoft.Advisor/recommendations", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Advisor/recommendations") ?? "2026-08-01-preview", true);
             if (filter != null)
             {
                 uri.AppendQuery("$filter", filter, true);
@@ -131,10 +182,7 @@ namespace Azure.ResourceManager.Advisor
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
-            {
-                uri.UpdateQuery("api-version", _apiVersion);
-            }
+            uri.UpdateQuery("api-version", _getApiVersion?.Invoke("Microsoft.Advisor/recommendations") ?? "2026-08-01-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;

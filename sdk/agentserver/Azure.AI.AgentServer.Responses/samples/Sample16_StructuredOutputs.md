@@ -13,7 +13,7 @@ The `structured_outputs` item carries a single `output` property, which is an ar
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Implement the handler

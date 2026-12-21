@@ -329,7 +329,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAllSynonymMaps(IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetAllSynonymMapsCollectionResult(
+            return new GetAllSynonymMapsCollectionResult(
                 this,
                 @select,
                 search,
@@ -356,7 +356,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAllSynonymMapsAsync(IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetAllSynonymMapsAsyncCollectionResult(
+            return new GetAllSynonymMapsAsyncCollectionResult(
                 this,
                 @select,
                 search,
@@ -375,7 +375,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<SynonymMap> GetAllSynonymMaps(IEnumerable<string> @select = default, string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetAllSynonymMapsCollectionResultOfT(
+            return new GetAllSynonymMapsCollectionResultOfT(
                 this,
                 @select,
                 search,
@@ -394,7 +394,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<SynonymMap> GetAllSynonymMapsAsync(IEnumerable<string> @select = default, string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetAllSynonymMapsAsyncCollectionResultOfT(
+            return new GetAllSynonymMapsAsyncCollectionResultOfT(
                 this,
                 @select,
                 search,
@@ -782,7 +782,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetIndexes(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetIndexesCollectionResult(
+            return new GetIndexesCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -807,7 +807,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetIndexesAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetIndexesAsyncCollectionResult(
+            return new GetIndexesAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -824,7 +824,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<SearchIndex> GetIndexes(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetIndexesCollectionResultOfT(
+            return new GetIndexesCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -841,7 +841,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<SearchIndex> GetIndexesAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetIndexesAsyncCollectionResultOfT(
+            return new GetIndexesAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -867,7 +867,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetIndexesWithSelectedProperties(IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetIndexesWithSelectedPropertiesCollectionResult(
+            return new GetIndexesWithSelectedPropertiesCollectionResult(
                 this,
                 @select,
                 search,
@@ -894,7 +894,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetIndexesWithSelectedPropertiesAsync(IEnumerable<string> @select, string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetIndexesWithSelectedPropertiesAsyncCollectionResult(
+            return new GetIndexesWithSelectedPropertiesAsyncCollectionResult(
                 this,
                 @select,
                 search,
@@ -913,7 +913,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<SearchIndexResponse> GetIndexesWithSelectedProperties(IEnumerable<string> @select = default, string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetIndexesWithSelectedPropertiesCollectionResultOfT(
+            return new GetIndexesWithSelectedPropertiesCollectionResultOfT(
                 this,
                 @select,
                 search,
@@ -932,7 +932,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<SearchIndexResponse> GetIndexesWithSelectedPropertiesAsync(IEnumerable<string> @select = default, string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetIndexesWithSelectedPropertiesAsyncCollectionResultOfT(
+            return new GetIndexesWithSelectedPropertiesAsyncCollectionResultOfT(
                 this,
                 @select,
                 search,
@@ -1476,7 +1476,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAliases(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetAliasesCollectionResult(
+            return new GetAliasesCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -1501,7 +1501,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAliasesAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetAliasesAsyncCollectionResult(
+            return new GetAliasesAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -1518,7 +1518,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<SearchAlias> GetAliases(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetAliasesCollectionResultOfT(
+            return new GetAliasesCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -1535,7 +1535,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<SearchAlias> GetAliasesAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetAliasesAsyncCollectionResultOfT(
+            return new GetAliasesAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -1918,7 +1918,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetKnowledgeBases(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetKnowledgeBasesCollectionResult(
+            return new GetKnowledgeBasesCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -1943,7 +1943,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetKnowledgeBasesAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetKnowledgeBasesAsyncCollectionResult(
+            return new GetKnowledgeBasesAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -1960,7 +1960,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<KnowledgeBase> GetKnowledgeBases(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetKnowledgeBasesCollectionResultOfT(
+            return new GetKnowledgeBasesCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -1977,7 +1977,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<KnowledgeBase> GetKnowledgeBasesAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetKnowledgeBasesAsyncCollectionResultOfT(
+            return new GetKnowledgeBasesAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -2334,7 +2334,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetKnowledgeSources(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetKnowledgeSourcesCollectionResult(
+            return new GetKnowledgeSourcesCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -2359,7 +2359,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetKnowledgeSourcesAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetKnowledgeSourcesAsyncCollectionResult(
+            return new GetKnowledgeSourcesAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -2376,7 +2376,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<KnowledgeSource> GetKnowledgeSources(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetKnowledgeSourcesCollectionResultOfT(
+            return new GetKnowledgeSourcesCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -2393,7 +2393,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<KnowledgeSource> GetKnowledgeSourcesAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetKnowledgeSourcesAsyncCollectionResultOfT(
+            return new GetKnowledgeSourcesAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -2557,6 +2557,130 @@ namespace Azure.Search.Documents.Indexes
         }
 
         /// <summary>
+        /// [Protocol Method] Uploads a file to a File knowledge source for processing and indexing.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="contentDisposition">
+        /// The Content-Disposition header specifying the filename of the uploaded file.
+        /// Must follow the format: `attachment; filename="&lt;filename&gt;"`.
+        /// For example: `attachment; filename="installation-guide.pdf"`.
+        /// </param>
+        /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="contentDisposition"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="contentDisposition"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Response UploadKnowledgeSourceFile(string sourceName, string contentDisposition, RequestContent content, RequestContext context = null)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("SearchIndexClient.UploadKnowledgeSourceFile");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+                Argument.AssertNotNullOrEmpty(contentDisposition, nameof(contentDisposition));
+                Argument.AssertNotNull(content, nameof(content));
+
+                using HttpMessage message = CreateUploadKnowledgeSourceFileRequest(sourceName, contentDisposition, content, context);
+                return Pipeline.ProcessMessage(message, context);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// [Protocol Method] Uploads a file to a File knowledge source for processing and indexing.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="contentDisposition">
+        /// The Content-Disposition header specifying the filename of the uploaded file.
+        /// Must follow the format: `attachment; filename="&lt;filename&gt;"`.
+        /// For example: `attachment; filename="installation-guide.pdf"`.
+        /// </param>
+        /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="contentDisposition"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="contentDisposition"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual async Task<Response> UploadKnowledgeSourceFileAsync(string sourceName, string contentDisposition, RequestContent content, RequestContext context = null)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("SearchIndexClient.UploadKnowledgeSourceFile");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+                Argument.AssertNotNullOrEmpty(contentDisposition, nameof(contentDisposition));
+                Argument.AssertNotNull(content, nameof(content));
+
+                using HttpMessage message = CreateUploadKnowledgeSourceFileRequest(sourceName, contentDisposition, content, context);
+                return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Uploads a file to a File knowledge source for processing and indexing. </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="contentDisposition">
+        /// The Content-Disposition header specifying the filename of the uploaded file.
+        /// Must follow the format: `attachment; filename="&lt;filename&gt;"`.
+        /// For example: `attachment; filename="installation-guide.pdf"`.
+        /// </param>
+        /// <param name="file"> The file content to upload. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="contentDisposition"/> or <paramref name="file"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="contentDisposition"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Response<KnowledgeSourceFile> UploadKnowledgeSourceFile(string sourceName, string contentDisposition, BinaryData @file, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+            Argument.AssertNotNullOrEmpty(contentDisposition, nameof(contentDisposition));
+            Argument.AssertNotNull(@file, nameof(@file));
+
+            Response result = UploadKnowledgeSourceFile(sourceName, contentDisposition, RequestContent.Create(@file), cancellationToken.ToRequestContext());
+            return Response.FromValue((KnowledgeSourceFile)result, result);
+        }
+
+        /// <summary> Uploads a file to a File knowledge source for processing and indexing. </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="contentDisposition">
+        /// The Content-Disposition header specifying the filename of the uploaded file.
+        /// Must follow the format: `attachment; filename="&lt;filename&gt;"`.
+        /// For example: `attachment; filename="installation-guide.pdf"`.
+        /// </param>
+        /// <param name="file"> The file content to upload. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="contentDisposition"/> or <paramref name="file"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="contentDisposition"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual async Task<Response<KnowledgeSourceFile>> UploadKnowledgeSourceFileAsync(string sourceName, string contentDisposition, BinaryData @file, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+            Argument.AssertNotNullOrEmpty(contentDisposition, nameof(contentDisposition));
+            Argument.AssertNotNull(@file, nameof(@file));
+
+            Response result = await UploadKnowledgeSourceFileAsync(sourceName, contentDisposition, RequestContent.Create(@file), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((KnowledgeSourceFile)result, result);
+        }
+
+        /// <summary>
         /// [Protocol Method] Uploads a file to a File knowledge source using multipart/form-data: a JSON 'metadata' part (file name and custom metadata) and a 'content' part with the raw file bytes.
         /// <list type="bullet">
         /// <item>
@@ -2666,6 +2790,102 @@ namespace Azure.Search.Documents.Indexes
             return Response.FromValue((KnowledgeSourceFile)result, result);
         }
 
+        /// <summary> Starts asynchronous ingestion of a new file into a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the created file. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="contentType"> The contentType to use which has the multipart/form-data boundary. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Operation<BinaryData> IngestKnowledgeSourceFileMultipart(WaitUntil waitUntil, string sourceName, RequestContent content, string contentType, RequestContext context = null)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("SearchIndexClient.IngestKnowledgeSourceFileMultipart");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
+                using HttpMessage message = CreateIngestKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
+                return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart", OperationFinalStateVia.OperationLocation, context, waitUntil);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Starts asynchronous ingestion of a new file into a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the created file. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="contentType"> The contentType to use which has the multipart/form-data boundary. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual async Task<Operation<BinaryData>> IngestKnowledgeSourceFileMultipartAsync(WaitUntil waitUntil, string sourceName, RequestContent content, string contentType, RequestContext context = null)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("SearchIndexClient.IngestKnowledgeSourceFileMultipart");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
+                using HttpMessage message = CreateIngestKnowledgeSourceFileMultipartRequest(sourceName, content, contentType, context);
+                return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Starts asynchronous ingestion of a new file into a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the created file. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="body"> The multipart/form-data body containing the metadata and content parts. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="body"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [Experimental("SCME0004")]
+        public virtual Operation<KnowledgeSourceFile> IngestKnowledgeSourceFileMultipart(WaitUntil waitUntil, string sourceName, UploadKnowledgeSourceFileMultipartContent body, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+            Argument.AssertNotNull(body, nameof(body));
+
+            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using RequestContent requestContent = RequestContent.Create(content);
+            Operation<BinaryData> result = IngestKnowledgeSourceFileMultipart(waitUntil, sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart");
+        }
+
+        /// <summary> Starts asynchronous ingestion of a new file into a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the created file. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="body"> The multipart/form-data body containing the metadata and content parts. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="body"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [Experimental("SCME0004")]
+        public virtual async Task<Operation<KnowledgeSourceFile>> IngestKnowledgeSourceFileMultipartAsync(WaitUntil waitUntil, string sourceName, UploadKnowledgeSourceFileMultipartContent body, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+            Argument.AssertNotNull(body, nameof(body));
+
+            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using RequestContent requestContent = RequestContent.Create(content);
+            Operation<BinaryData> result = await IngestKnowledgeSourceFileMultipartAsync(waitUntil, sourceName, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileMultipart");
+        }
+
         /// <summary>
         /// [Protocol Method] Lists all files in a File knowledge source.
         /// <list type="bullet">
@@ -2688,7 +2908,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new SearchIndexClientGetAllKnowledgeSourceFilesCollectionResult(
+            return new GetAllKnowledgeSourceFilesCollectionResult(
                 this,
                 sourceName,
                 prefix,
@@ -2721,7 +2941,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new SearchIndexClientGetAllKnowledgeSourceFilesAsyncCollectionResult(
+            return new GetAllKnowledgeSourceFilesAsyncCollectionResult(
                 this,
                 sourceName,
                 prefix,
@@ -2746,7 +2966,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new SearchIndexClientGetAllKnowledgeSourceFilesCollectionResultOfT(
+            return new GetAllKnowledgeSourceFilesCollectionResultOfT(
                 this,
                 sourceName,
                 prefix,
@@ -2771,7 +2991,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
 
-            return new SearchIndexClientGetAllKnowledgeSourceFilesAsyncCollectionResultOfT(
+            return new GetAllKnowledgeSourceFilesAsyncCollectionResultOfT(
                 this,
                 sourceName,
                 prefix,
@@ -2998,6 +3218,310 @@ namespace Azure.Search.Documents.Indexes
             return Response.FromValue((KnowledgeSourceFile)result, result);
         }
 
+        /// <summary> Starts asynchronous ingestion that replaces an existing file in a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the updated file. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="fileId"> The unique identifier of the file to update. </param>
+        /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="contentType"> The contentType to use which has the multipart/form-data boundary. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="fileId"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/>, <paramref name="fileId"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Operation<BinaryData> IngestKnowledgeSourceFileReplacement(WaitUntil waitUntil, string sourceName, string fileId, RequestContent content, string contentType, RequestContext context = null)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("SearchIndexClient.IngestKnowledgeSourceFileReplacement");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+                Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
+                using HttpMessage message = CreateIngestKnowledgeSourceFileReplacementRequest(sourceName, fileId, content, contentType, context);
+                return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement", OperationFinalStateVia.OperationLocation, context, waitUntil);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Starts asynchronous ingestion that replaces an existing file in a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the updated file. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="fileId"> The unique identifier of the file to update. </param>
+        /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="contentType"> The contentType to use which has the multipart/form-data boundary. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="fileId"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/>, <paramref name="fileId"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual async Task<Operation<BinaryData>> IngestKnowledgeSourceFileReplacementAsync(WaitUntil waitUntil, string sourceName, string fileId, RequestContent content, string contentType, RequestContext context = null)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("SearchIndexClient.IngestKnowledgeSourceFileReplacement");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+                Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
+                using HttpMessage message = CreateIngestKnowledgeSourceFileReplacementRequest(sourceName, fileId, content, contentType, context);
+                return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Starts asynchronous ingestion that replaces an existing file in a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the updated file. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="fileId"> The unique identifier of the file to update. </param>
+        /// <param name="body"> The multipart/form-data body containing the metadata and content parts. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="fileId"/> or <paramref name="body"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
+        [Experimental("SCME0004")]
+        public virtual Operation<KnowledgeSourceFile> IngestKnowledgeSourceFileReplacement(WaitUntil waitUntil, string sourceName, string fileId, UpdateKnowledgeSourceFileContent body, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+            Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
+            Argument.AssertNotNull(body, nameof(body));
+
+            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using RequestContent requestContent = RequestContent.Create(content);
+            Operation<BinaryData> result = IngestKnowledgeSourceFileReplacement(waitUntil, sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement");
+        }
+
+        /// <summary> Starts asynchronous ingestion that replaces an existing file in a File knowledge source, processed on a Content Processor. Poll the returned operation to retrieve the updated file. </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="fileId"> The unique identifier of the file to update. </param>
+        /// <param name="body"> The multipart/form-data body containing the metadata and content parts. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/>, <paramref name="fileId"/> or <paramref name="body"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="fileId"/> is an empty string, and was expected to be non-empty. </exception>
+        [Experimental("SCME0004")]
+        public virtual async Task<Operation<KnowledgeSourceFile>> IngestKnowledgeSourceFileReplacementAsync(WaitUntil waitUntil, string sourceName, string fileId, UpdateKnowledgeSourceFileContent body, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+            Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
+            Argument.AssertNotNull(body, nameof(body));
+
+            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using RequestContent requestContent = RequestContent.Create(content);
+            Operation<BinaryData> result = await IngestKnowledgeSourceFileReplacementAsync(waitUntil, sourceName, fileId, requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => KnowledgeSourceFile.FromLroResponse(response), ClientDiagnostics, "SearchIndexClient.IngestKnowledgeSourceFileReplacement");
+        }
+
+        /// <summary>
+        /// [Protocol Method] Gets the status and, when successful, the result of a file ingestion operation.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="operationId"> The server-generated identifier returned when ingestion was accepted. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Response GetKnowledgeSourceFileIngestionOperation(string sourceName, string operationId, RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("SearchIndexClient.GetKnowledgeSourceFileIngestionOperation");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+                Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+                using HttpMessage message = CreateGetKnowledgeSourceFileIngestionOperationRequest(sourceName, operationId, context);
+                return Pipeline.ProcessMessage(message, context);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// [Protocol Method] Gets the status and, when successful, the result of a file ingestion operation.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="operationId"> The server-generated identifier returned when ingestion was accepted. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual async Task<Response> GetKnowledgeSourceFileIngestionOperationAsync(string sourceName, string operationId, RequestContext context)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("SearchIndexClient.GetKnowledgeSourceFileIngestionOperation");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+                Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+                using HttpMessage message = CreateGetKnowledgeSourceFileIngestionOperationRequest(sourceName, operationId, context);
+                return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Gets the status and, when successful, the result of a file ingestion operation. </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="operationId"> The server-generated identifier returned when ingestion was accepted. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Response<KnowledgeSourceFileIngestionInfo> GetKnowledgeSourceFileIngestionOperation(string sourceName, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            Response result = GetKnowledgeSourceFileIngestionOperation(sourceName, operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue((KnowledgeSourceFileIngestionInfo)result, result);
+        }
+
+        /// <summary> Gets the status and, when successful, the result of a file ingestion operation. </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="operationId"> The server-generated identifier returned when ingestion was accepted. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> or <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> or <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual async Task<Response<KnowledgeSourceFileIngestionInfo>> GetKnowledgeSourceFileIngestionOperationAsync(string sourceName, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            Response result = await GetKnowledgeSourceFileIngestionOperationAsync(sourceName, operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((KnowledgeSourceFileIngestionInfo)result, result);
+        }
+
+        /// <summary>
+        /// [Protocol Method] Lists retained file ingestion operations for this knowledge source.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="pageSize"> The maximum number of operations to return. </param>
+        /// <param name="continuationToken"> An opaque continuation token returned by the service. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Pageable<BinaryData> GetKnowledgeSourceFileIngestionOperations(string sourceName, int? pageSize, string continuationToken, RequestContext context)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+
+            return new GetKnowledgeSourceFileIngestionOperationsCollectionResult(
+                this,
+                sourceName,
+                pageSize,
+                continuationToken,
+                context,
+                "SearchIndexClient.GetKnowledgeSourceFileIngestionOperations");
+        }
+
+        /// <summary>
+        /// [Protocol Method] Lists retained file ingestion operations for this knowledge source.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="pageSize"> The maximum number of operations to return. </param>
+        /// <param name="continuationToken"> An opaque continuation token returned by the service. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual AsyncPageable<BinaryData> GetKnowledgeSourceFileIngestionOperationsAsync(string sourceName, int? pageSize, string continuationToken, RequestContext context)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+
+            return new GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResult(
+                this,
+                sourceName,
+                pageSize,
+                continuationToken,
+                context,
+                "SearchIndexClient.GetKnowledgeSourceFileIngestionOperations");
+        }
+
+        /// <summary> Lists retained file ingestion operations for this knowledge source. </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="pageSize"> The maximum number of operations to return. </param>
+        /// <param name="continuationToken"> An opaque continuation token returned by the service. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Pageable<KnowledgeSourceFileIngestionInfo> GetKnowledgeSourceFileIngestionOperations(string sourceName, int? pageSize = default, string continuationToken = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+
+            return new GetKnowledgeSourceFileIngestionOperationsCollectionResultOfT(
+                this,
+                sourceName,
+                pageSize,
+                continuationToken,
+                cancellationToken.ToRequestContext(),
+                "SearchIndexClient.GetKnowledgeSourceFileIngestionOperations");
+        }
+
+        /// <summary> Lists retained file ingestion operations for this knowledge source. </summary>
+        /// <param name="sourceName"> The name of the knowledge source. </param>
+        /// <param name="pageSize"> The maximum number of operations to return. </param>
+        /// <param name="continuationToken"> An opaque continuation token returned by the service. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="sourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual AsyncPageable<KnowledgeSourceFileIngestionInfo> GetKnowledgeSourceFileIngestionOperationsAsync(string sourceName, int? pageSize = default, string continuationToken = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(sourceName, nameof(sourceName));
+
+            return new GetKnowledgeSourceFileIngestionOperationsAsyncCollectionResultOfT(
+                this,
+                sourceName,
+                pageSize,
+                continuationToken,
+                cancellationToken.ToRequestContext(),
+                "SearchIndexClient.GetKnowledgeSourceFileIngestionOperations");
+        }
+
         /// <summary>
         /// [Protocol Method] Gets service level statistics for a search service.
         /// <list type="bullet">
@@ -3086,7 +3610,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetAllIndexStatsSummary(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetAllIndexStatsSummaryCollectionResult(
+            return new GetAllIndexStatsSummaryCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -3111,7 +3635,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetAllIndexStatsSummaryAsync(string search, int? pageSize, string searchType, RequestContext context)
         {
-            return new SearchIndexClientGetAllIndexStatsSummaryAsyncCollectionResult(
+            return new GetAllIndexStatsSummaryAsyncCollectionResult(
                 this,
                 search,
                 pageSize,
@@ -3128,7 +3652,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<IndexStatisticsSummary> GetAllIndexStatsSummary(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetAllIndexStatsSummaryCollectionResultOfT(
+            return new GetAllIndexStatsSummaryCollectionResultOfT(
                 this,
                 search,
                 pageSize,
@@ -3145,7 +3669,7 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<IndexStatisticsSummary> GetAllIndexStatsSummaryAsync(string search = default, int? pageSize = default, ListingSearchType? searchType = default, CancellationToken cancellationToken = default)
         {
-            return new SearchIndexClientGetAllIndexStatsSummaryAsyncCollectionResultOfT(
+            return new GetAllIndexStatsSummaryAsyncCollectionResultOfT(
                 this,
                 search,
                 pageSize,

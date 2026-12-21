@@ -21,3 +21,6 @@ $output = ConvertFrom-PrReReviewJson ([IO.File]::ReadAllText($env:AGENT_OUTPUT))
 $graphQLUrl = if ($env:GITHUB_GRAPHQL_URL) { $env:GITHUB_GRAPHQL_URL } else { 'https://api.github.com/graphql' }
 $expected = Get-PrReReviewTotals -Repository $env:GITHUB_REPOSITORY -Number $env:PR_NUMBER -AnalyzedHeadSha $env:PR_HEAD_SHA -Since $env:PR_UPDATED_AT -Token $env:GH_TOKEN -GraphQLUrl $graphQLUrl
 Write-Host (Assert-PrReReviewOutput -AgentOutput $output -Expected $expected)
+# With no owners file, for example from an exporter that predates it, a second re-raise needs no mentions.
+$sdkOwners = @(if ($env:REVIEW_SDK_OWNERS -and [IO.File]::Exists($env:REVIEW_SDK_OWNERS)) { ConvertFrom-Json ([IO.File]::ReadAllText($env:REVIEW_SDK_OWNERS)) })
+Write-Host (Assert-PrReReviewReRaises -AgentOutput $output -ThreadComments $expected.ThreadComments -Repository $env:GITHUB_REPOSITORY -Number $env:PR_NUMBER -SdkOwners $sdkOwners)

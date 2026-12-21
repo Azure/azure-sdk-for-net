@@ -4,6 +4,7 @@
 #nullable disable
 
 using System.Collections.Generic;
+using System.Text.Json;
 
 namespace Azure.AI.Projects.Agents;
 
@@ -14,6 +15,8 @@ internal partial class InternalOpenAICollectionResultOptions
     public string Order { get; set; }
     public string AfterId { get; set; }
     public string BeforeId { get; set; }
+    // Campaigns and call jobs use an exclusive backward cursor, unlike history windows.
+    public bool UseBeforeAsContinuation { get; set; }
     public List<string> Filters { get; } = [];
     public List<string> Includes { get; } = [];
     public Dictionary<string, string> ExtraQueryMap { get; } = [];
@@ -52,13 +55,16 @@ internal partial class InternalOpenAICollectionResultOptions
 
     public InternalOpenAICollectionResultOptions GetCloneForPage<T>(InternalOpenAIPaginatedListResultOfT<T> page)
     {
+        ValidateContinuationCursor(page);
+        bool continueBefore = UseBeforeAsContinuation && !string.IsNullOrEmpty(BeforeId);
         InternalOpenAICollectionResultOptions clonedOptions = new()
         {
             ParentResourceId = ParentResourceId,
             Limit = Limit,
             Order = Order,
-            AfterId = page.LastId,
-            BeforeId = BeforeId,
+            AfterId = continueBefore ? null : page.LastId,
+            BeforeId = continueBefore ? page.FirstId : BeforeId,
+            UseBeforeAsContinuation = UseBeforeAsContinuation,
         };
         clonedOptions.Filters.AddRange(Filters);
         clonedOptions.Includes.AddRange(Includes);
@@ -68,5 +74,19 @@ internal partial class InternalOpenAICollectionResultOptions
         }
 
         return clonedOptions;
+    }
+
+    public void ValidateContinuationCursor<T>(InternalOpenAIPaginatedListResultOfT<T> page)
+    {
+        if (UseBeforeAsContinuation)
+        {
+            bool continueBefore = !string.IsNullOrEmpty(BeforeId);
+            string cursor = continueBefore ? page.FirstId : page.LastId;
+            if (string.IsNullOrEmpty(cursor))
+            {
+                string propertyName = continueBefore ? "first_id" : "last_id";
+                throw new JsonException($"A nonterminal page is missing the '{propertyName}' continuation cursor.");
+            }
+        }
     }
 }

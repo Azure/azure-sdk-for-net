@@ -10,7 +10,6 @@ namespace System.ClientModel.Primitives;
 /// <summary>
 /// Represents the settings used to configure a client that can be loaded from an <see cref="IConfigurationSection"/>.
 /// </summary>
-[Experimental("SCME0002")]
 public abstract class ClientSettings
 {
     private IConfigurationSection? _section;
@@ -23,6 +22,7 @@ public abstract class ClientSettings
     /// <summary>
     /// Gets or sets the credential provider.
     /// </summary>
+    [Experimental("SCME0002")]
     public AuthenticationTokenProvider? CredentialProvider
     {
         get => Credential?.TokenProvider;
@@ -63,6 +63,7 @@ public abstract class ClientSettings
     /// Allows for additional configuration using the <see cref="IConfigurationSection"/> after the initial binding.
     /// </summary>
     /// <param name="configure">Factory method to modify this instance of <see cref="ClientSettings"/>.</param>
+    [Experimental("SCME0002")]
     public void PostConfigure(Action<IConfigurationSection> configure)
     {
         if (configure is null)

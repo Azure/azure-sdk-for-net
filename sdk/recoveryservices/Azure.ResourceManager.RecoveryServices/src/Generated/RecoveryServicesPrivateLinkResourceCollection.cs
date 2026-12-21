@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.RecoveryServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RecoveryServicesPrivateLinkResourceData, RecoveryServicesPrivateLinkResource>(new RecoveryServicesPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RecoveryServicesPrivateLinkResourceData, RecoveryServicesPrivateLinkResource>(new PrivateLinkResourceOperationGroup.GetAllAsyncCollectionResultOfT(
                 _privateLinkResourceOperationGroupRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.RecoveryServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RecoveryServicesPrivateLinkResourceData, RecoveryServicesPrivateLinkResource>(new RecoveryServicesPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<RecoveryServicesPrivateLinkResourceData, RecoveryServicesPrivateLinkResource>(new PrivateLinkResourceOperationGroup.GetAllCollectionResultOfT(
                 _privateLinkResourceOperationGroupRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

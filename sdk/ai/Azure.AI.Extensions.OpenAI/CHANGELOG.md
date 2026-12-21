@@ -1,5 +1,17 @@
 # Release History
 
+## 3.1.0 (2026-12-17)
+
+### Features Added
+- Exposed `MemoryOutputItem.Kind` and its discriminator enum type `MemoryItemKind` as public.
+
+### Breaking Changes
+- Marked `ToolConfigs` as obsolete on `AzureAISearchTool`, `AzureFunctionTool`, `BingGroundingTool`, `CaptureStructuredOutputsTool`, and `OpenApiTool`. Also marked `Name` and `Description` as obsolete on `AzureAISearchTool`, `BingGroundingTool`, and `CaptureStructuredOutputsTool`, matching their existing service deprecations.
+- Removed the unrelated Voice Agents preview flag from default OpenAI-compatible requests.
+
+### Bugs Fixed
+- Removed the `Obsolete` attribute from experimental `BrowserAutomationPreviewTool`. The legacy tool remains deprecated; use `BrowserAutomationTool` instead.
+
 ## 3.0.0 (2026-11-12)
 
 ### Breaking Changes
@@ -17,7 +29,7 @@
 - Updated the `OpenAI` package dependency to `2.15.0`. See the [OpenAI 2.15.0 release notes](https://github.com/openai/openai-dotnet/blob/OpenAI_2.15.0/CHANGELOG.md#2150-2026-11-04) for the upstream breaking changes to experimental APIs, including the async-only streaming methods that `ProjectResponsesClient` inherits.
 
 ### Sample Updates
-- Synchronous streaming samples were removed, because streaming in synchronous scenarios is not supported anymore. 
+- Synchronous streaming samples were removed, because streaming in synchronous scenarios is not supported anymore.
 
 ## 3.0.0-beta.6 (2026-10-30)
 

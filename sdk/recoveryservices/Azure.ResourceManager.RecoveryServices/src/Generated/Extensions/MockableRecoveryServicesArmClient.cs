@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.RecoveryServices;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.RecoveryServices.Mocking
         /// <returns> Returns a <see cref="RecoveryServicesPrivateLinkResource"/> object. </returns>
         public virtual RecoveryServicesPrivateLinkResource GetRecoveryServicesPrivateLinkResource(ResourceIdentifier id)
         {
-            RecoveryServicesPrivateLinkResource.ValidateResourceId(id);
             return new RecoveryServicesPrivateLinkResource(Client, id);
         }
 
@@ -40,16 +40,21 @@ namespace Azure.ResourceManager.RecoveryServices.Mocking
         /// <returns> Returns a <see cref="RecoveryServicesVaultResource"/> object. </returns>
         public virtual RecoveryServicesVaultResource GetRecoveryServicesVaultResource(ResourceIdentifier id)
         {
-            RecoveryServicesVaultResource.ValidateResourceId(id);
             return new RecoveryServicesVaultResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="RecoveryServicesVaultExtendedInfoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="RecoveryServicesVaultExtendedInfoResource"/> object. </returns>
         public virtual RecoveryServicesVaultExtendedInfoResource GetRecoveryServicesVaultExtendedInfoResource(ResourceIdentifier id)
         {
-            RecoveryServicesVaultExtendedInfoResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == RecoveryServicesVaultExtendedInfoResource.ResourceType && !string.Equals(id.Name, "vaultExtendedInfo", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "vaultExtendedInfo"), nameof(id));
+            }
             return new RecoveryServicesVaultExtendedInfoResource(Client, id);
         }
 
@@ -58,7 +63,6 @@ namespace Azure.ResourceManager.RecoveryServices.Mocking
         /// <returns> Returns a <see cref="RecoveryServicesDeletedVaultResource"/> object. </returns>
         public virtual RecoveryServicesDeletedVaultResource GetRecoveryServicesDeletedVaultResource(ResourceIdentifier id)
         {
-            RecoveryServicesDeletedVaultResource.ValidateResourceId(id);
             return new RecoveryServicesDeletedVaultResource(Client, id);
         }
     }

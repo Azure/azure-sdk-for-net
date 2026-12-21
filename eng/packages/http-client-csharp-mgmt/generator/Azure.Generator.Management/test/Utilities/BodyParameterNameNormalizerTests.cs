@@ -6,6 +6,7 @@ using Azure.Generator.Management.Providers;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
 using Azure.Generator.Management.Utilities;
+using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
@@ -87,6 +88,19 @@ namespace Azure.Generator.Management.Tests.Utilities
             Assert.That(BodyParameterNameNormalizer.GetNormalizedBodyParameterName(parameter), Is.Null);
         }
 
+        [TestCase("ExecuteGovernanceRuleParams", "executeGovernanceRuleParams")]
+        [TestCase("ThreatIntelligenceFilteringCriteria", "threatIntelligenceFilteringCriteria")]
+        [TestCase("DataConnectorsCheckRequirements", "dataConnectorsCheckRequirements")]
+        [TestCase("rule_params", "ruleParams")]
+        [TestCase("rule-params", "ruleParams")]
+        [TestCase("_BodyParams", "bodyParams")]
+        public void NormalizesPascalCaseBodyParameterNames(string name, string expected)
+        {
+            var parameter = CreateParameter("ExecuteGovernanceRuleParams", name);
+
+            Assert.That(BodyParameterNameNormalizer.GetNormalizedBodyParameterName(parameter), Is.EqualTo(expected));
+        }
+
         [TestCase("IPv4Address")]
         [TestCase("WidgetPatch")]
         [TestCase("WidgetContent")]
@@ -99,6 +113,148 @@ namespace Azure.Generator.Management.Tests.Utilities
             var parameter = new ParameterProvider(input);
 
             Assert.That(BodyParameterNameNormalizer.GetNormalizedBodyParameterName(parameter), Is.EqualTo("parameters"));
+        }
+
+        [TestCase("ExecuteGovernanceRuleParams")]
+        [TestCase("ThreatIntelligenceFilteringCriteria")]
+        [TestCase("DataConnectorsCheckRequirements")]
+        public void PreservesExactPascalCaseBodyNames(string name)
+        {
+            var model = InputFactory.Model(name);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [model]);
+            var input = InputFactory.MethodParameter(name, model, isRequired: true);
+            typeof(InputParameter).GetProperty(nameof(InputParameter.IsExactName))!.SetValue(input, true);
+            var parameter = new ParameterProvider(input);
+
+            Assert.That(BodyParameterNameNormalizer.GetNormalizedBodyParameterName(parameter), Is.EqualTo(name));
+        }
+
+        [Test]
+        public void OperationBodyNormalizesOrdinaryPascalCaseNamesAndPreservesExactAndContractNames(
+            [Values("ExecuteGovernanceRuleParams", "ThreatIntelligenceFilteringCriteria", "DataConnectorsCheckRequirements")] string parameterName,
+            [Values] bool async,
+            [Values] bool exact,
+            [Values] bool hasContract)
+        {
+            var (client, resourceModels) = InputResourceData.ClientWithResource();
+            var model = InputFactory.Model(parameterName);
+            var methodName = async ? "ExecuteAsync" : "Execute";
+            var contractSource = $$"""
+                namespace Samples.Models { public class {{parameterName}} { } }
+                namespace Samples
+                {
+                    public class ResponseTypeResource
+                    {
+                        public void {{methodName}}(Samples.Models.{{parameterName}} {{parameterName}}, System.Threading.CancellationToken cancellationToken = default) { }
+                    }
+                }
+                """;
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [.. resourceModels, model],
+                clients: () => [client],
+                lastContractCompilation: hasContract ? () => Helpers.BuildCompilation([("Contract.cs", contractSource)]) : null);
+            var resource = plugin.Object.OutputLibrary.TypeProviders.OfType<ResourceClientProvider>().Single();
+            var input = InputFactory.MethodParameter(parameterName, model, isRequired: true, location: InputRequestLocation.Body);
+            typeof(InputParameter).GetProperty(nameof(InputParameter.IsExactName))!.SetValue(input, exact);
+            var parameter = new ParameterProvider(input);
+            var convenience = new MethodProvider(
+                new MethodSignature(methodName, null, MethodSignatureModifiers.Public, null, null, [parameter, KnownParameters.CancellationTokenParameter]),
+                MethodBodyStatement.Empty,
+                resource);
+            var serviceMethod = InputFactory.BasicServiceMethod(
+                "execute",
+                InputFactory.Operation("execute", httpMethod: "POST", parameters: [InputFactory.BodyParameter(parameterName, model)]),
+                parameters: [input]);
+
+            var parameters = OperationMethodParameterHelper.GetOperationMethodParameters(
+                serviceMethod, convenience, new ParameterContextRegistry([]), resource, methodName: methodName);
+
+            var expected = exact || hasContract
+                ? parameterName
+                : char.ToLowerInvariant(parameterName[0]) + parameterName[1..];
+            Assert.That(parameters[0].Name, Is.EqualTo(expected));
+            Assert.That(((VariableExpression)parameters[0]).ToDisplayString(), Is.EqualTo(expected));
+            Assert.That(parameters[0].InputParameter, Is.SameAs(input));
+            Assert.That(parameters[0].WireInfo, Is.SameAs(parameter.WireInfo));
+            Assert.That(parameter.Name, Is.EqualTo(parameterName), "The shared convenience parameter must not be mutated.");
+        }
+
+        [Test]
+        public void MockableAndExtensionBodyParametersNormalizePascalCaseNames(
+            [Values("POST", "DELETE")] string httpMethod,
+            [Values] bool exact,
+            [Values] bool hasContract)
+        {
+            const string parameterName = "ExecuteGovernanceRuleParams";
+            const string camelCaseName = "executeGovernanceRuleParams";
+            var bodyModel = InputFactory.Model(
+                parameterName,
+                usage: InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [InputFactory.Property("override", InputPrimitiveType.Boolean)]);
+            var subscriptionIdParam = InputFactory.PathParameter("subscriptionId", InputPrimitiveType.String, isRequired: true);
+            var subscriptionIdMethodParam = InputFactory.MethodParameter("subscriptionId", InputPrimitiveType.String, isRequired: true, location: InputRequestLocation.Path);
+            var bodyParam = InputFactory.BodyParameter(parameterName, bodyModel, isRequired: true);
+            var bodyMethodParam = InputFactory.MethodParameter(parameterName, bodyModel, isRequired: true, location: InputRequestLocation.Body);
+            typeof(InputParameter).GetProperty(nameof(InputParameter.IsExactName))!.SetValue(bodyParam, exact);
+            typeof(InputParameter).GetProperty(nameof(InputParameter.IsExactName))!.SetValue(bodyMethodParam, exact);
+
+            var operation = InputFactory.Operation(
+                "Execute",
+                httpMethod: httpMethod,
+                path: "/subscriptions/{subscriptionId}/providers/Microsoft.Tests/execute",
+                parameters: [subscriptionIdParam, bodyParam],
+                responses: [InputFactory.OperationResponse(statusCodes: [200])]);
+            var serviceMethod = InputFactory.BasicServiceMethod(
+                "Execute",
+                operation,
+                parameters: [subscriptionIdMethodParam, bodyMethodParam],
+                crossLanguageDefinitionId: "Test.Execute");
+            var decorator = new InputDecoratorInfo(
+                "Azure.ClientGenerator.Core.@armProviderSchema",
+                new Dictionary<string, BinaryData>
+                {
+                    ["resources"] = BinaryData.FromObjectAsJson(Array.Empty<object>()),
+                    ["nonResourceMethods"] = BinaryData.FromObjectAsJson(new[]
+                    {
+                        new
+                        {
+                            methodId = serviceMethod.CrossLanguageDefinitionId,
+                            scope = new
+                            {
+                                kind = "Subscription",
+                                scopeIdPattern = "/subscriptions/{subscriptionId}",
+                                scopeResourceType = "Microsoft.Resources/subscriptions"
+                            }
+                        }
+                    })
+                });
+            var client = InputFactory.Client("TestClient", methods: [serviceMethod], decorators: [decorator]);
+            var contractSource = $$"""
+                namespace Samples.Models { public class {{parameterName}} { } }
+                namespace Samples.Mocking
+                {
+                    public partial class MockableSamplesSubscriptionResource
+                    {
+                        public virtual Azure.Response Execute(Samples.Models.{{parameterName}} {{parameterName}}, System.Threading.CancellationToken cancellationToken = default) => throw null;
+                        public virtual System.Threading.Tasks.Task<Azure.Response> ExecuteAsync(Samples.Models.{{parameterName}} {{parameterName}}, System.Threading.CancellationToken cancellationToken = default) => throw null;
+                    }
+                }
+                """;
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [bodyModel],
+                clients: () => [client],
+                lastContractCompilation: hasContract ? () => Helpers.BuildCompilation([("Contract.cs", contractSource)]) : null);
+
+            var expected = exact || hasContract ? parameterName : camelCaseName;
+            var mockable = plugin.Object.OutputLibrary.MockableResourceProviders.Single(p => p.Name == "MockableSamplesSubscriptionResource");
+            var renderedMockable = new TypeProviderWriter(mockable).Write().Content;
+            Assert.That(renderedMockable, Does.Contain($"Execute(global::Samples.Models.{parameterName} {expected},"));
+            Assert.That(renderedMockable, Does.Contain($"ExecuteAsync(global::Samples.Models.{parameterName} {expected},"));
+
+            var extension = plugin.Object.OutputLibrary.ExtensionProvider;
+            var renderedExtension = new TypeProviderWriter(extension).Write().Content;
+            Assert.That(renderedExtension, Does.Contain($"Execute(this global::Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, global::Samples.Models.{parameterName} {expected},"));
+            Assert.That(renderedExtension, Does.Contain($"ExecuteAsync(this global::Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, global::Samples.Models.{parameterName} {expected},"));
         }
 
         [Test]

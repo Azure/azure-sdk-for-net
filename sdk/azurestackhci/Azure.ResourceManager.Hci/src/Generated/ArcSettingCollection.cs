@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ArcSettingData, ArcSettingResource>(new ArcSettingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ArcSettingData, ArcSettingResource>(new ArcSettings.GetByClusterAsyncCollectionResultOfT(
                 _arcSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ArcSettingData, ArcSettingResource>(new ArcSettingDataCollectionResultOfT(
+            return new PageableWrapper<ArcSettingData, ArcSettingResource>(new ArcSettings.GetByClusterCollectionResultOfT(
                 _arcSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

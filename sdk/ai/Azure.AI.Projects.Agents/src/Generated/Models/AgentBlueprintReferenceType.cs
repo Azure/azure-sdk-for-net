@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
-    internal readonly partial struct AgentBlueprintReferenceType : IEquatable<AgentBlueprintReferenceType>
+    public readonly partial struct AgentBlueprintReferenceType : IEquatable<AgentBlueprintReferenceType>
     {
         private readonly string _value;
         private const string ManagedAgentIdentityBlueprintValue = "ManagedAgentIdentityBlueprint";
@@ -42,7 +42,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentBlueprintReferenceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentBlueprintReferenceType?(string value) => value == null ? null : new AgentBlueprintReferenceType(value);
+        public static implicit operator AgentBlueprintReferenceType?(string value) => value == null ? (AgentBlueprintReferenceType?)null : new AgentBlueprintReferenceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

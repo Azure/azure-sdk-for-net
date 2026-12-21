@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GitHubOwnerData, GitHubOwnerResource>(new GitHubOwnerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GitHubOwnerData, GitHubOwnerResource>(new GitHubOwners.GetAllAsyncCollectionResultOfT(
                 _gitHubOwnersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GitHubOwnerData, GitHubOwnerResource>(new GitHubOwnerDataCollectionResultOfT(
+            return new PageableWrapper<GitHubOwnerData, GitHubOwnerResource>(new GitHubOwners.GetAllCollectionResultOfT(
                 _gitHubOwnersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -1,5 +1,23 @@
 # Release History
 
+## 1.3.0-beta.2 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+
+### Other Changes
+
+## 1.3.0-beta.1 (2026-12-07)
+
+### Features Added
+
+- Upgraded API version to `2026-10-15-preview`.
+- Added model `MongoClusterServiceManagedFailoverMode` with `Enabled` and `Disabled` values.
+- Added property `ServiceManagedFailoverMode` to `MongoClusterProperties` and `MongoClusterUpdateProperties` to configure service-managed cross-region failover.
+
 ## 1.2.0 (2026-11-20)
 
 ### Features Added
@@ -7,9 +25,9 @@
 - Upgraded API version to `2026-09-01`.
 - Added member `Planned` to enum `MongoClusterPromoteOption`.
 
-### Other Changes
+### Breaking Changes
 
-- Updated documentation for `MongoClusterStorageProperties.Type`: the service defaults to `PremiumSSDv2` when the storage type is omitted during cluster creation; omitting it during an update leaves the storage type unchanged.
+- With API version `2026-09-01`, creating a cluster without `MongoClusterStorageProperties.Type` provisions `PremiumSSDv2` storage (API version `2026-06-01` used `PremiumSSD`). Set `Type` explicitly to keep the previous storage type. Omitting `Type` in an update still leaves the storage type unchanged.
 
 ## 1.2.0-beta.1 (2026-09-20)
 

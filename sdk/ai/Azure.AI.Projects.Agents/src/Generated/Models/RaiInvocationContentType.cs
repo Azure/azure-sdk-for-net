@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="RaiInvocationContentType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RaiInvocationContentType?(string value) => value == null ? null : new RaiInvocationContentType(value);
+        public static implicit operator RaiInvocationContentType?(string value) => value == null ? (RaiInvocationContentType?)null : new RaiInvocationContentType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

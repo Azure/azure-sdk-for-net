@@ -5,6 +5,7 @@
 ### Features Added
 
 ### Breaking Changes
+- `AccountSasBuilder.ToSasQueryParameters` now throws an `ArgumentException` when the account name or `EncryptionScope` contains a newline (`\n`) character. Newlines are the string-to-sign field separator, so such values could previously produce a malformed SAS.
 
 ### Bugs Fixed
 
@@ -14,6 +15,13 @@
 
 ### Bugs Fixed
 
+- Fixed an issue where conditional `409 *AlreadyExists` responses on structured-message requests were incorrectly classified as non-errors, which could cause `InvalidDataException` to be thrown instead of the expected `RequestFailedException`.
+
+## 12.29.1 (2026-11-19)
+
+### Bugs Fixed
+
+- Fixed SAS timestamp handling for non-UTC `DateTimeOffset` values (e.g. `AccountSasBuilder`). Times are now converted to UTC before formatting/signing to prevent unintended validity windows in st/se and related delegation key time fields.
 - Fixed an issue where conditional `409 *AlreadyExists` responses on structured-message requests were incorrectly classified as non-errors, which could cause `InvalidDataException` to be thrown instead of the expected `RequestFailedException`.
 
 ## 12.30.0-beta.1 (2026-11-05)

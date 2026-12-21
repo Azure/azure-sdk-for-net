@@ -21,7 +21,13 @@ internal static class AzMonNewListExtensions
             var port = tagObjects[SemanticSlot.ServerPort]?.ToString();
             port = port != null ? $":{port}" : string.Empty;
             var path = tagObjects[SemanticSlot.UrlPath]?.ToString() ?? string.Empty;
+
             var queryString = tagObjects[SemanticSlot.UrlQuery]?.ToString() ?? string.Empty;
+            // semantic convention says url.query attribute does not include ?, so we need to add it to construct a full URL.
+            if (queryString.Length > 0 && queryString[0] != '?')
+            {
+                queryString = "?" + queryString;
+            }
 
             var length = scheme.Length + Uri.SchemeDelimiter.Length + host.Length + port.Length + path.Length + queryString.Length;
 

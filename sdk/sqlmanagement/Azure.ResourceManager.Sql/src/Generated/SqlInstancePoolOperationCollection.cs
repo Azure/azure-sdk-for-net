@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlInstancePoolOperationData, SqlInstancePoolOperationResource>(new SqlInstancePoolOperationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlInstancePoolOperationData, SqlInstancePoolOperationResource>(new InstancePoolOperations.GetByInstancePoolAsyncCollectionResultOfT(
                 _instancePoolOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlInstancePoolOperationData, SqlInstancePoolOperationResource>(new SqlInstancePoolOperationDataCollectionResultOfT(
+            return new PageableWrapper<SqlInstancePoolOperationData, SqlInstancePoolOperationResource>(new InstancePoolOperations.GetByInstancePoolCollectionResultOfT(
                 _instancePoolOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

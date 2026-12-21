@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DedicatedHostGroupData, DedicatedHostGroupResource>(new DedicatedHostGroupDataAsyncCollectionResultOfT(_dedicatedHostGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DedicatedHostGroupCollection.GetAll"), data => new DedicatedHostGroupResource(Client, data));
+            return new AsyncPageableWrapper<DedicatedHostGroupData, DedicatedHostGroupResource>(new DedicatedHostGroups.GetByResourceGroupAsyncCollectionResultOfT(_dedicatedHostGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DedicatedHostGroupCollection.GetAll"), data => new DedicatedHostGroupResource(Client, data));
         }
 
         /// <summary>
@@ -318,7 +318,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DedicatedHostGroupData, DedicatedHostGroupResource>(new DedicatedHostGroupDataCollectionResultOfT(_dedicatedHostGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DedicatedHostGroupCollection.GetAll"), data => new DedicatedHostGroupResource(Client, data));
+            return new PageableWrapper<DedicatedHostGroupData, DedicatedHostGroupResource>(new DedicatedHostGroups.GetByResourceGroupCollectionResultOfT(_dedicatedHostGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DedicatedHostGroupCollection.GetAll"), data => new DedicatedHostGroupResource(Client, data));
         }
 
         /// <summary>

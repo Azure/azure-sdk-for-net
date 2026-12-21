@@ -13,6 +13,7 @@ using System.Text.Json;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions.Models;
+using Azure.ResourceManager.Compute.Models;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources.Models;
 
@@ -127,26 +128,10 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 writer.WritePropertyName("placement"u8);
                 writer.WriteObjectValue(Placement, options);
             }
-            if (Optional.IsCollectionDefined(Tags))
-            {
-                writer.WritePropertyName("tags"u8);
-                writer.WriteStartObject();
-                foreach (var item in Tags)
-                {
-                    writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
-                    writer.WriteStringValue(item.Value);
-                }
-                writer.WriteEndObject();
-            }
             if (Optional.IsDefined(Identity))
             {
                 writer.WritePropertyName("identity"u8);
-                ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options);
+                WriteIdentity(writer, options);
             }
             if (Optional.IsDefined(Plan))
             {
@@ -203,8 +188,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             AzureLocation location = default;
             IList<string> zones = default;
             ExtendedLocation extendedLocation = default;
-            BulkActionsVirtualMachinePlacement placement = default;
-            IDictionary<string, string> tags = default;
+            VirtualMachinePlacement placement = default;
             ManagedServiceIdentity identity = default;
             ArmPlan plan = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -287,28 +271,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
                     {
                         continue;
                     }
-                    placement = BulkActionsVirtualMachinePlacement.DeserializeBulkActionsVirtualMachinePlacement(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("tags"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    Dictionary<string, string> dictionary = new Dictionary<string, string>();
-                    foreach (var prop0 in prop.Value.EnumerateObject())
-                    {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
-                        {
-                            dictionary.Add(prop0.Name, null);
-                        }
-                        else
-                        {
-                            dictionary.Add(prop0.Name, prop0.Value.GetString());
-                        }
-                    }
-                    tags = dictionary;
+                    placement = ModelReaderWriter.Read<VirtualMachinePlacement>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))
@@ -344,7 +307,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 zones ?? new ChangeTrackingList<string>(),
                 extendedLocation,
                 placement,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
                 identity,
                 plan,
                 additionalBinaryDataProperties);
