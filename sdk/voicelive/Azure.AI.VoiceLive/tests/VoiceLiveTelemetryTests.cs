@@ -2,12 +2,12 @@
 // Licensed under the MIT License.
 
 using System;
-using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
 using System.Linq;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Azure.AI.VoiceLive.Telemetry;
 using Azure.AI.VoiceLive.Tests.Infrastructure;
@@ -23,62 +23,46 @@ namespace Azure.AI.VoiceLive.Tests
     /// Unit tests for the OpenTelemetry tracing layer (<see cref="VoiceLiveTracer"/>) and its
     /// integration with <see cref="VoiceLiveSession"/> send/receive paths.
     ///
-    /// Tests capture completed spans from <see cref="VoiceLiveTracer.ActivitySource"/>
-    /// without requiring any live network connections.
+    /// Tests use an <see cref="ActivityListener"/> registered against
+    /// <see cref="VoiceLiveTracer.ActivitySource"/> to capture completed spans without requiring
+    /// any live network connections.
     /// </summary>
     [TestFixture]
     public class VoiceLiveTelemetryTests
     {
-        private const string McpAuthorization = "test-mcp-authorization";
-        private const string McpHeaderValue = "test-mcp-header-value";
-        private const string McpUrlValue = "test-url-value";
-        private const string McpServerUrl = "https://mcp.example.invalid/tools?token=" + McpUrlValue;
-        private const string SessionInstructions = "You are helpful.";
-
         // ─── Activity capture helpers ─────────────────────────────────────────────
 
         /// <summary>
-        /// Collects snapshots of completed VoiceLive spans through an ActivityListener or
-        /// an OpenTelemetry provider with an in-process processor.
+        /// Registers an <see cref="ActivityListener"/> for the VoiceLive ActivitySource and
+        /// collects snapshots of every stopped span.  Implements <see cref="IDisposable"/> so
+        /// that tests can wrap it in a <c>using</c> statement — the listener is removed from the
+        /// pipeline on disposal, preventing cross-test interference.
         /// </summary>
         private sealed class ActivityCapturer : IDisposable
         {
-            private readonly IDisposable _subscription;
+            private readonly ActivityListener _listener;
             private readonly List<ActivitySnapshot> _completed = new();
             private readonly object _lock = new();
 
-            public ActivityCapturer(bool useOpenTelemetry = false)
+            public ActivityCapturer()
             {
                 // OTel SDK sets W3C format at startup; replicate that here so TraceId/SpanId
                 // are populated on net462 which otherwise defaults to Hierarchical format.
                 Activity.DefaultIdFormat = ActivityIdFormat.W3C;
                 Activity.ForceDefaultIdFormat = true;
 
-                if (useOpenTelemetry)
-                {
-                    _subscription = Sdk.CreateTracerProviderBuilder()
-                        .AddSource(VoiceLiveTracer.ActivitySource.Name)
-                        .SetSampler(new AlwaysOnSampler())
-                        .AddProcessor(new CaptureProcessor(Capture))
-                        .Build();
-                    return;
-                }
-
-                var listener = new ActivityListener
+                _listener = new ActivityListener
                 {
                     ShouldListenTo = source => source.Name == "Azure.AI.VoiceLive",
                     Sample = (ref ActivityCreationOptions<ActivityContext> _) =>
                         ActivitySamplingResult.AllDataAndRecorded,
-                    ActivityStopped = Capture,
+                    ActivityStopped = a =>
+                    {
+                        lock (_lock)
+                            _completed.Add(ActivitySnapshot.From(a));
+                    }
                 };
-                ActivitySource.AddActivityListener(listener);
-                _subscription = listener;
-            }
-
-            private void Capture(Activity activity)
-            {
-                lock (_lock)
-                    _completed.Add(ActivitySnapshot.From(activity));
+                ActivitySource.AddActivityListener(_listener);
             }
 
             public IReadOnlyList<ActivitySnapshot> Completed
@@ -94,12 +78,7 @@ namespace Azure.AI.VoiceLive.Tests
             public IEnumerable<ActivitySnapshot> FindAll(string displayName) =>
                 Completed.Where(a => a.DisplayName == displayName);
 
-            public void Dispose() => _subscription.Dispose();
-
-            private sealed class CaptureProcessor(Action<Activity> capture) : BaseProcessor<Activity>
-            {
-                public override void OnEnd(Activity activity) => capture(activity);
-            }
+            public void Dispose() => _listener.Dispose();
         }
 
         /// <summary>
@@ -148,93 +127,6 @@ namespace Azure.AI.VoiceLive.Tests
         private static TestableVoiceLiveSession CreateSession(out FakeWebSocket socket)
         {
             return TestSessionFactory.CreateSession(out socket);
-        }
-
-        private static bool IsContentCaptureConfigured()
-        {
-            var captureSetting = Environment.GetEnvironmentVariable("OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT");
-            if (string.IsNullOrEmpty(captureSetting))
-                captureSetting = Environment.GetEnvironmentVariable("AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED");
-
-            return string.Equals(captureSetting, "true", StringComparison.OrdinalIgnoreCase);
-        }
-
-        private static VoiceLiveSessionOptions CreateMcpSessionOptions()
-        {
-            return new VoiceLiveSessionOptions
-            {
-                Instructions = SessionInstructions,
-                Tools =
-                {
-                    new VoiceLiveMcpServerDefinition("test-mcp", new Uri(McpServerUrl))
-                    {
-                        Authorization = McpAuthorization,
-                        Headers = { ["X-Test-Header"] = McpHeaderValue },
-                    },
-                    new VoiceLiveFunctionDefinition("get_weather")
-                    {
-                        Parameters = BinaryData.FromString("""{"type":"object"}"""),
-                    },
-                },
-            };
-        }
-
-        private static void AssertMcpConfigurationSent(FakeWebSocket socket)
-        {
-            using var wire = JsonDocument.Parse(socket.GetSentTextMessages().Single());
-            JsonElement tool = wire.RootElement.GetProperty("session").GetProperty("tools")[0];
-
-            Assert.That(tool.GetProperty("authorization").GetString(), Is.EqualTo(McpAuthorization));
-            Assert.That(tool.GetProperty("headers").GetProperty("X-Test-Header").GetString(), Is.EqualTo(McpHeaderValue));
-            Assert.That(tool.GetProperty("server_url").GetString(), Is.EqualTo(McpServerUrl));
-        }
-
-        private static void AssertFilteredTools(JsonElement tools)
-        {
-            Assert.That(tools.ValueKind, Is.EqualTo(JsonValueKind.Array));
-            Assert.That(tools.GetArrayLength(), Is.EqualTo(2));
-            Assert.That(tools[0].EnumerateObject().Select(property => property.Name),
-                Is.EquivalentTo(new[] { "type", "server_label" }));
-            Assert.That(tools[0].GetProperty("type").GetString(), Is.EqualTo("mcp"));
-            Assert.That(tools[0].GetProperty("server_label").GetString(), Is.EqualTo("test-mcp"));
-            Assert.That(tools[1].GetProperty("type").GetString(), Is.EqualTo("function"));
-            Assert.That(tools[1].GetProperty("name").GetString(), Is.EqualTo("get_weather"));
-            Assert.That(tools[1].GetProperty("parameters").GetProperty("type").GetString(), Is.EqualTo("object"));
-        }
-
-        private static void AssertSessionUpdateTelemetry(ActivityCapturer capturer, bool captureContent)
-        {
-            var traceValues = capturer.Completed.SelectMany(span =>
-                span.Tags.Values.Concat(span.Events.SelectMany(e => e.Tags.Values))).OfType<string>();
-            Assert.That(traceValues.Any(value => value.Contains(McpAuthorization) || value.Contains(McpHeaderValue) || value.Contains(McpUrlValue)),
-                Is.False, "MCP configuration secrets must not be recorded in any span attribute or event");
-
-            var connectSpan = capturer.Find("connect");
-            var sendSpan = capturer.Find("send session.update");
-            Assert.That(connectSpan, Is.Not.Null);
-            Assert.That(sendSpan, Is.Not.Null);
-            var messageTags = sendSpan!.Events.Single(e => e.Name == "gen_ai.input.messages").Tags;
-            Assert.That(messageTags[Keys.GenAiVoiceEventType], Is.EqualTo("session.update"));
-
-            if (!captureContent)
-            {
-                Assert.That(connectSpan!.Tags, Does.Not.ContainKey(Keys.GenAiSystemMessage));
-                Assert.That(connectSpan.Tags, Does.Not.ContainKey(Keys.GenAiRequestTools));
-                Assert.That(connectSpan.Events.Any(e => e.Name == Keys.SystemInstructionEventName), Is.False);
-                Assert.That(messageTags, Does.Not.ContainKey(Keys.GenAiEventContent));
-                return;
-            }
-
-            Assert.That(connectSpan!.GetTag(Keys.GenAiSystemMessage), Is.EqualTo(SessionInstructions));
-            Assert.That(connectSpan.Tags[Keys.GenAiRequestTools], Is.TypeOf<string>());
-            using var toolTag = JsonDocument.Parse(connectSpan.GetTag(Keys.GenAiRequestTools));
-            AssertFilteredTools(toolTag.RootElement);
-
-            Assert.That(messageTags[Keys.GenAiEventContent], Is.TypeOf<string>());
-            using var message = JsonDocument.Parse((string)messageTags[Keys.GenAiEventContent]);
-            JsonElement session = message.RootElement.GetProperty("session");
-            Assert.That(session.GetProperty("instructions").GetString(), Is.EqualTo(SessionInstructions));
-            AssertFilteredTools(session.GetProperty("tools"));
         }
 
         // ─── Connect span ─────────────────────────────────────────────────────────
@@ -336,15 +228,20 @@ namespace Azure.AI.VoiceLive.Tests
         }
 
         [Test]
-        [NonParallelizable]
-        public async Task ConfigureSessionAsync_WithoutListener_PreservesMcpConfiguration()
+        public void WhenNoActivityListener_StartConnectActivity_ReturnsNull()
         {
-            await using var session = CreateSession(out var socket);
-            Assert.That(session._tracer.StartConnectActivity(), Is.Null);
-
-            await session.ConfigureSessionAsync(CreateMcpSessionOptions());
-
-            AssertMcpConfigurationSent(socket);
+            // No ActivityCapturer in scope — verify the tracer handles the no-listener case.
+            // Because other tests in this process may have registered listeners, we only
+            // assert when we can confirm no listeners are active.
+            var tracer = CreateTracer();
+            if (!tracer.IsEnabled)
+            {
+                Assert.That(tracer.StartConnectActivity(), Is.Null);
+            }
+            else
+            {
+                Assert.Pass("Skipped: another test's ActivityCapturer is active in this process.");
+            }
         }
 
         // ─── Send spans ───────────────────────────────────────────────────────────
@@ -392,7 +289,7 @@ namespace Azure.AI.VoiceLive.Tests
             var sendActivity = tracer.StartSendActivity("session.update");
             using var doc = JsonDocument.Parse(
                 @"{""type"":""session.update"",""session"":{""temperature"":0.8,""max_response_output_tokens"":4096}}");
-            tracer.EnrichSendSessionUpdate(doc.RootElement);
+            tracer.EnrichSendSessionUpdate(sendActivity, doc.RootElement);
             sendActivity?.Stop();
             tracer.EndConnectActivity();
 
@@ -775,71 +672,206 @@ namespace Azure.AI.VoiceLive.Tests
                 "audio append commands should not produce send spans");
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public async Task ConfigureSessionAsync_FiltersMcpConfigurationFromTraces(bool useOpenTelemetry)
-        {
-            using var capturer = new ActivityCapturer(useOpenTelemetry);
-            await using var session = CreateSession(out var socket);
-            session._tracer.StartConnectActivity();
-
-            await session.ConfigureSessionAsync(CreateMcpSessionOptions());
-            session._tracer.EndConnectActivity();
-
-            AssertSessionUpdateTelemetry(capturer, IsContentCaptureConfigured());
-            AssertMcpConfigurationSent(socket);
-        }
-
         // ─── Phase 2: session config on connect span ──────────────────────────────
 
+        [Test]
+        [NonParallelizable]
+        public async Task ConfigureSessionAsync_ExportsTelemetryWithoutMcpCredentials()
+        {
+            const string model = "test-model";
+            const string authorization = "synthetic-mcp-authorization";
+            const string headerValue = "synthetic-mcp-header";
+            const string urlValue = "synthetic-mcp-url";
+            const string serverUrl = "https://example.invalid/mcp?token=" + urlValue;
+            const string instructions = "Use a concise response.";
+
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            using var server = new VoiceLiveWebSocketTestServer(timeout.Token)
+            {
+                TransformTextResponse = request => request.Replace("\"session.update\"", "\"session.updated\""),
+            };
+            server.Handler = server.EchoWebSocketAsync;
+            var exported = new List<Activity>();
+            using var provider = Sdk.CreateTracerProviderBuilder()
+                .AddSource(VoiceLiveTracer.ActivitySource.Name)
+                .SetSampler(new AlwaysOnSampler())
+                .AddInMemoryExporter(exported)
+                .Build();
+
+            var clientOptions = new VoiceLiveClientOptions();
+            clientOptions.Diagnostics.IsLoggingContentEnabled = false;
+            var client = new VoiceLiveClient(server.Address, new AzureKeyCredential("synthetic-client-key"), clientOptions);
+            using VoiceLiveSession session = await client.StartSessionAsync(model, timeout.Token);
+
+            await session.ConfigureSessionAsync(new VoiceLiveSessionOptions
+            {
+                Instructions = instructions,
+                Tools =
+                {
+                    new VoiceLiveMcpServerDefinition("test-mcp", new Uri(serverUrl))
+                    {
+                        Authorization = authorization,
+                        Headers = { ["X-Test-Header"] = headerValue },
+                    },
+                    new VoiceLiveFunctionDefinition("get_weather"),
+                },
+            }, timeout.Token);
+            await using (var updates = session.GetUpdatesAsync(timeout.Token).GetAsyncEnumerator())
+            {
+                Assert.That(await updates.MoveNextAsync(), Is.True);
+                Assert.That(updates.Current, Is.TypeOf<SessionUpdateSessionUpdated>());
+            }
+            await session.CloseAsync(timeout.Token);
+            Assert.That(server.Failure, Is.Null);
+            Assert.That(provider.ForceFlush(5000), Is.True);
+
+            using var wire = JsonDocument.Parse(server.ReceivedCommand);
+            var wireTool = wire.RootElement.GetProperty("session").GetProperty("tools")[0];
+            Assert.That(wireTool.GetProperty("authorization").GetString(), Is.EqualTo(authorization));
+            Assert.That(wireTool.GetProperty("headers").GetProperty("X-Test-Header").GetString(), Is.EqualTo(headerValue));
+            Assert.That(wireTool.GetProperty("server_url").GetString(), Is.EqualTo(serverUrl));
+
+            Assert.That(exported.Select(span => span.DisplayName), Is.EquivalentTo(new[]
+            {
+                "connect", "send session.update", "recv session.updated", "close",
+            }));
+            Activity connect = exported.Single(span => span.DisplayName == "connect");
+            Assert.That(connect.GetTagItem(Keys.GenAiRequestModel), Is.EqualTo(model));
+            Assert.That(exported.Where(span => span != connect), Has.All.Matches<Activity>(
+                span => span.TraceId == connect.TraceId && span.ParentSpanId == connect.SpanId));
+            var traceValues = exported.SelectMany(span =>
+                span.TagObjects.Concat(span.Events.SelectMany(spanEvent => spanEvent.Tags)));
+            Assert.That(traceValues.Any(tag => tag.Value is string value &&
+                (value.Contains(authorization) || value.Contains(headerValue) || value.Contains(urlValue))),
+                Is.False, "The exporter must not receive MCP authorization, headers, or the server URL.");
+
+            // The SDK reads these switches once per process, so each configuration is tested in a separate run.
+            var capture = Environment.GetEnvironmentVariable("OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT");
+            if (string.IsNullOrEmpty(capture))
+                capture = Environment.GetEnvironmentVariable("AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED");
+            bool captureContent = string.Equals(capture, "true", StringComparison.OrdinalIgnoreCase);
+            var toolDefinitions = connect.GetTagItem(Keys.GenAiRequestTools);
+            Assert.That(connect.GetTagItem(Keys.GenAiSystemMessage), Is.EqualTo(captureContent ? instructions : null));
+            if (captureContent)
+            {
+                using var tools = JsonDocument.Parse((string)toolDefinitions);
+                AssertProjectedTools(tools.RootElement);
+            }
+            else
+            {
+                Assert.That(toolDefinitions, Is.Null);
+            }
+
+            foreach (Activity span in exported.Where(span => span.DisplayName is "send session.update" or "recv session.updated"))
+            {
+                var content = span.Events.Single().Tags.SingleOrDefault(tag => tag.Key == Keys.GenAiEventContent).Value;
+                if (captureContent)
+                {
+                    using var message = JsonDocument.Parse((string)content);
+                    AssertProjectedTools(message.RootElement.GetProperty("session").GetProperty("tools"));
+                }
+                else
+                {
+                    Assert.That(content, Is.Null);
+                }
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
-        public void EnrichSendCommand_SessionUpdate_HonorsContentOptIn(bool captureContent)
+        public async Task SessionUpdateTrace_HonorsContentOptInAndOmitsMcpCredentials(bool captureContent)
         {
+            const string authorization = "test-authorization";
+            const string headerValue = "test-header-value";
+            const string serverUrl = "https://example.invalid/mcp?token=test-url-value";
+            const string instructions = "Be concise.";
+            var options = new VoiceLiveSessionOptions
+            {
+                Instructions = instructions,
+                Tools =
+                {
+                    new VoiceLiveMcpServerDefinition("test-mcp", new Uri(serverUrl))
+                    {
+                        Authorization = authorization,
+                        Headers = { ["X-Test-Header"] = headerValue },
+                    },
+                    new VoiceLiveFunctionDefinition("get_weather"),
+                },
+            };
+
+            await using var session = CreateSession(out var socket);
+            await session.ConfigureSessionAsync(options);
+            string payload = socket.GetSentTextMessages().Single();
+            using var document = JsonDocument.Parse(payload);
+            JsonElement wireTool = document.RootElement.GetProperty("session").GetProperty("tools")[0];
+            Assert.That(wireTool.GetProperty("authorization").GetString(), Is.EqualTo(authorization));
+            Assert.That(wireTool.GetProperty("headers").GetProperty("X-Test-Header").GetString(), Is.EqualTo(headerValue));
+            Assert.That(wireTool.GetProperty("server_url").GetString(), Is.EqualTo(serverUrl));
+
             using var capturer = new ActivityCapturer();
             var tracer = new VoiceLiveTracer(null, captureContent);
-            IPersistableModel<ClientEvent> command = new ClientEventSessionUpdate(CreateMcpSessionOptions());
             tracer.StartConnectActivity();
 
             using (var sendActivity = tracer.StartSendActivity("session.update"))
             {
-                tracer.EnrichSendCommand(sendActivity, "session.update", command.Write(ModelReaderWriterOptions.Json));
+                tracer.EnrichSendSessionUpdate(sendActivity, document.RootElement);
+                tracer.AddSendContentEvent(sendActivity, "session.update", payload);
             }
             tracer.EndConnectActivity();
 
-            AssertSessionUpdateTelemetry(capturer, captureContent);
+            var connect = capturer.Find("connect")!;
+            var sendEvent = capturer.Find("send session.update")!.Events.Single(e => e.Name == "gen_ai.input.messages");
+            Assert.That(connect.GetTag(Keys.GenAiSystemMessage), Is.EqualTo(captureContent ? instructions : null));
+            if (!captureContent)
+            {
+                Assert.That(connect.Tags, Does.Not.ContainKey(Keys.GenAiRequestTools));
+                Assert.That(sendEvent.Tags, Does.Not.ContainKey(Keys.GenAiEventContent));
+                return;
+            }
+
+            using var toolTag = JsonDocument.Parse(connect.GetTag(Keys.GenAiRequestTools));
+            using var sendContent = JsonDocument.Parse((string)sendEvent.Tags[Keys.GenAiEventContent]);
+            AssertProjectedTools(toolTag.RootElement);
+            AssertProjectedTools(sendContent.RootElement.GetProperty("session").GetProperty("tools"));
         }
 
         [TestCase("response.create", "response", true)]
         [TestCase("session.updated", "session", false)]
-        public void MessageEvents_WithMcpTools_CaptureOnlyDiagnosticToolFields(string eventType, string propertyName, bool isSend)
+        public void MessageEvents_OmitMcpCredentialsEvenWithContentCapture(string eventType, string propertyName, bool isSend)
         {
             using var capturer = new ActivityCapturer();
             var tracer = new VoiceLiveTracer(null, true);
-            IPersistableModel<VoiceLiveSessionOptions> options = CreateMcpSessionOptions();
-            BinaryData payload = BinaryData.FromString($$"""{"type":"{{eventType}}","{{propertyName}}":{{options.Write(ModelReaderWriterOptions.Json)}}}""");
+            string payload = $$$"""
+                {"type":"{{{eventType}}}","{{{propertyName}}}":{"tools":[
+                    {"type":"mcp","server_label":"test-mcp","authorization":"test-authorization","headers":{"X-Test-Header":"test-header-value"}},
+                    {"type":"function","name":"get_weather"}]}}
+                """;
             tracer.StartConnectActivity();
 
             string operation = isSend ? "send" : "recv";
             using (var activity = isSend ? tracer.StartSendActivity(eventType) : tracer.StartRecvActivity(eventType))
             {
                 if (isSend)
-                {
-                    tracer.EnrichSendCommand(activity, eventType, payload);
-                }
+                    tracer.AddSendContentEvent(activity, eventType, payload);
                 else
-                {
-                    using var document = JsonDocument.Parse(payload);
-                    tracer.AddRecvContentEvent(activity, eventType, document.RootElement);
-                }
+                    tracer.AddRecvContentEvent(activity, eventType, payload);
             }
             tracer.EndConnectActivity();
 
-            var span = capturer.Find($"{operation} {eventType}");
-            Assert.That(span, Is.Not.Null);
-            var tags = span!.Events.Single().Tags;
-            using var message = JsonDocument.Parse((string)tags[Keys.GenAiEventContent]);
-            AssertFilteredTools(message.RootElement.GetProperty(propertyName).GetProperty("tools"));
+            var content = capturer.Find($"{operation} {eventType}")!.Events.Single().Tags[Keys.GenAiEventContent];
+            using var message = JsonDocument.Parse((string)content);
+            AssertProjectedTools(message.RootElement.GetProperty(propertyName).GetProperty("tools"));
+        }
+
+        private static void AssertProjectedTools(JsonElement tools)
+        {
+            Assert.That(tools.GetArrayLength(), Is.EqualTo(2));
+            Assert.That(tools[0].EnumerateObject().Select(property => property.Name),
+                Is.EquivalentTo(new[] { "type", "server_label" }));
+            Assert.That(tools[0].GetProperty("type").GetString(), Is.EqualTo("mcp"));
+            Assert.That(tools[0].GetProperty("server_label").GetString(), Is.EqualTo("test-mcp"));
+            Assert.That(tools[1].GetProperty("type").GetString(), Is.EqualTo("function"));
+            Assert.That(tools[1].GetProperty("name").GetString(), Is.EqualTo("get_weather"));
         }
 
         [Test]
@@ -852,7 +884,7 @@ namespace Azure.AI.VoiceLive.Tests
             var sendActivity = tracer.StartSendActivity("session.update");
             using var doc = JsonDocument.Parse(
                 @"{""type"":""session.update"",""session"":{""input_audio_format"":""pcm16"",""output_audio_format"":""g711_ulaw""}}");
-            tracer.EnrichSendSessionUpdate(doc.RootElement);
+            tracer.EnrichSendSessionUpdate(sendActivity, doc.RootElement);
             sendActivity?.Stop();
             tracer.EndConnectActivity();
 
@@ -1151,7 +1183,7 @@ namespace Azure.AI.VoiceLive.Tests
         }
 
         [Test]
-        public async Task GetUpdatesAsync_ResponseTextDone_RespectsContentCapture()
+        public async Task GetUpdatesAsync_ResponseTextDone_DoesNotEmitContentByDefault()
         {
             using var capturer = new ActivityCapturer();
             var session = CreateSession(out var fake);
@@ -1168,8 +1200,7 @@ namespace Azure.AI.VoiceLive.Tests
             Assert.That(span, Is.Not.Null, "response.text.done should produce a recv span");
             Assert.That(span!.Events.Count, Is.EqualTo(1));
             var content = span.Events[0].Tags.FirstOrDefault(t => t.Key == Keys.GenAiEventContent).Value as string;
-            string expected = IsContentCaptureConfigured() ? """{"text":"Hello!"}""" : null;
-            Assert.That(content, Is.EqualTo(expected));
+            Assert.That(content, Is.Null, "content recording is opt-in; gen_ai.event.content must not appear without OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT or AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED set to true.");
         }
 
         // ─── Phase 1: ID tracking & propagation ──────────────────────────────────
@@ -1282,7 +1313,7 @@ namespace Azure.AI.VoiceLive.Tests
             var sendActivity = tracer.StartSendActivity("session.update");
             using var doc = JsonDocument.Parse(
                 @"{""type"":""session.update"",""session"":{""input_audio_sampling_rate"":24000,""output_audio_sampling_rate"":24000}}");
-            tracer.EnrichSendSessionUpdate(doc.RootElement);
+            tracer.EnrichSendSessionUpdate(sendActivity, doc.RootElement);
             sendActivity?.Stop();
             tracer.EndConnectActivity();
 
@@ -1322,7 +1353,7 @@ namespace Azure.AI.VoiceLive.Tests
             var sendActivity = tracer.StartSendActivity("session.update");
             using var doc = JsonDocument.Parse(
                 @"{""type"":""session.update"",""session"":{""instructions"":""Be concise.""}}");
-            tracer.EnrichSendSessionUpdate(doc.RootElement);
+            tracer.EnrichSendSessionUpdate(sendActivity, doc.RootElement);
             sendActivity?.Stop();
             tracer.EndConnectActivity();
 

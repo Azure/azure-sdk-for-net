@@ -11,7 +11,7 @@
 
 ### Bugs Fixed
 
-- OpenTelemetry traces now honor the GenAI content capture setting for session instructions and only include diagnostic fields from tool definitions when content capture is enabled.
+- OpenTelemetry traces honor the GenAI content capture setting for session instructions and tool definitions. When capture is enabled, MCP tool definitions include only the tool type and server label. Session requests are unchanged.
 
 ### Other Changes
 

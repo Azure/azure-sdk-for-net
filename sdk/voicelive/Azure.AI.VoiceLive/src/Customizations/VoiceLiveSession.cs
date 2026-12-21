@@ -205,20 +205,28 @@ namespace Azure.AI.VoiceLive
                 _tracer?.OnSendResponseCancel();
 
             Activity sendActivity = _tracer?.StartSendActivity(eventType);
+            if (sendActivity?.IsAllDataRequested == true)
+                sendActivity.SetTag(VoiceLiveTelemetryAttributeKeys.GenAiVoiceMessageSize, (long)data.ToMemory().Length);
             try
             {
-                if (sendActivity?.IsAllDataRequested == true)
+                if (sendActivity != null)
                 {
-                    sendActivity.SetTag(VoiceLiveTelemetryAttributeKeys.GenAiVoiceMessageSize, (long)data.ToMemory().Length);
-                    try
+                    if (command.Type == ClientEventType.SessionUpdate
+                        || command.Type == ClientEventType.ResponseCancel
+                        || command.Type == ClientEventType.ConversationItemCreate)
                     {
-                        _tracer.EnrichSendCommand(sendActivity, eventType, data);
+                        try
+                        {
+                            using JsonDocument doc = JsonDocument.Parse(data);
+                            if (command.Type == ClientEventType.SessionUpdate)
+                                _tracer.EnrichSendSessionUpdate(sendActivity, doc.RootElement);
+                            else
+                                _tracer.ExtractSendIds(sendActivity, doc.RootElement, eventType);
+                        }
+                        catch { /* Never let telemetry parsing break the send path */ }
                     }
-                    catch (JsonException)
-                    {
-                        // Never fall back to raw content when it cannot be filtered.
-                        sendActivity.AddEvent(new ActivityEvent("azure.voicelive.telemetry.payload_omitted"));
-                    }
+
+                    _tracer.AddSendContentEvent(sendActivity, eventType, data.ToString());
                 }
 
                 await SendCommandAsync(data, cancellationToken).ConfigureAwait(false);

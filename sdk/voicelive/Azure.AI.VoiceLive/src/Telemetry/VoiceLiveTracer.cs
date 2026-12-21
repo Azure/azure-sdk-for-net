@@ -4,6 +4,9 @@
 using System;
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
+using System.IO;
+using System.Linq;
+using System.Text;
 using System.Text.Json;
 using System.Threading;
 using Keys = Azure.AI.VoiceLive.Telemetry.VoiceLiveTelemetryAttributeKeys;
@@ -336,22 +339,19 @@ namespace Azure.AI.VoiceLive.Telemetry
         /// Temperature, max_output_tokens, instructions, tools, and audio formats are session-level
         /// attributes that belong on the connect span, not the transient send span.
         /// </summary>
-        public void EnrichSendSessionUpdate(JsonElement root)
+        public void EnrichSendSessionUpdate(Activity sendActivity, JsonElement root)
         {
             Activity connectActivity = _connectActivity;
 
-            if (root.TryGetProperty("session", out var session) && session.ValueKind == JsonValueKind.Object)
+            if (root.TryGetProperty("session", out var session))
             {
                 if (connectActivity?.IsAllDataRequested == true)
                 {
                     if (session.TryGetProperty("temperature", out var temp) && temp.ValueKind == JsonValueKind.Number)
                         connectActivity.SetTag(Keys.GenAiRequestTemperature, temp.GetDouble());
 
-                    if (session.TryGetProperty("max_response_output_tokens", out var maxTokens) &&
-                        maxTokens.ValueKind == JsonValueKind.Number && maxTokens.TryGetInt32(out int maxTokenCount))
-                    {
-                        connectActivity.SetTag(Keys.GenAiRequestMaxOutputTokens, maxTokenCount);
-                    }
+                    if (session.TryGetProperty("max_response_output_tokens", out var maxTokens) && maxTokens.ValueKind == JsonValueKind.Number)
+                        connectActivity.SetTag(Keys.GenAiRequestMaxOutputTokens, maxTokens.GetInt32());
 
                     if (_enableContentRecording)
                     {
@@ -363,7 +363,7 @@ namespace Azure.AI.VoiceLive.Telemetry
                         }
 
                         if (session.TryGetProperty("tools", out var tools) && tools.ValueKind == JsonValueKind.Array)
-                            connectActivity.SetTag(Keys.GenAiRequestTools, VoiceLiveTraceContent.GetToolDefinitions(tools));
+                            connectActivity.SetTag(Keys.GenAiRequestTools, WriteTraceJson(writer => WriteTraceTools(writer, tools)));
                     }
 
                     if (session.TryGetProperty("input_audio_format", out var inputFmt) && inputFmt.ValueKind == JsonValueKind.String)
@@ -413,10 +413,11 @@ namespace Azure.AI.VoiceLive.Telemetry
         }
 
         /// <summary>
-        /// Enriches the send activity and adds a gen_ai.input.messages event. Message content
-        /// is filtered and included only when content recording is enabled.
+        /// Adds a gen_ai.input.messages event to the send activity. Always emits gen_ai.system and
+        /// gen_ai.voice.event_type; conditionally adds gen_ai.event.content when content recording is on.
+        /// Only call for non-audio commands (audio content would be excessively large).
         /// </summary>
-        public void EnrichSendCommand(Activity activity, string eventType, BinaryData payload)
+        public void AddSendContentEvent(Activity activity, string eventType, string jsonContent)
         {
             if (activity?.IsAllDataRequested != true)
                 return;
@@ -427,19 +428,7 @@ namespace Azure.AI.VoiceLive.Telemetry
                 { Keys.GenAiVoiceEventType, eventType }
             };
 
-            if (_enableContentRecording || eventType is "session.update" or "response.cancel" or "conversation.item.create")
-            {
-                using JsonDocument document = JsonDocument.Parse(payload);
-                JsonElement root = document.RootElement;
-                if (eventType == "session.update")
-                    EnrichSendSessionUpdate(root);
-                else if (eventType is "response.cancel" or "conversation.item.create")
-                    ExtractSendIds(activity, root, eventType);
-
-                if (_enableContentRecording)
-                    tags.Add(Keys.GenAiEventContent, VoiceLiveTraceContent.GetMessageContent(root));
-            }
-
+            AddFilteredContent(activity, tags, jsonContent);
             activity.AddEvent(new ActivityEvent("gen_ai.input.messages", tags: tags));
         }
 
@@ -447,7 +436,7 @@ namespace Azure.AI.VoiceLive.Telemetry
         /// Adds a gen_ai.output.messages event to the recv activity, with filtered message content
         /// only when content recording is enabled.
         /// </summary>
-        public void AddRecvContentEvent(Activity activity, string eventType, JsonElement root)
+        public void AddRecvContentEvent(Activity activity, string eventType, string jsonContent, string forceContent = null)
         {
             if (activity?.IsAllDataRequested != true)
                 return;
@@ -457,12 +446,108 @@ namespace Azure.AI.VoiceLive.Telemetry
                 { Keys.GenAiSystem, Keys.GenAiSystemValue },
                 { Keys.GenAiVoiceEventType, eventType }
             };
-            if (_enableContentRecording)
-            {
-                string content = ExtractDoneEventContent(eventType, root) ?? VoiceLiveTraceContent.GetMessageContent(root);
-                tags.Add(Keys.GenAiEventContent, content);
-            }
+            AddFilteredContent(activity, tags, forceContent ?? jsonContent);
             activity.AddEvent(new ActivityEvent("gen_ai.output.messages", tags: tags));
+        }
+
+        private void AddFilteredContent(Activity activity, ActivityTagsCollection tags, string jsonContent)
+        {
+            if (!_enableContentRecording || string.IsNullOrEmpty(jsonContent))
+                return;
+
+            try
+            {
+                using JsonDocument document = JsonDocument.Parse(jsonContent);
+                JsonElement root = document.RootElement;
+                if (root.ValueKind == JsonValueKind.Object)
+                {
+                    tags.Add(Keys.GenAiEventContent, root.EnumerateObject().Any(HasTools)
+                        ? WriteTraceJson(writer => WriteTraceMessage(writer, root))
+                        : jsonContent);
+                    return;
+                }
+            }
+            catch (JsonException)
+            {
+                // An unparseable payload must never be used as a fallback.
+            }
+            activity.AddEvent(new ActivityEvent("azure.voicelive.telemetry.payload_omitted"));
+        }
+
+        private static bool HasTools(JsonProperty property) =>
+            (property.NameEquals("session"u8) || property.NameEquals("response"u8)) &&
+            property.Value.ValueKind == JsonValueKind.Object && property.Value.TryGetProperty("tools"u8, out _);
+
+        private static void WriteTraceMessage(Utf8JsonWriter writer, JsonElement root)
+        {
+            writer.WriteStartObject();
+            foreach (JsonProperty property in root.EnumerateObject())
+            {
+                if (!HasTools(property))
+                {
+                    property.WriteTo(writer);
+                    continue;
+                }
+
+                writer.WriteStartObject(property.Name);
+                foreach (JsonProperty field in property.Value.EnumerateObject())
+                {
+                    if (!field.NameEquals("tools"u8))
+                    {
+                        field.WriteTo(writer);
+                    }
+                    else if (field.Value.ValueKind == JsonValueKind.Array)
+                    {
+                        writer.WritePropertyName("tools"u8);
+                        WriteTraceTools(writer, field.Value);
+                    }
+                }
+                writer.WriteEndObject();
+            }
+            writer.WriteEndObject();
+        }
+
+        private static void WriteTraceTools(Utf8JsonWriter writer, JsonElement tools)
+        {
+            writer.WriteStartArray();
+            foreach (JsonElement tool in tools.EnumerateArray())
+            {
+                if (tool.ValueKind != JsonValueKind.Object ||
+                    !tool.TryGetProperty("type"u8, out JsonElement type) || type.ValueKind != JsonValueKind.String)
+                {
+                    continue;
+                }
+
+                string toolType = type.GetString();
+                writer.WriteStartObject();
+                writer.WriteString("type"u8, toolType);
+                if (string.Equals(toolType, "mcp", StringComparison.OrdinalIgnoreCase))
+                {
+                    // Do not copy arbitrary MCP fields: even the server URL can carry secrets.
+                    if (tool.TryGetProperty("server_label"u8, out JsonElement label) && label.ValueKind == JsonValueKind.String)
+                        writer.WriteString("server_label"u8, label.GetString());
+                }
+                else if (type.ValueEquals("function"u8))
+                {
+                    foreach (JsonProperty property in tool.EnumerateObject())
+                    {
+                        if (property.Name is "name" or "description" or "parameters")
+                            property.WriteTo(writer);
+                    }
+                }
+                writer.WriteEndObject();
+            }
+            writer.WriteEndArray();
+        }
+
+        private static string WriteTraceJson(Action<Utf8JsonWriter> write)
+        {
+            using var buffer = new MemoryStream();
+            using (var writer = new Utf8JsonWriter(buffer))
+            {
+                write(writer);
+            }
+            return Encoding.UTF8.GetString(buffer.GetBuffer(), 0, (int)buffer.Length);
         }
 
         /// <summary>
