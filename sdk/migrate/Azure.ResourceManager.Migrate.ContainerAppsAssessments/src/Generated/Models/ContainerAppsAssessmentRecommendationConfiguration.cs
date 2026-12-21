@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 {
     /// <summary> Configuration details. </summary>
-    public partial class ContainerAppsAssessmentConfiguration
+    public partial class ContainerAppsAssessmentRecommendationConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentConfiguration"/>. </summary>
-        internal ContainerAppsAssessmentConfiguration()
+        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentRecommendationConfiguration"/>. </summary>
+        internal ContainerAppsAssessmentRecommendationConfiguration()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentConfiguration"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentRecommendationConfiguration"/>. </summary>
         /// <param name="azureTarget"> The azure target. </param>
         /// <param name="sizingCriterion"> The azure target. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentConfiguration(AzureTarget? azureTarget, AssessmentSizingCriterion? sizingCriterion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentRecommendationConfiguration(AzureTarget? azureTarget, AssessmentSizingCriterion? sizingCriterion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AzureTarget = azureTarget;
             SizingCriterion = sizingCriterion;

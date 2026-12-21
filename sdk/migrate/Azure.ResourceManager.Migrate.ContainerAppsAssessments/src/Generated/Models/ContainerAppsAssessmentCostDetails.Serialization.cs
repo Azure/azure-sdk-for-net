@@ -79,11 +79,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 writer.WritePropertyName("savingOptions"u8);
                 writer.WriteStringValue(SavingsOption.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(CostDetail))
+            if (options.Format != "W" && Optional.IsCollectionDefined(CostAmounts))
             {
                 writer.WritePropertyName("costDetail"u8);
                 writer.WriteStartArray();
-                foreach (ContainerAppsAssessmentCostAmount item in CostDetail)
+                foreach (ContainerAppsAssessmentCostAmount item in CostAmounts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 return null;
             }
             ContainerAppsAssessmentSavingsOption? savingsOption = default;
-            IReadOnlyList<ContainerAppsAssessmentCostAmount> costDetail = default;
+            IReadOnlyList<ContainerAppsAssessmentCostAmount> costAmounts = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         array.Add(ContainerAppsAssessmentCostAmount.DeserializeContainerAppsAssessmentCostAmount(item, options));
                     }
-                    costDetail = array;
+                    costAmounts = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ContainerAppsAssessmentCostDetails(savingsOption, costDetail ?? new ChangeTrackingList<ContainerAppsAssessmentCostAmount>(), additionalBinaryDataProperties);
+            return new ContainerAppsAssessmentCostDetails(savingsOption, costAmounts ?? new ChangeTrackingList<ContainerAppsAssessmentCostAmount>(), additionalBinaryDataProperties);
         }
     }
 }

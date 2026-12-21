@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            ContainerAppsAssessmentConfiguration configuration = default;
+            ContainerAppsAssessmentRecommendationConfiguration configuration = default;
             RecommendedFor recommendedFor = default;
             MigrationPlatform? migrationPlatform = default;
             float? confidenceScore = default;
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    configuration = ContainerAppsAssessmentConfiguration.DeserializeContainerAppsAssessmentConfiguration(prop.Value, options);
+                    configuration = ContainerAppsAssessmentRecommendationConfiguration.DeserializeContainerAppsAssessmentRecommendationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("recommendedFor"u8))

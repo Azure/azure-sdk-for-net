@@ -1,5 +1,5 @@
 directory: specification/migrate/resource-manager/Microsoft.Migrate/ContainerAppsAssessments
-commit: 709147613a3bc24ff2a3f4ab99f780c5116e2801
+commit: 43e3f6da7fbc008a7ab0386613b5a01b6b826552
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 - specification/migrate/resource-manager/Microsoft.Migrate/ContainerAppsAssessments

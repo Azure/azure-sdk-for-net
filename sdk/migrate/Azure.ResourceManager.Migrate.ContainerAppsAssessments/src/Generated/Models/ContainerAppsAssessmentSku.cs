@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="sources"> The source name. </param>
         /// <param name="details"> The sku details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentSku(ContainerAppsAssessmentSkuKind? kind, Uri resourceUri, string displayName, string id, ContainerAppsAssessmentSkuType? @type, IReadOnlyList<ContainerAppsAssessmentSourceRecommendation> sources, ContainerAppsAssessmentSkuDetails details, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentSku(ContainerAppsAssessmentSkuKind? kind, string resourceUri, string displayName, string id, ContainerAppsAssessmentSkuType? @type, IReadOnlyList<ContainerAppsAssessmentSourceRecommendation> sources, ContainerAppsAssessmentSkuDetails details, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Kind = kind;
             ResourceUri = resourceUri;
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public ContainerAppsAssessmentSkuKind? Kind { get; }
 
         /// <summary> The resource uri. </summary>
-        public Uri ResourceUri { get; }
+        public string ResourceUri { get; }
 
         /// <summary> The sku name. </summary>
         public string DisplayName { get; }

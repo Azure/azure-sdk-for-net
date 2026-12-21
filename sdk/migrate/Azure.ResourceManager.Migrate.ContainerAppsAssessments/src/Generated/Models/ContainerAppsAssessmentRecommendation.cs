@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="migrationIssues"> The migration issues list. </param>
         /// <param name="skus"> The Skus list. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentRecommendation(ContainerAppsAssessmentConfiguration configuration, RecommendedFor recommendedFor, MigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCost, IReadOnlyList<ContainerAppsAssessmentSavingsDetails> totalSavings, IReadOnlyList<MigrationIssues> migrationIssues, IReadOnlyList<ContainerAppsAssessmentSku> skus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentRecommendation(ContainerAppsAssessmentRecommendationConfiguration configuration, RecommendedFor recommendedFor, MigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCost, IReadOnlyList<ContainerAppsAssessmentSavingsDetails> totalSavings, IReadOnlyList<MigrationIssues> migrationIssues, IReadOnlyList<ContainerAppsAssessmentSku> skus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Configuration = configuration;
             RecommendedFor = recommendedFor;
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> The configuration data. </summary>
-        public ContainerAppsAssessmentConfiguration Configuration { get; }
+        public ContainerAppsAssessmentRecommendationConfiguration Configuration { get; }
 
         /// <summary> The recommended details. </summary>
         internal RecommendedFor RecommendedFor { get; }

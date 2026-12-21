@@ -20,17 +20,17 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentSavingsDetails"/>. </summary>
         internal ContainerAppsAssessmentSavingsDetails()
         {
-            SavingsDetail = new ChangeTrackingList<ContainerAppsAssessmentSavingsAmount>();
+            SavingsAmounts = new ChangeTrackingList<ContainerAppsAssessmentSavingsAmount>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentSavingsDetails"/>. </summary>
         /// <param name="savingsOption"> The savings options. </param>
-        /// <param name="savingsDetail"> The sku cost details per azure offer type. </param>
+        /// <param name="savingsAmounts"> The sku cost details per azure offer type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentSavingsDetails(ContainerAppsAssessmentSavingsOption? savingsOption, IReadOnlyList<ContainerAppsAssessmentSavingsAmount> savingsDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentSavingsDetails(ContainerAppsAssessmentSavingsOption? savingsOption, IReadOnlyList<ContainerAppsAssessmentSavingsAmount> savingsAmounts, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SavingsOption = savingsOption;
-            SavingsDetail = savingsDetail;
+            SavingsAmounts = savingsAmounts;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public ContainerAppsAssessmentSavingsOption? SavingsOption { get; }
 
         /// <summary> The sku cost details per azure offer type. </summary>
-        public IReadOnlyList<ContainerAppsAssessmentSavingsAmount> SavingsDetail { get; }
+        public IReadOnlyList<ContainerAppsAssessmentSavingsAmount> SavingsAmounts { get; }
     }
 }

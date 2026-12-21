@@ -104,11 +104,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(TargetSourceMapping))
+            if (options.Format != "W" && Optional.IsCollectionDefined(TargetSourceMappings))
             {
                 writer.WritePropertyName("targetSourceMapping"u8);
                 writer.WriteStartArray();
-                foreach (ContainerAppsAssessmentTargetSourceMapping item in TargetSourceMapping)
+                foreach (ContainerAppsAssessmentTargetSourceMapping item in TargetSourceMappings)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             string summaryName = default;
             IReadOnlyList<ContainerAppsAssessmentSourceDetails> sources = default;
             IReadOnlyList<ContainerAppsAssessmentTargetDetails> targets = default;
-            IReadOnlyList<ContainerAppsAssessmentTargetSourceMapping> targetSourceMapping = default;
+            IReadOnlyList<ContainerAppsAssessmentTargetSourceMapping> targetSourceMappings = default;
             IReadOnlyList<ContainerAppsAssessmentCostDetails> costComponents = default;
             IReadOnlyList<ContainerAppsAssessmentSavingsDetails> savingsComponents = default;
             int webAppCount = default;
@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         array.Add(ContainerAppsAssessmentTargetSourceMapping.DeserializeContainerAppsAssessmentTargetSourceMapping(item, options));
                     }
-                    targetSourceMapping = array;
+                    targetSourceMappings = array;
                     continue;
                 }
                 if (prop.NameEquals("costComponents"u8))
@@ -313,7 +313,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 summaryName,
                 sources ?? new ChangeTrackingList<ContainerAppsAssessmentSourceDetails>(),
                 targets ?? new ChangeTrackingList<ContainerAppsAssessmentTargetDetails>(),
-                targetSourceMapping ?? new ChangeTrackingList<ContainerAppsAssessmentTargetSourceMapping>(),
+                targetSourceMappings ?? new ChangeTrackingList<ContainerAppsAssessmentTargetSourceMapping>(),
                 costComponents ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>(),
                 savingsComponents ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>(),
                 webAppCount,

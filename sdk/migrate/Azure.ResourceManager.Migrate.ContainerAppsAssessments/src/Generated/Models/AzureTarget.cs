@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> AKS - Azure Target. </summary>
         private const string AksValue = "AKS";
         /// <summary> MySQLAzureFlexServer - Azure Target. </summary>
-        private const string MySqlAzureFlexServerValue = "MySQLAzureFlexServer";
+        private const string MySqlFlexibleServerValue = "MySQLAzureFlexServer";
         /// <summary> AzureSQLVM - Azure Target. </summary>
         private const string AzureSqlVmValue = "AzureSQLVM";
         /// <summary> AzureVM - Azure Target. </summary>
@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public static AzureTarget Aks { get; } = new AzureTarget(AksValue);
 
         /// <summary> MySQLAzureFlexServer - Azure Target. </summary>
-        public static AzureTarget MySqlAzureFlexServer { get; } = new AzureTarget(MySqlAzureFlexServerValue);
+        public static AzureTarget MySqlFlexibleServer { get; } = new AzureTarget(MySqlFlexibleServerValue);
 
         /// <summary> AzureSQLVM - Azure Target. </summary>
         public static AzureTarget AzureSqlVm { get; } = new AzureTarget(AzureSqlVmValue);

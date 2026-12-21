@@ -20,17 +20,17 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentCostDetails"/>. </summary>
         internal ContainerAppsAssessmentCostDetails()
         {
-            CostDetail = new ChangeTrackingList<ContainerAppsAssessmentCostAmount>();
+            CostAmounts = new ChangeTrackingList<ContainerAppsAssessmentCostAmount>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentCostDetails"/>. </summary>
         /// <param name="savingsOption"> The savings options. </param>
-        /// <param name="costDetail"> The sku cost details per azure offer type. </param>
+        /// <param name="costAmounts"> The sku cost details per azure offer type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentCostDetails(ContainerAppsAssessmentSavingsOption? savingsOption, IReadOnlyList<ContainerAppsAssessmentCostAmount> costDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentCostDetails(ContainerAppsAssessmentSavingsOption? savingsOption, IReadOnlyList<ContainerAppsAssessmentCostAmount> costAmounts, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SavingsOption = savingsOption;
-            CostDetail = costDetail;
+            CostAmounts = costAmounts;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public ContainerAppsAssessmentSavingsOption? SavingsOption { get; }
 
         /// <summary> The sku cost details per azure offer type. </summary>
-        public IReadOnlyList<ContainerAppsAssessmentCostAmount> CostDetail { get; }
+        public IReadOnlyList<ContainerAppsAssessmentCostAmount> CostAmounts { get; }
     }
 }

@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             if (options.Format != "W" && Optional.IsDefined(ResourceUri))
             {
                 writer.WritePropertyName("resourceUri"u8);
-                writer.WriteStringValue(ResourceUri.AbsoluteUri);
+                writer.WriteStringValue(ResourceUri);
             }
             if (options.Format != "W" && Optional.IsDefined(DisplayName))
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 return null;
             }
             ContainerAppsAssessmentSkuKind? kind = default;
-            Uri resourceUri = default;
+            string resourceUri = default;
             string displayName = default;
             string id = default;
             ContainerAppsAssessmentSkuType? @type = default;
@@ -177,11 +177,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 }
                 if (prop.NameEquals("resourceUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    resourceUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    resourceUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("displayName"u8))

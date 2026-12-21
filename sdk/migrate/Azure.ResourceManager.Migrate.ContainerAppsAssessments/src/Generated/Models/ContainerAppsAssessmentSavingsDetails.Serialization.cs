@@ -79,11 +79,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 writer.WritePropertyName("savingOptions"u8);
                 writer.WriteStringValue(SavingsOption.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(SavingsDetail))
+            if (options.Format != "W" && Optional.IsCollectionDefined(SavingsAmounts))
             {
                 writer.WritePropertyName("savingsDetail"u8);
                 writer.WriteStartArray();
-                foreach (ContainerAppsAssessmentSavingsAmount item in SavingsDetail)
+                foreach (ContainerAppsAssessmentSavingsAmount item in SavingsAmounts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 return null;
             }
             ContainerAppsAssessmentSavingsOption? savingsOption = default;
-            IReadOnlyList<ContainerAppsAssessmentSavingsAmount> savingsDetail = default;
+            IReadOnlyList<ContainerAppsAssessmentSavingsAmount> savingsAmounts = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         array.Add(ContainerAppsAssessmentSavingsAmount.DeserializeContainerAppsAssessmentSavingsAmount(item, options));
                     }
-                    savingsDetail = array;
+                    savingsAmounts = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ContainerAppsAssessmentSavingsDetails(savingsOption, savingsDetail ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsAmount>(), additionalBinaryDataProperties);
+            return new ContainerAppsAssessmentSavingsDetails(savingsOption, savingsAmounts ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsAmount>(), additionalBinaryDataProperties);
         }
     }
 }

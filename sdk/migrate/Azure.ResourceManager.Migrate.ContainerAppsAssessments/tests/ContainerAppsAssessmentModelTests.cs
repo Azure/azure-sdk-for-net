@@ -128,5 +128,20 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Tests
             Assert.That(json.RootElement.GetProperty("url").GetString(), Is.EqualTo("https://example.com/help"));
             Assert.That(json.RootElement.TryGetProperty("uri", out _), Is.False);
         }
+
+        [TestCase("ilzutagvyvwfpzw")]
+        [TestCase("/resources/sku")]
+        [TestCase("https://example.com/resources/sku")]
+        public void SkuResourceUriPreservesArbitraryStringValues(string resourceUri)
+        {
+            var sku = ModelReaderWriter.Read<ContainerAppsAssessmentSku>(
+                BinaryData.FromString("{\"resourceUri\":\"" + resourceUri + "\"}"),
+                ModelReaderWriterOptions.Json, AzureResourceManagerMigrateContainerAppsAssessmentsContext.Default);
+
+            using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(sku, ModelReaderWriterOptions.Json,
+                AzureResourceManagerMigrateContainerAppsAssessmentsContext.Default));
+            Assert.That(sku.ResourceUri, Is.EqualTo(resourceUri));
+            Assert.That(json.RootElement.GetProperty("resourceUri").GetString(), Is.EqualTo(resourceUri));
+        }
     }
 }
