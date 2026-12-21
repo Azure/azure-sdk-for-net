@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="QueryTextDatabase"/>. </summary>
-        /// <param name="type"> The type of the query text result: Microsoft.Sql/servers/databases/topQueries/queryText. </param>
+        /// <param name="resourceType"> The type of the query text result: Microsoft.Sql/servers/databases/topQueries/queryText. </param>
         /// <param name="name"> The name of the query text result. Always "current". </param>
         /// <param name="queryText"> The SQL text of the query. Omitted when query text is not included. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QueryTextDatabase(ResourceType? @type, string name, string queryText, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QueryTextDatabase(ResourceType? resourceType, string name, string queryText, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Type = @type;
+            ResourceType = resourceType;
             Name = name;
             QueryText = queryText;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> The type of the query text result: Microsoft.Sql/servers/databases/topQueries/queryText. </summary>
         [WirePath("type")]
-        public ResourceType? Type { get; }
+        public ResourceType? ResourceType { get; }
 
         /// <summary> The name of the query text result. Always "current". </summary>
         [WirePath("name")]

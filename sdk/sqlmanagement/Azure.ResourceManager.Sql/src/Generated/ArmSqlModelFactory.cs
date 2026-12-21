@@ -634,13 +634,13 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> Text of a requested database query. </summary>
-        /// <param name="type"> The type of the query text result: Microsoft.Sql/servers/databases/topQueries/queryText. </param>
+        /// <param name="resourceType"> The type of the query text result: Microsoft.Sql/servers/databases/topQueries/queryText. </param>
         /// <param name="name"> The name of the query text result. Always "current". </param>
         /// <param name="queryText"> The SQL text of the query. Omitted when query text is not included. </param>
         /// <returns> A new <see cref="Models.QueryTextDatabase"/> instance for mocking. </returns>
-        public static QueryTextDatabase QueryTextDatabase(ResourceType? @type = default, string name = default, string queryText = default)
+        public static QueryTextDatabase QueryTextDatabase(ResourceType? resourceType = default, string name = default, string queryText = default)
         {
-            return new QueryTextDatabase(@type, name, queryText, default);
+            return new QueryTextDatabase(resourceType, name, queryText, default);
         }
 
         /// <param name="id"> Resource ID. </param>
@@ -3935,7 +3935,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="createdOn"> The creation time of the managed instance (ISO8601 format). </param>
         /// <param name="deletedOn"> The deletion time of the managed instance (ISO8601 format). </param>
         /// <param name="serviceLevelObjective"> The SLO of the managed instance. </param>
-        /// <param name="reservedStorageSizeGB"> The reserved storage size of the managed instance in gigabytes. </param>
+        /// <param name="reservedStorageSizeInGB"> The reserved storage size of the managed instance in gigabytes. </param>
         /// <param name="resourceGroupName"> The name of the resource group that contained the managed instance. </param>
         /// <param name="edition"> The edition of the managed instance. </param>
         /// <param name="vCores"> The number of virtual cores provisioned for the managed instance. </param>
@@ -3945,14 +3945,14 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="versionEdition"> The SQL engine version edition of the managed instance. </param>
         /// <param name="state"> The customer-visible state of the dropped managed instance. </param>
         /// <returns> A new <see cref="Models.RestorableDroppedManagedInstanceProperties"/> instance for mocking. </returns>
-        public static RestorableDroppedManagedInstanceProperties RestorableDroppedManagedInstanceProperties(string managedInstanceName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, string serviceLevelObjective = default, int? reservedStorageSizeGB = default, string resourceGroupName = default, string edition = default, int? vCores = default, string dnsZone = default, bool? isZoneRedundant = default, string backupStorageAccountType = default, string versionEdition = default, string state = default)
+        public static RestorableDroppedManagedInstanceProperties RestorableDroppedManagedInstanceProperties(string managedInstanceName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, string serviceLevelObjective = default, int? reservedStorageSizeInGB = default, string resourceGroupName = default, string edition = default, int? vCores = default, string dnsZone = default, bool? isZoneRedundant = default, string backupStorageAccountType = default, string versionEdition = default, string state = default)
         {
             return new RestorableDroppedManagedInstanceProperties(
                 managedInstanceName,
                 createdOn,
                 deletedOn,
                 serviceLevelObjective,
-                reservedStorageSizeGB,
+                reservedStorageSizeInGB,
                 resourceGroupName,
                 edition,
                 vCores,
@@ -5580,7 +5580,7 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> Top resource consuming queries on database. </summary>
-        /// <param name="type"> The Azure resource type reported for the top queries results. </param>
+        /// <param name="resourceType"> The Azure resource type reported for the top queries results. </param>
         /// <param name="numberOfTopQueries"> Requested number of top queries. </param>
         /// <param name="aggregationFunction"> Aggregation function used to calculate query metrics. </param>
         /// <param name="executionType"> Requested execution type of top queries. </param>
@@ -5590,12 +5590,12 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="observationEndsOn"> The end time for the metric. </param>
         /// <param name="queries"> List of top resource consuming queries with appropriate metric data. </param>
         /// <returns> A new <see cref="Models.TopQueriesDatabase"/> instance for mocking. </returns>
-        public static TopQueriesDatabase TopQueriesDatabase(ResourceType? @type = default, int? numberOfTopQueries = default, AggregationFunctionType? aggregationFunction = default, QueryExecutionType? executionType = default, SqlMetricType? observedMetric = default, QueryTimeGrainType? intervalType = default, DateTimeOffset? observationStartsOn = default, DateTimeOffset? observationEndsOn = default, IEnumerable<QueryMetrics> queries = default)
+        public static TopQueriesDatabase TopQueriesDatabase(ResourceType? resourceType = default, int? numberOfTopQueries = default, AggregationFunctionType? aggregationFunction = default, QueryExecutionType? executionType = default, SqlMetricType? observedMetric = default, QueryTimeGrainType? intervalType = default, DateTimeOffset? observationStartsOn = default, DateTimeOffset? observationEndsOn = default, IEnumerable<QueryMetrics> queries = default)
         {
             queries ??= new ChangeTrackingList<QueryMetrics>();
 
             return new TopQueriesDatabase(
-                @type,
+                resourceType,
                 numberOfTopQueries,
                 aggregationFunction,
                 executionType,

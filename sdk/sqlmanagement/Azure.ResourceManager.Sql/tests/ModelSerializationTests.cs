@@ -76,12 +76,13 @@ namespace Azure.ResourceManager.Sql.Tests
         }
 
         [Test]
-        public void RestorableDroppedManagedInstancePropertiesReadsIsZoneRedundantFromWireName()
+        public void RestorableDroppedManagedInstancePropertiesUsesOriginalWireNames()
         {
-            var json = BinaryData.FromString("{\"zoneRedundant\":true}");
+            var json = BinaryData.FromString("{\"zoneRedundant\":true,\"reservedStorageSizeGB\":128}");
             var properties = ModelReaderWriter.Read<RestorableDroppedManagedInstanceProperties>(json, new ModelReaderWriterOptions("W"));
 
             Assert.AreEqual(true, properties.IsZoneRedundant);
+            Assert.AreEqual(128, properties.ReservedStorageSizeInGB);
         }
 
         [Test]
@@ -89,11 +90,11 @@ namespace Azure.ResourceManager.Sql.Tests
         {
             var queryTextJson = BinaryData.FromString("{\"type\":\"Microsoft.Sql/servers/databases/topQueries/queryText\",\"name\":\"current\",\"queryText\":\"SELECT 1\"}");
             var queryText = ModelReaderWriter.Read<QueryTextDatabase>(queryTextJson, new ModelReaderWriterOptions("W"));
-            Assert.AreEqual(new ResourceType("Microsoft.Sql/servers/databases/topQueries/queryText"), queryText.Type);
+            Assert.AreEqual(new ResourceType("Microsoft.Sql/servers/databases/topQueries/queryText"), queryText.ResourceType);
 
             var topQueriesJson = BinaryData.FromString("{\"type\":\"Microsoft.Sql/servers/databases/topQueries\",\"numberOfTopQueries\":5}");
             var topQueries = ModelReaderWriter.Read<TopQueriesDatabase>(topQueriesJson, new ModelReaderWriterOptions("W"));
-            Assert.AreEqual(new ResourceType("Microsoft.Sql/servers/databases/topQueries"), topQueries.Type);
+            Assert.AreEqual(new ResourceType("Microsoft.Sql/servers/databases/topQueries"), topQueries.ResourceType);
         }
 
         [Test]

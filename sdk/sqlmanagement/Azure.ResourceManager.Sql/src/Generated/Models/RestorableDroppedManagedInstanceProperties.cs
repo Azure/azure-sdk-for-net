@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="createdOn"> The creation time of the managed instance (ISO8601 format). </param>
         /// <param name="deletedOn"> The deletion time of the managed instance (ISO8601 format). </param>
         /// <param name="serviceLevelObjective"> The SLO of the managed instance. </param>
-        /// <param name="reservedStorageSizeGB"> The reserved storage size of the managed instance in gigabytes. </param>
+        /// <param name="reservedStorageSizeInGB"> The reserved storage size of the managed instance in gigabytes. </param>
         /// <param name="resourceGroupName"> The name of the resource group that contained the managed instance. </param>
         /// <param name="edition"> The edition of the managed instance. </param>
         /// <param name="vCores"> The number of virtual cores provisioned for the managed instance. </param>
@@ -37,13 +37,13 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="versionEdition"> The SQL engine version edition of the managed instance. </param>
         /// <param name="state"> The customer-visible state of the dropped managed instance. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RestorableDroppedManagedInstanceProperties(string managedInstanceName, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, string serviceLevelObjective, int? reservedStorageSizeGB, string resourceGroupName, string edition, int? vCores, string dnsZone, bool? isZoneRedundant, string backupStorageAccountType, string versionEdition, string state, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RestorableDroppedManagedInstanceProperties(string managedInstanceName, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, string serviceLevelObjective, int? reservedStorageSizeInGB, string resourceGroupName, string edition, int? vCores, string dnsZone, bool? isZoneRedundant, string backupStorageAccountType, string versionEdition, string state, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ManagedInstanceName = managedInstanceName;
             CreatedOn = createdOn;
             DeletedOn = deletedOn;
             ServiceLevelObjective = serviceLevelObjective;
-            ReservedStorageSizeGB = reservedStorageSizeGB;
+            ReservedStorageSizeInGB = reservedStorageSizeInGB;
             ResourceGroupName = resourceGroupName;
             Edition = edition;
             VCores = vCores;
@@ -73,7 +73,7 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> The reserved storage size of the managed instance in gigabytes. </summary>
         [WirePath("reservedStorageSizeGB")]
-        public int? ReservedStorageSizeGB { get; }
+        public int? ReservedStorageSizeInGB { get; }
 
         /// <summary> The name of the resource group that contained the managed instance. </summary>
         [WirePath("resourceGroupName")]

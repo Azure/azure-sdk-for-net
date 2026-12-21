@@ -75,10 +75,10 @@ namespace Azure.ResourceManager.Sql.Models
             {
                 throw new FormatException($"The model {nameof(TopQueriesDatabase)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(Type))
+            if (options.Format != "W" && Optional.IsDefined(ResourceType))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(Type.Value);
+                writer.WriteStringValue(ResourceType.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(NumberOfTopQueries))
             {
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Sql.Models
             {
                 return null;
             }
-            ResourceType? @type = default;
+            ResourceType? resourceType = default;
             int? numberOfTopQueries = default;
             AggregationFunctionType? aggregationFunction = default;
             QueryExecutionType? executionType = default;
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.Sql.Models
                     {
                         continue;
                     }
-                    @type = new ResourceType(prop.Value.GetString());
+                    resourceType = new ResourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("numberOfTopQueries"u8))
@@ -271,7 +271,7 @@ namespace Azure.ResourceManager.Sql.Models
                 }
             }
             return new TopQueriesDatabase(
-                @type,
+                resourceType,
                 numberOfTopQueries,
                 aggregationFunction,
                 executionType,

@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="TopQueriesDatabase"/>. </summary>
-        /// <param name="type"> The Azure resource type reported for the top queries results. </param>
+        /// <param name="resourceType"> The Azure resource type reported for the top queries results. </param>
         /// <param name="numberOfTopQueries"> Requested number of top queries. </param>
         /// <param name="aggregationFunction"> Aggregation function used to calculate query metrics. </param>
         /// <param name="executionType"> Requested execution type of top queries. </param>
@@ -35,9 +35,9 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="observationEndsOn"> The end time for the metric. </param>
         /// <param name="queries"> List of top resource consuming queries with appropriate metric data. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TopQueriesDatabase(ResourceType? @type, int? numberOfTopQueries, AggregationFunctionType? aggregationFunction, QueryExecutionType? executionType, SqlMetricType? observedMetric, QueryTimeGrainType? intervalType, DateTimeOffset? observationStartsOn, DateTimeOffset? observationEndsOn, IReadOnlyList<QueryMetrics> queries, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TopQueriesDatabase(ResourceType? resourceType, int? numberOfTopQueries, AggregationFunctionType? aggregationFunction, QueryExecutionType? executionType, SqlMetricType? observedMetric, QueryTimeGrainType? intervalType, DateTimeOffset? observationStartsOn, DateTimeOffset? observationEndsOn, IReadOnlyList<QueryMetrics> queries, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Type = @type;
+            ResourceType = resourceType;
             NumberOfTopQueries = numberOfTopQueries;
             AggregationFunction = aggregationFunction;
             ExecutionType = executionType;
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> The Azure resource type reported for the top queries results. </summary>
         [WirePath("type")]
-        public ResourceType? Type { get; }
+        public ResourceType? ResourceType { get; }
 
         /// <summary> Requested number of top queries. </summary>
         [WirePath("numberOfTopQueries")]

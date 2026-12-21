@@ -94,10 +94,10 @@ namespace Azure.ResourceManager.Sql.Models
                 writer.WritePropertyName("serviceLevelObjective"u8);
                 writer.WriteStringValue(ServiceLevelObjective);
             }
-            if (options.Format != "W" && Optional.IsDefined(ReservedStorageSizeGB))
+            if (options.Format != "W" && Optional.IsDefined(ReservedStorageSizeInGB))
             {
                 writer.WritePropertyName("reservedStorageSizeGB"u8);
-                writer.WriteNumberValue(ReservedStorageSizeGB.Value);
+                writer.WriteNumberValue(ReservedStorageSizeInGB.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(ResourceGroupName))
             {
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.Sql.Models
             DateTimeOffset? createdOn = default;
             DateTimeOffset? deletedOn = default;
             string serviceLevelObjective = default;
-            int? reservedStorageSizeGB = default;
+            int? reservedStorageSizeInGB = default;
             string resourceGroupName = default;
             string edition = default;
             int? vCores = default;
@@ -231,7 +231,7 @@ namespace Azure.ResourceManager.Sql.Models
                     {
                         continue;
                     }
-                    reservedStorageSizeGB = prop.Value.GetInt32();
+                    reservedStorageSizeInGB = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("resourceGroupName"u8))
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.Sql.Models
                 createdOn,
                 deletedOn,
                 serviceLevelObjective,
-                reservedStorageSizeGB,
+                reservedStorageSizeInGB,
                 resourceGroupName,
                 edition,
                 vCores,
