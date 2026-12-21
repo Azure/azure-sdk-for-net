@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    NodeListResult result = NodeListResult.FromResponse(response);
+                    HorizonDBNodeListResult result = HorizonDBNodeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBNodeData>.FromValues((IReadOnlyList<HorizonDBNodeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    NodeListResult result = NodeListResult.FromResponse(response);
+                    HorizonDBNodeListResult result = HorizonDBNodeListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBNodeData>.FromValues((IReadOnlyList<HorizonDBNodeData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

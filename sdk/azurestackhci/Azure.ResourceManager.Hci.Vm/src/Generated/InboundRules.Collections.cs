@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Hci.Vm
                     {
                         yield break;
                     }
-                    InboundRuleListResult result = InboundRuleListResult.FromResponse(response);
+                    HciVmInboundRuleListResult result = HciVmInboundRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciVmInboundRuleData>.FromValues((IReadOnlyList<HciVmInboundRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Hci.Vm
                     {
                         yield break;
                     }
-                    InboundRuleListResult result = InboundRuleListResult.FromResponse(response);
+                    HciVmInboundRuleListResult result = HciVmInboundRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciVmInboundRuleData>.FromValues((IReadOnlyList<HciVmInboundRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

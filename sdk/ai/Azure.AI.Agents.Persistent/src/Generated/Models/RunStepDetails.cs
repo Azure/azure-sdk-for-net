@@ -41,6 +41,6 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <summary> The object type. </summary>
-        internal RunStepType Type { get; set; }
+        public RunStepType Type { get; internal set; }
     }
 }

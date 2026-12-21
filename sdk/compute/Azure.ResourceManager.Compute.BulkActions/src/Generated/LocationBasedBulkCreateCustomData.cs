@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions.Models;
+using Azure.ResourceManager.Compute.Models;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources.Models;
 
@@ -39,7 +40,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="plan"> Details of the resource plan. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LocationBasedBulkCreateCustomData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BulkCreateCustomProperties properties, AzureLocation location, IList<string> zones, ExtendedLocation extendedLocation, BulkActionsVirtualMachinePlacement placement, ManagedServiceIdentity identity, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal LocationBasedBulkCreateCustomData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BulkCreateCustomProperties properties, AzureLocation location, IList<string> zones, ExtendedLocation extendedLocation, VirtualMachinePlacement placement, ManagedServiceIdentity identity, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             Location = location;
@@ -64,7 +65,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         public ExtendedLocation ExtendedLocation { get; set; }
 
         /// <summary> The availability zone placement constraints applied to the virtual machines created by the BulkCreateCustom operation. </summary>
-        public BulkActionsVirtualMachinePlacement Placement { get; set; }
+        public VirtualMachinePlacement Placement { get; set; }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }

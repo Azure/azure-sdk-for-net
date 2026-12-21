@@ -34,6 +34,6 @@ namespace Azure.AI.Projects.Evaluation
         }
 
         /// <summary> The type of source. </summary>
-        internal EvaluatorGenerationJobSourceType Type { get; set; }
+        public EvaluatorGenerationJobSourceType Type { get; internal set; }
     }
 }

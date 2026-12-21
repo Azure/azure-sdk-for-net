@@ -100,15 +100,15 @@ namespace Azure.ResourceManager.NetApp.Models
                     writer.WriteNull("nfsV4IDDomain"u8);
                 }
             }
-            if (Optional.IsDefined(LdapConfiguration))
-            {
-                writer.WritePropertyName("ldapConfiguration"u8);
-                writer.WriteObjectValue(LdapConfiguration, options);
-            }
             if (Optional.IsDefined(EntraIdConfig))
             {
                 writer.WritePropertyName("entraIdConfig"u8);
                 WriteEntraIdConfig(writer, options);
+            }
+            if (Optional.IsDefined(LdapConfiguration))
+            {
+                writer.WritePropertyName("ldapConfiguration"u8);
+                writer.WriteObjectValue(LdapConfiguration, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -156,8 +156,8 @@ namespace Azure.ResourceManager.NetApp.Models
             NetAppAccountEncryption encryption = default;
             bool nfsV4IdDomainIsDefined = false;
             string nfsV4IdDomain = default;
-            LdapConfigurationPatch ldapConfiguration = default;
             object entraIdConfig = default;
+            LdapConfigurationPatch ldapConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -195,6 +195,11 @@ namespace Azure.ResourceManager.NetApp.Models
                     nfsV4IdDomain = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("entraIdConfig"u8))
+                {
+                    ReadEntraIdConfig(prop, ref entraIdConfig, options);
+                    continue;
+                }
                 if (prop.NameEquals("ldapConfiguration"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -202,11 +207,6 @@ namespace Azure.ResourceManager.NetApp.Models
                         continue;
                     }
                     ldapConfiguration = LdapConfigurationPatch.DeserializeLdapConfigurationPatch(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("entraIdConfig"u8))
-                {
-                    ReadEntraIdConfig(prop, ref entraIdConfig, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -218,8 +218,8 @@ namespace Azure.ResourceManager.NetApp.Models
                 activeDirectories ?? new ChangeTrackingList<NetAppAccountActiveDirectory>(),
                 encryption,
                 nfsV4IdDomain,
-                ldapConfiguration,
                 entraIdConfig,
+                ldapConfiguration,
                 additionalBinaryDataProperties)
             {
                 _nfsV4IdDomainIsDefined = nfsV4IdDomainIsDefined

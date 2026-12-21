@@ -42,7 +42,7 @@ namespace Azure.Data.AI
         }
 
         /// <summary> The embedding implementation that produced this item. </summary>
-        internal EmbeddingDataKind Kind { get; set; }
+        public EmbeddingDataKind Kind { get; internal set; }
 
         /// <summary> The zero-based position of the item in the request. </summary>
         public int Index { get; }

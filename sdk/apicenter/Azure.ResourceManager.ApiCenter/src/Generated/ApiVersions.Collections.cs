@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    ApiVersionListResult result = ApiVersionListResult.FromResponse(response);
+                    ApiCenterApiVersionListResult result = ApiCenterApiVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterApiVersionData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    ApiVersionListResult result = ApiVersionListResult.FromResponse(response);
+                    ApiCenterApiVersionListResult result = ApiCenterApiVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterApiVersionData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

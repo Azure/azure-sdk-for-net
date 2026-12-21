@@ -6,7 +6,8 @@
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary> The updatable properties of the Target. </summary>
-    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("TargetUpdateProperties")]
+    // TODO: Remove after preserving EdgeTargetPatchProperties in azure-rest-api-specs and resolving https://github.com/microsoft/typespec/issues/12856.
+    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("EdgeTargetUpdateProperties")]
     public partial class EdgeTargetPatchProperties
     {
     }

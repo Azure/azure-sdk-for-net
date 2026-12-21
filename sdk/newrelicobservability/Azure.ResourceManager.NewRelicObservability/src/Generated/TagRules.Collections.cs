@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.NewRelicObservability
                     {
                         yield break;
                     }
-                    TagRuleListResult result = TagRuleListResult.FromResponse(response);
+                    NewRelicObservabilityTagRuleListResult result = NewRelicObservabilityTagRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NewRelicObservabilityTagRuleData>.FromValues((IReadOnlyList<NewRelicObservabilityTagRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.NewRelicObservability
                     {
                         yield break;
                     }
-                    TagRuleListResult result = TagRuleListResult.FromResponse(response);
+                    NewRelicObservabilityTagRuleListResult result = NewRelicObservabilityTagRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NewRelicObservabilityTagRuleData>.FromValues((IReadOnlyList<NewRelicObservabilityTagRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

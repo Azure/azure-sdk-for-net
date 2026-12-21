@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    RestorableDroppedManagedInstanceByLocationListResult result = RestorableDroppedManagedInstanceByLocationListResult.FromResponse(response);
+                    RestorableDroppedManagedInstanceListResult result = RestorableDroppedManagedInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RestorableDroppedManagedInstanceData>.FromValues((IReadOnlyList<RestorableDroppedManagedInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    RestorableDroppedManagedInstanceByLocationListResult result = RestorableDroppedManagedInstanceByLocationListResult.FromResponse(response);
+                    RestorableDroppedManagedInstanceListResult result = RestorableDroppedManagedInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RestorableDroppedManagedInstanceData>.FromValues((IReadOnlyList<RestorableDroppedManagedInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

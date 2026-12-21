@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.PrivateDns
                     {
                         yield break;
                     }
-                    PrivateZoneListResult result = PrivateZoneListResult.FromResponse(response);
+                    PrivateDnsZoneListResult result = PrivateDnsZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PrivateDnsZoneData>.FromValues((IReadOnlyList<PrivateDnsZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.PrivateDns
                     {
                         yield break;
                     }
-                    PrivateZoneListResult result = PrivateZoneListResult.FromResponse(response);
+                    PrivateDnsZoneListResult result = PrivateDnsZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PrivateDnsZoneData>.FromValues((IReadOnlyList<PrivateDnsZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.PrivateDns
                     {
                         yield break;
                     }
-                    PrivateZoneListResult result = PrivateZoneListResult.FromResponse(response);
+                    PrivateDnsZoneListResult result = PrivateDnsZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PrivateDnsZoneData>.FromValues((IReadOnlyList<PrivateDnsZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.PrivateDns
                     {
                         yield break;
                     }
-                    PrivateZoneListResult result = PrivateZoneListResult.FromResponse(response);
+                    PrivateDnsZoneListResult result = PrivateDnsZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PrivateDnsZoneData>.FromValues((IReadOnlyList<PrivateDnsZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -10,7 +10,6 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
-    /// <summary> The updatable properties of the ConfigTemplate. </summary>
     internal partial class ConfigTemplateUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
