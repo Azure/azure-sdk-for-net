@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.AppService
                     {
                         yield break;
                     }
-                    AiGatewayListResult result = AiGatewayListResult.FromResponse(response);
+                    AIGatewayListResult result = AIGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AIGatewayData>.FromValues((IReadOnlyList<AIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.AppService
                     {
                         yield break;
                     }
-                    AiGatewayListResult result = AiGatewayListResult.FromResponse(response);
+                    AIGatewayListResult result = AIGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AIGatewayData>.FromValues((IReadOnlyList<AIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.AppService
                     {
                         yield break;
                     }
-                    AiGatewayListResult result = AiGatewayListResult.FromResponse(response);
+                    AIGatewayListResult result = AIGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AIGatewayData>.FromValues((IReadOnlyList<AIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.AppService
                     {
                         yield break;
                     }
-                    AiGatewayListResult result = AiGatewayListResult.FromResponse(response);
+                    AIGatewayListResult result = AIGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AIGatewayData>.FromValues((IReadOnlyList<AIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

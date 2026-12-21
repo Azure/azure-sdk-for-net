@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    ClusterServerListResult result = ClusterServerListResult.FromResponse(response);
+                    CosmosDBForPostgreSqlClusterServerListResult result = CosmosDBForPostgreSqlClusterServerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CosmosDBForPostgreSqlClusterServerData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlClusterServerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    ClusterServerListResult result = ClusterServerListResult.FromResponse(response);
+                    CosmosDBForPostgreSqlClusterServerListResult result = CosmosDBForPostgreSqlClusterServerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CosmosDBForPostgreSqlClusterServerData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlClusterServerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.NetApp.Models
         }
 
         /// <summary> Indicates whether this volume is designated as an origin for cache volumes. </summary>
-        public OriginVolume? GeoNamespaceOriginVolume
+        public NetAppOriginVolumeState? GeoNamespaceOriginVolume
         {
             get
             {

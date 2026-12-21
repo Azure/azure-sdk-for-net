@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Improved validation of upstream requests.
+
 ### Other Changes
 
 ## 1.1.0 (2026-12-03)

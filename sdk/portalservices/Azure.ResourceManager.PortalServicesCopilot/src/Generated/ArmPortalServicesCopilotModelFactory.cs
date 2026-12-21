@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.PortalServicesCopilot.Models
         /// <returns> A new <see cref="Models.PortalServicesCopilotSettingPatch"/> instance for mocking. </returns>
         public static PortalServicesCopilotSettingPatch PortalServicesCopilotSettingPatch(bool? isAccessControlEnabled = default)
         {
-            return new PortalServicesCopilotSettingPatch(isAccessControlEnabled is null ? default : new CopilotSettingsResourceUpdateProperties(isAccessControlEnabled, default), default);
+            return new PortalServicesCopilotSettingPatch(isAccessControlEnabled is null ? default : new PortalServicesCopilotSettingUpdateProperties(isAccessControlEnabled, default), default);
         }
     }
 }

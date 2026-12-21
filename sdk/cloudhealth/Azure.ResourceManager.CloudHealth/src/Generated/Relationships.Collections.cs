@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.CloudHealth
                     {
                         yield break;
                     }
-                    RelationshipListResult result = RelationshipListResult.FromResponse(response);
+                    HealthModelRelationshipListResult result = HealthModelRelationshipListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthModelRelationshipData>.FromValues((IReadOnlyList<HealthModelRelationshipData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.CloudHealth
                     {
                         yield break;
                     }
-                    RelationshipListResult result = RelationshipListResult.FromResponse(response);
+                    HealthModelRelationshipListResult result = HealthModelRelationshipListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthModelRelationshipData>.FromValues((IReadOnlyList<HealthModelRelationshipData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

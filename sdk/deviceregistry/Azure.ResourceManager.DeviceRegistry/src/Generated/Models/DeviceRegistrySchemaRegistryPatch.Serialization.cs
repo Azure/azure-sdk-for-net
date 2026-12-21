@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             }
             SystemAssignedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
-            SchemaRegistryUpdateProperties properties = default;
+            DeviceRegistrySchemaRegistryUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    properties = SchemaRegistryUpdateProperties.DeserializeSchemaRegistryUpdateProperties(prop.Value, options);
+                    properties = DeviceRegistrySchemaRegistryUpdateProperties.DeserializeDeviceRegistrySchemaRegistryUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

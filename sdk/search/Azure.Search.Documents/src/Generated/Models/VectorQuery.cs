@@ -83,6 +83,6 @@ namespace Azure.Search.Documents.Models
         public VectorQueryTopicGraph TopicGraph { get; set; }
 
         /// <summary> Type of query. </summary>
-        internal VectorQueryKind Kind { get; set; }
+        public VectorQueryKind Kind { get; internal set; }
     }
 }

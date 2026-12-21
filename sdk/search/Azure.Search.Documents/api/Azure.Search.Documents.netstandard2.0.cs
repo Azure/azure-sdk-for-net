@@ -3027,6 +3027,7 @@ namespace Azure.Search.Documents.Indexes.Models
     public abstract partial class KnowledgeBaseModel : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel>
     {
         internal KnowledgeBaseModel() { }
+        public Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind Kind { get { throw null; } }
         protected virtual Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3036,6 +3037,24 @@ namespace Azure.Search.Documents.Indexes.Models
         Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct KnowledgeBaseModelKind : System.IEquatable<Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public KnowledgeBaseModelKind(string value) { throw null; }
+        public static Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind AzureOpenAI { get { throw null; } }
+        public static Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind MicrosoftRetriever1 { get { throw null; } }
+        public static Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind OpenAICompatible { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind left, Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind right) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind left, Azure.Search.Documents.Indexes.Models.KnowledgeBaseModelKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class KnowledgeBaseOpenAICompatibleModel : Azure.Search.Documents.Indexes.Models.KnowledgeBaseModel, System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Indexes.Models.KnowledgeBaseOpenAICompatibleModel>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.KnowledgeBaseOpenAICompatibleModel>
     {
@@ -3128,6 +3147,7 @@ namespace Azure.Search.Documents.Indexes.Models
         public string Description { get { throw null; } set { } }
         public Azure.Search.Documents.Indexes.Models.SearchResourceEncryptionKey EncryptionKey { get { throw null; } set { } }
         public Azure.ETag? ETag { get { throw null; } set { } }
+        public Azure.Search.Documents.Indexes.Models.KnowledgeSourceKind Kind { get { throw null; } }
         public string Name { get { throw null; } set { } }
         public Azure.Search.Documents.Indexes.Models.KnowledgeSourceResultsProcessing? ResultsProcessing { get { throw null; } set { } }
         protected virtual Azure.Search.Documents.Indexes.Models.KnowledgeSource JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4012,6 +4032,7 @@ namespace Azure.Search.Documents.Indexes.Models
     public abstract partial class McpServerAuthentication : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Indexes.Models.McpServerAuthentication>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerAuthentication>
     {
         internal McpServerAuthentication() { }
+        public Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind Kind { get { throw null; } }
         protected virtual Azure.Search.Documents.Indexes.Models.McpServerAuthentication JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.Indexes.Models.McpServerAuthentication PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4021,6 +4042,23 @@ namespace Azure.Search.Documents.Indexes.Models
         Azure.Search.Documents.Indexes.Models.McpServerAuthentication System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerAuthentication>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerAuthentication>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerAuthentication>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct McpServerAuthenticationKind : System.IEquatable<Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public McpServerAuthenticationKind(string value) { throw null; }
+        public static Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind FoundryConnection { get { throw null; } }
+        public static Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind StoredHeaders { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind left, Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind right) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind left, Azure.Search.Documents.Indexes.Models.McpServerAuthenticationKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class McpServerAutoOutputParsing : Azure.Search.Documents.Indexes.Models.McpServerOutputParsing, System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Indexes.Models.McpServerAutoOutputParsing>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerAutoOutputParsing>
     {
@@ -4137,6 +4175,7 @@ namespace Azure.Search.Documents.Indexes.Models
     public abstract partial class McpServerOutputParsing : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Indexes.Models.McpServerOutputParsing>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerOutputParsing>
     {
         internal McpServerOutputParsing() { }
+        public Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind Kind { get { throw null; } }
         protected virtual Azure.Search.Documents.Indexes.Models.McpServerOutputParsing JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.Indexes.Models.McpServerOutputParsing PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4161,6 +4200,25 @@ namespace Azure.Search.Documents.Indexes.Models
         Azure.Search.Documents.Indexes.Models.McpServerOutputParsingJsonParameters System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerOutputParsingJsonParameters>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerOutputParsingJsonParameters>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerOutputParsingJsonParameters>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct McpServerOutputParsingKind : System.IEquatable<Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public McpServerOutputParsingKind(string value) { throw null; }
+        public static Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind Auto { get { throw null; } }
+        public static Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind Json { get { throw null; } }
+        public static Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind None { get { throw null; } }
+        public static Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind Split { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind left, Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind right) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind left, Azure.Search.Documents.Indexes.Models.McpServerOutputParsingKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class McpServerOutputParsingSplitParameters : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Indexes.Models.McpServerOutputParsingSplitParameters>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.McpServerOutputParsingSplitParameters>
     {
@@ -5612,6 +5670,7 @@ namespace Azure.Search.Documents.Indexes.Models
     {
         internal SearchIndexKnowledgeSourceBoost() { }
         public string BoostInstructions { get { throw null; } set { } }
+        public Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind Kind { get { throw null; } }
         protected virtual Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoost JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoost PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -5621,6 +5680,23 @@ namespace Azure.Search.Documents.Indexes.Models
         Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoost System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoost>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoost>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoost>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct SearchIndexKnowledgeSourceBoostKind : System.IEquatable<Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public SearchIndexKnowledgeSourceBoostKind(string value) { throw null; }
+        public static Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind FieldValue { get { throw null; } }
+        public static Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind MultiWordExpression { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind left, Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind right) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind left, Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoostKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class SearchIndexKnowledgeSourceFieldValueBoost : Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceBoost, System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFieldValueBoost>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFieldValueBoost>
     {
@@ -6818,6 +6894,7 @@ namespace Azure.Search.Documents.Indexes.Models
     public abstract partial class VectorSearchAlgorithmConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Indexes.Models.VectorSearchAlgorithmConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.VectorSearchAlgorithmConfiguration>
     {
         protected VectorSearchAlgorithmConfiguration(string name) { }
+        public Azure.Search.Documents.Indexes.Models.VectorSearchAlgorithmKind Kind { get { throw null; } }
         public string Name { get { throw null; } set { } }
         protected virtual Azure.Search.Documents.Indexes.Models.VectorSearchAlgorithmConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -6871,6 +6948,7 @@ namespace Azure.Search.Documents.Indexes.Models
         public string CompressionName { get { throw null; } }
         [System.ObsoleteAttribute("This property is deprecated. Use RescoringOptions instead.")]
         public double? DefaultOversampling { get { throw null; } set { } }
+        public Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind Kind { get { throw null; } }
         [System.ObsoleteAttribute("This property is deprecated. Use RescoringOptions instead.")]
         public bool? RerankWithOriginalVectors { get { throw null; } set { } }
         public Azure.Search.Documents.Indexes.Models.RescoringOptions RescoringOptions { get { throw null; } set { } }
@@ -6884,6 +6962,23 @@ namespace Azure.Search.Documents.Indexes.Models
         Azure.Search.Documents.Indexes.Models.VectorSearchCompression System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.VectorSearchCompression>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.VectorSearchCompression>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.VectorSearchCompression>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VectorSearchCompressionKind : System.IEquatable<Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VectorSearchCompressionKind(string value) { throw null; }
+        public static Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind BinaryQuantization { get { throw null; } }
+        public static Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind ScalarQuantization { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind left, Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind right) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind left, Azure.Search.Documents.Indexes.Models.VectorSearchCompressionKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct VectorSearchCompressionRescoreStorageMethod : System.IEquatable<Azure.Search.Documents.Indexes.Models.VectorSearchCompressionRescoreStorageMethod>
@@ -6965,6 +7060,7 @@ namespace Azure.Search.Documents.Indexes.Models
     public abstract partial class VectorSearchVectorizer : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Indexes.Models.VectorSearchVectorizer>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Indexes.Models.VectorSearchVectorizer>
     {
         protected VectorSearchVectorizer(string vectorizerName) { }
+        public Azure.Search.Documents.Indexes.Models.VectorSearchVectorizerKind Kind { get { throw null; } }
         public string VectorizerName { get { throw null; } }
         protected virtual Azure.Search.Documents.Indexes.Models.VectorSearchVectorizer JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -7415,6 +7511,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         public Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseErrorDetail Error { get { throw null; } }
         public int Id { get { throw null; } }
         public System.DateTimeOffset? StartedOn { get { throw null; } }
+        public Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseActivityRecordType Type { get { throw null; } }
         public string Warning { get { throw null; } }
         protected virtual Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseActivityRecord JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -8062,6 +8159,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
     public abstract partial class KnowledgeBaseMessageContent : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent>
     {
         internal KnowledgeBaseMessageContent() { }
+        public Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType Type { get { throw null; } }
         protected virtual Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -8071,6 +8169,23 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct KnowledgeBaseMessageContentType : System.IEquatable<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public KnowledgeBaseMessageContentType(string value) { throw null; }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType Image { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType Text { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType left, Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType right) { throw null; }
+        public static implicit operator Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType left, Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContentType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class KnowledgeBaseMessageImageContent : Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageContent, System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageImageContent>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseMessageImageContent>
     {
@@ -8170,6 +8285,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         public string Id { get { throw null; } }
         public float? RerankerScore { get { throw null; } }
         public System.Collections.Generic.IDictionary<string, System.BinaryData> SourceData { get { throw null; } }
+        public Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType Type { get { throw null; } }
         protected virtual Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReference JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReference PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -8193,6 +8309,34 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferencesCompletedStreamEvent System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferencesCompletedStreamEvent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferencesCompletedStreamEvent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferencesCompletedStreamEvent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct KnowledgeBaseReferenceType : System.IEquatable<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public KnowledgeBaseReferenceType(string value) { throw null; }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType AzureBlob { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType FabricDataAgent { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType FabricOntology { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType File { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType GraphSearch { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType IndexedOneLake { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType IndexedSharePoint { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType IndexedSql { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType McpServer { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType RemoteSharePoint { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType SearchIndex { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType Web { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType WorkIQ { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType left, Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType right) { throw null; }
+        public static implicit operator Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType left, Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseReferenceType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class KnowledgeBaseRemoteSharePointActivityArguments : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRemoteSharePointActivityArguments>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeBaseRemoteSharePointActivityArguments>
     {
@@ -8624,6 +8768,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
     public abstract partial class KnowledgeRetrievalReasoningEffort : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort>
     {
         internal KnowledgeRetrievalReasoningEffort() { }
+        public Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind Kind { get { throw null; } }
         protected virtual Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -8633,6 +8778,25 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffort>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct KnowledgeRetrievalReasoningEffortKind : System.IEquatable<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public KnowledgeRetrievalReasoningEffortKind(string value) { throw null; }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind Auto { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind Low { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind Medium { get { throw null; } }
+        public static Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind Minimal { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind left, Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind right) { throw null; }
+        public static implicit operator Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind left, Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalReasoningEffortKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class KnowledgeRetrievalSemanticIntent : Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalIntent, System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalSemanticIntent>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeRetrievalSemanticIntent>
     {
@@ -8922,6 +9086,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
     public abstract partial class KnowledgeSourceVectorizer : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceVectorizer>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceVectorizer>
     {
         internal KnowledgeSourceVectorizer() { }
+        public Azure.Search.Documents.Indexes.Models.VectorSearchVectorizerKind Kind { get { throw null; } }
         protected virtual Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceVectorizer JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.KnowledgeBases.Models.KnowledgeSourceVectorizer PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -10953,6 +11118,7 @@ namespace Azure.Search.Documents.Models
         public bool? Exhaustive { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> Fields { get { throw null; } }
         public string FilterOverride { get { throw null; } set { } }
+        public Azure.Search.Documents.Models.VectorQueryKind Kind { get { throw null; } }
         public int? KNearestNeighborsCount { get { throw null; } set { } }
         public double? Oversampling { get { throw null; } set { } }
         public int? PerDocumentVectorLimit { get { throw null; } set { } }
@@ -10969,9 +11135,29 @@ namespace Azure.Search.Documents.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Models.VectorQuery>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Models.VectorQuery>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VectorQueryKind : System.IEquatable<Azure.Search.Documents.Models.VectorQueryKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VectorQueryKind(string value) { throw null; }
+        public static Azure.Search.Documents.Models.VectorQueryKind ImageBinary { get { throw null; } }
+        public static Azure.Search.Documents.Models.VectorQueryKind ImageUri { get { throw null; } }
+        public static Azure.Search.Documents.Models.VectorQueryKind Text { get { throw null; } }
+        public static Azure.Search.Documents.Models.VectorQueryKind Vector { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.Models.VectorQueryKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.Models.VectorQueryKind left, Azure.Search.Documents.Models.VectorQueryKind right) { throw null; }
+        public static implicit operator Azure.Search.Documents.Models.VectorQueryKind (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.Models.VectorQueryKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.Models.VectorQueryKind left, Azure.Search.Documents.Models.VectorQueryKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public abstract partial class VectorQueryTopicGraph : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Models.VectorQueryTopicGraph>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Models.VectorQueryTopicGraph>
     {
         internal VectorQueryTopicGraph() { }
+        public Azure.Search.Documents.Models.VectorSearchTopicGraphKind Kind { get { throw null; } }
         protected virtual Azure.Search.Documents.Models.VectorQueryTopicGraph JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.Models.VectorQueryTopicGraph PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -11038,6 +11224,7 @@ namespace Azure.Search.Documents.Models
     public abstract partial class VectorThreshold : System.ClientModel.Primitives.IJsonModel<Azure.Search.Documents.Models.VectorThreshold>, System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Models.VectorThreshold>
     {
         internal VectorThreshold() { }
+        public Azure.Search.Documents.Models.VectorThresholdKind Kind { get { throw null; } }
         protected virtual Azure.Search.Documents.Models.VectorThreshold JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Search.Documents.Models.VectorThreshold PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -11047,6 +11234,23 @@ namespace Azure.Search.Documents.Models
         Azure.Search.Documents.Models.VectorThreshold System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Models.VectorThreshold>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Models.VectorThreshold>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Search.Documents.Models.VectorThreshold>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VectorThresholdKind : System.IEquatable<Azure.Search.Documents.Models.VectorThresholdKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VectorThresholdKind(string value) { throw null; }
+        public static Azure.Search.Documents.Models.VectorThresholdKind SearchScore { get { throw null; } }
+        public static Azure.Search.Documents.Models.VectorThresholdKind VectorSimilarity { get { throw null; } }
+        public bool Equals(Azure.Search.Documents.Models.VectorThresholdKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Search.Documents.Models.VectorThresholdKind left, Azure.Search.Documents.Models.VectorThresholdKind right) { throw null; }
+        public static implicit operator Azure.Search.Documents.Models.VectorThresholdKind (string value) { throw null; }
+        public static implicit operator Azure.Search.Documents.Models.VectorThresholdKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Search.Documents.Models.VectorThresholdKind left, Azure.Search.Documents.Models.VectorThresholdKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
 }
 namespace Microsoft.Extensions.Azure

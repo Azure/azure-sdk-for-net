@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    MongoDBAtlasOrganizationListResult result = MongoDBAtlasOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoDBAtlasOrganizationData>.FromValues((IReadOnlyList<MongoDBAtlasOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    MongoDBAtlasOrganizationListResult result = MongoDBAtlasOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoDBAtlasOrganizationData>.FromValues((IReadOnlyList<MongoDBAtlasOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    MongoDBAtlasOrganizationListResult result = MongoDBAtlasOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoDBAtlasOrganizationData>.FromValues((IReadOnlyList<MongoDBAtlasOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    MongoDBAtlasOrganizationListResult result = MongoDBAtlasOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MongoDBAtlasOrganizationData>.FromValues((IReadOnlyList<MongoDBAtlasOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

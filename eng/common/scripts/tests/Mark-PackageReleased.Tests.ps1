@@ -55,6 +55,18 @@ Describe "Mark-PackageReleased.ps1" {
         ($global:CapturedAzSdkArguments -join "|") | Should Not Match "--dry-run"
     }
 
+    It "qualifies the package name when the metadata includes a group" {
+        @{
+            Name = "azure-test"
+            Group = "com.azure"
+            Version = "1.0.0"
+        } | ConvertTo-Json | Set-Content $packageInfoPath
+
+        & $scriptPath -PackageInfoFiles $packageInfoPath
+
+        ($global:CapturedAzSdkArguments -join "|") | Should Match "--package-name\|com\.azure:azure-test\|--package-version\|1\.0\.0"
+    }
+
     It "omits the optional repository owner" {
         & $scriptPath -PackageInfoFiles $packageInfoPath
 

@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeploymentListResult result = DeploymentListResult.FromResponse(response);
+                    SphereDeploymentListResult result = SphereDeploymentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeploymentData>.FromValues((IReadOnlyList<SphereDeploymentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Sphere
                     {
                         yield break;
                     }
-                    DeploymentListResult result = DeploymentListResult.FromResponse(response);
+                    SphereDeploymentListResult result = SphereDeploymentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SphereDeploymentData>.FromValues((IReadOnlyList<SphereDeploymentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

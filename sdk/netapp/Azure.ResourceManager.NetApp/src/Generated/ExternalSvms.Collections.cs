@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.NetApp
 {
     internal partial class ExternalSvms
     {
-        internal partial class GetByParentCollectionResultOfT : Pageable<ExternalSvmData>
+        internal partial class GetByParentCollectionResultOfT : Pageable<NetAppExternalSvmData>
         {
             private readonly ExternalSvms _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.NetApp
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ExternalSvmData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<NetAppExternalSvmData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ExternalSvmListResult result = ExternalSvmListResult.FromResponse(response);
+                    NetAppExternalSvmListResult result = NetAppExternalSvmListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ExternalSvmData>.FromValues((IReadOnlyList<ExternalSvmData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NetAppExternalSvmData>.FromValues((IReadOnlyList<NetAppExternalSvmData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
-        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<ExternalSvmData>
+        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<NetAppExternalSvmData>
         {
             private readonly ExternalSvms _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.NetApp
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ExternalSvmData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<NetAppExternalSvmData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.NetApp
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ExternalSvmData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<NetAppExternalSvmData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ExternalSvmListResult result = ExternalSvmListResult.FromResponse(response);
+                    NetAppExternalSvmListResult result = NetAppExternalSvmListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ExternalSvmData>.FromValues((IReadOnlyList<ExternalSvmData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NetAppExternalSvmData>.FromValues((IReadOnlyList<NetAppExternalSvmData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

@@ -20,8 +20,10 @@ stages:
         displayName: Compare approved emitter pin
         steps:
           - checkout: self
+            fetchFilter: tree:0
             fetchDepth: 2
             fetchTags: false
+            sparseCheckoutPatterns: '/* !/*/ /eng /.config'
           - pwsh: |
               $ErrorActionPreference = 'Stop'
               if ($env:SEED_BASELINE -eq 'True' -and $env:RETRY_APPROVED_VERSION -eq 'True') { throw 'A run cannot seed and retry at the same time.' }
@@ -96,8 +98,14 @@ stages:
           HasChanges: 'false'
         steps:
           - checkout: self
+            fetchFilter: tree:0
             fetchDepth: 1
             fetchTags: false
+            # Use the same shared SDK inputs as the management emitter build.
+            sparseCheckoutPatterns: >-
+              /* !/*/ /eng /.config /doc/GeneratorVersions/Emitter_Version_Dashboard.ps1
+              /sdk/core/Azure.Core/src/Shared /sdk/core/Azure.Core.TestFramework/src
+              /sdk/resourcemanager/Azure.ResourceManager/src/Shared
 
           - pwsh: |
               if ($env:MGMT_BASE -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid update base.' }
@@ -298,8 +306,10 @@ stages:
         steps:
           - checkout: self
             clean: true
+            fetchFilter: tree:0
             fetchDepth: 1
             fetchTags: false
+            sparseCheckoutPatterns: '/* !/*/ /eng /.config'
           - download: current
             artifact: mgmt-dependency-changes
           # Resolve metadata again on the trusted publisher; generator output is

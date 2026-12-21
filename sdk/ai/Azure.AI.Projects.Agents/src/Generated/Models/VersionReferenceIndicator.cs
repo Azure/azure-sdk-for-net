@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="VersionReferenceIndicator"/>. </summary>
         /// <param name="agentVersion"> The agent version identifier returned by the agent version APIs. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="agentVersion"/> is null. </exception>
-        public VersionReferenceIndicator(string agentVersion) : base(VersionIndicatorType.VersionRef)
+        public VersionReferenceIndicator(string agentVersion) : base(VersionIndicatorType.VersionReference)
         {
             Argument.AssertNotNull(agentVersion, nameof(agentVersion));
 

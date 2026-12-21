@@ -36,6 +36,6 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <summary> Kind of the resource for which the configurations apply. </summary>
-        internal ResourceKind Kind { get; set; }
+        public ResourceKind Kind { get; internal set; }
     }
 }

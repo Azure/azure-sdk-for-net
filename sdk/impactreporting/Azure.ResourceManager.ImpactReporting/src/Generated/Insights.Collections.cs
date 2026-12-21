@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ImpactReporting
                     {
                         yield break;
                     }
-                    InsightListResult result = InsightListResult.FromResponse(response);
+                    ImpactInsightListResult result = ImpactInsightListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ImpactInsightData>.FromValues((IReadOnlyList<ImpactInsightData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ImpactReporting
                     {
                         yield break;
                     }
-                    InsightListResult result = InsightListResult.FromResponse(response);
+                    ImpactInsightListResult result = ImpactInsightListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ImpactInsightData>.FromValues((IReadOnlyList<ImpactInsightData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

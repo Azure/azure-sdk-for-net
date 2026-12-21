@@ -66,6 +66,271 @@ namespace Azure.Storage.Files.DataLake.Tests
             StringAssert.Contains($"se={expectedExpiry}", query);
         }
 
+        [Test]
+        public void DataLakeSasBuilder_ToSasQueryParameters_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                FileSystemName = "filesystem",
+                Path = "path",
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => sasBuilder.ToSasQueryParameters(credential),
+                new InvalidOperationException("DataLakeSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void DataLakeSasBuilder_ToSasQueryParameters_SharedKey_RequestQueryParametersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                FileSystemName = "filesystem",
+                Path = "path",
+                RequestQueryParameters = new Dictionary<string, string> { { "hello", "world" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => sasBuilder.ToSasQueryParameters(credential, out _),
+                new InvalidOperationException("DataLakeSasBuilder.RequestQueryParameters is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void DataLakeSasBuilder_ToSasQueryParameters_SharedKey_EmptyRequestHeadersAndQueryParametersAreIgnored()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DateTimeOffset expiresOn = new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero);
+            DataLakeSasBuilder baselineBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, expiresOn)
+            {
+                FileSystemName = "filesystem",
+                Path = "path"
+            };
+            DataLakeSasBuilder emptyBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, expiresOn)
+            {
+                FileSystemName = "filesystem",
+                Path = "path",
+                RequestHeaders = new Dictionary<string, string>(),
+                RequestQueryParameters = new Dictionary<string, string>()
+            };
+
+            string baselineSas = baselineBuilder.ToSasQueryParameters(credential, out string baselineStringToSign).ToString();
+            string emptySas = emptyBuilder.ToSasQueryParameters(credential, out string emptyStringToSign).ToString();
+
+            Assert.AreEqual(baselineStringToSign, emptyStringToSign);
+            Assert.AreEqual(baselineSas, emptySas);
+            StringAssert.DoesNotContain($"{Constants.Sas.Parameters.RequestHeaders}=", emptySas);
+            StringAssert.DoesNotContain($"{Constants.Sas.Parameters.RequestQueryParameters}=", emptySas);
+        }
+
+        [Test]
+        public void GenerateSasUri_File_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeFileClient fileClient = new DataLakeFileClient(new Uri("https://account.dfs.core.windows.net/filesystem/file"), credential);
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => fileClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("DataLakeSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void GenerateSasUri_Directory_SharedKey_RequestQueryParametersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeDirectoryClient directoryClient = new DataLakeDirectoryClient(new Uri("https://account.dfs.core.windows.net/filesystem/directory"), credential);
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                RequestQueryParameters = new Dictionary<string, string> { { "hello", "world" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => directoryClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("DataLakeSasBuilder.RequestQueryParameters is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        [Test]
+        public void GenerateSasUri_FileSystem_SharedKey_RequestHeadersThrows()
+        {
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+            DataLakeFileSystemClient fileSystemClient = new DataLakeFileSystemClient(new Uri("https://account.dfs.core.windows.net/filesystem"), credential);
+            DataLakeSasBuilder sasBuilder = new DataLakeSasBuilder(DataLakeFileSystemSasPermissions.Read, new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero))
+            {
+                RequestHeaders = new Dictionary<string, string> { { "foo", "bar" } }
+            };
+
+            TestHelper.AssertExpectedException(
+                () => fileSystemClient.GenerateSasUri(sasBuilder),
+                new InvalidOperationException("DataLakeSasBuilder.RequestHeaders is only supported for User Delegation SAS and cannot be set when signing with a StorageSharedKeyCredential."));
+        }
+
+        #region Newline validation
+        private static readonly DateTimeOffset s_newLineTestExpiresOn = new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero);
+
+        private static StorageSharedKeyCredential GetNewLineTestSharedKeyCredential(string accountName = "account")
+            => new StorageSharedKeyCredential(accountName, Convert.ToBase64String(new byte[32]));
+
+        private static UserDelegationKey GetNewLineTestUserDelegationKey()
+            => new UserDelegationKey
+            {
+                SignedObjectId = "oid",
+                SignedTenantId = "tid",
+                SignedStartsOn = new DateTimeOffset(2026, 01, 01, 00, 00, 00, TimeSpan.Zero),
+                SignedExpiresOn = new DateTimeOffset(2026, 01, 02, 00, 00, 00, TimeSpan.Zero),
+                SignedService = "b",
+                SignedVersion = "2026-04-06",
+                SignedDelegatedUserTenantId = "dtid",
+                Value = Convert.ToBase64String(new byte[32])
+            };
+
+        private static DataLakeSasBuilder GetNewLineTestSasBuilder()
+            => new DataLakeSasBuilder(DataLakeSasPermissions.Read, s_newLineTestExpiresOn)
+            {
+                FileSystemName = "filesystem",
+                Path = "file"
+            };
+
+        private static TestCaseData NewLineCase(string fieldName, Action<DataLakeSasBuilder> setField, string displayName = default)
+            => new TestCaseData(setField, fieldName).SetArgDisplayNames(displayName ?? fieldName);
+
+        private static IEnumerable<TestCaseData> CommonSignedFieldNewLineCases()
+        {
+            yield return NewLineCase(nameof(DataLakeSasBuilder.Permissions), b => b.SetPermissions("r\nw"));
+            yield return NewLineCase(nameof(DataLakeSasBuilder.FileSystemName), b => b.FileSystemName = "filesystem\nname");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.Path), b => b.Path = "file\nname");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.EncryptionScope), b => b.EncryptionScope = "scope\n");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.CacheControl), b => b.CacheControl = "no-cache\nfoo");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.CacheControl), b => b.CacheControl = "no-cache\r\nfoo", "CacheControl_CRLF");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.ContentDisposition), b => b.ContentDisposition = "inline\nfoo");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.ContentEncoding), b => b.ContentEncoding = "gzip\nfoo");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.ContentLanguage), b => b.ContentLanguage = "en-US\nfoo");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.ContentType), b => b.ContentType = "text/plain\nfoo");
+        }
+
+        private static IEnumerable<TestCaseData> SharedKeySignedFieldNewLineCases()
+        {
+            foreach (TestCaseData testCase in CommonSignedFieldNewLineCases())
+            {
+                yield return testCase;
+            }
+            yield return NewLineCase(nameof(DataLakeSasBuilder.Identifier), b => b.Identifier = "policy\nid");
+        }
+
+        private static IEnumerable<TestCaseData> UserDelegationSignedFieldNewLineCases()
+        {
+            foreach (TestCaseData testCase in CommonSignedFieldNewLineCases())
+            {
+                yield return testCase;
+            }
+            yield return NewLineCase(nameof(DataLakeSasBuilder.PreauthorizedAgentObjectId), b => b.PreauthorizedAgentObjectId = "agent\nid");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.AgentObjectId), b => b.AgentObjectId = "agent\nid");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.CorrelationId), b => b.CorrelationId = "correlation\nid");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.DelegatedUserObjectId), b => b.DelegatedUserObjectId = "user\nid");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.RequestHeaders), b => b.RequestHeaders = new Dictionary<string, string> { { "x-ms-foo\n", "bar" } }, "RequestHeaders_Name");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.RequestHeaders), b => b.RequestHeaders = new Dictionary<string, string> { { "x-ms-foo", "bar\n" } }, "RequestHeaders_Value");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.RequestQueryParameters), b => b.RequestQueryParameters = new Dictionary<string, string> { { "foo\n", "bar" } }, "RequestQueryParameters_Name");
+            yield return NewLineCase(nameof(DataLakeSasBuilder.RequestQueryParameters), b => b.RequestQueryParameters = new Dictionary<string, string> { { "foo", "bar\n" } }, "RequestQueryParameters_Value");
+        }
+
+        private static IEnumerable<TestCaseData> UserDelegationKeyNewLineCases()
+        {
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedObjectId = "oid\n"), "UserDelegationKey.SignedObjectId");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedTenantId = "tid\n"), "UserDelegationKey.SignedTenantId");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedService = "b\n"), "UserDelegationKey.SignedService");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedVersion = "2026-04-06\n"), "UserDelegationKey.SignedVersion");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedDelegatedUserTenantId = "dtid\n"), "UserDelegationKey.SignedDelegatedUserTenantId");
+        }
+
+        [TestCaseSource(nameof(SharedKeySignedFieldNewLineCases))]
+        public void ToSasQueryParameters_SharedKey_NewLineInSignedFieldThrows(Action<DataLakeSasBuilder> setField, string expectedFieldName)
+        {
+            DataLakeSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            setField(sasBuilder);
+
+            TestHelper.AssertSasNewLineException(
+                () => sasBuilder.ToSasQueryParameters(GetNewLineTestSharedKeyCredential()),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_NewLineInAccountNameThrows()
+        {
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(GetNewLineTestSharedKeyCredential("account\nname")),
+                "StorageSharedKeyCredential.AccountName");
+        }
+
+        [TestCaseSource(nameof(UserDelegationSignedFieldNewLineCases))]
+        public void ToSasQueryParameters_UserDelegation_NewLineInSignedFieldThrows(Action<DataLakeSasBuilder> setField, string expectedFieldName)
+        {
+            DataLakeSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            setField(sasBuilder);
+
+            TestHelper.AssertSasNewLineException(
+                () => sasBuilder.ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account"),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_UserDelegation_NewLineInAccountNameThrows()
+        {
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account\nname"),
+                "accountName");
+        }
+
+        [TestCaseSource(nameof(UserDelegationKeyNewLineCases))]
+        public void ToSasQueryParameters_UserDelegation_NewLineInUserDelegationKeyThrows(Action<UserDelegationKey> setField, string expectedFieldName)
+        {
+            UserDelegationKey userDelegationKey = GetNewLineTestUserDelegationKey();
+            setField(userDelegationKey);
+
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(userDelegationKey, "account"),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_UserDelegation_NewLineInUnsignedIdentifierIsIgnored()
+        {
+            // Identifier is not part of the user delegation string-to-sign.
+            DataLakeSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.Identifier = "policy\nid";
+
+            Assert.DoesNotThrow(() => sasBuilder.ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account"));
+        }
+
+        [Test]
+        public void GenerateSasUri_File_SharedKey_NewLineThrows()
+        {
+            DataLakeFileClient fileClient = new DataLakeFileClient(new Uri("https://account.dfs.core.windows.net/filesystem/file"), GetNewLineTestSharedKeyCredential());
+            DataLakeSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.CacheControl = "no-cache\nfoo";
+
+            TestHelper.AssertSasNewLineException(
+                () => fileClient.GenerateSasUri(sasBuilder),
+                nameof(DataLakeSasBuilder.CacheControl));
+        }
+
+        [Test]
+        public void GenerateUserDelegationSasUri_Path_NewLineThrows()
+        {
+            DataLakePathClient pathClient = new DataLakePathClient(new Uri("https://account.dfs.core.windows.net/filesystem/file"));
+            DataLakeSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.RequestQueryParameters = new Dictionary<string, string> { { "foo", "bar\nbaz" } };
+
+            TestHelper.AssertSasNewLineException(
+                () => pathClient.GenerateUserDelegationSasUri(sasBuilder, GetNewLineTestUserDelegationKey()),
+                nameof(DataLakeSasBuilder.RequestQueryParameters));
+        }
+        #endregion
+
         [RecordedTest]
         [ServiceVersion(Min = DataLakeClientOptions.ServiceVersion.V2020_10_02)]
         [TestCase("IFTPUCALYXDWR")]
