@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Tests
             AccountLinking linking = ArmDeviceRegistrySoftwareUpdateModelFactory.AccountLinking(nsId, AccountLinkingState.Succeeded);
             UpdateInstanceProperties props = ArmDeviceRegistrySoftwareUpdateModelFactory.UpdateInstanceProperties(
                 UpdateInstanceProvisioningState.Succeeded,
-                "https://adu.example.com",
+                "contoso.api.adu.microsoft.com",
                 linking);
             UpdateInstanceData data = ArmDeviceRegistrySoftwareUpdateModelFactory.UpdateInstanceData(
                 id: id,
@@ -57,6 +57,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Tests
 
             Assert.That(data.Id, Is.EqualTo(id));
             Assert.That(data.Properties.ProvisioningState, Is.EqualTo(UpdateInstanceProvisioningState.Succeeded));
+            Assert.That(data.Properties.ServiceAddress, Is.EqualTo("contoso.api.adu.microsoft.com"));
             Assert.That(data.Properties.Linking.NamespaceResourceId, Is.EqualTo(nsId));
             Assert.That(patch.Tags["k"], Is.EqualTo("v"));
             Assert.That(content.ResourceType, Is.EqualTo(UpdateInstanceResource.ResourceType));

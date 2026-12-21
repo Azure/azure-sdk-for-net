@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Tests
             Assert.That(created.Data.Name, Is.EqualTo(InstanceName));
             Assert.That(created.Data.Location, Is.EqualTo(AzureLocation.EastUS));
             Assert.That(created.Data.Properties.ProvisioningState, Is.EqualTo(UpdateInstanceProvisioningState.Succeeded));
-            Assert.That(created.Data.Properties.ServiceAddress, Is.EqualTo("https://adu.example.com"));
+            Assert.That(created.Data.Properties.ServiceAddress, Is.EqualTo("contoso.api.adu.microsoft.com"));
             Assert.That(created.Data.Properties.Linking, Is.Not.Null);
             Assert.That(created.Data.Properties.Linking.LinkingState, Is.EqualTo(AccountLinkingState.Succeeded));
             Assert.That(created.Data.Tags["env"], Is.EqualTo("test"));
@@ -373,7 +373,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Tests
               "tags": {{tagsJson}},
               "properties": {
                 "provisioningState": "Succeeded",
-                "serviceAddress": "https://adu.example.com",
+                "serviceAddress": "contoso.api.adu.microsoft.com",
                 "linking": {
                   "namespaceResourceId": "{{nsId}}",
                   "linkingState": "Succeeded"
