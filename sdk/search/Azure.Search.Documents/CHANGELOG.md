@@ -11,6 +11,8 @@
 
 ### Bugs Fixed
 
+- Fixed `SimpleField`, `SearchableField`, and fields built by `FieldBuilder` serializing `"permissionFilter": null` when no permission filter is set, which caused index create or update requests to fail with HTTP 400 on service versions that don't define `permissionFilter`, such as `2026-04-01`. ([#65632](https://github.com/Azure/azure-sdk-for-net/issues/65632))
+
 ### Other Changes
 
 ## 12.2.0-beta.1 (2026-11-20)
