@@ -1520,7 +1520,7 @@ services.AddResponsesServer(options =>
 The library automatically stamps output items with contextual metadata:
 
 - **`ResponseId`**: Every `ResponseItem` gets its `ResponseId` set to the current response ID. If you set it explicitly in your handler, your value takes precedence.
-- **`AgentReference`**: When `CreateResponseOptions.AgentReference` is set, it is propagated to every `ResponseItem.AgentReference`. If you set it explicitly in your handler, your value takes precedence.
+- **`AgentReference`**: When the request carries an `agent_reference`, it is propagated to every `ResponseItem.AgentReference`. If you set it explicitly in your handler, your value takes precedence.
 
 This happens transparently — no handler code is needed.
 
