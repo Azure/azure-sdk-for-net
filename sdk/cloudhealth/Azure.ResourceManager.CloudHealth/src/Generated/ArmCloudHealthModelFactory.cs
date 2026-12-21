@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
 
         /// <summary>
         /// SignalDefinition properties
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.GenevaMetricsSignalDefinitionProperties"/>, <see cref="Models.LogAnalyticsQuerySignalDefinitionProperties"/>, <see cref="Models.PrometheusMetricsSignalDefinitionProperties"/>, and <see cref="Models.ResourceMetricSignalDefinitionProperties"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.LogAnalyticsQuerySignalDefinitionProperties"/>, <see cref="Models.PrometheusMetricsSignalDefinitionProperties"/>, and <see cref="Models.ResourceMetricSignalDefinitionProperties"/>.
         /// </summary>
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="displayName"> Display name. </param>
@@ -208,52 +208,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 timeGrain);
         }
 
-        /// <summary> Microsoft Internal only: Geneva Metrics signal definition properties. </summary>
-        /// <param name="provisioningState"> The status of the last operation. </param>
-        /// <param name="displayName"> Display name. </param>
-        /// <param name="refreshInterval"> Interval in which the signal is being evaluated. Defaults to PT1M (1 minute). </param>
-        /// <param name="tags"> Optional set of tags (key-value pairs). </param>
-        /// <param name="dataUnit"> Unit of the signal result (e.g. Bytes, MilliSeconds, Percent, Count)). </param>
-        /// <param name="evaluationRules"> Evaluation rules for the signal definition. </param>
-        /// <param name="metricNamespace"> The Geneva Metrics namespace. </param>
-        /// <param name="metricName"> Name of the Geneva metric. </param>
-        /// <param name="samplingType"> Geneva sampling type used to aggregate observations. </param>
-        /// <param name="timeGrain"> Time range of the signal in ISO 8601 duration format, such as PT5M. </param>
-        /// <param name="dimensions"> Dimensions to filter and retain in the returned series. </param>
-        /// <returns> A new <see cref="Models.GenevaMetricsSignalDefinitionProperties"/> instance for mocking. </returns>
-        public static GenevaMetricsSignalDefinitionProperties GenevaMetricsSignalDefinitionProperties(HealthModelProvisioningState? provisioningState = default, string displayName = default, EntitySignalRefreshInterval? refreshInterval = default, IDictionary<string, string> tags = default, string dataUnit = default, EntitySignalEvaluationRule evaluationRules = default, string metricNamespace = default, string metricName = default, GenevaMetricsSamplingType samplingType = default, TimeSpan timeGrain = default, IEnumerable<GenevaMetricDimension> dimensions = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-            dimensions ??= new ChangeTrackingList<GenevaMetricDimension>();
-
-            return new GenevaMetricsSignalDefinitionProperties(
-                provisioningState,
-                displayName,
-                EntitySignalKind.GenevaMetricsQuery,
-                refreshInterval,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                dataUnit,
-                evaluationRules,
-                default,
-                metricNamespace,
-                metricName,
-                samplingType,
-                timeGrain,
-                (dimensions ?? new ChangeTrackingList<GenevaMetricDimension>()).ToList());
-        }
-
-        /// <summary> A dimension retained or filtered in a Geneva Metrics query. </summary>
-        /// <param name="name"> The Geneva metric dimension name. </param>
-        /// <param name="filterOperator"> The dimension filter behavior. Defaults to Include. </param>
-        /// <param name="values"> Dimension values to include or exclude. Omit for Include wildcard/fan-out behavior. </param>
-        /// <returns> A new <see cref="Models.GenevaMetricDimension"/> instance for mocking. </returns>
-        public static GenevaMetricDimension GenevaMetricDimension(string name = default, GenevaMetricDimensionFilterOperator? filterOperator = default, IEnumerable<string> values = default)
-        {
-            values ??= new ChangeTrackingList<string>();
-
-            return new GenevaMetricDimension(name, filterOperator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
-        }
-
         /// <summary> An authentication setting in a health model. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -369,17 +323,15 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <param name="azureResource"> Azure Resource Signal Group. </param>
         /// <param name="azureLogAnalytics"> Log Analytics Signal Group. </param>
         /// <param name="azureMonitorWorkspace"> Azure Monitor Workspace Signal Group. </param>
-        /// <param name="genevaMetrics"> Microsoft Internal only: Geneva Metrics Signal Group. </param>
         /// <param name="dependencies"> Settings for dependency signals to control how the health state of child entities influences the health state of the parent entity. </param>
         /// <param name="externalSignals"> Signals assigned to this signal group. </param>
         /// <returns> A new <see cref="Models.EntitySignalGroups"/> instance for mocking. </returns>
-        public static EntitySignalGroups EntitySignalGroups(HealthModelResourceSignals azureResource = default, LogAnalyticsSignals azureLogAnalytics = default, MonitorWorkspaceSignals azureMonitorWorkspace = default, GenevaMetricsSignals genevaMetrics = default, HealthModelDependenciesSignalGroup dependencies = default, IEnumerable<HealthModelExternalSignal> externalSignals = default)
+        public static EntitySignalGroups EntitySignalGroups(HealthModelResourceSignals azureResource = default, LogAnalyticsSignals azureLogAnalytics = default, MonitorWorkspaceSignals azureMonitorWorkspace = default, HealthModelDependenciesSignalGroup dependencies = default, IEnumerable<HealthModelExternalSignal> externalSignals = default)
         {
             return new EntitySignalGroups(
                 azureResource,
                 azureLogAnalytics,
                 azureMonitorWorkspace,
-                genevaMetrics,
                 dependencies,
                 externalSignals is null ? default : new ExternalSignalGroup((externalSignals ?? new ChangeTrackingList<HealthModelExternalSignal>()).ToList(), default),
                 default);
@@ -420,7 +372,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
 
         /// <summary>
         /// Additional properties for signal instances assigned to an entity
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.GenevaMetricsSignal"/>, <see cref="Models.HealthModelExternalSignal"/>, <see cref="Models.HealthModelResourceMetricSignal"/>, <see cref="Models.LogAnalyticsSignal"/>, and <see cref="Models.PrometheusMetricsSignal"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.HealthModelExternalSignal"/>, <see cref="Models.HealthModelResourceMetricSignal"/>, <see cref="Models.LogAnalyticsSignal"/>, and <see cref="Models.PrometheusMetricsSignal"/>.
         /// </summary>
         /// <param name="signalKind"> Kind of the signal instance. </param>
         /// <param name="name"> Unique name of the signal within the entity. </param>
@@ -506,41 +458,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 evaluationRules);
         }
 
-        /// <summary> A Geneva Metrics signal instance assigned to an entity. </summary>
-        /// <param name="name"> Unique name of the signal within the entity. </param>
-        /// <param name="signalDefinitionName"> Optional reference to a signal definition that provides default values. </param>
-        /// <param name="status"> Current status of the signal. </param>
-        /// <param name="metricNamespace"> The Geneva Metrics namespace. </param>
-        /// <param name="metricName"> Name of the Geneva metric. </param>
-        /// <param name="samplingType"> Geneva sampling type used to aggregate observations. </param>
-        /// <param name="timeGrain"> Time range of the signal in ISO 8601 duration format, such as PT5M. </param>
-        /// <param name="dimensions"> Dimensions to filter and retain in the returned series. </param>
-        /// <param name="displayName"> Display name. </param>
-        /// <param name="refreshInterval"> Interval in which the signal is being evaluated. Defaults to PT1M (1 minute). </param>
-        /// <param name="dataUnit"> Unit of the signal result (e.g. Bytes, MilliSeconds, Percent, Count)). </param>
-        /// <param name="evaluationRules"> Evaluation rules for the signal definition. </param>
-        /// <returns> A new <see cref="Models.GenevaMetricsSignal"/> instance for mocking. </returns>
-        public static GenevaMetricsSignal GenevaMetricsSignal(string name = default, string signalDefinitionName = default, HealthModelSignalStatus status = default, string metricNamespace = default, string metricName = default, GenevaMetricsSamplingType? samplingType = default, TimeSpan? timeGrain = default, IEnumerable<GenevaMetricDimension> dimensions = default, string displayName = default, EntitySignalRefreshInterval? refreshInterval = default, string dataUnit = default, EntitySignalEvaluationRule evaluationRules = default)
-        {
-            dimensions ??= new ChangeTrackingList<GenevaMetricDimension>();
-
-            return new GenevaMetricsSignal(
-                EntitySignalKind.GenevaMetricsQuery,
-                name,
-                signalDefinitionName,
-                status,
-                default,
-                metricNamespace,
-                metricName,
-                samplingType,
-                timeGrain,
-                (dimensions ?? new ChangeTrackingList<GenevaMetricDimension>()).ToList(),
-                displayName,
-                refreshInterval,
-                dataUnit,
-                evaluationRules);
-        }
-
         /// <summary> An externally submitted signal instance assigned to an entity. </summary>
         /// <param name="name"> Unique name of the signal within the entity. </param>
         /// <param name="signalDefinitionName"> Optional reference to a signal definition that provides default values. </param>
@@ -620,19 +537,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
             signals ??= new ChangeTrackingList<PrometheusMetricsSignal>();
 
             return new MonitorWorkspaceSignals(authenticationSetting, azureMonitorWorkspaceResourceId, (signals ?? new ChangeTrackingList<PrometheusMetricsSignal>()).ToList(), default);
-        }
-
-        /// <summary> A grouping of Geneva Metrics signals. </summary>
-        /// <param name="authenticationSetting"> Reference to the authentication setting used to query Geneva Metrics. </param>
-        /// <param name="environment"> The Geneva Metrics environment. </param>
-        /// <param name="account"> The Geneva Metrics account name. </param>
-        /// <param name="signals"> Signals assigned to this signal group. </param>
-        /// <returns> A new <see cref="Models.GenevaMetricsSignals"/> instance for mocking. </returns>
-        public static GenevaMetricsSignals GenevaMetricsSignals(string authenticationSetting = default, GenevaMetricsEnvironment environment = default, string account = default, IEnumerable<GenevaMetricsSignal> signals = default)
-        {
-            signals ??= new ChangeTrackingList<GenevaMetricsSignal>();
-
-            return new GenevaMetricsSignals(authenticationSetting, environment, account, (signals ?? new ChangeTrackingList<GenevaMetricsSignal>()).ToList(), default);
         }
 
         /// <summary> Properties for dependent entities, i.e. child entities. </summary>
@@ -1119,26 +1023,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public static HealthModelPatch HealthModelPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags)
         {
             return new HealthModelPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), default, default);
-        }
-
-        /// <summary> Contains various signal groups that can be assigned to an entity. </summary>
-        /// <param name="azureResource"> Azure Resource Signal Group. </param>
-        /// <param name="azureLogAnalytics"> Log Analytics Signal Group. </param>
-        /// <param name="azureMonitorWorkspace"> Azure Monitor Workspace Signal Group. </param>
-        /// <param name="dependencies"> Settings for dependency signals to control how the health state of child entities influences the health state of the parent entity. </param>
-        /// <param name="externalSignals"> Signals assigned to this signal group. </param>
-        /// <returns> A new <see cref="Models.EntitySignalGroups"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EntitySignalGroups EntitySignalGroups(HealthModelResourceSignals azureResource, LogAnalyticsSignals azureLogAnalytics, MonitorWorkspaceSignals azureMonitorWorkspace, HealthModelDependenciesSignalGroup dependencies, IEnumerable<HealthModelExternalSignal> externalSignals)
-        {
-            return new EntitySignalGroups(
-                azureResource,
-                azureLogAnalytics,
-                azureMonitorWorkspace,
-                default,
-                dependencies,
-                externalSignals is null ? default : new ExternalSignalGroup((externalSignals ?? new ChangeTrackingList<HealthModelExternalSignal>()).ToList(), default),
-                default);
         }
     }
 }

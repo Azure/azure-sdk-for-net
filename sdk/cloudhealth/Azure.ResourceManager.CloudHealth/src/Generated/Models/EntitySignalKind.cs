@@ -18,7 +18,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
         private const string AzureResourceMetricValue = "AzureResourceMetric";
         private const string LogAnalyticsQueryValue = "LogAnalyticsQuery";
         private const string PrometheusMetricsQueryValue = "PrometheusMetricsQuery";
-        private const string GenevaMetricsQueryValue = "GenevaMetricsQuery";
         private const string ExternalSignalValue = "External";
 
         /// <summary> Initializes a new instance of <see cref="EntitySignalKind"/>. </summary>
@@ -39,9 +38,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
 
         /// <summary> Gets the PrometheusMetricsQuery. </summary>
         public static EntitySignalKind PrometheusMetricsQuery { get; } = new EntitySignalKind(PrometheusMetricsQueryValue);
-
-        /// <summary> Gets the GenevaMetricsQuery. </summary>
-        public static EntitySignalKind GenevaMetricsQuery { get; } = new EntitySignalKind(GenevaMetricsQueryValue);
 
         /// <summary> Gets the ExternalSignal. </summary>
         public static EntitySignalKind ExternalSignal { get; } = new EntitySignalKind(ExternalSignalValue);

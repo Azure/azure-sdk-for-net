@@ -89,11 +89,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 writer.WritePropertyName("azureMonitorWorkspace"u8);
                 writer.WriteObjectValue(AzureMonitorWorkspace, options);
             }
-            if (Optional.IsDefined(GenevaMetrics))
-            {
-                writer.WritePropertyName("genevaMetrics"u8);
-                writer.WriteObjectValue(GenevaMetrics, options);
-            }
             if (Optional.IsDefined(Dependencies))
             {
                 writer.WritePropertyName("dependencies"u8);
@@ -149,7 +144,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
             HealthModelResourceSignals azureResource = default;
             LogAnalyticsSignals azureLogAnalytics = default;
             MonitorWorkspaceSignals azureMonitorWorkspace = default;
-            GenevaMetricsSignals genevaMetrics = default;
             HealthModelDependenciesSignalGroup dependencies = default;
             ExternalSignalGroup external = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -182,15 +176,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     azureMonitorWorkspace = MonitorWorkspaceSignals.DeserializeMonitorWorkspaceSignals(prop.Value, options);
                     continue;
                 }
-                if (prop.NameEquals("genevaMetrics"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    genevaMetrics = GenevaMetricsSignals.DeserializeGenevaMetricsSignals(prop.Value, options);
-                    continue;
-                }
                 if (prop.NameEquals("dependencies"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -218,7 +203,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 azureResource,
                 azureLogAnalytics,
                 azureMonitorWorkspace,
-                genevaMetrics,
                 dependencies,
                 external,
                 additionalBinaryDataProperties);
