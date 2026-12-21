@@ -126,8 +126,9 @@
     instead of `(name, callId, ...)`, matching `AddOutputItemCustomToolCall` and OpenAI's
     `CreateFunctionCallItem`. Both are strings, so positional callers must swap the arguments.
   - `OutputItemImageGenCallBuilder` → `OutputItemImageGenerationCallBuilder`,
-    `AddOutputItemImageGenCall` → `AddOutputItemImageGenerationCall`, and
-    `EmitPartialImage`'s `partialImageB64` parameter → `partialImageBase64`.
+    `AddOutputItemImageGenCall` → `AddOutputItemImageGenerationCall`,
+    `EmitPartialImage`'s `partialImageB64` parameter → `partialImageBase64`, and
+    `EmitDone`'s `result` parameter → `resultBase64`.
   - `OutputIndex`, `ContentIndex`, `SummaryIndex` and `ResponseEventStream.NextSequenceNumber()`
     are `int` instead of `long`, matching OpenAI.
   - `ResponseItemAttributionExtensions` → `ResponsesModelExtensions`.

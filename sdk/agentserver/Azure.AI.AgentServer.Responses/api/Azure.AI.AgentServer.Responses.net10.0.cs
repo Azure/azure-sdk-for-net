@@ -96,7 +96,7 @@ namespace Azure.AI.AgentServer.Responses
         protected OutputItemImageGenerationCallBuilder() { }
         public virtual OpenAI.Responses.StreamingResponseOutputItemAddedUpdate EmitAdded() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseImageGenerationCallCompletedUpdate EmitCompleted() { throw null; }
-        public virtual OpenAI.Responses.StreamingResponseOutputItemDoneUpdate EmitDone(string result) { throw null; }
+        public virtual OpenAI.Responses.StreamingResponseOutputItemDoneUpdate EmitDone(string resultBase64) { throw null; }
         public virtual OpenAI.Responses.StreamingResponseImageGenerationCallGeneratingUpdate EmitGenerating() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseImageGenerationCallInProgressUpdate EmitInProgress() { throw null; }
         public virtual OpenAI.Responses.StreamingResponseImageGenerationCallPartialImageUpdate EmitPartialImage(string partialImageBase64) { throw null; }

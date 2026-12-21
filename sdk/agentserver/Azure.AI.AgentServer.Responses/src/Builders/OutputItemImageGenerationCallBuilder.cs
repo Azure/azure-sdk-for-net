@@ -100,9 +100,9 @@ public class OutputItemImageGenerationCallBuilder : OutputItemBuilder<OutputItem
     /// Produces a <c>response.output_item.done</c> event with a completed image generation item
     /// containing the final image result.
     /// </summary>
-    /// <param name="result">
+    /// <param name="resultBase64">
     /// The base64-encoded image data (PNG, JPEG, or WebP). Clients decode this value with
-    /// <c>Convert.FromBase64String(result)</c> to obtain the raw image bytes.
+    /// <c>Convert.FromBase64String(resultBase64)</c> to obtain the raw image bytes.
     /// <para>
     /// To produce the value from a byte array:
     /// <c>Convert.ToBase64String(imageBytes)</c>.
@@ -113,9 +113,9 @@ public class OutputItemImageGenerationCallBuilder : OutputItemBuilder<OutputItem
     /// </para>
     /// </param>
     /// <returns>A <see cref="ResponseOutputItemDoneEvent"/> for this image generation call.</returns>
-    public virtual ResponseOutputItemDoneEvent EmitDone(string result)
+    public virtual ResponseOutputItemDoneEvent EmitDone(string resultBase64)
     {
-        var item = new OutputItemImageGenToolCall(BinaryData.FromBytes(Convert.FromBase64String(result)))
+        var item = new OutputItemImageGenToolCall(BinaryData.FromBytes(Convert.FromBase64String(resultBase64)))
         {
             Id = _itemId,
             Status = ImageGenerationCallStatus.Completed,
