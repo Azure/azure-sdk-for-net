@@ -411,7 +411,7 @@ It provides:
 |--------|---------|---------|----------|
 | `Emit*` | `EmitAdded()`, `EmitDone()`, `EmitDelta(chunk)` | A single event | Produce one event in the builder's lifecycle |
 | `Add*` | `AddTextContent()`, `AddSummaryPart()` | A **child builder** | Create a nested content builder for sub-items |
-| *(content name)* | `TextContent(text)`, `Arguments(args)`, `SummaryPart(text)` | `IEnumerable` or `IAsyncEnumerable` of events | **Sub-item convenience** — yields the complete content-part lifecycle in one call |
+| *(content name)* | `EmitTextContent(text)`, `EmitArguments(args)`, `EmitSummaryPart(text)` | `IEnumerable` or `IAsyncEnumerable` of events | **Sub-item convenience** — yields the complete content-part lifecycle in one call |
 
 **Rule of thumb**: If a method returns a single event, it starts with `Emit`. If it returns a builder, it starts with `Add`. If it returns an enumerable of events, it's a convenience generator named after the content it produces.
 
@@ -745,7 +745,7 @@ yield return text.EmitDone();
 yield return message.EmitDone();
 ```
 
-Or use the `TextContent(string, IEnumerable<ResponseMessageAnnotation>)` convenience on `OutputItemMessageBuilder` to handle the full sequence in one call:
+Or use the `EmitTextContent(string, IEnumerable<ResponseMessageAnnotation>)` convenience on `OutputItemMessageBuilder` to handle the full sequence in one call:
 
 ```csharp
 var message = stream.AddOutputItemMessage();
@@ -779,7 +779,7 @@ yield return refusal.EmitDone();
 yield return message.EmitDone();
 ```
 
-Or use the `RefusalContent(string)` convenience for the common case:
+Or use the `EmitRefusalContent(string)` convenience for the common case:
 
 ```csharp
 var message = stream.AddOutputItemMessage();
@@ -935,12 +935,12 @@ The library provides specialised builders for each tool call type. Each also has
 
 | Builder | Factory Method (`Add*`) | Builder Lifecycle | Sub-Item Convenience |
 |---|---|---|---|
-| `OutputItemCodeInterpreterCallBuilder` | `AddOutputItemCodeInterpreterCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitInterpreting()` → `EmitCodeDelta()` → `EmitCodeDone()` → `EmitCompleted()` → `EmitDone()` | `Code(string\|IAsyncEnumerable<string>)` |
+| `OutputItemCodeInterpreterCallBuilder` | `AddOutputItemCodeInterpreterCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitInterpreting()` → `EmitCodeDelta()` → `EmitCodeDone()` → `EmitCompleted()` → `EmitDone()` | `EmitCode(string\|IAsyncEnumerable<string>)` |
 | `OutputItemFileSearchCallBuilder` | `AddOutputItemFileSearchCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitSearching()` → `EmitCompleted()` → `EmitDone()` | — |
 | `OutputItemWebSearchCallBuilder` | `AddOutputItemWebSearchCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitSearching()` → `EmitCompleted()` → `EmitDone()` | — |
 | `OutputItemImageGenerationCallBuilder` | `AddOutputItemImageGenerationCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitGenerating()` → `EmitPartialImage()` → `EmitCompleted()` → `EmitDone(result)` | — |
-| `OutputItemMcpCallBuilder` | `AddOutputItemMcpCall(serverLabel, name)` | `EmitAdded()` → `EmitInProgress()` → `EmitArgumentsDelta()` → `EmitArgumentsDone()` → `EmitCompleted()` / `EmitFailed()` → `EmitDone()` | `Arguments(string\|IAsyncEnumerable<string>)` |
-| `OutputItemCustomToolCallBuilder` | `AddOutputItemCustomToolCall(callId, name)` | `EmitAdded()` → `EmitInputDelta()` → `EmitInputDone()` → `EmitDone()` | `Input(string\|IAsyncEnumerable<string>)` |
+| `OutputItemMcpCallBuilder` | `AddOutputItemMcpCall(serverLabel, name)` | `EmitAdded()` → `EmitInProgress()` → `EmitArgumentsDelta()` → `EmitArgumentsDone()` → `EmitCompleted()` / `EmitFailed()` → `EmitDone()` | `EmitArguments(string\|IAsyncEnumerable<string>)` |
+| `OutputItemCustomToolCallBuilder` | `AddOutputItemCustomToolCall(callId, name)` | `EmitAdded()` → `EmitInputDelta()` → `EmitInputDone()` → `EmitDone()` | `EmitInput(string\|IAsyncEnumerable<string>)` |
 
 Each builder enforces its own lifecycle ordering — follow the method progression from left to right.
 
@@ -959,7 +959,7 @@ For simple output items that only need an added → done pair, convenience gener
 | `EmitOutputItemApplyPatchCallOutput(callId, status)` | Apply-patch tool call output |
 | `EmitOutputItemCustomToolCallOutput(callId, output)` | Custom tool call output |
 | `EmitOutputItemMcpApprovalRequest(serverLabel, name, arguments)` | MCP approval request |
-| `EmitOutputItemMcpApprovalResponse(approvalRequestId, approve)` | MCP approval response |
+| `EmitOutputItemMcpApprovalResponse(approvalRequestId, approved)` | MCP approval response |
 
 Example:
 

@@ -47,6 +47,34 @@ public class ResponsesModelExtensionsTests
     }
 
     [Test]
+    public void StreamingUpdateDeltaSetter_AssignsInputDeltaForCustomToolCalls()
+    {
+        StreamingResponseUpdate update = Read<StreamingResponseUpdate>(
+            """{"type":"response.custom_tool_call_input.delta","sequence_number":1,"item_id":"ctc_1","output_index":0,"delta":"a"}""");
+
+        update.Delta = "b";
+
+        Assert.That(((StreamingResponseCustomToolCallInputDeltaUpdate)update).InputDelta, Is.EqualTo("b"));
+        Assert.That(update.Delta, Is.EqualTo("b"));
+        Assert.That(ModelReaderWriter.Write(update).ToString(), Does.Contain("\"delta\":\"b\""));
+    }
+
+    [Test]
+    public void StreamingUpdateSetters_NullOnRequiredTypedProperty_Throws()
+    {
+        StreamingResponseUpdate update = Read<StreamingResponseUpdate>(
+            """{"type":"response.function_call_arguments.delta","sequence_number":1,"item_id":"fc_1","output_index":0,"delta":"{"}""");
+
+        Assert.Throws<ArgumentNullException>(() => update.OutputIndex = null);
+        Assert.Throws<ArgumentNullException>(() => update.Delta = null);
+        Assert.Throws<ArgumentNullException>(() => update.ItemId = null);
+
+        var wire = ModelReaderWriter.Write(update).ToString();
+        Assert.That(wire, Does.Contain("\"output_index\":0"));
+        Assert.That(wire, Does.Contain("\"delta\":\"{\""));
+    }
+
+    [Test]
     public void McpToolCallStatus_UnknownValue_ReturnsNull()
     {
         var item = Read<McpToolCallItem>(

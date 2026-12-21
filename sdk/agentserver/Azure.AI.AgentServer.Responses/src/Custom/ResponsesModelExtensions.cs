@@ -134,12 +134,13 @@ public static class ResponsesModelExtensions
         /// Gets or sets the <c>item_id</c> of the update. When the runtime type models
         /// <c>ItemId</c>, this reads and assigns that property; otherwise it uses the JSON patch.
         /// </summary>
+        /// <exception cref="ArgumentNullException">The value is <see langword="null"/> and the runtime type models <c>ItemId</c>, where the field is required.</exception>
         public string? ItemId
         {
-            get => TryGetTypedProperty(update, "ItemId", out var typed) ? (string?)typed : GetString(ref update.Patch, ItemIdPath.Span);
+            get => TryGetTypedProperty(update, ItemIdPropertyNames, out var typed) ? (string?)typed : GetString(ref update.Patch, ItemIdPath.Span);
             set
             {
-                if (!TrySetTypedProperty(update, "ItemId", value))
+                if (!TrySetTypedProperty(update, ItemIdPropertyNames, value))
                 {
                     SetOrClear(ref update.Patch, ItemIdPath.Span, value);
                 }
@@ -150,12 +151,13 @@ public static class ResponsesModelExtensions
         /// Gets or sets the <c>output_index</c> of the update. When the runtime type models
         /// <c>OutputIndex</c>, this reads and assigns that property; otherwise it uses the JSON patch.
         /// </summary>
+        /// <exception cref="ArgumentNullException">The value is <see langword="null"/> and the runtime type models <c>OutputIndex</c>, where the field is required.</exception>
         public int? OutputIndex
         {
-            get => TryGetTypedProperty(update, "OutputIndex", out var typed) ? (int?)typed : GetInt32(ref update.Patch, OutputIndexPath.Span);
+            get => TryGetTypedProperty(update, OutputIndexPropertyNames, out var typed) ? (int?)typed : GetInt32(ref update.Patch, OutputIndexPath.Span);
             set
             {
-                if (TrySetTypedProperty(update, "OutputIndex", value))
+                if (TrySetTypedProperty(update, OutputIndexPropertyNames, value))
                 {
                     return;
                 }
@@ -173,14 +175,15 @@ public static class ResponsesModelExtensions
 
         /// <summary>
         /// Gets or sets the <c>delta</c> of the update. When the runtime type models
-        /// <c>Delta</c>, this reads and assigns that property; otherwise it uses the JSON patch.
+        /// <c>Delta</c> (or <c>InputDelta</c>), this reads and assigns that property; otherwise it uses the JSON patch.
         /// </summary>
+        /// <exception cref="ArgumentNullException">The value is <see langword="null"/> and the runtime type models the delta, where the field is required.</exception>
         public string? Delta
         {
-            get => TryGetTypedProperty(update, "Delta", out var typed) ? typed?.ToString() : GetString(ref update.Patch, DeltaPath.Span);
+            get => TryGetTypedProperty(update, DeltaPropertyNames, out var typed) ? typed?.ToString() : GetString(ref update.Patch, DeltaPath.Span);
             set
             {
-                if (!TrySetTypedProperty(update, "Delta", value))
+                if (!TrySetTypedProperty(update, DeltaPropertyNames, value))
                 {
                     SetOrClear(ref update.Patch, DeltaPath.Span, value);
                 }
@@ -191,12 +194,13 @@ public static class ResponsesModelExtensions
         /// Gets or sets the <c>input</c> of the update. When the runtime type models
         /// <c>Input</c>, this reads and assigns that property; otherwise it uses the JSON patch.
         /// </summary>
+        /// <exception cref="ArgumentNullException">The value is <see langword="null"/> and the runtime type models <c>Input</c>, where the field is required.</exception>
         public string? Input
         {
-            get => TryGetTypedProperty(update, "Input", out var typed) ? (string?)typed : GetString(ref update.Patch, InputPath.Span);
+            get => TryGetTypedProperty(update, InputPropertyNames, out var typed) ? (string?)typed : GetString(ref update.Patch, InputPath.Span);
             set
             {
-                if (!TrySetTypedProperty(update, "Input", value))
+                if (!TrySetTypedProperty(update, InputPropertyNames, value))
                 {
                     SetOrClear(ref update.Patch, InputPath.Span, value);
                 }
@@ -310,9 +314,29 @@ public static class ResponsesModelExtensions
     // Most OpenAI update types model item_id, output_index, delta or input as typed properties. Writing
     // only the patch would change the wire but leave the typed property stale (and the patch still
     // reflects the original JSON), so read and assign the typed property when the runtime type has one.
-    private static bool TryGetTypedProperty(StreamingResponseUpdate update, string name, out object? value)
+    // StreamingResponseCustomToolCallInputDeltaUpdate names its delta InputDelta.
+    private static readonly string[] DeltaPropertyNames = ["Delta", "InputDelta"];
+    private static readonly string[] ItemIdPropertyNames = ["ItemId"];
+    private static readonly string[] OutputIndexPropertyNames = ["OutputIndex"];
+    private static readonly string[] InputPropertyNames = ["Input"];
+
+    private static System.Reflection.PropertyInfo? FindTypedProperty(StreamingResponseUpdate update, string[] names)
     {
-        var property = update.GetType().GetProperty(name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        foreach (var name in names)
+        {
+            var property = update.GetType().GetProperty(name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+            if (property is not null)
+            {
+                return property;
+            }
+        }
+
+        return null;
+    }
+
+    private static bool TryGetTypedProperty(StreamingResponseUpdate update, string[] names, out object? value)
+    {
+        var property = FindTypedProperty(update, names);
         if (property?.GetMethod is not { IsPublic: true }
             || (property.PropertyType != typeof(string) && property.PropertyType != typeof(int) && property.PropertyType != typeof(BinaryData)))
         {
@@ -324,23 +348,25 @@ public static class ResponsesModelExtensions
         return true;
     }
 
-    private static bool TrySetTypedProperty(StreamingResponseUpdate update, string name, object? value)
+    private static bool TrySetTypedProperty(StreamingResponseUpdate update, string[] names, object? value)
     {
-        var property = update.GetType().GetProperty(name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        var property = FindTypedProperty(update, names);
         if (property?.SetMethod is not { IsPublic: true })
         {
             return false;
+        }
+
+        // The typed properties are required wire fields. Clearing one through the patch would leave
+        // the typed value and the patch disagreeing (and BinaryData deltas would fail to serialize).
+        if (value is null)
+        {
+            throw new ArgumentNullException(nameof(value), $"{update.GetType().Name}.{property.Name} is required and cannot be cleared.");
         }
 
         object? typedValue = value;
         if (property.PropertyType == typeof(BinaryData) && value is string text)
         {
             typedValue = BinaryData.FromString(text);
-        }
-        else if (value is null && property.PropertyType.IsValueType && Nullable.GetUnderlyingType(property.PropertyType) is null)
-        {
-            // A non-nullable typed property cannot hold null; fall back to removing the patch value.
-            return false;
         }
         else if (value is not null && !property.PropertyType.IsInstanceOfType(value))
         {
