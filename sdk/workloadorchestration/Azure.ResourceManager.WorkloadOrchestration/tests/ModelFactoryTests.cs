@@ -299,6 +299,78 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
         }
 
         [Test]
+        public void MetadataPatchFactoryPreservesHierarchyCollectionPresence(
+            [Values("W", "J")] string format,
+            [Values(false, true)] bool linkedDefined,
+            [Values(false, true)] bool unlinkedDefined)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            var omitted = ArmWorkloadOrchestrationModelFactory.ConfigTemplateMetadataPatchProperties();
+            AssertJsonPropertyPresence(omitted, "linkedHierarchies", false, options);
+            AssertJsonPropertyPresence(omitted, "unLinkedHierarchies", false, options);
+
+            var properties = ArmWorkloadOrchestrationModelFactory.ConfigTemplateMetadataPatchProperties(
+                linkedHierarchies: linkedDefined ? Array.Empty<EdgeConfigTemplateHierarchyMetadata>() : null,
+                unlinkedHierarchies: unlinkedDefined ? Array.Empty<EdgeConfigTemplateHierarchyMetadata>() : null);
+            AssertJsonPropertyPresence(properties, "linkedHierarchies", linkedDefined, options, expectedCount: 0);
+            AssertJsonPropertyPresence(properties, "unLinkedHierarchies", unlinkedDefined, options, expectedCount: 0);
+
+            var patch = ArmWorkloadOrchestrationModelFactory.ConfigTemplateMetadataPatch(properties);
+            using var document = JsonDocument.Parse(ModelReaderWriter.Write(patch, options, AzureResourceManagerWorkloadOrchestrationContext.Default));
+            var serializedProperties = document.RootElement.GetProperty("properties");
+            Assert.That(serializedProperties.TryGetProperty("linkedHierarchies", out _), Is.EqualTo(linkedDefined));
+            Assert.That(serializedProperties.TryGetProperty("unLinkedHierarchies", out _), Is.EqualTo(unlinkedDefined));
+
+            properties.LinkedHierarchies.Add(new EdgeConfigTemplateHierarchyMetadata { Level = "level" });
+            properties.UnlinkedHierarchies.Add(new EdgeConfigTemplateHierarchyMetadata { Level = "level" });
+            AssertJsonPropertyPresence(properties, "linkedHierarchies", true, options, expectedCount: 1);
+            AssertJsonPropertyPresence(properties, "unLinkedHierarchies", true, options, expectedCount: 1);
+            AssertJsonPropertyPresence(omitted, "linkedHierarchies", false, options);
+            AssertJsonPropertyPresence(omitted, "unLinkedHierarchies", false, options);
+        }
+
+        [TestCase("W")]
+        [TestCase("J")]
+        public void BulkReviewSolutionFactoryPreservesDependencyCollectionPresence(string format)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            var omitted = ArmWorkloadOrchestrationModelFactory.BulkReviewSolutionContent();
+            var explicitNull = ArmWorkloadOrchestrationModelFactory.BulkReviewSolutionContent(solutionDependencies: null);
+            var dependencies = new List<EdgeSolutionDependencyContent>();
+            var explicitEmpty = ArmWorkloadOrchestrationModelFactory.BulkReviewSolutionContent(solutionDependencies: dependencies);
+            AssertJsonPropertyPresence(omitted, "solutionDependencies", false, options);
+            AssertJsonPropertyPresence(explicitNull, "solutionDependencies", false, options);
+            AssertJsonPropertyPresence(explicitEmpty, "solutionDependencies", true, options, expectedCount: 0);
+
+            dependencies.Add(new EdgeSolutionDependencyContent());
+            AssertJsonPropertyPresence(explicitEmpty, "solutionDependencies", true, options, expectedCount: 0);
+            var populated = ArmWorkloadOrchestrationModelFactory.BulkReviewSolutionContent(solutionDependencies: dependencies);
+            AssertJsonPropertyPresence(populated, "solutionDependencies", true, options, expectedCount: 1);
+
+            omitted.SolutionDependencies.Add(new EdgeSolutionDependencyContent());
+            AssertJsonPropertyPresence(omitted, "solutionDependencies", true, options, expectedCount: 1);
+            AssertJsonPropertyPresence(explicitNull, "solutionDependencies", false, options);
+        }
+
+        [TestCase("W")]
+        [TestCase("J")]
+        public void BulkReviewTargetFactoryPreservesDependencyCollectionPresence(string format)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            var targetId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Edge/targets/t1");
+            var omitted = ArmWorkloadOrchestrationModelFactory.BulkReviewTargetDetails(targetId);
+            var explicitNull = ArmWorkloadOrchestrationModelFactory.BulkReviewTargetDetails(targetId, solutionDependencies: null);
+            var explicitEmpty = ArmWorkloadOrchestrationModelFactory.BulkReviewTargetDetails(targetId, solutionDependencies: Array.Empty<EdgeSolutionDependencyContent>());
+            AssertJsonPropertyPresence(omitted, "solutionDependencies", false, options);
+            AssertJsonPropertyPresence(explicitNull, "solutionDependencies", false, options);
+            AssertJsonPropertyPresence(explicitEmpty, "solutionDependencies", true, options, expectedCount: 0);
+
+            omitted.SolutionDependencies.Add(new EdgeSolutionDependencyContent());
+            AssertJsonPropertyPresence(omitted, "solutionDependencies", true, options, expectedCount: 1);
+            AssertJsonPropertyPresence(explicitNull, "solutionDependencies", false, options);
+        }
+
+        [Test]
         public void HiddenBinaryCompatibilityOverloadsMatchShippedGaSignatures()
         {
             var factoryType = typeof(ArmWorkloadOrchestrationModelFactory);
@@ -386,12 +458,17 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             AssertJsonPropertyPresence(svResult, "solutionDependencies", expectedPresent: false, ModelReaderWriterOptions.Json);
         }
 
-        private static void AssertJsonPropertyPresence<T>(T model, string propertyName, bool expectedPresent, ModelReaderWriterOptions options = null)
+        private static void AssertJsonPropertyPresence<T>(T model, string propertyName, bool expectedPresent, ModelReaderWriterOptions options = null, int? expectedCount = null)
             where T : IPersistableModel<T>
         {
             var data = ModelReaderWriter.Write(model, options ?? ModelReaderWriterOptions.Json, AzureResourceManagerWorkloadOrchestrationContext.Default);
             using var document = JsonDocument.Parse(data);
-            Assert.That(document.RootElement.TryGetProperty(propertyName, out _), Is.EqualTo(expectedPresent), $"Expected '{propertyName}' presence={expectedPresent} in {data}");
+            Assert.That(document.RootElement.TryGetProperty(propertyName, out var property), Is.EqualTo(expectedPresent), $"Expected '{propertyName}' presence={expectedPresent} in {data}");
+            if (expectedPresent && expectedCount.HasValue)
+            {
+                Assert.That(property.ValueKind, Is.EqualTo(JsonValueKind.Array));
+                Assert.That(property.GetArrayLength(), Is.EqualTo(expectedCount.Value));
+            }
         }
     }
 }

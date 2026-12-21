@@ -17,6 +17,10 @@ using Microsoft.TypeSpec.Generator.Customizations;
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
+    // Preserve omitted optional collections until the generator is fixed: https://github.com/Azure/azure-sdk-for-net/issues/65808.
+    [CodeGenSuppress("ConfigTemplateMetadataPatchProperties", typeof(ResourceIdentifier), typeof(IEnumerable<EdgeConfigTemplateHierarchyMetadata>), typeof(IEnumerable<EdgeConfigTemplateHierarchyMetadata>))]
+    [CodeGenSuppress("BulkReviewSolutionContent", typeof(IEnumerable<BulkReviewTargetDetails>), typeof(string), typeof(IEnumerable<EdgeSolutionDependencyContent>), typeof(string))]
+    [CodeGenSuppress("BulkReviewTargetDetails", typeof(ResourceIdentifier), typeof(IEnumerable<EdgeSolutionDependencyContent>), typeof(string), typeof(string))]
     [CodeGenSuppress("BulkPublishTargetDetails", typeof(ResourceIdentifier), typeof(IEnumerable<EdgeSolutionDependencyContent>), typeof(string), typeof(ResourceIdentifier), typeof(string))]
     [CodeGenSuppress("BulkPublishTargetDetails", typeof(ResourceIdentifier), typeof(string))]
     [CodeGenSuppress("EdgeConfigTemplateVersionProperties", typeof(BinaryData), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
@@ -31,6 +35,60 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
     [CodeGenSuppress("EdgeSolutionVersionProperties", typeof(string), typeof(Nullable<int>), typeof(string), typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(string), typeof(string), typeof(Nullable<SolutionInstanceState>), typeof(string), typeof(IEnumerable<EdgeSolutionDependency>), typeof(ResponseError), typeof(string), typeof(Nullable<EdgeJobType>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
     public static partial class ArmWorkloadOrchestrationModelFactory
     {
+        // Preserve omitted PATCH lists rather than emitting empty updates: https://github.com/Azure/azure-sdk-for-net/issues/65808.
+        /// <summary> The updatable properties of the ConfigTemplateMetadata. </summary>
+        /// <param name="contextId"> ArmId of Context. </param>
+        /// <param name="linkedHierarchies"> Hierarchy ARM Ids. </param>
+        /// <param name="unlinkedHierarchies"> Hierarchy ARM Ids. </param>
+        /// <returns> A new <see cref="Models.ConfigTemplateMetadataPatchProperties"/> instance for mocking. </returns>
+        public static ConfigTemplateMetadataPatchProperties ConfigTemplateMetadataPatchProperties(
+            ResourceIdentifier contextId = default,
+            IEnumerable<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies = default,
+            IEnumerable<EdgeConfigTemplateHierarchyMetadata> unlinkedHierarchies = default)
+            => new ConfigTemplateMetadataPatchProperties(
+                contextId,
+                linkedHierarchies?.ToList() ?? (IList<EdgeConfigTemplateHierarchyMetadata>)new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>(),
+                unlinkedHierarchies?.ToList() ?? (IList<EdgeConfigTemplateHierarchyMetadata>)new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>(),
+                default);
+
+        // Preserve omitted dependencies rather than defining an empty list: https://github.com/Azure/azure-sdk-for-net/issues/65808.
+        /// <summary> Bulk publish solution parameter. </summary>
+        /// <param name="targets"> Targets to which solution needs to be published. </param>
+        /// <param name="solutionInstanceName"> Name of the solution instance. </param>
+        /// <param name="solutionDependencies"> Solution dependencies. </param>
+        /// <param name="solutionConfiguration"> Configuration of solution. </param>
+        /// <returns> A new <see cref="Models.BulkReviewSolutionContent"/> instance for mocking. </returns>
+        public static BulkReviewSolutionContent BulkReviewSolutionContent(
+            IEnumerable<BulkReviewTargetDetails> targets = default,
+            string solutionInstanceName = default,
+            IEnumerable<EdgeSolutionDependencyContent> solutionDependencies = default,
+            string solutionConfiguration = default)
+            => new BulkReviewSolutionContent(
+                targets?.ToList() ?? (IList<BulkReviewTargetDetails>)new ChangeTrackingList<BulkReviewTargetDetails>(),
+                solutionInstanceName,
+                solutionDependencies?.ToList() ?? (IList<EdgeSolutionDependencyContent>)new ChangeTrackingList<EdgeSolutionDependencyContent>(),
+                solutionConfiguration,
+                default);
+
+        // Preserve omitted dependencies rather than defining an empty list: https://github.com/Azure/azure-sdk-for-net/issues/65808.
+        /// <summary> Bulk publish target details. </summary>
+        /// <param name="targetId"> ArmId of Target. </param>
+        /// <param name="solutionDependencies"> Solution dependencies. </param>
+        /// <param name="solutionInstanceName"> Name of the solution instance. </param>
+        /// <param name="solutionConfiguration"> Configuration of solution. </param>
+        /// <returns> A new <see cref="Models.BulkReviewTargetDetails"/> instance for mocking. </returns>
+        public static BulkReviewTargetDetails BulkReviewTargetDetails(
+            ResourceIdentifier targetId = default,
+            IEnumerable<EdgeSolutionDependencyContent> solutionDependencies = default,
+            string solutionInstanceName = default,
+            string solutionConfiguration = default)
+            => new BulkReviewTargetDetails(
+                targetId,
+                solutionDependencies?.ToList() ?? (IList<EdgeSolutionDependencyContent>)new ChangeTrackingList<EdgeSolutionDependencyContent>(),
+                solutionInstanceName,
+                solutionConfiguration,
+                default);
+
         // Keep the shipped parameter order so that calls passing a positional null remain unambiguous.
         /// <summary> Creates a new instance of <see cref="Models.BulkPublishTargetDetails"/> for mocking. </summary>
         /// <param name="targetId"> ArmId of Target. </param>

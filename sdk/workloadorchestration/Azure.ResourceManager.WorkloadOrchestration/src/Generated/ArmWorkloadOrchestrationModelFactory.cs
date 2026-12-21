@@ -796,33 +796,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new BulkPublishSolutionContent((targets ?? new ChangeTrackingList<BulkPublishTargetDetails>()).ToList(), solutionInstanceName, (solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependencyContent>()).ToList(), solutionConfiguration, default);
         }
 
-        /// <summary> Bulk publish solution parameter. </summary>
-        /// <param name="targets"> Targets to which solution needs to be published. </param>
-        /// <param name="solutionInstanceName"> Name of the solution instance. </param>
-        /// <param name="solutionDependencies"> Solution dependencies. </param>
-        /// <param name="solutionConfiguration"> Configuration of solution. </param>
-        /// <returns> A new <see cref="Models.BulkReviewSolutionContent"/> instance for mocking. </returns>
-        public static BulkReviewSolutionContent BulkReviewSolutionContent(IEnumerable<BulkReviewTargetDetails> targets = default, string solutionInstanceName = default, IEnumerable<EdgeSolutionDependencyContent> solutionDependencies = default, string solutionConfiguration = default)
-        {
-            targets ??= new ChangeTrackingList<BulkReviewTargetDetails>();
-            solutionDependencies ??= new ChangeTrackingList<EdgeSolutionDependencyContent>();
-
-            return new BulkReviewSolutionContent((targets ?? new ChangeTrackingList<BulkReviewTargetDetails>()).ToList(), solutionInstanceName, (solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependencyContent>()).ToList(), solutionConfiguration, default);
-        }
-
-        /// <summary> Bulk publish target details. </summary>
-        /// <param name="targetId"> ArmId of Target. </param>
-        /// <param name="solutionDependencies"> Solution dependencies. </param>
-        /// <param name="solutionInstanceName"> Name of the solution instance. </param>
-        /// <param name="solutionConfiguration"> Configuration of solution. </param>
-        /// <returns> A new <see cref="Models.BulkReviewTargetDetails"/> instance for mocking. </returns>
-        public static BulkReviewTargetDetails BulkReviewTargetDetails(ResourceIdentifier targetId = default, IEnumerable<EdgeSolutionDependencyContent> solutionDependencies = default, string solutionInstanceName = default, string solutionConfiguration = default)
-        {
-            solutionDependencies ??= new ChangeTrackingList<EdgeSolutionDependencyContent>();
-
-            return new BulkReviewTargetDetails(targetId, (solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependencyContent>()).ToList(), solutionInstanceName, solutionConfiguration, default);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -1555,19 +1528,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public static ConfigTemplateMetadataPatch ConfigTemplateMetadataPatch(ConfigTemplateMetadataPatchProperties properties = default)
         {
             return new ConfigTemplateMetadataPatch(properties, default);
-        }
-
-        /// <summary> The updatable properties of the ConfigTemplateMetadata. </summary>
-        /// <param name="contextId"> ArmId of Context. </param>
-        /// <param name="linkedHierarchies"> Hierarchy ARM Ids. </param>
-        /// <param name="unlinkedHierarchies"> Hierarchy ARM Ids. </param>
-        /// <returns> A new <see cref="Models.ConfigTemplateMetadataPatchProperties"/> instance for mocking. </returns>
-        public static ConfigTemplateMetadataPatchProperties ConfigTemplateMetadataPatchProperties(ResourceIdentifier contextId = default, IEnumerable<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies = default, IEnumerable<EdgeConfigTemplateHierarchyMetadata> unlinkedHierarchies = default)
-        {
-            linkedHierarchies ??= new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>();
-            unlinkedHierarchies ??= new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>();
-
-            return new ConfigTemplateMetadataPatchProperties(contextId, (linkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>()).ToList(), (unlinkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>()).ToList(), default);
         }
 
         /// <summary> Hierarchy Configuration Metadata Resource attached to a Target or Site. </summary>
