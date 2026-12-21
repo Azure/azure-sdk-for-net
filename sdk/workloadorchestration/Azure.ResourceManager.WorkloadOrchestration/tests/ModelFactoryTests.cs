@@ -120,11 +120,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
         {
             // EdgeConfigTemplateVersionProperties: omitted, null, positional, named
             var configDefault = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties();
-            Assert.That(configDefault.ConfigurationsData, Is.Null);
+            Assert.That(configDefault.ConfigurationsData.ToObjectFromJson<string>(), Is.Null);
             var configNull = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(null);
-            Assert.That(configNull.ConfigurationsData, Is.Null);
+            Assert.That(configNull.ConfigurationsData.ToObjectFromJson<string>(), Is.Null);
             var configBothNull = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(null, null);
-            Assert.That(configBothNull.ConfigurationsData, Is.Null);
+            Assert.That(configBothNull.ConfigurationsData.ToObjectFromJson<string>(), Is.Null);
             var configPositional1 = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties("yaml: 1");
             Assert.That(configPositional1.ConfigurationsData.ToObjectFromJson<string>(), Is.EqualTo("yaml: 1"));
             var configPositional2 = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties("yaml: 1", WorkloadOrchestrationProvisioningState.Succeeded);
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             var configNamed1 = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(configurations: "yaml: 2");
             Assert.That(configNamed1.ConfigurationsData.ToObjectFromJson<string>(), Is.EqualTo("yaml: 2"));
             var configNamedNull = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(configurations: null);
-            Assert.That(configNamedNull.ConfigurationsData, Is.Null);
+            Assert.That(configNamedNull.ConfigurationsData.ToObjectFromJson<string>(), Is.Null);
             var configNamedState = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(provisioningState: WorkloadOrchestrationProvisioningState.Succeeded);
             Assert.That(configNamedState.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
             var configNamedBoth = ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(
@@ -142,11 +142,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
 
             // EdgeSchemaVersionProperties: omitted, null, positional, named
             var schemaDefault = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties();
-            Assert.That(schemaDefault.ValueData, Is.Null);
+            Assert.That(schemaDefault.ValueData.ToObjectFromJson<string>(), Is.Null);
             var schemaNull = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(null);
-            Assert.That(schemaNull.ValueData, Is.Null);
+            Assert.That(schemaNull.ValueData.ToObjectFromJson<string>(), Is.Null);
             var schemaBothNull = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(null, null);
-            Assert.That(schemaBothNull.ValueData, Is.Null);
+            Assert.That(schemaBothNull.ValueData.ToObjectFromJson<string>(), Is.Null);
             var schemaPositional1 = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties("schema-1");
             Assert.That(schemaPositional1.ValueData.ToObjectFromJson<string>(), Is.EqualTo("schema-1"));
             var schemaPositional2 = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties("schema-1", WorkloadOrchestrationProvisioningState.Succeeded);
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             var schemaNamed1 = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(value: "schema-2");
             Assert.That(schemaNamed1.ValueData.ToObjectFromJson<string>(), Is.EqualTo("schema-2"));
             var schemaNamedNull = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(value: null);
-            Assert.That(schemaNamedNull.ValueData, Is.Null);
+            Assert.That(schemaNamedNull.ValueData.ToObjectFromJson<string>(), Is.Null);
             var schemaNamedState = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(provisioningState: WorkloadOrchestrationProvisioningState.Succeeded);
             Assert.That(schemaNamedState.ProvisioningState, Is.EqualTo(WorkloadOrchestrationProvisioningState.Succeeded));
             var schemaNamedBoth = ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(

@@ -28,6 +28,10 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return BinaryData.FromBytes(stream.ToArray());
         }
 
+        // Required raw-JSON fields need a JSON null token rather than an absent value.
+        internal static BinaryData FromRequiredString(string value)
+            => FromString(value) ?? BinaryData.FromString("null");
+
         internal static string ToString(BinaryData value)
         {
             if (value == null)

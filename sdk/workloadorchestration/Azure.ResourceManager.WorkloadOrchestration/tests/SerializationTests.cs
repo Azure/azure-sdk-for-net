@@ -12,8 +12,9 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
 {
     public class SerializationTests
     {
-        [Test]
-        public void EdgeSchemaVersionPropertiesRoundTripsStringObjectAndNullValue()
+        [TestCase("W")]
+        [TestCase("J")]
+        public void EdgeSchemaVersionPropertiesRoundTripsStringObjectAndNullValue(string format)
         {
             var fromString = ModelReaderWriter.Read<EdgeSchemaVersionProperties>(
                 BinaryData.FromString("""{"value":"schema-text","provisioningState":"Succeeded"}"""));
@@ -53,15 +54,16 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             Assert.That(namedLegacyCtor.Value, Is.EqualTo("named-schema"));
 
             legacyCtor.Value = null;
-            Assert.That(legacyCtor.ValueData, Is.Null);
             Assert.That(legacyCtor.Value, Is.Null);
+            AssertSerializedNull(legacyCtor, "value", format);
             Assert.Throws<ArgumentNullException>(() => _ = new EdgeSchemaVersionProperties(null));
             Assert.Throws<ArgumentNullException>(() => _ = new EdgeSchemaVersionProperties(value: null));
 #pragma warning restore CS0618
         }
 
-        [Test]
-        public void EdgeConfigTemplateVersionPropertiesRoundTripsStringObjectAndNullConfigurations()
+        [TestCase("W")]
+        [TestCase("J")]
+        public void EdgeConfigTemplateVersionPropertiesRoundTripsStringObjectAndNullConfigurations(string format)
         {
             var fromString = ModelReaderWriter.Read<EdgeConfigTemplateVersionProperties>(
                 BinaryData.FromString("""{"configurations":"yaml: 1","provisioningState":"Succeeded"}"""));
@@ -96,11 +98,49 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             Assert.That(namedLegacyCtor.Configurations, Is.EqualTo("yaml: 3"));
 
             legacyCtor.Configurations = null;
-            Assert.That(legacyCtor.ConfigurationsData, Is.Null);
             Assert.That(legacyCtor.Configurations, Is.Null);
+            AssertSerializedNull(legacyCtor, "configurations", format);
             Assert.Throws<ArgumentNullException>(() => _ = new EdgeConfigTemplateVersionProperties(null));
             Assert.Throws<ArgumentNullException>(() => _ = new EdgeConfigTemplateVersionProperties(configurations: null));
 #pragma warning restore CS0618
+        }
+
+        [TestCase("W")]
+        [TestCase("J")]
+        public void RequiredModelFactoryArgumentsSerializeJsonNullWhenOmitted(string format)
+        {
+            AssertSerializedNull(ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(), "value", format);
+            AssertSerializedNull(ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(), "configurations", format);
+            AssertSerializedNull(ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(value: null), "value", format);
+            AssertSerializedNull(ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(configurations: null), "configurations", format);
+            AssertSerializedNull(ArmWorkloadOrchestrationModelFactory.EdgeSchemaVersionProperties(null, null), "value", format);
+            AssertSerializedNull(ArmWorkloadOrchestrationModelFactory.EdgeConfigTemplateVersionProperties(null, null), "configurations", format);
+        }
+
+        [TestCase("W")]
+        [TestCase("J")]
+        public void OptionalLegacyPropertiesAndFactoryArgumentsRemainOmitted(string format)
+        {
+            var options = new ModelReaderWriterOptions(format);
+#pragma warning disable CS0618
+            var template = new EdgeSolutionTemplateVersionProperties("expression", new Dictionary<string, BinaryData>());
+            template.Configurations = null;
+            Assert.That(template.ConfigurationsData, Is.Null);
+#pragma warning restore CS0618
+            using JsonDocument templateDocument = JsonDocument.Parse(ModelReaderWriter.Write(template, options, AzureResourceManagerWorkloadOrchestrationContext.Default));
+            Assert.That(templateDocument.RootElement.TryGetProperty("configurations", out _), Is.False);
+
+            var templateFromFactory = ArmWorkloadOrchestrationModelFactory.EdgeSolutionTemplateVersionProperties();
+            Assert.That(templateFromFactory.ConfigurationsData, Is.Null);
+            using JsonDocument factoryDocument = JsonDocument.Parse(ModelReaderWriter.Write(templateFromFactory, options, AzureResourceManagerWorkloadOrchestrationContext.Default));
+            Assert.That(factoryDocument.RootElement.TryGetProperty("configurations", out _), Is.False);
+
+            var solution = ArmWorkloadOrchestrationModelFactory.EdgeSolutionVersionProperties();
+            Assert.That(solution.ConfigurationData, Is.Null);
+            Assert.That(solution.TargetLevelConfigurationData, Is.Null);
+            using JsonDocument solutionDocument = JsonDocument.Parse(ModelReaderWriter.Write(solution, options, AzureResourceManagerWorkloadOrchestrationContext.Default));
+            Assert.That(solutionDocument.RootElement.TryGetProperty("configuration", out _), Is.False);
+            Assert.That(solutionDocument.RootElement.TryGetProperty("targetLevelConfiguration", out _), Is.False);
         }
 
         [Test]
@@ -175,6 +215,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             Assert.That(fromNull.Configuration, Is.Null);
             Assert.That(fromNull.TargetLevelConfiguration, Is.Null);
 #pragma warning restore CS0618
+        }
+
+        private static void AssertSerializedNull<T>(T model, string propertyName, string format)
+            where T : IPersistableModel<T>
+        {
+            using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(
+                model, new ModelReaderWriterOptions(format), AzureResourceManagerWorkloadOrchestrationContext.Default));
+            Assert.That(document.RootElement.GetProperty(propertyName).ValueKind, Is.EqualTo(JsonValueKind.Null));
         }
     }
 }

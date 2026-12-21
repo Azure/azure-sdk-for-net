@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public string Configurations
         {
             get => BinaryDataStringShim.ToString(ConfigurationsData);
-            set => ConfigurationsData = BinaryDataStringShim.FromString(value);
+            set => ConfigurationsData = BinaryDataStringShim.FromRequiredString(value);
         }
     }
 }

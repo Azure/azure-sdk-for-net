@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             }
 
             return new EdgeConfigTemplateVersionProperties(
-                configurationsData ?? BinaryDataStringShim.FromString(configurations),
+                configurationsData ?? BinaryDataStringShim.FromRequiredString(configurations),
                 provisioningState,
                 default);
         }
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             }
 
             return new EdgeSchemaVersionProperties(
-                valueData ?? BinaryDataStringShim.FromString(value),
+                valueData ?? BinaryDataStringShim.FromRequiredString(value),
                 provisioningState,
                 default);
         }
