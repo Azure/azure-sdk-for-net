@@ -1,6 +1,6 @@
 # Release History
 
-## 1.6.0 (2026-12-08)
+## 1.6.0 (2026-12-21)
 
 ### Features Added
 
