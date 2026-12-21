@@ -424,29 +424,29 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> A class that represents the outbound edges from a given node. </summary>
-        /// <param name="sku"> Gets or sets the Workload Profile SKUs. </param>
+        /// <param name="skus"> Gets or sets the Workload Profile SKUs. </param>
         /// <param name="workloadProfileTypes"> Gets or sets the Workload Profile Types. </param>
         /// <param name="targetLocations"> Gets or sets the Azure Locations. </param>
         /// <param name="currencies"> Gets or sets the Azure Currency. </param>
         /// <param name="savingsOptions"> Gets or sets the Assessment Savings Options. </param>
-        /// <param name="licensingProgram"> Gets or sets the Licensing Program. </param>
+        /// <param name="licensingPrograms"> Gets or sets the Licensing Program. </param>
         /// <returns> A new <see cref="Models.ContainerAppsAssessmentOptionsOutboundEdgeGroup"/> instance for mocking. </returns>
-        public static ContainerAppsAssessmentOptionsOutboundEdgeGroup ContainerAppsAssessmentOptionsOutboundEdgeGroup(IEnumerable<ContainerAppsWorkloadProfileSku> sku = default, IEnumerable<ContainerAppsWorkloadProfileType> workloadProfileTypes = default, IEnumerable<AzureLocation> targetLocations = default, IEnumerable<AzureCurrency> currencies = default, IEnumerable<ContainerAppsAssessmentSavingsOption> savingsOptions = default, IEnumerable<ContainerAppsAssessmentLicensingProgram> licensingProgram = default)
+        public static ContainerAppsAssessmentOptionsOutboundEdgeGroup ContainerAppsAssessmentOptionsOutboundEdgeGroup(IEnumerable<ContainerAppsWorkloadProfileSku> skus = default, IEnumerable<ContainerAppsWorkloadProfileType> workloadProfileTypes = default, IEnumerable<AzureLocation> targetLocations = default, IEnumerable<AzureCurrency> currencies = default, IEnumerable<ContainerAppsAssessmentSavingsOption> savingsOptions = default, IEnumerable<ContainerAppsAssessmentLicensingProgram> licensingPrograms = default)
         {
-            sku ??= new ChangeTrackingList<ContainerAppsWorkloadProfileSku>();
+            skus ??= new ChangeTrackingList<ContainerAppsWorkloadProfileSku>();
             workloadProfileTypes ??= new ChangeTrackingList<ContainerAppsWorkloadProfileType>();
             targetLocations ??= new ChangeTrackingList<AzureLocation>();
             currencies ??= new ChangeTrackingList<AzureCurrency>();
             savingsOptions ??= new ChangeTrackingList<ContainerAppsAssessmentSavingsOption>();
-            licensingProgram ??= new ChangeTrackingList<ContainerAppsAssessmentLicensingProgram>();
+            licensingPrograms ??= new ChangeTrackingList<ContainerAppsAssessmentLicensingProgram>();
 
             return new ContainerAppsAssessmentOptionsOutboundEdgeGroup(
-                (sku ?? new ChangeTrackingList<ContainerAppsWorkloadProfileSku>()).ToList(),
+                (skus ?? new ChangeTrackingList<ContainerAppsWorkloadProfileSku>()).ToList(),
                 (workloadProfileTypes ?? new ChangeTrackingList<ContainerAppsWorkloadProfileType>()).ToList(),
                 (targetLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 (currencies ?? new ChangeTrackingList<AzureCurrency>()).ToList(),
                 (savingsOptions ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsOption>()).ToList(),
-                (licensingProgram ?? new ChangeTrackingList<ContainerAppsAssessmentLicensingProgram>()).ToList(),
+                (licensingPrograms ?? new ChangeTrackingList<ContainerAppsAssessmentLicensingProgram>()).ToList(),
                 default);
         }
 

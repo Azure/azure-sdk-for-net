@@ -19,43 +19,43 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentOptionsOutboundEdgeGroup"/>. </summary>
-        /// <param name="sku"> Gets or sets the Workload Profile SKUs. </param>
+        /// <param name="skus"> Gets or sets the Workload Profile SKUs. </param>
         /// <param name="workloadProfileTypes"> Gets or sets the Workload Profile Types. </param>
         /// <param name="targetLocations"> Gets or sets the Azure Locations. </param>
         /// <param name="currencies"> Gets or sets the Azure Currency. </param>
         /// <param name="savingsOptions"> Gets or sets the Assessment Savings Options. </param>
-        /// <param name="licensingProgram"> Gets or sets the Licensing Program. </param>
-        internal ContainerAppsAssessmentOptionsOutboundEdgeGroup(IEnumerable<ContainerAppsWorkloadProfileSku> sku, IEnumerable<ContainerAppsWorkloadProfileType> workloadProfileTypes, IEnumerable<AzureLocation> targetLocations, IEnumerable<AzureCurrency> currencies, IEnumerable<ContainerAppsAssessmentSavingsOption> savingsOptions, IEnumerable<ContainerAppsAssessmentLicensingProgram> licensingProgram)
+        /// <param name="licensingPrograms"> Gets or sets the Licensing Program. </param>
+        internal ContainerAppsAssessmentOptionsOutboundEdgeGroup(IEnumerable<ContainerAppsWorkloadProfileSku> skus, IEnumerable<ContainerAppsWorkloadProfileType> workloadProfileTypes, IEnumerable<AzureLocation> targetLocations, IEnumerable<AzureCurrency> currencies, IEnumerable<ContainerAppsAssessmentSavingsOption> savingsOptions, IEnumerable<ContainerAppsAssessmentLicensingProgram> licensingPrograms)
         {
-            Sku = sku.ToList();
+            Skus = skus.ToList();
             WorkloadProfileTypes = workloadProfileTypes.ToList();
             TargetLocations = targetLocations.ToList();
             Currencies = currencies.ToList();
             SavingsOptions = savingsOptions.ToList();
-            LicensingProgram = licensingProgram.ToList();
+            LicensingPrograms = licensingPrograms.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentOptionsOutboundEdgeGroup"/>. </summary>
-        /// <param name="sku"> Gets or sets the Workload Profile SKUs. </param>
+        /// <param name="skus"> Gets or sets the Workload Profile SKUs. </param>
         /// <param name="workloadProfileTypes"> Gets or sets the Workload Profile Types. </param>
         /// <param name="targetLocations"> Gets or sets the Azure Locations. </param>
         /// <param name="currencies"> Gets or sets the Azure Currency. </param>
         /// <param name="savingsOptions"> Gets or sets the Assessment Savings Options. </param>
-        /// <param name="licensingProgram"> Gets or sets the Licensing Program. </param>
+        /// <param name="licensingPrograms"> Gets or sets the Licensing Program. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentOptionsOutboundEdgeGroup(IList<ContainerAppsWorkloadProfileSku> sku, IList<ContainerAppsWorkloadProfileType> workloadProfileTypes, IList<AzureLocation> targetLocations, IList<AzureCurrency> currencies, IList<ContainerAppsAssessmentSavingsOption> savingsOptions, IList<ContainerAppsAssessmentLicensingProgram> licensingProgram, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentOptionsOutboundEdgeGroup(IList<ContainerAppsWorkloadProfileSku> skus, IList<ContainerAppsWorkloadProfileType> workloadProfileTypes, IList<AzureLocation> targetLocations, IList<AzureCurrency> currencies, IList<ContainerAppsAssessmentSavingsOption> savingsOptions, IList<ContainerAppsAssessmentLicensingProgram> licensingPrograms, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Sku = sku;
+            Skus = skus;
             WorkloadProfileTypes = workloadProfileTypes;
             TargetLocations = targetLocations;
             Currencies = currencies;
             SavingsOptions = savingsOptions;
-            LicensingProgram = licensingProgram;
+            LicensingPrograms = licensingPrograms;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets or sets the Workload Profile SKUs. </summary>
-        public IList<ContainerAppsWorkloadProfileSku> Sku { get; }
+        public IList<ContainerAppsWorkloadProfileSku> Skus { get; }
 
         /// <summary> Gets or sets the Workload Profile Types. </summary>
         public IList<ContainerAppsWorkloadProfileType> WorkloadProfileTypes { get; }
@@ -70,6 +70,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public IList<ContainerAppsAssessmentSavingsOption> SavingsOptions { get; }
 
         /// <summary> Gets or sets the Licensing Program. </summary>
-        public IList<ContainerAppsAssessmentLicensingProgram> LicensingProgram { get; }
+        public IList<ContainerAppsAssessmentLicensingProgram> LicensingPrograms { get; }
     }
 }

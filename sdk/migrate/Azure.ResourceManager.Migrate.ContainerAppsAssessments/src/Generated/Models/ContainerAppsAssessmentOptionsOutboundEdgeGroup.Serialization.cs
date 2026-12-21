@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             }
             writer.WritePropertyName("sku"u8);
             writer.WriteStartArray();
-            foreach (ContainerAppsWorkloadProfileSku item in Sku)
+            foreach (ContainerAppsWorkloadProfileSku item in Skus)
             {
                 writer.WriteStringValue(item.ToString());
             }
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             writer.WriteEndArray();
             writer.WritePropertyName("licensingProgram"u8);
             writer.WriteStartArray();
-            foreach (ContainerAppsAssessmentLicensingProgram item in LicensingProgram)
+            foreach (ContainerAppsAssessmentLicensingProgram item in LicensingPrograms)
             {
                 writer.WriteStringValue(item.ToString());
             }
@@ -164,12 +164,12 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            IList<ContainerAppsWorkloadProfileSku> sku = default;
+            IList<ContainerAppsWorkloadProfileSku> skus = default;
             IList<ContainerAppsWorkloadProfileType> workloadProfileTypes = default;
             IList<AzureLocation> targetLocations = default;
             IList<AzureCurrency> currencies = default;
             IList<ContainerAppsAssessmentSavingsOption> savingsOptions = default;
-            IList<ContainerAppsAssessmentLicensingProgram> licensingProgram = default;
+            IList<ContainerAppsAssessmentLicensingProgram> licensingPrograms = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         array.Add(new ContainerAppsWorkloadProfileSku(item.GetString()));
                     }
-                    sku = array;
+                    skus = array;
                     continue;
                 }
                 if (prop.NameEquals("workloadProfileTypes"u8))
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         array.Add(new ContainerAppsAssessmentLicensingProgram(item.GetString()));
                     }
-                    licensingProgram = array;
+                    licensingPrograms = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -239,12 +239,12 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 }
             }
             return new ContainerAppsAssessmentOptionsOutboundEdgeGroup(
-                sku ?? new ChangeTrackingList<ContainerAppsWorkloadProfileSku>(),
+                skus ?? new ChangeTrackingList<ContainerAppsWorkloadProfileSku>(),
                 workloadProfileTypes ?? new ChangeTrackingList<ContainerAppsWorkloadProfileType>(),
                 targetLocations ?? new ChangeTrackingList<AzureLocation>(),
                 currencies ?? new ChangeTrackingList<AzureCurrency>(),
                 savingsOptions ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsOption>(),
-                licensingProgram ?? new ChangeTrackingList<ContainerAppsAssessmentLicensingProgram>(),
+                licensingPrograms ?? new ChangeTrackingList<ContainerAppsAssessmentLicensingProgram>(),
                 additionalBinaryDataProperties);
         }
     }
