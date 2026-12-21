@@ -1094,9 +1094,9 @@ namespace Azure.ResourceManager.Reservations.Models
         /// <param name="displayName"> Friendly name for user to easily identified the reservation. </param>
         /// <param name="requestOn"> This is the DateTime when the reservation was initially requested for purchase. </param>
         /// <param name="createdOn"> This is the DateTime when the reservation was created. </param>
-        /// <param name="expireOn"></param>
-        /// <param name="reservationExpireOn"></param>
-        /// <param name="benefitStartOn"></param>
+        /// <param name="expireOn"> This is the date-time when the reservation will expire. </param>
+        /// <param name="reservationExpireOn"> This is the date when the reservation will expire. </param>
+        /// <param name="benefitStartOn"> This is the DateTime when the reservation benefit started. </param>
         /// <param name="originalQuantity"> Total Quantity of the skus purchased in the reservation. </param>
         /// <param name="term"> Represent the term of reservation. </param>
         /// <param name="provisioningState"> Current state of the reservation. </param>
@@ -1113,13 +1113,13 @@ namespace Azure.ResourceManager.Reservations.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && requestOn is null && createdOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewOn is null ? default : new ReservationOrderProperties(
+                displayName is null && requestOn is null && createdOn is null && reservationExpireOn is null && expireOn is null && benefitStartOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewOn is null ? default : new ReservationOrderProperties(
                     displayName,
                     requestOn,
                     createdOn,
-                    default,
-                    default,
-                    default,
+                    reservationExpireOn,
+                    expireOn,
+                    benefitStartOn,
                     originalQuantity,
                     term,
                     provisioningState,

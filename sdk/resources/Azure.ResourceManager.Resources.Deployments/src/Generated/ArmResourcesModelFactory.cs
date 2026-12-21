@@ -173,7 +173,6 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
         /// <param name="keyVaultId"> Azure Key Vault resource id. </param>
         /// <param name="secretName"> Azure Key Vault secret name. </param>
         /// <param name="secretVersion"> Azure Key Vault secret version. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="keyVaultId"/> is null. </exception>
         /// <returns> A new <see cref="Models.KeyVaultParameterReference"/> instance for mocking. </returns>
         public static KeyVaultParameterReference KeyVaultParameterReference(ResourceIdentifier keyVaultId = default, string secretName = default, string secretVersion = default)
         {

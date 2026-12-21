@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> The type of upgrade this insight evaluates. Derived from the resource name. </summary>
         [WirePath("upgradeType")]
-        internal UpgradeType UpgradeType { get; set; }
+        public UpgradeType UpgradeType { get; internal set; }
 
         /// <summary>
         /// The UTC time at which this upgrade insight was last computed (the last time the

@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 containerRegistry,
                 description,
                 enableDataIsolation,
-                default,
+                encryptionKeyIdentifier is null ? default : new EncryptionUpdateProperties(new EncryptionKeyVaultUpdateProperties(encryptionKeyIdentifier, default), default),
                 featureStoreSettings,
                 friendlyName,
                 imageBuildCompute,
@@ -7799,7 +7799,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new MachineLearningUsage(
                 id,
                 amlWorkspaceLocation,
-                default,
+                usageType,
                 unit,
                 currentValue,
                 limit,
@@ -7841,7 +7841,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 maxResourceVolumeMB,
                 memoryGB,
                 lowPriorityCapable,
-                default,
+                isPremiumIOSupported,
                 estimatedVmPrices,
                 (supportedComputeTypes ?? new ChangeTrackingList<string>()).ToList(),
                 default);
@@ -7932,7 +7932,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new MachineLearningResourceQuota(
                 id,
                 amlWorkspaceLocation,
-                default,
+                resourceQuotaType,
                 name,
                 limit,
                 unit,
@@ -8009,13 +8009,13 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="privateLinkCount"> Count of private connections in the workspace. </param>
         /// <param name="imageBuildCompute"> The compute name for image build. </param>
         /// <param name="allowPublicAccessWhenBehindVnet"> The flag to indicate whether to allow public access when behind VNet. </param>
-        /// <param name="publicNetworkAccessType"></param>
+        /// <param name="publicNetworkAccessType"> Whether requests from Public Network are allowed. </param>
         /// <param name="privateEndpointConnections"> The list of private endpoint connections in the workspace. </param>
         /// <param name="serverlessComputeSettings"> Settings for serverless compute in a workspace. </param>
         /// <param name="sharedPrivateLinkResources"> The list of shared private link resources in this workspace. </param>
         /// <param name="notebookInfo"> The notebook info of Azure ML workspace. </param>
         /// <param name="cosmosDbCollectionsThroughput"></param>
-        /// <param name="primaryUserAssignedIdentity"> UserAssignedIdentity to be used to fetch the encryption key from keyVault. </param>
+        /// <param name="primaryUserAssignedIdentity"> The user assigned identity resource id that represents the workspace identity. </param>
         /// <param name="tenantId"> The tenant id associated with this workspace. </param>
         /// <param name="isStorageHnsEnabled"> If the storage associated with the workspace has hierarchical namespace(HNS) enabled. </param>
         /// <param name="mlFlowTrackingUri"> The URI associated with this workspace that machine learning flow must point at to set up tracking. </param>
@@ -8037,7 +8037,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                allowPublicAccessWhenBehindVnet is null && applicationInsights is null && associatedWorkspaces is null && containerRegistry is null && description is null && discoveryUri is null && enableDataIsolation is null && primaryUserAssignedIdentity is null && featureStoreSettings is null && friendlyName is null && isHbiWorkspace is null && hubResourceId is null && imageBuildCompute is null && keyVault is null && managedNetwork is null && mlFlowTrackingUri is null && notebookInfo is null && primaryUserAssignedIdentity is null && privateEndpointConnections is null && privateLinkCount is null && provisioningState is null && serverlessComputeSettings is null && cosmosDbCollectionsThroughput is null && serviceProvisionedResourceGroup is null && sharedPrivateLinkResources is null && storageAccount is null && isStorageHnsEnabled is null && tenantId is null && isV1LegacyMode is null && workspaceHubConfig is null && workspaceId is null ? default : new WorkspaceProperties(
+                allowPublicAccessWhenBehindVnet is null && applicationInsights is null && associatedWorkspaces is null && containerRegistry is null && description is null && discoveryUri is null && enableDataIsolation is null && featureStoreSettings is null && friendlyName is null && isHbiWorkspace is null && hubResourceId is null && imageBuildCompute is null && keyVault is null && managedNetwork is null && mlFlowTrackingUri is null && notebookInfo is null && primaryUserAssignedIdentity is null && privateEndpointConnections is null && privateLinkCount is null && provisioningState is null && publicNetworkAccessType is null && serverlessComputeSettings is null && cosmosDbCollectionsThroughput is null && serviceProvisionedResourceGroup is null && sharedPrivateLinkResources is null && storageAccount is null && isStorageHnsEnabled is null && tenantId is null && isV1LegacyMode is null && workspaceHubConfig is null && workspaceId is null ? default : new WorkspaceProperties(
                     allowPublicAccessWhenBehindVnet,
                     applicationInsights,
                     (associatedWorkspaces ?? new ChangeTrackingList<string>()).ToList(),
@@ -8046,14 +8046,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                     discoveryUri,
                     enableDataIsolation,
                     default,
-                    primaryUserAssignedIdentity is null ? default : new MachineLearningEncryptionProperty(
-                        default,
-                        primaryUserAssignedIdentity is null ? default : new IdentityForCmk(primaryUserAssignedIdentity, default),
-                        default,
-                        default,
-                        default,
-                        default,
-                        default),
+                    default,
                     featureStoreSettings,
                     friendlyName,
                     isHbiWorkspace,
@@ -8068,7 +8061,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                     privateLinkCount,
                     default,
                     provisioningState,
-                    default,
+                    publicNetworkAccessType,
                     serverlessComputeSettings,
                     cosmosDbCollectionsThroughput is null ? default : new ServiceManagedResourcesSettings(cosmosDbCollectionsThroughput is null ? default : new CosmosDBSettings(cosmosDbCollectionsThroughput, default), default),
                     serviceProvisionedResourceGroup,
@@ -8084,6 +8077,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 identity,
                 kind,
                 sku,
+                default,
+                default,
+                encryption,
+                default,
                 default);
         }
 
@@ -8097,7 +8094,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> Optional. This field is required to be implemented by the RP because AML is supporting more than one tier. </param>
         /// <param name="subResourceId"></param>
-        /// <param name="connectionState"></param>
+        /// <param name="connectionState"> The connection state. </param>
         /// <param name="provisioningState"> The current provisioning state. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningPrivateEndpointConnectionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -8110,7 +8107,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                provisioningState is null ? default : new PrivateEndpointConnectionProperties(default, default, provisioningState, default),
+                connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(default, connectionState, provisioningState, default),
                 identity,
                 sku,
                 default);
@@ -8543,7 +8540,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="description"> The asset description text. </param>
         /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
         /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="datastoreType"></param>
+        /// <param name="datastoreType"> Enum to determine the datastore contents type. </param>
         /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
         /// <param name="credentials"> [Required] Account credentials. </param>
         /// <returns> A new <see cref="Models.MachineLearningDatastoreProperties"/> instance for mocking. </returns>
@@ -8621,7 +8618,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="description"> The asset description text. </param>
         /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
         /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="jobType"></param>
+        /// <param name="jobType"> [Required] Specifies the type of job. </param>
         /// <param name="displayName"> Display name of job. </param>
         /// <param name="status"> Status of the job. </param>
         /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
@@ -8800,7 +8797,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="codeConfiguration"> Code configuration for the endpoint deployment. </param>
         /// <param name="environmentId"> ARM resource ID or AssetId of the environment specification for the endpoint deployment. </param>
         /// <param name="environmentVariables"> Environment variables configuration for the deployment. </param>
-        /// <param name="endpointComputeType"></param>
+        /// <param name="endpointComputeType"> [Required] The compute type of the endpoint. </param>
         /// <param name="scaleSettings">
         /// Scale settings for the deployment.
         /// If it is null or not provided,

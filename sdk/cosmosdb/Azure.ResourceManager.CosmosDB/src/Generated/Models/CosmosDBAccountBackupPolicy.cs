@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> Describes the mode of backups. </summary>
         [WirePath("type")]
-        internal BackupPolicyType BackupPolicyType { get; set; }
+        public BackupPolicyType BackupPolicyType { get; internal set; }
 
         /// <summary> The object representing the state of the migration between the backup policies. </summary>
         [WirePath("migrationState")]

@@ -456,7 +456,7 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="managedResources"> Gets the resource identifiers of the managed resources. </param>
         /// <param name="privateEndpointConnections"> Gets the private endpoint connections information. </param>
         /// <param name="provisioningState"> Gets or sets the state of the provisioning. </param>
-        /// <param name="publicNetworkAccess"> Gets or sets the public network access setting. </param>
+        /// <param name="publicNetworkAccess"> Gets or sets the public network access. </param>
         /// <param name="identity"> The Managed Identity of the resource. </param>
         /// <returns> A new <see cref="Purview.PurviewAccountData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -469,7 +469,7 @@ namespace Azure.ResourceManager.Purview.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                cloudConnectorsAwsExternalId is null && createdOn is null && createdBy is null && createdByObjectId is null && endpoints is null && friendlyName is null && publicNetworkAccess is null && managedResourceGroupName is null && managedResources is null && privateEndpointConnections is null && provisioningState is null && publicNetworkAccess is null ? default : new PurviewAccountProperties(
+                cloudConnectorsAwsExternalId is null && createdOn is null && createdBy is null && createdByObjectId is null && endpoints is null && friendlyName is null && managedResourceGroupName is null && managedResources is null && privateEndpointConnections is null && provisioningState is null && publicNetworkAccess is null ? default : new PurviewAccountProperties(
                     default,
                     cloudConnectorsAwsExternalId is null ? default : new CloudConnectors(cloudConnectorsAwsExternalId, default),
                     createdOn,
@@ -478,7 +478,7 @@ namespace Azure.ResourceManager.Purview.Models
                     default,
                     endpoints,
                     friendlyName,
-                    publicNetworkAccess is null ? default : new PurviewIngestionStorage(default, default, publicNetworkAccess, default),
+                    default,
                     default,
                     managedResourceGroupName,
                     managedResources,
@@ -499,7 +499,7 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> The private link resource properties. </param>
+        /// <param name="properties"></param>
         /// <returns> A new <see cref="Purview.PurviewPrivateLinkResourceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PurviewPrivateLinkResourceData PurviewPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PurviewPrivateLinkResourceProperties properties)
@@ -509,7 +509,7 @@ namespace Azure.ResourceManager.Purview.Models
                 name,
                 resourceType,
                 systemData,
-                properties,
+                default,
                 default);
         }
     }

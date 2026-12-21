@@ -1354,7 +1354,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <param name="serviceAccountTokenAudience"> Audience of the service account. Optional, defaults to the broker internal service account audience. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="serviceAccountTokenAudience"/> is null. </exception>
         /// <returns> A new <see cref="Models.DataflowOpenTelemetryServiceAccountAuthentication"/> instance for mocking. </returns>
         public static DataflowOpenTelemetryServiceAccountAuthentication DataflowOpenTelemetryServiceAccountAuthentication(string serviceAccountTokenAudience = default)
         {
@@ -1362,7 +1361,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <param name="x509CertificateSecretRef"> Secret reference of the X.509 certificate. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="x509CertificateSecretRef"/> is null. </exception>
         /// <returns> A new <see cref="Models.DataflowOpenTelemetryX509CertificateAuthentication"/> instance for mocking. </returns>
         public static DataflowOpenTelemetryX509CertificateAuthentication DataflowOpenTelemetryX509CertificateAuthentication(string x509CertificateSecretRef = default)
         {
@@ -1561,7 +1559,6 @@ namespace Azure.ResourceManager.IotOperations.Models
 
         /// <param name="from"> Information about the source node. </param>
         /// <param name="toName"> Name of the destination node. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="toName"/> is null. </exception>
         /// <returns> A new <see cref="Models.DataflowGraphNodeConnection"/> instance for mocking. </returns>
         public static DataflowGraphNodeConnection DataflowGraphNodeConnection(DataflowGraphConnectionInput @from = default, string toName = default)
         {
@@ -1678,7 +1675,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <param name="secretRef"> The name of the kubernetes secret that contains the artifact pull secret. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="secretRef"/> is null. </exception>
         /// <returns> A new <see cref="Models.RegistryEndpointArtifactPullSecretAuthentication"/> instance for mocking. </returns>
         public static RegistryEndpointArtifactPullSecretAuthentication RegistryEndpointArtifactPullSecretAuthentication(string secretRef = default)
         {
@@ -2079,7 +2075,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <param name="serviceAccountTokenAudience"> The audience for the service account token. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="serviceAccountTokenAudience"/> is null. </exception>
         /// <returns> A new <see cref="Models.AkriConnectorsServiceAccountAuthentication"/> instance for mocking. </returns>
         public static AkriConnectorsServiceAccountAuthentication AkriConnectorsServiceAccountAuthentication(string serviceAccountTokenAudience = default)
         {

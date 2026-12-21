@@ -12,7 +12,7 @@ using Azure.ResourceManager.AppContainers;
 namespace Azure.ResourceManager.AppContainers.Models
 {
     /// <summary> Type of the Java Component. </summary>
-    internal readonly partial struct JavaComponentType : IEquatable<JavaComponentType>
+    public readonly partial struct JavaComponentType : IEquatable<JavaComponentType>
     {
         private readonly string _value;
         /// <summary> SpringBootAdmin. </summary>

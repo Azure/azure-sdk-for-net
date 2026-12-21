@@ -1432,7 +1432,7 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="identity"> The identity of the cluster, if configured. </param>
         /// <param name="state"> The state of the resource. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
-        /// <param name="uri"></param>
+        /// <param name="uri"> The cluster URI. </param>
         /// <param name="dataIngestionUri"> The cluster data ingestion URI. </param>
         /// <param name="stateReason"> The reason for the cluster's current state. </param>
         /// <param name="trustedExternalTenants"> The cluster's external tenants. </param>
@@ -1471,10 +1471,10 @@ namespace Azure.ResourceManager.Kusto.Models
                 sku,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 identity,
-                state is null && provisioningState is null && dataIngestionUri is null && stateReason is null && trustedExternalTenants is null && optimizedAutoscale is null && isDiskEncryptionEnabled is null && isStreamingIngestEnabled is null && virtualNetworkConfiguration is null && keyVaultProperties is null && isPurgeEnabled is null && languageExtensionsValue is null && isDoubleEncryptionEnabled is null && publicNetworkAccess is null && allowedIPRangeList is null && engineType is null && acceptedAudiences is null && isAutoStopEnabled is null && restrictOutboundNetworkAccess is null && allowedFqdnList is null && calloutPolicies is null && publicIPType is null && virtualClusterGraduationProperties is null && privateEndpointConnections is null && migrationCluster is null && zoneStatus is null ? default : new ClusterProperties(
+                state is null && provisioningState is null && uri is null && dataIngestionUri is null && stateReason is null && trustedExternalTenants is null && optimizedAutoscale is null && isDiskEncryptionEnabled is null && isStreamingIngestEnabled is null && virtualNetworkConfiguration is null && keyVaultProperties is null && isPurgeEnabled is null && languageExtensionsValue is null && isDoubleEncryptionEnabled is null && publicNetworkAccess is null && allowedIPRangeList is null && engineType is null && acceptedAudiences is null && isAutoStopEnabled is null && restrictOutboundNetworkAccess is null && allowedFqdnList is null && calloutPolicies is null && publicIPType is null && virtualClusterGraduationProperties is null && privateEndpointConnections is null && migrationCluster is null && zoneStatus is null ? default : new ClusterProperties(
                     state,
                     provisioningState,
-                    default,
+                    uri,
                     dataIngestionUri,
                     stateReason,
                     (trustedExternalTenants ?? new ChangeTrackingList<KustoClusterTrustedExternalTenant>()).ToList(),
@@ -1611,7 +1611,7 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="statisticsSize"> The database size - the total size of compressed data and index in bytes. </param>
         /// <param name="isFollowed"> Indicates whether the database is followed. </param>
         /// <param name="keyVaultProperties"> KeyVault properties for the database encryption. </param>
-        /// <param name="suspensionStartOn"></param>
+        /// <param name="suspensionStartOn"> The starting date and time of the suspension state. </param>
         /// <returns> A new <see cref="Models.KustoReadWriteDatabase"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static KustoReadWriteDatabase KustoReadWriteDatabase(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, KustoProvisioningState? provisioningState, TimeSpan? softDeletePeriod, TimeSpan? hotCachePeriod, float? statisticsSize, bool? isFollowed, KustoKeyVaultProperties keyVaultProperties, DateTimeOffset? suspensionStartOn)
@@ -1624,14 +1624,14 @@ namespace Azure.ResourceManager.Kusto.Models
                 location,
                 KustoKind.ReadWrite,
                 default,
-                provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && isFollowed is null && keyVaultProperties is null ? default : new ReadWriteDatabaseProperties(
+                provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && isFollowed is null && keyVaultProperties is null && suspensionStartOn is null ? default : new ReadWriteDatabaseProperties(
                     provisioningState,
                     softDeletePeriod,
                     hotCachePeriod,
                     statisticsSize is null ? default : new DatabaseStatistics(statisticsSize, default),
                     isFollowed,
                     keyVaultProperties,
-                    default,
+                    suspensionStartOn is null ? default : new SuspensionDetails(suspensionStartOn, default),
                     default));
         }
 
@@ -1651,7 +1651,7 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="tableLevelSharingProperties"> Table level sharing specifications. </param>
         /// <param name="originalDatabaseName"> The original database name, before databaseNameOverride or databaseNamePrefix where applied. </param>
         /// <param name="databaseShareOrigin"> The origin of the following setup. </param>
-        /// <param name="suspensionStartOn"></param>
+        /// <param name="suspensionStartOn"> The starting date and time of the suspension state. </param>
         /// <returns> A new <see cref="Models.KustoReadOnlyFollowingDatabase"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static KustoReadOnlyFollowingDatabase KustoReadOnlyFollowingDatabase(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, KustoProvisioningState? provisioningState, TimeSpan? softDeletePeriod, TimeSpan? hotCachePeriod, float? statisticsSize, string leaderClusterResourceId, string attachedDatabaseConfigurationName, KustoDatabasePrincipalsModificationKind? principalsModificationKind, KustoDatabaseTableLevelSharingProperties tableLevelSharingProperties, string originalDatabaseName, KustoDatabaseShareOrigin? databaseShareOrigin, DateTimeOffset? suspensionStartOn)
@@ -1664,7 +1664,7 @@ namespace Azure.ResourceManager.Kusto.Models
                 location,
                 KustoKind.ReadOnlyFollowing,
                 default,
-                provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && leaderClusterResourceId is null && attachedDatabaseConfigurationName is null && principalsModificationKind is null && tableLevelSharingProperties is null && originalDatabaseName is null && databaseShareOrigin is null ? default : new ReadOnlyFollowingDatabaseProperties(
+                provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && leaderClusterResourceId is null && attachedDatabaseConfigurationName is null && principalsModificationKind is null && tableLevelSharingProperties is null && originalDatabaseName is null && databaseShareOrigin is null && suspensionStartOn is null ? default : new ReadOnlyFollowingDatabaseProperties(
                     provisioningState,
                     softDeletePeriod,
                     hotCachePeriod,
@@ -1675,7 +1675,7 @@ namespace Azure.ResourceManager.Kusto.Models
                     tableLevelSharingProperties,
                     originalDatabaseName,
                     databaseShareOrigin,
-                    default,
+                    suspensionStartOn is null ? default : new SuspensionDetails(suspensionStartOn, default),
                     default));
         }
 
@@ -1690,7 +1690,7 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="identity"> The identity of the cluster, if configured. </param>
         /// <param name="state"> The state of the resource. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
-        /// <param name="uri"></param>
+        /// <param name="uri"> The cluster URI. </param>
         /// <param name="dataIngestionUri"> The cluster data ingestion URI. </param>
         /// <param name="stateReason"> The reason for the cluster's current state. </param>
         /// <param name="trustedExternalTenants"> The cluster's external tenants. </param>
@@ -1727,10 +1727,10 @@ namespace Azure.ResourceManager.Kusto.Models
                 sku,
                 default,
                 identity,
-                state is null && provisioningState is null && dataIngestionUri is null && stateReason is null && trustedExternalTenants is null && optimizedAutoscale is null && isDiskEncryptionEnabled is null && isStreamingIngestEnabled is null && virtualNetworkConfiguration is null && keyVaultProperties is null && isPurgeEnabled is null && languageExtensionsValue is null && isDoubleEncryptionEnabled is null && publicNetworkAccess is null && allowedIPRangeList is null && engineType is null && acceptedAudiences is null && isAutoStopEnabled is null && restrictOutboundNetworkAccess is null && allowedFqdnList is null && publicIPType is null && virtualClusterGraduationProperties is null && privateEndpointConnections is null && migrationCluster is null ? default : new ClusterProperties(
+                state is null && provisioningState is null && uri is null && dataIngestionUri is null && stateReason is null && trustedExternalTenants is null && optimizedAutoscale is null && isDiskEncryptionEnabled is null && isStreamingIngestEnabled is null && virtualNetworkConfiguration is null && keyVaultProperties is null && isPurgeEnabled is null && languageExtensionsValue is null && isDoubleEncryptionEnabled is null && publicNetworkAccess is null && allowedIPRangeList is null && engineType is null && acceptedAudiences is null && isAutoStopEnabled is null && restrictOutboundNetworkAccess is null && allowedFqdnList is null && publicIPType is null && virtualClusterGraduationProperties is null && privateEndpointConnections is null && migrationCluster is null ? default : new ClusterProperties(
                     state,
                     provisioningState,
-                    default,
+                    uri,
                     dataIngestionUri,
                     stateReason,
                     (trustedExternalTenants ?? new ChangeTrackingList<KustoClusterTrustedExternalTenant>()).ToList(),
@@ -1854,7 +1854,7 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="identity"> The identity of the cluster, if configured. </param>
         /// <param name="state"> The state of the resource. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
-        /// <param name="uri"></param>
+        /// <param name="uri"> The cluster URI. </param>
         /// <param name="dataIngestionUri"> The cluster data ingestion URI. </param>
         /// <param name="stateReason"> The reason for the cluster's current state. </param>
         /// <param name="trustedExternalTenants"> The cluster's external tenants. </param>
@@ -1891,10 +1891,10 @@ namespace Azure.ResourceManager.Kusto.Models
                 sku,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 identity,
-                state is null && provisioningState is null && dataIngestionUri is null && stateReason is null && trustedExternalTenants is null && optimizedAutoscale is null && isDiskEncryptionEnabled is null && isStreamingIngestEnabled is null && virtualNetworkConfiguration is null && keyVaultProperties is null && isPurgeEnabled is null && languageExtensionsValue is null && isDoubleEncryptionEnabled is null && publicNetworkAccess is null && allowedIPRangeList is null && engineType is null && acceptedAudiences is null && isAutoStopEnabled is null && restrictOutboundNetworkAccess is null && allowedFqdnList is null && publicIPType is null && virtualClusterGraduationProperties is null && privateEndpointConnections is null && migrationCluster is null ? default : new ClusterProperties(
+                state is null && provisioningState is null && uri is null && dataIngestionUri is null && stateReason is null && trustedExternalTenants is null && optimizedAutoscale is null && isDiskEncryptionEnabled is null && isStreamingIngestEnabled is null && virtualNetworkConfiguration is null && keyVaultProperties is null && isPurgeEnabled is null && languageExtensionsValue is null && isDoubleEncryptionEnabled is null && publicNetworkAccess is null && allowedIPRangeList is null && engineType is null && acceptedAudiences is null && isAutoStopEnabled is null && restrictOutboundNetworkAccess is null && allowedFqdnList is null && publicIPType is null && virtualClusterGraduationProperties is null && privateEndpointConnections is null && migrationCluster is null ? default : new ClusterProperties(
                     state,
                     provisioningState,
-                    default,
+                    uri,
                     dataIngestionUri,
                     stateReason,
                     (trustedExternalTenants ?? new ChangeTrackingList<KustoClusterTrustedExternalTenant>()).ToList(),

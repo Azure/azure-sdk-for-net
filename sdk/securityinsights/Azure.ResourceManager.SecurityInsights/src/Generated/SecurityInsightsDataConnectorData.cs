@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.SecurityInsights
 
         /// <summary> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </summary>
         [WirePath("kind")]
-        internal DataConnectorKind Kind { get; set; }
+        public DataConnectorKind Kind { get; internal set; }
 
         /// <summary> Etag of the azure resource. </summary>
         [WirePath("etag")]

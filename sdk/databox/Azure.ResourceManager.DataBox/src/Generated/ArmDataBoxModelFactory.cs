@@ -1915,7 +1915,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="reverseTransportPreferenceUpdate"> The Editable status for Reverse Transport preferences. </param>
         /// <param name="isPrepareToShipEnabled"> Is Prepare To Ship Enabled on this job. </param>
         /// <param name="status"> Name of the stage which is in progress. </param>
-        /// <param name="startOn"></param>
+        /// <param name="startOn"> Time at which the job was started in UTC ISO 8601 format. </param>
         /// <param name="error"> Top level error for the job. </param>
         /// <param name="details"> Details of a job run. This field will only be sent for expand details filter. </param>
         /// <param name="cancellationReason"> Reason for cancellation. </param>
@@ -1945,7 +1945,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     isPrepareToShipEnabled,
                     status,
                     default,
-                    default,
+                    startOn,
                     error,
                     details,
                     cancellationReason,
@@ -1975,7 +1975,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="isPrepareToShipEnabled"> Is Prepare To Ship Enabled on this job. </param>
         /// <param name="status"> Name of the stage which is in progress. </param>
         /// <param name="delayedStage"> Name of the stage where delay might be present. </param>
-        /// <param name="startOn"></param>
+        /// <param name="startOn"> Time at which the job was started in UTC ISO 8601 format. </param>
         /// <param name="error"> Top level error for the job. </param>
         /// <param name="details"> Details of a job run. This field will only be sent for expand details filter. </param>
         /// <param name="cancellationReason"> Reason for cancellation. </param>
@@ -2006,7 +2006,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     isPrepareToShipEnabled,
                     status,
                     delayedStage,
-                    default,
+                    startOn,
                     error,
                     details,
                     cancellationReason,

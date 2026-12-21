@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> The tag or digest type. </summary>
-        internal AkriConnectorsTagDigestType TagDigestType { get; set; }
+        public AkriConnectorsTagDigestType TagDigestType { get; internal set; }
     }
 }

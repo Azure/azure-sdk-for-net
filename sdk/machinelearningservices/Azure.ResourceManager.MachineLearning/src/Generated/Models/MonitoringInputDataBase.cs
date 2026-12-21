@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of signal to monitor. </summary>
         [WirePath("inputDataType")]
-        internal MonitoringInputDataType InputDataType { get; set; }
+        public MonitoringInputDataType InputDataType { get; internal set; }
 
         /// <summary> [Required] Specifies the type of job. </summary>
         [WirePath("jobInputType")]

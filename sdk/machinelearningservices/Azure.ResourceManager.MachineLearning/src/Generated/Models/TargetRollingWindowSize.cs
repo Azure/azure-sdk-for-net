@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] TargetRollingWindowSiz detection mode. </summary>
         [WirePath("mode")]
-        internal TargetRollingWindowSizeMode Mode { get; set; }
+        public TargetRollingWindowSizeMode Mode { get; internal set; }
     }
 }

@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.CognitiveServices.Models
 
         /// <summary> The type of compute resource. </summary>
         [WirePath("computeType")]
-        internal ComputeType ComputeType { get; set; }
+        public ComputeType ComputeType { get; internal set; }
 
         /// <summary> The location of the compute resource. </summary>
         [WirePath("location")]

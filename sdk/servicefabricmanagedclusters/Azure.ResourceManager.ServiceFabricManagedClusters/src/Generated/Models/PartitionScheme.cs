@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Enumerates the ways that a service can be partitioned. </summary>
-    internal readonly partial struct PartitionScheme : IEquatable<PartitionScheme>
+    public readonly partial struct PartitionScheme : IEquatable<PartitionScheme>
     {
         private readonly string _value;
         /// <summary> Indicates that the partition is based on string names, and is a SingletonPartitionScheme object, The value is 0. </summary>

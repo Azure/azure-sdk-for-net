@@ -6711,9 +6711,9 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="isExecutableAction"> Gets if this recommended action is actionable by user. </param>
         /// <param name="isRevertableAction"> Gets if changes applied by this recommended action can be reverted by user. </param>
         /// <param name="isArchivedAction"> Gets if this recommended action was suggested some time ago but user chose to ignore this and system added a new recommended action again. </param>
-        /// <param name="executeActionStartOn"></param>
+        /// <param name="executeActionStartOn"> Gets the time when system started applying this recommended action on the user resource. e.g., index creation start time. </param>
         /// <param name="executeActionDuration"> Gets the time taken for applying this recommended action on user resource. e.g., time taken for index creation. </param>
-        /// <param name="revertActionStartOn"></param>
+        /// <param name="revertActionStartOn"> Gets the time when system started reverting changes of this recommended action on user resource. e.g., time when index drop is executed. </param>
         /// <param name="revertActionDuration"> Gets the time taken for reverting changes of this recommended action on user resource. e.g., time taken for dropping the created index. </param>
         /// <param name="executeActionInitiatedBy"> Gets if approval for applying this recommended action was given by user/system. </param>
         /// <param name="executeActionInitiatedOn"> Gets the time when this recommended action was approved for execution. </param>
@@ -6726,7 +6726,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="observedImpact"> Gets the observed/actual impact info for this recommended action e.g., Actual CPU gain, Actual Disk Space change. </param>
         /// <param name="timeSeries"> Gets the time series info of metrics for this recommended action e.g., CPU consumption time series. </param>
         /// <param name="linkedObjects"> Gets the linked objects, if any. </param>
-        /// <param name="additionalDetails"></param>
+        /// <param name="additionalDetails"> Gets additional details specific to this recommended action. </param>
         /// <returns> A new <see cref="Sql.RecommendedActionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RecommendedActionData RecommendedActionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, AzureLocation? location, string recommendationReason, DateTimeOffset? validSince, DateTimeOffset? lastRefresh, RecommendedActionStateInfo state, bool? isExecutableAction, bool? isRevertableAction, bool? isArchivedAction, DateTimeOffset? executeActionStartOn, TimeSpan? executeActionDuration, DateTimeOffset? revertActionStartOn, TimeSpan? revertActionDuration, RecommendedActionInitiatedBy? executeActionInitiatedBy, DateTimeOffset? executeActionInitiatedOn, RecommendedActionInitiatedBy? revertActionInitiatedBy, DateTimeOffset? revertActionInitiatedOn, int? score, RecommendedActionImplementationInfo implementationDetails, RecommendedActionErrorInfo errorDetails, IEnumerable<RecommendedActionImpactRecord> estimatedImpact, IEnumerable<RecommendedActionImpactRecord> observedImpact, IEnumerable<RecommendedActionMetricInfo> timeSeries, IEnumerable<string> linkedObjects, IReadOnlyDictionary<string, string> additionalDetails)
@@ -6736,7 +6736,7 @@ namespace Azure.ResourceManager.Sql.Models
                 name,
                 resourceType,
                 systemData,
-                recommendationReason is null && validSince is null && lastRefresh is null && state is null && isExecutableAction is null && isRevertableAction is null && isArchivedAction is null && executeActionDuration is null && revertActionDuration is null && executeActionInitiatedBy is null && executeActionInitiatedOn is null && revertActionInitiatedBy is null && revertActionInitiatedOn is null && score is null && implementationDetails is null && errorDetails is null && estimatedImpact is null && observedImpact is null && timeSeries is null && linkedObjects is null ? default : new RecommendedActionProperties(
+                recommendationReason is null && validSince is null && lastRefresh is null && state is null && isExecutableAction is null && isRevertableAction is null && isArchivedAction is null && executeActionStartOn is null && executeActionDuration is null && revertActionStartOn is null && revertActionDuration is null && executeActionInitiatedBy is null && executeActionInitiatedOn is null && revertActionInitiatedBy is null && revertActionInitiatedOn is null && score is null && implementationDetails is null && errorDetails is null && estimatedImpact is null && observedImpact is null && timeSeries is null && linkedObjects is null && additionalDetails is null ? default : new RecommendedActionProperties(
                     recommendationReason,
                     validSince,
                     lastRefresh,
@@ -6744,9 +6744,9 @@ namespace Azure.ResourceManager.Sql.Models
                     isExecutableAction,
                     isRevertableAction,
                     isArchivedAction,
-                    default,
+                    executeActionStartOn,
                     executeActionDuration,
-                    default,
+                    revertActionStartOn,
                     revertActionDuration,
                     executeActionInitiatedBy,
                     executeActionInitiatedOn,
@@ -6759,7 +6759,7 @@ namespace Azure.ResourceManager.Sql.Models
                     (observedImpact ?? new ChangeTrackingList<RecommendedActionImpactRecord>()).ToList(),
                     (timeSeries ?? new ChangeTrackingList<RecommendedActionMetricInfo>()).ToList(),
                     (linkedObjects ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
+                    additionalDetails ?? new ChangeTrackingDictionary<string, string>(),
                     default),
                 kind,
                 location,
@@ -7780,7 +7780,9 @@ namespace Azure.ResourceManager.Sql.Models
                     suffixSize,
                     replacementString,
                     default),
-                default);
+                default,
+                maskingFunction,
+                ruleState);
         }
 
         /// <summary> A deleted server. </summary>
@@ -8159,7 +8161,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="databaseName"> The name of the database the backup belong to. </param>
         /// <param name="databaseDeletedOn"> The delete time of the database. </param>
         /// <param name="backupOn"> The time the backup was taken. </param>
-        /// <param name="backupExpireOn"></param>
+        /// <param name="backupExpireOn"> The time the long term retention backup will expire. </param>
         /// <param name="backupStorageRedundancy"> The storage redundancy type of the backup. </param>
         /// <param name="backupStorageAccessTier"> The BackupStorageAccessTier for the LTR backup. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceLongTermRetentionBackupData"/> instance for mocking. </returns>
@@ -8171,13 +8173,13 @@ namespace Azure.ResourceManager.Sql.Models
                 name,
                 resourceType,
                 systemData,
-                managedInstanceName is null && managedInstanceCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupStorageRedundancy is null && backupStorageAccessTier is null ? default : new ManagedInstanceLongTermRetentionBackupProperties(
+                managedInstanceName is null && managedInstanceCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupExpireOn is null && backupStorageRedundancy is null && backupStorageAccessTier is null ? default : new ManagedInstanceLongTermRetentionBackupProperties(
                     managedInstanceName,
                     managedInstanceCreateOn,
                     databaseName,
                     databaseDeletedOn,
                     backupOn,
-                    default,
+                    backupExpireOn,
                     backupStorageRedundancy,
                     backupStorageAccessTier,
                     default,
@@ -8512,7 +8514,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
-        /// <param name="connectionState"></param>
+        /// <param name="connectionState"> Connection State of the Private Endpoint Connection. </param>
         /// <param name="provisioningState"> State of the Private Endpoint Connection. </param>
         /// <returns> A new <see cref="Sql.ManagedInstancePrivateEndpointConnectionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -8523,7 +8525,7 @@ namespace Azure.ResourceManager.Sql.Models
                 name,
                 resourceType,
                 systemData,
-                privateEndpointId is null && provisioningState is null ? default : new ManagedInstancePrivateEndpointConnectionProperties(privateEndpointId is null ? default : new ManagedInstancePrivateEndpointProperty(privateEndpointId, default), default, provisioningState, default),
+                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new ManagedInstancePrivateEndpointConnectionProperties(privateEndpointId is null ? default : new ManagedInstancePrivateEndpointProperty(privateEndpointId, default), connectionState, provisioningState, default),
                 default);
         }
 
@@ -9020,7 +9022,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="lastAliveOn"> Last alive time of the sync agent. </param>
         /// <param name="state"> State of the sync agent. </param>
         /// <param name="isUpToDate"> If the sync agent version is up to date. </param>
-        /// <param name="expireOn"></param>
+        /// <param name="expireOn"> Expiration time of the sync agent version. </param>
         /// <param name="version"> Version of the sync agent. </param>
         /// <returns> A new <see cref="Sql.SyncAgentData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -9031,13 +9033,13 @@ namespace Azure.ResourceManager.Sql.Models
                 name,
                 resourceType,
                 systemData,
-                syncDatabaseId is null && lastAliveOn is null && state is null && isUpToDate is null && version is null ? default : new SyncAgentProperties(
+                syncDatabaseId is null && lastAliveOn is null && state is null && isUpToDate is null && expireOn is null && version is null ? default : new SyncAgentProperties(
                     default,
                     syncDatabaseId,
                     lastAliveOn,
                     state,
                     isUpToDate,
-                    default,
+                    expireOn,
                     version,
                     default),
                 default);
@@ -9231,7 +9233,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="databaseName"> The name of the database the backup belong to. </param>
         /// <param name="databaseDeletedOn"> The delete time of the database. </param>
         /// <param name="backupOn"> The time the backup was taken. </param>
-        /// <param name="backupExpireOn"></param>
+        /// <param name="backupExpireOn"> The time the long term retention backup will expire. </param>
         /// <param name="backupStorageRedundancy"> The storage redundancy type of the backup. </param>
         /// <param name="requestedBackupStorageRedundancy"> The storage redundancy type of the backup. </param>
         /// <param name="isBackupImmutable"> The setting whether the LTR backup is immutable. </param>
@@ -9245,13 +9247,13 @@ namespace Azure.ResourceManager.Sql.Models
                 name,
                 resourceType,
                 systemData,
-                serverName is null && serverCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isBackupImmutable is null && backupStorageAccessTier is null ? default : new LongTermRetentionBackupProperties(
+                serverName is null && serverCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupExpireOn is null && backupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isBackupImmutable is null && backupStorageAccessTier is null ? default : new LongTermRetentionBackupProperties(
                     serverName,
                     serverCreateOn,
                     databaseName,
                     databaseDeletedOn,
                     backupOn,
-                    default,
+                    backupExpireOn,
                     backupStorageRedundancy,
                     requestedBackupStorageRedundancy,
                     isBackupImmutable,

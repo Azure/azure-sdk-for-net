@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.DataMigration.Models
         }
 
         /// <summary> Task type. </summary>
-        internal DataMigrationTaskType TaskType { get; set; }
+        public DataMigrationTaskType TaskType { get; internal set; }
 
         /// <summary> Array of errors. This is ignored if submitted. </summary>
         public IReadOnlyList<DataMigrationODataError> Errors { get; }

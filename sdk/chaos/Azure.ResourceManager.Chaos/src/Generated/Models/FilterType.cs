@@ -12,7 +12,7 @@ using Azure.ResourceManager.Chaos;
 namespace Azure.ResourceManager.Chaos.Models
 {
     /// <summary> Enum that discriminates between filter types. Currently only `Simple` type is supported. </summary>
-    internal readonly partial struct FilterType : IEquatable<FilterType>
+    public readonly partial struct FilterType : IEquatable<FilterType>
     {
         private readonly string _value;
         /// <summary> Simple filter type. </summary>

@@ -75,6 +75,16 @@ namespace Azure.ResourceManager.CostManagement.Models
                 throw new FormatException($"The model {nameof(ErrorDetailsWithNestedDetails)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
+            if (options.Format != "W" && Optional.IsCollectionDefined(Details))
+            {
+                writer.WritePropertyName("details"u8);
+                writer.WriteStartArray();
+                foreach (ErrorDetailsWithNestedDetails item in Details)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -105,6 +115,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             string code = default;
             string message = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
+            IReadOnlyList<ErrorDetailsWithNestedDetails> details = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("code"u8))
@@ -117,12 +128,26 @@ namespace Azure.ResourceManager.CostManagement.Models
                     message = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("details"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<ErrorDetailsWithNestedDetails> array = new List<ErrorDetailsWithNestedDetails>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(DeserializeErrorDetailsWithNestedDetails(item, options));
+                    }
+                    details = array;
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ErrorDetailsWithNestedDetails(code, message, additionalBinaryDataProperties);
+            return new ErrorDetailsWithNestedDetails(code, message, additionalBinaryDataProperties, details ?? new ChangeTrackingList<ErrorDetailsWithNestedDetails>());
         }
     }
 }

@@ -943,8 +943,8 @@ namespace Azure.ResourceManager.StorageMover.Models
         /// <param name="scanStatus"> The status of Agent's scanning of source. </param>
         /// <param name="agentName"> Name of the Agent assigned to this run. </param>
         /// <param name="agentResourceId"> Fully qualified resource id of the Agent assigned to this run. </param>
-        /// <param name="executionStartOn"></param>
-        /// <param name="executionEndOn"></param>
+        /// <param name="executionStartOn"> Start time of the run. Null if no Agent reported that the job has started. </param>
+        /// <param name="executionEndOn"> End time of the run. Null if Agent has not reported that the job has ended. </param>
         /// <param name="triggerType"> Trigger type for the job run. Default is manual. </param>
         /// <param name="scheduledExecutionOn"> Scheduled execution time. Null if Trigger type is manual. </param>
         /// <param name="lastStatusUpdate"> The last updated time of the Job Run. </param>
@@ -979,13 +979,13 @@ namespace Azure.ResourceManager.StorageMover.Models
                 name,
                 resourceType,
                 systemData,
-                status is null && scanStatus is null && agentName is null && agentResourceId is null && triggerType is null && scheduledExecutionOn is null && lastStatusUpdate is null && itemsScanned is null && itemsExcluded is null && itemsUnsupported is null && itemsNoTransferNeeded is null && itemsFailed is null && itemsTransferred is null && bytesScanned is null && bytesExcluded is null && bytesUnsupported is null && bytesNoTransferNeeded is null && bytesFailed is null && bytesTransferred is null && sourceName is null && sourceResourceId is null && sourceProperties is null && targetName is null && targetResourceId is null && targetProperties is null && jobDefinitionProperties is null && error is null && warnings is null && provisioningState is null ? default : new JobRunProperties(
+                status is null && scanStatus is null && agentName is null && agentResourceId is null && executionStartOn is null && executionEndOn is null && triggerType is null && scheduledExecutionOn is null && lastStatusUpdate is null && itemsScanned is null && itemsExcluded is null && itemsUnsupported is null && itemsNoTransferNeeded is null && itemsFailed is null && itemsTransferred is null && bytesScanned is null && bytesExcluded is null && bytesUnsupported is null && bytesNoTransferNeeded is null && bytesFailed is null && bytesTransferred is null && sourceName is null && sourceResourceId is null && sourceProperties is null && targetName is null && targetResourceId is null && targetProperties is null && jobDefinitionProperties is null && error is null && warnings is null && provisioningState is null ? default : new JobRunProperties(
                     status,
                     scanStatus,
                     agentName,
                     agentResourceId,
-                    default,
-                    default,
+                    executionStartOn,
+                    executionEndOn,
                     triggerType,
                     scheduledExecutionOn,
                     lastStatusUpdate,

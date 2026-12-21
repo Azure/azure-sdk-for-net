@@ -12,7 +12,7 @@ using Azure.ResourceManager.Discovery;
 namespace Azure.ResourceManager.Discovery.Models
 {
     /// <summary> The kind of the backing storage store. </summary>
-    internal readonly partial struct StorageStoreType : IEquatable<StorageStoreType>
+    public readonly partial struct StorageStoreType : IEquatable<StorageStoreType>
     {
         private readonly string _value;
         /// <summary> The Azure storage blob kind. </summary>

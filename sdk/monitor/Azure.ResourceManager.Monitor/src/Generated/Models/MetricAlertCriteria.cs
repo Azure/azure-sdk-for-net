@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Monitor.Models
         }
 
         /// <summary> Specifies the type of the alert criteria. Previously undocumented values might be returned. </summary>
-        internal Odatatype OdataType { get; set; }
+        public Odatatype OdataType { get; internal set; }
 
         /// <summary> Gets the AdditionalProperties. </summary>
         public IDictionary<string, BinaryData> AdditionalProperties => _additionalBinaryDataProperties;

@@ -762,7 +762,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <param name="key"> The MQTT broker state store destination key. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
         /// <returns> A new <see cref="Models.DatasetBrokerStateStoreDestination"/> instance for mocking. </returns>
         public static DatasetBrokerStateStoreDestination DatasetBrokerStateStoreDestination(string key = default)
         {
@@ -770,7 +769,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <param name="path"> The storage destination path. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="path"/> is null. </exception>
         /// <returns> A new <see cref="Models.DatasetStorageDestination"/> instance for mocking. </returns>
         public static DatasetStorageDestination DatasetStorageDestination(string path = default)
         {
@@ -797,7 +795,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <param name="path"> The storage destination path. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="path"/> is null. </exception>
         /// <returns> A new <see cref="Models.EventStorageDestination"/> instance for mocking. </returns>
         public static EventStorageDestination EventStorageDestination(string path = default)
         {
@@ -824,7 +821,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <param name="path"> The storage destination path. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="path"/> is null. </exception>
         /// <returns> A new <see cref="Models.StreamStorageDestination"/> instance for mocking. </returns>
         public static StreamStorageDestination StreamStorageDestination(string path = default)
         {

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Network;
 namespace Azure.ResourceManager.Network.Models
 {
     /// <summary> The kinds of virtual network appliance capability. The value is the top-level `kind` discriminator. </summary>
-    internal readonly partial struct VirtualNetworkApplianceCapabilityKind : IEquatable<VirtualNetworkApplianceCapabilityKind>
+    public readonly partial struct VirtualNetworkApplianceCapabilityKind : IEquatable<VirtualNetworkApplianceCapabilityKind>
     {
         private readonly string _value;
         /// <summary> Private Link Gateway FastPath. </summary>

@@ -39,6 +39,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] The algorithm used for generating hyperparameter values, along with configuration properties. </summary>
         [WirePath("samplingAlgorithmType")]
-        internal SamplingAlgorithmType SamplingAlgorithmType { get; set; }
+        public SamplingAlgorithmType SamplingAlgorithmType { get; internal set; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Monitor compute identity type enum. </summary>
-    internal readonly partial struct MonitorComputeIdentityType : IEquatable<MonitorComputeIdentityType>
+    public readonly partial struct MonitorComputeIdentityType : IEquatable<MonitorComputeIdentityType>
     {
         private readonly string _value;
         /// <summary> Authenticates through user's AML token. </summary>

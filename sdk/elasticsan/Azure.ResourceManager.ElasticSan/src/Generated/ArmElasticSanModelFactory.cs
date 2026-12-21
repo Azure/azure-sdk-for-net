@@ -302,7 +302,7 @@ namespace Azure.ResourceManager.ElasticSan.Models
         /// <returns> A new <see cref="Models.ElasticSanDeleteRetentionPolicy"/> instance for mocking. </returns>
         public static ElasticSanDeleteRetentionPolicy ElasticSanDeleteRetentionPolicy(ElasticSanDeleteRetentionPolicyState? policyState = default, int? retentionPeriodDays = default)
         {
-            return new ElasticSanDeleteRetentionPolicy(policyState, retentionPeriodDays, serializedAdditionalRawData: null);
+            return new ElasticSanDeleteRetentionPolicy(policyState, retentionPeriodDays, default);
         }
 
         /// <param name="identity"> The identity of the resource. </param>

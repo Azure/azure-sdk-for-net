@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The credential type. </summary>
-        internal CredentialType CredentialType { get; set; }
+        public CredentialType CredentialType { get; internal set; }
     }
 }

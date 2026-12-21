@@ -12,7 +12,7 @@ using Azure.ResourceManager.SignalR;
 namespace Azure.ResourceManager.SignalR.Models
 {
     /// <summary></summary>
-    internal readonly partial struct ClientTrafficControlRuleDiscriminator : IEquatable<ClientTrafficControlRuleDiscriminator>
+    public readonly partial struct ClientTrafficControlRuleDiscriminator : IEquatable<ClientTrafficControlRuleDiscriminator>
     {
         private readonly string _value;
         private const string TrafficThrottleByJwtSignatureRuleValue = "TrafficThrottleByJwtSignatureRule";

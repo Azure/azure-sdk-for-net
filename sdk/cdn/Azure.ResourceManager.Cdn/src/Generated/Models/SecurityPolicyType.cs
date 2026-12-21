@@ -12,7 +12,7 @@ using Azure.ResourceManager.Cdn;
 namespace Azure.ResourceManager.Cdn.Models
 {
     /// <summary> The type of the Security policy to create. </summary>
-    internal readonly partial struct SecurityPolicyType : IEquatable<SecurityPolicyType>
+    public readonly partial struct SecurityPolicyType : IEquatable<SecurityPolicyType>
     {
         private readonly string _value;
         private const string WebApplicationFirewallValue = "WebApplicationFirewall";

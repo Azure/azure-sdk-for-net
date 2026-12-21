@@ -36,8 +36,8 @@ namespace Azure.ResourceManager.WebPubSub.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
+        /// <summary> Gets the Type. </summary>
         [WirePath("type")]
-        internal EventListenerEndpointDiscriminator Type { get; set; }
+        public EventListenerEndpointDiscriminator Type { get; internal set; }
     }
 }

@@ -7473,7 +7473,6 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="format"> Parameters that define the flow log format. </param>
         /// <param name="trafficAnalyticsConfiguration"> Parameters that define the configuration of traffic analytics. </param>
         /// <param name="identity"> FlowLog resource Managed Identity. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="storageId"/> is null. </exception>
         /// <returns> A new <see cref="Models.FlowLogInformation"/> instance for mocking. </returns>
         public static FlowLogInformation FlowLogInformation(ResourceIdentifier targetResourceId = default, ResourceIdentifier storageId = default, string enabledFilteringCriteria = default, string recordTypes = default, bool enabled = default, RetentionPolicyParameters retentionPolicy = default, FlowLogProperties format = default, TrafficAnalyticsConfigurationProperties trafficAnalyticsConfiguration = default, ManagedServiceIdentity identity = default)
         {
@@ -7507,7 +7506,7 @@ namespace Azure.ResourceManager.Network.Models
                 source,
                 destination,
                 protocol,
-                default,
+                httpProtocolConfiguration is null ? default : new ProtocolConfiguration(httpProtocolConfiguration, default),
                 preferredIPVersion,
                 default);
         }
@@ -13094,9 +13093,9 @@ namespace Azure.ResourceManager.Network.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && publicDnsZones is null && serviceTags is null && readinessState is null && outboundSupported is null && description is null ? default : new PerimeterAssociableResourceProperties(
+                displayName is null && resourceType0 is null && publicDnsZones is null && serviceTags is null && readinessState is null && outboundSupported is null && description is null ? default : new PerimeterAssociableResourceProperties(
                     displayName,
-                    default,
+                    resourceType0,
                     (publicDnsZones ?? new ChangeTrackingList<string>()).ToList(),
                     (serviceTags ?? new ChangeTrackingList<string>()).ToList(),
                     readinessState,
@@ -13302,7 +13301,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="location"> Resource location. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="etag"> A unique read-only string that changes whenever the resource is updated. </param>
-        /// <param name="localNetworkAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
+        /// <param name="localNetworkAddressPrefixes"></param>
         /// <param name="gatewayIPAddress"> IP address of local network gateway. </param>
         /// <param name="fqdn"> FQDN of local network gateway. </param>
         /// <param name="bgpSettings"> Local network gateway's BGP speaker settings. </param>
@@ -13421,7 +13420,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="extendedLocation"> The extended location of the virtual network. </param>
         /// <param name="etag"> A unique read-only string that changes whenever the resource is updated. </param>
-        /// <param name="addressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
+        /// <param name="addressPrefixes"></param>
         /// <param name="dhcpOptionsDnsServers"> The list of DNS servers IP addresses. </param>
         /// <param name="flowTimeoutInMinutes"> The FlowTimeout value (in minutes) for the Virtual Network. </param>
         /// <param name="subnets"> A list of subnets in a Virtual Network. </param>
@@ -13447,7 +13446,7 @@ namespace Azure.ResourceManager.Network.Models
                 location,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
-                addressPrefixes is null && dhcpOptionsDnsServers is null && flowTimeoutInMinutes is null && subnets is null && virtualNetworkPeerings is null && resourceGuid is null && provisioningState is null && enableDdosProtection is null && enableVmProtection is null && ddosProtectionPlanId is null && bgpCommunities is null && encryption is null && ipAllocations is null && flowLogs is null && privateEndpointVnetPolicy is null && addressPrefixes is null ? default : new VirtualNetworkPropertiesFormat(
+                addressPrefixes is null && dhcpOptionsDnsServers is null && flowTimeoutInMinutes is null && subnets is null && virtualNetworkPeerings is null && resourceGuid is null && provisioningState is null && enableDdosProtection is null && enableVmProtection is null && ddosProtectionPlanId is null && bgpCommunities is null && encryption is null && ipAllocations is null && flowLogs is null && privateEndpointVnetPolicy is null ? default : new VirtualNetworkPropertiesFormat(
                     addressPrefixes is null ? default : new VirtualNetworkAddressSpace((addressPrefixes ?? new ChangeTrackingList<string>()).ToList(), default, default),
                     dhcpOptionsDnsServers is null ? default : new DhcpOptions((dhcpOptionsDnsServers ?? new ChangeTrackingList<string>()).ToList(), default),
                     flowTimeoutInMinutes,
@@ -13464,7 +13463,7 @@ namespace Azure.ResourceManager.Network.Models
                     (flowLogs ?? new ChangeTrackingList<FlowLogData>()).ToList(),
                     privateEndpointVnetPolicy,
                     default,
-                    addressPrefixes is null ? default : new VirtualNetworkAddressSpace((addressPrefixes ?? new ChangeTrackingList<string>()).ToList(), default, default),
+                    default,
                     default),
                 extendedLocation,
                 etag);
@@ -13475,7 +13474,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="name"> Name of the resource. </param>
         /// <param name="resourceType"> Resource type. </param>
         /// <param name="etag"> A unique read-only string that changes whenever the resource is updated. </param>
-        /// <param name="vpnClientAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
+        /// <param name="vpnClientAddressPrefixes"></param>
         /// <param name="routingConfiguration"> The Routing Configuration indicating the associated and propagated route tables on this connection. </param>
         /// <param name="enableInternetSecurity"> Flag indicating whether the enable internet security flag is turned on for the P2S Connections or not. </param>
         /// <param name="configurationPolicyGroupAssociations"> List of Configuration Policy Groups that this P2SConnectionConfiguration is attached to. </param>
@@ -13511,10 +13510,10 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="allowGatewayTransit"> If gateway links can be used in remote virtual networking to link to this virtual network. </param>
         /// <param name="useRemoteGateways"> If remote gateways can be used on this virtual network. If the flag is set to true, and allowGatewayTransit on remote peering is also true, virtual network will use gateways of remote virtual network for transit. Only one peering can have this flag set to true. This flag cannot be set if virtual network already has a gateway. </param>
         /// <param name="remoteVirtualNetworkId"> Resource ID. </param>
-        /// <param name="localAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
-        /// <param name="localVirtualNetworkAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
-        /// <param name="remoteAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
-        /// <param name="remoteVirtualNetworkAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
+        /// <param name="localAddressPrefixes"></param>
+        /// <param name="localVirtualNetworkAddressPrefixes"></param>
+        /// <param name="remoteAddressPrefixes"></param>
+        /// <param name="remoteVirtualNetworkAddressPrefixes"></param>
         /// <param name="remoteBgpCommunities"> The reference to the remote virtual network's Bgp Communities. </param>
         /// <param name="remoteVirtualNetworkEncryption"> The reference to the remote virtual network's encryption. </param>
         /// <param name="peeringState"> The status of the virtual network peering. </param>
@@ -13565,7 +13564,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="name"> Name of the resource. </param>
         /// <param name="resourceType"> Resource type. </param>
         /// <param name="etag"> A unique read-only string that changes whenever the resource is updated. </param>
-        /// <param name="vpnClientAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
+        /// <param name="vpnClientAddressPrefixes"></param>
         /// <param name="virtualNetworkGatewayPolicyGroups"> List of references to virtualNetworkGatewayPolicyGroups. </param>
         /// <param name="provisioningState"> The provisioning state of the VngClientConnectionConfiguration resource. </param>
         /// <returns> A new <see cref="Models.VngClientConnectionConfiguration"/> instance for mocking. </returns>
@@ -13592,7 +13591,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="deviceProperties"> The device properties. </param>
         /// <param name="ipAddress"> The ip-address for the vpn-site. </param>
         /// <param name="siteKey"> The key for vpn-site that can be used for connections. </param>
-        /// <param name="addressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
+        /// <param name="addressPrefixes"></param>
         /// <param name="bgpProperties"> The set of bgp properties. </param>
         /// <param name="provisioningState"> The provisioning state of the VPN site resource. </param>
         /// <param name="isSecuritySite"> IsSecuritySite flag. </param>
@@ -13632,7 +13631,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="extendedLocation"> The extended location of the virtual network. </param>
         /// <param name="etag"> A unique read-only string that changes whenever the resource is updated. </param>
-        /// <param name="addressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
+        /// <param name="addressPrefixes"></param>
         /// <param name="dhcpOptionsDnsServers"> The list of DNS servers IP addresses. </param>
         /// <param name="flowTimeoutInMinutes"> The FlowTimeout value (in minutes) for the Virtual Network. </param>
         /// <param name="subnets"> A list of subnets in a Virtual Network. </param>
@@ -13657,7 +13656,7 @@ namespace Azure.ResourceManager.Network.Models
                 location,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
-                addressPrefixes is null && dhcpOptionsDnsServers is null && flowTimeoutInMinutes is null && subnets is null && virtualNetworkPeerings is null && resourceGuid is null && provisioningState is null && enableDdosProtection is null && enableVmProtection is null && ddosProtectionPlanId is null && bgpCommunities is null && encryption is null && ipAllocations is null && flowLogs is null && addressPrefixes is null ? default : new VirtualNetworkPropertiesFormat(
+                addressPrefixes is null && dhcpOptionsDnsServers is null && flowTimeoutInMinutes is null && subnets is null && virtualNetworkPeerings is null && resourceGuid is null && provisioningState is null && enableDdosProtection is null && enableVmProtection is null && ddosProtectionPlanId is null && bgpCommunities is null && encryption is null && ipAllocations is null && flowLogs is null ? default : new VirtualNetworkPropertiesFormat(
                     addressPrefixes is null ? default : new VirtualNetworkAddressSpace((addressPrefixes ?? new ChangeTrackingList<string>()).ToList(), default, default),
                     dhcpOptionsDnsServers is null ? default : new DhcpOptions((dhcpOptionsDnsServers ?? new ChangeTrackingList<string>()).ToList(), default),
                     flowTimeoutInMinutes,
@@ -13674,7 +13673,7 @@ namespace Azure.ResourceManager.Network.Models
                     (flowLogs ?? new ChangeTrackingList<FlowLogData>()).ToList(),
                     default,
                     default,
-                    addressPrefixes is null ? default : new VirtualNetworkAddressSpace((addressPrefixes ?? new ChangeTrackingList<string>()).ToList(), default, default),
+                    default,
                     default),
                 extendedLocation,
                 etag);
@@ -13690,8 +13689,8 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="allowGatewayTransit"> If gateway links can be used in remote virtual networking to link to this virtual network. </param>
         /// <param name="useRemoteGateways"> If remote gateways can be used on this virtual network. If the flag is set to true, and allowGatewayTransit on remote peering is also true, virtual network will use gateways of remote virtual network for transit. Only one peering can have this flag set to true. This flag cannot be set if virtual network already has a gateway. </param>
         /// <param name="remoteVirtualNetworkId"> Resource ID. </param>
-        /// <param name="remoteAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
-        /// <param name="remoteVirtualNetworkAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
+        /// <param name="remoteAddressPrefixes"></param>
+        /// <param name="remoteVirtualNetworkAddressPrefixes"></param>
         /// <param name="remoteBgpCommunities"> The reference to the remote virtual network's Bgp Communities. </param>
         /// <param name="remoteVirtualNetworkEncryption"> The reference to the remote virtual network's encryption. </param>
         /// <param name="peeringState"> The status of the virtual network peering. </param>
@@ -17400,7 +17399,7 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="outputs"> List of connection monitor outputs. </param>
         /// <param name="notes"> Optional notes to be associated with the connection monitor. </param>
         /// <param name="provisioningState"> The provisioning state of the connection monitor. </param>
-        /// <param name="startOn"></param>
+        /// <param name="startOn"> The date and time when the connection monitor was started. </param>
         /// <param name="monitoringStatus"> The monitoring status of the connection monitor. </param>
         /// <param name="connectionMonitorType"> Type of connection monitor. </param>
         /// <returns> A new <see cref="Network.ConnectionMonitorData"/> instance for mocking. </returns>
@@ -17412,7 +17411,7 @@ namespace Azure.ResourceManager.Network.Models
                 name,
                 resourceType,
                 systemData,
-                source is null && destination is null && autoStart is null && monitoringIntervalInSeconds is null && endpoints is null && testConfigurations is null && testGroups is null && outputs is null && notes is null && provisioningState is null && monitoringStatus is null && connectionMonitorType is null ? default : new ConnectionMonitorResultProperties(
+                source is null && destination is null && autoStart is null && monitoringIntervalInSeconds is null && endpoints is null && testConfigurations is null && testGroups is null && outputs is null && notes is null && provisioningState is null && startOn is null && monitoringStatus is null && connectionMonitorType is null ? default : new ConnectionMonitorResultProperties(
                     source,
                     destination,
                     autoStart,
@@ -17424,7 +17423,7 @@ namespace Azure.ResourceManager.Network.Models
                     notes,
                     default,
                     provisioningState,
-                    default,
+                    startOn,
                     monitoringStatus,
                     connectionMonitorType),
                 etag,

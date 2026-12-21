@@ -528,7 +528,7 @@ namespace Azure.ResourceManager.Support.Models
         /// <param name="supportPlanType"> Support plan type associated with the support ticket. </param>
         /// <param name="supportPlanDisplayName"> Support plan type associated with the support ticket. </param>
         /// <param name="title"> Title of the support ticket. </param>
-        /// <param name="problemStartOn"></param>
+        /// <param name="problemStartOn"> Time in UTC (ISO 8601 format) when the problem started. </param>
         /// <param name="serviceId"> This is the resource Id of the Azure service resource associated with the support ticket. </param>
         /// <param name="serviceDisplayName"> Localized name of the Azure service. </param>
         /// <param name="status"> Status of the support ticket. </param>
@@ -565,7 +565,7 @@ namespace Azure.ResourceManager.Support.Models
                     supportPlanType,
                     supportPlanDisplayName,
                     title,
-                    default,
+                    problemStartOn,
                     serviceId,
                     serviceDisplayName,
                     status,

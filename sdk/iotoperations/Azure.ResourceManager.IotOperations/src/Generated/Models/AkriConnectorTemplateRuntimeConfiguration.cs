@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> Runtime configuration type for the Connector template. </summary>
-        internal AkriConnectorTemplateRuntimeConfigurationType RuntimeConfigurationType { get; set; }
+        public AkriConnectorTemplateRuntimeConfigurationType RuntimeConfigurationType { get; internal set; }
     }
 }

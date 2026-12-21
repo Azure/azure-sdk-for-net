@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Storage.Models
 
         /// <summary> The authentication type. This value determines the remaining shape of the authentication object. </summary>
         [WirePath("authType")]
-        internal BlobAccessPointRemoteAuthenticationType AuthenticationType { get; set; }
+        public BlobAccessPointRemoteAuthenticationType AuthenticationType { get; internal set; }
     }
 }

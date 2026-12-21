@@ -39,6 +39,67 @@ namespace Azure.ResourceManager.AppService
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> Core resource properties. </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        /// <param name="apiDefinitionUriCompatibilityValue"> Gets or sets the ApiDefinitionUri. </param>
+        /// <param name="appSettingsCompatibilityValue"> Gets or sets the AppSettings. </param>
+        /// <param name="azureStorageAccountsCompatibilityValue"> Gets or sets the AzureStorageAccounts. </param>
+        /// <param name="connectionStringsCompatibilityValue"> Gets or sets the ConnectionStrings. </param>
+        /// <param name="defaultDocumentsCompatibilityValue"> Gets or sets the DefaultDocuments. </param>
+        /// <param name="handlerMappingsCompatibilityValue"> Gets or sets the HandlerMappings. </param>
+        /// <param name="ipSecurityRestrictionsCompatibilityValue"> Gets or sets the IPSecurityRestrictions. </param>
+        /// <param name="metadataCompatibilityValue"> Gets or sets the Metadata. </param>
+        /// <param name="scmIPSecurityRestrictionsCompatibilityValue"> Gets or sets the ScmIPSecurityRestrictions. </param>
+        /// <param name="virtualApplicationsCompatibilityValue"> Gets or sets the VirtualApplications. </param>
+        internal SiteConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteConfigProperties properties, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri apiDefinitionUriCompatibilityValue, IList<AppServiceNameValuePair> appSettingsCompatibilityValue, IDictionary<string, AppServiceStorageAccessInfo> azureStorageAccountsCompatibilityValue, IList<ConnStringInfo> connectionStringsCompatibilityValue, IList<string> defaultDocumentsCompatibilityValue, IList<HttpRequestHandlerMapping> handlerMappingsCompatibilityValue, IList<AppServiceIPSecurityRestriction> ipSecurityRestrictionsCompatibilityValue, IList<AppServiceNameValuePair> metadataCompatibilityValue, IList<AppServiceIPSecurityRestriction> scmIPSecurityRestrictionsCompatibilityValue, IList<VirtualApplication> virtualApplicationsCompatibilityValue) : this(id, name, resourceType, systemData, properties, kind, additionalBinaryDataProperties)
+        {
+            if (apiDefinitionUriCompatibilityValue is not null)
+            {
+                ApiDefinitionUri = apiDefinitionUriCompatibilityValue;
+            }
+            if (appSettingsCompatibilityValue is not null)
+            {
+                AppSettings = appSettingsCompatibilityValue;
+            }
+            if (azureStorageAccountsCompatibilityValue is not null)
+            {
+                AzureStorageAccounts = azureStorageAccountsCompatibilityValue;
+            }
+            if (connectionStringsCompatibilityValue is not null)
+            {
+                ConnectionStrings = connectionStringsCompatibilityValue;
+            }
+            if (defaultDocumentsCompatibilityValue is not null)
+            {
+                DefaultDocuments = defaultDocumentsCompatibilityValue;
+            }
+            if (handlerMappingsCompatibilityValue is not null)
+            {
+                HandlerMappings = handlerMappingsCompatibilityValue;
+            }
+            if (ipSecurityRestrictionsCompatibilityValue is not null)
+            {
+                IPSecurityRestrictions = ipSecurityRestrictionsCompatibilityValue;
+            }
+            if (metadataCompatibilityValue is not null)
+            {
+                Metadata = metadataCompatibilityValue;
+            }
+            if (scmIPSecurityRestrictionsCompatibilityValue is not null)
+            {
+                ScmIPSecurityRestrictions = scmIPSecurityRestrictionsCompatibilityValue;
+            }
+            if (virtualApplicationsCompatibilityValue is not null)
+            {
+                VirtualApplications = virtualApplicationsCompatibilityValue;
+            }
+        }
+
         /// <summary> Core resource properties. </summary>
         [WirePath("properties")]
         internal SiteConfigProperties Properties { get; set; }

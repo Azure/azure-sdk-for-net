@@ -1181,7 +1181,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <returns> A new <see cref="Models.HciVmInstanceStorageProfileOSDisk"/> instance for mocking. </returns>
         public static HciVmInstanceStorageProfileOSDisk HciVmInstanceStorageProfileOSDisk(ResourceIdentifier id = default, HciVmOSType? osType = default, HciVmSecurityEncryptionType? managedDiskSecurityEncryptionType = default)
         {
-            return new HciVmInstanceStorageProfileOSDisk(id, osType, default, default);
+            return new HciVmInstanceStorageProfileOSDisk(id, osType, managedDiskSecurityEncryptionType is null ? default : new VirtualMachineInstanceManagedDiskContent(managedDiskSecurityEncryptionType is null ? default : new HciVmDiskSecurityProfile(managedDiskSecurityEncryptionType, default), default), default);
         }
 
         /// <summary> HTTP Proxy configuration for the VM. </summary>
@@ -1960,7 +1960,6 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="probeName"> name of the health probe. </param>
         /// <param name="loadDistribution"> SessionPersistence: Default (5-tuple), SourceIP(2-tuple), sourceIPProtocol(3-tuple). </param>
         /// <param name="idleTimeoutInMinutes"> Time for which connections are preserved before being torn down. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="frontendIPName"/> or <paramref name="backendAddressPoolName"/> is null. </exception>
         /// <returns> A new <see cref="Models.HciVmLoadBalancerRuleProperties"/> instance for mocking. </returns>
         public static HciVmLoadBalancerRuleProperties HciVmLoadBalancerRuleProperties(string frontendIPName = default, string backendAddressPoolName = default, int frontendPort = default, int backendPort = default, HciVmLoadBalancerRuleTransportProtocol protocol = default, string probeName = default, HciVmLoadBalancerRuleSessionPersistenceType? loadDistribution = default, int? idleTimeoutInMinutes = default)
         {

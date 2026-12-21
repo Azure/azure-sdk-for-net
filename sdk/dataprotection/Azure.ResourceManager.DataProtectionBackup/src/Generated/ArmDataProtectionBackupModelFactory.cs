@@ -473,7 +473,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             replicatedRegions ??= new ChangeTrackingList<AzureLocation>();
 
             return new DataProtectionBackupVaultProperties(
-                default,
+                monitoringAlertSettingsForAllJobFailures is null ? default : new MonitoringSettings(monitoringAlertSettingsForAllJobFailures is null ? default : new AzureMonitorAlertSettings(monitoringAlertSettingsForAllJobFailures, default), default),
                 costManagementGranularityLevel is null ? default : new CostManagementSettings(costManagementGranularityLevel, default),
                 provisioningState,
                 resourceMoveState,
@@ -606,7 +606,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             resourceGuardOperationRequests ??= new ChangeTrackingList<string>();
 
             return new DataProtectionBackupVaultPatchProperties(
-                default,
+                monitoringAlertSettingsForAllJobFailures is null ? default : new MonitoringSettings(monitoringAlertSettingsForAllJobFailures is null ? default : new AzureMonitorAlertSettings(monitoringAlertSettingsForAllJobFailures, default), default),
                 securitySettings,
                 featureSettings,
                 costManagementGranularityLevel is null ? default : new CostManagementSettings(costManagementGranularityLevel, default),
@@ -684,7 +684,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             replicatedRegions ??= new ChangeTrackingList<AzureLocation>();
 
             return new DataProtectionDeletedBackupVaultProperties(
-                default,
+                monitoringAlertSettingsForAllJobFailures is null ? default : new MonitoringSettings(monitoringAlertSettingsForAllJobFailures is null ? default : new AzureMonitorAlertSettings(monitoringAlertSettingsForAllJobFailures, default), default),
                 costManagementGranularityLevel is null ? default : new CostManagementSettings(costManagementGranularityLevel, default),
                 provisioningState,
                 resourceMoveState,
@@ -2298,7 +2298,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         public static DataProtectionBackupVaultProperties DataProtectionBackupVaultProperties(AzureMonitorAlertsState? monitoringAlertSettingsForAllJobFailures, DataProtectionBackupProvisioningState? provisioningState, BackupVaultResourceMoveState? resourceMoveState, BackupVaultResourceMoveDetails resourceMoveDetails, BackupVaultSecuritySettings securitySettings, IEnumerable<DataProtectionBackupStorageSetting> storageSettings, bool? isVaultProtectedByResourceGuard, BackupVaultFeatureSettings featureSettings, BackupVaultSecureScoreLevel? secureScore, BcdrSecurityLevel? bcdrSecurityLevel, IEnumerable<string> resourceGuardOperationRequests, IEnumerable<AzureLocation> replicatedRegions)
         {
             return new DataProtectionBackupVaultProperties(
-                default,
+                monitoringAlertSettingsForAllJobFailures is null ? default : new MonitoringSettings(monitoringAlertSettingsForAllJobFailures is null ? default : new AzureMonitorAlertSettings(monitoringAlertSettingsForAllJobFailures, default), default),
                 default,
                 provisioningState,
                 resourceMoveState,
@@ -2324,7 +2324,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         public static DataProtectionBackupVaultPatchProperties DataProtectionBackupVaultPatchProperties(AzureMonitorAlertsState? monitoringAlertSettingsForAllJobFailures, BackupVaultSecuritySettings securitySettings, BackupVaultFeatureSettings featureSettings, IEnumerable<string> resourceGuardOperationRequests)
         {
             return new DataProtectionBackupVaultPatchProperties(
-                default,
+                monitoringAlertSettingsForAllJobFailures is null ? default : new MonitoringSettings(monitoringAlertSettingsForAllJobFailures is null ? default : new AzureMonitorAlertSettings(monitoringAlertSettingsForAllJobFailures, default), default),
                 securitySettings,
                 featureSettings,
                 default,
@@ -2354,7 +2354,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         public static DataProtectionDeletedBackupVaultProperties DataProtectionDeletedBackupVaultProperties(AzureMonitorAlertsState? monitoringAlertSettingsForAllJobFailures, DataProtectionBackupProvisioningState? provisioningState, BackupVaultResourceMoveState? resourceMoveState, BackupVaultResourceMoveDetails resourceMoveDetails, BackupVaultSecuritySettings securitySettings, IEnumerable<DataProtectionBackupStorageSetting> storageSettings, bool? isVaultProtectedByResourceGuard, BackupVaultFeatureSettings featureSettings, BackupVaultSecureScoreLevel? secureScore, BcdrSecurityLevel? bcdrSecurityLevel, IEnumerable<string> resourceGuardOperationRequests, IEnumerable<AzureLocation> replicatedRegions, string originalBackupVaultId, string originalBackupVaultName, string originalBackupVaultResourcePath, DataProtectionResourceDeletionInfo resourceDeletionInfo)
         {
             return new DataProtectionDeletedBackupVaultProperties(
-                default,
+                monitoringAlertSettingsForAllJobFailures is null ? default : new MonitoringSettings(monitoringAlertSettingsForAllJobFailures is null ? default : new AzureMonitorAlertSettings(monitoringAlertSettingsForAllJobFailures, default), default),
                 default,
                 provisioningState,
                 resourceMoveState,

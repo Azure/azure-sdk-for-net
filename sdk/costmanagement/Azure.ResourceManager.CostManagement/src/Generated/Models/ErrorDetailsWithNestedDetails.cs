@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.CostManagement;
 
 namespace Azure.ResourceManager.CostManagement.Models
 {
@@ -16,14 +17,20 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <summary> Initializes a new instance of <see cref="ErrorDetailsWithNestedDetails"/>. </summary>
         internal ErrorDetailsWithNestedDetails()
         {
+            Details = new ChangeTrackingList<ErrorDetailsWithNestedDetails>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ErrorDetailsWithNestedDetails"/>. </summary>
         /// <param name="code"> Error code. </param>
         /// <param name="message"> Error message indicating why the operation failed. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ErrorDetailsWithNestedDetails(string code, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(code, message, additionalBinaryDataProperties)
+        /// <param name="details"> The additional details of the error. </param>
+        internal ErrorDetailsWithNestedDetails(string code, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<ErrorDetailsWithNestedDetails> details) : base(code, message, additionalBinaryDataProperties)
         {
+            Details = details;
         }
+
+        /// <summary> The additional details of the error. </summary>
+        public IReadOnlyList<ErrorDetailsWithNestedDetails> Details { get; }
     }
 }
