@@ -213,6 +213,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public enum CapabilityHostKind
@@ -546,17 +549,6 @@ namespace Azure.Provisioning.MachineLearning
         JobCompleted = 0,
         JobFailed = 1,
         JobCancelled = 2,
-    }
-    public partial class EncryptionProperty : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public EncryptionProperty() { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> CosmosDBResourceId { get { throw null; } set { } }
-        public Azure.Provisioning.MachineLearning.KeyVaultProperties KeyVaultProperties { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SearchAccountResourceId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.MachineLearning.MachineLearningEncryptionStatus> Status { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> StorageAccountResourceId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> UserAssignedIdentity { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
     }
     public enum EndpointServiceConnectionStatus
     {
@@ -992,14 +984,6 @@ namespace Azure.Provisioning.MachineLearning
         public Azure.Provisioning.BicepValue<string> Language { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class KeyVaultProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public KeyVaultProperties() { }
-        public Azure.Provisioning.BicepValue<string> IdentityClientId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> KeyIdentifier { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> KeyVaultArmId { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
     public partial class LakeHouseArtifact : Azure.Provisioning.MachineLearning.OneLakeArtifact
     {
         public LakeHouseArtifact() { }
@@ -1167,6 +1151,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningBatchDeploymentProperties : Azure.Provisioning.MachineLearning.MachineLearningEndpointDeploymentProperties
@@ -1206,6 +1193,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningBatchEndpointProperties : Azure.Provisioning.MachineLearning.MachineLearningEndpointProperties
@@ -1292,6 +1282,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningCodeContainerProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetContainer
@@ -1315,6 +1308,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningCodeVersionProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetBase
@@ -1361,6 +1357,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningComponentContainerProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetContainer
@@ -1384,6 +1383,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningComponentVersionProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetBase
@@ -1413,6 +1415,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningComputeInstance : Azure.Provisioning.MachineLearning.MachineLearningComputeProperties
@@ -1818,6 +1823,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningDataContainerProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetContainer
@@ -1859,6 +1867,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningDatastoreCredentials : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1902,6 +1913,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningDataVersionProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetBase
@@ -1956,6 +1970,17 @@ namespace Azure.Provisioning.MachineLearning
     {
         Enabled = 0,
         Disabled = 1,
+    }
+    public partial class MachineLearningEncryptionProperty : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public MachineLearningEncryptionProperty() { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> CosmosDBResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.MachineLearning.MachineLearningKeyVaultProperties KeyVaultProperties { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SearchAccountResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.MachineLearning.MachineLearningEncryptionStatus> Status { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> StorageAccountResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> UserAssignedIdentity { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public enum MachineLearningEncryptionStatus
     {
@@ -2027,6 +2052,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningEnvironmentContainerProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetContainer
@@ -2055,6 +2083,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningEnvironmentVersionProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetBase
@@ -2093,6 +2124,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public enum MachineLearningFeatureLag
@@ -2122,6 +2156,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningFeatureSetContainerProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetContainer
@@ -2145,6 +2182,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningFeatureSetVersionProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetBase
@@ -2172,6 +2212,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningFeatureStoreEntityContainerProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetContainer
@@ -2195,6 +2238,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningFeatureStoreEntityVersionProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetBase
@@ -2339,6 +2385,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningJobInput : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2415,6 +2464,14 @@ namespace Azure.Provisioning.MachineLearning
         NotResponding = 11,
         Paused = 12,
         Unknown = 13,
+    }
+    public partial class MachineLearningKeyVaultProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public MachineLearningKeyVaultProperties() { }
+        public Azure.Provisioning.BicepValue<string> IdentityClientId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> KeyIdentifier { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> KeyVaultArmId { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class MachineLearningKubernetesCompute : Azure.Provisioning.MachineLearning.MachineLearningComputeProperties
     {
@@ -2504,6 +2561,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningMarketplaceSubscriptionProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2531,6 +2591,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningModelContainerProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetContainer
@@ -2562,6 +2625,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningModelVersionProperties : Azure.Provisioning.MachineLearning.MachineLearningAssetBase
@@ -2659,6 +2725,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningOnlineDeploymentProperties : Azure.Provisioning.MachineLearning.MachineLearningEndpointDeploymentProperties
@@ -2698,6 +2767,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningOnlineEndpointProperties : Azure.Provisioning.MachineLearning.MachineLearningEndpointProperties
@@ -2786,6 +2858,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public enum MachineLearningOutputDeliveryMode
@@ -2838,6 +2913,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public enum MachineLearningPrivateEndpointConnectionProvisioningState
@@ -2927,6 +3005,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryCodeContainer : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2945,6 +3026,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryCodeVersion : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2962,6 +3046,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryComponentContainer : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2980,6 +3067,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryComponentVersion : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2997,6 +3087,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryDataContainer : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3014,6 +3107,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryDataVersion : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3031,6 +3127,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryEnvironmentContainer : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3049,6 +3148,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryEnvironmentVersion : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3066,6 +3168,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryModelContainer : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3084,6 +3189,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningRegistryModelVersion : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3101,6 +3209,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public enum MachineLearningRemoteLoginPortPublicAccess
@@ -3158,6 +3269,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningScheduleAction : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3239,6 +3353,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public enum MachineLearningServiceDataAccessAuthIdentity
@@ -3588,7 +3705,7 @@ namespace Azure.Provisioning.MachineLearning
         public Azure.Provisioning.BicepValue<System.Uri> DiscoveryUri { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> EnableDataIsolation { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> EnableServiceSideCMKEncryption { get { throw null; } set { } }
-        public Azure.Provisioning.MachineLearning.EncryptionProperty Encryption { get { throw null; } set { } }
+        public Azure.Provisioning.MachineLearning.MachineLearningEncryptionProperty EncryptionProperty { get { throw null; } set { } }
         public Azure.Provisioning.MachineLearning.FeatureStoreSettings FeatureStoreSettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> FriendlyName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> HubResourceId { get { throw null; } set { } }
@@ -3631,6 +3748,9 @@ namespace Azure.Provisioning.MachineLearning
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningWorkspaceConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3643,12 +3763,14 @@ namespace Azure.Provisioning.MachineLearning
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.MachineLearning.MachineLearningWorkspaceConnection FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
-        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
             public static readonly string V2025_12_01;
             public static readonly string V2026_03_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class MachineLearningWorkspaceConnectionManagedIdentity : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -4073,9 +4195,16 @@ namespace Azure.Provisioning.MachineLearning
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.MachineLearning.RegistryPrivateEndpoint PrivateEndpoint { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> ProvisioningState { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.MachineLearning.RegistryPrivateEndpointConnectionProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.MachineLearning.RegistryPrivateLinkServiceConnectionState RegistryPrivateLinkServiceConnectionState { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
+    }
+    public enum RegistryPrivateEndpointConnectionProvisioningState
+    {
+        Succeeded = 0,
+        Provisioning = 1,
+        Failed = 2,
+        Canceled = 3,
     }
     public partial class RegistryPrivateLinkServiceConnectionState : Azure.Provisioning.Primitives.ProvisionableConstruct
     {

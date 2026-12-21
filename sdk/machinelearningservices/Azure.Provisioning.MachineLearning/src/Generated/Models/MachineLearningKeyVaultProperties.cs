@@ -12,14 +12,14 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.MachineLearning
 {
     /// <summary> Customer Key vault properties. </summary>
-    public partial class KeyVaultProperties : ProvisionableConstruct
+    public partial class MachineLearningKeyVaultProperties : ProvisionableConstruct
     {
         private BicepValue<string> _identityClientId;
         private BicepValue<string> _keyIdentifier;
         private BicepValue<ResourceIdentifier> _keyVaultArmId;
 
-        /// <summary> Creates a new KeyVaultProperties. </summary>
-        public KeyVaultProperties()
+        /// <summary> Creates a new MachineLearningKeyVaultProperties. </summary>
+        public MachineLearningKeyVaultProperties()
         {
         }
 
@@ -68,7 +68,7 @@ namespace Azure.Provisioning.MachineLearning
             }
         }
 
-        /// <summary> Define all the provisionable properties for KeyVaultProperties. </summary>
+        /// <summary> Define all the provisionable properties for MachineLearningKeyVaultProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -78,7 +78,7 @@ namespace Azure.Provisioning.MachineLearning
             DefineAdditionalProperties();
         }
 
-        /// <summary> Define additional provisionable properties for KeyVaultProperties that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for MachineLearningKeyVaultProperties that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
     }
 }

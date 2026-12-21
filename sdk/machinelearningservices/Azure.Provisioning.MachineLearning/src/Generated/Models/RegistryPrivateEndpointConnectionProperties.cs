@@ -16,7 +16,7 @@ namespace Azure.Provisioning.MachineLearning
         private BicepList<string> _groupIds;
         private RegistryPrivateEndpoint _privateEndpoint;
         private RegistryPrivateLinkServiceConnectionState _registryPrivateLinkServiceConnectionState;
-        private BicepValue<string> _provisioningState;
+        private BicepValue<RegistryPrivateEndpointConnectionProvisioningState> _provisioningState;
 
         /// <summary> Creates a new RegistryPrivateEndpointConnectionProperties. </summary>
         public RegistryPrivateEndpointConnectionProperties()
@@ -68,18 +68,13 @@ namespace Azure.Provisioning.MachineLearning
             }
         }
 
-        /// <summary> Gets or sets the ProvisioningState. </summary>
-        public BicepValue<string> ProvisioningState
+        /// <summary> Gets the ProvisioningState. </summary>
+        public BicepValue<RegistryPrivateEndpointConnectionProvisioningState> ProvisioningState
         {
             get
             {
                 Initialize();
                 return _provisioningState;
-            }
-            set
-            {
-                Initialize();
-                _provisioningState.Assign(value);
             }
         }
 
@@ -90,7 +85,7 @@ namespace Azure.Provisioning.MachineLearning
             _groupIds = DefineListProperty<string>(nameof(GroupIds), new string[] { "groupIds" });
             _privateEndpoint = DefineModelProperty<RegistryPrivateEndpoint>(nameof(PrivateEndpoint), new string[] { "privateEndpoint" });
             _registryPrivateLinkServiceConnectionState = DefineModelProperty<RegistryPrivateLinkServiceConnectionState>(nameof(RegistryPrivateLinkServiceConnectionState), new string[] { "registryPrivateLinkServiceConnectionState" });
-            _provisioningState = DefineProperty<string>(nameof(ProvisioningState), new string[] { "provisioningState" });
+            _provisioningState = DefineProperty<RegistryPrivateEndpointConnectionProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

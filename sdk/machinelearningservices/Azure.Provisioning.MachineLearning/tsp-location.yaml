@@ -1,4 +1,6 @@
-directory: specification/machinelearningservices/MachineLearningServices.Management
-commit: 00f0e0e39d642c91cb706e0aa5bda169e9b84129
+directory: specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices
+commit: 0da056247e6c9294ae32a311e55459d08bf9ee90
 repo: Azure/azure-rest-api-specs
-emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json

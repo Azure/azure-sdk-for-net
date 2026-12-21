@@ -30,7 +30,7 @@ namespace Azure.Provisioning.MachineLearning
         /// <summary> Creates a new MachineLearningWorkspace. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public MachineLearningWorkspace(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.MachineLearningServices/workspaces", resourceVersion ?? "2026-05-01")
+        public MachineLearningWorkspace(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.MachineLearningServices/workspaces", resourceVersion ?? "2026-11-01")
         {
         }
 
@@ -295,12 +295,12 @@ namespace Azure.Provisioning.MachineLearning
             }
         }
 
-        /// <summary> Gets or sets the Encryption. </summary>
-        public EncryptionProperty Encryption
+        /// <summary> Gets or sets the EncryptionProperty. </summary>
+        public MachineLearningEncryptionProperty EncryptionProperty
         {
             get
             {
-                return Properties is null ? default : Properties.Encryption;
+                return Properties is null ? default : Properties.EncryptionProperty;
             }
             set
             {
@@ -308,7 +308,7 @@ namespace Azure.Provisioning.MachineLearning
                 {
                     Properties = new WorkspaceProperties();
                 }
-                Properties.Encryption = value;
+                Properties.EncryptionProperty = value;
             }
         }
 
@@ -751,6 +751,12 @@ namespace Azure.Provisioning.MachineLearning
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-11-01". </summary>
+            public static readonly string V2026_11_01 = "2026-11-01";
+            /// <summary> API version "2026-09-01". </summary>
+            public static readonly string V2026_09_01 = "2026-09-01";
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
             /// <summary> API version "2026-05-01". </summary>
             public static readonly string V2026_05_01 = "2026-05-01";
             /// <summary> API version "2026-03-01". </summary>

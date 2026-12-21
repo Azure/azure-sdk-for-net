@@ -119,20 +119,16 @@ namespace Azure.Provisioning.MachineLearning
             }
         }
 
-        /// <summary> Gets or sets the ProvisioningState. </summary>
-        public BicepValue<string> ProvisioningState
+        /// <summary> Gets the ProvisioningState. </summary>
+        public BicepValue<RegistryPrivateEndpointConnectionProvisioningState> ProvisioningState
         {
             get
-            {
-                return Properties is null ? default : Properties.ProvisioningState;
-            }
-            set
             {
                 if (Properties is null)
                 {
                     Properties = new RegistryPrivateEndpointConnectionProperties();
                 }
-                Properties.ProvisioningState = value;
+                return Properties.ProvisioningState;
             }
         }
 

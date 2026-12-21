@@ -24,7 +24,7 @@ namespace Azure.Provisioning.MachineLearning
         /// <summary> Creates a new MachineLearningComponentContainer. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public MachineLearningComponentContainer(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.MachineLearningServices/workspaces/components", resourceVersion ?? "2026-05-01")
+        public MachineLearningComponentContainer(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.MachineLearningServices/workspaces/components", resourceVersion ?? "2026-11-01")
         {
         }
 
@@ -126,6 +126,12 @@ namespace Azure.Provisioning.MachineLearning
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-11-01". </summary>
+            public static readonly string V2026_11_01 = "2026-11-01";
+            /// <summary> API version "2026-09-01". </summary>
+            public static readonly string V2026_09_01 = "2026-09-01";
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
             /// <summary> API version "2026-05-01". </summary>
             public static readonly string V2026_05_01 = "2026-05-01";
             /// <summary> API version "2026-03-01". </summary>

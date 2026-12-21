@@ -11,18 +11,18 @@ using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.MachineLearning
 {
-    /// <summary> The EncryptionProperty. </summary>
-    public partial class EncryptionProperty : ProvisionableConstruct
+    /// <summary> The MachineLearningEncryptionProperty. </summary>
+    public partial class MachineLearningEncryptionProperty : ProvisionableConstruct
     {
         private BicepValue<ResourceIdentifier> _cosmosDBResourceId;
         private IdentityForCmk _identity;
-        private KeyVaultProperties _keyVaultProperties;
+        private MachineLearningKeyVaultProperties _keyVaultProperties;
         private BicepValue<ResourceIdentifier> _searchAccountResourceId;
         private BicepValue<MachineLearningEncryptionStatus> _status;
         private BicepValue<ResourceIdentifier> _storageAccountResourceId;
 
-        /// <summary> Creates a new EncryptionProperty. </summary>
-        public EncryptionProperty()
+        /// <summary> Creates a new MachineLearningEncryptionProperty. </summary>
+        public MachineLearningEncryptionProperty()
         {
         }
 
@@ -57,7 +57,7 @@ namespace Azure.Provisioning.MachineLearning
         }
 
         /// <summary> Gets or sets the KeyVaultProperties. </summary>
-        public KeyVaultProperties KeyVaultProperties
+        public MachineLearningKeyVaultProperties KeyVaultProperties
         {
             get
             {
@@ -133,20 +133,20 @@ namespace Azure.Provisioning.MachineLearning
             }
         }
 
-        /// <summary> Define all the provisionable properties for EncryptionProperty. </summary>
+        /// <summary> Define all the provisionable properties for MachineLearningEncryptionProperty. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _cosmosDBResourceId = DefineProperty<ResourceIdentifier>(nameof(CosmosDBResourceId), new string[] { "cosmosDbResourceId" });
             _identity = DefineModelProperty<IdentityForCmk>(nameof(Identity), new string[] { "identity" });
-            _keyVaultProperties = DefineModelProperty<KeyVaultProperties>(nameof(KeyVaultProperties), new string[] { "keyVaultProperties" }, isRequired: true);
+            _keyVaultProperties = DefineModelProperty<MachineLearningKeyVaultProperties>(nameof(KeyVaultProperties), new string[] { "keyVaultProperties" }, isRequired: true);
             _searchAccountResourceId = DefineProperty<ResourceIdentifier>(nameof(SearchAccountResourceId), new string[] { "searchAccountResourceId" });
             _status = DefineProperty<MachineLearningEncryptionStatus>(nameof(Status), new string[] { "status" }, isRequired: true);
             _storageAccountResourceId = DefineProperty<ResourceIdentifier>(nameof(StorageAccountResourceId), new string[] { "storageAccountResourceId" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Define additional provisionable properties for EncryptionProperty that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for MachineLearningEncryptionProperty that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
     }
 }

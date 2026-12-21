@@ -23,7 +23,7 @@ namespace Azure.Provisioning.MachineLearning
         private BicepValue<Uri> _discoveryUri;
         private BicepValue<bool> _enableDataIsolation;
         private BicepValue<bool> _enableServiceSideCMKEncryption;
-        private EncryptionProperty _encryption;
+        private MachineLearningEncryptionProperty _encryptionProperty;
         private FeatureStoreSettings _featureStoreSettings;
         private BicepValue<string> _friendlyName;
         private BicepValue<bool> _isHbiWorkspace;
@@ -176,18 +176,18 @@ namespace Azure.Provisioning.MachineLearning
             }
         }
 
-        /// <summary> Gets or sets the Encryption. </summary>
-        public EncryptionProperty Encryption
+        /// <summary> Gets or sets the EncryptionProperty. </summary>
+        public MachineLearningEncryptionProperty EncryptionProperty
         {
             get
             {
                 Initialize();
-                return _encryption;
+                return _encryptionProperty;
             }
             set
             {
                 Initialize();
-                AssignOrReplace(ref _encryption, value);
+                AssignOrReplace(ref _encryptionProperty, value);
             }
         }
 
@@ -565,7 +565,7 @@ namespace Azure.Provisioning.MachineLearning
             _discoveryUri = DefineProperty<Uri>(nameof(DiscoveryUri), new string[] { "discoveryUrl" });
             _enableDataIsolation = DefineProperty<bool>(nameof(EnableDataIsolation), new string[] { "enableDataIsolation" });
             _enableServiceSideCMKEncryption = DefineProperty<bool>(nameof(EnableServiceSideCMKEncryption), new string[] { "enableServiceSideCMKEncryption" });
-            _encryption = DefineModelProperty<EncryptionProperty>(nameof(Encryption), new string[] { "encryption" });
+            _encryptionProperty = DefineModelProperty<MachineLearningEncryptionProperty>(nameof(EncryptionProperty), new string[] { "encryption" });
             _featureStoreSettings = DefineModelProperty<FeatureStoreSettings>(nameof(FeatureStoreSettings), new string[] { "featureStoreSettings" });
             _friendlyName = DefineProperty<string>(nameof(FriendlyName), new string[] { "friendlyName" });
             _isHbiWorkspace = DefineProperty<bool>(nameof(IsHbiWorkspace), new string[] { "hbiWorkspace" });

@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System.ComponentModel;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
@@ -24,7 +23,7 @@ namespace Azure.Provisioning.MachineLearning
         /// <summary> Creates a new MachineLearningWorkspaceConnection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public MachineLearningWorkspaceConnection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.MachineLearningServices/workspaces/connections", resourceVersion ?? "2026-05-01")
+        public MachineLearningWorkspaceConnection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.MachineLearningServices/workspaces/connections", resourceVersion ?? "2026-11-01")
         {
         }
 
@@ -118,14 +117,15 @@ namespace Azure.Provisioning.MachineLearning
         /// <summary> Define additional provisionable properties for MachineLearningWorkspaceConnection that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
-        /// <summary> Get the requirements for naming this resource. </summary>
-        /// <returns> Naming requirements. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override ResourceNameRequirements GetResourceNameRequirements() => new ResourceNameRequirements(1, 24, ResourceNameCharacters.LowercaseLetters | ResourceNameCharacters.UppercaseLetters | ResourceNameCharacters.Numbers | ResourceNameCharacters.Hyphen | ResourceNameCharacters.Underscore);
-
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-11-01". </summary>
+            public static readonly string V2026_11_01 = "2026-11-01";
+            /// <summary> API version "2026-09-01". </summary>
+            public static readonly string V2026_09_01 = "2026-09-01";
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
             /// <summary> API version "2026-05-01". </summary>
             public static readonly string V2026_05_01 = "2026-05-01";
             /// <summary> API version "2026-03-01". </summary>
