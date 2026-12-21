@@ -8,6 +8,6 @@ using Microsoft.TypeSpec.Generator.Customizations;
 namespace Azure.ResourceManager.AgriculturePlatform.Models
 {
     /// <summary> The updatable properties of the AgriServiceResource. </summary>
-    [CodeGenType("AgriServiceResourceUpdateProperties")]
+    [CodeGenType("AgricultureServiceUpdateProperties")]
     public partial class AgricultureServicePatchProperties { }
 }

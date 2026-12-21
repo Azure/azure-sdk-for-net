@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Automation
                     {
                         yield break;
                     }
-                    ConnectionListResult result = ConnectionListResult.FromResponse(response);
+                    AutomationConnectionListResult result = AutomationConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AutomationConnectionData>.FromValues((IReadOnlyList<AutomationConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Automation
                     {
                         yield break;
                     }
-                    ConnectionListResult result = ConnectionListResult.FromResponse(response);
+                    AutomationConnectionListResult result = AutomationConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AutomationConnectionData>.FromValues((IReadOnlyList<AutomationConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

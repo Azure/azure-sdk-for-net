@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    JWTAuthenticatorListResult result = JWTAuthenticatorListResult.FromResponse(response);
+                    ManagedClusterJwtAuthenticatorListResult result = ManagedClusterJwtAuthenticatorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedClusterJwtAuthenticatorData>.FromValues((IReadOnlyList<ManagedClusterJwtAuthenticatorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    JWTAuthenticatorListResult result = JWTAuthenticatorListResult.FromResponse(response);
+                    ManagedClusterJwtAuthenticatorListResult result = ManagedClusterJwtAuthenticatorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ManagedClusterJwtAuthenticatorData>.FromValues((IReadOnlyList<ManagedClusterJwtAuthenticatorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

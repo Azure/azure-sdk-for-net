@@ -140,8 +140,9 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="privateOfferId"> Private Offer Id. </param>
         /// <param name="privateOfferIds"> Array of Private Offer Ids. </param>
         /// <param name="status"> SaaS Offer Status. </param>
+        /// <param name="saasResourceId"> ARM SaaS resource id. </param>
         /// <returns> A new <see cref="Models.ConfluentOfferDetail"/> instance for mocking. </returns>
-        public static ConfluentOfferDetail ConfluentOfferDetail(string publisherId, string id, string planId, string planName, string termUnit, string termId, string privateOfferId, IEnumerable<string> privateOfferIds = default, ConfluentSaaSOfferStatus? status = default)
+        public static ConfluentOfferDetail ConfluentOfferDetail(string publisherId, string id, string planId, string planName, string termUnit, string termId, string privateOfferId, IEnumerable<string> privateOfferIds = default, ConfluentSaaSOfferStatus? status = default, ResourceIdentifier saasResourceId = default)
         {
             privateOfferIds ??= new ChangeTrackingList<string>();
 
@@ -155,6 +156,7 @@ namespace Azure.ResourceManager.Confluent.Models
                 privateOfferId,
                 (privateOfferIds ?? new ChangeTrackingList<string>()).ToList(),
                 status,
+                saasResourceId,
                 default);
         }
 

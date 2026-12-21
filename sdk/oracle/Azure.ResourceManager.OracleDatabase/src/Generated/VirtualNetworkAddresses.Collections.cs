@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    VirtualNetworkAddressListResult result = VirtualNetworkAddressListResult.FromResponse(response);
+                    CloudVmClusterVirtualNetworkAddressListResult result = CloudVmClusterVirtualNetworkAddressListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CloudVmClusterVirtualNetworkAddressData>.FromValues((IReadOnlyList<CloudVmClusterVirtualNetworkAddressData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    VirtualNetworkAddressListResult result = VirtualNetworkAddressListResult.FromResponse(response);
+                    CloudVmClusterVirtualNetworkAddressListResult result = CloudVmClusterVirtualNetworkAddressListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CloudVmClusterVirtualNetworkAddressData>.FromValues((IReadOnlyList<CloudVmClusterVirtualNetworkAddressData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

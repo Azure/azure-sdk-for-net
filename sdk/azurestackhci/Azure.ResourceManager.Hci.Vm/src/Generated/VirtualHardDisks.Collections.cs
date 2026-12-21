@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Hci.Vm
                     {
                         yield break;
                     }
-                    VirtualHardDiskListResult result = VirtualHardDiskListResult.FromResponse(response);
+                    HciVmVirtualHardDiskListResult result = HciVmVirtualHardDiskListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciVmVirtualHardDiskData>.FromValues((IReadOnlyList<HciVmVirtualHardDiskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Hci.Vm
                     {
                         yield break;
                     }
-                    VirtualHardDiskListResult result = VirtualHardDiskListResult.FromResponse(response);
+                    HciVmVirtualHardDiskListResult result = HciVmVirtualHardDiskListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciVmVirtualHardDiskData>.FromValues((IReadOnlyList<HciVmVirtualHardDiskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Hci.Vm
                     {
                         yield break;
                     }
-                    VirtualHardDiskListResult result = VirtualHardDiskListResult.FromResponse(response);
+                    HciVmVirtualHardDiskListResult result = HciVmVirtualHardDiskListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciVmVirtualHardDiskData>.FromValues((IReadOnlyList<HciVmVirtualHardDiskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Hci.Vm
                     {
                         yield break;
                     }
-                    VirtualHardDiskListResult result = VirtualHardDiskListResult.FromResponse(response);
+                    HciVmVirtualHardDiskListResult result = HciVmVirtualHardDiskListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciVmVirtualHardDiskData>.FromValues((IReadOnlyList<HciVmVirtualHardDiskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

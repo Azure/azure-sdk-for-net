@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ExternalSvmListResult result = ExternalSvmListResult.FromResponse(response);
+                    NetAppExternalSvmListResult result = NetAppExternalSvmListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppExternalSvmData>.FromValues((IReadOnlyList<NetAppExternalSvmData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ExternalSvmListResult result = ExternalSvmListResult.FromResponse(response);
+                    NetAppExternalSvmListResult result = NetAppExternalSvmListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppExternalSvmData>.FromValues((IReadOnlyList<NetAppExternalSvmData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

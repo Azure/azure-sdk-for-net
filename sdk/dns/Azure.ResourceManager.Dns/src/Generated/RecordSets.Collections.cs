@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.Dns
                     {
                         yield break;
                     }
-                    RecordSetListResult result = RecordSetListResult.FromResponse(response);
+                    DnsRecordListResult result = DnsRecordListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsRecordData>.FromValues((IReadOnlyList<DnsRecordData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Dns
                     {
                         yield break;
                     }
-                    RecordSetListResult result = RecordSetListResult.FromResponse(response);
+                    DnsRecordListResult result = DnsRecordListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsRecordData>.FromValues((IReadOnlyList<DnsRecordData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -240,7 +240,7 @@ namespace Azure.ResourceManager.Dns
                     {
                         yield break;
                     }
-                    RecordSetListResult result = RecordSetListResult.FromResponse(response);
+                    DnsRecordListResult result = DnsRecordListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsRecordData>.FromValues((IReadOnlyList<DnsRecordData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.Dns
                     {
                         yield break;
                     }
-                    RecordSetListResult result = RecordSetListResult.FromResponse(response);
+                    DnsRecordListResult result = DnsRecordListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DnsRecordData>.FromValues((IReadOnlyList<DnsRecordData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    EndpointListResult result = EndpointListResult.FromResponse(response);
+                    CdnEndpointListResult result = CdnEndpointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CdnEndpointData>.FromValues((IReadOnlyList<CdnEndpointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    EndpointListResult result = EndpointListResult.FromResponse(response);
+                    CdnEndpointListResult result = CdnEndpointListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<CdnEndpointData>.FromValues((IReadOnlyList<CdnEndpointData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
