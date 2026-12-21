@@ -519,7 +519,7 @@ public class SdkRoundTripTests
         yield return stream.EmitCreated();
         yield return stream.EmitInProgress();
 
-        var fc = stream.AddOutputItemFunctionCall(name, callId);
+        var fc = stream.AddOutputItemFunctionCall(callId, name);
         yield return fc.EmitAdded();
         yield return fc.EmitArgumentsDelta(arguments);
         yield return fc.EmitArgumentsDone(arguments);
@@ -725,7 +725,7 @@ public class SdkRoundTripTests
         yield return reasoning.EmitDone();
 
         // 2. Function call
-        var fc = stream.AddOutputItemFunctionCall("calculate", "call_multi_001");
+        var fc = stream.AddOutputItemFunctionCall("call_multi_001", "calculate");
         yield return fc.EmitAdded();
         yield return fc.EmitArgumentsDone("""{"x":42}""");
         yield return fc.EmitDone();

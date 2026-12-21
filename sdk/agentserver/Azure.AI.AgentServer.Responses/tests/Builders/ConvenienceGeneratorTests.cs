@@ -113,7 +113,7 @@ public class ConvenienceGeneratorTests
     public void Arguments_Complete_EmitsCorrectEventSequence()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_1");
+        var fc = stream.AddOutputItemFunctionCall("call_1", "get_weather");
         fc.EmitAdded();
 
         var events = fc.EmitArguments("{\"city\":\"Seattle\"}").ToList();
@@ -127,7 +127,7 @@ public class ConvenienceGeneratorTests
     public async Task Arguments_Streaming_EmitsChunkDeltas()
     {
         var stream = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_1");
+        var fc = stream.AddOutputItemFunctionCall("call_1", "get_weather");
         fc.EmitAdded();
 
         var events = await CollectAsync(fc.EmitArguments(ToAsync("{\"city\":", "\"Seattle\"}"), default));
@@ -328,7 +328,7 @@ public class ConvenienceGeneratorTests
     {
         var stream = CreateStream();
 
-        var events = stream.EmitOutputItemFunctionCall("get_weather", "call_1", "{\"city\":\"NYC\"}").ToList();
+        var events = stream.EmitOutputItemFunctionCall("call_1", "get_weather", "{\"city\":\"NYC\"}").ToList();
 
         // output_item.added → args.delta → args.done → output_item.done
         Assert.That(events, Has.Count.EqualTo(4));
@@ -344,7 +344,7 @@ public class ConvenienceGeneratorTests
         var stream = CreateStream();
 
         var events = await CollectAsync(stream.EmitOutputItemFunctionCall(
-            "get_weather", "call_1", ToAsync("{\"city\":", "\"NYC\"}"), default));
+            "call_1", "get_weather", ToAsync("{\"city\":", "\"NYC\"}"), default));
 
         // output_item.added → delta × 2 → args.done → output_item.done
         Assert.That(events, Has.Count.EqualTo(5));
@@ -360,7 +360,7 @@ public class ConvenienceGeneratorTests
     {
         var stream = CreateStream();
 
-        var events = stream.EmitOutputItemFunctionCall("get_weather", "call_1", "{\"city\":\"NYC\"}").ToList();
+        var events = stream.EmitOutputItemFunctionCall("call_1", "get_weather", "{\"city\":\"NYC\"}").ToList();
 
         var done = XAssert.IsType<ResponseOutputItemDoneEvent>(events[3]);
         var fc = XAssert.IsType<OutputItemFunctionToolCall>(done.Item);
@@ -569,7 +569,7 @@ public class ConvenienceGeneratorTests
 
         // Each output-item convenience should consume an output index
         _ = stream.EmitOutputItemMessage("hi").ToList();           // index 0
-        _ = stream.EmitOutputItemFunctionCall("fn", "c1", "{}").ToList(); // index 1
+        _ = stream.EmitOutputItemFunctionCall("c1", "fn", "{}").ToList(); // index 1
         _ = stream.EmitOutputItemFunctionCallOutput("c2", BinaryData.FromString("\"ok\"")).ToList(); // index 2
         _ = stream.EmitOutputItemReasoningItem("think").ToList();   // index 3
 

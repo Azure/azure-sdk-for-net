@@ -122,6 +122,9 @@
     renamed to `EmitTextContent`, `EmitRefusalContent`, `EmitArguments`, `EmitCode`,
     `EmitSummaryPart` and `EmitInput`. `OutputItemCustomToolCallBuilder.EmitInput` is now
     `virtual`. `OutputItemMcpApprovalResponse`'s `approve` parameter is renamed to `approved`.
+  - `AddOutputItemFunctionCall` and `EmitOutputItemFunctionCall` now take `(callId, name, ...)`
+    instead of `(name, callId, ...)`, matching `AddOutputItemCustomToolCall` and OpenAI's
+    `CreateFunctionCallItem`. Both are strings, so positional callers must swap the arguments.
   - `OutputItemImageGenCallBuilder` → `OutputItemImageGenerationCallBuilder`,
     `AddOutputItemImageGenCall` → `AddOutputItemImageGenerationCall`, and
     `EmitPartialImage`'s `partialImageB64` parameter → `partialImageBase64`.

@@ -49,7 +49,7 @@ public class WeatherHandler : ResponseHandler
 
             var arguments = JsonSerializer.Serialize(
                 new { location = "Seattle", unit = "fahrenheit" });
-            foreach (var evt in stream.EmitOutputItemFunctionCall("get_weather", "call_weather_1", arguments))
+            foreach (var evt in stream.EmitOutputItemFunctionCall("call_weather_1", "get_weather", arguments))
                 yield return evt;
 
             yield return stream.EmitCompleted();
@@ -108,7 +108,7 @@ public class WeatherHandlerFullControl : ResponseHandler
             yield return stream.EmitInProgress();
 
             var funcCall = stream.AddOutputItemFunctionCall(
-                "get_weather", "call_weather_1");
+                "call_weather_1", "get_weather");
             yield return funcCall.EmitAdded();
 
             var arguments = JsonSerializer.Serialize(

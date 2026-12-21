@@ -276,7 +276,7 @@ namespace Azure.AI.AgentServer.Responses
         public virtual Azure.AI.AgentServer.Responses.OutputItemCustomToolCallBuilder AddOutputItemCustomToolCall(string callId, string name) { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.CustomToolCallOutputItem> AddOutputItemCustomToolCallOutput() { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemFileSearchCallBuilder AddOutputItemFileSearchCall() { throw null; }
-        public virtual Azure.AI.AgentServer.Responses.OutputItemFunctionCallBuilder AddOutputItemFunctionCall(string name, string callId) { throw null; }
+        public virtual Azure.AI.AgentServer.Responses.OutputItemFunctionCallBuilder AddOutputItemFunctionCall(string callId, string name) { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemImageGenerationCallBuilder AddOutputItemImageGenerationCall() { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.McpToolCallApprovalRequestItem> AddOutputItemMcpApprovalRequest() { throw null; }
         public virtual Azure.AI.AgentServer.Responses.OutputItemBuilder<OpenAI.Responses.McpToolCallApprovalResponseItem> AddOutputItemMcpApprovalResponse() { throw null; }
@@ -299,8 +299,8 @@ namespace Azure.AI.AgentServer.Responses
         public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemComputerCall(string callId, OpenAI.Responses.ComputerCallAction action, System.Collections.Generic.IEnumerable<OpenAI.Responses.ComputerCallSafetyCheck> pendingSafetyChecks, OpenAI.Responses.ComputerCallStatus status) { throw null; }
         public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemComputerCallOutput(string callId, OpenAI.Responses.ComputerCallOutput output) { throw null; }
         public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemCustomToolCallOutput(string callId, System.BinaryData output) { throw null; }
-        public System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemFunctionCall(string name, string callId, System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemFunctionCall(string name, string callId, string arguments) { throw null; }
+        public System.Collections.Generic.IAsyncEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemFunctionCall(string callId, string name, System.Collections.Generic.IAsyncEnumerable<string> chunks, [System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemFunctionCall(string callId, string name, string arguments) { throw null; }
         public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemFunctionCallOutput(string callId, System.BinaryData output) { throw null; }
         public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemImageGenerationCall(string resultBase64) { throw null; }
         public System.Collections.Generic.IEnumerable<OpenAI.Responses.StreamingResponseUpdate> EmitOutputItemMcpApprovalRequest(string serverLabel, string name, string arguments) { throw null; }

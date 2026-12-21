@@ -804,7 +804,7 @@ yield return stream.EmitCreated();
 yield return stream.EmitInProgress();
 
 var args = JsonSerializer.Serialize(new { location = "Seattle" });
-foreach (var evt in stream.EmitOutputItemFunctionCall("get_weather", "call_1", args))
+foreach (var evt in stream.EmitOutputItemFunctionCall("call_1", "get_weather", args))
     yield return evt;
 
 yield return stream.EmitCompleted();
@@ -813,7 +813,7 @@ yield return stream.EmitCompleted();
 #### Using builders (fine-grained control)
 
 ```csharp
-var funcCall = stream.AddOutputItemFunctionCall("get_weather", "call_weather_1");
+var funcCall = stream.AddOutputItemFunctionCall("call_weather_1", "get_weather");
 yield return funcCall.EmitAdded();
 
 var arguments = JsonSerializer.Serialize(new { location = "Seattle", unit = "fahrenheit" });
@@ -856,7 +856,7 @@ public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
         yield return stream.EmitInProgress();
 
         var args = JsonSerializer.Serialize(new { location = "Seattle" });
-        foreach (var evt in stream.EmitOutputItemFunctionCall("get_weather", "call_weather_1", args))
+        foreach (var evt in stream.EmitOutputItemFunctionCall("call_weather_1", "get_weather", args))
             yield return evt;
 
         yield return stream.EmitCompleted();

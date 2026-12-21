@@ -116,7 +116,7 @@ Available convenience generators (commonly used):
 | `EmitOutputItemMessage(string)` | Emits a complete text message output item |
 | `EmitOutputItemMessage(string, IEnumerable<ResponseMessageAnnotation>)` | Emits a text message with file annotations |
 | `EmitOutputItemMessage(IAsyncEnumerable<string>, CancellationToken)` | Streams tokens as `response.output_text.delta` events |
-| `EmitOutputItemFunctionCall(name, callId, arguments)` | Emits a complete function call output item |
+| `EmitOutputItemFunctionCall(callId, name, arguments)` | Emits a complete function call output item |
 | `EmitOutputItemFunctionCallOutput(callId, output)` | Emits a function call output (no deltas) |
 | `EmitOutputItemReasoningItem(...)` | Emits a reasoning output item |
 | `EmitOutputItemImageGenerationCall(resultBase64)` | Emits an image generation result with status transitions |

@@ -171,7 +171,7 @@ public class ResponseEventStreamTests
         var stream = new ResponseEventStream(context, new CreateResponse { Model = "gpt-4o" });
 
         var msg = stream.AddOutputItemMessage();
-        var fc = stream.AddOutputItemFunctionCall("fn", "call1");
+        var fc = stream.AddOutputItemFunctionCall("call1", "fn");
         var rs = stream.AddOutputItemReasoningItem();
         var fs = stream.AddOutputItemFileSearchCall();
         var ws = stream.AddOutputItemWebSearchCall();

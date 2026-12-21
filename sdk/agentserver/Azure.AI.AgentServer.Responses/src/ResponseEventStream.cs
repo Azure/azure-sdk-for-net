@@ -258,10 +258,10 @@ public class ResponseEventStream
     /// Creates a function call output item scope with the next output index
     /// and an auto-generated item ID.
     /// </summary>
-    /// <param name="name">The function name.</param>
     /// <param name="callId">The call ID for this function call.</param>
+    /// <param name="name">The function name.</param>
     /// <returns>A new <see cref="OutputItemFunctionCallBuilder"/> for the function call output item.</returns>
-    public virtual OutputItemFunctionCallBuilder AddOutputItemFunctionCall(string name, string callId)
+    public virtual OutputItemFunctionCallBuilder AddOutputItemFunctionCall(string callId, string name)
     {
         var outputIndex = _outputIndex++;
         var itemId = IdGenerator.NewFunctionCallItemId(_context.ResponseId);
@@ -550,13 +550,13 @@ public class ResponseEventStream
     /// Convenience generator that yields the complete function call output-item lifecycle
     /// with arguments from a complete string (S-056).
     /// </summary>
-    /// <param name="name">The function name.</param>
     /// <param name="callId">The call ID.</param>
+    /// <param name="name">The function name.</param>
     /// <param name="arguments">The complete arguments JSON string.</param>
     /// <returns>An enumerable of events: <c>output_item.added</c> → arguments convenience → <c>output_item.done</c>.</returns>
-    public IEnumerable<ResponseStreamEvent> EmitOutputItemFunctionCall(string name, string callId, string arguments)
+    public IEnumerable<ResponseStreamEvent> EmitOutputItemFunctionCall(string callId, string name, string arguments)
     {
-        var builder = AddOutputItemFunctionCall(name, callId);
+        var builder = AddOutputItemFunctionCall(callId, name);
         yield return builder.EmitAdded();
         foreach (var evt in builder.EmitArguments(arguments))
         {
@@ -569,18 +569,18 @@ public class ResponseEventStream
     /// Convenience generator that yields the complete function call output-item lifecycle
     /// with arguments from streaming chunks (S-056, S-058).
     /// </summary>
-    /// <param name="name">The function name.</param>
     /// <param name="callId">The call ID.</param>
+    /// <param name="name">The function name.</param>
     /// <param name="chunks">An async enumerable of argument chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: <c>output_item.added</c> → arguments convenience → <c>output_item.done</c>.</returns>
     public async IAsyncEnumerable<ResponseStreamEvent> EmitOutputItemFunctionCall(
-        string name,
         string callId,
+        string name,
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        var builder = AddOutputItemFunctionCall(name, callId);
+        var builder = AddOutputItemFunctionCall(callId, name);
         yield return builder.EmitAdded();
         await foreach (var evt in builder.EmitArguments(chunks, cancellationToken).ConfigureAwait(false))
         {
