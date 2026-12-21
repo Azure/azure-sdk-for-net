@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <summary> Converts a string to a <see cref="AsyncDirectoryDeleteStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AsyncDirectoryDeleteStatus?(string value) => value == null ? null : new AsyncDirectoryDeleteStatus(value);
+        public static implicit operator AsyncDirectoryDeleteStatus?(string value) => value == null ? (AsyncDirectoryDeleteStatus?)null : new AsyncDirectoryDeleteStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

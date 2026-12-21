@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataReplicationPrivateEndpointConnectionData, DataReplicationPrivateEndpointConnectionResource>(new DataReplicationPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataReplicationPrivateEndpointConnectionData, DataReplicationPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataReplicationPrivateEndpointConnectionData, DataReplicationPrivateEndpointConnectionResource>(new DataReplicationPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<DataReplicationPrivateEndpointConnectionData, DataReplicationPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

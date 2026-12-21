@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.Discovery
 {
     /// <summary> Status indicating the KnowledgeBase operation. </summary>
-    internal readonly partial struct KnowledgeBaseOperationType : IEquatable<KnowledgeBaseOperationType>
+    public readonly partial struct KnowledgeBaseOperationType : IEquatable<KnowledgeBaseOperationType>
     {
         private readonly string _value;
         /// <summary> An indexing operation. </summary>
@@ -61,7 +61,7 @@ namespace Azure.AI.Discovery
 
         /// <summary> Converts a string to a <see cref="KnowledgeBaseOperationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KnowledgeBaseOperationType?(string value) => value == null ? null : new KnowledgeBaseOperationType(value);
+        public static implicit operator KnowledgeBaseOperationType?(string value) => value == null ? (KnowledgeBaseOperationType?)null : new KnowledgeBaseOperationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

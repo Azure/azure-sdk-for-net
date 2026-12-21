@@ -19,8 +19,10 @@ Develop Agents using the Azure AI Foundry platform, leveraging an extensive ecos
 - [Key concepts](#key-concepts)
   - [Service API versions](#service-api-versions)
   - [Select a service API version](#select-a-service-api-version)
+  - [Voice Agent feature stages](#voice-agent-feature-stages)
 - [Additional concepts](#additional-concepts)
 - [Examples](#examples)
+  - [Voice Agents REST administration and telephony](#voice-agents-rest-administration-and-telephony)
   - [Declarative Agents](#declarative-agents)
     - [Agent version drafts](#agent-version-drafts)
   - [Hosted Agents](#hosted-agents)
@@ -54,8 +56,15 @@ To use Azure AI Agents capabilities, you must have an [Azure subscription](https
 Install the client library for .NET with [NuGet](https://www.nuget.org/ ):
 
 ```dotnetcli
+dotnet add package Azure.AI.Projects.Agents
+```
+
+To install latest beta version please run:
+
+```dotnetcli
 dotnet add package Azure.AI.Projects.Agents --prerelease
 ```
+
 
 > You must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/). In order to take advantage of the C# 8.0 syntax, it is recommended that you compile using the [.NET Core SDK](https://dotnet.microsoft.com/download) 3.0 or higher with a [language version](https://docs.microsoft.com/dotnet/csharp/language-reference/configure-language-version#override-a-default) of `latest`.
 
@@ -83,6 +92,23 @@ The API version may be set by supplying the `version` parameter to the `AgentAdm
 AgentAdministrationClientOptions options = new(version: AgentAdministrationClientOptions.ServiceVersion.V1);
 AgentAdministrationClient agentsClient = new(endpoint: new Uri(projectEndpoint), tokenProvider: new DefaultAzureCredential(), options: options);
 ```
+
+### Voice Agent feature stages
+
+Voice Agent features have individual release stages in the `v1` service contract:
+
+| Stage | Features |
+| --- | --- |
+| GA | Realtime and cascaded voice agents; agent generation and version management; persisted Realtime conversations, responses, and items; heard/generated audio and conversation recordings; audio, voice, transcription, avatar, and soundscape configuration; function, MCP, system, and toolbox tools; delegate subagents; Twilio and Teams Phone Extensibility bindings, calls, transfers, and direct outbound call jobs. |
+| Preview | Native GPT Live; inline subagents and handoff; SIP addresses and bindings; telephony campaigns; post-call delivery, including `VoiceAgentDefinition.PostCall`. |
+
+Preview models and members retain the `AAIP001` experimental opt-in. The `VoiceAgents=V1Preview` feature header remains available for operations or configurations that require preview features; GA configurations do not require a blanket Voice Agents preview opt-in. Shared base types can represent both GA and preview variants without making every variant experimental.
+
+The client does not automatically opt GA Voice Agent reads, non-SIP telephony operations, or `agents:generate` into preview. Native GPT Live conversation operations and telephony campaigns always send their required `VoiceAgents=V1Preview` opt-in. Conditional features require an explicit caller opt-in: pass `foundryFeatures: "VoiceAgents=V1Preview"` when creating or updating a definition that uses native Live, inline/Handoff, or post-call delivery. For protocol operations accepting `RequestOptions`, use `SetHeader("Foundry-Features", "VoiceAgents=V1Preview")`; for typed telephony methods, configure a caller pipeline policy when operating on SIP resources. The SDK preserves explicitly supplied feature headers rather than replacing them with unrelated defaults.
+
+Existing `BetaVoiceAgents...` client names are retained for compatibility and do not determine a feature's release stage. `AAIP002` separately identifies members that depend on experimental OpenAI SDK types, even when the Foundry feature is GA. The NuGet package's prerelease version is also independent of the service's per-feature stages.
+
+Service availability still depends on the selected model, provider, and deployment. Soundscapes are rendered only for telephony calls, not direct WebSocket or browser WebRTC sessions, and are not mixed into persisted conversation recordings. Configuring the GA `gpt-live-transcribe` transcription model does not make the native GPT Live protocol GA.
 
 ### Additional concepts
 
@@ -124,6 +150,17 @@ Console.WriteLine($"Agent created (id: {agentVersion2.Id}, name: {agentVersion2.
 In most of the code snippets we will show only the asynchronous sample for brevity. Please refer to the individual [samples][samples] for both synchronous and asynchronous code.
 
 ## Examples
+
+### Voice Agents REST administration and telephony
+
+Use the [Voice Agents REST sample](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects.Agents/samples/Sample_VoiceAgents_REST.md) to create and inspect a
+typed voice agent definition and to read existing telephony bindings, call history, call jobs,
+transfer targets, and campaign status. The telephony examples are read-only and do not place calls
+or submit campaigns.
+
+For runtime scenarios that use WebSockets, realtime sessions, or GPT Live audio, see the
+[`Azure.AI.Projects` voice agent sample](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent.md) and
+[`Azure.AI.Projects` GPT Live sample](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_Live.md).
 
 ### Declarative Agents
 
@@ -340,7 +377,7 @@ await agentsClient.DisableAgentAsync(agentVersion.Name);
 // The new session cannot be created.
 try
 {
-    await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionRefIndicator(agentVersion.Version));
+    await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionReferenceIndicator(agentVersion.Version));
     throw new InvalidOperationException("Stopped Agent was unexpectedly able to create session.");
 }
 catch (ClientResultException ex)
@@ -357,7 +394,7 @@ The disabled Agent may be enabled, and it will be able to accept requests and se
 
 ```C# Snippet:Sample_EnableTheAgent_HostedAgentSessionsAgents_Async
 await agentsClient.EnableAgentAsync(agentVersion.Name);
-ProjectAgentSession session2 = await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionRefIndicator(agentVersion.Version));
+ProjectAgentSession session2 = await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionReferenceIndicator(agentVersion.Version));
 Console.WriteLine($"The session {session2.AgentSessionId} was created.");
 ```
 
@@ -397,7 +434,7 @@ Toolboxes allow us to store tools in Azure so that they can be retrieved and use
 
 In the example below we create two versions of an MCP tool and save them to Azure.
 ```C# Snippet:Sample_CreateToolbox_ToolboxesAgentsCRUD_Async
-MCPToolboxTool tool = new(serverLabel: "api-specs")
+McpToolboxTool tool = new(serverLabel: "api-specs")
 {
     Name = "mcp-tool",
     Description = "Sample MCP tool",
@@ -451,13 +488,13 @@ string sessionId2 = Guid.NewGuid().ToString();
 ProjectAgentSession session1 = await agentsClient.CreateSessionAsync(
     agentName: agentVersion.Name,
     agentSessionId: sessionId1,
-    versionIndicator: new VersionRefIndicator(agentVersion.Version)
+    versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
 );
 Console.WriteLine($"Created session with ID {session1.AgentSessionId}");
 ProjectAgentSession session2 = await agentsClient.CreateSessionAsync(
     agentName: agentVersion.Name,
     agentSessionId: sessionId2,
-    versionIndicator: new VersionRefIndicator(agentVersion.Version)
+    versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
 );
 Console.WriteLine($"Created session with ID {session2.AgentSessionId}");
 while (session1.Status != AgentSessionStatus.Failed && session1.Status != AgentSessionStatus.Active)
@@ -483,7 +520,7 @@ string sessionId = Guid.NewGuid().ToString("N");
 ProjectAgentSession session = await agentsClient.CreateSessionAsync(
     agentName: agentVersion.Name,
     agentSessionId: sessionId,
-    versionIndicator: new VersionRefIndicator(agentVersion.Version)
+    versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
 );
 AgentSessionFiles sessionClient = agentsClient.GetAgentSessionFiles(agentVersion.Name, session.AgentSessionId);
 while (session.Status != AgentSessionStatus.Failed && session.Status != AgentSessionStatus.Active)
@@ -584,7 +621,7 @@ and `GetSessionLogStreamAsync`.
 ```C# Snippet:Sample_Agents_StreamLogs_HostedAgentLogStreaming
 ProjectAgentSession session = await agentsClient.CreateSessionAsync(
     agentName: agentVersion.Name,
-    versionIndicator: new VersionRefIndicator(agentVersion.Version)
+    versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
 );
 SessionLogEvent logEvent = await agentsClient.GetSessionLogStreamAsync(agentName: agentVersion.Name, agentVersion: agentVersion.Version, sessionId: session.AgentSessionId);
 Console.WriteLine(logEvent.Data);
@@ -601,7 +638,7 @@ var modelDeploymentName = System.Environment.GetEnvironmentVariable("FOUNDRY_MOD
 var anotherModelDeploymentName = System.Environment.GetEnvironmentVariable("FOUNDRY_MODEL_NAME2");
 AgentAdministrationClient agentsClient = new(endpoint: new Uri(projectEndpoint), tokenProvider: new DefaultAzureCredential());
 AgentOptimizationJobs jobsClient = agentsClient.GetAgentOptimizationJobs();
-AgentOptimizationJobCandidates candidatesClient = agentsClient.GetAgentOptimizationJobCandidatesClient();
+AgentOptimizationJobCandidates candidatesClient = agentsClient.GetAgentOptimizationJobCandidates();
 ```
 
 An Agent optimization job accepts optimization criteria, evaluators, and several models as parameters. It also accepts baselines used as an optimization starting point.
@@ -774,12 +811,10 @@ See the [Azure SDK CONTRIBUTING.md][aiprojects_contrib] for details on building,
 [style-guide-msft]: https://docs.microsoft.com/style-guide/capitalization
 [style-guide-cloud]: https://aka.ms/azsdk/cloud-style-guide
 
-![Impressions](https://azure-sdk-impressions.azurewebsites.net/api/impressions/azure-sdk-for-net/sdk/ai/Azure.AI.Projects.Agents/README.png)
-
 <!-- LINKS -->
 [ClientResultException]: https://learn.microsoft.com/dotnet/api/system.clientmodel.clientresultexception
 [samples]: https://aka.ms/azsdk/Azure.AI.Projects.Agents/net/samples
-[api_ref_docs]: https://aka.ms/azsdk/azure-ai-projects-v2/api-reference-2025-11-15-preview
+[api_ref_docs]: https://aka.ms/azsdk/azure-ai-projects-v2/api-reference-v1
 [nuget]: https://aka.ms/azsdk/Azure.AI.Projects.Agents/package
 [source_code]: https://aka.ms/Azure.AI.Projects.Agents/net/code
 [product_doc]: https://aka.ms/azsdk/azure-ai-projects-v2/product-doc

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Azure.ResourceManager.Windows365.ServiceConnector.csproj" />
+  <Project Path="tests/Azure.ResourceManager.Windows365.ServiceConnector.Tests.csproj" />
+</Solution>

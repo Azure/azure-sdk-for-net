@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.Attestation.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviderDataAsync0CollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetAttestationProviders"), data => new AttestationProviderResource(Client, data));
+            return new AsyncPageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetAllAsyncCollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetAttestationProviders"), data => new AttestationProviderResource(Client, data));
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Attestation.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviderData0CollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetAttestationProviders"), data => new AttestationProviderResource(Client, data));
+            return new PageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetAllCollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetAttestationProviders"), data => new AttestationProviderResource(Client, data));
         }
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Attestation.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviderDataAsync1CollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetDefaultAttestationProvider"), data => new AttestationProviderResource(Client, data));
+            return new AsyncPageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetDefaultAttestationProviderAsyncCollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetDefaultAttestationProvider"), data => new AttestationProviderResource(Client, data));
         }
 
         /// <summary>
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.Attestation.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviderData1CollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetDefaultAttestationProvider"), data => new AttestationProviderResource(Client, data));
+            return new PageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetDefaultAttestationProviderCollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetDefaultAttestationProvider"), data => new AttestationProviderResource(Client, data));
         }
 
         /// <summary>

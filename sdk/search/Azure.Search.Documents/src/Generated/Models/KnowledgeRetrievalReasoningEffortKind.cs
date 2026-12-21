@@ -12,7 +12,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.KnowledgeBases.Models
 {
     /// <summary> The amount of effort to use during retrieval. </summary>
-    internal readonly partial struct KnowledgeRetrievalReasoningEffortKind : IEquatable<KnowledgeRetrievalReasoningEffortKind>
+    public readonly partial struct KnowledgeRetrievalReasoningEffortKind : IEquatable<KnowledgeRetrievalReasoningEffortKind>
     {
         private readonly string _value;
         /// <summary> Does not perform any source selections, query planning, or iterative search. </summary>
@@ -62,7 +62,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
 
         /// <summary> Converts a string to a <see cref="KnowledgeRetrievalReasoningEffortKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KnowledgeRetrievalReasoningEffortKind?(string value) => value == null ? null : new KnowledgeRetrievalReasoningEffortKind(value);
+        public static implicit operator KnowledgeRetrievalReasoningEffortKind?(string value) => value == null ? (KnowledgeRetrievalReasoningEffortKind?)null : new KnowledgeRetrievalReasoningEffortKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

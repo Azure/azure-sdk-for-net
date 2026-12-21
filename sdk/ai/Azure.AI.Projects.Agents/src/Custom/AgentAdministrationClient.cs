@@ -54,16 +54,17 @@ namespace Azure.AI.Projects.Agents;
 [CodeGenSuppress("DeleteSessionAsync", typeof(string), typeof(string), typeof(CancellationToken))]
 [CodeGenSuppress("GetSessionLogStream", typeof(string), typeof(string), typeof(string), typeof(CancellationToken))]
 [CodeGenSuppress("GetSessionLogStreamAsync", typeof(string), typeof(string), typeof(string), typeof(CancellationToken))]
+[CodeGenSuppress("AgentAdministrationClient", typeof(AuthenticationPolicy), typeof(Uri), typeof(AgentAdministrationClientOptions))]
 public partial class AgentAdministrationClient
 {
     private AgentToolboxes _cachedAgentsToolboxes;
     [Experimental("AAIP001")]
     private ProjectAgentSkills _cachedAgentSkills;
     private AgentOptimizationJobs _cachedAgentOptimizationJobs;
+    private VoiceAgentsConversations _cachedAgentEndpointConversations;
+    private VoiceAgentsTelephony _cachedAgentTelephony;
     [Experimental("AAIP001")]
-    private BetaVoiceAgentsConversations _cachedAgentEndpointConversations;
-    [Experimental("AAIP001")]
-    private BetaVoiceAgentsTelephony _cachedAgentTelephony;
+    private TelephonyCampaigns _cachedAgentTelephonyCampaigns;
     private AgentOptimizationJobCandidates _cachedAgentOptimizationJobCandidates;
     /// <summary>
     /// Initializes a new <see cref="AgentAdministrationClient"/> with the specified
@@ -90,7 +91,7 @@ public partial class AgentAdministrationClient
         Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] {
             new UserAgentPolicy(typeof(InternalProjectsClient).Assembly),
             new BearerTokenPolicy(tokenProvider, _flows),
-            new FoundryFeaturesPolicy("MemoryStores=V1Preview,WorkflowAgents=V1Preview,Evaluations=V1Preview,Schedules=V1Preview,RedTeams=V1Preview,AgentEndpoints=V1Preview,Skills=V1Preview,Insights=V1Preview,DataGenerationJobs=V1Preview,Models=V1Preview,Routines=V2Preview,ExternalAgents=V1Preview,DraftAgents=V1Preview,VoiceAgents=V1Preview,ModelRouterControls=V1Preview,AgentInsights=V1Preview,DigitalWorker=V1Preview,GitHubCopilot=V1Preview,FineTuningSessions=V1Preview,MicrosoftCopilot=V1Preview"),
+            new FoundryFeaturesPolicy("MemoryStores=V1Preview,WorkflowAgents=V1Preview,Evaluations=V1Preview,Schedules=V1Preview,RedTeams=V1Preview,AgentEndpoints=V1Preview,Skills=V1Preview,Insights=V1Preview,DataGenerationJobs=V1Preview,Models=V1Preview,Routines=V2Preview,DraftAgents=V1Preview,ModelRouterControls=V1Preview,DigitalWorker=V1Preview,GitHubCopilot=V1Preview,FineTuningSessions=V1Preview,MicrosoftCopilot=V1Preview", endpoint),
         }, Array.Empty<PipelinePolicy>());
         _apiVersion = options.Version;
         ClientDiagnostics = new ClientDiagnostics(options, true);
@@ -107,8 +108,24 @@ public partial class AgentAdministrationClient
         options ??= new AgentAdministrationClientOptions();
 
         _endpoint = endpoint;
-        Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly) }, Array.Empty<PipelinePolicy>());
+        Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] {
+            new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly),
+            new FoundryFeaturesPolicy(null, endpoint)
+        }, Array.Empty<PipelinePolicy>());
         _apiVersion = options.Version;
+        ClientDiagnostics = new ClientDiagnostics(options, true);
+    }
+
+    internal AgentAdministrationClient(AuthenticationPolicy authenticationPolicy, Uri endpoint, AgentAdministrationClientOptions options)
+    {
+        Argument.AssertNotNull(endpoint, nameof(endpoint));
+        options ??= new AgentAdministrationClientOptions();
+        _endpoint = endpoint;
+        _apiVersion = options.Version;
+        PipelinePolicy[] policies = authenticationPolicy is null
+            ? [new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly), new FoundryFeaturesPolicy(null, endpoint)]
+            : [new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly), authenticationPolicy, new FoundryFeaturesPolicy(null, endpoint)];
+        Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), policies, Array.Empty<PipelinePolicy>());
         ClientDiagnostics = new ClientDiagnostics(options, true);
     }
 
@@ -355,7 +372,7 @@ public partial class AgentAdministrationClient
     /// <exception cref="ArgumentNullException"> <paramref name="agentName"/> is null. </exception>
     /// <exception cref="ArgumentException"> <paramref name="agentName"/> is an empty string, and was expected to be non-empty. </exception>
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-    public virtual CollectionResult<ProjectsAgentVersion> GetAgentVersions(bool? includeDrafts, string agentName, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
+    public virtual CollectionResult<ProjectsAgentVersion> GetAgentVersions(string agentName, bool? includeDrafts, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
@@ -439,7 +456,7 @@ public partial class AgentAdministrationClient
     /// <exception cref="ArgumentNullException"> <paramref name="agentName"/> is null. </exception>
     /// <exception cref="ArgumentException"> <paramref name="agentName"/> is an empty string, and was expected to be non-empty. </exception>
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-    public virtual AsyncCollectionResult<ProjectsAgentVersion> GetAgentVersionsAsync(bool? includeDrafts, string agentName, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
+    public virtual AsyncCollectionResult<ProjectsAgentVersion> GetAgentVersionsAsync(string agentName, bool? includeDrafts, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
@@ -844,7 +861,8 @@ public partial class AgentAdministrationClient
         ClientResult result = PatchAgent(
             agentName: agentName,
             content: BinaryContent.Create(((IJsonModel<PatchAgentOptions>)patchAgentOptions).Write(ModelReaderWriterOptions.Json)),
-            cancellationToken.ToRequestOptions());
+            foundryFeatures: default,
+            options: cancellationToken.ToRequestOptions());
         return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
     }
 
@@ -871,7 +889,8 @@ public partial class AgentAdministrationClient
         ClientResult result = await PatchAgentAsync(
             agentName: agentName,
             content: BinaryContent.Create(((IJsonModel<PatchAgentOptions>)patchAgentOptions).Write(ModelReaderWriterOptions.Json)),
-            cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            foundryFeatures: default,
+            options: cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         return ClientResult.FromValue((ProjectsAgentRecord)result, result.GetRawResponse());
     }
 
@@ -903,6 +922,7 @@ public partial class AgentAdministrationClient
     /// <exception cref="ArgumentNullException"> <paramref name="agentName"/>, <paramref name="agentVersion"/> or <paramref name="sessionId"/> is null. </exception>
     /// <exception cref="ArgumentException"> <paramref name="agentName"/>, <paramref name="agentVersion"/> or <paramref name="sessionId"/> is an empty string, and was expected to be non-empty. </exception>
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
+    [Experimental("AAIP001")]
     public virtual ClientResult<SessionLogEvent> GetSessionLogStream(string agentName, string agentVersion, string sessionId, CancellationToken cancellationToken = default)
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
@@ -941,6 +961,7 @@ public partial class AgentAdministrationClient
     /// <exception cref="ArgumentNullException"> <paramref name="agentName"/>, <paramref name="agentVersion"/> or <paramref name="sessionId"/> is null. </exception>
     /// <exception cref="ArgumentException"> <paramref name="agentName"/>, <paramref name="agentVersion"/> or <paramref name="sessionId"/> is an empty string, and was expected to be non-empty. </exception>
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
+    [Experimental("AAIP001")]
     public virtual async Task<ClientResult<SessionLogEvent>> GetSessionLogStreamAsync(string agentName, string agentVersion, string sessionId, CancellationToken cancellationToken = default)
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
@@ -1040,7 +1061,7 @@ public partial class AgentAdministrationClient
     /// <exception cref="ArgumentException"> <paramref name="agentName"/> or <paramref name="path"/> is an empty string, and was expected to be non-empty. </exception>
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
     /// <returns> The response returned from the service. </returns>
-    public virtual BinaryData DownloadAgentCode(string agentName, string path, string agentVersion = default, CancellationToken cancellationToken = default)
+    public virtual ClientResult<BinaryData> DownloadAgentCode(string agentName, string path, string agentVersion = default, CancellationToken cancellationToken = default)
     {
         Argument.AssertNotNullOrEmpty(path, nameof(path));
 
@@ -1051,7 +1072,7 @@ public partial class AgentAdministrationClient
         );
         BinaryData data = result.GetRawResponse().Content;
         FileHelper.SaveAndUnzipData(path, data);
-        return data;
+        return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
     }
 
     /// <summary>
@@ -1075,7 +1096,7 @@ public partial class AgentAdministrationClient
     /// <exception cref="ArgumentException"> <paramref name="agentName"/> or <paramref name="path"/> is an empty string, and was expected to be non-empty. </exception>
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
     /// <returns> The response returned from the service. </returns>
-    public virtual async Task<BinaryData> DownloadAgentCodeAsync(string agentName, string path, string agentVersion = default, CancellationToken cancellationToken = default)
+    public virtual async Task<ClientResult<BinaryData>> DownloadAgentCodeAsync(string agentName, string path, string agentVersion = default, CancellationToken cancellationToken = default)
     {
         Argument.AssertNotNullOrEmpty(path, nameof(path));
 
@@ -1086,7 +1107,7 @@ public partial class AgentAdministrationClient
         ).ConfigureAwait(false);
         BinaryData data = result.GetRawResponse().Content;
         FileHelper.SaveAndUnzipData(path, data);
-        return data;
+        return ClientResult.FromValue(result.GetRawResponse().Content, result.GetRawResponse());
     }
 
     /// <summary> Gets the lazily-initialized agent toolboxes sub-client. </summary>
@@ -1121,19 +1142,24 @@ public partial class AgentAdministrationClient
     }
 
     /// <summary> Gets the client for the voice Agent. </summary>
-    [Experimental("AAIP001")]
-    public virtual BetaVoiceAgentsConversations GetBetaVoiceAgentEndpointConversations()
+    public virtual VoiceAgentsConversations GetVoiceAgentEndpointConversations()
     {
-        return Volatile.Read(ref _cachedAgentEndpointConversations) ?? Interlocked.CompareExchange(ref _cachedAgentEndpointConversations, new BetaVoiceAgentsConversations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentEndpointConversations;
+        return Volatile.Read(ref _cachedAgentEndpointConversations) ?? Interlocked.CompareExchange(ref _cachedAgentEndpointConversations, new VoiceAgentsConversations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentEndpointConversations;
     }
 
     /// <summary>
     /// Gets the AgentTelephony sub-client.
     /// </summary>
-    [Experimental("AAIP001")]
-    public virtual BetaVoiceAgentsTelephony GetBetaVoiceAgentTelephony()
+    public virtual VoiceAgentsTelephony GetVoiceAgentTelephony()
     {
-        return Volatile.Read(ref _cachedAgentTelephony) ?? Interlocked.CompareExchange(ref _cachedAgentTelephony, new BetaVoiceAgentsTelephony(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentTelephony;
+        return Volatile.Read(ref _cachedAgentTelephony) ?? Interlocked.CompareExchange(ref _cachedAgentTelephony, new InternalVoiceAgentsTelephonyClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentTelephony;
+    }
+
+    /// <summary> Gets the client for telephony campaigns owned by voice agents. </summary>
+    [Experimental("AAIP001")]
+    public virtual TelephonyCampaigns GetBetaVoiceAgentTelephonyCampaigns()
+    {
+        return Volatile.Read(ref _cachedAgentTelephonyCampaigns) ?? Interlocked.CompareExchange(ref _cachedAgentTelephonyCampaigns, new TelephonyCampaigns(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentTelephonyCampaigns;
     }
 
     /// <summary>
@@ -1144,9 +1170,10 @@ public partial class AgentAdministrationClient
     /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
     /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-    [Experimental("AAIP001")]
     public virtual ClientResult<ProjectsAgentRecord> GenerateAgent(GenerateVoiceAgentContent body, CancellationToken cancellationToken = default)
     {
+        Argument.AssertNotNull(body, nameof(body));
+
         return GenerateAgent(
             body: ModelReaderWriter.Write(body, ModelReaderWriterOptions.Json, AzureAIProjectsAgentsContext.Default),
             cancellationToken: cancellationToken
@@ -1161,16 +1188,17 @@ public partial class AgentAdministrationClient
     /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
     /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-    [Experimental("AAIP001")]
     public virtual async Task<ClientResult<ProjectsAgentRecord>> GenerateAgentAsync(GenerateVoiceAgentContent body, CancellationToken cancellationToken = default)
     {
+        Argument.AssertNotNull(body, nameof(body));
+
         return await GenerateAgentAsync(
             body: ModelReaderWriter.Write(body, ModelReaderWriterOptions.Json, AzureAIProjectsAgentsContext.Default),
             cancellationToken: cancellationToken
         ).ConfigureAwait(false);
     }
     /// <summary> Initializes a new instance of AgentOptimizationJobCandidates. </summary>
-    public virtual AgentOptimizationJobCandidates GetAgentOptimizationJobCandidatesClient()
+    public virtual AgentOptimizationJobCandidates GetAgentOptimizationJobCandidates()
     {
         return Volatile.Read(ref _cachedAgentOptimizationJobCandidates) ?? Interlocked.CompareExchange(ref _cachedAgentOptimizationJobCandidates, new AgentOptimizationJobCandidates(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentOptimizationJobCandidates;
     }

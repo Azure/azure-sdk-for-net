@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
     public static partial class ArmMongoClusterModelFactory
     {
 
-        /// <summary> Represents a mongo cluster resource. </summary>
+        /// <summary> Represents a DocumentDB cluster resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -46,30 +46,31 @@ namespace Azure.ResourceManager.MongoCluster.Models
                 default);
         }
 
-        /// <param name="createMode"> The mode to create a mongo cluster. </param>
-        /// <param name="restoreParameters"> The parameters to create a point-in-time restore mongo cluster. </param>
-        /// <param name="replicaParameters"> The parameters to create a replica mongo cluster. </param>
-        /// <param name="administrator"> The local administrator properties for the mongo cluster. </param>
+        /// <param name="createMode"> The mode to create a DocumentDB cluster. </param>
+        /// <param name="restoreParameters"> The parameters to create a point-in-time restore DocumentDB cluster. </param>
+        /// <param name="replicaParameters"> The parameters to create a replica DocumentDB cluster. </param>
+        /// <param name="administrator"> The local administrator properties for the DocumentDB cluster. </param>
         /// <param name="serverVersion"> The Mongo DB server version. Defaults to the latest available version if not specified. </param>
         /// <param name="connectionString"> The default mongo connection string for the cluster. </param>
-        /// <param name="provisioningState"> The provisioning state of the mongo cluster. </param>
-        /// <param name="clusterStatus"> The status of the mongo cluster. </param>
-        /// <param name="publicNetworkAccess"> Whether or not public endpoint access is allowed for this mongo cluster. </param>
+        /// <param name="provisioningState"> The provisioning state of the DocumentDB cluster. </param>
+        /// <param name="clusterStatus"> The status of the DocumentDB cluster. </param>
+        /// <param name="publicNetworkAccess"> Whether or not public endpoint access is allowed for this DocumentDB cluster. </param>
         /// <param name="highAvailabilityTargetMode"> The target high availability mode requested for the cluster. </param>
-        /// <param name="storage"> The storage properties of the mongo cluster. </param>
+        /// <param name="storage"> The storage properties of the DocumentDB cluster. </param>
         /// <param name="shardingShardCount"> Number of shards to provision on the cluster. </param>
         /// <param name="computeTier"> The compute tier to assign to the cluster, where each tier maps to a virtual-core and memory size. Example values: 'M30', 'M40'. </param>
         /// <param name="backupEarliestRestoreTime"> Earliest restore timestamp in UTC ISO8601 format. </param>
         /// <param name="dataApiMode"> The mode to indicate whether the Mongo Data API is enabled for a cluster. </param>
         /// <param name="privateEndpointConnections"> List of private endpoint connections. </param>
         /// <param name="previewFeatures"> List of private endpoint connections. </param>
-        /// <param name="replica"> The replication properties for the mongo cluster. </param>
+        /// <param name="replica"> The replication properties for the DocumentDB cluster. </param>
         /// <param name="infrastructureVersion"> The infrastructure version the cluster is provisioned on. </param>
         /// <param name="authConfigAllowedModes"> Allowed authentication modes for data access on the cluster. </param>
         /// <param name="customerManagedKeyEncryption"> Customer managed key encryption settings. </param>
-        /// <param name="networkBypassMode"> The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions. </param>
+        /// <param name="networkBypassMode"> The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions. </param>
+        /// <param name="serviceManagedFailoverMode"> Whether service-managed failover is enabled for the cluster. </param>
         /// <returns> A new <see cref="Models.MongoClusterProperties"/> instance for mocking. </returns>
-        public static MongoClusterProperties MongoClusterProperties(MongoClusterCreateMode? createMode = default, MongoClusterRestoreContent restoreParameters = default, MongoClusterReplicaContent replicaParameters = default, MongoClusterAdministratorProperties administrator = default, string serverVersion = default, string connectionString = default, MongoClusterProvisioningState? provisioningState = default, MongoClusterStatus? clusterStatus = default, MongoClusterPublicNetworkAccess? publicNetworkAccess = default, HighAvailabilityMode? highAvailabilityTargetMode = default, MongoClusterStorageProperties storage = default, int? shardingShardCount = default, string computeTier = default, string backupEarliestRestoreTime = default, MongoClusterDataApiMode? dataApiMode = default, IEnumerable<MongoClusterPrivateEndpointConnection> privateEndpointConnections = default, IEnumerable<MongoClusterPreviewFeature> previewFeatures = default, MongoClusterReplicationProperties replica = default, string infrastructureVersion = default, IEnumerable<MongoClusterAuthenticationMode> authConfigAllowedModes = default, MongoClusterCmkEncryptionProperties customerManagedKeyEncryption = default, MongoClusterNetworkBypassMode? networkBypassMode = default)
+        public static MongoClusterProperties MongoClusterProperties(MongoClusterCreateMode? createMode = default, MongoClusterRestoreContent restoreParameters = default, MongoClusterReplicaContent replicaParameters = default, MongoClusterAdministratorProperties administrator = default, string serverVersion = default, string connectionString = default, MongoClusterProvisioningState? provisioningState = default, MongoClusterStatus? clusterStatus = default, MongoClusterPublicNetworkAccess? publicNetworkAccess = default, HighAvailabilityMode? highAvailabilityTargetMode = default, MongoClusterStorageProperties storage = default, int? shardingShardCount = default, string computeTier = default, string backupEarliestRestoreTime = default, MongoClusterDataApiMode? dataApiMode = default, IEnumerable<MongoClusterPrivateEndpointConnection> privateEndpointConnections = default, IEnumerable<MongoClusterPreviewFeature> previewFeatures = default, MongoClusterReplicationProperties replica = default, string infrastructureVersion = default, IEnumerable<MongoClusterAuthenticationMode> authConfigAllowedModes = default, MongoClusterCmkEncryptionProperties customerManagedKeyEncryption = default, MongoClusterNetworkBypassMode? networkBypassMode = default, MongoClusterServiceManagedFailoverMode? serviceManagedFailoverMode = default)
         {
             privateEndpointConnections ??= new ChangeTrackingList<MongoClusterPrivateEndpointConnection>();
             previewFeatures ??= new ChangeTrackingList<MongoClusterPreviewFeature>();
@@ -97,11 +98,12 @@ namespace Azure.ResourceManager.MongoCluster.Models
                 authConfigAllowedModes is null ? default : new AuthConfigProperties((authConfigAllowedModes ?? new ChangeTrackingList<MongoClusterAuthenticationMode>()).ToList(), default),
                 customerManagedKeyEncryption is null ? default : new EncryptionProperties(customerManagedKeyEncryption, default),
                 networkBypassMode,
+                serviceManagedFailoverMode is null ? default : new ServiceManagedFailoverProperties(serviceManagedFailoverMode, default),
                 default);
         }
 
         /// <summary> Parameters used for restore operations. </summary>
-        /// <param name="pointInTimeUTC"> UTC point in time to restore a mongo cluster. </param>
+        /// <param name="pointInTimeUTC"> UTC point in time to restore a DocumentDB cluster. </param>
         /// <param name="sourceResourceId"> Resource ID to locate the source cluster to restore. </param>
         /// <returns> A new <see cref="Models.MongoClusterRestoreContent"/> instance for mocking. </returns>
         public static MongoClusterRestoreContent MongoClusterRestoreContent(DateTimeOffset? pointInTimeUTC = default, ResourceIdentifier sourceResourceId = default)
@@ -129,7 +131,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
 
         /// <summary> The storage properties of the cluster. This includes the data storage size and scaling applied to servers in the cluster. </summary>
         /// <param name="sizeGb"> The size of the data disk assigned to each server. </param>
-        /// <param name="type"> The type of storage to provision the cluster servers with. </param>
+        /// <param name="type"> The type of storage to provision the cluster servers with. Defaults to 'PremiumSSDv2' when omitted during cluster creation. Omitting this property during an update leaves the storage type unchanged. </param>
         /// <returns> A new <see cref="Models.MongoClusterStorageProperties"/> instance for mocking. </returns>
         public static MongoClusterStorageProperties MongoClusterStorageProperties(long? sizeGb = default, MongoClusterStorageType? @type = default)
         {
@@ -177,7 +179,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
             return new MongoClusterPrivateLinkServiceConnectionState(status, description, actionsRequired, default);
         }
 
-        /// <summary> Replica properties of the mongo cluster. </summary>
+        /// <summary> Replica properties of the DocumentDB cluster. </summary>
         /// <param name="sourceResourceId"> The resource id the source cluster for the replica cluster. </param>
         /// <param name="role"> The replication role of the cluster. </param>
         /// <param name="replicationState"> The replication link state of the replica cluster. </param>
@@ -217,11 +219,11 @@ namespace Azure.ResourceManager.MongoCluster.Models
             return new MongoClusterPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
-        /// <param name="administrator"> The local administrator properties for the mongo cluster. </param>
+        /// <param name="administrator"> The local administrator properties for the DocumentDB cluster. </param>
         /// <param name="serverVersion"> The Mongo DB server version. Defaults to the latest available version if not specified. </param>
-        /// <param name="publicNetworkAccess"> Whether or not public endpoint access is allowed for this mongo cluster. </param>
+        /// <param name="publicNetworkAccess"> Whether or not public endpoint access is allowed for this DocumentDB cluster. </param>
         /// <param name="highAvailabilityTargetMode"> The target high availability mode requested for the cluster. </param>
-        /// <param name="storage"> The storage properties of the mongo cluster. </param>
+        /// <param name="storage"> The storage properties of the DocumentDB cluster. </param>
         /// <param name="shardingShardCount"> Number of shards to provision on the cluster. </param>
         /// <param name="computeTier"> The compute tier to assign to the cluster, where each tier maps to a virtual-core and memory size. Example values: 'M30', 'M40'. </param>
         /// <param name="backupEarliestRestoreTime"> Earliest restore timestamp in UTC ISO8601 format. </param>
@@ -229,9 +231,10 @@ namespace Azure.ResourceManager.MongoCluster.Models
         /// <param name="previewFeatures"> List of private endpoint connections. </param>
         /// <param name="authConfigAllowedModes"> Allowed authentication modes for data access on the cluster. </param>
         /// <param name="customerManagedKeyEncryption"> Customer managed key encryption settings. </param>
-        /// <param name="networkBypassMode"> The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions. </param>
+        /// <param name="networkBypassMode"> The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions. </param>
+        /// <param name="serviceManagedFailoverMode"> Whether service-managed failover is enabled for the cluster. </param>
         /// <returns> A new <see cref="Models.MongoClusterUpdateProperties"/> instance for mocking. </returns>
-        public static MongoClusterUpdateProperties MongoClusterUpdateProperties(MongoClusterAdministratorProperties administrator = default, string serverVersion = default, MongoClusterPublicNetworkAccess? publicNetworkAccess = default, HighAvailabilityMode? highAvailabilityTargetMode = default, MongoClusterStorageProperties storage = default, int? shardingShardCount = default, string computeTier = default, string backupEarliestRestoreTime = default, MongoClusterDataApiMode? dataApiMode = default, IEnumerable<MongoClusterPreviewFeature> previewFeatures = default, IEnumerable<MongoClusterAuthenticationMode> authConfigAllowedModes = default, MongoClusterCmkEncryptionProperties customerManagedKeyEncryption = default, MongoClusterNetworkBypassMode? networkBypassMode = default)
+        public static MongoClusterUpdateProperties MongoClusterUpdateProperties(MongoClusterAdministratorProperties administrator = default, string serverVersion = default, MongoClusterPublicNetworkAccess? publicNetworkAccess = default, HighAvailabilityMode? highAvailabilityTargetMode = default, MongoClusterStorageProperties storage = default, int? shardingShardCount = default, string computeTier = default, string backupEarliestRestoreTime = default, MongoClusterDataApiMode? dataApiMode = default, IEnumerable<MongoClusterPreviewFeature> previewFeatures = default, IEnumerable<MongoClusterAuthenticationMode> authConfigAllowedModes = default, MongoClusterCmkEncryptionProperties customerManagedKeyEncryption = default, MongoClusterNetworkBypassMode? networkBypassMode = default, MongoClusterServiceManagedFailoverMode? serviceManagedFailoverMode = default)
         {
             previewFeatures ??= new ChangeTrackingList<MongoClusterPreviewFeature>();
 
@@ -249,11 +252,12 @@ namespace Azure.ResourceManager.MongoCluster.Models
                 authConfigAllowedModes is null ? default : new AuthConfigProperties((authConfigAllowedModes ?? new ChangeTrackingList<MongoClusterAuthenticationMode>()).ToList(), default),
                 customerManagedKeyEncryption is null ? default : new EncryptionProperties(customerManagedKeyEncryption, default),
                 networkBypassMode,
+                serviceManagedFailoverMode is null ? default : new ServiceManagedFailoverProperties(serviceManagedFailoverMode, default),
                 default);
         }
 
-        /// <summary> The connection strings for the given mongo cluster. </summary>
-        /// <param name="connectionStrings"> An array that contains the connection strings for a mongo cluster. </param>
+        /// <summary> The connection strings for the given DocumentDB cluster. </summary>
+        /// <param name="connectionStrings"> An array that contains the connection strings for a DocumentDB cluster. </param>
         /// <returns> A new <see cref="Models.MongoClusterConnectionStringsResult"/> instance for mocking. </returns>
         public static MongoClusterConnectionStringsResult MongoClusterConnectionStringsResult(IEnumerable<MongoClusterConnectionString> connectionStrings = default)
         {
@@ -262,7 +266,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
             return new MongoClusterConnectionStringsResult((connectionStrings ?? new ChangeTrackingList<MongoClusterConnectionString>()).ToList(), default);
         }
 
-        /// <summary> Connection string for the mongo cluster. </summary>
+        /// <summary> Connection string for the DocumentDB cluster. </summary>
         /// <param name="uri"> Value of the connection string. </param>
         /// <param name="description"> Description of the connection string. </param>
         /// <param name="name"> Name of the connection string. </param>
@@ -300,7 +304,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
             return new PromoteReplicaContent(promoteOption, mode, default);
         }
 
-        /// <summary> Represents a mongo cluster firewall rule. </summary>
+        /// <summary> Represents a DocumentDB cluster firewall rule. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -318,10 +322,10 @@ namespace Azure.ResourceManager.MongoCluster.Models
                 default);
         }
 
-        /// <summary> The properties of a mongo cluster firewall rule. </summary>
+        /// <summary> The properties of a DocumentDB cluster firewall rule. </summary>
         /// <param name="provisioningState"> The provisioning state of the firewall rule. </param>
-        /// <param name="startIPAddress"> The start IP address of the mongo cluster firewall rule. Must be IPv4 format. </param>
-        /// <param name="endIPAddress"> The end IP address of the mongo cluster firewall rule. Must be IPv4 format. </param>
+        /// <param name="startIPAddress"> The start IP address of the DocumentDB cluster firewall rule. Must be IPv4 format. </param>
+        /// <param name="endIPAddress"> The end IP address of the DocumentDB cluster firewall rule. Must be IPv4 format. </param>
         /// <returns> A new <see cref="Models.MongoClusterFirewallRuleProperties"/> instance for mocking. </returns>
         public static MongoClusterFirewallRuleProperties MongoClusterFirewallRuleProperties(MongoClusterProvisioningState? provisioningState = default, string startIPAddress = default, string endIPAddress = default)
         {
@@ -377,7 +381,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
             return new MongoClusterPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <summary> Represents a mongo cluster replica. </summary>
+        /// <summary> Represents a DocumentDB cluster replica. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -395,7 +399,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
                 default);
         }
 
-        /// <summary> Represents a Mongo cluster user. </summary>
+        /// <summary> Represents a DocumentDB cluster user. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -460,25 +464,115 @@ namespace Azure.ResourceManager.MongoCluster.Models
             return new MongoClusterDatabaseRole(db, role, default);
         }
 
-        /// <summary> The properties of a mongo cluster. </summary>
-        /// <param name="createMode"> The mode to create a mongo cluster. </param>
-        /// <param name="restoreParameters"> The parameters to create a point-in-time restore mongo cluster. </param>
-        /// <param name="replicaParameters"> The parameters to create a replica mongo cluster. </param>
-        /// <param name="administrator"> The local administrator properties for the mongo cluster. </param>
+        /// <summary> The properties of a DocumentDB cluster. </summary>
+        /// <param name="createMode"> The mode to create a DocumentDB cluster. </param>
+        /// <param name="restoreParameters"> The parameters to create a point-in-time restore DocumentDB cluster. </param>
+        /// <param name="replicaParameters"> The parameters to create a replica DocumentDB cluster. </param>
+        /// <param name="administrator"> The local administrator properties for the DocumentDB cluster. </param>
         /// <param name="serverVersion"> The Mongo DB server version. Defaults to the latest available version if not specified. </param>
         /// <param name="connectionString"> The default mongo connection string for the cluster. </param>
-        /// <param name="provisioningState"> The provisioning state of the mongo cluster. </param>
-        /// <param name="clusterStatus"> The status of the mongo cluster. </param>
-        /// <param name="publicNetworkAccess"> Whether or not public endpoint access is allowed for this mongo cluster. </param>
+        /// <param name="provisioningState"> The provisioning state of the DocumentDB cluster. </param>
+        /// <param name="clusterStatus"> The status of the DocumentDB cluster. </param>
+        /// <param name="publicNetworkAccess"> Whether or not public endpoint access is allowed for this DocumentDB cluster. </param>
         /// <param name="highAvailabilityTargetMode"> The target high availability mode requested for the cluster. </param>
-        /// <param name="storage"> The storage properties of the mongo cluster. </param>
+        /// <param name="storage"> The storage properties of the DocumentDB cluster. </param>
         /// <param name="shardingShardCount"> Number of shards to provision on the cluster. </param>
         /// <param name="computeTier"> The compute tier to assign to the cluster, where each tier maps to a virtual-core and memory size. Example values: 'M30', 'M40'. </param>
         /// <param name="backupEarliestRestoreTime"> Earliest restore timestamp in UTC ISO8601 format. </param>
         /// <param name="dataApiMode"> The mode to indicate whether the Mongo Data API is enabled for a cluster. </param>
         /// <param name="privateEndpointConnections"> List of private endpoint connections. </param>
         /// <param name="previewFeatures"> List of private endpoint connections. </param>
-        /// <param name="replica"> The replication properties for the mongo cluster. </param>
+        /// <param name="replica"> The replication properties for the DocumentDB cluster. </param>
+        /// <param name="infrastructureVersion"> The infrastructure version the cluster is provisioned on. </param>
+        /// <param name="authConfigAllowedModes"> Allowed authentication modes for data access on the cluster. </param>
+        /// <param name="customerManagedKeyEncryption"> Customer managed key encryption settings. </param>
+        /// <param name="networkBypassMode"> The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions. </param>
+        /// <returns> A new <see cref="Models.MongoClusterProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoClusterProperties MongoClusterProperties(MongoClusterCreateMode? createMode, MongoClusterRestoreContent restoreParameters, MongoClusterReplicaContent replicaParameters, MongoClusterAdministratorProperties administrator, string serverVersion, string connectionString, MongoClusterProvisioningState? provisioningState, MongoClusterStatus? clusterStatus, MongoClusterPublicNetworkAccess? publicNetworkAccess, HighAvailabilityMode? highAvailabilityTargetMode, MongoClusterStorageProperties storage, int? shardingShardCount, string computeTier, string backupEarliestRestoreTime, MongoClusterDataApiMode? dataApiMode, IEnumerable<MongoClusterPrivateEndpointConnection> privateEndpointConnections, IEnumerable<MongoClusterPreviewFeature> previewFeatures, MongoClusterReplicationProperties replica, string infrastructureVersion, IEnumerable<MongoClusterAuthenticationMode> authConfigAllowedModes, MongoClusterCmkEncryptionProperties customerManagedKeyEncryption, MongoClusterNetworkBypassMode? networkBypassMode)
+        {
+            return new MongoClusterProperties(
+                createMode,
+                restoreParameters,
+                replicaParameters,
+                administrator,
+                serverVersion,
+                connectionString,
+                provisioningState,
+                clusterStatus,
+                publicNetworkAccess,
+                highAvailabilityTargetMode is null ? default : new HighAvailabilityProperties(highAvailabilityTargetMode, default),
+                storage,
+                shardingShardCount is null ? default : new ShardingProperties(shardingShardCount, default),
+                computeTier is null ? default : new ComputeProperties(computeTier, default),
+                backupEarliestRestoreTime is null ? default : new BackupProperties(backupEarliestRestoreTime, default),
+                dataApiMode is null ? default : new DataApiProperties(dataApiMode, default),
+                (privateEndpointConnections ?? new ChangeTrackingList<MongoClusterPrivateEndpointConnection>()).ToList(),
+                (previewFeatures ?? new ChangeTrackingList<MongoClusterPreviewFeature>()).ToList(),
+                replica,
+                infrastructureVersion,
+                authConfigAllowedModes is null ? default : new AuthConfigProperties((authConfigAllowedModes ?? new ChangeTrackingList<MongoClusterAuthenticationMode>()).ToList(), default),
+                customerManagedKeyEncryption is null ? default : new EncryptionProperties(customerManagedKeyEncryption, default),
+                networkBypassMode,
+                default,
+                default);
+        }
+
+        /// <summary> The updatable properties of the MongoCluster. </summary>
+        /// <param name="administrator"> The local administrator properties for the DocumentDB cluster. </param>
+        /// <param name="serverVersion"> The Mongo DB server version. Defaults to the latest available version if not specified. </param>
+        /// <param name="publicNetworkAccess"> Whether or not public endpoint access is allowed for this DocumentDB cluster. </param>
+        /// <param name="highAvailabilityTargetMode"> The target high availability mode requested for the cluster. </param>
+        /// <param name="storage"> The storage properties of the DocumentDB cluster. </param>
+        /// <param name="shardingShardCount"> Number of shards to provision on the cluster. </param>
+        /// <param name="computeTier"> The compute tier to assign to the cluster, where each tier maps to a virtual-core and memory size. Example values: 'M30', 'M40'. </param>
+        /// <param name="backupEarliestRestoreTime"> Earliest restore timestamp in UTC ISO8601 format. </param>
+        /// <param name="dataApiMode"> The mode to indicate whether the Mongo Data API is enabled for a cluster. </param>
+        /// <param name="previewFeatures"> List of private endpoint connections. </param>
+        /// <param name="authConfigAllowedModes"> Allowed authentication modes for data access on the cluster. </param>
+        /// <param name="customerManagedKeyEncryption"> Customer managed key encryption settings. </param>
+        /// <param name="networkBypassMode"> The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions. </param>
+        /// <returns> A new <see cref="Models.MongoClusterUpdateProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoClusterUpdateProperties MongoClusterUpdateProperties(MongoClusterAdministratorProperties administrator, string serverVersion, MongoClusterPublicNetworkAccess? publicNetworkAccess, HighAvailabilityMode? highAvailabilityTargetMode, MongoClusterStorageProperties storage, int? shardingShardCount, string computeTier, string backupEarliestRestoreTime, MongoClusterDataApiMode? dataApiMode, IEnumerable<MongoClusterPreviewFeature> previewFeatures, IEnumerable<MongoClusterAuthenticationMode> authConfigAllowedModes, MongoClusterCmkEncryptionProperties customerManagedKeyEncryption, MongoClusterNetworkBypassMode? networkBypassMode)
+        {
+            return new MongoClusterUpdateProperties(
+                administrator,
+                serverVersion,
+                publicNetworkAccess,
+                highAvailabilityTargetMode is null ? default : new HighAvailabilityProperties(highAvailabilityTargetMode, default),
+                storage,
+                shardingShardCount is null ? default : new ShardingProperties(shardingShardCount, default),
+                computeTier is null ? default : new ComputeProperties(computeTier, default),
+                backupEarliestRestoreTime is null ? default : new BackupProperties(backupEarliestRestoreTime, default),
+                dataApiMode is null ? default : new DataApiProperties(dataApiMode, default),
+                (previewFeatures ?? new ChangeTrackingList<MongoClusterPreviewFeature>()).ToList(),
+                authConfigAllowedModes is null ? default : new AuthConfigProperties((authConfigAllowedModes ?? new ChangeTrackingList<MongoClusterAuthenticationMode>()).ToList(), default),
+                customerManagedKeyEncryption is null ? default : new EncryptionProperties(customerManagedKeyEncryption, default),
+                networkBypassMode,
+                default,
+                default);
+        }
+
+        /// <summary> The properties of a DocumentDB cluster. </summary>
+        /// <param name="createMode"> The mode to create a DocumentDB cluster. </param>
+        /// <param name="restoreParameters"> The parameters to create a point-in-time restore DocumentDB cluster. </param>
+        /// <param name="replicaParameters"> The parameters to create a replica DocumentDB cluster. </param>
+        /// <param name="administrator"> The local administrator properties for the DocumentDB cluster. </param>
+        /// <param name="serverVersion"> The Mongo DB server version. Defaults to the latest available version if not specified. </param>
+        /// <param name="connectionString"> The default mongo connection string for the cluster. </param>
+        /// <param name="provisioningState"> The provisioning state of the DocumentDB cluster. </param>
+        /// <param name="clusterStatus"> The status of the DocumentDB cluster. </param>
+        /// <param name="publicNetworkAccess"> Whether or not public endpoint access is allowed for this DocumentDB cluster. </param>
+        /// <param name="highAvailabilityTargetMode"> The target high availability mode requested for the cluster. </param>
+        /// <param name="storage"> The storage properties of the DocumentDB cluster. </param>
+        /// <param name="shardingShardCount"> Number of shards to provision on the cluster. </param>
+        /// <param name="computeTier"> The compute tier to assign to the cluster, where each tier maps to a virtual-core and memory size. Example values: 'M30', 'M40'. </param>
+        /// <param name="backupEarliestRestoreTime"> Earliest restore timestamp in UTC ISO8601 format. </param>
+        /// <param name="dataApiMode"> The mode to indicate whether the Mongo Data API is enabled for a cluster. </param>
+        /// <param name="privateEndpointConnections"> List of private endpoint connections. </param>
+        /// <param name="previewFeatures"> List of private endpoint connections. </param>
+        /// <param name="replica"> The replication properties for the DocumentDB cluster. </param>
         /// <param name="infrastructureVersion"> The infrastructure version the cluster is provisioned on. </param>
         /// <param name="authConfigAllowedModes"> Allowed authentication modes for data access on the cluster. </param>
         /// <param name="customerManagedKeyEncryption"> Customer managed key encryption settings. </param>
@@ -508,6 +602,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
                 infrastructureVersion,
                 authConfigAllowedModes is null ? default : new AuthConfigProperties((authConfigAllowedModes ?? new ChangeTrackingList<MongoClusterAuthenticationMode>()).ToList(), default),
                 customerManagedKeyEncryption is null ? default : new EncryptionProperties(customerManagedKeyEncryption, default),
+                default,
                 default,
                 default);
         }

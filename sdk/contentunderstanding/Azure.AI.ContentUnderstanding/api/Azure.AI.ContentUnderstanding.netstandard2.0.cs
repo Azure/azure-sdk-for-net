@@ -6,6 +6,7 @@ namespace Azure.AI.ContentUnderstanding
         public string AnalyzerId { get { throw null; } }
         public string Category { get { throw null; } }
         public System.Collections.Generic.IDictionary<string, Azure.AI.ContentUnderstanding.ContentField> Fields { get { throw null; } }
+        public Azure.AI.ContentUnderstanding.AnalysisContentKind Kind { get { throw null; } }
         public string Markdown { get { throw null; } }
         public System.Collections.Generic.IDictionary<string, string> Metadata { get { throw null; } }
         public string MimeType { get { throw null; } }
@@ -19,6 +20,23 @@ namespace Azure.AI.ContentUnderstanding
         Azure.AI.ContentUnderstanding.AnalysisContent System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.AnalysisContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.AnalysisContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.AnalysisContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AnalysisContentKind : System.IEquatable<Azure.AI.ContentUnderstanding.AnalysisContentKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AnalysisContentKind(string value) { throw null; }
+        public static Azure.AI.ContentUnderstanding.AnalysisContentKind AudioVisual { get { throw null; } }
+        public static Azure.AI.ContentUnderstanding.AnalysisContentKind Document { get { throw null; } }
+        public bool Equals(Azure.AI.ContentUnderstanding.AnalysisContentKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.ContentUnderstanding.AnalysisContentKind left, Azure.AI.ContentUnderstanding.AnalysisContentKind right) { throw null; }
+        public static implicit operator Azure.AI.ContentUnderstanding.AnalysisContentKind (string value) { throw null; }
+        public static implicit operator Azure.AI.ContentUnderstanding.AnalysisContentKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.ContentUnderstanding.AnalysisContentKind left, Azure.AI.ContentUnderstanding.AnalysisContentKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class AnalysisInput : System.ClientModel.Primitives.IJsonModel<Azure.AI.ContentUnderstanding.AnalysisInput>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.AnalysisInput>
     {
@@ -185,6 +203,7 @@ namespace Azure.AI.ContentUnderstanding
     public abstract partial class ChunkingStrategy : System.ClientModel.Primitives.IJsonModel<Azure.AI.ContentUnderstanding.ChunkingStrategy>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.ChunkingStrategy>
     {
         internal ChunkingStrategy() { }
+        public Azure.AI.ContentUnderstanding.ChunkingStrategyKind Kind { get { throw null; } }
         protected virtual Azure.AI.ContentUnderstanding.ChunkingStrategy JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.ContentUnderstanding.ChunkingStrategy PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -194,6 +213,22 @@ namespace Azure.AI.ContentUnderstanding
         Azure.AI.ContentUnderstanding.ChunkingStrategy System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.ChunkingStrategy>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.ChunkingStrategy>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.ChunkingStrategy>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ChunkingStrategyKind : System.IEquatable<Azure.AI.ContentUnderstanding.ChunkingStrategyKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ChunkingStrategyKind(string value) { throw null; }
+        public static Azure.AI.ContentUnderstanding.ChunkingStrategyKind Semantic { get { throw null; } }
+        public bool Equals(Azure.AI.ContentUnderstanding.ChunkingStrategyKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.ContentUnderstanding.ChunkingStrategyKind left, Azure.AI.ContentUnderstanding.ChunkingStrategyKind right) { throw null; }
+        public static implicit operator Azure.AI.ContentUnderstanding.ChunkingStrategyKind (string value) { throw null; }
+        public static implicit operator Azure.AI.ContentUnderstanding.ChunkingStrategyKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.ContentUnderstanding.ChunkingStrategyKind left, Azure.AI.ContentUnderstanding.ChunkingStrategyKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class ContentAnalyzer : System.ClientModel.Primitives.IJsonModel<Azure.AI.ContentUnderstanding.ContentAnalyzer>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.ContentAnalyzer>
     {
@@ -360,6 +395,7 @@ namespace Azure.AI.ContentUnderstanding
         public float? Confidence { get { throw null; } }
         public Azure.AI.ContentUnderstanding.ContentSource[]? Sources { get { throw null; } }
         public System.Collections.Generic.IList<Azure.AI.ContentUnderstanding.ContentSpan> Spans { get { throw null; } }
+        public Azure.AI.ContentUnderstanding.ContentFieldType Type { get { throw null; } }
         public object Value { get { throw null; } }
         protected virtual Azure.AI.ContentUnderstanding.ContentField JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -984,6 +1020,7 @@ namespace Azure.AI.ContentUnderstanding
         public System.Collections.Generic.IList<string> Elements { get { throw null; } }
         public System.Collections.Generic.IList<Azure.AI.ContentUnderstanding.DocumentFootnote> Footnotes { get { throw null; } }
         public string Id { get { throw null; } }
+        public Azure.AI.ContentUnderstanding.DocumentFigureKind Kind { get { throw null; } }
         public Azure.AI.ContentUnderstanding.SemanticRole? Role { get { throw null; } }
         public string Source { get { throw null; } }
         public Azure.AI.ContentUnderstanding.ContentSpan Span { get { throw null; } }
@@ -996,6 +1033,24 @@ namespace Azure.AI.ContentUnderstanding
         Azure.AI.ContentUnderstanding.DocumentFigure System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.DocumentFigure>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.DocumentFigure>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.DocumentFigure>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct DocumentFigureKind : System.IEquatable<Azure.AI.ContentUnderstanding.DocumentFigureKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public DocumentFigureKind(string value) { throw null; }
+        public static Azure.AI.ContentUnderstanding.DocumentFigureKind Chart { get { throw null; } }
+        public static Azure.AI.ContentUnderstanding.DocumentFigureKind Mermaid { get { throw null; } }
+        public static Azure.AI.ContentUnderstanding.DocumentFigureKind Unknown { get { throw null; } }
+        public bool Equals(Azure.AI.ContentUnderstanding.DocumentFigureKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.ContentUnderstanding.DocumentFigureKind left, Azure.AI.ContentUnderstanding.DocumentFigureKind right) { throw null; }
+        public static implicit operator Azure.AI.ContentUnderstanding.DocumentFigureKind (string value) { throw null; }
+        public static implicit operator Azure.AI.ContentUnderstanding.DocumentFigureKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.ContentUnderstanding.DocumentFigureKind left, Azure.AI.ContentUnderstanding.DocumentFigureKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class DocumentFootnote : System.ClientModel.Primitives.IJsonModel<Azure.AI.ContentUnderstanding.DocumentFootnote>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.DocumentFootnote>
     {
@@ -1277,6 +1332,7 @@ namespace Azure.AI.ContentUnderstanding
     public abstract partial class KnowledgeSource : System.ClientModel.Primitives.IJsonModel<Azure.AI.ContentUnderstanding.KnowledgeSource>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.KnowledgeSource>
     {
         internal KnowledgeSource() { }
+        public Azure.AI.ContentUnderstanding.KnowledgeSourceKind Kind { get { throw null; } }
         protected virtual Azure.AI.ContentUnderstanding.KnowledgeSource JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.AI.ContentUnderstanding.KnowledgeSource PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1286,6 +1342,22 @@ namespace Azure.AI.ContentUnderstanding
         Azure.AI.ContentUnderstanding.KnowledgeSource System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.KnowledgeSource>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.KnowledgeSource>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.KnowledgeSource>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct KnowledgeSourceKind : System.IEquatable<Azure.AI.ContentUnderstanding.KnowledgeSourceKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public KnowledgeSourceKind(string value) { throw null; }
+        public static Azure.AI.ContentUnderstanding.KnowledgeSourceKind LabeledData { get { throw null; } }
+        public bool Equals(Azure.AI.ContentUnderstanding.KnowledgeSourceKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.ContentUnderstanding.KnowledgeSourceKind left, Azure.AI.ContentUnderstanding.KnowledgeSourceKind right) { throw null; }
+        public static implicit operator Azure.AI.ContentUnderstanding.KnowledgeSourceKind (string value) { throw null; }
+        public static implicit operator Azure.AI.ContentUnderstanding.KnowledgeSourceKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.ContentUnderstanding.KnowledgeSourceKind left, Azure.AI.ContentUnderstanding.KnowledgeSourceKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class LabeledDataKnowledgeSource : Azure.AI.ContentUnderstanding.KnowledgeSource, System.ClientModel.Primitives.IJsonModel<Azure.AI.ContentUnderstanding.LabeledDataKnowledgeSource>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.LabeledDataKnowledgeSource>
     {

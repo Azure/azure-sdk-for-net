@@ -6,9 +6,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.AI.Projects.Evaluation;
+using Azure.AI.Projects;
 
-namespace Azure.AI.Projects
+namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Traces source for evaluator generation jobs — conversation traces from Application Insights. </summary>
     public partial class TracesEvaluatorGenerationJobSource : EvaluatorGenerationJobSource, IJsonModel<TracesEvaluatorGenerationJobSource>
@@ -98,11 +98,26 @@ namespace Azure.AI.Projects
                 writer.WriteStringValue(AgentVersion);
             }
             writer.WritePropertyName("start_time"u8);
-            writer.WriteNumberValue(StartsOn, "U");
-            if (Optional.IsDefined(EndsOn))
+            writer.WriteNumberValue(StartsAt, "U");
+            if (Optional.IsDefined(EndsAt))
             {
                 writer.WritePropertyName("end_time"u8);
-                writer.WriteNumberValue(EndsOn.Value, "U");
+                writer.WriteNumberValue(EndsAt.Value, "U");
+            }
+            if (Optional.IsCollectionDefined(TraceIds))
+            {
+                writer.WritePropertyName("trace_ids"u8);
+                writer.WriteStartArray();
+                foreach (string item in TraceIds)
+                {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item);
+                }
+                writer.WriteEndArray();
             }
         }
 
@@ -137,8 +152,9 @@ namespace Azure.AI.Projects
             string agentId = default;
             string agentName = default;
             string agentVersion = default;
-            DateTimeOffset startsOn = default;
-            DateTimeOffset? endsOn = default;
+            DateTimeOffset startsAt = default;
+            DateTimeOffset? endsAt = default;
+            IList<string> traceIds = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -168,7 +184,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("start_time"u8))
                 {
-                    startsOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    startsAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("end_time"u8))
@@ -177,7 +193,28 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    endsOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    endsAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    continue;
+                }
+                if (prop.NameEquals("trace_ids"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<string> array = new List<string>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(item.GetString());
+                        }
+                    }
+                    traceIds = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -192,8 +229,9 @@ namespace Azure.AI.Projects
                 agentId,
                 agentName,
                 agentVersion,
-                startsOn,
-                endsOn);
+                startsAt,
+                endsAt,
+                traceIds ?? new ChangeTrackingList<string>());
         }
     }
 }

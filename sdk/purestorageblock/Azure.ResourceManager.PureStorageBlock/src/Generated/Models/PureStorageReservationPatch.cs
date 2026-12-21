@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStorageReservationPatch(IDictionary<string, string> tags, ReservationUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageReservationPatch(IDictionary<string, string> tags, PureStorageReservationUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Properties = properties;
@@ -38,10 +38,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal ReservationUpdateProperties Properties { get; set; }
+        internal PureStorageReservationUpdateProperties Properties { get; set; }
 
         /// <summary> User details. </summary>
-        public PureStorageUserDetails ReservationUpdateUser
+        public PureStorageUserDetails PureStorageReservationUpdateUser
         {
             get
             {
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new ReservationUpdateProperties();
+                    Properties = new PureStorageReservationUpdateProperties();
                 }
                 Properties.User = value;
             }

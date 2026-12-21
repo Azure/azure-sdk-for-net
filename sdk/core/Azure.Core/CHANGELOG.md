@@ -4,11 +4,29 @@
 
 ### Features Added
 
+- Added `ClientOptions.AddProxy` so model proxies can be added for clients, and `ClientOptions.TryCreateModelReaderWriterOptions`, which clients call when they're constructed to apply them. Only clients that call `TryCreateModelReaderWriterOptions` apply the proxies, so existing clients ignore them until they're regenerated. These mirror the same methods on `ClientPipelineOptions` in System.ClientModel, are marked experimental (`SCME0007`), and are subject to change or removal in future updates.
+
 ### Breaking Changes
+
+- Redirect diagnostic events (`RequestRedirect`, `RequestRedirectBlocked`, and `RequestRedirectCountExceeded`) now sanitize the logged URLs, consistent with request logging. Query parameter values not included in `DiagnosticsOptions.LoggedQueryParameters` are logged as `REDACTED`. If you parse these values from `EventSource` output, add the query parameter to the allowed list:
+  ```C#
+  options.Diagnostics.LoggedQueryParameters.Add("paramName");
+  ```
 
 ### Bugs Fixed
 
+- Fixed `RequestHeaders.Add` and `RequestHeaders.SetValue` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
+
 ### Other Changes
+
+- Upgraded `System.ClientModel` package dependency to 1.18.0.
+
+## 1.65.1 (2026-12-15)
+
+### Other Changes
+
+- Upgraded `System.Text.Json` package dependency to 10.0.16 for security fix ([#65582](https://github.com/Azure/azure-sdk-for-net/pull/65582)).
+- Upgraded `System.ClientModel` package dependency to 1.17.1.
 
 ## 1.65.0 (2026-11-09)
 

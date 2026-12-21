@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.SecretsStoreExtension
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KeyVaultSecretProviderClassData, KeyVaultSecretProviderClassResource>(new KeyVaultSecretProviderClassDataAsyncCollectionResultOfT(_azureKeyVaultSecretProviderClassesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KeyVaultSecretProviderClassCollection.GetAll"), data => new KeyVaultSecretProviderClassResource(Client, data));
+            return new AsyncPageableWrapper<KeyVaultSecretProviderClassData, KeyVaultSecretProviderClassResource>(new AzureKeyVaultSecretProviderClasses.GetByResourceGroupAsyncCollectionResultOfT(_azureKeyVaultSecretProviderClassesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KeyVaultSecretProviderClassCollection.GetAll"), data => new KeyVaultSecretProviderClassResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.SecretsStoreExtension
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KeyVaultSecretProviderClassData, KeyVaultSecretProviderClassResource>(new KeyVaultSecretProviderClassDataCollectionResultOfT(_azureKeyVaultSecretProviderClassesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KeyVaultSecretProviderClassCollection.GetAll"), data => new KeyVaultSecretProviderClassResource(Client, data));
+            return new PageableWrapper<KeyVaultSecretProviderClassData, KeyVaultSecretProviderClassResource>(new AzureKeyVaultSecretProviderClasses.GetByResourceGroupCollectionResultOfT(_azureKeyVaultSecretProviderClassesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KeyVaultSecretProviderClassCollection.GetAll"), data => new KeyVaultSecretProviderClassResource(Client, data));
         }
 
         /// <summary>

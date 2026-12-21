@@ -1,14 +1,37 @@
 # Release History
 
-## 12.29.0-beta.2 (Unreleased)
+## 12.29.0-beta.3 (Unreleased)
 
 ### Features Added
 
 ### Breaking Changes
+- `DataLakeSasBuilder.ToSasQueryParameters(StorageSharedKeyCredential)` and the `GenerateSasUri(DataLakeSasBuilder)` methods on `DataLakeFileSystemClient`, `DataLakePathClient`, and `DataLakeDirectoryClient` now throw an `InvalidOperationException` when `DataLakeSasBuilder.RequestHeaders` or `DataLakeSasBuilder.RequestQueryParameters` contains entries. These properties are only supported for User Delegation SAS and were previously silently ignored when signing with a shared key.
+- `DataLakeSasBuilder.ToSasQueryParameters` and the `GenerateSasUri`/`GenerateUserDelegationSasUri` methods now throw an `ArgumentException` when a string value included in the SAS string-to-sign contains a newline (`\n`) character. This includes the file system name and path, the account name, raw permissions, `Identifier`, `EncryptionScope`, the response header overrides (`CacheControl`, `ContentDisposition`, `ContentEncoding`, `ContentLanguage`, `ContentType`), the identity fields (`PreauthorizedAgentObjectId`, `AgentObjectId`, `CorrelationId`, `DelegatedUserObjectId`), the `UserDelegationKey` signed fields, and the names and values of `RequestHeaders` and `RequestQueryParameters`. Newlines are the string-to-sign field separator, so such values could previously produce a malformed SAS.
 
 ### Bugs Fixed
 
+- Redacted the `x-ms-rename-source` header from diagnostic logs by default to prevent exposing SAS credentials during file and directory renames.
+
 ### Other Changes
+
+## 12.29.0-beta.2 (2026-11-19)
+
+### Bugs Fixed
+
+- Fixed SAS builder/client file system and path name validation to use ordinal comparisons in `DataLakeFileSystemClient`, `DataLakeDirectoryClient`, and `DataLakePathClient`, so culture-equivalent but service-distinct Unicode names are rejected when generating SAS URIs.
+
+## 12.28.1 (2026-11-19)
+
+### Bugs Fixed
+
+- Fixed SAS timestamp handling for non-UTC `DateTimeOffset` values. SAS times are now normalized to UTC before formatting/signing, preventing unintended validity windows in st/se (Start Time, Expiry Time) and related delegation key fields. Affected APIs include:
+  - `DataLakeFileSystemClient.GenerateSasUri(...)`
+  - `DataLakeFileSystemClient.GenerateUserDelegationSasUri(...)`
+  - `DataLakePathClient.GenerateSasUri(...)`
+  - `DataLakePathClient.GenerateUserDelegationSasUri(...)`
+  - `DataLakeServiceClient.GenerateAccountSasUri(...)`
+  - `DataLakeSasBuilder`
+- Fixed SAS builder/client file system and path name validation to use ordinal comparisons in `DataLakeFileSystemClient`, `DataLakeDirectoryClient`, and `DataLakePathClient`, so culture-equivalent but service-distinct Unicode names are rejected when generating SAS URIs.
 
 ## 12.29.0-beta.1 (2026-11-05)
 

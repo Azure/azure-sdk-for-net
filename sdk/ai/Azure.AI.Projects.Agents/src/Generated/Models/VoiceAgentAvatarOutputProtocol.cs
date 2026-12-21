@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The transport used to deliver the avatar video stream. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct VoiceAgentAvatarOutputProtocol : IEquatable<VoiceAgentAvatarOutputProtocol>
     {
         private readonly string _value;
@@ -48,7 +46,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentAvatarOutputProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentAvatarOutputProtocol?(string value) => value == null ? null : new VoiceAgentAvatarOutputProtocol(value);
+        public static implicit operator VoiceAgentAvatarOutputProtocol?(string value) => value == null ? (VoiceAgentAvatarOutputProtocol?)null : new VoiceAgentAvatarOutputProtocol(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

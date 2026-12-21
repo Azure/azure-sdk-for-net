@@ -540,7 +540,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new ProjectAgentSkillsGetSkillVersionsCollectionResult(
+                return new GetSkillVersionsCollectionResult(
                     this,
                     name,
                     limit,
@@ -596,7 +596,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new ProjectAgentSkillsGetSkillVersionsAsyncCollectionResult(
+                return new GetSkillVersionsAsyncCollectionResult(
                     this,
                     name,
                     limit,
@@ -640,7 +640,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new ProjectAgentSkillsGetSkillVersionsCollectionResultOfT(
+            return new GetSkillVersionsCollectionResultOfT(
                 this,
                 name,
                 limit,
@@ -678,7 +678,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new ProjectAgentSkillsGetSkillVersionsAsyncCollectionResultOfT(
+            return new GetSkillVersionsAsyncCollectionResultOfT(
                 this,
                 name,
                 limit,

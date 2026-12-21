@@ -4,12 +4,12 @@ Messages are sent by connected clients over the WebSocket connection. The servic
 
 ## Read message history
 
-Message history is read from a conversation. A room's `DefaultConversation` identifies its conversation:
+Message history is read from a conversation. A room's `DefaultConversationId` identifies its conversation:
 
 ```C# Snippet:WebPubSubChatReadDetailedMessageHistory
 WebPubSubChatRoom room = client.GetRoom("room1").Value;
 
-foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversation))
+foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversationId))
 {
     Console.WriteLine($"[{message.CreatedOn}] {message.CreatedBy}: {message.Content.Text}");
 }
@@ -17,11 +17,15 @@ foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversa
 
 ## Page through message history
 
-Messages are returned from latest to earliest. You can constrain a query with pagination parameters:
+Messages are returned from latest to earliest. Message IDs are pagination cursors:
+the pageable follows each response's `nextLink`, which contains the cursor for the
+next page. Save a page's `ContinuationToken` and pass it to
+`messages.AsPages(continuationToken)` to resume later. You can constrain a query
+with pagination parameters:
 
 ```C# Snippet:WebPubSubChatPageMessageHistory
 Pageable<WebPubSubChatMessage> messages = client.GetMessages(
-    room.DefaultConversation,
+    room.DefaultConversationId,
     new MessageQueryOptions { MaxPageSize = 50 });
 
 foreach (WebPubSubChatMessage message in messages)
@@ -33,41 +37,45 @@ foreach (WebPubSubChatMessage message in messages)
 ## Get conversation information
 
 ```C# Snippet:WebPubSubChatGetConversation
-WebPubSubChatConversation conversation = client.GetConversation(room.DefaultConversation).Value;
+WebPubSubChatConversation conversation = client.GetConversation(room.DefaultConversationId).Value;
 
-Console.WriteLine($"Conversation {conversation.Id} belongs to room {conversation.ParentRoom}");
+Console.WriteLine($"Conversation {conversation.Id} belongs to room {conversation.RoomId}");
 ```
 
 ## Update a message
 
-Update the content of an existing message:
+Use `UpdateMessageOptions` to update only the supplied properties of an existing
+message. Leaving `CreatedBy` unset preserves the original creator:
 
 ```C# Snippet:WebPubSubChatUpdateMessage
-var updatedMessage = new WebPubSubChatMessage
+var updatedMessage = new UpdateMessageOptions
 {
-    CreatedBy = "user1",
-    Content = new WebPubSubChatMessageContent { Text = "Updated message text" },
+    Content = WebPubSubChatMessageContent.FromText("Updated message text")
 };
 
 client.UpdateMessage(
-    room.DefaultConversation,
+    room.DefaultConversationId,
     "<message-id>",
     updatedMessage);
 ```
 
+Leaving a property unset preserves its value, whereas explicitly assigning null
+clears it (`CreatedBy` becomes an empty string, and `Content` becomes empty text).
+Pass `MatchConditions` with the message's ETag to protect against concurrent changes.
+
 ## Delete a message
 
 ```C# Snippet:WebPubSubChatDeleteMessage
-client.DeleteMessage(room.DefaultConversation, "<message-id>");
+client.DeleteMessage(room.DefaultConversationId, "<message-id>");
 ```
 
 ## Async APIs
 
 ```C# Snippet:WebPubSubChatManageMessagesAsync
-await foreach (WebPubSubChatMessage message in client.GetMessagesAsync(room.DefaultConversation))
+await foreach (WebPubSubChatMessage message in client.GetMessagesAsync(room.DefaultConversationId))
 {
     Console.WriteLine($"{message.CreatedBy}: {message.Content.Text}");
 }
 
-await client.DeleteMessageAsync(room.DefaultConversation, "<message-id>");
+await client.DeleteMessageAsync(room.DefaultConversationId, "<message-id>");
 ```

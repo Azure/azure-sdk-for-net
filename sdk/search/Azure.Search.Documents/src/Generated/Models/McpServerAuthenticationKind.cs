@@ -12,7 +12,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> The kind of authentication for an MCP server. </summary>
-    internal readonly partial struct McpServerAuthenticationKind : IEquatable<McpServerAuthenticationKind>
+    public readonly partial struct McpServerAuthenticationKind : IEquatable<McpServerAuthenticationKind>
     {
         private readonly string _value;
         /// <summary> Authenticate using an Azure AI Foundry connection. </summary>
@@ -52,7 +52,7 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="McpServerAuthenticationKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator McpServerAuthenticationKind?(string value) => value == null ? null : new McpServerAuthenticationKind(value);
+        public static implicit operator McpServerAuthenticationKind?(string value) => value == null ? (McpServerAuthenticationKind?)null : new McpServerAuthenticationKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

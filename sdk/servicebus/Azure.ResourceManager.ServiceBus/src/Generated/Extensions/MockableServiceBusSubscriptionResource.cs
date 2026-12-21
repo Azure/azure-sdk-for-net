@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.ServiceBus.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceBusNamespaceData, ServiceBusNamespaceResource>(new ServiceBusNamespaceDataAsync0CollectionResultOfT(NamespacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableServiceBusSubscriptionResource.GetServiceBusNamespaces"), data => new ServiceBusNamespaceResource(Client, data));
+            return new AsyncPageableWrapper<ServiceBusNamespaceData, ServiceBusNamespaceResource>(new Namespaces.GetAllAsyncCollectionResultOfT(NamespacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableServiceBusSubscriptionResource.GetServiceBusNamespaces"), data => new ServiceBusNamespaceResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.ServiceBus.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceBusNamespaceData, ServiceBusNamespaceResource>(new ServiceBusNamespaceData0CollectionResultOfT(NamespacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableServiceBusSubscriptionResource.GetServiceBusNamespaces"), data => new ServiceBusNamespaceResource(Client, data));
+            return new PageableWrapper<ServiceBusNamespaceData, ServiceBusNamespaceResource>(new Namespaces.GetAllCollectionResultOfT(NamespacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableServiceBusSubscriptionResource.GetServiceBusNamespaces"), data => new ServiceBusNamespaceResource(Client, data));
         }
 
         /// <summary>

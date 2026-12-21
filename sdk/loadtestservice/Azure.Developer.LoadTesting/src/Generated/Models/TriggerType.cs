@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Type of a trigger. </summary>
-    internal readonly partial struct TriggerType : IEquatable<TriggerType>
+    public readonly partial struct TriggerType : IEquatable<TriggerType>
     {
         private readonly string _value;
         /// <summary> Trigger is a Scheduled Trigger on a Test. </summary>
@@ -46,7 +46,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Converts a string to a <see cref="TriggerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TriggerType?(string value) => value == null ? null : new TriggerType(value);
+        public static implicit operator TriggerType?(string value) => value == null ? (TriggerType?)null : new TriggerType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

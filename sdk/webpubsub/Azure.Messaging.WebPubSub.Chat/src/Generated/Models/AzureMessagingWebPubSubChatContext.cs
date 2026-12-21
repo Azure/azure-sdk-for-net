@@ -19,6 +19,7 @@ namespace Azure.Messaging.WebPubSub.Chat
     [ModelReaderWriterBuildable(typeof(WebPubSubChatRole))]
     [ModelReaderWriterBuildable(typeof(WebPubSubChatRoom))]
     [ModelReaderWriterBuildable(typeof(WebPubSubChatRoomMember))]
+    [ModelReaderWriterBuildable(typeof(WebPubSubChatTopic))]
     [ModelReaderWriterBuildable(typeof(WebPubSubChatUser))]
     [ModelReaderWriterBuildable(typeof(WebPubSubHumanChatUser))]
     public partial class AzureMessagingWebPubSubChatContext : ModelReaderWriterContext

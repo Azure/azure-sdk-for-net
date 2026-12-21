@@ -152,7 +152,7 @@ public class AgentsTests : AgentsTestBase
             await toolboxClient.DeleteAsync("mcp2");
         }
         catch { }
-        MCPToolboxTool tool = new(serverLabel: "api-specs")
+        McpToolboxTool tool = new(serverLabel: "api-specs")
         {
             Name = "mcp-tool",
             Description = "Test mcp tool",
@@ -220,7 +220,7 @@ public class AgentsTests : AgentsTestBase
             await toolboxClient.DeleteAsync("mcp");
         }
         catch { }
-        MCPToolboxTool tool = new(serverLabel: "api-specs")
+        McpToolboxTool tool = new(serverLabel: "api-specs")
         {
             Name = "mcp-tool",
             Description = "Test mcp tool",
@@ -401,7 +401,7 @@ public class AgentsTests : AgentsTestBase
         AgentToolboxes toolboxClient = agentsClient.GetAgentToolboxes();
         List<ToolboxRecord> records = await toolboxClient.GetAllAsync().ToListAsync();
         int created = 0;
-        MCPToolboxTool tool = new(serverLabel: "api-specs")
+        McpToolboxTool tool = new(serverLabel: "api-specs")
         {
             Name = "mcp-tool",
             Description = "Test MCP tool",
@@ -452,7 +452,7 @@ public class AgentsTests : AgentsTestBase
         AgentToolboxes toolboxClient = agentsClient.GetAgentToolboxes();
         List<ToolboxVersion> records = await toolboxClient.GetVersionsAsync(name: TOOLBOX, order: AgentListOrder.Ascending).ToListAsync();
         int created = 0;
-        MCPToolboxTool tool = new(serverLabel: "api-specs")
+        McpToolboxTool tool = new(serverLabel: "api-specs")
         {
             Name = "mcp-tool",
             Description = "Test MCP tool",
@@ -571,10 +571,10 @@ public class AgentsTests : AgentsTestBase
         // Create
         ProjectAgentSession session1 = await agentsClient.CreateSessionAsync(
             agentName: agentVersion.Name,
-            versionIndicator: new VersionRefIndicator(agentVersion.Version)
+            versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
         );
-        Assert.That(session1.VersionIndicator, Is.InstanceOf(typeof(VersionRefIndicator)));
-        Assert.That(((VersionRefIndicator)session1.VersionIndicator).AgentVersion, Is.EqualTo(agentVersion.Version));
+        Assert.That(session1.VersionIndicator, Is.InstanceOf(typeof(VersionReferenceIndicator)));
+        Assert.That(((VersionReferenceIndicator)session1.VersionIndicator).AgentVersion, Is.EqualTo(agentVersion.Version));
         while (session1.Status != AgentSessionStatus.Failed && session1.Status != AgentSessionStatus.Active)
         {
             await Delay();
@@ -584,10 +584,10 @@ public class AgentsTests : AgentsTestBase
         Assert.That(session1.AgentSessionId, Is.EqualTo(session1.AgentSessionId));
         ProjectAgentSession session2 = await agentsClient.CreateSessionAsync(
             agentName: agentVersion.Name,
-            versionIndicator: new VersionRefIndicator(agentVersion.Version)
+            versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
         );
-        Assert.That(session2.VersionIndicator, Is.InstanceOf<VersionRefIndicator>());
-        Assert.That(((VersionRefIndicator)session2.VersionIndicator).AgentVersion, Is.EqualTo(agentVersion.Version));
+        Assert.That(session2.VersionIndicator, Is.InstanceOf<VersionReferenceIndicator>());
+        Assert.That(((VersionReferenceIndicator)session2.VersionIndicator).AgentVersion, Is.EqualTo(agentVersion.Version));
         while (session2.Status != AgentSessionStatus.Failed && session2.Status != AgentSessionStatus.Active)
         {
             await Delay();
@@ -598,8 +598,8 @@ public class AgentsTests : AgentsTestBase
         // Get
         ProjectAgentSession session = await agentsClient.GetSessionAsync(agentName: agentVersion.Name, sessionId: session1.AgentSessionId);
         Assert.That(session.AgentSessionId, Is.EqualTo(session1.AgentSessionId));
-        Assert.That(session.VersionIndicator, Is.InstanceOf<VersionRefIndicator>());
-        Assert.That(((VersionRefIndicator)session.VersionIndicator).AgentVersion, Is.EqualTo(agentVersion.Version));
+        Assert.That(session.VersionIndicator, Is.InstanceOf<VersionReferenceIndicator>());
+        Assert.That(((VersionReferenceIndicator)session.VersionIndicator).AgentVersion, Is.EqualTo(agentVersion.Version));
         // Stop
         await agentsClient.StopSessionAsync(agentName: agentVersion.Name, sessionId: session.AgentSessionId);
         session = await agentsClient.GetSessionAsync(agentName: agentVersion.Name, sessionId: session1.AgentSessionId);
@@ -652,7 +652,7 @@ public class AgentsTests : AgentsTestBase
                 await agentsClient.CreateSessionAsync(
                     agentName: agentVersion.Name,
                     agentSessionId: $"{sessionIdBase}_{PAGE_SIZE - i}",
-                    versionIndicator: new VersionRefIndicator(agentVersion.Version)
+                    versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
                 );
             }
             catch
@@ -706,7 +706,7 @@ public class AgentsTests : AgentsTestBase
             ProjectAgentSession session = await agentsClient.CreateSessionAsync(
                 agentName: agentVersion.Name,
                 agentSessionId: sessionName,
-                versionIndicator: new VersionRefIndicator(agentVersion.Version)
+                versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
             );
         }
         finally
@@ -723,7 +723,7 @@ public class AgentsTests : AgentsTestBase
         ProjectsAgentVersion agentVersion = await CreateHostedAgent(agentsClient, "01");
         ProjectAgentSession session = await agentsClient.CreateSessionAsync(
             agentName: agentVersion.Name,
-            versionIndicator: new VersionRefIndicator(agentVersion.Version)
+            versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
         );
         AgentSessionFiles filesClient = agentsClient.GetAgentSessionFiles(agentVersion.Name, session.AgentSessionId);
         string fileLocalPath = GetTestFile("weather_openapi.json");
@@ -752,21 +752,21 @@ public class AgentsTests : AgentsTestBase
         // Download
         string temporaryFile = Path.GetTempFileName();
         File.Delete(temporaryFile);
-        BinaryData dataBin = await filesClient.DownloadAsync(
+        BinaryData dataBin = (await filesClient.DownloadAsync(
             sessionStoragePath: $"storage/{file2}",
             localPath: temporaryFile
-        );
+        ));
         string data = File.ReadAllText(temporaryFile);
         Assert.That(data, Is.EqualTo("The test file\n"));
         data = dataBin.ToString();
         Assert.That(data, Is.EqualTo("The test file\n"));
         // Delete
-        await filesClient.DeleteAsync(localPath: $"storage/{file2}");
+        await filesClient.DeleteAsync(sessionStoragePath: $"storage/{file2}");
         response = filesClient.GetAllAsync(sessionStoragePath: "storage");
         lstEntries = await response.Select(x => x.Name).ToListAsync();
         Assert.That(lstEntries, Has.Count.EqualTo(1));
         Assert.That(lstEntries[0], Is.EqualTo(file1));
-        await filesClient.DeleteAsync(localPath: $"storage/{file1}");
+        await filesClient.DeleteAsync(sessionStoragePath: $"storage/{file1}");
         response = filesClient.GetAllAsync(sessionStoragePath: "storage");
         Assert.That(await response.ToListAsync(), Has.Count.EqualTo(0));
         await agentsClient.DeleteSessionAsync(
@@ -782,7 +782,7 @@ public class AgentsTests : AgentsTestBase
         ProjectsAgentVersion agentVersion = await CreateHostedAgent(agentsClient, "01");
         ProjectAgentSession session = await agentsClient.CreateSessionAsync(
             agentName: agentVersion.Name,
-            versionIndicator: new VersionRefIndicator(agentVersion.Version)
+            versionIndicator: new VersionReferenceIndicator(agentVersion.Version)
         );
         AgentSessionFiles filesClient = agentsClient.GetAgentSessionFiles(agentVersion.Name, session.AgentSessionId);
         string fileLocalPath = GetTestFile("test.txt");
@@ -999,7 +999,7 @@ public class AgentsTests : AgentsTestBase
     {
         AgentAdministrationClient agentsClient = GetTestClient();
         ProjectsAgentVersion agentVersion = await CreateHostedAgent(agentsClient, "01");
-        ProjectAgentSession session1 = await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionRefIndicator(agentVersion.Version));
+        ProjectAgentSession session1 = await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionReferenceIndicator(agentVersion.Version));
         while (session1.Status != AgentSessionStatus.Failed && session1.Status != AgentSessionStatus.Active)
         {
             await Delay();
@@ -1009,7 +1009,7 @@ public class AgentsTests : AgentsTestBase
         await agentsClient.DisableAgentAsync(agentVersion.Name);
         try
         {
-            await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionRefIndicator(agentVersion.Version));
+            await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionReferenceIndicator(agentVersion.Version));
             Assert.Fail("Stopped Agent was unexpectedly able to create session.");
         }
         catch (ClientResultException ex)
@@ -1017,7 +1017,7 @@ public class AgentsTests : AgentsTestBase
             Assert.That(ex.Status, Is.EqualTo(403));
         }
         await agentsClient.EnableAgentAsync(agentVersion.Name);
-        ProjectAgentSession session2 = await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionRefIndicator(agentVersion.Version));
+        ProjectAgentSession session2 = await agentsClient.CreateSessionAsync(agentVersion.Name, new VersionReferenceIndicator(agentVersion.Version));
         while (session1.Status != AgentSessionStatus.Failed && session1.Status != AgentSessionStatus.Active)
         {
             await Delay();
@@ -1031,7 +1031,7 @@ public class AgentsTests : AgentsTestBase
     {
         AgentAdministrationClient agentsClient = GetTestClient();
         AgentOptimizationJobs jobsClient = agentsClient.GetAgentOptimizationJobs();
-        AgentOptimizationJobCandidates candidatesClient = agentsClient.GetAgentOptimizationJobCandidatesClient();
+        AgentOptimizationJobCandidates candidatesClient = agentsClient.GetAgentOptimizationJobCandidates();
         ProjectsAgentVersion newAgentVersion = await GetAgentVersion(agentsClient);
         Assert.That(newAgentVersion?.Id, Is.Not.Null.And.Not.Empty);
         string opId = IsAsync ? "bdb68305-c2a7-11f1-8f16-f4289d3215d4" : "c58cf2b5-c2a7-11f1-96e3-f4289d3215d4";
@@ -1045,7 +1045,7 @@ public class AgentsTests : AgentsTestBase
         Assert.That(submittedJob1.Id, Is.EqualTo(prevID));
         // Get
         submittedJob1 = await jobsClient.GetAsync(submittedJob1.Id, cancellationToken: default);
-        while (submittedJob1.Status != AgentsJobStatus.Failed && submittedJob1.Status != AgentsJobStatus.Succeeded)
+        while (submittedJob1.Status != AgentsJobStatus.Failed && submittedJob1.Status != AgentsJobStatus.Succeeded && submittedJob1.Status != AgentsJobStatus.Cancelled)
         {
             await Delay();
             submittedJob1 = await jobsClient.GetAsync(submittedJob1.Id, cancellationToken: default);
@@ -1065,12 +1065,12 @@ public class AgentsTests : AgentsTestBase
         }
         Assert.That(cancelledJob.Status, Is.EqualTo(AgentsJobStatus.Cancelled));
         // List
-        HashSet<string> jobIds = [.. await jobsClient.GetAllAsync().Select(x => x.Id).ToListAsync()];
+        HashSet<string> jobIds = [.. await jobsClient.GetAllAsync(status: (AgentsJobStatus?)null).Select(x => x.Id).ToListAsync()];
         Assert.That(jobIds, Does.Contain(submittedJob1.Id));
         Assert.That(jobIds, Does.Contain(submittedJob2.Id));
         // Delete
         await jobsClient.DeleteAsync(jobId: submittedJob1.Id, cancellationToken: default);
-        jobIds = [.. await jobsClient.GetAllAsync().Select(x => x.Id).ToListAsync()];
+        jobIds = [.. await jobsClient.GetAllAsync(status: (AgentsJobStatus?)null).Select(x => x.Id).ToListAsync()];
         Assert.That(jobIds, Does.Not.Contain(submittedJob1.Id));
         Assert.That(jobIds, Does.Contain(submittedJob2.Id));
     }
@@ -1087,25 +1087,25 @@ public class AgentsTests : AgentsTestBase
             AgentOptimizationJob submittedJob = AgentOptimizationJob.FromClientResult(await jobOperation.UpdateStatusAsync());
             await jobsClient.CancelAsync(jobId: submittedJob.Id, cancellationToken: default);
         }
-        List<AgentOptimizationJob> records = await jobsClient.GetAllAsync(limit: PAGE_SIZE, order: AgentListOrder.Ascending, agentName: AGENT_NAME).ToListAsync();
+        List<AgentOptimizationJob> records = await jobsClient.GetAllAsync(limit: PAGE_SIZE, order: AgentListOrder.Ascending, agentName: AGENT_NAME, status: (AgentsJobStatus?)null).ToListAsync();
         Assert.That(records.Count, Is.EqualTo(PAGE_SIZE + 1));
         // Go forward.
-        List<AgentOptimizationJob> forward = await jobsClient.GetAllAsync(order: AgentListOrder.Ascending, after: records[0].Id, limit: PAGE_SIZE, agentName: AGENT_NAME).ToListAsync();
+        List<AgentOptimizationJob> forward = await jobsClient.GetAllAsync(order: AgentListOrder.Ascending, after: records[0].Id, limit: PAGE_SIZE, agentName: AGENT_NAME, status: (AgentsJobStatus?)null).ToListAsync();
         Assert.That(forward.Count, Is.EqualTo(records.Count - 1));
         Assert.That(forward[0].Id, Is.EqualTo(records[1].Id));
         Assert.That(forward[forward.Count - 1].Id, Is.EqualTo(records[records.Count - 1].Id));
         //// Two limits:
-        forward = await jobsClient.GetAllAsync(order: AgentListOrder.Ascending, after: records[0].Id, before: records[3].Id, limit: PAGE_SIZE, agentName: AGENT_NAME).ToListAsync();
+        forward = await jobsClient.GetAllAsync(order: AgentListOrder.Ascending, after: records[0].Id, before: records[3].Id, limit: PAGE_SIZE, agentName: AGENT_NAME, status: (AgentsJobStatus?)null).ToListAsync();
         Assert.That(forward.Count, Is.EqualTo(2));
         Assert.That(forward[0].Id, Is.EqualTo(records[1].Id));
         Assert.That(forward[1].Id, Is.EqualTo(records[2].Id));
         //// Go backwards.
-        List<AgentOptimizationJob> backwards = await jobsClient.GetAllAsync(order: AgentListOrder.Descending, before: records[0].Id, limit: PAGE_SIZE, agentName: AGENT_NAME).ToListAsync();
+        List<AgentOptimizationJob> backwards = await jobsClient.GetAllAsync(order: AgentListOrder.Descending, before: records[0].Id, limit: PAGE_SIZE, agentName: AGENT_NAME, status: (AgentsJobStatus?)null).ToListAsync();
         Assert.That(backwards.Count, Is.EqualTo(records.Count - 1));
         Assert.That(backwards[0].Id, Is.EqualTo(records[records.Count - 1].Id));
         Assert.That(backwards[backwards.Count - 1].Id, Is.EqualTo(records[1].Id));
         //// Two limits.
-        backwards = await jobsClient.GetAllAsync(order: AgentListOrder.Descending, after: records[records.Count - 1].Id, before: records[records.Count - 4].Id, limit: PAGE_SIZE, agentName: AGENT_NAME).ToListAsync();
+        backwards = await jobsClient.GetAllAsync(order: AgentListOrder.Descending, after: records[records.Count - 1].Id, before: records[records.Count - 4].Id, limit: PAGE_SIZE, agentName: AGENT_NAME, status: (AgentsJobStatus?)null).ToListAsync();
         Assert.That(backwards.Count, Is.EqualTo(2));
         Assert.That(backwards[0].Id, Is.EqualTo(records[records.Count - 2].Id));
         Assert.That(backwards[1].Id, Is.EqualTo(records[records.Count - 3].Id));

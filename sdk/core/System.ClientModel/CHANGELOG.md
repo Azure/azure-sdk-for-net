@@ -1,6 +1,6 @@
 # Release History
 
-## 1.18.0-beta.1 (Unreleased)
+## 1.19.0-beta.1 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,28 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.18.0 (2026-12-16)
+
+### Features Added
+
+- The configuration and dependency injection APIs are now generally available and no longer require suppressing the `SCME0002` experimental diagnostic. This includes `ClientSettings`, `CredentialSettings`, `IClientBuilder`, `ConfigurationExtensions.GetClientSettings<T>(IConfiguration, string)`, `ConfigurationExtensions.AddClient`, `ConfigurationExtensions.AddKeyedClient`, `AuthenticationPolicy.Create`, and the `ClientPipelineOptions(IConfigurationSection)` constructor. `CredentialResolver`, `AddCredentialResolver<T>`, `GetCredentialSettings`, the `GetClientSettings<T>` overloads that accept a resolver chain, and `IClientBuilder.ConfigureCredential` remain experimental (`SCME0002`), as do `ClientSettings.PostConfigure`, `ClientSettings.CredentialProvider`, `CredentialSettings.TokenProvider`, and `CredentialSettings.AdditionalProperties`.
+- Added model proxy support to `ModelReaderWriter`: derive from `PersistableModelProxy<T>` and implement its JSON `Write` and `Create` methods to read and write `T` and the types derived from it in place of the models' own serialization, and add proxies with `ModelReaderWriterOptions.AddProxy` before using the options. A proxy handles every such model by default; override its `CanHandle` methods to select models and payloads. `ResolveProxy` and `ProxiedModel` let serializers apply proxies to nested models. `ClientPipelineOptions.AddProxy` adds proxies for clients constructed with the options until the options are frozen, and clients apply them with `ClientPipelineOptions.TryCreateModelReaderWriterOptions`. These APIs are marked experimental (`SCME0007`) and are subject to change or removal in future updates.
+
+### Breaking Changes
+
+- Removed the experimental `IClientBuilder.PostConfigure` method (`SCME0002`). Use the `configureSettings` callback on `AddClient` or `AddKeyedClient` to modify settings, or `IClientBuilder.ConfigureCredential` to override credential configuration.
+- Moving `SCME0002` annotations from configuration types to individual members can require extending narrowly scoped suppressions. For example, calls to inherited `ClientSettings.CredentialProvider` and `ClientSettings.PostConfigure` now produce the diagnostic even when the derived type's declaration suppresses it. These members remain experimental; their signatures and runtime behavior are unchanged.
+
+### Bugs Fixed
+
+- Fixed `PipelineRequestHeaders.Add` and `PipelineRequestHeaders.Set` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
+
+## 1.17.1 (2026-12-14)
+
+### Other Changes
+
+- Upgraded `System.Text.Json` package dependency to 10.0.16 for security fix ([#65582](https://github.com/Azure/azure-sdk-for-net/pull/65582)).
 
 ## 1.17.0 (2026-11-04)
 

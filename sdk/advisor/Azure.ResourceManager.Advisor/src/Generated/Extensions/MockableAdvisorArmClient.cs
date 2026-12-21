@@ -35,7 +35,6 @@ namespace Azure.ResourceManager.Advisor.Mocking
         /// <returns> Returns a <see cref="AdvisorMetadataEntityResource"/> object. </returns>
         public virtual AdvisorMetadataEntityResource GetAdvisorMetadataEntityResource(ResourceIdentifier id)
         {
-            AdvisorMetadataEntityResource.ValidateResourceId(id);
             return new AdvisorMetadataEntityResource(Client, id);
         }
 
@@ -44,7 +43,6 @@ namespace Azure.ResourceManager.Advisor.Mocking
         /// <returns> Returns a <see cref="AdvisorRecommendationResource"/> object. </returns>
         public virtual AdvisorRecommendationResource GetAdvisorRecommendationResource(ResourceIdentifier id)
         {
-            AdvisorRecommendationResource.ValidateResourceId(id);
             return new AdvisorRecommendationResource(Client, id);
         }
 
@@ -84,12 +82,55 @@ namespace Azure.ResourceManager.Advisor.Mocking
             return await GetAdvisorRecommendations(scope).GetAsync(recommendationId, cancellationToken).ConfigureAwait(false);
         }
 
+        /// <summary> Gets an object representing a <see cref="AdvisorServiceGroupRecommendationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="AdvisorServiceGroupRecommendationResource"/> object. </returns>
+        public virtual AdvisorServiceGroupRecommendationResource GetAdvisorServiceGroupRecommendationResource(ResourceIdentifier id)
+        {
+            return new AdvisorServiceGroupRecommendationResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="AdvisorServiceGroupRecommendationCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="AdvisorServiceGroupRecommendationResource"/> objects. </returns>
+        public virtual AdvisorServiceGroupRecommendationCollection GetAdvisorServiceGroupRecommendations(ResourceIdentifier scope)
+        {
+            return new AdvisorServiceGroupRecommendationCollection(Client, scope);
+        }
+
+        /// <summary> Obtains details of a recommendation for a service group. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="recommendationId"> The recommendation ID. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<AdvisorServiceGroupRecommendationResource> GetAdvisorServiceGroupRecommendation(ResourceIdentifier scope, string recommendationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
+
+            return GetAdvisorServiceGroupRecommendations(scope).Get(recommendationId, cancellationToken);
+        }
+
+        /// <summary> Obtains details of a recommendation for a service group. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="recommendationId"> The recommendation ID. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<AdvisorServiceGroupRecommendationResource>> GetAdvisorServiceGroupRecommendationAsync(ResourceIdentifier scope, string recommendationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
+
+            return await GetAdvisorServiceGroupRecommendations(scope).GetAsync(recommendationId, cancellationToken).ConfigureAwait(false);
+        }
+
         /// <summary> Gets an object representing a <see cref="AdvisorSuppressionContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="AdvisorSuppressionContractResource"/> object. </returns>
         public virtual AdvisorSuppressionContractResource GetAdvisorSuppressionContractResource(ResourceIdentifier id)
         {
-            AdvisorSuppressionContractResource.ValidateResourceId(id);
             return new AdvisorSuppressionContractResource(Client, id);
         }
 
@@ -134,7 +175,6 @@ namespace Azure.ResourceManager.Advisor.Mocking
         /// <returns> Returns a <see cref="AdvisorScoreEntityResource"/> object. </returns>
         public virtual AdvisorScoreEntityResource GetAdvisorScoreEntityResource(ResourceIdentifier id)
         {
-            AdvisorScoreEntityResource.ValidateResourceId(id);
             return new AdvisorScoreEntityResource(Client, id);
         }
 
@@ -143,7 +183,6 @@ namespace Azure.ResourceManager.Advisor.Mocking
         /// <returns> Returns a <see cref="AdvisorAssessmentResource"/> object. </returns>
         public virtual AdvisorAssessmentResource GetAdvisorAssessmentResource(ResourceIdentifier id)
         {
-            AdvisorAssessmentResource.ValidateResourceId(id);
             return new AdvisorAssessmentResource(Client, id);
         }
 
@@ -152,98 +191,7 @@ namespace Azure.ResourceManager.Advisor.Mocking
         /// <returns> Returns a <see cref="AdvisorResiliencyReviewResource"/> object. </returns>
         public virtual AdvisorResiliencyReviewResource GetAdvisorResiliencyReviewResource(ResourceIdentifier id)
         {
-            AdvisorResiliencyReviewResource.ValidateResourceId(id);
             return new AdvisorResiliencyReviewResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="AdvisorTriageRecommendationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AdvisorTriageRecommendationResource"/> object. </returns>
-        public virtual AdvisorTriageRecommendationResource GetAdvisorTriageRecommendationResource(ResourceIdentifier id)
-        {
-            AdvisorTriageRecommendationResource.ValidateResourceId(id);
-            return new AdvisorTriageRecommendationResource(Client, id);
-        }
-
-        /// <summary> Gets a collection of <see cref="AdvisorTriageRecommendationCollection"/> objects within the specified scope. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="AdvisorTriageRecommendationResource"/> objects. </returns>
-        public virtual AdvisorTriageRecommendationCollection GetAdvisorTriageRecommendations(ResourceIdentifier scope)
-        {
-            return new AdvisorTriageRecommendationCollection(Client, scope);
-        }
-
-        /// <summary> Get an existing recommendation by id for an existing Azure Advisor Resiliency Review Id. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="recommendationId"> Existing triage recommendation id. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<AdvisorTriageRecommendationResource> GetAdvisorTriageRecommendation(ResourceIdentifier scope, string recommendationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
-
-            return GetAdvisorTriageRecommendations(scope).Get(recommendationId, cancellationToken);
-        }
-
-        /// <summary> Get an existing recommendation by id for an existing Azure Advisor Resiliency Review Id. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="recommendationId"> Existing triage recommendation id. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recommendationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recommendationId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<AdvisorTriageRecommendationResource>> GetAdvisorTriageRecommendationAsync(ResourceIdentifier scope, string recommendationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(recommendationId, nameof(recommendationId));
-
-            return await GetAdvisorTriageRecommendations(scope).GetAsync(recommendationId, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary> Gets an object representing a <see cref="AdvisorTriageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AdvisorTriageResource"/> object. </returns>
-        public virtual AdvisorTriageResource GetAdvisorTriageResource(ResourceIdentifier id)
-        {
-            AdvisorTriageResource.ValidateResourceId(id);
-            return new AdvisorTriageResource(Client, id);
-        }
-
-        /// <summary> Gets a collection of <see cref="AdvisorTriageCollection"/> objects within the specified scope. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="AdvisorTriageResource"/> objects. </returns>
-        public virtual AdvisorTriageCollection GetAdvisorTriages(ResourceIdentifier scope)
-        {
-            return new AdvisorTriageCollection(Client, scope);
-        }
-
-        /// <summary> Get a triage resource for a given review and recommendation. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="recommendationResourceId"> Existing recommendation triage resource associated with a triage recommendation. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recommendationResourceId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recommendationResourceId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<AdvisorTriageResource> GetAdvisorTriage(ResourceIdentifier scope, string recommendationResourceId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(recommendationResourceId, nameof(recommendationResourceId));
-
-            return GetAdvisorTriages(scope).Get(recommendationResourceId, cancellationToken);
-        }
-
-        /// <summary> Get a triage resource for a given review and recommendation. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="recommendationResourceId"> Existing recommendation triage resource associated with a triage recommendation. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recommendationResourceId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recommendationResourceId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<AdvisorTriageResource>> GetAdvisorTriageAsync(ResourceIdentifier scope, string recommendationResourceId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(recommendationResourceId, nameof(recommendationResourceId));
-
-            return await GetAdvisorTriages(scope).GetAsync(recommendationResourceId, cancellationToken).ConfigureAwait(false);
         }
     }
 }

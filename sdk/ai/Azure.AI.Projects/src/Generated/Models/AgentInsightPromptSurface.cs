@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> The Prompt surface changed by a proposed fix. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct AgentInsightPromptSurface : IEquatable<AgentInsightPromptSurface>
     {
         private readonly string _value;
@@ -50,7 +48,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="AgentInsightPromptSurface"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentInsightPromptSurface?(string value) => value == null ? null : new AgentInsightPromptSurface(value);
+        public static implicit operator AgentInsightPromptSurface?(string value) => value == null ? (AgentInsightPromptSurface?)null : new AgentInsightPromptSurface(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

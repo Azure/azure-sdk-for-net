@@ -60,6 +60,37 @@ Or in your project file:
 </PropertyGroup>
 ```
 
+## SCME0007 - Model Proxy Experimental APIs
+
+### Description
+
+Model proxies are an experimental feature for reading and writing a model in place of the model's own serialization. Add a proxy derived from `System.ClientModel.Primitives.PersistableModelProxy<T>` to a client's options with `ClientOptions.AddProxy`. Clients apply them by calling `ClientOptions.TryCreateModelReaderWriterOptions` when they're constructed; clients that don't call it ignore the proxies. Add proxies before constructing a client: unlike `ClientPipelineOptions`, `ClientOptions` can't be frozen, so `AddProxy` doesn't throw afterward, but clients that were already constructed don't use the new proxy. Proxies added to `ClientOptions.Default` are copied into options created afterward, ahead of their own proxies, except options created from an `IConfigurationSection`. These APIs mirror the same methods on `System.ClientModel.Primitives.ClientPipelineOptions` and are subject to change or removal in future updates.
+
+### Affected APIs
+
+- `Azure.Core.ClientOptions.AddProxy<T>` method
+- `Azure.Core.ClientOptions.TryCreateModelReaderWriterOptions` method
+
+### Example Usage
+
+See the "Using a Proxy" section of [ModelReaderWriter.md](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/samples/ModelReaderWriter.md).
+
+### Suppression
+
+If you want to use these experimental APIs and accept the risk that they may change, you can suppress the warning:
+
+```csharp
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+```
+
+Or in your project file:
+
+```xml
+<PropertyGroup>
+  <NoWarn>$(NoWarn);SCME0007</NoWarn>
+</PropertyGroup>
+```
+
 ## AZID0001 - Identity: AdditionalQueryParameters Experimental API
 
 ### Description

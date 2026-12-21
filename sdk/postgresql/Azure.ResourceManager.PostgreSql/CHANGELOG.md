@@ -1,6 +1,6 @@
 # Release History
 
-## 1.5.0-beta.3 (Unreleased)
+## 1.6.0-beta.1 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,28 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.5.0 (2026-12-15)
+
+### Features Added
+
+- Upgraded API version to `2026-10-01`.
+- Added FIPS mode, immutable backups, and storage auto-grow maximum size (`AutoGrowMaxSizeInMB`) and increment settings.
+
+### Bugs Fixed
+
+- Preserved PostgreSQL version types and JSON string serialization when upgrading the service API.
+- Fixed recursive calls in `PostgreSqlFlexibleServerTuningOptionData` and `PostgreSqlFlexibleServerDatabaseData` model factory methods.
+- Fixed an `ArgumentNullException` when converting null strings to nullable FIPS and immutable backup modes.
+
+### Other Changes
+
+Changes from `1.5.0-beta.2` preview APIs (no breaking changes from GA `1.4.2`):
+- Prefixed `MaintenanceEvent` and `MajorVersionUpgradePrecheck` resources, collections, data types, and supporting models with `PostgreSqlFlexibleServer`.
+- Renamed `DBMigrateNetworkStatus` to `PostgreSqlFlexibleServerNetworkMigrationStatus` and `DBNetworkMigrationState` to `PostgreSqlFlexibleServerNetworkMigrationState`.
+- Renamed `CreateOn` to `CreatedOn` on `PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties` and `PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult`.
+- Renamed `ErrorInfo` to `Errors` on `PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult` and renamed its element type to `PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError`.
+- Changed `PostgreSqlFlexibleServerMaintenanceEventProperties.EstimatedDowntime` from `string` to `TimeSpan?`.
 
 ## 1.5.0-beta.2 (2026-06-28)
 
@@ -215,7 +237,7 @@ Polishing since last public beta release:
 - Prepended `PostgreSql` prefix to all single / simple model names.
 - Corrected the format of all `Guid` type properties / parameters.
 - Corrected the format of all `ResourceIdentifier` type properties / parameters.
-- Corrected the format of all `ResouceType` type properties / parameters.
+- Corrected the format of all `ResourceType` type properties / parameters.
 - Corrected the format of all `ETag` type properties / parameters.
 - Corrected the format of all `AzureLocation` type properties / parameters.
 - Corrected the format of all binary type properties / parameters.

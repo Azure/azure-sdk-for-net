@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Monitor.Workspaces;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         /// <returns> Returns a <see cref="MonitorWorkspaceResource"/> object. </returns>
         public virtual MonitorWorkspaceResource GetMonitorWorkspaceResource(ResourceIdentifier id)
         {
-            MonitorWorkspaceResource.ValidateResourceId(id);
             return new MonitorWorkspaceResource(Client, id);
         }
 
@@ -40,7 +40,6 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         /// <returns> Returns a <see cref="MonitorIssueResource"/> object. </returns>
         public virtual MonitorIssueResource GetMonitorIssueResource(ResourceIdentifier id)
         {
-            MonitorIssueResource.ValidateResourceId(id);
             return new MonitorIssueResource(Client, id);
         }
 
@@ -49,7 +48,6 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         /// <returns> Returns a <see cref="MonitorMetricsContainerResource"/> object. </returns>
         public virtual MonitorMetricsContainerResource GetMonitorMetricsContainerResource(ResourceIdentifier id)
         {
-            MonitorMetricsContainerResource.ValidateResourceId(id);
             return new MonitorMetricsContainerResource(Client, id);
         }
 
@@ -58,7 +56,6 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         /// <returns> Returns a <see cref="MetricNamespaceResource"/> object. </returns>
         public virtual MetricNamespaceResource GetMetricNamespaceResource(ResourceIdentifier id)
         {
-            MetricNamespaceResource.ValidateResourceId(id);
             return new MetricNamespaceResource(Client, id);
         }
 
@@ -67,43 +64,66 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Mocking
         /// <returns> Returns a <see cref="MetricConfigurationResource"/> object. </returns>
         public virtual MetricConfigurationResource GetMetricConfigurationResource(ResourceIdentifier id)
         {
-            MetricConfigurationResource.ValidateResourceId(id);
             return new MetricConfigurationResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="TraceContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="TraceContainerResource"/> object. </returns>
         public virtual TraceContainerResource GetTraceContainerResource(ResourceIdentifier id)
         {
-            TraceContainerResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == TraceContainerResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new TraceContainerResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="TraceAssociationAtResourceGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="TraceAssociationAtResourceGroupResource"/> object. </returns>
         public virtual TraceAssociationAtResourceGroupResource GetTraceAssociationAtResourceGroupResource(ResourceIdentifier id)
         {
-            TraceAssociationAtResourceGroupResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == TraceAssociationAtResourceGroupResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new TraceAssociationAtResourceGroupResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="TraceAssociationAtSubscriptionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="TraceAssociationAtSubscriptionResource"/> object. </returns>
         public virtual TraceAssociationAtSubscriptionResource GetTraceAssociationAtSubscriptionResource(ResourceIdentifier id)
         {
-            TraceAssociationAtSubscriptionResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == TraceAssociationAtSubscriptionResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new TraceAssociationAtSubscriptionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="TraceAssociationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="TraceAssociationResource"/> object. </returns>
         public virtual TraceAssociationResource GetTraceAssociationResource(ResourceIdentifier id)
         {
-            TraceAssociationResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == TraceAssociationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new TraceAssociationResource(Client, id);
         }
 

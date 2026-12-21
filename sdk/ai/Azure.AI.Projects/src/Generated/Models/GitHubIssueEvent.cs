@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> Known GitHub issue events that can fire a routine. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct GitHubIssueEvent : IEquatable<GitHubIssueEvent>
     {
         private readonly string _value;
@@ -50,7 +48,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="GitHubIssueEvent"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator GitHubIssueEvent?(string value) => value == null ? null : new GitHubIssueEvent(value);
+        public static implicit operator GitHubIssueEvent?(string value) => value == null ? (GitHubIssueEvent?)null : new GitHubIssueEvent(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Data.AI
 {
     /// <summary> The implementation of an embedding result item. </summary>
-    internal readonly partial struct EmbeddingDataKind : IEquatable<EmbeddingDataKind>
+    public readonly partial struct EmbeddingDataKind : IEquatable<EmbeddingDataKind>
     {
         private readonly string _value;
         /// <summary> One dense vector from a multimodal model. </summary>
@@ -56,7 +56,7 @@ namespace Azure.Data.AI
 
         /// <summary> Converts a string to a <see cref="EmbeddingDataKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EmbeddingDataKind?(string value) => value == null ? null : new EmbeddingDataKind(value);
+        public static implicit operator EmbeddingDataKind?(string value) => value == null ? (EmbeddingDataKind?)null : new EmbeddingDataKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

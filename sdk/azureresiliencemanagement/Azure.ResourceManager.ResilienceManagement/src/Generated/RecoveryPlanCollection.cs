@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RecoveryPlanData, RecoveryPlanResource>(new RecoveryPlanDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RecoveryPlanData, RecoveryPlanResource>(new RecoveryPlans.GetAllAsyncCollectionResultOfT(
                 _recoveryPlansRestClient,
                 Id.Name,
                 skipToken,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RecoveryPlanData, RecoveryPlanResource>(new RecoveryPlanDataCollectionResultOfT(
+            return new PageableWrapper<RecoveryPlanData, RecoveryPlanResource>(new RecoveryPlans.GetAllCollectionResultOfT(
                 _recoveryPlansRestClient,
                 Id.Name,
                 skipToken,

@@ -4,12 +4,10 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> A per-agent Agent Insights monitor that owns configuration, runs, and discovered insights. </summary>
-    [Experimental("AAIP001")]
     public partial class AgentInsightMonitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -26,24 +24,26 @@ namespace Azure.AI.Projects
         /// <param name="enabled"> Whether scheduled insight generation is armed for the monitor. </param>
         /// <param name="runIntervalHours"> Interval between scheduled insight runs, in hours. </param>
         /// <param name="modelDeploymentName"> The model deployment to use for analyzing traces. Accepts either the deployment name alone or with the connection name as '{connectionName}/modelDeploymentName'. </param>
-        /// <param name="nextScheduledRunOn"> The next time a scheduled agent insight run will start. Omitted when scheduled generation is disabled. </param>
+        /// <param name="nextScheduledRunAt"> The next time a scheduled agent insight run will start. Omitted when scheduled generation is disabled. </param>
         /// <param name="estimatedCost"> Estimated cost accumulated by Agent Insights for this monitor. </param>
         /// <param name="suspension"> Why the system suspended scheduled generation. Null when the monitor is not suspended. </param>
-        /// <param name="overview"> The effective overview, or null before an overview is available. </param>
-        /// <param name="updatedOn"> The time when this monitor was last updated. </param>
+        /// <param name="agentSummary"> Generated summary. Omitted when unavailable. </param>
+        /// <param name="priorities"> Analysis priorities. Omitted when not configured. </param>
+        /// <param name="updatedAt"> The time when this monitor was last updated. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentInsightMonitor(string id, string agentName, bool enabled, double runIntervalHours, string modelDeploymentName, DateTimeOffset? nextScheduledRunOn, AgentInsightEstimatedCost estimatedCost, AgentInsightSuspension suspension, AgentInsightsOverview overview, DateTimeOffset updatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentInsightMonitor(string id, string agentName, bool enabled, double runIntervalHours, string modelDeploymentName, DateTimeOffset? nextScheduledRunAt, AgentInsightEstimatedCost estimatedCost, AgentInsightSuspension suspension, AgentInsightSummary agentSummary, AgentInsightPrioritiesDetails priorities, DateTimeOffset updatedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             AgentName = agentName;
             Enabled = enabled;
             RunIntervalHours = runIntervalHours;
             ModelDeploymentName = modelDeploymentName;
-            NextScheduledRunOn = nextScheduledRunOn;
+            NextScheduledRunAt = nextScheduledRunAt;
             EstimatedCost = estimatedCost;
             Suspension = suspension;
-            Overview = overview;
-            UpdatedOn = updatedOn;
+            AgentSummary = agentSummary;
+            Priorities = priorities;
+            UpdatedAt = updatedAt;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -63,7 +63,7 @@ namespace Azure.AI.Projects
         public string ModelDeploymentName { get; }
 
         /// <summary> The next time a scheduled agent insight run will start. Omitted when scheduled generation is disabled. </summary>
-        public DateTimeOffset? NextScheduledRunOn { get; }
+        public DateTimeOffset? NextScheduledRunAt { get; }
 
         /// <summary> Estimated cost accumulated by Agent Insights for this monitor. </summary>
         public AgentInsightEstimatedCost EstimatedCost { get; }
@@ -71,10 +71,13 @@ namespace Azure.AI.Projects
         /// <summary> Why the system suspended scheduled generation. Null when the monitor is not suspended. </summary>
         public AgentInsightSuspension Suspension { get; }
 
-        /// <summary> The effective overview, or null before an overview is available. </summary>
-        public AgentInsightsOverview Overview { get; }
+        /// <summary> Generated summary. Omitted when unavailable. </summary>
+        public AgentInsightSummary AgentSummary { get; }
+
+        /// <summary> Analysis priorities. Omitted when not configured. </summary>
+        public AgentInsightPrioritiesDetails Priorities { get; }
 
         /// <summary> The time when this monitor was last updated. </summary>
-        public DateTimeOffset UpdatedOn { get; }
+        public DateTimeOffset UpdatedAt { get; }
     }
 }

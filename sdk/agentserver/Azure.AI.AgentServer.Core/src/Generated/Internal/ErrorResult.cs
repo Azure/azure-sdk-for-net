@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.AI.AgentServer.Core.Storage
+namespace Azure.AI.AgentServer.Core
 {
     internal partial class ErrorResult<T> : Response<T>
     {

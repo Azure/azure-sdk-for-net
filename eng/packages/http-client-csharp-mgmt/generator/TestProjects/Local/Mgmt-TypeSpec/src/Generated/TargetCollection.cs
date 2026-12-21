@@ -276,7 +276,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TargetData, TargetResource>(new TargetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<TargetData, TargetResource>(new Targets.GetAllAsyncCollectionResultOfT(
                 _targetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -314,7 +314,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TargetData, TargetResource>(new TargetDataCollectionResultOfT(
+            return new PageableWrapper<TargetData, TargetResource>(new Targets.GetAllCollectionResultOfT(
                 _targetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

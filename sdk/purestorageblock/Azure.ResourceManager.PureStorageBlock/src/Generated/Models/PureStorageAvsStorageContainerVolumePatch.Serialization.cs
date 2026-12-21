@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            AvsStorageContainerVolumeUpdateProperties properties = default;
+            PureStorageAvsStorageContainerVolumeUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    properties = AvsStorageContainerVolumeUpdateProperties.DeserializeAvsStorageContainerVolumeUpdateProperties(prop.Value, options);
+                    properties = PureStorageAvsStorageContainerVolumeUpdateProperties.DeserializePureStorageAvsStorageContainerVolumeUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

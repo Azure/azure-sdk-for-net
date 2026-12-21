@@ -405,7 +405,7 @@ namespace Azure.AI.Translation.Document
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual AsyncPageable<TranslationStatusResult> GetTranslationsStatusAsync(int? maxCount = null, int? skip = null, int? maxpagesize = null, IEnumerable<Guid> ids = null, IEnumerable<string> statuses = null, DateTimeOffset? createdDateTimeUtcStart = null, DateTimeOffset? createdDateTimeUtcEnd = null, IEnumerable<string> orderBy = null, CancellationToken cancellationToken = default)
         {
-            return new DocumentTranslationClientGetTranslationsStatusAsyncCollectionResultOfT(
+            return new GetTranslationsStatusAsyncCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -431,7 +431,7 @@ namespace Azure.AI.Translation.Document
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Pageable<TranslationStatusResult> GetTranslationsStatus(int? maxCount = null, int? skip = null, int? maxpagesize = null, IEnumerable<Guid> ids = null, IEnumerable<string> statuses = null, DateTimeOffset? createdDateTimeUtcStart = null, DateTimeOffset? createdDateTimeUtcEnd = null, IEnumerable<string> orderBy = null, CancellationToken cancellationToken = default)
         {
-            return new DocumentTranslationClientGetTranslationsStatusCollectionResultOfT(
+            return new GetTranslationsStatusCollectionResultOfT(
                 this,
                 maxCount,
                 skip,
@@ -460,7 +460,7 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BinaryData> GetTranslationsStatusAsync(int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> ids, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context)
         {
-            return new DocumentTranslationClientGetTranslationsStatusAsyncCollectionResult(
+            return new GetTranslationsStatusAsyncCollectionResult(
                 this,
                 maxCount,
                 skip,
@@ -489,7 +489,7 @@ namespace Azure.AI.Translation.Document
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BinaryData> GetTranslationsStatus(int? maxCount, int? skip, int? maxpagesize, IEnumerable<Guid> ids, IEnumerable<string> statuses, DateTimeOffset? createdDateTimeUtcStart, DateTimeOffset? createdDateTimeUtcEnd, IEnumerable<string> orderBy, RequestContext context)
         {
-            return new DocumentTranslationClientGetTranslationsStatusCollectionResult(
+            return new GetTranslationsStatusCollectionResult(
                 this,
                 maxCount,
                 skip,

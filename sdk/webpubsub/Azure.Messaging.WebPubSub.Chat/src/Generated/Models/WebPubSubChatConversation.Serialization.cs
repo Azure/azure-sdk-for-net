@@ -92,11 +92,11 @@ namespace Azure.Messaging.WebPubSub.Chat
                 writer.WriteStringValue(Id);
             }
             writer.WritePropertyName("parentRoom"u8);
-            writer.WriteStringValue(ParentRoom);
+            writer.WriteStringValue(RoomId);
             if (options.Format != "W")
             {
                 writer.WritePropertyName("etag"u8);
-                writer.WriteStringValue(Etag.ToString());
+                writer.WriteStringValue(ETag.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -141,8 +141,8 @@ namespace Azure.Messaging.WebPubSub.Chat
                 return null;
             }
             string id = default;
-            string parentRoom = default;
-            ETag etag = default;
+            string roomId = default;
+            ETag eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -153,12 +153,12 @@ namespace Azure.Messaging.WebPubSub.Chat
                 }
                 if (prop.NameEquals("parentRoom"u8))
                 {
-                    parentRoom = prop.Value.GetString();
+                    roomId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("etag"u8))
                 {
-                    etag = new ETag(prop.Value.GetString());
+                    eTag = new ETag(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -166,7 +166,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WebPubSubChatConversation(id, parentRoom, etag, additionalBinaryDataProperties);
+            return new WebPubSubChatConversation(id, roomId, eTag, additionalBinaryDataProperties);
         }
     }
 }

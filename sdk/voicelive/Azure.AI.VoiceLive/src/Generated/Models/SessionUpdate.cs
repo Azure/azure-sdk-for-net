@@ -38,7 +38,7 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <summary> The type of event. </summary>
-        internal ServerEventType Type { get; set; }
+        public ServerEventType Type { get; internal set; }
 
         /// <summary> Gets the EventId. </summary>
         public virtual string EventId { get; }

@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> The discriminator values supported for manual routine dispatch payloads. </summary>
-    [Experimental("AAIP001")]
     internal readonly partial struct RoutineDispatchPayloadType : IEquatable<RoutineDispatchPayloadType>
     {
         private readonly string _value;
@@ -50,7 +48,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="RoutineDispatchPayloadType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RoutineDispatchPayloadType?(string value) => value == null ? null : new RoutineDispatchPayloadType(value);
+        public static implicit operator RoutineDispatchPayloadType?(string value) => value == null ? (RoutineDispatchPayloadType?)null : new RoutineDispatchPayloadType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

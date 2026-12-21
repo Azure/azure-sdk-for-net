@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Exposed `EmbeddingItem.Kind` (`EmbeddingDataKind`) and `EmbeddingUsage.Kind` (`EmbeddingUsageKind`).
+
 ### Breaking Changes
 
 ### Bugs Fixed

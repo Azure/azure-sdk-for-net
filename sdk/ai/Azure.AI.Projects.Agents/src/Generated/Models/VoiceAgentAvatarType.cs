@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The avatar type. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct VoiceAgentAvatarType : IEquatable<VoiceAgentAvatarType>
     {
         private readonly string _value;
@@ -48,7 +46,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentAvatarType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentAvatarType?(string value) => value == null ? null : new VoiceAgentAvatarType(value);
+        public static implicit operator VoiceAgentAvatarType?(string value) => value == null ? (VoiceAgentAvatarType?)null : new VoiceAgentAvatarType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

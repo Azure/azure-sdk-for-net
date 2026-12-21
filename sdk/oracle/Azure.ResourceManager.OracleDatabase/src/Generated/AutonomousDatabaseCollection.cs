@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutonomousDatabaseData, AutonomousDatabaseResource>(new AutonomousDatabaseDataAsync0CollectionResultOfT(_autonomousDatabasesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AutonomousDatabaseCollection.GetAll"), data => new AutonomousDatabaseResource(Client, data));
+            return new AsyncPageableWrapper<AutonomousDatabaseData, AutonomousDatabaseResource>(new AutonomousDatabases.GetByResourceGroupAsyncCollectionResultOfT(_autonomousDatabasesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AutonomousDatabaseCollection.GetAll"), data => new AutonomousDatabaseResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutonomousDatabaseData, AutonomousDatabaseResource>(new AutonomousDatabaseData0CollectionResultOfT(_autonomousDatabasesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AutonomousDatabaseCollection.GetAll"), data => new AutonomousDatabaseResource(Client, data));
+            return new PageableWrapper<AutonomousDatabaseData, AutonomousDatabaseResource>(new AutonomousDatabases.GetByResourceGroupCollectionResultOfT(_autonomousDatabasesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AutonomousDatabaseCollection.GetAll"), data => new AutonomousDatabaseResource(Client, data));
         }
 
         /// <summary>

@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> The discriminator values supported for routine actions. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct RoutineActionKind : IEquatable<RoutineActionKind>
     {
         private readonly string _value;
@@ -50,7 +48,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="RoutineActionKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RoutineActionKind?(string value) => value == null ? null : new RoutineActionKind(value);
+        public static implicit operator RoutineActionKind?(string value) => value == null ? (RoutineActionKind?)null : new RoutineActionKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

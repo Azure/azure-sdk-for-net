@@ -1,0 +1,41 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System.ClientModel.Primitives;
+using System.Text.Json;
+
+namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
+{
+    // Takes over reading a TestTool only when the payload's "type" discriminator matches, and writes DerivedTestTool
+    // instances through the proxied model.
+    internal sealed class DerivedTestToolProxy : PersistableModelProxy<TestTool>
+    {
+        private readonly string _discriminator;
+
+        public DerivedTestToolProxy(string discriminator)
+        {
+            _discriminator = discriminator;
+        }
+
+        public override bool CanHandle(TestTool model, ModelReaderWriterOptions options)
+            => model is DerivedTestTool;
+
+        public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            using JsonDocument document = JsonDocument.ParseValue(ref reader);
+            return HasDiscriminator(document.RootElement);
+        }
+
+        private bool HasDiscriminator(JsonElement element)
+            => element.TryGetProperty("type", out JsonElement type) && type.GetString() == _discriminator;
+
+        public override TestTool Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            using JsonDocument document = JsonDocument.ParseValue(ref reader);
+            return DerivedTestTool.Deserialize(document.RootElement);
+        }
+
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            => ((IJsonModel<TestTool>)options.ProxiedModel!).Write(writer, options);
+    }
+}

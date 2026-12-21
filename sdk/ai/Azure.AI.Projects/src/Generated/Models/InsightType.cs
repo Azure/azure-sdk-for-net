@@ -4,13 +4,11 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure.AI.Projects;
 
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> The request of the insights. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct InsightType : IEquatable<InsightType>
     {
         private readonly string _value;
@@ -56,7 +54,7 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> Converts a string to a <see cref="InsightType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator InsightType?(string value) => value == null ? null : new InsightType(value);
+        public static implicit operator InsightType?(string value) => value == null ? (InsightType?)null : new InsightType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

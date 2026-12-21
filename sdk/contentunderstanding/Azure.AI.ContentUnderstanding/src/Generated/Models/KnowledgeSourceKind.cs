@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.ContentUnderstanding
 {
     /// <summary> Knowledge source kind. </summary>
-    internal readonly partial struct KnowledgeSourceKind : IEquatable<KnowledgeSourceKind>
+    public readonly partial struct KnowledgeSourceKind : IEquatable<KnowledgeSourceKind>
     {
         private readonly string _value;
         /// <summary> A labeled data knowledge source. </summary>
@@ -46,7 +46,7 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary> Converts a string to a <see cref="KnowledgeSourceKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KnowledgeSourceKind?(string value) => value == null ? null : new KnowledgeSourceKind(value);
+        public static implicit operator KnowledgeSourceKind?(string value) => value == null ? (KnowledgeSourceKind?)null : new KnowledgeSourceKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

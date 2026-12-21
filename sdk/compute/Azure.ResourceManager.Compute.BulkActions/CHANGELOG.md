@@ -1,14 +1,44 @@
 # Release History
 
-## 1.2.0-beta.6 (Unreleased)
+## 1.2.0 (2026-12-16)
 
 ### Features Added
 
+The following capabilities are new since the `1.1.0` GA release and were introduced across the `1.2.0-beta.*` releases:
+
+- Added support for bulk virtual machine creation through `LocationBasedBulkCreateResource` and `LocationBasedBulkCreateCustomResource`. Bulk creation supports shared VM configuration; custom bulk creation also supports explicit VM names or generated name prefixes and per-VM overrides.
+- Added availability-zone placement policies, included and excluded zones, and extended-location targeting, with per-VM placement overrides for custom bulk creation.
+- Added Spot VM configuration through `BulkActionVMProperties.Priority`, `BillingMaxPrice`, and `EvictionPolicy`.
+- Added get and list operations for bulk-create resources, long-running operation polling, pageable per-VM operation status, and resolved VM details for custom bulk creation.
+- Added capacity and placement recommendations for bulk start operations through `BulkActionExecutionParameterDetail.CapacityRecommendationSettings`, of type `BulkActionCapacityRecommendationSettings`. When a VM fails to start due to an allocation failure, recommendations are returned in `ComputeBulkOperationDetails.CapacityRecommendation`.
+- Added optional VM guest-agent health verification after a start operation through `BulkActionExecutionParameterDetail.ShouldVerifyVmAgentHealth`.
+- Added `BulkActionExecutionParameterDetail.AdditionalCreateParameters` for supplying additional create configuration.
+
 ### Breaking Changes
 
-### Bugs Fixed
+The following changes affect preview APIs available in the `1.2.0-beta.*` releases:
+
+- Removed scheduled-action and occurrence APIs and their associated models from this release.
+- Removed `BulkReimageOperation`, `BulkListOperationErrors`, and `BulkAcknowledgeOperationErrors`, their asynchronous counterparts, and their associated models from this release.
+- Removed delete and cancel operations from `LocationBasedBulkCreateResource` and `LocationBasedBulkCreateCustomResource`, and removed `Tags` from `LocationBasedBulkCreateData` and `LocationBasedBulkCreateCustomData`.
+- Removed the single-argument constructors and the `Resources` setters from `ExecuteStartContent`, `ExecuteDeallocateContent`, `ExecuteHibernateContent`, and `ExecuteDeleteContent`. Supply both `executionParameters` and `resources` when constructing these models.
+- Removed the `ResourcesWithContext` properties from the execute-content models and the `ResourceWithContext` and `ResourcesWithContext` models. Use `UserRequestResources` through the execute-content models' `Resources` property instead.
+- Updated the corresponding `ArmComputeBulkActionsModelFactory` methods to reflect the removed models and properties.
+- Replaced BulkActions-specific image, security, additional capabilities, Windows configuration, and network profile models with shared Compute models. The shared Windows configuration uses closed enums for WinRM protocol and unattended settings.
+- `BulkActionVMProperties` now uses Compute's `VirtualMachineStorageProfile`, `VirtualMachineOSDisk`, `VirtualMachineDataDisk`, `VirtualMachineOSProfile`, and `CapacityReservationProfile`. Use `CapacityReservation.CapacityReservationGroupId` and `OSProfile.RequireGuestProvisionSignal` in place of the previous flattened or renamed properties. Disk caching and OS type now use Compute's closed `CachingType` and `SupportedOperatingSystemType` enums.
+- Bulk-create requests also use the shared Compute priority and eviction enums, scheduled events profile, and existing NIC reference. Set `VirtualMachineNetworkInterfaceReference.Primary` directly instead of `NetworkInterfaceReference.Properties.IsPrimary`.
+- Renamed local bulk-create enum types to use singular names.
+- Bulk-create security profiles now use Compute's `Azure.ResourceManager.Compute.Models.UefiSettings`. Set `IsVirtualTpmEnabled` on that type instead of `IsVTpmEnabled` on the former BulkActions model.
+- Renamed bulk-create per-VM operation-status methods to `GetVirtualMachineOperationStatuses` and `GetVirtualMachineOperationStatusesAsync`. The separate subscription extensions `GetAsyncOperationStatus`, `GetBulkCreateAsyncOperationStatus`, and their `Async` variants are now internal. Use the `ArmOperation` returned by create or update to track completion.
+- The `Placement` property on `LocationBasedBulkCreateData`, `LocationBasedBulkCreateCustomData`, and `BulkCreateCustomOverride` now uses Compute's `VirtualMachinePlacement` instead of `BulkActionsVirtualMachinePlacement`. `ZonePlacementPolicy` is a `string` instead of `ZonePlacementPolicyType`.
+- The `Identity` property on bulk-create request data and per-VM overrides now uses `Azure.ResourceManager.Models.ManagedServiceIdentity` instead of `VirtualMachineIdentity`.
+- Several properties now use SDK types instead of strings. For example, `CapacityReservation.CapacityReservationGroupId` uses `ResourceIdentifier`, `WinRMListener.CertificateUri` uses `Uri`, capacity recommendation `DesiredLocations` uses `IList<AzureLocation>`, and `CapacityRecommendationPlacementScore.Region` uses `AzureLocation?`.
 
 ### Other Changes
+
+- Updated the client to target the stable service API version `2026-10-16` instead of `2026-10-06-preview`.
+- Bulk-create requests send `SystemAssigned, UserAssigned` for combined managed identities so that VMs receive both identities.
+- BulkActions leaves VM-profile validation to the service. A property or enum value exposed on a shared Compute type is not necessarily supported by the BulkActions API.
 
 ## 1.2.0-beta.5 (2026-10-14)
 

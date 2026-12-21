@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.DevHub
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IacProfileData, IacProfileResource>(new IacProfileDataAsyncCollectionResultOfT(_iacProfilesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IacProfileCollection.GetAll"), data => new IacProfileResource(Client, data));
+            return new AsyncPageableWrapper<IacProfileData, IacProfileResource>(new IacProfiles.GetByResourceGroupAsyncCollectionResultOfT(_iacProfilesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IacProfileCollection.GetAll"), data => new IacProfileResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.DevHub
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IacProfileData, IacProfileResource>(new IacProfileDataCollectionResultOfT(_iacProfilesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IacProfileCollection.GetAll"), data => new IacProfileResource(Client, data));
+            return new PageableWrapper<IacProfileData, IacProfileResource>(new IacProfiles.GetByResourceGroupCollectionResultOfT(_iacProfilesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IacProfileCollection.GetAll"), data => new IacProfileResource(Client, data));
         }
 
         /// <summary>

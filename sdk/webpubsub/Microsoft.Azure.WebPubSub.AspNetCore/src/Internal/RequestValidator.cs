@@ -34,6 +34,11 @@ namespace Microsoft.Azure.WebPubSub.AspNetCore
 
         public bool IsValidSignature(WebPubSubConnectionContext context)
         {
+            if (!ConnectionIdValidator.IsValid(context.ConnectionId))
+            {
+                return false;
+            }
+
             // no options skip validation.
             if (_hostEndpointMappings.Count == 0)
             {

@@ -1,6 +1,6 @@
 #Requires -Version 7.0
 <#
-Run with PowerShell 7 and Node.js:
+Run with PowerShell 7, Git, and Node.js:
 Invoke-Pester eng/scripts/tests/TypeSpec-Emitter-PullRequest.Tests.ps1
 #>
 
@@ -139,6 +139,76 @@ BeforeAll {
     }
 }
 
+Describe "TypeSpec emitter regeneration checkout" -Tag "UnitTest" {
+    It "preserves the full TypeSpec matrix without checking out unrelated SDK sources" {
+        $initialize = @(Find-PipelineNode $pipeline "job" "Initialize")
+        $initialize.Count | Should -Be 1
+        $checkout = $initialize[0].steps | Where-Object { $_ -is [System.Collections.IDictionary] -and $_["checkout"] -eq "self" }
+        $patterns = $checkout['${{ if eq(parameters.OnlyGenerateTypespec, true) }}'].sparseCheckoutPatterns
+        $mgmtCi = Get-Content (Join-Path $repoRoot "eng" "packages" "http-client-csharp-mgmt" "ci.yml") -Raw | ConvertFrom-Yaml
+        $callerPaths = $mgmtCi.extends.parameters.SparseCheckoutPaths
+        $patterns = $patterns.Replace('${{ join('' '', parameters.SparseCheckoutPaths) }}', ($callerPaths -join ' '))
+
+        $fixture = Join-Path $TestDrive "regeneration"
+        $requiredFiles = @(
+            "global.json"
+            ".config/guardian/.gdnbaselines"
+            "sdk/first/Azure.First/tsp-location.yaml"
+            "sdk/second/Azure.Second/tsp-location.yaml"
+            "sdk/core/Azure.Core/src/Shared/ClientDiagnostics.cs"
+        )
+        $excludedFiles = @(
+            "sdk/first/Azure.First/src/Client.cs"
+            "sdk/legacy/Azure.Legacy/src/autorest.md"
+            "sdk/core/Azure.Core/src/Azure.Core.csproj"
+            "doc/dev/Building.md"
+        )
+        foreach ($file in $requiredFiles + $excludedFiles) {
+            $path = Join-Path $fixture $file
+            New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
+            Set-Content -LiteralPath $path -Value "fixture"
+        }
+        $commonDir = Join-Path $fixture "eng" "common"
+        $scriptsDir = Join-Path $fixture "eng" "scripts"
+        New-Item -ItemType Directory -Force $commonDir, (Join-Path $scriptsDir "docs") | Out-Null
+        Copy-Item (Join-Path $repoRoot "eng" "common" "scripts") $commonDir -Recurse
+        Copy-Item (Join-Path $repoRoot "eng" "scripts" "Language-Settings.ps1"), (Join-Path $repoRoot "eng" "scripts" "ProjectScopedEngFiles.ps1") $scriptsDir
+        Copy-Item (Join-Path $repoRoot "eng" "scripts" "docs" "Docs-ToC.ps1") (Join-Path $scriptsDir "docs")
+
+        function Invoke-FixtureGit([string[]]$Arguments) {
+            $output = git -C $fixture @Arguments 2>&1
+            if ($LASTEXITCODE -ne 0) { throw "git $($Arguments -join ' ') failed: $output" }
+        }
+
+        function Get-FixturePackages([string]$OutputName) {
+            $ErrorActionPreference = "Stop"
+            $outputDir = Join-Path $TestDrive $OutputName
+            & (Join-Path $commonDir "scripts" "New-RegenerateMatrix.ps1") -OutputDirectory $outputDir `
+                -OutputVariableName matrix -OnlyTypespec true -JobCount 2 -MinimumPerJob 1 | Out-Null
+            Get-ChildItem $outputDir -Filter "*.json" | ForEach-Object {
+                Get-Content $_.FullName -Raw | ConvertFrom-Json
+            } | Sort-Object
+        }
+
+        Invoke-FixtureGit @("init", "--quiet")
+        Invoke-FixtureGit @("add", "--all")
+        Invoke-FixtureGit @("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "Fixture")
+        $full = @(Get-FixturePackages "full-matrix")
+        ($full -join ",") | Should -BeExactly "first/Azure.First,second/Azure.Second"
+
+        $patterns.Trim() -split '\s+' | git -C $fixture sparse-checkout set --no-cone --stdin
+        if ($LASTEXITCODE -ne 0) { throw "git sparse-checkout set failed with exit code $LASTEXITCODE" }
+        foreach ($file in $requiredFiles) {
+            Test-Path -LiteralPath (Join-Path $fixture $file) | Should -BeTrue -Because "$file is needed by regeneration"
+        }
+        foreach ($file in $excludedFiles) {
+            Test-Path -LiteralPath (Join-Path $fixture $file) | Should -BeFalse -Because "$file is not needed to create the matrix"
+        }
+        $sparse = @(Get-FixturePackages "sparse-matrix")
+        ($sparse -join ",") | Should -BeExactly ($full -join ",")
+    }
+}
+
 Describe "TypeSpec emitter regeneration commits" -Tag "UnitTest" {
     It "uses the expected commit message for <Job>" -ForEach @(
         @{ Job = "Initialize"; ExpectedMessage = 'Regenerate repository SDK with TypeSpec build $(Build.BuildNumber) [skip ci]' },
@@ -149,7 +219,12 @@ Describe "TypeSpec emitter regeneration commits" -Tag "UnitTest" {
         $pushSteps = @(Find-PipelineNode $jobs[0] "template" "/eng/common/pipelines/templates/steps/git-push-changes.yml")
         $pushSteps.Count | Should -Be 1
 
-        $pushSteps[0].parameters.CommitMsg | Should -BeExactly $ExpectedMessage
+        if ($Job -eq 'Initialize') {
+            $pushSteps[0].parameters['${{ else }}'].CommitMsg | Should -BeExactly $ExpectedMessage
+            $pushSteps[0].parameters['${{ if eq(parameters.EmitterPackagePath, ''eng/packages/http-client-csharp'') }}'].CommitMsg | Should -BeExactly 'Regenerate repository SDK with TypeSpec build $(Build.BuildNumber)'
+        } else {
+            $pushSteps[0].parameters.CommitMsg | Should -BeExactly $ExpectedMessage
+        }
         $pushSteps[0].parameters.BaseRepoBranch | Should -BeExactly '$(branchName)'
     }
 
@@ -226,6 +301,22 @@ Describe "Stale generator upgrade workflow compatibility" -Tag "UnitTest" {
             }
         }
 
+        foreach ($title in @(
+            'Update management generator branded dependency to 1.0.0-alpha.20260911.1',
+            'Failed: Update management generator branded dependency to 1.0.0-alpha.20260911.1',
+            'Update management generator branded dependency to 1.0.0-alpha.20260912.1',
+            'Update management generator branded dependency to 1.0.0-alpha.20260914.1',
+            '[Preview] Update management generator branded dependency to 1.0.0-alpha.20260911.1'
+        )) {
+            $number = $pulls.Count + 1
+            # Management dependency PRs are excluded: the close API cannot
+            # atomically guard against a maintainer changing the PR head.
+            $pulls += @{ number = $number; title = $title; user = @{ login = 'azure-sdk-automation[bot]' }; head = @{ sha = 'normal' } }
+        }
+        # A maintainer can repair an older failed draft without changing its title.
+        $pulls += @{ number = $pulls.Count + 1; title = 'Failed: Update management generator branded dependency to 1.0.0-alpha.20260911.1'; user = @{ login = 'azure-sdk-automation[bot]' }; head = @{ sha = 'repaired' } }
+        $pulls += @{ number = $pulls.Count + 1; title = 'Update management generator branded dependency to 1.0.0-alpha.20260911.1'; user = @{ login = 'azure-sdk-automation[bot]' } }
+
         # Execute the complete checked-in github-script, with only local API fixtures and dry-run enabled.
         $harness = @'
 const { readFileSync } = require("node:fs");
@@ -237,9 +328,13 @@ const github = {
   rest: {
     pulls: { list: listPulls },
     repos: {
-      getContent: async ({ path }) => {
+      getContent: async ({ path, ref }) => {
+        const headVersion = ref === "repaired" ? "1.0.0-alpha.20260915.1" : "1.0.0-alpha.20260911.1";
+        const isMain = ref === "main";
         const content = path.endsWith(".props")
-          ? `<Project><UnbrandedGeneratorVersion>${input.currentVersion}</UnbrandedGeneratorVersion></Project>`
+          ? `<Project><UnbrandedGeneratorVersion>${input.currentVersion}</UnbrandedGeneratorVersion><AzureGeneratorVersion>${isMain ? input.azureGeneratorVersion : headVersion}</AzureGeneratorVersion></Project>`
+          : path === "eng/packages/http-client-csharp-mgmt/package.json"
+            ? JSON.stringify({ dependencies: { "@azure-typespec/http-client-csharp": isMain ? input.managementDependencyVersion : headVersion } })
           : JSON.stringify({
               dependencies: Object.fromEntries(
                 ["http-client-csharp", "http-client-csharp-mgmt", "http-client-csharp-provisioning"]
@@ -256,6 +351,7 @@ const github = {
   },
 };
 const core = {
+  warning: () => {},
   info: (message) => {
     const match = message.match(/^\[dry run\] Would close #(\d+):/);
     if (match) staleNumbers.push(Number(match[1]));
@@ -273,6 +369,8 @@ runInNewContext(`(async () => {${input.script}})()`, {
             script = $steps[0].with.script
             pulls = $pulls
             currentVersion = "1.0.0-alpha.20260912.1"
+            managementDependencyVersion = "1.0.0-alpha.20260910.1"
+            azureGeneratorVersion = "1.0.0-alpha.20260913.1"
         } | ConvertTo-Json -Depth 10 -Compress
 
         $output = $inputJson | & node -e $harness
@@ -280,5 +378,13 @@ runInNewContext(`(async () => {${input.script}})()`, {
         $staleNumbers = @($output | ConvertFrom-Json)
         $staleNumbers.Count | Should -Be 15
         $staleNumbers | Should -Be $expectedStaleNumbers
+
+        # The management npm pin can also be ahead of the central NuGet pin.
+        $fixture = $inputJson | ConvertFrom-Json
+        $fixture.managementDependencyVersion = '1.0.0-alpha.20260913.1'
+        $fixture.azureGeneratorVersion = '1.0.0-alpha.20260910.1'
+        $output = ($fixture | ConvertTo-Json -Depth 10 -Compress) | & node -e $harness
+        $LASTEXITCODE | Should -Be 0
+        @($output | ConvertFrom-Json) | Should -Be $expectedStaleNumbers
     }
 }

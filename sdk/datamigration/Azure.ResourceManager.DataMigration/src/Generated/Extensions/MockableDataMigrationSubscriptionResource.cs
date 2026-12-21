@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MigrationServiceData, MigrationServiceResource>(new MigrationServiceDataAsync0CollectionResultOfT(MigrationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetMigrationServices"), data => new MigrationServiceResource(Client, data));
+            return new AsyncPageableWrapper<MigrationServiceData, MigrationServiceResource>(new MigrationServices.GetBySubscriptionAsyncCollectionResultOfT(MigrationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetMigrationServices"), data => new MigrationServiceResource(Client, data));
         }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MigrationServiceData, MigrationServiceResource>(new MigrationServiceData0CollectionResultOfT(MigrationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetMigrationServices"), data => new MigrationServiceResource(Client, data));
+            return new PageableWrapper<MigrationServiceData, MigrationServiceResource>(new MigrationServices.GetBySubscriptionCollectionResultOfT(MigrationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetMigrationServices"), data => new MigrationServiceResource(Client, data));
         }
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlMigrationServiceData, SqlMigrationServiceResource>(new SqlMigrationServiceDataAsync0CollectionResultOfT(SqlMigrationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetSqlMigrationServices"), data => new SqlMigrationServiceResource(Client, data));
+            return new AsyncPageableWrapper<SqlMigrationServiceData, SqlMigrationServiceResource>(new SqlMigrationServices.GetBySubscriptionAsyncCollectionResultOfT(SqlMigrationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetSqlMigrationServices"), data => new SqlMigrationServiceResource(Client, data));
         }
 
         /// <summary>
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlMigrationServiceData, SqlMigrationServiceResource>(new SqlMigrationServiceData0CollectionResultOfT(SqlMigrationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetSqlMigrationServices"), data => new SqlMigrationServiceResource(Client, data));
+            return new PageableWrapper<SqlMigrationServiceData, SqlMigrationServiceResource>(new SqlMigrationServices.GetBySubscriptionCollectionResultOfT(SqlMigrationServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetSqlMigrationServices"), data => new SqlMigrationServiceResource(Client, data));
         }
 
         /// <summary>
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataMigrationServiceData, DataMigrationServiceResource>(new DataMigrationServiceDataAsync0CollectionResultOfT(ServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetDataMigrationServices"), data => new DataMigrationServiceResource(Client, data));
+            return new AsyncPageableWrapper<DataMigrationServiceData, DataMigrationServiceResource>(new Services.GetAllAsyncCollectionResultOfT(ServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetDataMigrationServices"), data => new DataMigrationServiceResource(Client, data));
         }
 
         /// <summary>
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataMigrationServiceData, DataMigrationServiceResource>(new DataMigrationServiceData0CollectionResultOfT(ServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetDataMigrationServices"), data => new DataMigrationServiceResource(Client, data));
+            return new PageableWrapper<DataMigrationServiceData, DataMigrationServiceResource>(new Services.GetAllCollectionResultOfT(ServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetDataMigrationServices"), data => new DataMigrationServiceResource(Client, data));
         }
 
         /// <summary>
@@ -361,7 +361,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DataMigrationSkuAsyncCollectionResultOfT(ResourceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetSkusResourceSkus");
+            return new ResourceSkus.GetSkusResourceSkusAsyncCollectionResultOfT(ResourceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetSkusResourceSkus");
         }
 
         /// <summary>
@@ -389,7 +389,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DataMigrationSkuCollectionResultOfT(ResourceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetSkusResourceSkus");
+            return new ResourceSkus.GetSkusResourceSkusCollectionResultOfT(ResourceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataMigrationSubscriptionResource.GetSkusResourceSkus");
         }
 
         /// <summary>
@@ -418,7 +418,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DataMigrationQuotaAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDataMigrationSubscriptionResource.GetUsages");
+            return new Usages.GetUsagesAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDataMigrationSubscriptionResource.GetUsages");
         }
 
         /// <summary>
@@ -447,7 +447,7 @@ namespace Azure.ResourceManager.DataMigration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DataMigrationQuotaCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDataMigrationSubscriptionResource.GetUsages");
+            return new Usages.GetUsagesCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDataMigrationSubscriptionResource.GetUsages");
         }
     }
 }
