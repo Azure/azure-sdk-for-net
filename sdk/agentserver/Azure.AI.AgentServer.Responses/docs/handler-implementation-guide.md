@@ -791,7 +791,7 @@ foreach (var evt in message.EmitRefusalContent("I cannot help with that."))
 yield return message.EmitDone();
 ```
 
-Both `RefusalContent` overloads follow the same pattern as `TextContent` — a `string` overload for complete text and an `IAsyncEnumerable<string>` overload for streaming chunks.
+Both `EmitRefusalContent` overloads follow the same pattern as `EmitTextContent` — a `string` overload for complete text and an `IAsyncEnumerable<string>` overload for streaming chunks.
 
 ### Function Calls (Tool Use)
 
