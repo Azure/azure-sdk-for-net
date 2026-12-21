@@ -395,25 +395,25 @@ It provides:
 
 ### Method Naming Conventions
 
-`ResponseEventStream` and its builders use a consistent naming scheme. Knowing the three prefixes tells you what any method does at a glance:
+`ResponseEventStream` and its builders use a consistent naming scheme. The prefix and the return type together tell you what any method does at a glance:
 
 #### Stream-level methods (`ResponseEventStream`)
 
 | Prefix | Example | Returns | Purpose |
 |--------|---------|---------|----------|
-| `Emit*` | `EmitCreated()`, `EmitCompleted()` | A single `StreamingResponseUpdate` | Produce one response-lifecycle event |
+| `Emit<Event>()` | `EmitCreated()`, `EmitCompleted()` | A single `StreamingResponseUpdate` | Produce one response-lifecycle event |
 | `Add*` | `AddOutputItemMessage()`, `AddOutputItemFunctionCall(...)` | A **builder** object | Create a builder for step-by-step, fine-grained event emission |
-| `OutputItem*` | `EmitOutputItemMessage(text)`, `EmitOutputItemFunctionCall(...)` | `IEnumerable` or `IAsyncEnumerable` of events | **Convenience generator** — yields the complete output-item lifecycle in one call |
+| `EmitOutputItem<Item>(...)` | `EmitOutputItemMessage(text)`, `EmitOutputItemFunctionCall(...)` | `IEnumerable` or `IAsyncEnumerable` of events | **Convenience generator** — yields the complete output-item lifecycle in one call |
 
 #### Builder-level methods (e.g. `OutputItemMessageBuilder`)
 
 | Prefix | Example | Returns | Purpose |
 |--------|---------|---------|----------|
-| `Emit*` | `EmitAdded()`, `EmitDone()`, `EmitDelta(chunk)` | A single event | Produce one event in the builder's lifecycle |
+| `Emit<Event>()` | `EmitAdded()`, `EmitDone()`, `EmitDelta(chunk)` | A single event | Produce one event in the builder's lifecycle |
 | `Add*` | `AddTextContent()`, `AddSummaryPart()` | A **child builder** | Create a nested content builder for sub-items |
-| *(content name)* | `EmitTextContent(text)`, `EmitArguments(args)`, `EmitSummaryPart(text)` | `IEnumerable` or `IAsyncEnumerable` of events | **Sub-item convenience** — yields the complete content-part lifecycle in one call |
+| `Emit<Content>(...)` | `EmitTextContent(text)`, `EmitArguments(args)`, `EmitSummaryPart(text)` | `IEnumerable` or `IAsyncEnumerable` of events | **Sub-item convenience** — yields the complete content-part lifecycle in one call |
 
-**Rule of thumb**: If a method returns a single event, it starts with `Emit`. If it returns a builder, it starts with `Add`. If it returns an enumerable of events, it's a convenience generator named after the content it produces.
+**Rule of thumb**: Methods that produce events start with `Emit`; methods that return a builder start with `Add`. Among `Emit` methods, the return type tells them apart: an event name (`EmitAdded`, `EmitDone`, `EmitCompleted`) returns a single event, while an item or content name (`EmitOutputItemMessage`, `EmitTextContent`, `EmitArguments`) returns an `IEnumerable` or `IAsyncEnumerable` convenience generator that yields that item's or content part's complete lifecycle.
 
 Every convenience generator has two overloads:
 

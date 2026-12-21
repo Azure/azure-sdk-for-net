@@ -142,8 +142,10 @@
     `ResponseResult.Agent`. The `ResponseResult.OutputText` extension property is removed.
   - The experimental `CreateResponseExtensions` class and `ResponseExtensions.GetInstructionItems`
     are internal.
-  - `McpToolCallItem.Status` returns `null` for status values this version does not recognize
-    instead of throwing.
+  - `McpToolCallStatus` is marked `[Experimental("OPENAI001")]`, like the `McpToolCallItem.Status`
+    extension property that returns it; code that uses it must acknowledge the `OPENAI001`
+    diagnostic. `McpToolCallItem.Status` returns `null` for status values this version does not
+    recognize instead of throwing.
 
 ### Bugs Fixed
 - The `StreamingResponseUpdate` `ItemId`, `OutputIndex`, `Delta` and `Input` extension properties
