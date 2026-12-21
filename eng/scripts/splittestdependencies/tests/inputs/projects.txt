@@ -1,6 +1,5 @@
 $(RepoRoot)sdk\agrifood\Azure.Verticals.AgriFood.Farming\tests\Azure.Verticals.AgriFood.Farming.Tests.csproj
 $(RepoRoot)sdk\alertsmanagement\Azure.ResourceManager.AlertsManagement\tests\Azure.ResourceManager.AlertsManagement.Tests.csproj
-$(RepoRoot)sdk\anomalydetector\Azure.AI.AnomalyDetector\tests\Azure.AI.AnomalyDetector.Tests.csproj
 $(RepoRoot)sdk\apimanagement\Azure.ResourceManager.ApiManagement\tests\Azure.ResourceManager.ApiManagement.Tests.csproj
 $(RepoRoot)sdk\appconfiguration\Azure.Data.AppConfiguration\tests\Azure.Data.AppConfiguration.Tests.csproj
 $(RepoRoot)sdk\appconfiguration\Azure.Data.AppConfiguration\tests\Performance\Azure.Data.AppConfiguration.Performance.csproj
