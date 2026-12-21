@@ -13,23 +13,23 @@ using Azure.ResourceManager.Migrate.ContainerAppsAssessments;
 namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 {
     /// <summary> The response of a ContainerAppsAssessmentOptions list operation. </summary>
-    internal partial class ContainerAppsAssessmentOptionsListResult
+    internal partial class ContainerAppsAssessmentConfigListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentOptionsListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentConfigListResult"/>. </summary>
         /// <param name="value"> The ContainerAppsAssessmentOptions items on this page. </param>
-        internal ContainerAppsAssessmentOptionsListResult(IEnumerable<ContainerAppsAssessmentConfigData> value)
+        internal ContainerAppsAssessmentConfigListResult(IEnumerable<ContainerAppsAssessmentConfigData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentOptionsListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentConfigListResult"/>. </summary>
         /// <param name="value"> The ContainerAppsAssessmentOptions items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentOptionsListResult(IList<ContainerAppsAssessmentConfigData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentConfigListResult(IList<ContainerAppsAssessmentConfigData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;

@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsAssessmentLicensingProgram"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsAssessmentLicensingProgram?(string value) => value == null ? null : new ContainerAppsAssessmentLicensingProgram(value);
+        public static implicit operator ContainerAppsAssessmentLicensingProgram?(string value) => value == null ? (ContainerAppsAssessmentLicensingProgram?)null : new ContainerAppsAssessmentLicensingProgram(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

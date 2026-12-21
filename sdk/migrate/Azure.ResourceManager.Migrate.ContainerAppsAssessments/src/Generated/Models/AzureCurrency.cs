@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="AzureCurrency"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureCurrency?(string value) => value == null ? null : new AzureCurrency(value);
+        public static implicit operator AzureCurrency?(string value) => value == null ? (AzureCurrency?)null : new AzureCurrency(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsAssessmentProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsAssessmentProvisioningState?(string value) => value == null ? null : new ContainerAppsAssessmentProvisioningState(value);
+        public static implicit operator ContainerAppsAssessmentProvisioningState?(string value) => value == null ? (ContainerAppsAssessmentProvisioningState?)null : new ContainerAppsAssessmentProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

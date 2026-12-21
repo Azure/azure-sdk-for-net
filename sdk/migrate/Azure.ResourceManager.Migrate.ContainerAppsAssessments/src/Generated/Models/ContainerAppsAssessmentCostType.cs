@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsAssessmentCostType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsAssessmentCostType?(string value) => value == null ? null : new ContainerAppsAssessmentCostType(value);
+        public static implicit operator ContainerAppsAssessmentCostType?(string value) => value == null ? (ContainerAppsAssessmentCostType?)null : new ContainerAppsAssessmentCostType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

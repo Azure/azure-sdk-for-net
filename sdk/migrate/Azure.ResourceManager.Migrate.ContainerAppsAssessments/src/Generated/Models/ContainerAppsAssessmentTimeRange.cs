@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsAssessmentTimeRange"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsAssessmentTimeRange?(string value) => value == null ? null : new ContainerAppsAssessmentTimeRange(value);
+        public static implicit operator ContainerAppsAssessmentTimeRange?(string value) => value == null ? (ContainerAppsAssessmentTimeRange?)null : new ContainerAppsAssessmentTimeRange(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

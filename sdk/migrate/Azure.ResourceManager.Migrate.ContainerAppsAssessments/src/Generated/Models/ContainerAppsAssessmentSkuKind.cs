@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsAssessmentSkuKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsAssessmentSkuKind?(string value) => value == null ? null : new ContainerAppsAssessmentSkuKind(value);
+        public static implicit operator ContainerAppsAssessmentSkuKind?(string value) => value == null ? (ContainerAppsAssessmentSkuKind?)null : new ContainerAppsAssessmentSkuKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

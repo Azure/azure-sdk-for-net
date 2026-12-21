@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsAssessmentPercentile"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsAssessmentPercentile?(string value) => value == null ? null : new ContainerAppsAssessmentPercentile(value);
+        public static implicit operator ContainerAppsAssessmentPercentile?(string value) => value == null ? (ContainerAppsAssessmentPercentile?)null : new ContainerAppsAssessmentPercentile(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

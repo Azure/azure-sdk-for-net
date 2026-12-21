@@ -15,63 +15,63 @@ using Azure.ResourceManager.Migrate.ContainerAppsAssessments;
 namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 {
     /// <summary> The response of a ContainerAppsAssessmentOptions list operation. </summary>
-    internal partial class ContainerAppsAssessmentOptionsListResult : IJsonModel<ContainerAppsAssessmentOptionsListResult>
+    internal partial class ContainerAppsAssessmentConfigListResult : IJsonModel<ContainerAppsAssessmentConfigListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentOptionsListResult"/> for deserialization. </summary>
-        internal ContainerAppsAssessmentOptionsListResult()
+        /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentConfigListResult"/> for deserialization. </summary>
+        internal ContainerAppsAssessmentConfigListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ContainerAppsAssessmentOptionsListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ContainerAppsAssessmentConfigListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContainerAppsAssessmentOptionsListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ContainerAppsAssessmentConfigListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeContainerAppsAssessmentOptionsListResult(document.RootElement, options);
+                        return DeserializeContainerAppsAssessmentConfigListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ContainerAppsAssessmentOptionsListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ContainerAppsAssessmentConfigListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContainerAppsAssessmentOptionsListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ContainerAppsAssessmentConfigListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateContainerAppsAssessmentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ContainerAppsAssessmentOptionsListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ContainerAppsAssessmentConfigListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ContainerAppsAssessmentOptionsListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ContainerAppsAssessmentConfigListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContainerAppsAssessmentOptionsListResult IPersistableModel<ContainerAppsAssessmentOptionsListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ContainerAppsAssessmentConfigListResult IPersistableModel<ContainerAppsAssessmentConfigListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ContainerAppsAssessmentOptionsListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ContainerAppsAssessmentConfigListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ContainerAppsAssessmentOptionsListResult"/> from. </param>
-        internal static ContainerAppsAssessmentOptionsListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ContainerAppsAssessmentConfigListResult"/> from. </param>
+        internal static ContainerAppsAssessmentConfigListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeContainerAppsAssessmentOptionsListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeContainerAppsAssessmentConfigListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ContainerAppsAssessmentOptionsListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ContainerAppsAssessmentConfigListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContainerAppsAssessmentOptionsListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ContainerAppsAssessmentConfigListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ContainerAppsAssessmentOptionsListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ContainerAppsAssessmentConfigListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -118,24 +118,24 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContainerAppsAssessmentOptionsListResult IJsonModel<ContainerAppsAssessmentOptionsListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ContainerAppsAssessmentConfigListResult IJsonModel<ContainerAppsAssessmentConfigListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ContainerAppsAssessmentOptionsListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ContainerAppsAssessmentConfigListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContainerAppsAssessmentOptionsListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ContainerAppsAssessmentConfigListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ContainerAppsAssessmentOptionsListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ContainerAppsAssessmentConfigListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeContainerAppsAssessmentOptionsListResult(document.RootElement, options);
+            return DeserializeContainerAppsAssessmentConfigListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ContainerAppsAssessmentOptionsListResult DeserializeContainerAppsAssessmentOptionsListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static ContainerAppsAssessmentConfigListResult DeserializeContainerAppsAssessmentConfigListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ContainerAppsAssessmentOptionsListResult(value ?? new ChangeTrackingList<ContainerAppsAssessmentConfigData>(), nextLink, additionalBinaryDataProperties);
+            return new ContainerAppsAssessmentConfigListResult(value ?? new ChangeTrackingList<ContainerAppsAssessmentConfigData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

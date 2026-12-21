@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="AzureOffer"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureOffer?(string value) => value == null ? null : new AzureOffer(value);
+        public static implicit operator AzureOffer?(string value) => value == null ? (AzureOffer?)null : new AzureOffer(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

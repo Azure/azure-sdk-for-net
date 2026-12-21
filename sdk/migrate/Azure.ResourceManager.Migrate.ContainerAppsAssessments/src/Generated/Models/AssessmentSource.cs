@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="AssessmentSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AssessmentSource?(string value) => value == null ? null : new AssessmentSource(value);
+        public static implicit operator AssessmentSource?(string value) => value == null ? (AssessmentSource?)null : new AssessmentSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

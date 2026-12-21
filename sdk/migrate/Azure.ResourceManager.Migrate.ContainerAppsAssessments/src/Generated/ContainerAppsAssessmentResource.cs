@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppsCostDetailAsyncCollectionResultOfT(
+            return new ContainerAppsCostDetailOperations.GetContainerAppsCostDetailsAsyncCollectionResultOfT(
                 _containerAppsCostDetailOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -473,7 +473,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppsCostDetailCollectionResultOfT(
+            return new ContainerAppsCostDetailOperations.GetContainerAppsCostDetailsCollectionResultOfT(
                 _containerAppsCostDetailOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

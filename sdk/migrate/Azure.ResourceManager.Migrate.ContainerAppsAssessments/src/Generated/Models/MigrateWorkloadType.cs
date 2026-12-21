@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="MigrateWorkloadType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrateWorkloadType?(string value) => value == null ? null : new MigrateWorkloadType(value);
+        public static implicit operator MigrateWorkloadType?(string value) => value == null ? (MigrateWorkloadType?)null : new MigrateWorkloadType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

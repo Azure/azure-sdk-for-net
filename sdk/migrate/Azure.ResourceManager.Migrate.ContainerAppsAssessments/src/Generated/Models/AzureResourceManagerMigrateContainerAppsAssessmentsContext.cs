@@ -31,6 +31,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
     [ModelReaderWriterBuildable(typeof(ContainerAppsAssessmentLinkage))]
     [ModelReaderWriterBuildable(typeof(ContainerAppsAssessmentManagementDetails))]
     [ModelReaderWriterBuildable(typeof(ContainerAppsAssessmentOptionsOutboundEdgeGroup))]
+    [ModelReaderWriterBuildable(typeof(ContainerAppsAssessmentOptionsProperties))]
     [ModelReaderWriterBuildable(typeof(ContainerAppsAssessmentPerformanceConfiguration))]
     [ModelReaderWriterBuildable(typeof(ContainerAppsAssessmentProperties))]
     [ModelReaderWriterBuildable(typeof(ContainerAppsAssessmentReadinessCount))]
@@ -61,6 +62,9 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
     [ModelReaderWriterBuildable(typeof(ContainerAppsSummaryResource))]
     [ModelReaderWriterBuildable(typeof(MigrationDetails))]
     [ModelReaderWriterBuildable(typeof(MigrationIssues))]
+    [ModelReaderWriterBuildable(typeof(MigrationSuitability))]
+    [ModelReaderWriterBuildable(typeof(RecommendedFor))]
+    [ModelReaderWriterBuildable(typeof(SecuritySuitability))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerMigrateContainerAppsAssessmentsContext : ModelReaderWriterContext
     {

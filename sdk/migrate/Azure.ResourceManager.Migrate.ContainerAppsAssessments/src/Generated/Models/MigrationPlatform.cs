@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="MigrationPlatform"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrationPlatform?(string value) => value == null ? null : new MigrationPlatform(value);
+        public static implicit operator MigrationPlatform?(string value) => value == null ? (MigrationPlatform?)null : new MigrationPlatform(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

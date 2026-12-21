@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerAppsSummaryData, ContainerAppsSummaryResource>(new ContainerAppsSummaryDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerAppsSummaryData, ContainerAppsSummaryResource>(new ContainerAppsSummaryOperations.GetByParentAsyncCollectionResultOfT(
                 _containerAppsSummaryOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerAppsSummaryData, ContainerAppsSummaryResource>(new ContainerAppsSummaryDataCollectionResultOfT(
+            return new PageableWrapper<ContainerAppsSummaryData, ContainerAppsSummaryResource>(new ContainerAppsSummaryOperations.GetByParentCollectionResultOfT(
                 _containerAppsSummaryOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

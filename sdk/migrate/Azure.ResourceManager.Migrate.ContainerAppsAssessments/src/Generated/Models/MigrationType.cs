@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="MigrationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrationType?(string value) => value == null ? null : new MigrationType(value);
+        public static implicit operator MigrationType?(string value) => value == null ? (MigrationType?)null : new MigrationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

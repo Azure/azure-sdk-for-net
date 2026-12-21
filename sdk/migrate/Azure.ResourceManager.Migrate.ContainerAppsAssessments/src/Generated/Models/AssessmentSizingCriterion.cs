@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="AssessmentSizingCriterion"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AssessmentSizingCriterion?(string value) => value == null ? null : new AssessmentSizingCriterion(value);
+        public static implicit operator AssessmentSizingCriterion?(string value) => value == null ? (AssessmentSizingCriterion?)null : new AssessmentSizingCriterion(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

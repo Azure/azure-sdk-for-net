@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="MigrationIssuesCategory"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrationIssuesCategory?(string value) => value == null ? null : new MigrationIssuesCategory(value);
+        public static implicit operator MigrationIssuesCategory?(string value) => value == null ? (MigrationIssuesCategory?)null : new MigrationIssuesCategory(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

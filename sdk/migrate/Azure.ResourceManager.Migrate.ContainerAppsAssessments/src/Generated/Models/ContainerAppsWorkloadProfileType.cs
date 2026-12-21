@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsWorkloadProfileType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsWorkloadProfileType?(string value) => value == null ? null : new ContainerAppsWorkloadProfileType(value);
+        public static implicit operator ContainerAppsWorkloadProfileType?(string value) => value == null ? (ContainerAppsWorkloadProfileType?)null : new ContainerAppsWorkloadProfileType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

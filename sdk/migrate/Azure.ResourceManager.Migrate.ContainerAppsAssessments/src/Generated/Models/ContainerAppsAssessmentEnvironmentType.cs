@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsAssessmentEnvironmentType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsAssessmentEnvironmentType?(string value) => value == null ? null : new ContainerAppsAssessmentEnvironmentType(value);
+        public static implicit operator ContainerAppsAssessmentEnvironmentType?(string value) => value == null ? (ContainerAppsAssessmentEnvironmentType?)null : new ContainerAppsAssessmentEnvironmentType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

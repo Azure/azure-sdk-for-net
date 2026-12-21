@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="AzureManagementOfferingType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureManagementOfferingType?(string value) => value == null ? null : new AzureManagementOfferingType(value);
+        public static implicit operator AzureManagementOfferingType?(string value) => value == null ? (AzureManagementOfferingType?)null : new AzureManagementOfferingType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

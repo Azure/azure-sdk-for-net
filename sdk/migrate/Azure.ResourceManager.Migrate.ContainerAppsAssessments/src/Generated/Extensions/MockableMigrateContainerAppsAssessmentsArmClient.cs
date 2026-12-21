@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Mocking
         /// <returns> Returns a <see cref="ContainerAppsAssessmentResource"/> object. </returns>
         public virtual ContainerAppsAssessmentResource GetContainerAppsAssessmentResource(ResourceIdentifier id)
         {
-            ContainerAppsAssessmentResource.ValidateResourceId(id);
             return new ContainerAppsAssessmentResource(Client, id);
         }
 
@@ -40,7 +39,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Mocking
         /// <returns> Returns a <see cref="AssessedWebApplicationResource"/> object. </returns>
         public virtual AssessedWebApplicationResource GetAssessedWebApplicationResource(ResourceIdentifier id)
         {
-            AssessedWebApplicationResource.ValidateResourceId(id);
             return new AssessedWebApplicationResource(Client, id);
         }
 
@@ -49,7 +47,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Mocking
         /// <returns> Returns a <see cref="ContainerAppsAssessmentConfigResource"/> object. </returns>
         public virtual ContainerAppsAssessmentConfigResource GetContainerAppsAssessmentConfigResource(ResourceIdentifier id)
         {
-            ContainerAppsAssessmentConfigResource.ValidateResourceId(id);
             return new ContainerAppsAssessmentConfigResource(Client, id);
         }
 
@@ -58,7 +55,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Mocking
         /// <returns> Returns a <see cref="ContainerAppsSummaryResource"/> object. </returns>
         public virtual ContainerAppsSummaryResource GetContainerAppsSummaryResource(ResourceIdentifier id)
         {
-            ContainerAppsSummaryResource.ValidateResourceId(id);
             return new ContainerAppsSummaryResource(Client, id);
         }
 
@@ -67,7 +63,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Mocking
         /// <returns> Returns a <see cref="ContainerAppsManagedEnvironmentResource"/> object. </returns>
         public virtual ContainerAppsManagedEnvironmentResource GetContainerAppsManagedEnvironmentResource(ResourceIdentifier id)
         {
-            ContainerAppsManagedEnvironmentResource.ValidateResourceId(id);
             return new ContainerAppsManagedEnvironmentResource(Client, id);
         }
     }

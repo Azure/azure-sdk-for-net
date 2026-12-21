@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="AzureTarget"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureTarget?(string value) => value == null ? null : new AzureTarget(value);
+        public static implicit operator AzureTarget?(string value) => value == null ? (AzureTarget?)null : new AzureTarget(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

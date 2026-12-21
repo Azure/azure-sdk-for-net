@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsWorkloadProfileSku"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsWorkloadProfileSku?(string value) => value == null ? null : new ContainerAppsWorkloadProfileSku(value);
+        public static implicit operator ContainerAppsWorkloadProfileSku?(string value) => value == null ? (ContainerAppsWorkloadProfileSku?)null : new ContainerAppsWorkloadProfileSku(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsAssessmentLinkageType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsAssessmentLinkageType?(string value) => value == null ? null : new ContainerAppsAssessmentLinkageType(value);
+        public static implicit operator ContainerAppsAssessmentLinkageType?(string value) => value == null ? (ContainerAppsAssessmentLinkageType?)null : new ContainerAppsAssessmentLinkageType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

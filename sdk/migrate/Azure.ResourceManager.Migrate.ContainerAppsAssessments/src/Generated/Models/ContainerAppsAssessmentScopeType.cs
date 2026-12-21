@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppsAssessmentScopeType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppsAssessmentScopeType?(string value) => value == null ? null : new ContainerAppsAssessmentScopeType(value);
+        public static implicit operator ContainerAppsAssessmentScopeType?(string value) => value == null ? (ContainerAppsAssessmentScopeType?)null : new ContainerAppsAssessmentScopeType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
