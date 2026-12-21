@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="sku"> Gets or sets the workload profile SKU. </param>
         /// <param name="workloadProfileType"> Gets or sets the workload profile type. </param>
         /// <returns> A new <see cref="Models.ContainerAppsAssessmentSettings"/> instance for mocking. </returns>
-        public static ContainerAppsAssessmentSettings ContainerAppsAssessmentSettings(AzureLocation? azureLocation = default, AzureCurrency? currency = default, float? scalingFactor = default, float? discountPercentage = default, AssessmentSizingCriterion? sizingCriterion = default, ContainerAppsAssessmentPerformanceConfiguration performanceConfiguration = default, ContainerAppsAssessmentSavingsSettings savingsSettings = default, ContainerAppsAssessmentBillingSettings billingSettings = default, ContainerAppsAssessmentEnvironmentType? environmentType = default, ContainerAppsWorkloadProfileSku sku = default, ContainerAppsWorkloadProfileType workloadProfileType = default)
+        public static ContainerAppsAssessmentSettings ContainerAppsAssessmentSettings(AzureLocation? azureLocation = default, AzureCurrency? currency = default, float? scalingFactor = default, float? discountPercentage = default, ContainerAppsAssessmentSizingCriterion? sizingCriterion = default, ContainerAppsAssessmentPerformanceConfiguration performanceConfiguration = default, ContainerAppsAssessmentSavingsSettings savingsSettings = default, ContainerAppsAssessmentBillingSettings billingSettings = default, ContainerAppsAssessmentEnvironmentType? environmentType = default, ContainerAppsWorkloadProfileSku sku = default, ContainerAppsWorkloadProfileType workloadProfileType = default)
         {
             return new ContainerAppsAssessmentSettings(
                 azureLocation,
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="azureTarget"> The azure target. </param>
         /// <param name="sizingCriterion"> The azure target. </param>
         /// <returns> A new <see cref="Models.ContainerAppsAssessmentRecommendationConfiguration"/> instance for mocking. </returns>
-        public static ContainerAppsAssessmentRecommendationConfiguration ContainerAppsAssessmentRecommendationConfiguration(AzureTarget? azureTarget = default, AssessmentSizingCriterion? sizingCriterion = default)
+        public static ContainerAppsAssessmentRecommendationConfiguration ContainerAppsAssessmentRecommendationConfiguration(AzureTarget? azureTarget = default, ContainerAppsAssessmentSizingCriterion? sizingCriterion = default)
         {
             return new ContainerAppsAssessmentRecommendationConfiguration(azureTarget, sizingCriterion, default);
         }

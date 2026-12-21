@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             AzureCurrency? currency = default;
             float? scalingFactor = default;
             float? discountPercentage = default;
-            AssessmentSizingCriterion? sizingCriterion = default;
+            ContainerAppsAssessmentSizingCriterion? sizingCriterion = default;
             ContainerAppsAssessmentPerformanceConfiguration performanceConfiguration = default;
             ContainerAppsAssessmentSavingsSettings savingsSettings = default;
             ContainerAppsAssessmentBillingSettings billingSettings = default;
@@ -227,7 +227,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    sizingCriterion = new AssessmentSizingCriterion(prop.Value.GetString());
+                    sizingCriterion = new ContainerAppsAssessmentSizingCriterion(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("performanceData"u8))

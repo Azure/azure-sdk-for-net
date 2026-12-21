@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 return null;
             }
             AzureTarget? azureTarget = default;
-            AssessmentSizingCriterion? sizingCriterion = default;
+            ContainerAppsAssessmentSizingCriterion? sizingCriterion = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    sizingCriterion = new AssessmentSizingCriterion(prop.Value.GetString());
+                    sizingCriterion = new ContainerAppsAssessmentSizingCriterion(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

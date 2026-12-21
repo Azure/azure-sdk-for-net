@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="sku"> Gets or sets the workload profile SKU. </param>
         /// <param name="workloadProfileType"> Gets or sets the workload profile type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentSettings(AzureLocation? azureLocation, AzureCurrency? currency, float? scalingFactor, float? discountPercentage, AssessmentSizingCriterion? sizingCriterion, ContainerAppsAssessmentPerformanceConfiguration performanceConfiguration, ContainerAppsAssessmentSavingsSettings savingsSettings, ContainerAppsAssessmentBillingSettings billingSettings, ContainerAppsAssessmentEnvironmentType? environmentType, ContainerAppsWorkloadProfileSku sku, ContainerAppsWorkloadProfileType workloadProfileType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentSettings(AzureLocation? azureLocation, AzureCurrency? currency, float? scalingFactor, float? discountPercentage, ContainerAppsAssessmentSizingCriterion? sizingCriterion, ContainerAppsAssessmentPerformanceConfiguration performanceConfiguration, ContainerAppsAssessmentSavingsSettings savingsSettings, ContainerAppsAssessmentBillingSettings billingSettings, ContainerAppsAssessmentEnvironmentType? environmentType, ContainerAppsWorkloadProfileSku sku, ContainerAppsWorkloadProfileType workloadProfileType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AzureLocation = azureLocation;
             Currency = currency;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public float? DiscountPercentage { get; set; }
 
         /// <summary> Assessment sizing criterion. </summary>
-        public AssessmentSizingCriterion? SizingCriterion { get; set; }
+        public ContainerAppsAssessmentSizingCriterion? SizingCriterion { get; set; }
 
         /// <summary> Gets or sets the performance data. </summary>
         public ContainerAppsAssessmentPerformanceConfiguration PerformanceConfiguration { get; set; }
