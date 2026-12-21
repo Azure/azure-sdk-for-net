@@ -74,11 +74,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 throw new FormatException($"The model {nameof(MigrationDetails)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ReadinessSummary))
+            if (options.Format != "W" && Optional.IsCollectionDefined(ReadinessCounts))
             {
                 writer.WritePropertyName("readinessSummary"u8);
                 writer.WriteStartArray();
-                foreach (ContainerAppsAssessmentReadinessCount item in ReadinessSummary)
+                foreach (ContainerAppsAssessmentReadinessCount item in ReadinessCounts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessSummary = default;
+            IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessCounts = default;
             MigrationType? migrationType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         array.Add(ContainerAppsAssessmentReadinessCount.DeserializeContainerAppsAssessmentReadinessCount(item, options));
                     }
-                    readinessSummary = array;
+                    readinessCounts = array;
                     continue;
                 }
                 if (prop.NameEquals("migrationType"u8))
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MigrationDetails(readinessSummary ?? new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>(), migrationType, additionalBinaryDataProperties);
+            return new MigrationDetails(readinessCounts ?? new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>(), migrationType, additionalBinaryDataProperties);
         }
     }
 }

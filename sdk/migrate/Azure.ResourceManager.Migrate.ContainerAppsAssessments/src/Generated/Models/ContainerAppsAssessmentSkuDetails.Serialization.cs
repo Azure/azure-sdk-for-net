@@ -94,11 +94,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(TotalCost))
+            if (options.Format != "W" && Optional.IsCollectionDefined(TotalCosts))
             {
                 writer.WritePropertyName("totalCost"u8);
                 writer.WriteStartArray();
-                foreach (ContainerAppsAssessmentCostDetails item in TotalCost)
+                foreach (ContainerAppsAssessmentCostDetails item in TotalCosts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             ContainerAppsAssessmentSkuType? skuType = default;
             string skuName = default;
             IReadOnlyList<ContainerAppsAssessmentSkuCapability> capabilities = default;
-            IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCost = default;
+            IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCosts = default;
             IReadOnlyList<ContainerAppsAssessmentSavingsDetails> totalSavings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         array.Add(ContainerAppsAssessmentCostDetails.DeserializeContainerAppsAssessmentCostDetails(item, options));
                     }
-                    totalCost = array;
+                    totalCosts = array;
                     continue;
                 }
                 if (prop.NameEquals("totalSavings"u8))
@@ -229,7 +229,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 skuType,
                 skuName,
                 capabilities ?? new ChangeTrackingList<ContainerAppsAssessmentSkuCapability>(),
-                totalCost ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>(),
+                totalCosts ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>(),
                 totalSavings ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>(),
                 additionalBinaryDataProperties);
         }

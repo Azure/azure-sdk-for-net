@@ -104,11 +104,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 writer.WritePropertyName("securitySuitability"u8);
                 writer.WriteObjectValue(SecuritySuitability, options);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(TotalCost))
+            if (options.Format != "W" && Optional.IsCollectionDefined(TotalCosts))
             {
                 writer.WritePropertyName("totalCost"u8);
                 writer.WriteStartArray();
-                foreach (ContainerAppsAssessmentCostDetails item in TotalCost)
+                foreach (ContainerAppsAssessmentCostDetails item in TotalCosts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             float? confidenceScore = default;
             MigrationSuitability migrationSuitability = default;
             SecuritySuitability securitySuitability = default;
-            IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCost = default;
+            IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCosts = default;
             IReadOnlyList<ContainerAppsAssessmentSavingsDetails> totalSavings = default;
             IReadOnlyList<MigrationIssues> migrationIssues = default;
             IReadOnlyList<ContainerAppsAssessmentSku> skus = default;
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         array.Add(ContainerAppsAssessmentCostDetails.DeserializeContainerAppsAssessmentCostDetails(item, options));
                     }
-                    totalCost = array;
+                    totalCosts = array;
                     continue;
                 }
                 if (prop.NameEquals("totalSavings"u8))
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 confidenceScore,
                 migrationSuitability,
                 securitySuitability,
-                totalCost ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>(),
+                totalCosts ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>(),
                 totalSavings ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>(),
                 migrationIssues ?? new ChangeTrackingList<MigrationIssues>(),
                 skus ?? new ChangeTrackingList<ContainerAppsAssessmentSku>(),

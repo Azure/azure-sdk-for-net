@@ -207,14 +207,14 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="confidenceScore"> The confidence score. </param>
         /// <param name="migrationSuitabilityReadiness"> The migration suitability. </param>
         /// <param name="securitySuitabilityReadiness"> The security suitability. </param>
-        /// <param name="totalCost"> The total cost details. </param>
+        /// <param name="totalCosts"> The total cost details. </param>
         /// <param name="totalSavings"> The total cost details. </param>
         /// <param name="migrationIssues"> The migration issues list. </param>
         /// <param name="skus"> The Skus list. </param>
         /// <returns> A new <see cref="Models.ContainerAppsAssessmentRecommendation"/> instance for mocking. </returns>
-        public static ContainerAppsAssessmentRecommendation ContainerAppsAssessmentRecommendation(ContainerAppsAssessmentRecommendationConfiguration configuration = default, IEnumerable<ContainerAppsAssessmentStrategyType> recommendedForStrategies = default, MigrationPlatform? migrationPlatform = default, float? confidenceScore = default, ContainerAppsAssessmentReadiness? migrationSuitabilityReadiness = default, ContainerAppsAssessmentReadiness? securitySuitabilityReadiness = default, IEnumerable<ContainerAppsAssessmentCostDetails> totalCost = default, IEnumerable<ContainerAppsAssessmentSavingsDetails> totalSavings = default, IEnumerable<MigrationIssues> migrationIssues = default, IEnumerable<ContainerAppsAssessmentSku> skus = default)
+        public static ContainerAppsAssessmentRecommendation ContainerAppsAssessmentRecommendation(ContainerAppsAssessmentRecommendationConfiguration configuration = default, IEnumerable<ContainerAppsAssessmentStrategyType> recommendedForStrategies = default, MigrationPlatform? migrationPlatform = default, float? confidenceScore = default, ContainerAppsAssessmentReadiness? migrationSuitabilityReadiness = default, ContainerAppsAssessmentReadiness? securitySuitabilityReadiness = default, IEnumerable<ContainerAppsAssessmentCostDetails> totalCosts = default, IEnumerable<ContainerAppsAssessmentSavingsDetails> totalSavings = default, IEnumerable<MigrationIssues> migrationIssues = default, IEnumerable<ContainerAppsAssessmentSku> skus = default)
         {
-            totalCost ??= new ChangeTrackingList<ContainerAppsAssessmentCostDetails>();
+            totalCosts ??= new ChangeTrackingList<ContainerAppsAssessmentCostDetails>();
             totalSavings ??= new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>();
             migrationIssues ??= new ChangeTrackingList<MigrationIssues>();
             skus ??= new ChangeTrackingList<ContainerAppsAssessmentSku>();
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 confidenceScore,
                 migrationSuitabilityReadiness is null ? default : new MigrationSuitability(migrationSuitabilityReadiness, default),
                 securitySuitabilityReadiness is null ? default : new SecuritySuitability(securitySuitabilityReadiness, default),
-                (totalCost ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>()).ToList(),
+                (totalCosts ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>()).ToList(),
                 (totalSavings ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>()).ToList(),
                 (migrationIssues ?? new ChangeTrackingList<MigrationIssues>()).ToList(),
                 (skus ?? new ChangeTrackingList<ContainerAppsAssessmentSku>()).ToList(),
@@ -350,20 +350,20 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="skuType"> The sku type. </param>
         /// <param name="skuName"> The sku name. </param>
         /// <param name="capabilities"> The capabilities. </param>
-        /// <param name="totalCost"> The sku cost details. </param>
+        /// <param name="totalCosts"> The sku cost details. </param>
         /// <param name="totalSavings"> The sku savings details. </param>
         /// <returns> A new <see cref="Models.ContainerAppsAssessmentSkuDetails"/> instance for mocking. </returns>
-        public static ContainerAppsAssessmentSkuDetails ContainerAppsAssessmentSkuDetails(ContainerAppsAssessmentSkuType? skuType = default, string skuName = default, IEnumerable<ContainerAppsAssessmentSkuCapability> capabilities = default, IEnumerable<ContainerAppsAssessmentCostDetails> totalCost = default, IEnumerable<ContainerAppsAssessmentSavingsDetails> totalSavings = default)
+        public static ContainerAppsAssessmentSkuDetails ContainerAppsAssessmentSkuDetails(ContainerAppsAssessmentSkuType? skuType = default, string skuName = default, IEnumerable<ContainerAppsAssessmentSkuCapability> capabilities = default, IEnumerable<ContainerAppsAssessmentCostDetails> totalCosts = default, IEnumerable<ContainerAppsAssessmentSavingsDetails> totalSavings = default)
         {
             capabilities ??= new ChangeTrackingList<ContainerAppsAssessmentSkuCapability>();
-            totalCost ??= new ChangeTrackingList<ContainerAppsAssessmentCostDetails>();
+            totalCosts ??= new ChangeTrackingList<ContainerAppsAssessmentCostDetails>();
             totalSavings ??= new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>();
 
             return new ContainerAppsAssessmentSkuDetails(
                 skuType,
                 skuName,
                 (capabilities ?? new ChangeTrackingList<ContainerAppsAssessmentSkuCapability>()).ToList(),
-                (totalCost ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>()).ToList(),
+                (totalCosts ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>()).ToList(),
                 (totalSavings ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>()).ToList(),
                 default);
         }
@@ -555,14 +555,14 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> Migration details. </summary>
-        /// <param name="readinessSummary"> The readiness summary. </param>
+        /// <param name="readinessCounts"> The readiness summary. </param>
         /// <param name="migrationType"> The migration type. </param>
         /// <returns> A new <see cref="Models.MigrationDetails"/> instance for mocking. </returns>
-        public static MigrationDetails MigrationDetails(IEnumerable<ContainerAppsAssessmentReadinessCount> readinessSummary = default, MigrationType? migrationType = default)
+        public static MigrationDetails MigrationDetails(IEnumerable<ContainerAppsAssessmentReadinessCount> readinessCounts = default, MigrationType? migrationType = default)
         {
-            readinessSummary ??= new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>();
+            readinessCounts ??= new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>();
 
-            return new MigrationDetails((readinessSummary ?? new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>()).ToList(), migrationType, default);
+            return new MigrationDetails((readinessCounts ?? new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>()).ToList(), migrationType, default);
         }
 
         /// <summary> The generic name value pair. </summary>
@@ -576,13 +576,13 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 
         /// <summary> Management details. </summary>
         /// <param name="name"> The management summary name. </param>
-        /// <param name="readinessSummary"> The management suitability summary. </param>
+        /// <param name="readinessCounts"> The management suitability summary. </param>
         /// <returns> A new <see cref="Models.ContainerAppsAssessmentManagementDetails"/> instance for mocking. </returns>
-        public static ContainerAppsAssessmentManagementDetails ContainerAppsAssessmentManagementDetails(AzureManagementOfferingType? name = default, IEnumerable<ContainerAppsAssessmentReadinessCount> readinessSummary = default)
+        public static ContainerAppsAssessmentManagementDetails ContainerAppsAssessmentManagementDetails(AzureManagementOfferingType? name = default, IEnumerable<ContainerAppsAssessmentReadinessCount> readinessCounts = default)
         {
-            readinessSummary ??= new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>();
+            readinessCounts ??= new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>();
 
-            return new ContainerAppsAssessmentManagementDetails(name, (readinessSummary ?? new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>()).ToList(), default);
+            return new ContainerAppsAssessmentManagementDetails(name, (readinessCounts ?? new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>()).ToList(), default);
         }
 
         /// <summary> ARM model of Azure Container Apps Managed Environment. </summary>

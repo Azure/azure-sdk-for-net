@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentRecommendation"/>. </summary>
         internal ContainerAppsAssessmentRecommendation()
         {
-            TotalCost = new ChangeTrackingList<ContainerAppsAssessmentCostDetails>();
+            TotalCosts = new ChangeTrackingList<ContainerAppsAssessmentCostDetails>();
             TotalSavings = new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>();
             MigrationIssues = new ChangeTrackingList<MigrationIssues>();
             Skus = new ChangeTrackingList<ContainerAppsAssessmentSku>();
@@ -33,12 +33,12 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="confidenceScore"> The confidence score. </param>
         /// <param name="migrationSuitability"> The migration suitability. </param>
         /// <param name="securitySuitability"> The security suitability. </param>
-        /// <param name="totalCost"> The total cost details. </param>
+        /// <param name="totalCosts"> The total cost details. </param>
         /// <param name="totalSavings"> The total cost details. </param>
         /// <param name="migrationIssues"> The migration issues list. </param>
         /// <param name="skus"> The Skus list. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentRecommendation(ContainerAppsAssessmentRecommendationConfiguration configuration, RecommendedFor recommendedFor, MigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCost, IReadOnlyList<ContainerAppsAssessmentSavingsDetails> totalSavings, IReadOnlyList<MigrationIssues> migrationIssues, IReadOnlyList<ContainerAppsAssessmentSku> skus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentRecommendation(ContainerAppsAssessmentRecommendationConfiguration configuration, RecommendedFor recommendedFor, MigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCosts, IReadOnlyList<ContainerAppsAssessmentSavingsDetails> totalSavings, IReadOnlyList<MigrationIssues> migrationIssues, IReadOnlyList<ContainerAppsAssessmentSku> skus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Configuration = configuration;
             RecommendedFor = recommendedFor;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             ConfidenceScore = confidenceScore;
             MigrationSuitability = migrationSuitability;
             SecuritySuitability = securitySuitability;
-            TotalCost = totalCost;
+            TotalCosts = totalCosts;
             TotalSavings = totalSavings;
             MigrationIssues = migrationIssues;
             Skus = skus;
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         internal SecuritySuitability SecuritySuitability { get; }
 
         /// <summary> The total cost details. </summary>
-        public IReadOnlyList<ContainerAppsAssessmentCostDetails> TotalCost { get; }
+        public IReadOnlyList<ContainerAppsAssessmentCostDetails> TotalCosts { get; }
 
         /// <summary> The total cost details. </summary>
         public IReadOnlyList<ContainerAppsAssessmentSavingsDetails> TotalSavings { get; }

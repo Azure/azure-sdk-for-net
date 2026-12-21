@@ -79,11 +79,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 writer.WritePropertyName("name"u8);
                 writer.WriteStringValue(Name.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ReadinessSummary))
+            if (options.Format != "W" && Optional.IsCollectionDefined(ReadinessCounts))
             {
                 writer.WritePropertyName("readinessSummary"u8);
                 writer.WriteStartArray();
-                foreach (ContainerAppsAssessmentReadinessCount item in ReadinessSummary)
+                foreach (ContainerAppsAssessmentReadinessCount item in ReadinessCounts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 return null;
             }
             AzureManagementOfferingType? name = default;
-            IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessSummary = default;
+            IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessCounts = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         array.Add(ContainerAppsAssessmentReadinessCount.DeserializeContainerAppsAssessmentReadinessCount(item, options));
                     }
-                    readinessSummary = array;
+                    readinessCounts = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ContainerAppsAssessmentManagementDetails(name, readinessSummary ?? new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>(), additionalBinaryDataProperties);
+            return new ContainerAppsAssessmentManagementDetails(name, readinessCounts ?? new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>(), additionalBinaryDataProperties);
         }
     }
 }

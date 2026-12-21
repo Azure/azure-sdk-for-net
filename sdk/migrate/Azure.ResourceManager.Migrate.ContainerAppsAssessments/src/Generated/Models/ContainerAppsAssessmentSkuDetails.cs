@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         internal ContainerAppsAssessmentSkuDetails()
         {
             Capabilities = new ChangeTrackingList<ContainerAppsAssessmentSkuCapability>();
-            TotalCost = new ChangeTrackingList<ContainerAppsAssessmentCostDetails>();
+            TotalCosts = new ChangeTrackingList<ContainerAppsAssessmentCostDetails>();
             TotalSavings = new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>();
         }
 
@@ -29,15 +29,15 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="skuType"> The sku type. </param>
         /// <param name="skuName"> The sku name. </param>
         /// <param name="capabilities"> The capabilities. </param>
-        /// <param name="totalCost"> The sku cost details. </param>
+        /// <param name="totalCosts"> The sku cost details. </param>
         /// <param name="totalSavings"> The sku savings details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentSkuDetails(ContainerAppsAssessmentSkuType? skuType, string skuName, IReadOnlyList<ContainerAppsAssessmentSkuCapability> capabilities, IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCost, IReadOnlyList<ContainerAppsAssessmentSavingsDetails> totalSavings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentSkuDetails(ContainerAppsAssessmentSkuType? skuType, string skuName, IReadOnlyList<ContainerAppsAssessmentSkuCapability> capabilities, IReadOnlyList<ContainerAppsAssessmentCostDetails> totalCosts, IReadOnlyList<ContainerAppsAssessmentSavingsDetails> totalSavings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SkuType = skuType;
             SkuName = skuName;
             Capabilities = capabilities;
-            TotalCost = totalCost;
+            TotalCosts = totalCosts;
             TotalSavings = totalSavings;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public IReadOnlyList<ContainerAppsAssessmentSkuCapability> Capabilities { get; }
 
         /// <summary> The sku cost details. </summary>
-        public IReadOnlyList<ContainerAppsAssessmentCostDetails> TotalCost { get; }
+        public IReadOnlyList<ContainerAppsAssessmentCostDetails> TotalCosts { get; }
 
         /// <summary> The sku savings details. </summary>
         public IReadOnlyList<ContainerAppsAssessmentSavingsDetails> TotalSavings { get; }

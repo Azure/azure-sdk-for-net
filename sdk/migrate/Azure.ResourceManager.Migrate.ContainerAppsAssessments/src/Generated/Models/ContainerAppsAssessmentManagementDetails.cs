@@ -20,17 +20,17 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentManagementDetails"/>. </summary>
         internal ContainerAppsAssessmentManagementDetails()
         {
-            ReadinessSummary = new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>();
+            ReadinessCounts = new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppsAssessmentManagementDetails"/>. </summary>
         /// <param name="name"> The management summary name. </param>
-        /// <param name="readinessSummary"> The management suitability summary. </param>
+        /// <param name="readinessCounts"> The management suitability summary. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentManagementDetails(AzureManagementOfferingType? name, IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessSummary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentManagementDetails(AzureManagementOfferingType? name, IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessCounts, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
-            ReadinessSummary = readinessSummary;
+            ReadinessCounts = readinessCounts;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public AzureManagementOfferingType? Name { get; }
 
         /// <summary> The management suitability summary. </summary>
-        public IReadOnlyList<ContainerAppsAssessmentReadinessCount> ReadinessSummary { get; }
+        public IReadOnlyList<ContainerAppsAssessmentReadinessCount> ReadinessCounts { get; }
     }
 }

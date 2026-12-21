@@ -20,22 +20,22 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="MigrationDetails"/>. </summary>
         internal MigrationDetails()
         {
-            ReadinessSummary = new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>();
+            ReadinessCounts = new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>();
         }
 
         /// <summary> Initializes a new instance of <see cref="MigrationDetails"/>. </summary>
-        /// <param name="readinessSummary"> The readiness summary. </param>
+        /// <param name="readinessCounts"> The readiness summary. </param>
         /// <param name="migrationType"> The migration type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationDetails(IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessSummary, MigrationType? migrationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrationDetails(IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessCounts, MigrationType? migrationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ReadinessSummary = readinessSummary;
+            ReadinessCounts = readinessCounts;
             MigrationType = migrationType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The readiness summary. </summary>
-        public IReadOnlyList<ContainerAppsAssessmentReadinessCount> ReadinessSummary { get; }
+        public IReadOnlyList<ContainerAppsAssessmentReadinessCount> ReadinessCounts { get; }
 
         /// <summary> The migration type. </summary>
         public MigrationType? MigrationType { get; }
