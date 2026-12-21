@@ -22,6 +22,7 @@ namespace Azure.ResourceManager.Dell.Storage
     [ModelReaderWriterBuildable(typeof(DellFileSystemEncryptionIdentityProperties))]
     [ModelReaderWriterBuildable(typeof(DellFileSystemEncryptionPatchProperties))]
     [ModelReaderWriterBuildable(typeof(DellFileSystemEncryptionProperties))]
+    [ModelReaderWriterBuildable(typeof(DellFileSystemLatestLinkedSaasResult))]
     [ModelReaderWriterBuildable(typeof(DellFileSystemMarketplaceDetails))]
     [ModelReaderWriterBuildable(typeof(DellFileSystemPatch))]
     [ModelReaderWriterBuildable(typeof(DellFileSystemPatchProperties))]
