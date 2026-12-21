@@ -4,6 +4,7 @@
 #nullable disable
 
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using Microsoft.TypeSpec.Generator.Customizations;
 
@@ -12,8 +13,18 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
     // Suppress the colliding generated (BinaryData) constructor so GA 1.0.1 (string) calls including null remain unambiguous;
     // expose BinaryData construction via FromConfigurationsData(BinaryData).
     [CodeGenSuppress("EdgeConfigTemplateVersionProperties", typeof(BinaryData))]
+    [CodeGenSuppress("EdgeConfigTemplateVersionProperties", typeof(BinaryData), typeof(Nullable<WorkloadOrchestrationProvisioningState>), typeof(IDictionary<string, BinaryData>))]
     public partial class EdgeConfigTemplateVersionProperties
     {
+        // Preserve GA JSON-null writes when deserialization omits this required value.
+        // https://github.com/Azure/azure-sdk-for-net/issues/65812
+        internal EdgeConfigTemplateVersionProperties(BinaryData configurationsData, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        {
+            ConfigurationsData = configurationsData ?? BinaryData.FromString("null");
+            ProvisioningState = provisioningState;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
         /// <summary> Initializes a new instance of <see cref="EdgeConfigTemplateVersionProperties"/>. </summary>
         /// <param name="configurations"> Configuration values. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="configurations"/> is null. </exception>

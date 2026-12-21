@@ -105,6 +105,30 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
 #pragma warning restore CS0618
         }
 
+        [TestCase("W", "{}")]
+        [TestCase("J", "{}")]
+        [TestCase("W", """{"provisioningState":"Succeeded","additional":{"id":1}}""")]
+        [TestCase("J", """{"provisioningState":"Succeeded","additional":{"id":1}}""")]
+        public void EdgeSchemaVersionPropertiesRoundTripsMissingValue(string format, string payload)
+        {
+            var model = ModelReaderWriter.Read<EdgeSchemaVersionProperties>(
+                BinaryData.FromString(payload), new ModelReaderWriterOptions(format), AzureResourceManagerWorkloadOrchestrationContext.Default);
+            AssertSerializedNull(model, "value", format);
+            AssertResponseMetadataRoundTrips(model, payload, format);
+        }
+
+        [TestCase("W", "{}")]
+        [TestCase("J", "{}")]
+        [TestCase("W", """{"provisioningState":"Succeeded","additional":{"id":1}}""")]
+        [TestCase("J", """{"provisioningState":"Succeeded","additional":{"id":1}}""")]
+        public void EdgeConfigTemplateVersionPropertiesRoundTripsMissingConfigurations(string format, string payload)
+        {
+            var model = ModelReaderWriter.Read<EdgeConfigTemplateVersionProperties>(
+                BinaryData.FromString(payload), new ModelReaderWriterOptions(format), AzureResourceManagerWorkloadOrchestrationContext.Default);
+            AssertSerializedNull(model, "configurations", format);
+            AssertResponseMetadataRoundTrips(model, payload, format);
+        }
+
         [TestCase("W")]
         [TestCase("J")]
         public void RequiredModelFactoryArgumentsSerializeJsonNullWhenOmitted(string format)
@@ -223,6 +247,22 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Tests
             using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(
                 model, new ModelReaderWriterOptions(format), AzureResourceManagerWorkloadOrchestrationContext.Default));
             Assert.That(document.RootElement.GetProperty(propertyName).ValueKind, Is.EqualTo(JsonValueKind.Null));
+        }
+
+        private static void AssertResponseMetadataRoundTrips<T>(T model, string payload, string format)
+            where T : IPersistableModel<T>
+        {
+            using JsonDocument original = JsonDocument.Parse(payload);
+            using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(
+                model, new ModelReaderWriterOptions(format), AzureResourceManagerWorkloadOrchestrationContext.Default));
+            bool preserveMetadata = format == "J" && original.RootElement.TryGetProperty("provisioningState", out _);
+            Assert.That(document.RootElement.TryGetProperty("provisioningState", out JsonElement state), Is.EqualTo(preserveMetadata));
+            Assert.That(document.RootElement.TryGetProperty("additional", out JsonElement additional), Is.EqualTo(preserveMetadata));
+            if (preserveMetadata)
+            {
+                Assert.That(state.GetString(), Is.EqualTo("Succeeded"));
+                Assert.That(additional.GetProperty("id").GetInt32(), Is.EqualTo(1));
+            }
         }
     }
 }

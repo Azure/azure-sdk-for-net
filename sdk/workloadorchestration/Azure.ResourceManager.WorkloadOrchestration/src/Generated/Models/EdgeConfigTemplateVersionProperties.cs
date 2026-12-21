@@ -17,17 +17,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="EdgeConfigTemplateVersionProperties"/>. </summary>
-        /// <param name="configurationsData"> Configuration values. </param>
-        /// <param name="provisioningState"> Provisioning state of resource. </param>
-        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeConfigTemplateVersionProperties(BinaryData configurationsData, WorkloadOrchestrationProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
-        {
-            ConfigurationsData = configurationsData;
-            ProvisioningState = provisioningState;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
-        }
-
         /// <summary>
         /// Configuration values
         /// <para> To assign an object to this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
