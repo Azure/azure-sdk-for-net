@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
                     {
                         yield break;
                     }
-                    IssueResourceListResult result = IssueResourceListResult.FromResponse(response);
+                    MonitorIssueListResult result = MonitorIssueListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorIssueData>.FromValues((IReadOnlyList<MonitorIssueData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
                     {
                         yield break;
                     }
-                    IssueResourceListResult result = IssueResourceListResult.FromResponse(response);
+                    MonitorIssueListResult result = MonitorIssueListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<MonitorIssueData>.FromValues((IReadOnlyList<MonitorIssueData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
             public override IEnumerable<Page<IssueRelatedAlertInfo>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Response response = GetNextResponse(pageSizeHint, null);
-                PagedRelatedAlert result = PagedRelatedAlert.FromResponse(response);
+                PagedIssueRelatedAlertInfo result = PagedIssueRelatedAlertInfo.FromResponse(response);
                 yield return Page<IssueRelatedAlertInfo>.FromValues((IReadOnlyList<IssueRelatedAlertInfo>)result.Value, null, response);
             }
 
@@ -286,7 +286,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
             private async IAsyncEnumerable<Page<IssueRelatedAlertInfo>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                PagedRelatedAlert result = PagedRelatedAlert.FromResponse(response);
+                PagedIssueRelatedAlertInfo result = PagedIssueRelatedAlertInfo.FromResponse(response);
                 yield return Page<IssueRelatedAlertInfo>.FromValues((IReadOnlyList<IssueRelatedAlertInfo>)result.Value, null, response);
             }
 
@@ -358,7 +358,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
             public override IEnumerable<Page<IssueRelatedResourceInfo>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Response response = GetNextResponse(pageSizeHint, null);
-                PagedRelatedResource result = PagedRelatedResource.FromResponse(response);
+                PagedIssueRelatedResourceInfo result = PagedIssueRelatedResourceInfo.FromResponse(response);
                 yield return Page<IssueRelatedResourceInfo>.FromValues((IReadOnlyList<IssueRelatedResourceInfo>)result.Value, null, response);
             }
 
@@ -429,7 +429,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
             private async IAsyncEnumerable<Page<IssueRelatedResourceInfo>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                PagedRelatedResource result = PagedRelatedResource.FromResponse(response);
+                PagedIssueRelatedResourceInfo result = PagedIssueRelatedResourceInfo.FromResponse(response);
                 yield return Page<IssueRelatedResourceInfo>.FromValues((IReadOnlyList<IssueRelatedResourceInfo>)result.Value, null, response);
             }
 

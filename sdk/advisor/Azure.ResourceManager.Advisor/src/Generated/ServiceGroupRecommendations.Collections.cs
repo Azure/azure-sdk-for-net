@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Advisor
                     {
                         yield break;
                     }
-                    ResourceRecommendationBaseListResult result = ResourceRecommendationBaseListResult.FromResponse(response);
+                    AdvisorRecommendationListResult result = AdvisorRecommendationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AdvisorRecommendationData>.FromValues((IReadOnlyList<AdvisorRecommendationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.Advisor
                     {
                         yield break;
                     }
-                    ResourceRecommendationBaseListResult result = ResourceRecommendationBaseListResult.FromResponse(response);
+                    AdvisorRecommendationListResult result = AdvisorRecommendationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AdvisorRecommendationData>.FromValues((IReadOnlyList<AdvisorRecommendationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

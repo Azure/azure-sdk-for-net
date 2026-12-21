@@ -1,6 +1,16 @@
 # Release History
 
-## 3.1.0-beta.1 (2026-12-17)
+## 3.2.0-beta.1 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+
+### Other Changes
+
+## 3.1.0 (2026-12-17)
 
 ### Features Added
 - Added experimental `ProjectsLiveClient`, `ProjectsLiveSessionClient`, and `ProjectsLiveSessionClientOptions` for native GPT Live Voice Agent sessions, including generated event streaming, raw audio, text guidance, Responses tool results, and confirmed native graceful shutdown.

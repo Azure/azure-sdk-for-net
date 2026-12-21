@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
                     {
                         yield break;
                     }
-                    AlertTemplateListResult result = AlertTemplateListResult.FromResponse(response);
+                    SapMonitorAlertTemplateListResult result = SapMonitorAlertTemplateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapMonitorAlertTemplateData>.FromValues((IReadOnlyList<SapMonitorAlertTemplateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
                     {
                         yield break;
                     }
-                    AlertTemplateListResult result = AlertTemplateListResult.FromResponse(response);
+                    SapMonitorAlertTemplateListResult result = SapMonitorAlertTemplateListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapMonitorAlertTemplateData>.FromValues((IReadOnlyList<SapMonitorAlertTemplateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

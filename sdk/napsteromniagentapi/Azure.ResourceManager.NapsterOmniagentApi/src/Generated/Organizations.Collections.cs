@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.NapsterOmniagentApi
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    NapsterOrganizationListResult result = NapsterOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NapsterOrganizationData>.FromValues((IReadOnlyList<NapsterOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.NapsterOmniagentApi
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    NapsterOrganizationListResult result = NapsterOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NapsterOrganizationData>.FromValues((IReadOnlyList<NapsterOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.NapsterOmniagentApi
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    NapsterOrganizationListResult result = NapsterOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NapsterOrganizationData>.FromValues((IReadOnlyList<NapsterOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.NapsterOmniagentApi
                     {
                         yield break;
                     }
-                    OrganizationResourceListResult result = OrganizationResourceListResult.FromResponse(response);
+                    NapsterOrganizationListResult result = NapsterOrganizationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NapsterOrganizationData>.FromValues((IReadOnlyList<NapsterOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

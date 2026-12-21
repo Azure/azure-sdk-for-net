@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticSnapshotPolicyListResult result = ElasticSnapshotPolicyListResult.FromResponse(response);
+                    NetAppElasticSnapshotPolicyListResult result = NetAppElasticSnapshotPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticSnapshotPolicyData>.FromValues((IReadOnlyList<NetAppElasticSnapshotPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ElasticSnapshotPolicyListResult result = ElasticSnapshotPolicyListResult.FromResponse(response);
+                    NetAppElasticSnapshotPolicyListResult result = NetAppElasticSnapshotPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppElasticSnapshotPolicyData>.FromValues((IReadOnlyList<NetAppElasticSnapshotPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

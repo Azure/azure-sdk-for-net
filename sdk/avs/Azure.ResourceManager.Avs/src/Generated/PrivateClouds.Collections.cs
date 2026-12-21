@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    PrivateCloudList result = PrivateCloudList.FromResponse(response);
+                    AvsPrivateCloudList result = AvsPrivateCloudList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudData>.FromValues((IReadOnlyList<AvsPrivateCloudData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    PrivateCloudList result = PrivateCloudList.FromResponse(response);
+                    AvsPrivateCloudList result = AvsPrivateCloudList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudData>.FromValues((IReadOnlyList<AvsPrivateCloudData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    PrivateCloudList result = PrivateCloudList.FromResponse(response);
+                    AvsPrivateCloudList result = AvsPrivateCloudList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudData>.FromValues((IReadOnlyList<AvsPrivateCloudData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    PrivateCloudList result = PrivateCloudList.FromResponse(response);
+                    AvsPrivateCloudList result = AvsPrivateCloudList.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsPrivateCloudData>.FromValues((IReadOnlyList<AvsPrivateCloudData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

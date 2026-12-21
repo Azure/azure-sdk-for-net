@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
                     {
                         yield break;
                     }
-                    AgentListResult result = AgentListResult.FromResponse(response);
+                    SreAgentListResult result = SreAgentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SreAgentData>.FromValues((IReadOnlyList<SreAgentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
                     {
                         yield break;
                     }
-                    AgentListResult result = AgentListResult.FromResponse(response);
+                    SreAgentListResult result = SreAgentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SreAgentData>.FromValues((IReadOnlyList<SreAgentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
                     {
                         yield break;
                     }
-                    AgentListResult result = AgentListResult.FromResponse(response);
+                    SreAgentListResult result = SreAgentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SreAgentData>.FromValues((IReadOnlyList<SreAgentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
                     {
                         yield break;
                     }
-                    AgentListResult result = AgentListResult.FromResponse(response);
+                    SreAgentListResult result = SreAgentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SreAgentData>.FromValues((IReadOnlyList<SreAgentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

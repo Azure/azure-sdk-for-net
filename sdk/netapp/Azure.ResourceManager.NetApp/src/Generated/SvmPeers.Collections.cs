@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    SvmPeerListResult result = SvmPeerListResult.FromResponse(response);
+                    NetAppSvmPeerListResult result = NetAppSvmPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppSvmPeerData>.FromValues((IReadOnlyList<NetAppSvmPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    SvmPeerListResult result = SvmPeerListResult.FromResponse(response);
+                    NetAppSvmPeerListResult result = NetAppSvmPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppSvmPeerData>.FromValues((IReadOnlyList<NetAppSvmPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

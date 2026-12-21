@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    PrivateEndpointConnectionProxyListResult result = PrivateEndpointConnectionProxyListResult.FromResponse(response);
+                    DataReplicationPrivateEndpointConnectionProxyListResult result = DataReplicationPrivateEndpointConnectionProxyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationPrivateEndpointConnectionProxyData>.FromValues((IReadOnlyList<DataReplicationPrivateEndpointConnectionProxyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
                     {
                         yield break;
                     }
-                    PrivateEndpointConnectionProxyListResult result = PrivateEndpointConnectionProxyListResult.FromResponse(response);
+                    DataReplicationPrivateEndpointConnectionProxyListResult result = DataReplicationPrivateEndpointConnectionProxyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataReplicationPrivateEndpointConnectionProxyData>.FromValues((IReadOnlyList<DataReplicationPrivateEndpointConnectionProxyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

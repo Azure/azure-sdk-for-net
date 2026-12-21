@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Hci
                     {
                         yield break;
                     }
-                    DeploymentSettingListResult result = DeploymentSettingListResult.FromResponse(response);
+                    HciClusterDeploymentSettingListResult result = HciClusterDeploymentSettingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciClusterDeploymentSettingData>.FromValues((IReadOnlyList<HciClusterDeploymentSettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Hci
                     {
                         yield break;
                     }
-                    DeploymentSettingListResult result = DeploymentSettingListResult.FromResponse(response);
+                    HciClusterDeploymentSettingListResult result = HciClusterDeploymentSettingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciClusterDeploymentSettingData>.FromValues((IReadOnlyList<HciClusterDeploymentSettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

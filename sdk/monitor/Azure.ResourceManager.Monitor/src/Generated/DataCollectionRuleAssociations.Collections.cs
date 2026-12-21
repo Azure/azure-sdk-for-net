@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    DataCollectionRuleAssociationProxyOnlyResourceListResult result = DataCollectionRuleAssociationProxyOnlyResourceListResult.FromResponse(response);
+                    DataCollectionRuleAssociationListResult result = DataCollectionRuleAssociationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataCollectionRuleAssociationData>.FromValues((IReadOnlyList<DataCollectionRuleAssociationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    DataCollectionRuleAssociationProxyOnlyResourceListResult result = DataCollectionRuleAssociationProxyOnlyResourceListResult.FromResponse(response);
+                    DataCollectionRuleAssociationListResult result = DataCollectionRuleAssociationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataCollectionRuleAssociationData>.FromValues((IReadOnlyList<DataCollectionRuleAssociationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    DataCollectionRuleAssociationProxyOnlyResourceListResult result = DataCollectionRuleAssociationProxyOnlyResourceListResult.FromResponse(response);
+                    DataCollectionRuleAssociationListResult result = DataCollectionRuleAssociationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataCollectionRuleAssociationData>.FromValues((IReadOnlyList<DataCollectionRuleAssociationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    DataCollectionRuleAssociationProxyOnlyResourceListResult result = DataCollectionRuleAssociationProxyOnlyResourceListResult.FromResponse(response);
+                    DataCollectionRuleAssociationListResult result = DataCollectionRuleAssociationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataCollectionRuleAssociationData>.FromValues((IReadOnlyList<DataCollectionRuleAssociationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    DataCollectionRuleAssociationProxyOnlyResourceListResult result = DataCollectionRuleAssociationProxyOnlyResourceListResult.FromResponse(response);
+                    DataCollectionRuleAssociationListResult result = DataCollectionRuleAssociationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataCollectionRuleAssociationData>.FromValues((IReadOnlyList<DataCollectionRuleAssociationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -451,7 +451,7 @@ namespace Azure.ResourceManager.Monitor
                     {
                         yield break;
                     }
-                    DataCollectionRuleAssociationProxyOnlyResourceListResult result = DataCollectionRuleAssociationProxyOnlyResourceListResult.FromResponse(response);
+                    DataCollectionRuleAssociationListResult result = DataCollectionRuleAssociationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataCollectionRuleAssociationData>.FromValues((IReadOnlyList<DataCollectionRuleAssociationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

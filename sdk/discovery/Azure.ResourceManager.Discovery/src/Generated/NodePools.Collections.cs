@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    NodePoolListResult result = NodePoolListResult.FromResponse(response);
+                    DiscoveryNodePoolListResult result = DiscoveryNodePoolListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryNodePoolData>.FromValues((IReadOnlyList<DiscoveryNodePoolData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    NodePoolListResult result = NodePoolListResult.FromResponse(response);
+                    DiscoveryNodePoolListResult result = DiscoveryNodePoolListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryNodePoolData>.FromValues((IReadOnlyList<DiscoveryNodePoolData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

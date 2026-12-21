@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    RouteListResult result = RouteListResult.FromResponse(response);
+                    FrontDoorRouteListResult result = FrontDoorRouteListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorRouteData>.FromValues((IReadOnlyList<FrontDoorRouteData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    RouteListResult result = RouteListResult.FromResponse(response);
+                    FrontDoorRouteListResult result = FrontDoorRouteListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorRouteData>.FromValues((IReadOnlyList<FrontDoorRouteData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    QuotaResourceListResult result = QuotaResourceListResult.FromResponse(response);
+                    LoadTestingQuotaListResult result = LoadTestingQuotaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LoadTestingQuotaData>.FromValues((IReadOnlyList<LoadTestingQuotaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    QuotaResourceListResult result = QuotaResourceListResult.FromResponse(response);
+                    LoadTestingQuotaListResult result = LoadTestingQuotaListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<LoadTestingQuotaData>.FromValues((IReadOnlyList<LoadTestingQuotaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

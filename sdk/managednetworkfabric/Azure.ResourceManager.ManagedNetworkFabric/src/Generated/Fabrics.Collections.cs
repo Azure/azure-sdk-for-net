@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                     {
                         yield break;
                     }
-                    FabricListResult result = FabricListResult.FromResponse(response);
+                    PhysicalNetworkFabricListResult result = PhysicalNetworkFabricListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PhysicalNetworkFabricData>.FromValues((IReadOnlyList<PhysicalNetworkFabricData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                     {
                         yield break;
                     }
-                    FabricListResult result = FabricListResult.FromResponse(response);
+                    PhysicalNetworkFabricListResult result = PhysicalNetworkFabricListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PhysicalNetworkFabricData>.FromValues((IReadOnlyList<PhysicalNetworkFabricData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                     {
                         yield break;
                     }
-                    FabricListResult result = FabricListResult.FromResponse(response);
+                    PhysicalNetworkFabricListResult result = PhysicalNetworkFabricListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PhysicalNetworkFabricData>.FromValues((IReadOnlyList<PhysicalNetworkFabricData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                     {
                         yield break;
                     }
-                    FabricListResult result = FabricListResult.FromResponse(response);
+                    PhysicalNetworkFabricListResult result = PhysicalNetworkFabricListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PhysicalNetworkFabricData>.FromValues((IReadOnlyList<PhysicalNetworkFabricData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

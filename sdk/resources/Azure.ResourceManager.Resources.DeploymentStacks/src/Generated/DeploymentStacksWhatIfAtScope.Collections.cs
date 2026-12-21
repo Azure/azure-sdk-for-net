@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
                     {
                         yield break;
                     }
-                    DeploymentStacksWhatIfResultListResult result = DeploymentStacksWhatIfResultListResult.FromResponse(response);
+                    DeploymentStackWhatIfResultListResult result = DeploymentStackWhatIfResultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeploymentStackWhatIfResultData>.FromValues((IReadOnlyList<DeploymentStackWhatIfResultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
                     {
                         yield break;
                     }
-                    DeploymentStacksWhatIfResultListResult result = DeploymentStacksWhatIfResultListResult.FromResponse(response);
+                    DeploymentStackWhatIfResultListResult result = DeploymentStackWhatIfResultListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DeploymentStackWhatIfResultData>.FromValues((IReadOnlyList<DeploymentStackWhatIfResultData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

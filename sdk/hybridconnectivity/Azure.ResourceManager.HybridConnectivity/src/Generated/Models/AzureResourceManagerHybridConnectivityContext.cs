@@ -38,7 +38,6 @@ namespace Azure.ResourceManager.HybridConnectivity
     [ModelReaderWriterBuildable(typeof(HybridConnectivityTrackedResourcePatch))]
     [ModelReaderWriterBuildable(typeof(IngressGatewayAsset))]
     [ModelReaderWriterBuildable(typeof(IngressProfileProperties))]
-    [ModelReaderWriterBuildable(typeof(InventoryResourceListResult))]
     [ModelReaderWriterBuildable(typeof(ListCredentialsContent))]
     [ModelReaderWriterBuildable(typeof(ListIngressGatewayCredentialsContent))]
     [ModelReaderWriterBuildable(typeof(ManagedProxyAsset))]
@@ -68,9 +67,7 @@ namespace Azure.ResourceManager.HybridConnectivity
     [ModelReaderWriterBuildable(typeof(ServiceConfigurationList))]
     [ModelReaderWriterBuildable(typeof(ServiceConfigurationProperties))]
     [ModelReaderWriterBuildable(typeof(ServiceConfigurationPropertiesPatch))]
-    [ModelReaderWriterBuildable(typeof(SolutionConfigurationListResult))]
     [ModelReaderWriterBuildable(typeof(SolutionConfigurationPropertiesUpdate))]
-    [ModelReaderWriterBuildable(typeof(SolutionTypeResourceListResult))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(TargetResourceEndpointAccess))]
     public partial class AzureResourceManagerHybridConnectivityContext : ModelReaderWriterContext
