@@ -7,7 +7,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary> The updatable properties of the SolutionTemplate. </summary>
     // TODO: Remove after preserving EdgeSolutionTemplatePatchProperties in azure-rest-api-specs and resolving https://github.com/microsoft/typespec/issues/12856.
-    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("EdgeSolutionTemplateUpdateProperties")]
+    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("SolutionTemplateUpdateProperties")]
     public partial class EdgeSolutionTemplatePatchProperties
     {
     }
