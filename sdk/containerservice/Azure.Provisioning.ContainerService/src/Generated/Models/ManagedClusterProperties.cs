@@ -62,6 +62,7 @@ namespace Azure.Provisioning.ContainerService
         private ManagedClusterAIToolchainOperatorProfile _aiToolchainOperatorProfile;
         private SchedulerProfile _schedulerProfile;
         private ManagedClusterHostedSystemProfile _hostedSystemProfile;
+        private ManagedClusterControlPlaneScalingProfile _controlPlaneScalingProfile;
         private ManagedClusterStatus _status;
 
         /// <summary> Creates a new ManagedClusterProperties. </summary>
@@ -734,6 +735,21 @@ namespace Azure.Provisioning.ContainerService
             }
         }
 
+        /// <summary> Gets or sets the ControlPlaneScalingProfile. </summary>
+        internal ManagedClusterControlPlaneScalingProfile ControlPlaneScalingProfile
+        {
+            get
+            {
+                Initialize();
+                return _controlPlaneScalingProfile;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _controlPlaneScalingProfile, value);
+            }
+        }
+
         /// <summary> Gets or sets the Status. </summary>
         internal ManagedClusterStatus Status
         {
@@ -843,6 +859,23 @@ namespace Azure.Provisioning.ContainerService
             }
         }
 
+        /// <summary> Gets or sets the ControlPlaneScalingSize. </summary>
+        public BicepValue<ManagedClusterControlPlaneScalingSize> ControlPlaneScalingSize
+        {
+            get
+            {
+                return ControlPlaneScalingProfile is null ? default : ControlPlaneScalingProfile.ControlPlaneScalingSize;
+            }
+            set
+            {
+                if (ControlPlaneScalingProfile is null)
+                {
+                    ControlPlaneScalingProfile = new ManagedClusterControlPlaneScalingProfile();
+                }
+                ControlPlaneScalingProfile.ControlPlaneScalingSize = value;
+            }
+        }
+
         /// <summary> Gets the ProvisioningError. </summary>
         public BicepValue<ResponseError> StatusProvisioningError
         {
@@ -907,6 +940,7 @@ namespace Azure.Provisioning.ContainerService
             _aiToolchainOperatorProfile = DefineModelProperty<ManagedClusterAIToolchainOperatorProfile>(nameof(AiToolchainOperatorProfile), new string[] { "aiToolchainOperatorProfile" });
             _schedulerProfile = DefineModelProperty<SchedulerProfile>(nameof(SchedulerProfile), new string[] { "schedulerProfile" });
             _hostedSystemProfile = DefineModelProperty<ManagedClusterHostedSystemProfile>(nameof(HostedSystemProfile), new string[] { "hostedSystemProfile" });
+            _controlPlaneScalingProfile = DefineModelProperty<ManagedClusterControlPlaneScalingProfile>(nameof(ControlPlaneScalingProfile), new string[] { "controlPlaneScalingProfile" });
             _status = DefineModelProperty<ManagedClusterStatus>(nameof(Status), new string[] { "status" });
             DefineAdditionalProperties();
         }

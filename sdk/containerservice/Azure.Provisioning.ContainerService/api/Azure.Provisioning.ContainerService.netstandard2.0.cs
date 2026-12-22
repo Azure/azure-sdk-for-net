@@ -13,6 +13,13 @@ namespace Azure.Provisioning.ContainerService
         Install = 0,
         None = 1,
     }
+    public partial class AgentPoolGpuProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public AgentPoolGpuProfile() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.ContainerService.AgentPoolGpuDriver> Driver { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.ContainerService.GpuManagementMode> NvidiaManagementMode { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public enum AgentPoolMode
     {
         System = 0,
@@ -95,6 +102,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum AgentPoolSshAccess
@@ -133,6 +143,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class AgentPoolUpgradeProfilePropertiesUpgradesItem : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -193,8 +206,8 @@ namespace Azure.Provisioning.ContainerService
         public Azure.Provisioning.BicepValue<string> CurrentOrchestratorVersion { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
         public Azure.Provisioning.BicepValue<int> GatewayPublicIPPrefixSize { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.ContainerService.AgentPoolGpuDriver> GpuDriver { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ContainerService.GpuInstanceProfile> GpuInstanceProfile { get { throw null; } set { } }
+        public Azure.Provisioning.ContainerService.AgentPoolGpuProfile GpuProfile { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> HostGroupId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<bool> IsArtifactStreamingEnabled { get { throw null; } set { } }
@@ -257,6 +270,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum ContainerServiceArtifactSource
@@ -342,6 +358,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class ContainerServiceMachineIPAddress : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -387,6 +406,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class ContainerServiceMaintenanceRelativeMonthlySchedule : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -445,6 +467,7 @@ namespace Azure.Provisioning.ContainerService
         public Azure.Provisioning.BicepValue<string> AzurePortalFqdn { get { throw null; } }
         public Azure.Provisioning.ContainerService.ManagedClusterBootstrapProfile BootstrapProfile { get { throw null; } set { } }
         public Azure.Provisioning.ContainerService.ManagedClusterIdentity ClusterIdentity { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.ContainerService.ManagedClusterControlPlaneScalingSize> ControlPlaneScalingSize { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> CurrentKubernetesVersion { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> DiskEncryptionSetId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> DnsPrefix { get { throw null; } set { } }
@@ -508,6 +531,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum ContainerServiceNetworkMode
@@ -582,6 +608,7 @@ namespace Azure.Provisioning.ContainerService
         Windows2025 = 7,
         Ubuntu2404 = 8,
         AzureContainerLinux = 9,
+        Ubuntu2604 = 10,
     }
     public enum ContainerServiceOSType
     {
@@ -623,6 +650,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum ContainerServicePrivateEndpointConnectionProvisioningState
@@ -711,6 +741,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum ContainerServiceTrustedAccessRoleBindingProvisioningState
@@ -761,6 +794,11 @@ namespace Azure.Provisioning.ContainerService
         Mig4G = 3,
         [System.Runtime.Serialization.DataMemberAttribute(Name="MIG7g")]
         Mig7G = 4,
+    }
+    public enum GpuManagementMode
+    {
+        Unmanaged = 0,
+        Managed = 1,
     }
     public partial class IdentityBindingManagedIdentityProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -992,8 +1030,8 @@ namespace Azure.Provisioning.ContainerService
         public Azure.Provisioning.BicepValue<string> CurrentOrchestratorVersion { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
         public Azure.Provisioning.BicepValue<int> GatewayPublicIPPrefixSize { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.ContainerService.AgentPoolGpuDriver> GpuDriver { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ContainerService.GpuInstanceProfile> GpuInstanceProfile { get { throw null; } set { } }
+        public Azure.Provisioning.ContainerService.AgentPoolGpuProfile GpuProfile { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> HostGroupId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsArtifactStreamingEnabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsAutoScalingEnabled { get { throw null; } set { } }
@@ -1134,6 +1172,13 @@ namespace Azure.Provisioning.ContainerService
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ContainerRegistryId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public enum ManagedClusterControlPlaneScalingSize
+    {
+        H2 = 0,
+        H4 = 1,
+        H8 = 2,
+        Disabled = 3,
+    }
     public partial class ManagedClusterDelegatedIdentity : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public ManagedClusterDelegatedIdentity() { }
@@ -1189,6 +1234,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class ManagedClusterIdentityBindingProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1301,6 +1349,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class ManagedClusterNamespaceProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1534,6 +1585,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class ManagedClusterWindowsProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1600,6 +1654,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class MeshUpgradeProfile : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1623,6 +1680,9 @@ namespace Azure.Provisioning.ContainerService
             public static readonly string V2026_05_01;
             public static readonly string V2026_06_01;
             public static readonly string V2026_07_01;
+            public static readonly string V2026_08_01;
+            public static readonly string V2026_09_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class MeshUpgradeProfileProperties : Azure.Provisioning.ContainerService.MeshRevision
