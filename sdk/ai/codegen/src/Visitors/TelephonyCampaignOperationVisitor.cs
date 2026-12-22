@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Linq;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Providers;
@@ -24,7 +25,11 @@ public class TelephonyCampaignOperationVisitor : ScmLibraryVisitor
                 !method.Signature.Parameters[1].Type.Equals(typeof(string)) ||
                 !method.Signature.Parameters[2].Type.Equals(typeof(string)))
             {
-                throw new InvalidOperationException("Unexpected campaign long-running operation helper signature.");
+                string parameters = string.Join(", ", method.Signature.Parameters.Select(p => $"{p.Type.Name} {p.Name}"));
+                throw new InvalidOperationException(
+                    $"Unexpected campaign long-running operation helper signature. TelephonyCampaigns.{method.Signature.Name}({parameters}) " +
+                    $"calls {expression.MethodName} with {expression.Arguments.Count} arguments. Expected 5 arguments and " +
+                    "a method starting with (bool, string, string). Check that Client.Plugin ran before the campaign visitor.");
             }
             InvokeMethodExpression invocation = new(This,
                 expression.MethodName == "ProcessMessageAsync" ? "ProcessCampaignOperationAsync" : "ProcessCampaignOperation",
