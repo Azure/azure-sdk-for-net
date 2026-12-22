@@ -12,7 +12,7 @@
 
 ### Other Changes
 
-- Upgraded dependent `Azure.Core` to `1.65.0`.
+- Upgraded dependent `Azure.Core` to `1.65.1`.
 
 ## 1.5.0 (2026-06-02)
 

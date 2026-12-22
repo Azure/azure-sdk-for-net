@@ -31,6 +31,126 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
         }
 
         [Test]
+        public void ModelFactory_ApiKeyVaultReferenceData_PreservesGaOptionalSuffixes()
+        {
+            ApiKeyVaultReferenceData referenceOnly = ArmAppServiceModelFactory.ApiKeyVaultReferenceData(
+                null, "kv", default, null, "app", "secret-ref");
+            Assert.AreEqual("app", referenceOnly.Kind);
+            Assert.AreEqual("secret-ref", referenceOnly.Reference);
+            Assert.IsNull(referenceOnly.Status);
+
+            ApiKeyVaultReferenceData resolved = ArmAppServiceModelFactory.ApiKeyVaultReferenceData(
+                null, "kv", default, null, "app", "secret-ref", ResolveStatus.Resolved);
+            Assert.AreEqual("kv", resolved.Name);
+            Assert.AreEqual("app", resolved.Kind);
+            Assert.AreEqual("secret-ref", resolved.Reference);
+            Assert.AreEqual(ResolveStatus.Resolved, resolved.Status);
+            Assert.IsNull(resolved.VaultName);
+
+            ApiKeyVaultReferenceData named = ArmAppServiceModelFactory.ApiKeyVaultReferenceData(
+                reference: "named-ref", status: ResolveStatus.Resolved, activeVersion: "v1", kind: "app");
+            Assert.AreEqual("named-ref", named.Reference);
+            Assert.AreEqual("v1", named.ActiveVersion);
+            Assert.AreEqual("app", named.Kind);
+            Assert.IsNull(ArmAppServiceModelFactory.ApiKeyVaultReferenceData().Reference);
+        }
+
+        [Test]
+        public void ModelFactory_SiteSourceControlData_PreservesGaOptionalSuffixes()
+        {
+            Uri repoUri = new Uri("https://contoso.example/repo");
+            SiteSourceControlData kindOnly = ArmAppServiceModelFactory.SiteSourceControlData(
+                null, "source", default, null, "app");
+            Assert.AreEqual("app", kindOnly.Kind);
+            Assert.IsNull(kindOnly.RepoUri);
+
+            SiteSourceControlData source = ArmAppServiceModelFactory.SiteSourceControlData(
+                null, "source", default, null, "app", repoUri, "main", true);
+            Assert.AreEqual("source", source.Name);
+            Assert.AreEqual("app", source.Kind);
+            Assert.AreEqual(repoUri, source.RepoUri);
+            Assert.AreEqual("main", source.Branch);
+            Assert.AreEqual(true, source.IsManualIntegration);
+            Assert.IsNull(source.GitHubActionConfiguration);
+
+            SiteSourceControlData named = ArmAppServiceModelFactory.SiteSourceControlData(
+                repoUri: repoUri, branch: "named", kind: "app");
+            Assert.AreEqual(repoUri, named.RepoUri);
+            Assert.AreEqual("named", named.Branch);
+            Assert.AreEqual("app", named.Kind);
+            Assert.IsNull(ArmAppServiceModelFactory.SiteSourceControlData().RepoUri);
+        }
+
+        [Test]
+        public void ModelFactory_TriggeredWebJobData_PreservesGaOptionalSuffixes()
+        {
+            TriggeredJobRun latestRun = ArmAppServiceModelFactory.TriggeredJobRun(webJobId: "run1");
+            Uri historyUri = new Uri("https://contoso.example/history");
+            TriggeredWebJobData kindOnly = ArmAppServiceModelFactory.TriggeredWebJobData(
+                null, "job", default, null, "triggered");
+            Assert.AreEqual("triggered", kindOnly.Kind);
+            Assert.IsNull(kindOnly.LatestRun);
+
+            TriggeredWebJobData job = ArmAppServiceModelFactory.TriggeredWebJobData(
+                null, "job", default, null, "triggered", latestRun, historyUri);
+            Assert.AreEqual("job", job.Name);
+            Assert.AreEqual("triggered", job.Kind);
+            Assert.AreSame(latestRun, job.LatestRun);
+            Assert.AreEqual(historyUri, job.HistoryUri);
+            Assert.IsNull(job.SchedulerLogsUri);
+            Assert.IsEmpty(job.Settings);
+
+            TriggeredWebJobData named = ArmAppServiceModelFactory.TriggeredWebJobData(
+                latestRun: latestRun, historyUri: historyUri, kind: "triggered");
+            Assert.AreSame(latestRun, named.LatestRun);
+            Assert.AreEqual(historyUri, named.HistoryUri);
+            Assert.AreEqual("triggered", named.Kind);
+            Assert.IsNull(ArmAppServiceModelFactory.TriggeredWebJobData().LatestRun);
+        }
+
+        [Test]
+        public void ModelFactory_AppServiceVirtualNetworkRoute_PreservesGaPositionalBinding()
+        {
+            AppServiceVirtualNetworkRoute route = ArmAppServiceModelFactory.AppServiceVirtualNetworkRoute(
+                null, "route", default, null, "vnet", "10.0.0.1", "10.0.0.5");
+            Assert.AreEqual("vnet", route.Kind);
+            Assert.AreEqual("10.0.0.1", route.StartAddress);
+            Assert.AreEqual("10.0.0.5", route.EndAddress);
+            Assert.IsNull(route.RouteType);
+
+            AppServiceVirtualNetworkRoute named = ArmAppServiceModelFactory.AppServiceVirtualNetworkRoute(
+                startAddress: "10.1.0.1", kind: "vnet");
+            Assert.AreEqual("vnet", named.Kind);
+            Assert.AreEqual("10.1.0.1", named.StartAddress);
+            Assert.IsNull(ArmAppServiceModelFactory.AppServiceVirtualNetworkRoute().StartAddress);
+
+            StaticSiteData site = ArmAppServiceModelFactory.StaticSiteData(
+                null, "static", default, null, null, AzureLocation.WestUS, "staticapp");
+            Assert.AreEqual("staticapp", site.Kind);
+            Assert.IsNull(site.DefaultHostname);
+        }
+
+        [Test]
+        public void ModelFactory_GaCanonicalOverloads_PreservePositionalAndNamedCalls()
+        {
+            var sku = new AppServiceSkuDescription { Name = "S1" };
+            AppServicePlanData positional = ArmAppServiceModelFactory.AppServicePlanData(
+                null, "plan", default, null, null, AzureLocation.WestUS, sku);
+            Assert.AreSame(sku, positional.Sku);
+
+            AppServicePlanData named = ArmAppServiceModelFactory.AppServicePlanData(
+                id: null, name: "plan", resourceType: default, systemData: null,
+                tags: null, location: AzureLocation.WestUS, sku: sku);
+            Assert.AreSame(sku, named.Sku);
+            Assert.IsNull(ArmAppServiceModelFactory.AppServicePlanData().Sku);
+
+            var identity = new ManagedServiceIdentity(Azure.ResourceManager.Models.ManagedServiceIdentityType.SystemAssigned);
+            SitePatchInfo patch = ArmAppServiceModelFactory.SitePatchInfo(
+                id: null, name: "patch", resourceType: default, systemData: null, identity: identity);
+            Assert.AreSame(identity, patch.Identity);
+        }
+
+        [Test]
         public void GaRestoredProperties_ApplicationStackNameAndSiteExtensionProvisioningState_RoundTrip()
         {
             var stack = new ApplicationStack
