@@ -8,6 +8,7 @@ Automatically generate and verify the SDK for both management-plane and data-pla
 Unified pipeline will run this script.
 The optional typespecEmitter input selects an emitter registered in eng/tsp-client-config.yaml.
 Missing or empty values preserve the default emitter selection.
+The unbranded C# emitter requires the repository's client plugin to be built before generation.
 
 .PARAMETER inputJsonFile
 Path to the input json file to contain all the input paramters.
@@ -109,6 +110,37 @@ function Test-DpgSdkUsingNewGenerator {
     $hasCoreEmitterPackageJson = $tspLocationContent -match 'emitterPackageJsonPath:\s*"?eng/http-client-csharp-emitter-package\.json"?'
 
     return (($isAzureDpgEmitter -and $hasAzureEmitterPackageJson) -or ($isCoreDpgEmitter -and $hasCoreEmitterPackageJson))
+}
+
+function Test-NeedsClientPlugin {
+    param(
+        [string]$sdkRepoRoot,
+        [string]$sdkProjectFolder,
+        [string]$tspConfigFile,
+        [string]$emitterPackageJsonPath
+    )
+
+    $unbrandedPackage = "eng/http-client-csharp-emitter-package.json"
+    if ($emitterPackageJsonPath) {
+        return $emitterPackageJsonPath -eq (Join-Path $sdkRepoRoot $unbrandedPackage)
+    }
+
+    # init --update-if-exists preserves the existing descriptor, even when the field is absent.
+    Install-ModuleIfNotInstalled "powershell-yaml" "0.4.1" | Import-Module
+    $location = Join-Path $sdkProjectFolder "tsp-location.yaml"
+    if (Test-Path $location -PathType Leaf) {
+        return (ConvertFrom-Yaml (Get-Content $location -Raw -ErrorAction Stop)).emitterPackageJsonPath -eq $unbrandedPackage
+    }
+
+    # For new packages tsp-client uses the first registered emitter with matching options.
+    $config = ConvertFrom-Yaml (Get-Content (Join-Path $sdkRepoRoot "eng/tsp-client-config.yaml") -Raw -ErrorAction Stop)
+    $options = (ConvertFrom-Yaml (Get-Content $tspConfigFile -Raw -ErrorAction Stop)).options
+    foreach ($emitter in $config.supportedEmitters) {
+        if ($options.Keys -ccontains $emitter.name) {
+            return $emitter.path -eq $unbrandedPackage
+        }
+    }
+    return $false
 }
 
 function Update-PackageVersionSuffix {
@@ -325,8 +357,15 @@ if ($relatedTypeSpecProjectFolder) {
         if ($apiVersion) {
             Write-Warning "apiVersion '$apiVersion' is not supported for .NET SDK generation. The api-version from tspconfig.yaml will be used instead."
         }
-        Write-Host "npm $($tspclientArguments -join ' ')"
-        & npm @tspclientArguments
+        # Unlike the GenerateCode MSBuild target, tsp-client init does not build the local plugin.
+        if (Test-NeedsClientPlugin -sdkRepoRoot $sdkPath -sdkProjectFolder $sdkProjectFolder -tspConfigFile $tspConfigFile -emitterPackageJsonPath $emitterPackageJsonPath) {
+            Write-Host "Building Client.Plugin for $packageName"
+            dotnet build (Join-Path $sdkPath "eng/packages/plugins/client/Client.Plugin/src/Client.Plugin.csproj")
+        }
+        if (!$LASTEXITCODE) {
+            Write-Host "npm $($tspclientArguments -join ' ')"
+            & npm @tspclientArguments
+        }
         
         if ($LASTEXITCODE) {
           # If Process script call fails, then return with failure to CI and don't need to call GeneratePackage
