@@ -12,7 +12,7 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The partner connector type is KafkaAzureSynapseAnalyticsSink. </summary>
-    public partial class KafkaAzureSynapseAnalyticsSinkConnectorInfo : PartnerInfoBase
+    public partial class KafkaAzureSynapseAnalyticsSinkConnectorInfo : ConfluentPartnerConnectorInfo
     {
         /// <summary> Initializes a new instance of <see cref="KafkaAzureSynapseAnalyticsSinkConnectorInfo"/>. </summary>
         public KafkaAzureSynapseAnalyticsSinkConnectorInfo() : base(PartnerConnectorType.KafkaAzureSynapseAnalyticsSink)

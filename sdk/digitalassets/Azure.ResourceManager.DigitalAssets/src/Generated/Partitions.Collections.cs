@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DigitalAssets
                     {
                         yield break;
                     }
-                    PartitionListResult result = PartitionListResult.FromResponse(response);
+                    ZkpRollupPartitionListResult result = ZkpRollupPartitionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ZkpRollupPartitionData>.FromValues((IReadOnlyList<ZkpRollupPartitionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DigitalAssets
                     {
                         yield break;
                     }
-                    PartitionListResult result = PartitionListResult.FromResponse(response);
+                    ZkpRollupPartitionListResult result = ZkpRollupPartitionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ZkpRollupPartitionData>.FromValues((IReadOnlyList<ZkpRollupPartitionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

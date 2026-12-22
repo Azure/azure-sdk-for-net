@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap
                     {
                         yield break;
                     }
-                    SAPInstanceListResult result = SAPInstanceListResult.FromResponse(response);
+                    SapInstanceListResult result = SapInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapInstanceData>.FromValues((IReadOnlyList<SapInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap
                     {
                         yield break;
                     }
-                    SAPInstanceListResult result = SAPInstanceListResult.FromResponse(response);
+                    SapInstanceListResult result = SapInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapInstanceData>.FromValues((IReadOnlyList<SapInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

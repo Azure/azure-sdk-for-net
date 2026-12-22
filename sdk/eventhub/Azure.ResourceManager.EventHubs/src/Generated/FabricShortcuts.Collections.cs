@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.EventHubs
                     {
                         yield break;
                     }
-                    FabricShortcutListResult result = FabricShortcutListResult.FromResponse(response);
+                    EventHubsFabricShortcutListResult result = EventHubsFabricShortcutListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EventHubsFabricShortcutData>.FromValues((IReadOnlyList<EventHubsFabricShortcutData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.EventHubs
                     {
                         yield break;
                     }
-                    FabricShortcutListResult result = FabricShortcutListResult.FromResponse(response);
+                    EventHubsFabricShortcutListResult result = EventHubsFabricShortcutListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EventHubsFabricShortcutData>.FromValues((IReadOnlyList<EventHubsFabricShortcutData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

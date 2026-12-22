@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    SynapseLinkWorkspaceListResult result = SynapseLinkWorkspaceListResult.FromResponse(response);
+                    SqlSynapseLinkWorkspaceListResult result = SqlSynapseLinkWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlSynapseLinkWorkspace>.FromValues((IReadOnlyList<SqlSynapseLinkWorkspace>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    SynapseLinkWorkspaceListResult result = SynapseLinkWorkspaceListResult.FromResponse(response);
+                    SqlSynapseLinkWorkspaceListResult result = SqlSynapseLinkWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlSynapseLinkWorkspace>.FromValues((IReadOnlyList<SqlSynapseLinkWorkspace>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

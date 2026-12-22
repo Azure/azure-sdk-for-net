@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.CloudHealth
                     {
                         yield break;
                     }
-                    DiscoveryRuleListResult result = DiscoveryRuleListResult.FromResponse(response);
+                    HealthModelDiscoveryRuleListResult result = HealthModelDiscoveryRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthModelDiscoveryRuleData>.FromValues((IReadOnlyList<HealthModelDiscoveryRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.CloudHealth
                     {
                         yield break;
                     }
-                    DiscoveryRuleListResult result = DiscoveryRuleListResult.FromResponse(response);
+                    HealthModelDiscoveryRuleListResult result = HealthModelDiscoveryRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthModelDiscoveryRuleData>.FromValues((IReadOnlyList<HealthModelDiscoveryRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

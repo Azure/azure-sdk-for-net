@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.PrivateLinkScopes
             public override IEnumerable<Page<KubernetesConfigurationPrivateLinkResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Response response = GetNextResponse(pageSizeHint, null);
-                KubernetesConfigurationPrivateLinkScopesPrivateLinkResourceListResult result = KubernetesConfigurationPrivateLinkScopesPrivateLinkResourceListResult.FromResponse(response);
+                KubernetesConfigurationPrivateLinkResourceListResult result = KubernetesConfigurationPrivateLinkResourceListResult.FromResponse(response);
                 yield return Page<KubernetesConfigurationPrivateLinkResourceData>.FromValues((IReadOnlyList<KubernetesConfigurationPrivateLinkResourceData>)result.Value, null, response);
             }
 
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.PrivateLinkScopes
             private async IAsyncEnumerable<Page<KubernetesConfigurationPrivateLinkResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                KubernetesConfigurationPrivateLinkScopesPrivateLinkResourceListResult result = KubernetesConfigurationPrivateLinkScopesPrivateLinkResourceListResult.FromResponse(response);
+                KubernetesConfigurationPrivateLinkResourceListResult result = KubernetesConfigurationPrivateLinkResourceListResult.FromResponse(response);
                 yield return Page<KubernetesConfigurationPrivateLinkResourceData>.FromValues((IReadOnlyList<KubernetesConfigurationPrivateLinkResourceData>)result.Value, null, response);
             }
 

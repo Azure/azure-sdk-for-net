@@ -359,3 +359,35 @@ directive:
   where: $.paths["/api/hubs/{hub}/groups/{group}/connections"].get
   transform: $["x-accessibility"] = "internal"
 ```
+
+### Validate operation path parameters before creating the HTTP request
+
+The hub is validated once by the client constructor. Use the parameters passed to
+`AppendPath` so literals, query values, and continuation URLs are not validated as IDs.
+
+``` yaml
+pipeline:
+  csharpgen/text-transform:
+    input: csharpgen
+  csharpgen/emitter:
+    input: csharpgen/text-transform
+directive:
+- from: WebPubSubServiceClient.cs
+  where: $
+  transform: |
+    const pathArgument = /uri\.AppendPath\((\w+), true\);/g;
+    const newline = $.includes("\r\n") ? "\r\n" : "\n";
+    const result = $.replace(/^([ \t]*)var message = _pipeline\.CreateMessage\([\s\S]*?request\.Uri = uri;/gm, (body, indent) => {
+      const checks = [];
+      for (const [, name] of body.matchAll(pathArgument)) {
+        if (name !== "_hub") {
+          checks.push(`${indent}ValidatePathParameter(${name}, nameof(${name}));`);
+        }
+      }
+      return [...checks, body].join(newline);
+    });
+    if (result === $) {
+      throw new Error("No Web PubSub path parameters were validated. Check the generated request format.");
+    }
+    return result;
+```

@@ -43,6 +43,6 @@ namespace Azure.Search.Documents.Indexes.Models
         public string Name { get; set; }
 
         /// <summary> Type of VectorSearchAlgorithmConfiguration. </summary>
-        internal VectorSearchAlgorithmKind Kind { get; set; }
+        public VectorSearchAlgorithmKind Kind { get; internal set; }
     }
 }

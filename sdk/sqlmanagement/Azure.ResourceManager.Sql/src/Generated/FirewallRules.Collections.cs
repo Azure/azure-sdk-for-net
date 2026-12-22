@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    FirewallRuleListResult result = FirewallRuleListResult.FromResponse(response);
+                    SqlFirewallRuleListResult result = SqlFirewallRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlFirewallRuleData>.FromValues((IReadOnlyList<SqlFirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    FirewallRuleListResult result = FirewallRuleListResult.FromResponse(response);
+                    SqlFirewallRuleListResult result = SqlFirewallRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlFirewallRuleData>.FromValues((IReadOnlyList<SqlFirewallRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

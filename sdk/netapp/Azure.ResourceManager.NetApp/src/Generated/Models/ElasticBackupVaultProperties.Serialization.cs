@@ -13,7 +13,6 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> Elastic Backup Vault properties. </summary>
     internal partial class ElasticBackupVaultProperties : IJsonModel<ElasticBackupVaultProperties>
     {
         /// <param name="data"> The data to parse. </param>

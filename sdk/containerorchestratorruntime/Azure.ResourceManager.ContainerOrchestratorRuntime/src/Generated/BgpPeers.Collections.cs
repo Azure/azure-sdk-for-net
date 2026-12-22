@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
                     {
                         yield break;
                     }
-                    BgpPeerListResult result = BgpPeerListResult.FromResponse(response);
+                    ConnectedClusterBgpPeerListResult result = ConnectedClusterBgpPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConnectedClusterBgpPeerData>.FromValues((IReadOnlyList<ConnectedClusterBgpPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
                     {
                         yield break;
                     }
-                    BgpPeerListResult result = BgpPeerListResult.FromResponse(response);
+                    ConnectedClusterBgpPeerListResult result = ConnectedClusterBgpPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ConnectedClusterBgpPeerData>.FromValues((IReadOnlyList<ConnectedClusterBgpPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

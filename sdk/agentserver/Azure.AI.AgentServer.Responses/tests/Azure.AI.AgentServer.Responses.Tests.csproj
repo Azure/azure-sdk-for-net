@@ -41,7 +41,7 @@
   <!-- Source project targets RequiredRunnableTargetFrameworks (net8.0+) -->
   <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
     <ProjectReference Include="..\src\Azure.AI.AgentServer.Responses.csproj" />
-    <ProjectReference Include="..\..\Azure.AI.AgentServer.Core\src\Azure.AI.AgentServer.Core.csproj" />
+    <PackageReference Include="Azure.AI.AgentServer.Core" />
   </ItemGroup>
 
   <!-- Exclude all test source files for legacy frameworks — no source project to test -->

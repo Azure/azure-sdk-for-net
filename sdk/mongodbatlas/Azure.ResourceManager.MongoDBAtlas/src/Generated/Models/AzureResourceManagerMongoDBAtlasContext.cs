@@ -36,7 +36,6 @@ namespace Azure.ResourceManager.MongoDBAtlas
     [ModelReaderWriterBuildable(typeof(MongoDBAtlasTierLimitReachedResult))]
     [ModelReaderWriterBuildable(typeof(MongoDBAtlasTierRegions))]
     [ModelReaderWriterBuildable(typeof(MongoDBAtlasUserDetails))]
-    [ModelReaderWriterBuildable(typeof(OrganizationResourceListResult))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]

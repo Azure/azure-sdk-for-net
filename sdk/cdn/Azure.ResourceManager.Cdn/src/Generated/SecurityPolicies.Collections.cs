@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    SecurityPolicyListResult result = SecurityPolicyListResult.FromResponse(response);
+                    FrontDoorSecurityPolicyListResult result = FrontDoorSecurityPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorSecurityPolicyData>.FromValues((IReadOnlyList<FrontDoorSecurityPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Cdn
                     {
                         yield break;
                     }
-                    SecurityPolicyListResult result = SecurityPolicyListResult.FromResponse(response);
+                    FrontDoorSecurityPolicyListResult result = FrontDoorSecurityPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<FrontDoorSecurityPolicyData>.FromValues((IReadOnlyList<FrontDoorSecurityPolicyData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

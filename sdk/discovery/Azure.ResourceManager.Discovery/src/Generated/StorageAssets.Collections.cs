@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    StorageAssetListResult result = StorageAssetListResult.FromResponse(response);
+                    DiscoveryStorageAssetListResult result = DiscoveryStorageAssetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryStorageAssetData>.FromValues((IReadOnlyList<DiscoveryStorageAssetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Discovery
                     {
                         yield break;
                     }
-                    StorageAssetListResult result = StorageAssetListResult.FromResponse(response);
+                    DiscoveryStorageAssetListResult result = DiscoveryStorageAssetListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DiscoveryStorageAssetData>.FromValues((IReadOnlyList<DiscoveryStorageAssetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Relay
                     {
                         yield break;
                     }
-                    AuthorizationRuleListResult result = AuthorizationRuleListResult.FromResponse(response);
+                    RelayAuthorizationRuleListResult result = RelayAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RelayAuthorizationRuleData>.FromValues((IReadOnlyList<RelayAuthorizationRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Relay
                     {
                         yield break;
                     }
-                    AuthorizationRuleListResult result = AuthorizationRuleListResult.FromResponse(response);
+                    RelayAuthorizationRuleListResult result = RelayAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RelayAuthorizationRuleData>.FromValues((IReadOnlyList<RelayAuthorizationRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.Relay
                     {
                         yield break;
                     }
-                    HybridConnectionListResult result = HybridConnectionListResult.FromResponse(response);
+                    RelayHybridConnectionListResult result = RelayHybridConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RelayHybridConnectionData>.FromValues((IReadOnlyList<RelayHybridConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.Relay
                     {
                         yield break;
                     }
-                    HybridConnectionListResult result = HybridConnectionListResult.FromResponse(response);
+                    RelayHybridConnectionListResult result = RelayHybridConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RelayHybridConnectionData>.FromValues((IReadOnlyList<RelayHybridConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

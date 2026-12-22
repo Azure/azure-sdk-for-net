@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Databricks
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    DatabricksWorkspaceListResult result = DatabricksWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabricksWorkspaceData>.FromValues((IReadOnlyList<DatabricksWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Databricks
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    DatabricksWorkspaceListResult result = DatabricksWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabricksWorkspaceData>.FromValues((IReadOnlyList<DatabricksWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Databricks
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    DatabricksWorkspaceListResult result = DatabricksWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabricksWorkspaceData>.FromValues((IReadOnlyList<DatabricksWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Databricks
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    DatabricksWorkspaceListResult result = DatabricksWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DatabricksWorkspaceData>.FromValues((IReadOnlyList<DatabricksWorkspaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

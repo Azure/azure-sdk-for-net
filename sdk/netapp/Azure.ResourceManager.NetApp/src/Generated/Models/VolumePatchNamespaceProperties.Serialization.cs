@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 return null;
             }
-            OriginVolume? originVolume = default;
+            NetAppOriginVolumeState? originVolume = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     {
                         continue;
                     }
-                    originVolume = new OriginVolume(prop.Value.GetString());
+                    originVolume = new NetAppOriginVolumeState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

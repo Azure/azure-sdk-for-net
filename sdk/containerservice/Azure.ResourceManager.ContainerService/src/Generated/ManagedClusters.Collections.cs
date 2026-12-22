@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    ManagedClusterListResult result = ManagedClusterListResult.FromResponse(response);
+                    ContainerServiceManagedClusterListResult result = ContainerServiceManagedClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceManagedClusterData>.FromValues((IReadOnlyList<ContainerServiceManagedClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    ManagedClusterListResult result = ManagedClusterListResult.FromResponse(response);
+                    ContainerServiceManagedClusterListResult result = ContainerServiceManagedClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceManagedClusterData>.FromValues((IReadOnlyList<ContainerServiceManagedClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    ManagedClusterListResult result = ManagedClusterListResult.FromResponse(response);
+                    ContainerServiceManagedClusterListResult result = ContainerServiceManagedClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceManagedClusterData>.FromValues((IReadOnlyList<ContainerServiceManagedClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.ContainerService
                     {
                         yield break;
                     }
-                    ManagedClusterListResult result = ManagedClusterListResult.FromResponse(response);
+                    ContainerServiceManagedClusterListResult result = ContainerServiceManagedClusterListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceManagedClusterData>.FromValues((IReadOnlyList<ContainerServiceManagedClusterData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
