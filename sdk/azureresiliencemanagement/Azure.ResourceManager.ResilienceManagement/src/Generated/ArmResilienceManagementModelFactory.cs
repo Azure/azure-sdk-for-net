@@ -511,7 +511,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
         /// <param name="copyOption"> The behavior when a copied file already exists. </param>
         /// <returns> A new <see cref="Models.FileShareRecoveryConfig"/> instance for mocking. </returns>
-        public static FileShareRecoveryConfig FileShareRecoveryConfig(string targetNamePrefix = default, TargetResourceSpecification storageAccount = default, string targetFolderPath = default, ManagedServiceIdentity identity = default, FileShareCopyOption? copyOption = default)
+        public static FileShareRecoveryConfig FileShareRecoveryConfig(string targetNamePrefix = default, TargetResourceSpecification storageAccount = default, string targetFolderPath = default, ManagedServiceIdentity identity = default, FileShareRecoveryCopyOption? copyOption = default)
         {
             return new FileShareRecoveryConfig(
                 WorkloadType.AzureFileShare,
@@ -2346,11 +2346,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Definition of a resilience goal requirement copied from the goal assignment. </summary>
-        /// <param name="isZonalResiliencyRequired"> Whether the goal is required for the service group. </param>
+        /// <param name="isRequired"> Whether the goal is required for the service group. </param>
         /// <returns> A new <see cref="Models.UnifiedResilienceItemGoalRequirement"/> instance for mocking. </returns>
-        public static UnifiedResilienceItemGoalRequirement UnifiedResilienceItemGoalRequirement(bool isZonalResiliencyRequired = default)
+        public static UnifiedResilienceItemGoalRequirement UnifiedResilienceItemGoalRequirement(bool isRequired = default)
         {
-            return new UnifiedResilienceItemGoalRequirement(isZonalResiliencyRequired, default);
+            return new UnifiedResilienceItemGoalRequirement(isRequired, default);
         }
 
         /// <summary> Definition of the resiliency posture computed for the unified resilience item. </summary>

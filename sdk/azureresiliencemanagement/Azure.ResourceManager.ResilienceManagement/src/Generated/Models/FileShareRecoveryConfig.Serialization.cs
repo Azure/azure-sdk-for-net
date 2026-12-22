@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             TargetResourceSpecification storageAccount = default;
             string targetFolderPath = default;
             ManagedServiceIdentity identity = default;
-            FileShareCopyOption? copyOption = default;
+            FileShareRecoveryCopyOption? copyOption = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("workloadType"u8))
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    copyOption = new FileShareCopyOption(prop.Value.GetString());
+                    copyOption = new FileShareRecoveryCopyOption(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

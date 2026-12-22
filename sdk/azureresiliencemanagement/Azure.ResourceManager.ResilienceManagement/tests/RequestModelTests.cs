@@ -99,11 +99,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
         {
             var goals = ArmResilienceManagementModelFactory.ResilienceManagementGoalsInfo(
                 assignmentId: new ResourceIdentifier("/providers/Microsoft.Management/serviceGroups/test/providers/Microsoft.AzureResilienceManagement/goalAssignments/test"),
-                zonalResiliency: zonal.HasValue ? ArmResilienceManagementModelFactory.UnifiedResilienceItemGoalRequirement(zonal.Value) : null,
-                regionalResiliency: regional.HasValue ? ArmResilienceManagementModelFactory.UnifiedResilienceItemGoalRequirement(regional.Value) : null);
+                zonalResiliency: zonal.HasValue ? ArmResilienceManagementModelFactory.UnifiedResilienceItemGoalRequirement(isRequired: zonal.Value) : null,
+                regionalResiliency: regional.HasValue ? ArmResilienceManagementModelFactory.UnifiedResilienceItemGoalRequirement(isRequired: regional.Value) : null);
 
-            Assert.That(goals.ZonalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(zonal));
-            Assert.That(goals.RegionalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(regional));
+            Assert.That(goals.ZonalResiliency?.IsRequired, Is.EqualTo(zonal));
+            Assert.That(goals.RegionalResiliency?.IsRequired, Is.EqualTo(regional));
             Assert.That(goals.IsZonalResiliencyRequired, Is.EqualTo(zonal));
             BinaryData data = ModelReaderWriter.Write(goals, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
             using JsonDocument json = JsonDocument.Parse(data);
@@ -125,8 +125,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             }
 
             var roundTrip = ModelReaderWriter.Read<ResilienceManagementGoalsInfo>(data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
-            Assert.That(roundTrip.ZonalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(zonal));
-            Assert.That(roundTrip.RegionalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(regional));
+            Assert.That(roundTrip.ZonalResiliency?.IsRequired, Is.EqualTo(zonal));
+            Assert.That(roundTrip.RegionalResiliency?.IsRequired, Is.EqualTo(regional));
             Assert.That(roundTrip.IsZonalResiliencyRequired, Is.EqualTo(zonal));
         }
 
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             var goals = factory(assignmentId, zonal);
 
             Assert.That(goals.AssignmentId, Is.EqualTo(assignmentId));
-            Assert.That(goals.ZonalResiliency?.IsZonalResiliencyRequired, Is.EqualTo(zonal));
+            Assert.That(goals.ZonalResiliency?.IsRequired, Is.EqualTo(zonal));
             Assert.That(goals.IsZonalResiliencyRequired, Is.EqualTo(zonal));
             Assert.That(goals.RegionalResiliency, Is.Null);
             using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(goals, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             var targetScope = new TargetScope(Guid.Empty, AzureLocation.WestUS);
             var workload = new FileShareRecoveryConfig(new TargetResourceSpecification(new ResourceType("Microsoft.Storage/storageAccounts")))
             {
-                CopyOption = FileShareCopyOption.Overwrite
+                CopyOption = FileShareRecoveryCopyOption.Overwrite
             };
             Assert.Throws<ArgumentNullException>(() => new RecoveryConfigProfileProperties(null, workload));
             Assert.Throws<ArgumentNullException>(() => new RecoveryConfigProfileProperties(targetScope, null));
@@ -349,7 +349,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
         [Test]
         public void SqlDatabaseRecoveryConfigRoundTripsWithOverwriteOptionAndIsNonRecoverable()
         {
-            var vmId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/sqlvm1");
+            var vmId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/sql-vm1");
             var vaultId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.RecoveryServices/vaults/vault1");
             var config = new SqlDatabaseInAzureVmRecoveryConfig
             {

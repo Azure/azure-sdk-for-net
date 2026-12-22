@@ -949,7 +949,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public static Azure.ResourceManager.ResilienceManagement.Models.DrillUpdateProperties DrillUpdateProperties(Azure.ResourceManager.ResilienceManagement.Models.RecoveryPlanPropertiesOfDrill recoveryPlanProperties = null, Azure.ResourceManager.ResilienceManagement.Models.GoalAssignmentPropertiesOfDrill goalAssignmentProperties = null, Azure.ResourceManager.ResilienceManagement.Models.AssetPropertiesOfDrill drillAssetProperties = null, Azure.ResourceManager.ResilienceManagement.Models.ChaosResourcePropertiesOfDrill chaosResourceProperties = null, Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementRbacSetupMode? rbacSetupMode = default(Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementRbacSetupMode?), Azure.ResourceManager.ResilienceManagement.Models.MonitoringPropertiesOfDrill monitoringProperties = null, Azure.ResourceManager.ResilienceManagement.Models.HealthModelMonitoringProperties healthModelMonitoringProperties = null, Azure.ResourceManager.ResilienceManagement.Models.SliMonitoringProperties sliMonitoringProperties = null) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.Models.FaultDetails FaultDetails(string faultUrn = null, string faultName = null, Azure.Core.ResourceIdentifier targetResourceId = null) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.Models.FaultProperties FaultProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.ResilienceManagement.Models.FaultDetails> availableFaults = null, Azure.ResourceManager.ResilienceManagement.Models.FaultDetails defaultFault = null, Azure.ResourceManager.ResilienceManagement.Models.FaultDetails overriddenDefaultFault = null, Azure.ResourceManager.ResilienceManagement.Models.CustomFaultDetails customFault = null) { throw null; }
-        public static Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryConfig FileShareRecoveryConfig(string targetNamePrefix = null, Azure.ResourceManager.ResilienceManagement.Models.TargetResourceSpecification storageAccount = null, string targetFolderPath = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption? copyOption = default(Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption?)) { throw null; }
+        public static Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryConfig FileShareRecoveryConfig(string targetNamePrefix = null, Azure.ResourceManager.ResilienceManagement.Models.TargetResourceSpecification storageAccount = null, string targetFolderPath = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption? copyOption = default(Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption?)) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.GoalAssignmentData GoalAssignmentData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.ResilienceManagement.Models.GoalAssignmentProperties properties = null) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.Models.GoalAssignmentProperties GoalAssignmentProperties(bool isZonalResiliencyRequired, System.Collections.Generic.IEnumerable<Azure.ResourceManager.ResilienceManagement.Models.ServiceLevelTarget> serviceLevelResources, Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementProvisioningState? provisioningState, Azure.ResponseError errorDetails) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.Models.GoalAssignmentProperties GoalAssignmentProperties(bool isZonalResiliencyRequired = false, bool? isRegionalResiliencyRequired = default(bool?), Azure.ResourceManager.ResilienceManagement.Models.RegionalObjectives regionalObjectives = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.ResilienceManagement.Models.ServiceLevelTarget> serviceLevelResources = null, Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementProvisioningState? provisioningState = default(Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementProvisioningState?), Azure.ResponseError errorDetails = null) { throw null; }
@@ -1052,7 +1052,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public static Azure.ResourceManager.ResilienceManagement.Models.TestFailoverCleanupContent TestFailoverCleanupContent(string comments = null) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemBillingInfo UnifiedResilienceItemBillingInfo(Azure.Core.ResourceIdentifier usagePlanArmId = null, Azure.Core.ResourceIdentifier usagePlanEnrollmentArmId = null, System.DateTimeOffset? usagePlanEnrollmentCreatedOn = default(System.DateTimeOffset?), System.DateTimeOffset? usagePlanEnrollmentLastUpdatedOn = default(System.DateTimeOffset?), Azure.ResponseError errorDetails = null) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.UnifiedResilienceItemData UnifiedResilienceItemData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemGoalRequirement UnifiedResilienceItemGoalRequirement(bool isZonalResiliencyRequired = false) { throw null; }
+        public static Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemGoalRequirement UnifiedResilienceItemGoalRequirement(bool isRequired = false) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemProperties UnifiedResilienceItemProperties(Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementProvisioningState? provisioningState = default(Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementProvisioningState?), Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementGoalsInfo goals = null, Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemResiliencyPosture resiliencyPosture = null, Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemBillingInfo billingInfo = null, System.DateTimeOffset lastModifiedOn = default(System.DateTimeOffset)) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemProperties UnifiedResilienceItemProperties(Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementProvisioningState? provisioningState, Azure.ResourceManager.ResilienceManagement.Models.ResilienceManagementGoalsInfo goals, Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemZonalResiliencyPosture zonalResiliency, Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemBillingInfo billingInfo, System.DateTimeOffset lastModifiedOn) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemRegionalResiliencyPosture UnifiedResilienceItemRegionalResiliencyPosture(long? enabledResourceCount = default(long?), long? notEnabledResourceCount = default(long?), long? notEvaluatedResourceCount = default(long?), long? userConfirmationNeededCount = default(long?), System.DateTimeOffset? evaluationOn = default(System.DateTimeOffset?), Azure.ResourceManager.ResilienceManagement.Models.IsoDuration? estimatedRecoveryPointObjective = default(Azure.ResourceManager.ResilienceManagement.Models.IsoDuration?)) { throw null; }
@@ -2011,27 +2011,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.ResilienceManagement.Models.FaultProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.ResilienceManagement.Models.FaultProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct FileShareCopyOption : System.IEquatable<Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public FileShareCopyOption(string value) { throw null; }
-        public static Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption Overwrite { get { throw null; } }
-        public static Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption Skip { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption left, Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption right) { throw null; }
-        public static implicit operator Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption left, Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption right) { throw null; }
-        public override string ToString() { throw null; }
-    }
     public partial class FileShareRecoveryConfig : Azure.ResourceManager.ResilienceManagement.Models.WorkloadConfig, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryConfig>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryConfig>
     {
         public FileShareRecoveryConfig(Azure.ResourceManager.ResilienceManagement.Models.TargetResourceSpecification storageAccount) { }
-        public Azure.ResourceManager.ResilienceManagement.Models.FileShareCopyOption? CopyOption { get { throw null; } set { } }
+        public Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption? CopyOption { get { throw null; } set { } }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.ResourceManager.ResilienceManagement.Models.TargetResourceSpecification StorageAccount { get { throw null; } set { } }
         public string TargetFolderPath { get { throw null; } set { } }
@@ -2045,6 +2028,23 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryConfig System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryConfig>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryConfig>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryConfig>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct FileShareRecoveryCopyOption : System.IEquatable<Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public FileShareRecoveryCopyOption(string value) { throw null; }
+        public static Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption Overwrite { get { throw null; } }
+        public static Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption Skip { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption left, Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption right) { throw null; }
+        public static implicit operator Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption left, Azure.ResourceManager.ResilienceManagement.Models.FileShareRecoveryCopyOption right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class GoalAssignmentProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.ResilienceManagement.Models.GoalAssignmentProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.ResilienceManagement.Models.GoalAssignmentProperties>
     {
@@ -4219,7 +4219,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     public partial class UnifiedResilienceItemGoalRequirement : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemGoalRequirement>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemGoalRequirement>
     {
         internal UnifiedResilienceItemGoalRequirement() { }
-        public bool IsZonalResiliencyRequired { get { throw null; } }
+        public bool IsRequired { get { throw null; } }
         protected virtual Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemGoalRequirement JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.ResilienceManagement.Models.UnifiedResilienceItemGoalRequirement PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }

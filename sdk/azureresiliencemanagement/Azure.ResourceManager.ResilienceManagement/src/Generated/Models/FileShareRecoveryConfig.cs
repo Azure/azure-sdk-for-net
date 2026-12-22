@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetFolderPath"> The destination folder path in the target file share. </param>
         /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
         /// <param name="copyOption"> The behavior when a copied file already exists. </param>
-        internal FileShareRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string targetNamePrefix, TargetResourceSpecification storageAccount, string targetFolderPath, ManagedServiceIdentity identity, FileShareCopyOption? copyOption) : base(workloadType, additionalBinaryDataProperties)
+        internal FileShareRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string targetNamePrefix, TargetResourceSpecification storageAccount, string targetFolderPath, ManagedServiceIdentity identity, FileShareRecoveryCopyOption? copyOption) : base(workloadType, additionalBinaryDataProperties)
         {
             TargetNamePrefix = targetNamePrefix;
             StorageAccount = storageAccount;
@@ -55,6 +55,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The behavior when a copied file already exists. </summary>
-        public FileShareCopyOption? CopyOption { get; set; }
+        public FileShareRecoveryCopyOption? CopyOption { get; set; }
     }
 }
