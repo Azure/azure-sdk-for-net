@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
     {
         private readonly string _value;
         /// <summary> PaaSPreferred - Strategy type. </summary>
-        private const string PaaSPreferredValue = "PaaSPreferred";
+        private const string PaasPreferredValue = "PaaSPreferred";
         /// <summary> CostOptimized - Strategy type. </summary>
         private const string CostOptimizedValue = "CostOptimized";
         /// <summary> EffortOptimized - Strategy type. </summary>
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> PaaSPreferred - Strategy type. </summary>
-        public static ContainerAppsAssessmentStrategyType PaaSPreferred { get; } = new ContainerAppsAssessmentStrategyType(PaaSPreferredValue);
+        public static ContainerAppsAssessmentStrategyType PaasPreferred { get; } = new ContainerAppsAssessmentStrategyType(PaasPreferredValue);
 
         /// <summary> CostOptimized - Strategy type. </summary>
         public static ContainerAppsAssessmentStrategyType CostOptimized { get; } = new ContainerAppsAssessmentStrategyType(CostOptimizedValue);

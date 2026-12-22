@@ -18,11 +18,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Unknown - Migration Platform. </summary>
         private const string UnknownValue = "Unknown";
         /// <summary> PaaS - Migration Platform. </summary>
-        private const string PaaSValue = "PaaS";
+        private const string PaasValue = "PaaS";
         /// <summary> IaaS - Migration Platform. </summary>
-        private const string IaaSValue = "IaaS";
+        private const string IaasValue = "IaaS";
         /// <summary> SaaS - Migration Platform. </summary>
-        private const string SaaSValue = "SaaS";
+        private const string SaasValue = "SaaS";
 
         /// <summary> Initializes a new instance of <see cref="MigrationPlatform"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -38,13 +38,13 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public static MigrationPlatform Unknown { get; } = new MigrationPlatform(UnknownValue);
 
         /// <summary> PaaS - Migration Platform. </summary>
-        public static MigrationPlatform PaaS { get; } = new MigrationPlatform(PaaSValue);
+        public static MigrationPlatform Paas { get; } = new MigrationPlatform(PaasValue);
 
         /// <summary> IaaS - Migration Platform. </summary>
-        public static MigrationPlatform IaaS { get; } = new MigrationPlatform(IaaSValue);
+        public static MigrationPlatform Iaas { get; } = new MigrationPlatform(IaasValue);
 
         /// <summary> SaaS - Migration Platform. </summary>
-        public static MigrationPlatform SaaS { get; } = new MigrationPlatform(SaaSValue);
+        public static MigrationPlatform Saas { get; } = new MigrationPlatform(SaasValue);
 
         /// <summary> Determines if two <see cref="MigrationPlatform"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -1250,7 +1250,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public ContainerAppsAssessmentStrategyType(string value) { throw null; }
         public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.ContainerAppsAssessmentStrategyType CostOptimized { get { throw null; } }
         public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.ContainerAppsAssessmentStrategyType EffortOptimized { get { throw null; } }
-        public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.ContainerAppsAssessmentStrategyType PaaSPreferred { get { throw null; } }
+        public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.ContainerAppsAssessmentStrategyType PaasPreferred { get { throw null; } }
         public bool Equals(Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.ContainerAppsAssessmentStrategyType other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }
@@ -1561,9 +1561,9 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         private readonly object _dummy;
         private readonly int _dummyPrimitive;
         public MigrationPlatform(string value) { throw null; }
-        public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.MigrationPlatform IaaS { get { throw null; } }
-        public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.MigrationPlatform PaaS { get { throw null; } }
-        public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.MigrationPlatform SaaS { get { throw null; } }
+        public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.MigrationPlatform Iaas { get { throw null; } }
+        public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.MigrationPlatform Paas { get { throw null; } }
+        public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.MigrationPlatform Saas { get { throw null; } }
         public static Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.MigrationPlatform Unknown { get { throw null; } }
         public bool Equals(Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models.MigrationPlatform other) { throw null; }
         public override bool Equals(object obj) { throw null; }
