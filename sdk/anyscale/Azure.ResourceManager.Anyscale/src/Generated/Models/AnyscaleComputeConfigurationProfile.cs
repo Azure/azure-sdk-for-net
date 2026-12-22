@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         {
             Argument.AssertNotNull(headNode, nameof(headNode));
 
-            CloudResourceIds = new ChangeTrackingList<ResourceIdentifier>();
+            ComputeResourceIds = new ChangeTrackingList<ResourceIdentifier>();
             HeadNode = headNode;
             WorkerNodes = new ChangeTrackingList<AnyscaleWorkerNode>();
             Zones = new ChangeTrackingList<string>();
@@ -34,16 +34,16 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="AnyscaleComputeConfigurationProfile"/>. </summary>
-        /// <param name="cloudResourceIds"> The resource IDs of the cloud resources to use for this compute config under the Anyscale cloud to launch the cluster. If not specified, all cloud resources will be used. </param>
+        /// <param name="computeResourceIds"> The resource IDs of the cloud resources to use for this compute config under the Anyscale cloud to launch the cluster. If not specified, all cloud resources will be used. </param>
         /// <param name="headNode"> The node type to use for the head node. </param>
         /// <param name="workerNodes"> The node types to use for the worker nodes. </param>
         /// <param name="zones"> The availability zones that sessions are allowed to be launched in, e.g. "eastus-1". If not specified or "any" is provided as the option, any AZ may be used. If "any" is provided, it must be the only item in the list. </param>
         /// <param name="advancedInstanceConfiguration"> Advanced configurations for this deployment compute config to pass to the cloud provider when launching this instance. </param>
         /// <param name="flags"> A set of advanced cluster-level flags that can be used to configure a particular workload. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AnyscaleComputeConfigurationProfile(IList<ResourceIdentifier> cloudResourceIds, AnyscaleNodeType headNode, IList<AnyscaleWorkerNode> workerNodes, IList<string> zones, string advancedInstanceConfiguration, IDictionary<string, BinaryData> flags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AnyscaleComputeConfigurationProfile(IList<ResourceIdentifier> computeResourceIds, AnyscaleNodeType headNode, IList<AnyscaleWorkerNode> workerNodes, IList<string> zones, string advancedInstanceConfiguration, IDictionary<string, BinaryData> flags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            CloudResourceIds = cloudResourceIds;
+            ComputeResourceIds = computeResourceIds;
             HeadNode = headNode;
             WorkerNodes = workerNodes;
             Zones = zones;
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> The resource IDs of the cloud resources to use for this compute config under the Anyscale cloud to launch the cluster. If not specified, all cloud resources will be used. </summary>
-        public IList<ResourceIdentifier> CloudResourceIds { get; }
+        public IList<ResourceIdentifier> ComputeResourceIds { get; }
 
         /// <summary> The node type to use for the head node. </summary>
         public AnyscaleNodeType HeadNode { get; set; }

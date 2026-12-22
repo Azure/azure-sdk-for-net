@@ -206,22 +206,22 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> One compute config option. </summary>
-        /// <param name="cloudResourceIds"> The resource IDs of the cloud resources to use for this compute config under the Anyscale cloud to launch the cluster. If not specified, all cloud resources will be used. </param>
+        /// <param name="computeResourceIds"> The resource IDs of the cloud resources to use for this compute config under the Anyscale cloud to launch the cluster. If not specified, all cloud resources will be used. </param>
         /// <param name="headNode"> The node type to use for the head node. </param>
         /// <param name="workerNodes"> The node types to use for the worker nodes. </param>
         /// <param name="zones"> The availability zones that sessions are allowed to be launched in, e.g. "eastus-1". If not specified or "any" is provided as the option, any AZ may be used. If "any" is provided, it must be the only item in the list. </param>
         /// <param name="advancedInstanceConfiguration"> Advanced configurations for this deployment compute config to pass to the cloud provider when launching this instance. </param>
         /// <param name="flags"> A set of advanced cluster-level flags that can be used to configure a particular workload. </param>
         /// <returns> A new <see cref="Models.AnyscaleComputeConfigurationProfile"/> instance for mocking. </returns>
-        public static AnyscaleComputeConfigurationProfile AnyscaleComputeConfigurationProfile(IEnumerable<ResourceIdentifier> cloudResourceIds = default, AnyscaleNodeType headNode = default, IEnumerable<AnyscaleWorkerNode> workerNodes = default, IEnumerable<string> zones = default, string advancedInstanceConfiguration = default, IDictionary<string, BinaryData> flags = default)
+        public static AnyscaleComputeConfigurationProfile AnyscaleComputeConfigurationProfile(IEnumerable<ResourceIdentifier> computeResourceIds = default, AnyscaleNodeType headNode = default, IEnumerable<AnyscaleWorkerNode> workerNodes = default, IEnumerable<string> zones = default, string advancedInstanceConfiguration = default, IDictionary<string, BinaryData> flags = default)
         {
-            cloudResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
+            computeResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
             workerNodes ??= new ChangeTrackingList<AnyscaleWorkerNode>();
             zones ??= new ChangeTrackingList<string>();
             flags ??= new ChangeTrackingDictionary<string, BinaryData>();
 
             return new AnyscaleComputeConfigurationProfile(
-                (cloudResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                (computeResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 headNode,
                 (workerNodes ?? new ChangeTrackingList<AnyscaleWorkerNode>()).ToList(),
                 (zones ?? new ChangeTrackingList<string>()).ToList(),

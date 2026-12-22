@@ -84,6 +84,34 @@ namespace Azure.ResourceManager.Anyscale.Tests
             Assert.That(roundTripped.Flags["allowSpot"].ToString(), Is.EqualTo("true"));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ComputeResourceIdsRoundTripWithOriginalWireName(bool useModelFactory)
+        {
+            var computeResourceId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Anyscale.Platform/clouds/cloud/cloudResources/compute");
+            var headNode = new AnyscaleNodeType("head");
+            AnyscaleComputeConfigurationProfile profile;
+            if (useModelFactory)
+            {
+                profile = ArmAnyscaleModelFactory.AnyscaleComputeConfigurationProfile(
+                    computeResourceIds: new[] { computeResourceId }, headNode: headNode);
+            }
+            else
+            {
+                profile = new AnyscaleComputeConfigurationProfile(headNode);
+                profile.ComputeResourceIds.Add(computeResourceId);
+            }
+
+            BinaryData serialized = ModelReaderWriter.Write(profile);
+            using (JsonDocument doc = JsonDocument.Parse(serialized))
+            {
+                Assert.That(doc.RootElement.GetProperty("cloudResourceNames")[0].GetString(), Is.EqualTo(computeResourceId.ToString()));
+            }
+
+            AnyscaleComputeConfigurationProfile roundTripped = ModelReaderWriter.Read<AnyscaleComputeConfigurationProfile>(serialized);
+            Assert.That(roundTripped.ComputeResourceIds, Is.EqualTo(new[] { computeResourceId }));
+        }
+
         [Test]
         public void RenamedPatchPropertiesAndModelFactorySerializeExpectedWirePayload()
         {

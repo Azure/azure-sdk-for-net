@@ -80,11 +80,11 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 throw new FormatException($"The model {nameof(AnyscaleComputeConfigurationProfile)} does not support writing '{format}' format.");
             }
-            if (Optional.IsCollectionDefined(CloudResourceIds))
+            if (Optional.IsCollectionDefined(ComputeResourceIds))
             {
                 writer.WritePropertyName("cloudResourceNames"u8);
                 writer.WriteStartArray();
-                foreach (ResourceIdentifier item in CloudResourceIds)
+                foreach (ResourceIdentifier item in ComputeResourceIds)
                 {
                     if (item == null)
                     {
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 return null;
             }
-            IList<ResourceIdentifier> cloudResourceIds = default;
+            IList<ResourceIdentifier> computeResourceIds = default;
             AnyscaleNodeType headNode = default;
             IList<AnyscaleWorkerNode> workerNodes = default;
             IList<string> zones = default;
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                             array.Add(new ResourceIdentifier(item.GetString()));
                         }
                     }
-                    cloudResourceIds = array;
+                    computeResourceIds = array;
                     continue;
                 }
                 if (prop.NameEquals("headNode"u8))
@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                 }
             }
             return new AnyscaleComputeConfigurationProfile(
-                cloudResourceIds ?? new ChangeTrackingList<ResourceIdentifier>(),
+                computeResourceIds ?? new ChangeTrackingList<ResourceIdentifier>(),
                 headNode,
                 workerNodes ?? new ChangeTrackingList<AnyscaleWorkerNode>(),
                 zones ?? new ChangeTrackingList<string>(),
