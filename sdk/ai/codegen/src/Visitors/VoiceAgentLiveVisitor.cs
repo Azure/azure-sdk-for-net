@@ -327,29 +327,6 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
         factory.Update(methods: methods);
     }
 
-    // Keep the published factories independent of preview parameters on the full constructor.
-    private static void AddFactoryConstructor(ModelProvider model, bool includePostCall)
-    {
-        ConstructorSignature constructor = model.FullConstructor.Signature;
-        bool Omit(ParameterProvider parameter) =>
-            parameter.Name == "telephony" || (!includePostCall && parameter.Name == "postCall");
-
-        ParameterProvider[] parameters = constructor.Parameters.Where(parameter => !Omit(parameter))
-            .Select(parameter => new ParameterProvider(parameter.Name, parameter.Description, parameter.Type,
-                attributes: parameter.Attributes)).ToArray();
-        if (parameters.Length == constructor.Parameters.Count)
-        {
-            return;
-        }
-        ConstructorProvider overload = new(
-            new ConstructorSignature(model.Type, constructor.Description, MethodSignatureModifiers.Internal,
-                parameters,
-                initializer: new ConstructorInitializer(false, constructor.Parameters.Select(parameter =>
-                    Omit(parameter) ? Null : parameters.Single(candidate => candidate.Name == parameter.Name).AsVariable()).ToArray())),
-            Array.Empty<MethodBodyStatement>(), model);
-        model.Update(constructors: [.. model.Constructors, overload]);
-    }
-
     private void AddStableRealtimeFactory(TypeProvider factory)
     {
         MethodProvider previewFactory = factory.Methods.SingleOrDefault(method =>
@@ -382,16 +359,26 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
                 collectionInitializers.Add(parameter.Declaration.RequestedName, initializer.Type);
             }
         }
-        // The custom factories bind to the original constructors, with and without postCall.
+        // The GA factory must not call a constructor whose signature exposes the preview configuration.
         ModelProvider model = _models["VoiceAgentDefinition"];
-        AddFactoryConstructor(model, includePostCall: false);
-        AddFactoryConstructor(model, includePostCall: true);
+        ConstructorSignature constructor = model.FullConstructor.Signature;
+        ParameterProvider[] constructorParameters = constructor.Parameters.Where(parameter => parameter.Name != "postCall")
+            .Select(parameter => new ParameterProvider(parameter.Name, parameter.Description, parameter.Type,
+                attributes: parameter.Attributes)).ToArray();
+        ConstructorProvider stableConstructor = new(
+            new ConstructorSignature(model.Type, constructor.Description, MethodSignatureModifiers.Internal,
+                constructorParameters,
+                initializer: new ConstructorInitializer(false, constructor.Parameters.Select(parameter =>
+                    parameter.Name == "postCall" ? Null :
+                        constructorParameters.Single(candidate => candidate.Name == parameter.Name).AsVariable()).ToArray())),
+            Array.Empty<MethodBodyStatement>(), model);
+        model.Update(constructors: [.. model.Constructors, stableConstructor]);
 
         MethodSignature signature = previewFactory.Signature;
         ParameterProvider[] orderedParameters =
         [
             .. RealtimeFactoryParameters.Select(name => signature.Parameters.Single(parameter => parameter.Name == name)),
-            .. signature.Parameters.Where(parameter => parameter.Name is not ("kind" or "subProtocol" or "telephony") &&
+            .. signature.Parameters.Where(parameter => parameter.Name is not ("kind" or "subProtocol") &&
                 !RealtimeFactoryParameters.Contains(parameter.Name))
         ];
         ParameterProvider[] stableParameters = orderedParameters.Where(parameter => parameter.Name != "postCall")
@@ -435,7 +422,7 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
         }
         Dictionary<string, ParameterProvider> byName = parameters.ToDictionary(parameter => parameter.Name);
         ValueExpression[] arguments = model.FullConstructor.Signature.Parameters
-            .Where(parameter => parameter.Name != "telephony" && (parameter.Name != "postCall" || byName.ContainsKey(parameter.Name)))
+            .Where(parameter => parameter.Name != "postCall" || byName.ContainsKey(parameter.Name))
             .Select(parameter =>
             {
                 if (parameter.Name == "kind")
@@ -467,7 +454,6 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
             return;
         }
         bool hasKindParameter = method.Signature.Parameters.Any(parameter => parameter.Name == "kind");
-        bool hasTelephonyParameter = method.Signature.Parameters.Any(parameter => parameter.Name == "telephony");
         string name = method.Signature.ReturnType.Name;
         string[] originalParameters = name switch
         {
@@ -515,18 +501,12 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
                 .. method.Signature.Parameters.Where(parameter => parameter.Name is not ("kind" or "subProtocol") &&
                     !originalParameters.Contains(parameter.Name))
             ]
-            // Telephony is an optional preview property, not part of the published Base and Live factories.
-            : [.. method.Signature.Parameters.Where(parameter => parameter.Name is not ("kind" or "telephony"))];
-        ModelProvider model = _models[name];
-        if (hasTelephonyParameter)
-        {
-            AddFactoryConstructor(model, includePostCall: false);
-        }
-        IReadOnlyList<ParameterProvider> constructor = model.FullConstructor.Signature.Parameters;
+            : [..method.Signature.Parameters.Where(parameter => parameter.Name != "kind")];
+        IReadOnlyList<ParameterProvider> constructor = _models[name].FullConstructor.Signature.Parameters;
         List<MethodBodyStatement> body = [];
         foreach (MethodBodyStatement statement in method.BodyStatements)
         {
-            if ((hasKindParameter || hasTelephonyParameter) && statement is ExpressionStatement
+            if (hasKindParameter && statement is ExpressionStatement
                 {
                     Expression: KeywordExpression { Expression: NewInstanceExpression instance }
                 })
@@ -538,11 +518,11 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
                 ValueExpression[] arguments = instance.Parameters.Select((argument, index) =>
                     constructor[index].Name switch
                     {
-                        "kind" when hasKindParameter => Literal("voice"),
+                        "kind" => Literal("voice"),
                         "subProtocol" when name == "VoiceAgentLiveDefinition" => Static(constructor[index].Type).Property("Live"),
                         "modelType" when name == "VoiceAgentLiveDefinition" => Literal("self_deployed"),
                         _ => argument
-                    }).Where((_, index) => constructor[index].Name != "telephony").ToArray();
+                    }).ToArray();
                 body.Add(Return(New.Instance(instance.Type, arguments)));
             }
             else

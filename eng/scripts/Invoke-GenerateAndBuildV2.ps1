@@ -120,27 +120,28 @@ function Test-NeedsClientPlugin {
         [string]$emitterPackageJsonPath
     )
 
-    $unbrandedPackage = "eng/http-client-csharp-emitter-package.json"
-    if ($emitterPackageJsonPath) {
-        return $emitterPackageJsonPath -eq (Join-Path $sdkRepoRoot $unbrandedPackage)
-    }
-
-    # init --update-if-exists preserves the existing descriptor, even when the field is absent.
-    Install-ModuleIfNotInstalled "powershell-yaml" "0.4.1" | Import-Module
-    $location = Join-Path $sdkProjectFolder "tsp-location.yaml"
-    if (Test-Path $location -PathType Leaf) {
-        return (ConvertFrom-Yaml (Get-Content $location -Raw -ErrorAction Stop)).emitterPackageJsonPath -eq $unbrandedPackage
-    }
-
-    # For new packages tsp-client uses the first registered emitter with matching options.
-    $config = ConvertFrom-Yaml (Get-Content (Join-Path $sdkRepoRoot "eng/tsp-client-config.yaml") -Raw -ErrorAction Stop)
-    $options = (ConvertFrom-Yaml (Get-Content $tspConfigFile -Raw -ErrorAction Stop)).options
-    foreach ($emitter in $config.supportedEmitters) {
-        if ($options.Keys -ccontains $emitter.name) {
-            return $emitter.path -eq $unbrandedPackage
+    if (!$emitterPackageJsonPath) {
+        Install-ModuleIfNotInstalled "powershell-yaml" "0.4.1" | Import-Module
+        $location = Join-Path $sdkProjectFolder "tsp-location.yaml"
+        if (Test-Path $location -PathType Leaf) {
+            # init --update-if-exists preserves the existing descriptor, even when the field is absent.
+            $emitterPackageJsonPath = (ConvertFrom-Yaml (Get-Content $location -Raw -ErrorAction Stop)).emitterPackageJsonPath
+        } else {
+            # For new packages tsp-client uses the first registered emitter with matching options.
+            $config = ConvertFrom-Yaml (Get-Content (Join-Path $sdkRepoRoot "eng/tsp-client-config.yaml") -Raw -ErrorAction Stop)
+            $options = (ConvertFrom-Yaml (Get-Content $tspConfigFile -Raw -ErrorAction Stop)).options
+            foreach ($emitter in $config.supportedEmitters) {
+                if ($options.Keys -ccontains $emitter.name) {
+                    $emitterPackageJsonPath = $emitter.path
+                    break
+                }
+            }
         }
     }
-    return $false
+
+    return $emitterPackageJsonPath -and
+        [System.IO.Path]::GetFullPath($emitterPackageJsonPath, $sdkRepoRoot) -eq
+        [System.IO.Path]::GetFullPath("eng/http-client-csharp-emitter-package.json", $sdkRepoRoot)
 }
 
 function Update-PackageVersionSuffix {

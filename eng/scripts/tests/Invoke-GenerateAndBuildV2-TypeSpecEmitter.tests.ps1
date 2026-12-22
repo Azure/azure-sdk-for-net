@@ -144,6 +144,7 @@ options:
     It "selects the client plugin for <Name>" -ForEach @(
         @{ Name = "a new unbranded package"; Emitter = $null; Location = $null; Builds = 1 }
         @{ Name = "an existing unbranded package"; Emitter = $null; Location = 'emitterPackageJsonPath: "eng/http-client-csharp-emitter-package.json"'; Builds = 1 }
+        @{ Name = "an existing unbranded package with a dot-relative path"; Emitter = $null; Location = "emitterPackageJsonPath: ./eng/http-client-csharp-emitter-package.json"; Builds = 1 }
         @{ Name = "an existing package without a descriptor"; Emitter = $null; Location = "repo: Azure/azure-rest-api-specs"; Builds = 0 }
         @{ Name = "an unbranded override"; Emitter = "@typespec/http-client-csharp"; Location = "emitterPackageJsonPath: eng/alternate-emitter-package.json"; Builds = 1 }
         @{ Name = "an alternate override"; Emitter = "@test/http-client-csharp-alternate"; Location = "emitterPackageJsonPath: eng/http-client-csharp-emitter-package.json"; Builds = 0 }
