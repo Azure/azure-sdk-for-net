@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using Azure.Core;
@@ -18,6 +19,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     [CodeGenSuppress(nameof(SapHanaInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
     [CodeGenSuppress(nameof(SapAseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
     [CodeGenSuppress(nameof(OracleInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
+    // Keep the GA optional factories unambiguous until https://github.com/Azure/azure-sdk-for-net/issues/65616 is fixed.
+    [CodeGenSuppress(nameof(ResilienceManagementGoalsInfo), typeof(ResourceIdentifier), typeof(UnifiedResilienceItemGoalRequirement), typeof(UnifiedResilienceItemGoalRequirement))]
+    [CodeGenSuppress(nameof(UnifiedResilienceItemProperties), typeof(ResilienceManagementProvisioningState?), typeof(ResilienceManagementGoalsInfo), typeof(UnifiedResilienceItemResiliencyPosture), typeof(UnifiedResilienceItemBillingInfo), typeof(DateTimeOffset))]
     public static partial class ArmResilienceManagementModelFactory
     {
         // Retain the exact GA signature, including its absent regional requirement.
@@ -25,14 +29,68 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="assignmentId"> Arm id of the goal assignment. </param>
         /// <param name="isZonalResiliencyRequired"> Whether zonal resiliency is required. </param>
         /// <returns> A new <see cref="Models.ResilienceManagementGoalsInfo"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ResilienceManagementGoalsInfo ResilienceManagementGoalsInfo(ResourceIdentifier assignmentId, bool? isZonalResiliencyRequired)
+        public static ResilienceManagementGoalsInfo ResilienceManagementGoalsInfo(ResourceIdentifier assignmentId = default, bool? isZonalResiliencyRequired = default)
         {
             return new ResilienceManagementGoalsInfo(
                 assignmentId,
                 isZonalResiliencyRequired.HasValue ? new UnifiedResilienceItemGoalRequirement(isZonalResiliencyRequired.Value) : null,
                 null,
                 default);
+        }
+
+        // A distinct factory name preserves GA optional calls while allowing independent zonal and regional requirements.
+        /// <summary> Definition of goals data in unified resilience item. </summary>
+        /// <param name="assignmentId"> Arm id of the goal assignment. </param>
+        /// <param name="zonalResiliency"> Zonal resiliency goal copied from the goal assignment. </param>
+        /// <param name="regionalResiliency"> Regional resiliency goal copied from the goal assignment. </param>
+        /// <returns> A new <see cref="Models.ResilienceManagementGoalsInfo"/> instance for mocking. </returns>
+        public static ResilienceManagementGoalsInfo ResilienceManagementGoalsInfoWithRequirements(
+            ResourceIdentifier assignmentId = default,
+            UnifiedResilienceItemGoalRequirement zonalResiliency = default,
+            UnifiedResilienceItemGoalRequirement regionalResiliency = default)
+        {
+            return new ResilienceManagementGoalsInfo(assignmentId, zonalResiliency, regionalResiliency, default);
+        }
+
+        // Preserve the GA parameter type and optional defaults rather than competing with the new full-posture factory.
+        /// <summary> Definition of unified resilience item property. </summary>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="goals"> Computed and copied data of resilience goals. </param>
+        /// <param name="zonalResiliency"> The zonal resiliency section of the resiliency posture. </param>
+        /// <param name="billingInfo"> Usage plan and enrollment billing information for the service group. </param>
+        /// <param name="lastModifiedOn"> Last modified time of the unified resilience item. </param>
+        /// <returns> A new <see cref="Models.UnifiedResilienceItemProperties"/> instance for mocking. </returns>
+        public static UnifiedResilienceItemProperties UnifiedResilienceItemProperties(
+            ResilienceManagementProvisioningState? provisioningState = default,
+            ResilienceManagementGoalsInfo goals = default,
+            UnifiedResilienceItemZonalResiliencyPosture zonalResiliency = default,
+            UnifiedResilienceItemBillingInfo billingInfo = default,
+            DateTimeOffset lastModifiedOn = default)
+        {
+            return UnifiedResilienceItemPropertiesWithResiliencyPosture(
+                provisioningState,
+                goals,
+                zonalResiliency is null ? null : new UnifiedResilienceItemResiliencyPosture(zonalResiliency, default, default),
+                billingInfo,
+                lastModifiedOn);
+        }
+
+        // A distinct factory name prevents null and default literals from binding ambiguously to the GA zonal factory.
+        /// <summary> Definition of unified resilience item property. </summary>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="goals"> Computed and copied data of resilience goals. </param>
+        /// <param name="resiliencyPosture"> Resiliency posture computed for the service group. </param>
+        /// <param name="billingInfo"> Usage plan and enrollment billing information for the service group. </param>
+        /// <param name="lastModifiedOn"> Last modified time of the unified resilience item. </param>
+        /// <returns> A new <see cref="Models.UnifiedResilienceItemProperties"/> instance for mocking. </returns>
+        public static UnifiedResilienceItemProperties UnifiedResilienceItemPropertiesWithResiliencyPosture(
+            ResilienceManagementProvisioningState? provisioningState = default,
+            ResilienceManagementGoalsInfo goals = default,
+            UnifiedResilienceItemResiliencyPosture resiliencyPosture = default,
+            UnifiedResilienceItemBillingInfo billingInfo = default,
+            DateTimeOffset lastModifiedOn = default)
+        {
+            return new UnifiedResilienceItemProperties(provisioningState, goals, resiliencyPosture, billingInfo, lastModifiedOn, default);
         }
 
         // The generated compatibility overload constructs the abstract base instead of the unknown subtype.

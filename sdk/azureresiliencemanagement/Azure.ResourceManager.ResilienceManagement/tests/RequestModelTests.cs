@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
         [TestCase(null, null)]
         public void GoalRequirementsKeepIndependentContexts(bool? zonal, bool? regional)
         {
-            var goals = ArmResilienceManagementModelFactory.ResilienceManagementGoalsInfo(
+            var goals = ArmResilienceManagementModelFactory.ResilienceManagementGoalsInfoWithRequirements(
                 assignmentId: new ResourceIdentifier("/providers/Microsoft.Management/serviceGroups/test/providers/Microsoft.AzureResilienceManagement/goalAssignments/test"),
                 zonalResiliency: zonal.HasValue ? ArmResilienceManagementModelFactory.UnifiedResilienceItemGoalRequirement(isRequired: zonal.Value) : null,
                 regionalResiliency: regional.HasValue ? ArmResilienceManagementModelFactory.UnifiedResilienceItemGoalRequirement(isRequired: regional.Value) : null);
@@ -128,6 +128,27 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(roundTrip.ZonalResiliency?.IsRequired, Is.EqualTo(zonal));
             Assert.That(roundTrip.RegionalResiliency?.IsRequired, Is.EqualTo(regional));
             Assert.That(roundTrip.IsZonalResiliencyRequired, Is.EqualTo(zonal));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        [TestCase(null)]
+        public void LegacyGoalFactoryAcceptsOptionalArguments(bool? zonal)
+        {
+            var namedOnly = ArmResilienceManagementModelFactory.ResilienceManagementGoalsInfo(isZonalResiliencyRequired: zonal);
+            Assert.That(namedOnly.AssignmentId, Is.Null);
+            Assert.That(namedOnly.IsZonalResiliencyRequired, Is.EqualTo(zonal));
+            Assert.That(namedOnly.ZonalResiliency?.IsRequired, Is.EqualTo(zonal));
+            Assert.That(namedOnly.RegionalResiliency, Is.Null);
+
+            var assignmentId = new ResourceIdentifier("/providers/Microsoft.Management/serviceGroups/test/providers/Microsoft.AzureResilienceManagement/goalAssignments/test");
+            var assignmentOnly = ArmResilienceManagementModelFactory.ResilienceManagementGoalsInfo(assignmentId);
+            Assert.That(assignmentOnly.AssignmentId, Is.EqualTo(assignmentId));
+            Assert.That(assignmentOnly.ZonalResiliency, Is.Null);
+
+            var defaults = ArmResilienceManagementModelFactory.ResilienceManagementGoalsInfo();
+            Assert.That(defaults.AssignmentId, Is.Null);
+            Assert.That(defaults.ZonalResiliency, Is.Null);
         }
 
         [TestCase(true)]
@@ -167,6 +188,15 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
                 null, null, properties.ZonalResiliency, null, default);
             Assert.That(legacyFactory.ZonalResiliency, Is.SameAs(properties.ZonalResiliency));
 
+            var namedOnly = ArmResilienceManagementModelFactory.UnifiedResilienceItemProperties(zonalResiliency: properties.ZonalResiliency);
+            Assert.That(namedOnly.ZonalResiliency, Is.SameAs(properties.ZonalResiliency));
+            Assert.That(namedOnly.ResiliencyPosture.RegionalResiliency, Is.Null);
+
+            var fullPosture = ArmResilienceManagementModelFactory.UnifiedResilienceItemPropertiesWithResiliencyPosture(
+                resiliencyPosture: properties.ResiliencyPosture);
+            Assert.That(fullPosture.ResiliencyPosture, Is.SameAs(properties.ResiliencyPosture));
+            Assert.That(fullPosture.ResiliencyPosture.RegionalResiliency.EnabledResourceCount, Is.EqualTo(7));
+
             var omittedPosture = ModelReaderWriter.Read<UnifiedResilienceItemProperties>(
                 BinaryData.FromString("{}"), WireOptions, AzureResourceManagerResilienceManagementContext.Default);
             Assert.That(omittedPosture.ResiliencyPosture, Is.Null);
@@ -182,9 +212,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(defaultFactory.ZonalResiliency, Is.Null);
 
             var legacyNullFactory = ArmResilienceManagementModelFactory.UnifiedResilienceItemProperties(
-                null, null, (UnifiedResilienceItemZonalResiliencyPosture)null, null, default);
+                null, null, null, null, default);
             Assert.That(legacyNullFactory.ResiliencyPosture, Is.Null);
             Assert.That(legacyNullFactory.ZonalResiliency, Is.Null);
+
+            var namedNullFactory = ArmResilienceManagementModelFactory.UnifiedResilienceItemProperties(zonalResiliency: null);
+            Assert.That(namedNullFactory.ResiliencyPosture, Is.Null);
         }
 
         [TestCase(null)]

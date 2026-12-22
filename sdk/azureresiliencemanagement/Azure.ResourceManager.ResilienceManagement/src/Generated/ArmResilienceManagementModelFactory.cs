@@ -2317,34 +2317,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 default);
         }
 
-        /// <summary> Definition of unified resilience item property. </summary>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="goals"> Computed and copied data of resilience goals. </param>
-        /// <param name="resiliencyPosture"> Resiliency posture computed for the service group. </param>
-        /// <param name="billingInfo"> Usage plan and enrollment billing information for the service group. </param>
-        /// <param name="lastModifiedOn"> Last modified time of the unified resilience item. </param>
-        /// <returns> A new <see cref="Models.UnifiedResilienceItemProperties"/> instance for mocking. </returns>
-        public static UnifiedResilienceItemProperties UnifiedResilienceItemProperties(ResilienceManagementProvisioningState? provisioningState = default, ResilienceManagementGoalsInfo goals = default, UnifiedResilienceItemResiliencyPosture resiliencyPosture = default, UnifiedResilienceItemBillingInfo billingInfo = default, DateTimeOffset lastModifiedOn = default)
-        {
-            return new UnifiedResilienceItemProperties(
-                provisioningState,
-                goals,
-                resiliencyPosture,
-                billingInfo,
-                lastModifiedOn,
-                default);
-        }
-
-        /// <summary> Definition of goals data in unified resilience item. </summary>
-        /// <param name="assignmentId"> Arm id of the goal assignment. </param>
-        /// <param name="zonalResiliency"> Zonal resiliency goal copied from the goal assignment. </param>
-        /// <param name="regionalResiliency"> Regional resiliency goal copied from the goal assignment. </param>
-        /// <returns> A new <see cref="Models.ResilienceManagementGoalsInfo"/> instance for mocking. </returns>
-        public static ResilienceManagementGoalsInfo ResilienceManagementGoalsInfo(ResourceIdentifier assignmentId = default, UnifiedResilienceItemGoalRequirement zonalResiliency = default, UnifiedResilienceItemGoalRequirement regionalResiliency = default)
-        {
-            return new ResilienceManagementGoalsInfo(assignmentId, zonalResiliency, regionalResiliency, default);
-        }
-
         /// <summary> Definition of a resilience goal requirement copied from the goal assignment. </summary>
         /// <param name="isRequired"> Whether the goal is required for the service group. </param>
         /// <returns> A new <see cref="Models.UnifiedResilienceItemGoalRequirement"/> instance for mocking. </returns>
@@ -2810,25 +2782,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 default,
                 default,
                 default,
-                default);
-        }
-
-        /// <summary> Definition of unified resilience item property. </summary>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="goals"> Computed and copied data of resilience goals. </param>
-        /// <param name="zonalResiliency"> The zonal resiliency section of the resiliency posture. </param>
-        /// <param name="billingInfo"> Usage plan and enrollment billing information for the service group. </param>
-        /// <param name="lastModifiedOn"> Last modified time of the unified resilience item. </param>
-        /// <returns> A new <see cref="Models.UnifiedResilienceItemProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static UnifiedResilienceItemProperties UnifiedResilienceItemProperties(ResilienceManagementProvisioningState? provisioningState, ResilienceManagementGoalsInfo goals, UnifiedResilienceItemZonalResiliencyPosture zonalResiliency, UnifiedResilienceItemBillingInfo billingInfo, DateTimeOffset lastModifiedOn)
-        {
-            return new UnifiedResilienceItemProperties(
-                provisioningState,
-                goals,
-                zonalResiliency is null ? default : new UnifiedResilienceItemResiliencyPosture(zonalResiliency, default, default),
-                billingInfo,
-                lastModifiedOn,
                 default);
         }
     }
