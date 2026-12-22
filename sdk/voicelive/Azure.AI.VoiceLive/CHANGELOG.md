@@ -7,13 +7,9 @@
 - Exposed `AzureVoice.Type` (`AzureVoiceType`), `ConversationRequestItem.Type` / `SessionResponseItem.Type` (`ItemType`), `EouDetection.Model` (`EouDetectionModel`), `InterimResponseConfigBase.Type` (`InterimResponseConfigType`), `MessageContentPart.Type` / `VoiceLiveContentPart.Type` (`ContentPartType`), and `ResponseStatusDetails.Type` (`SessionResponseStatus`).
 - Exposed `MessageItem.Role` (`ResponseMessageRole`), `SessionUpdate.Type` (`ServerEventType`), `TurnDetection.Type` (`TurnDetectionType`), and `VoiceLiveToolDefinition.Type` (`ToolType`).
 
-### Breaking Changes
-
 ### Bugs Fixed
 
 - OpenTelemetry traces honor the GenAI content capture setting for session instructions and tool definitions. When capture is enabled, MCP tool definitions include only the tool type and server label. Session requests are unchanged.
-
-### Other Changes
 
 ## 1.2.1 (2026-10-28)
 
