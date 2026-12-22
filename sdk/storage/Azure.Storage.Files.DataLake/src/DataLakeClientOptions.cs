@@ -313,9 +313,9 @@ namespace Azure.Storage.Files.DataLake
         /// <summary>
         /// Gets or sets the default priority, from 0 through 7, that the service should apply to
         /// every request sent by clients created with these options.
-        /// Priority <c>0</c> is the highest priority, <c>3</c> is the service default, and <c>7</c> is the lowest priority.
+        /// Priority 0 is the highest priority, 3 is the service default, and 7 is the lowest priority.
         /// Values outside this range do not cause requests to fail; the service uses
-        /// a default priority of 3 instead.
+        /// the default priority of 3 instead.
         /// If not set, no priority is sent and the service default applies.
         /// To send requests with different priorities, create separate clients with
         /// different options.
