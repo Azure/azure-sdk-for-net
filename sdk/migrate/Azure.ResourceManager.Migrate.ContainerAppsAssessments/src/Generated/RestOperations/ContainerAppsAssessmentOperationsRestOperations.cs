@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
             return message;
         }
 
-        internal HttpMessage CreateDownloadUrlRequest(Guid subscriptionId, string resourceGroupName, string projectName, string assessmentName, RequestContext context)
+        internal HttpMessage CreateGetReportDownloadUriRequest(Guid subscriptionId, string resourceGroupName, string projectName, string assessmentName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

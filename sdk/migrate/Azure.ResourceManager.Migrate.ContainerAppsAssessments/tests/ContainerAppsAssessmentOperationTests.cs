@@ -122,8 +122,8 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Tests
                     "{\"assessmentReportUrl\":\"https://example.com/report.csv?token=example\",\"expirationTime\":\"2026-01-01T00:00:00Z\"}"));
             ContainerAppsAssessmentResource resource = CreateClient(transport).GetContainerAppsAssessmentResource(AssessmentId);
             var operation = isAsync
-                ? await resource.DownloadUriAsync(WaitUntil.Completed)
-                : resource.DownloadUri(WaitUntil.Completed);
+                ? await resource.GetReportDownloadUriAsync(WaitUntil.Completed)
+                : resource.GetReportDownloadUri(WaitUntil.Completed);
 
             Assert.That(operation.Value.AssessmentReportUri,
                 Is.EqualTo(new Uri("https://example.com/report.csv?token=example")));
