@@ -154,97 +154,6 @@ namespace Azure.ResourceManager.Hci.Models
             return new HciSkuMappings(catalogPlanId, marketplaceSkuId, (marketplaceSkuVersions ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="provisioningState"> Provisioning state. Indicates the current lifecycle status of the resource, including creation, update, deletion, connectivity, and error states. </param>
-        /// <param name="status"> Status of the cluster agent. Indicates the current connectivity, validation, and deployment state of the agent within the cluster. </param>
-        /// <param name="connectivityStatus"> Overall connectivity status for the cluster resource. Indicates whether the cluster is connected to Azure, partially connected, or has not recently communicated. </param>
-        /// <param name="cloudId"> Unique, immutable resource id. </param>
-        /// <param name="cloudManagementEndpoint"> Endpoint configured for management from the Azure portal. </param>
-        /// <param name="aadClientId"> App id of cluster AAD identity. </param>
-        /// <param name="aadTenantId"> Tenant id of cluster AAD identity. </param>
-        /// <param name="aadApplicationObjectId"> Object id of cluster AAD identity. </param>
-        /// <param name="aadServicePrincipalObjectId"> Id of cluster identity service principal. </param>
-        /// <param name="softwareAssuranceProperties"> Software Assurance properties of the cluster. </param>
-        /// <param name="isManagementCluster"> Is Management Cluster, when true indicates that the cluster is used for managing other clusters. </param>
-        /// <param name="logCollectionProperties"> Log Collection properties of the cluster. </param>
-        /// <param name="remoteSupportProperties"> RemoteSupport properties of the cluster. </param>
-        /// <param name="desiredProperties"> Desired properties of the cluster. </param>
-        /// <param name="reportedProperties"> Properties reported by cluster agent. </param>
-        /// <param name="isolatedVmAttestationConfiguration"> Attestation configurations for isolated VM (e.g. TVM, CVM) of the cluster. </param>
-        /// <param name="trialDaysRemaining"> Number of days remaining in the trial period. </param>
-        /// <param name="billingModel"> Type of billing applied to the resource. </param>
-        /// <param name="registrationTimestamp"> First cluster sync timestamp. </param>
-        /// <param name="lastSyncTimestamp"> Most recent cluster sync timestamp. </param>
-        /// <param name="lastBillingTimestamp"> Most recent billing meter timestamp. </param>
-        /// <param name="serviceEndpoint"> Region specific DataPath Endpoint of the cluster. </param>
-        /// <param name="resourceProviderObjectId"> Object id of RP Service Principal. </param>
-        /// <param name="secretsLocations"> List of secret locations. </param>
-        /// <param name="clusterPattern"> Supported Storage Type for HCI Cluster. </param>
-        /// <param name="confidentialVmProperties"> Represents the Confidential Virtual Machine (CVM) support intent and current status for the cluster resource. </param>
-        /// <param name="sdnProperties"> Software Defined Networking Properties of the cluster. </param>
-        /// <param name="localAvailabilityZones"> Local Availability Zone information for HCI cluster. </param>
-        /// <param name="identityProvider"> Identity Provider for the cluster. </param>
-        /// <param name="storageType"> Storage type of the cluster. Indicates whether the cluster uses S2D, SAN, or a combination. </param>
-        /// <param name="useManagedIdentityForWitness"> Indicates this cluster uses a managed identity (MSI / passwordless) cloud witness rather than a storage account access key. </param>
-        /// <param name="nextBillingModel"> The next billing model to be applied to the cluster. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="kind"> This property identifies the purpose of the Cluster deployment. For example, a valid value is AzureLocal. </param>
-        /// <returns> A new <see cref="Hci.HciClusterData"/> instance for mocking. </returns>
-        public static HciClusterData HciClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, HciProvisioningState? provisioningState = default, HciClusterStatus? status = default, HciClusterConnectivityStatus? connectivityStatus = default, Guid? cloudId = default, string cloudManagementEndpoint = default, Guid? aadClientId = default, Guid? aadTenantId = default, Guid? aadApplicationObjectId = default, Guid? aadServicePrincipalObjectId = default, SoftwareAssuranceProperties softwareAssuranceProperties = default, bool? isManagementCluster = default, LogCollectionProperties logCollectionProperties = default, RemoteSupportProperties remoteSupportProperties = default, HciClusterDesiredProperties desiredProperties = default, HciClusterReportedProperties reportedProperties = default, IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration = default, float? trialDaysRemaining = default, string billingModel = default, DateTimeOffset? registrationTimestamp = default, DateTimeOffset? lastSyncTimestamp = default, DateTimeOffset? lastBillingTimestamp = default, string serviceEndpoint = default, string resourceProviderObjectId = default, IEnumerable<SecretsLocationDetails> secretsLocations = default, ClusterPattern? clusterPattern = default, ConfidentialVmProperties confidentialVmProperties = default, ClusterSdnProperties sdnProperties = default, IEnumerable<LocalAvailabilityZones> localAvailabilityZones = default, HciIdentityProvider? identityProvider = default, HciStorageType? storageType = default, bool? useManagedIdentityForWitness = default, NextBillingModel nextBillingModel = default, ManagedServiceIdentity identity = default, string kind = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new HciClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && status is null && connectivityStatus is null && cloudId is null && cloudManagementEndpoint is null && aadClientId is null && aadTenantId is null && aadApplicationObjectId is null && aadServicePrincipalObjectId is null && softwareAssuranceProperties is null && isManagementCluster is null && logCollectionProperties is null && remoteSupportProperties is null && desiredProperties is null && reportedProperties is null && isolatedVmAttestationConfiguration is null && trialDaysRemaining is null && billingModel is null && nextBillingModel is null && registrationTimestamp is null && lastSyncTimestamp is null && lastBillingTimestamp is null && serviceEndpoint is null && resourceProviderObjectId is null && secretsLocations is null && clusterPattern is null && confidentialVmProperties is null && sdnProperties is null && localAvailabilityZones is null && identityProvider is null && storageType is null && useManagedIdentityForWitness is null ? default : new ClusterProperties(
-                    provisioningState,
-                    status,
-                    connectivityStatus,
-                    cloudId,
-                    cloudManagementEndpoint,
-                    aadClientId,
-                    aadTenantId,
-                    aadApplicationObjectId,
-                    aadServicePrincipalObjectId,
-                    softwareAssuranceProperties,
-                    isManagementCluster,
-                    logCollectionProperties,
-                    remoteSupportProperties,
-                    desiredProperties,
-                    reportedProperties,
-                    isolatedVmAttestationConfiguration,
-                    trialDaysRemaining,
-                    billingModel,
-                    nextBillingModel is null ? default : new ClusterBillingProperties(nextBillingModel, default),
-                    registrationTimestamp,
-                    lastSyncTimestamp,
-                    lastBillingTimestamp,
-                    serviceEndpoint,
-                    resourceProviderObjectId,
-                    (secretsLocations ?? new ChangeTrackingList<SecretsLocationDetails>()).ToList(),
-                    clusterPattern,
-                    confidentialVmProperties,
-                    sdnProperties,
-                    (localAvailabilityZones ?? new ChangeTrackingList<LocalAvailabilityZones>()).ToList(),
-                    identityProvider,
-                    storageType,
-                    useManagedIdentityForWitness,
-                    default),
-                identity,
-                kind,
-                default);
-        }
-
         /// <summary> Software Assurance properties of the cluster. </summary>
         /// <param name="softwareAssuranceStatus"> Status of the Software Assurance for the cluster. </param>
         /// <param name="softwareAssuranceIntent"> Customer Intent for Software Assurance Benefit. </param>
@@ -598,54 +507,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static DeploymentSettingScaleUnits DeploymentSettingScaleUnits(HciClusterDeploymentInfo deploymentData = default, SbePartnerInfo sbePartnerInfo = default)
         {
             return new DeploymentSettingScaleUnits(deploymentData, sbePartnerInfo, default);
-        }
-
-        /// <param name="securitySettings"> SecuritySettings to deploy AzureStackHCI Cluster. </param>
-        /// <param name="observability"> Observability config to deploy AzureStackHCI Cluster. </param>
-        /// <param name="cluster"> Observability config to deploy AzureStackHCI Cluster. </param>
-        /// <param name="identityProvider"> Identity Provider for the cluster. </param>
-        /// <param name="storage"> Storage config to deploy AzureStackHCI Cluster. </param>
-        /// <param name="namingPrefix"> naming prefix to deploy cluster. </param>
-        /// <param name="domainFqdn"> FQDN to deploy cluster. </param>
-        /// <param name="infrastructureNetwork"> InfrastructureNetwork config to deploy AzureStackHCI Cluster. </param>
-        /// <param name="physicalNodes"> list of physical nodes config to deploy AzureStackHCI Cluster. </param>
-        /// <param name="hostNetwork"> HostNetwork config to deploy AzureStackHCI Cluster. </param>
-        /// <param name="sdnIntegrationNetworkController"> network controller config for SDN Integration to deploy AzureStackHCI Cluster. </param>
-        /// <param name="isManagementCluster"> Is Management Cluster, when true indicates that the cluster is used for managing other clusters. </param>
-        /// <param name="adouPath"> The path to the Active Directory Organizational Unit container object prepared for the deployment. </param>
-        /// <param name="secretsLocation"> Azure key vault endpoint. This property is deprecated from 2023-12-01-preview. Please use secrets property instead. </param>
-        /// <param name="secrets"> secrets used for cloud deployment. </param>
-        /// <param name="optionalServices"> OptionalServices config to deploy AzureStackHCI Cluster. </param>
-        /// <param name="localAvailabilityZones"> Local Availability Zone information for HCI cluster. </param>
-        /// <param name="assemblyInfo"> Assembly Package details for Validated Solution Recipe for AzureStackHCI Cluster. </param>
-        /// <returns> A new <see cref="Models.HciClusterDeploymentInfo"/> instance for mocking. </returns>
-        public static HciClusterDeploymentInfo HciClusterDeploymentInfo(HciClusterDeploymentSecuritySettings securitySettings = default, DeploymentSettingObservability observability = default, HciDeploymentCluster cluster = default, HciIdentityProvider? identityProvider = default, DeploymentSettingStorage storage = default, string namingPrefix = default, string domainFqdn = default, IEnumerable<DeploymentSettingInfrastructureNetwork> infrastructureNetwork = default, IEnumerable<DeploymentSettingPhysicalNodes> physicalNodes = default, DeploymentSettingHostNetwork hostNetwork = default, DeploymentSettingNetworkController sdnIntegrationNetworkController = default, bool? isManagementCluster = default, string adouPath = default, string secretsLocation = default, IEnumerable<EceDeploymentSecrets> secrets = default, OptionalServices optionalServices = default, IEnumerable<LocalAvailabilityZones> localAvailabilityZones = default, HciAssemblyInfo assemblyInfo = default)
-        {
-            infrastructureNetwork ??= new ChangeTrackingList<DeploymentSettingInfrastructureNetwork>();
-            physicalNodes ??= new ChangeTrackingList<DeploymentSettingPhysicalNodes>();
-            secrets ??= new ChangeTrackingList<EceDeploymentSecrets>();
-            localAvailabilityZones ??= new ChangeTrackingList<LocalAvailabilityZones>();
-
-            return new HciClusterDeploymentInfo(
-                securitySettings,
-                observability,
-                cluster,
-                identityProvider,
-                storage,
-                namingPrefix,
-                domainFqdn,
-                (infrastructureNetwork ?? new ChangeTrackingList<DeploymentSettingInfrastructureNetwork>()).ToList(),
-                (physicalNodes ?? new ChangeTrackingList<DeploymentSettingPhysicalNodes>()).ToList(),
-                hostNetwork,
-                sdnIntegrationNetworkController is null ? default : new SdnIntegration(sdnIntegrationNetworkController, default),
-                isManagementCluster,
-                adouPath,
-                secretsLocation,
-                (secrets ?? new ChangeTrackingList<EceDeploymentSecrets>()).ToList(),
-                optionalServices,
-                (localAvailabilityZones ?? new ChangeTrackingList<LocalAvailabilityZones>()).ToList(),
-                assemblyInfo,
-                default);
         }
 
         /// <summary> The SecuritySettings of AzureStackHCI Cluster. </summary>
@@ -1381,31 +1242,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static HciArcEnabledEdgeDeviceProperties HciArcEnabledEdgeDeviceProperties(HciEdgeDeviceConfiguration deviceConfiguration = default, HciProvisioningState? provisioningState = default, HciReportedProperties reportedProperties = default)
         {
             return new HciArcEnabledEdgeDeviceProperties(deviceConfiguration, provisioningState, default, reportedProperties);
-        }
-
-        /// <param name="deviceState"> edge device state. </param>
-        /// <param name="extensions"> List of Arc extensions installed on edge device. </param>
-        /// <param name="lastSyncedOn"> Most recent edge device sync timestamp in UTC. </param>
-        /// <param name="confidentialVmProfile"> CVM support details for edge device. </param>
-        /// <param name="networkProfile"> HCI device network information. </param>
-        /// <param name="osProfile"> HCI device OS specific information. </param>
-        /// <param name="sbeDeploymentPackageInfo"> Solution builder extension (SBE) deployment package information. </param>
-        /// <param name="storageProfile"> Hci device storage specific information. </param>
-        /// <param name="hardwareProcessorType"> Process type of the device. </param>
-        /// <returns> A new <see cref="Models.HciReportedProperties"/> instance for mocking. </returns>
-        public static HciReportedProperties HciReportedProperties(HciEdgeDeviceState? deviceState = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, DateTimeOffset? lastSyncedOn = default, ConfidentialVmProfile confidentialVmProfile = default, HciNetworkProfile networkProfile = default, HciOSProfile osProfile = default, SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default, HciStorageProfile storageProfile = default, string hardwareProcessorType = default)
-        {
-            return new HciReportedProperties(
-                deviceState,
-                extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default),
-                lastSyncedOn,
-                confidentialVmProfile,
-                default,
-                networkProfile,
-                osProfile,
-                sbeDeploymentPackageInfo,
-                storageProfile,
-                hardwareProcessorType is null ? default : new HciHardwareProfile(hardwareProcessorType, default));
         }
 
         /// <summary> The network profile of a device. </summary>
@@ -2556,38 +2392,6 @@ namespace Azure.ResourceManager.Hci.Models
             sshPubKey ??= new ChangeTrackingList<string>();
 
             return new HciUserDetails(userName, secretType, secretLocation, (sshPubKey ?? new ChangeTrackingList<string>()).ToList(), default);
-        }
-
-        /// <param name="lastUpdatedOn"> Last time data reported. </param>
-        /// <param name="networkProfile"> Network details for edge machine. </param>
-        /// <param name="osProfile"> OS Properties for edge machine. </param>
-        /// <param name="hardwareProfile"> Hardware related information for edge machine. </param>
-        /// <param name="storageProfile"> Storage related information for edge machine. </param>
-        /// <param name="sbeDeploymentPackageInfo"> Solution builder extension (SBE) deployment package information. </param>
-        /// <param name="extensions"> List of Arc extensions installed on edge device. </param>
-        /// <param name="confidentialVmProfile"> CVM (Confidential VM) support details for the edge machine. </param>
-        /// <param name="workloadInventory"> Read-only Hyper-V VM inventory reported by the device management extension for VMs visible on this node. </param>
-        /// <param name="workloadInventoryLastUpdatedOn"> Last time the device management extension refreshed the local Hyper-V workload inventory. </param>
-        /// <param name="storageInitiators"> Storage fabric initiator ports (iSCSI or Fibre Channel) discovered on the edge machine. </param>
-        /// <returns> A new <see cref="Models.EdgeMachineReportedProperties"/> instance for mocking. </returns>
-        public static EdgeMachineReportedProperties EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn = default, EdgeMachineNetworkProfile networkProfile = default, HciDeploymentOSProfile osProfile = default, HciDeploymentHardwareProfile hardwareProfile = default, EdgeMachineStorageProfile storageProfile = default, SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, ConfidentialVmProfile confidentialVmProfile = default, IEnumerable<EdgeMachineWorkloadInventoryItem> workloadInventory = default, DateTimeOffset? workloadInventoryLastUpdatedOn = default, IEnumerable<StorageInitiator> storageInitiators = default)
-        {
-            workloadInventory ??= new ChangeTrackingList<EdgeMachineWorkloadInventoryItem>();
-            storageInitiators ??= new ChangeTrackingList<StorageInitiator>();
-
-            return new EdgeMachineReportedProperties(
-                lastUpdatedOn,
-                networkProfile,
-                osProfile,
-                hardwareProfile,
-                storageProfile,
-                sbeDeploymentPackageInfo,
-                extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default),
-                confidentialVmProfile,
-                (workloadInventory ?? new ChangeTrackingList<EdgeMachineWorkloadInventoryItem>()).ToList(),
-                workloadInventoryLastUpdatedOn,
-                (storageInitiators ?? new ChangeTrackingList<StorageInitiator>()).ToList(),
-                default);
         }
 
         /// <summary> NetworkProfile of edge machine. </summary>

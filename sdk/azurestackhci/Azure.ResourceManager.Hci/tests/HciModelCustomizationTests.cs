@@ -12,6 +12,104 @@ namespace Azure.ResourceManager.Hci.Tests
 {
     public class HciModelCustomizationTests
     {
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ClusterFactoryPreservesGaOptionalArguments(bool namedArguments)
+        {
+            var sdn = ArmHciModelFactory.ClusterSdnProperties(sdnDomainName: "contoso");
+            var billing = ArmHciModelFactory.NextBillingModel(billingModel: "Trial");
+            HciClusterData cluster = namedArguments
+                ? ArmHciModelFactory.HciClusterData(sdnProperties: sdn, nextBillingModel: billing)
+                : ArmHciModelFactory.HciClusterData(
+                    default, default, default, default, default, default, default, default,
+                    default, default, default, default, default, default, default, default,
+                    default, default, default, default, default, default, default, default,
+                    default, default, default, default, default, default, default, sdn,
+                    default, HciIdentityProvider.LocalIdentity, HciStorageType.SAN, billing);
+
+            Assert.That(cluster.SdnProperties, Is.SameAs(sdn));
+            Assert.That(cluster.NextBillingModel, Is.SameAs(billing));
+            if (!namedArguments)
+            {
+                Assert.That(cluster.IdentityProvider, Is.EqualTo(HciIdentityProvider.LocalIdentity));
+                Assert.That(cluster.StorageType, Is.EqualTo(HciStorageType.SAN));
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ReportedPropertiesFactoryPreservesGaOptionalArguments(bool namedArguments)
+        {
+            var network = ArmHciModelFactory.HciNetworkProfile();
+            HciReportedProperties reported = namedArguments
+                ? ArmHciModelFactory.HciReportedProperties(networkProfile: network)
+                : ArmHciModelFactory.HciReportedProperties(default, default, default, network);
+
+            Assert.That(reported.NetworkProfile, Is.SameAs(network));
+            Assert.That(reported.ConfidentialVmProfile, Is.Null);
+        }
+
+        [TestCase(false, null)]
+        [TestCase(false, 0L)]
+        [TestCase(false, 7L)]
+        [TestCase(true, null)]
+        [TestCase(true, 0L)]
+        [TestCase(true, 7L)]
+        public void EdgeMachineFactoryPreservesGaOptionalStorageCount(bool namedArguments, long? count)
+        {
+            EdgeMachineReportedProperties reported = namedArguments
+                ? ArmHciModelFactory.EdgeMachineReportedProperties(storagePoolableDisksCount: count)
+                : ArmHciModelFactory.EdgeMachineReportedProperties(default, default, default, default, count);
+
+            Assert.That(reported.StoragePoolableDisksCount, Is.EqualTo(count));
+            Assert.That(reported.StorageProfile?.PoolableDisksCount, Is.EqualTo(count));
+            Assert.That(reported.StorageProfile is null, Is.EqualTo(count is null));
+            Assert.That(reported.WorkloadInventory, Is.Empty);
+            Assert.That(reported.StorageInitiators, Is.Empty);
+        }
+
+        [TestCase(false, null)]
+        [TestCase(false, "custom-location")]
+        [TestCase(true, null)]
+        [TestCase(true, "custom-location")]
+        public void DeploymentInfoFactoryPreservesGaOptionalCustomLocation(bool namedArguments, string customLocation)
+        {
+            HciClusterDeploymentInfo info = namedArguments
+                ? ArmHciModelFactory.HciClusterDeploymentInfo(optionalServicesCustomLocation: customLocation)
+                : ArmHciModelFactory.HciClusterDeploymentInfo(
+                    default, default, default, default, default, default, default, default,
+                    default, default, default, default, default, default, default, customLocation);
+
+            Assert.That(info.OptionalServicesCustomLocation, Is.EqualTo(customLocation));
+            Assert.That(info.OptionalServices?.CustomLocation, Is.EqualTo(customLocation));
+            Assert.That(info.OptionalServices is null, Is.EqualTo(customLocation is null));
+            Assert.That(info.InfrastructureNetwork, Is.Empty);
+            Assert.That(info.PhysicalNodes, Is.Empty);
+        }
+
+        [Test]
+        public void FactoriesSupportAppendedOptionsWithoutReplacingTypedModels()
+        {
+            var confidential = ArmHciModelFactory.ConfidentialVmProperties();
+            var profile = ArmHciModelFactory.ConfidentialVmProfile();
+            var storage = ArmHciModelFactory.EdgeMachineStorageProfile(poolableDisksCount: 9, localAvailabilityZoneName: "zone1");
+            var services = new OptionalServices { CustomLocation = "typed-location" };
+
+            HciClusterData cluster = ArmHciModelFactory.HciClusterData(confidentialVmProperties: confidential, useManagedIdentityForWitness: true);
+            HciReportedProperties device = ArmHciModelFactory.HciReportedProperties(confidentialVmProfile: profile);
+            EdgeMachineReportedProperties machine = ArmHciModelFactory.EdgeMachineReportedProperties(storagePoolableDisksCount: 1, storageProfile: storage, confidentialVmProfile: profile);
+            HciClusterDeploymentInfo deployment = ArmHciModelFactory.HciClusterDeploymentInfo(optionalServicesCustomLocation: "legacy-location", optionalServices: services);
+
+            Assert.That(cluster.ConfidentialVmProperties, Is.SameAs(confidential));
+            Assert.That(cluster.UseManagedIdentityForWitness, Is.True);
+            Assert.That(device.ConfidentialVmProfile, Is.SameAs(profile));
+            Assert.That(machine.ConfidentialVmProfile, Is.SameAs(profile));
+            Assert.That(machine.StorageProfile, Is.SameAs(storage));
+            Assert.That(machine.StoragePoolableDisksCount, Is.EqualTo(9));
+            Assert.That(deployment.OptionalServices, Is.SameAs(services));
+            Assert.That(deployment.OptionalServicesCustomLocation, Is.EqualTo("typed-location"));
+        }
+
         [Test]
         public void OptionalServicesCustomLocationShimRoundTripsWithOptionalServices()
         {
