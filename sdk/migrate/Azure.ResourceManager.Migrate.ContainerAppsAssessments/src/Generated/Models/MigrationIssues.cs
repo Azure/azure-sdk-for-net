@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         internal MigrationIssues()
         {
             RecommendedActions = new ChangeTrackingList<string>();
-            MoreInformation = new ChangeTrackingList<ContainerAppsAssessmentInformationLink>();
+            InformationLinks = new ChangeTrackingList<ContainerAppsAssessmentInformationLink>();
         }
 
         /// <summary> Initializes a new instance of <see cref="MigrationIssues"/>. </summary>
@@ -30,16 +30,16 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="issueDescription"> The issue description. </param>
         /// <param name="possibleCause"> The possible causes. </param>
         /// <param name="recommendedActions"> The recommended action. </param>
-        /// <param name="moreInformation"> The more information list. </param>
+        /// <param name="informationLinks"> The more information list. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationIssues(string issueCode, MigrationIssuesCategory? issueCategory, string issueDescription, string possibleCause, IReadOnlyList<string> recommendedActions, IReadOnlyList<ContainerAppsAssessmentInformationLink> moreInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrationIssues(string issueCode, MigrationIssuesCategory? issueCategory, string issueDescription, string possibleCause, IReadOnlyList<string> recommendedActions, IReadOnlyList<ContainerAppsAssessmentInformationLink> informationLinks, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IssueCode = issueCode;
             IssueCategory = issueCategory;
             IssueDescription = issueDescription;
             PossibleCause = possibleCause;
             RecommendedActions = recommendedActions;
-            MoreInformation = moreInformation;
+            InformationLinks = informationLinks;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -59,6 +59,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public IReadOnlyList<string> RecommendedActions { get; }
 
         /// <summary> The more information list. </summary>
-        public IReadOnlyList<ContainerAppsAssessmentInformationLink> MoreInformation { get; }
+        public IReadOnlyList<ContainerAppsAssessmentInformationLink> InformationLinks { get; }
     }
 }

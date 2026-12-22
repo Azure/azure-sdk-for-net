@@ -288,12 +288,12 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="issueDescription"> The issue description. </param>
         /// <param name="possibleCause"> The possible causes. </param>
         /// <param name="recommendedActions"> The recommended action. </param>
-        /// <param name="moreInformation"> The more information list. </param>
+        /// <param name="informationLinks"> The more information list. </param>
         /// <returns> A new <see cref="Models.MigrationIssues"/> instance for mocking. </returns>
-        public static MigrationIssues MigrationIssues(string issueCode = default, MigrationIssuesCategory? issueCategory = default, string issueDescription = default, string possibleCause = default, IEnumerable<string> recommendedActions = default, IEnumerable<ContainerAppsAssessmentInformationLink> moreInformation = default)
+        public static MigrationIssues MigrationIssues(string issueCode = default, MigrationIssuesCategory? issueCategory = default, string issueDescription = default, string possibleCause = default, IEnumerable<string> recommendedActions = default, IEnumerable<ContainerAppsAssessmentInformationLink> informationLinks = default)
         {
             recommendedActions ??= new ChangeTrackingList<string>();
-            moreInformation ??= new ChangeTrackingList<ContainerAppsAssessmentInformationLink>();
+            informationLinks ??= new ChangeTrackingList<ContainerAppsAssessmentInformationLink>();
 
             return new MigrationIssues(
                 issueCode,
@@ -301,7 +301,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 issueDescription,
                 possibleCause,
                 (recommendedActions ?? new ChangeTrackingList<string>()).ToList(),
-                (moreInformation ?? new ChangeTrackingList<ContainerAppsAssessmentInformationLink>()).ToList(),
+                (informationLinks ?? new ChangeTrackingList<ContainerAppsAssessmentInformationLink>()).ToList(),
                 default);
         }
 
