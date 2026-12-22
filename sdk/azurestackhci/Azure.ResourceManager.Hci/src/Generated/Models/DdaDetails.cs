@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="ddaPool"> It is a resource pool on each server containing the clustered GPU resources. </param>
         /// <param name="workloadDetail"> The workload to which this GPU is assigned. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DdaDetails(string ddaPool, WorkloadDetails workloadDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DdaDetails(string ddaPool, GpuWorkloadDetails workloadDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DdaPool = ddaPool;
             WorkloadDetail = workloadDetail;
@@ -39,6 +39,6 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> The workload to which this GPU is assigned. </summary>
         [WirePath("workloadDetail")]
-        public WorkloadDetails WorkloadDetail { get; }
+        public GpuWorkloadDetails WorkloadDetail { get; }
     }
 }

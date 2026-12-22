@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="sizeRemainingInBytes"> Remaining size of the volume in bytes, represented as a decimal string. </param>
         /// <param name="sizeConsumedInBytes"> Consumed size of the volume in bytes, represented as a decimal string. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityVolumeSnapshot(string id, string path, string sizeInBytes, string sizeRemainingInBytes, string sizeConsumedInBytes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityVolumeSnapshot(string id, string path, long? sizeInBytes, long? sizeRemainingInBytes, long? sizeConsumedInBytes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Path = path;
@@ -49,14 +49,14 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Total size of the volume in bytes, represented as a decimal string. </summary>
         [WirePath("sizeInBytes")]
-        public string SizeInBytes { get; }
+        public long? SizeInBytes { get; }
 
         /// <summary> Remaining size of the volume in bytes, represented as a decimal string. </summary>
         [WirePath("sizeRemainingInBytes")]
-        public string SizeRemainingInBytes { get; }
+        public long? SizeRemainingInBytes { get; }
 
         /// <summary> Consumed size of the volume in bytes, represented as a decimal string. </summary>
         [WirePath("sizeConsumedInBytes")]
-        public string SizeConsumedInBytes { get; }
+        public long? SizeConsumedInBytes { get; }
     }
 }

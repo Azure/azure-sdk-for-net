@@ -34,9 +34,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="consumedPartitionCount"> Sum of GPU-P partitionDetails.assignedPartitions across GPUs in partitioned mode. </param>
         /// <param name="effectiveAvailablePartitionCount"> GPU-P partitions available for placement after assignments and reservation policy. </param>
         /// <param name="groups"> GPU capacity grouped by type, mode, and partition size. </param>
-        /// <param name="lastUpdated"> Last GPU inventory update time. </param>
+        /// <param name="lastUpdatedOn"> Last GPU inventory update time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityGpuSnapshot(int? totalGpuCount, int? assignableGpuCount, int? consumedGpuCount, int? totalPartitionCount, int? consumedPartitionCount, int? effectiveAvailablePartitionCount, IReadOnlyList<CapacityGpuGroup> groups, DateTimeOffset? lastUpdated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityGpuSnapshot(int? totalGpuCount, int? assignableGpuCount, int? consumedGpuCount, int? totalPartitionCount, int? consumedPartitionCount, int? effectiveAvailablePartitionCount, IReadOnlyList<CapacityGpuGroup> groups, DateTimeOffset? lastUpdatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TotalGpuCount = totalGpuCount;
             AssignableGpuCount = assignableGpuCount;
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Hci.Models
             ConsumedPartitionCount = consumedPartitionCount;
             EffectiveAvailablePartitionCount = effectiveAvailablePartitionCount;
             Groups = groups;
-            LastUpdated = lastUpdated;
+            LastUpdatedOn = lastUpdatedOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -79,6 +79,6 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Last GPU inventory update time. </summary>
         [WirePath("lastUpdated")]
-        public DateTimeOffset? LastUpdated { get; }
+        public DateTimeOffset? LastUpdatedOn { get; }
     }
 }

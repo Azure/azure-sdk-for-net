@@ -18,9 +18,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> Unknown mode. </summary>
         private const string UnknownValue = "Unknown";
         /// <summary> GPU-P mode. </summary>
-        private const string GPUPValue = "GPUP";
+        private const string GpuPValue = "GPUP";
         /// <summary> DDA mode. </summary>
-        private const string DDAValue = "DDA";
+        private const string DdaValue = "DDA";
 
         /// <summary> Initializes a new instance of <see cref="GpuMode"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -36,10 +36,10 @@ namespace Azure.ResourceManager.Hci.Models
         public static GpuMode Unknown { get; } = new GpuMode(UnknownValue);
 
         /// <summary> GPU-P mode. </summary>
-        public static GpuMode GPUP { get; } = new GpuMode(GPUPValue);
+        public static GpuMode GpuP { get; } = new GpuMode(GpuPValue);
 
         /// <summary> DDA mode. </summary>
-        public static GpuMode DDA { get; } = new GpuMode(DDAValue);
+        public static GpuMode Dda { get; } = new GpuMode(DdaValue);
 
         /// <summary> Determines if two <see cref="GpuMode"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -82,42 +82,42 @@ namespace Azure.ResourceManager.Hci.Models
             if (options.Format != "W" && Optional.IsDefined(Mode))
             {
                 writer.WritePropertyName("mode"u8);
-                writer.WriteStringValue(Mode);
+                writer.WriteStringValue(Mode.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(PartitionSizeInMB))
             {
                 writer.WritePropertyName("partitionSizeInMB"u8);
-                writer.WriteStringValue(PartitionSizeInMB);
+                writer.WriteStringValue(PartitionSizeInMB.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(TotalAssignableGpuCount))
             {
                 writer.WritePropertyName("totalAssignableGpuCount"u8);
-                writer.WriteStringValue(TotalAssignableGpuCount);
+                writer.WriteStringValue(TotalAssignableGpuCount.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(ReservedAssignableGpuCount))
             {
                 writer.WritePropertyName("reservedAssignableGpuCount"u8);
-                writer.WriteStringValue(ReservedAssignableGpuCount);
+                writer.WriteStringValue(ReservedAssignableGpuCount.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(ConsumedAssignableGpuCount))
             {
                 writer.WritePropertyName("consumedAssignableGpuCount"u8);
-                writer.WriteStringValue(ConsumedAssignableGpuCount);
+                writer.WriteStringValue(ConsumedAssignableGpuCount.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(TotalPartitionableGpuCount))
             {
                 writer.WritePropertyName("totalPartitionableGpuCount"u8);
-                writer.WriteStringValue(TotalPartitionableGpuCount);
+                writer.WriteStringValue(TotalPartitionableGpuCount.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(ReservedPartitionableGpuCount))
             {
                 writer.WritePropertyName("reservedPartitionableGpuCount"u8);
-                writer.WriteStringValue(ReservedPartitionableGpuCount);
+                writer.WriteStringValue(ReservedPartitionableGpuCount.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(ConsumedPartitionableGpuCount))
             {
                 writer.WritePropertyName("consumedPartitionableGpuCount"u8);
-                writer.WriteStringValue(ConsumedPartitionableGpuCount);
+                writer.WriteStringValue(ConsumedPartitionableGpuCount.Value.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -162,14 +162,14 @@ namespace Azure.ResourceManager.Hci.Models
                 return null;
             }
             string @type = default;
-            string mode = default;
-            string partitionSizeInMB = default;
-            string totalAssignableGpuCount = default;
-            string reservedAssignableGpuCount = default;
-            string consumedAssignableGpuCount = default;
-            string totalPartitionableGpuCount = default;
-            string reservedPartitionableGpuCount = default;
-            string consumedPartitionableGpuCount = default;
+            GpuMode? mode = default;
+            int? partitionSizeInMB = default;
+            int? totalAssignableGpuCount = default;
+            int? reservedAssignableGpuCount = default;
+            int? consumedAssignableGpuCount = default;
+            int? totalPartitionableGpuCount = default;
+            int? reservedPartitionableGpuCount = default;
+            int? consumedPartitionableGpuCount = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,42 +180,74 @@ namespace Azure.ResourceManager.Hci.Models
                 }
                 if (prop.NameEquals("mode"u8))
                 {
-                    mode = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    mode = new GpuMode(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("partitionSizeInMB"u8))
                 {
-                    partitionSizeInMB = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    partitionSizeInMB = int.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("totalAssignableGpuCount"u8))
                 {
-                    totalAssignableGpuCount = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    totalAssignableGpuCount = int.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("reservedAssignableGpuCount"u8))
                 {
-                    reservedAssignableGpuCount = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    reservedAssignableGpuCount = int.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("consumedAssignableGpuCount"u8))
                 {
-                    consumedAssignableGpuCount = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    consumedAssignableGpuCount = int.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("totalPartitionableGpuCount"u8))
                 {
-                    totalPartitionableGpuCount = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    totalPartitionableGpuCount = int.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("reservedPartitionableGpuCount"u8))
                 {
-                    reservedPartitionableGpuCount = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    reservedPartitionableGpuCount = int.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("consumedPartitionableGpuCount"u8))
                 {
-                    consumedPartitionableGpuCount = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    consumedPartitionableGpuCount = int.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

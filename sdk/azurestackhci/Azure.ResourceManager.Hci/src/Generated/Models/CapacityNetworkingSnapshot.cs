@@ -49,9 +49,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// Remaining allocatable static IP addresses across workload logical networks after
         /// assignments and reservations.
         /// </param>
-        /// <param name="lastUpdated"> Last logical network or IP pool capacity update time. </param>
+        /// <param name="lastUpdatedOn"> Last logical network or IP pool capacity update time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityNetworkingSnapshot(int? totalLogicalNetworkCount, int? availableLogicalNetworkCount, int? staticLogicalNetworkCount, int? dhcpLogicalNetworkCount, int? totalStaticIPAddressCount, int? allocatedStaticIPAddressCount, int? effectiveAvailableStaticIPAddressCount, DateTimeOffset? lastUpdated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityNetworkingSnapshot(int? totalLogicalNetworkCount, int? availableLogicalNetworkCount, int? staticLogicalNetworkCount, int? dhcpLogicalNetworkCount, int? totalStaticIPAddressCount, int? allocatedStaticIPAddressCount, int? effectiveAvailableStaticIPAddressCount, DateTimeOffset? lastUpdatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TotalLogicalNetworkCount = totalLogicalNetworkCount;
             AvailableLogicalNetworkCount = availableLogicalNetworkCount;
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.Hci.Models
             TotalStaticIPAddressCount = totalStaticIPAddressCount;
             AllocatedStaticIPAddressCount = allocatedStaticIPAddressCount;
             EffectiveAvailableStaticIPAddressCount = effectiveAvailableStaticIPAddressCount;
-            LastUpdated = lastUpdated;
+            LastUpdatedOn = lastUpdatedOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -109,6 +109,6 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Last logical network or IP pool capacity update time. </summary>
         [WirePath("lastUpdated")]
-        public DateTimeOffset? LastUpdated { get; }
+        public DateTimeOffset? LastUpdatedOn { get; }
     }
 }

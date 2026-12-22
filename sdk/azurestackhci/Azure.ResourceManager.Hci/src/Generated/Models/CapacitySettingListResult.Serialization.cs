@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Hci.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (CapacitySettingData item in Value)
+            foreach (HciClusterCapacitySettingData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Hci.Models
             {
                 return null;
             }
-            IList<CapacitySettingData> value = default;
+            IList<HciClusterCapacitySettingData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<CapacitySettingData> array = new List<CapacitySettingData>();
+                    List<HciClusterCapacitySettingData> array = new List<HciClusterCapacitySettingData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CapacitySettingData.DeserializeCapacitySettingData(item, options));
+                        array.Add(HciClusterCapacitySettingData.DeserializeHciClusterCapacitySettingData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Hci.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CapacitySettingListResult(value ?? new ChangeTrackingList<CapacitySettingData>(), nextLink, additionalBinaryDataProperties);
+            return new CapacitySettingListResult(value ?? new ChangeTrackingList<HciClusterCapacitySettingData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

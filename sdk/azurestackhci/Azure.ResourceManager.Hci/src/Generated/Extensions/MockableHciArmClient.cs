@@ -230,12 +230,12 @@ namespace Azure.ResourceManager.Hci.Mocking
             return new ClusterJobResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="CapacitySettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="HciClusterCapacitySettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CapacitySettingResource"/> object. </returns>
-        public virtual CapacitySettingResource GetCapacitySettingResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HciClusterCapacitySettingResource"/> object. </returns>
+        public virtual HciClusterCapacitySettingResource GetHciClusterCapacitySettingResource(ResourceIdentifier id)
         {
-            return new CapacitySettingResource(Client, id);
+            return new HciClusterCapacitySettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="EdgeMachineGpuResource"/> along with the instance operations that can be performed on it but with no data. </summary>

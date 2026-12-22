@@ -25,68 +25,68 @@ namespace Azure.ResourceManager.Hci
     /// conventional singleton name `default`. The v1 API supports GET (single), LIST,
     /// PUT (createOrUpdate), PATCH (for Day N policy edits), and DELETE.
     /// </summary>
-    public partial class CapacitySettingData : ResourceData, IJsonModel<CapacitySettingData>
+    public partial class HciClusterCapacitySettingData : ResourceData, IJsonModel<HciClusterCapacitySettingData>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CapacitySettingData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciClusterCapacitySettingData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCapacitySettingData(document.RootElement, options);
+                        return DeserializeHciClusterCapacitySettingData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(CapacitySettingData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(HciClusterCapacitySettingData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CapacitySettingData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciClusterCapacitySettingData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerHciContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(CapacitySettingData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(HciClusterCapacitySettingData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CapacitySettingData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<HciClusterCapacitySettingData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CapacitySettingData IPersistableModel<CapacitySettingData>.Create(BinaryData data, ModelReaderWriterOptions options) => (CapacitySettingData)PersistableModelCreateCore(data, options);
+        HciClusterCapacitySettingData IPersistableModel<HciClusterCapacitySettingData>.Create(BinaryData data, ModelReaderWriterOptions options) => (HciClusterCapacitySettingData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<CapacitySettingData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<HciClusterCapacitySettingData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="capacitySettingData"> The <see cref="CapacitySettingData"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(CapacitySettingData capacitySettingData)
+        /// <param name="hciClusterCapacitySettingData"> The <see cref="HciClusterCapacitySettingData"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(HciClusterCapacitySettingData hciClusterCapacitySettingData)
         {
-            if (capacitySettingData == null)
+            if (hciClusterCapacitySettingData == null)
             {
                 return null;
             }
-            return RequestContent.Create(capacitySettingData, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(hciClusterCapacitySettingData, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CapacitySettingData"/> from. </param>
-        internal static CapacitySettingData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="HciClusterCapacitySettingData"/> from. </param>
+        internal static HciClusterCapacitySettingData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeCapacitySettingData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeHciClusterCapacitySettingData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<CapacitySettingData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<HciClusterCapacitySettingData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -97,10 +97,10 @@ namespace Azure.ResourceManager.Hci
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CapacitySettingData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciClusterCapacitySettingData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(CapacitySettingData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(HciClusterCapacitySettingData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(Properties))
@@ -127,24 +127,24 @@ namespace Azure.ResourceManager.Hci
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CapacitySettingData IJsonModel<CapacitySettingData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (CapacitySettingData)JsonModelCreateCore(ref reader, options);
+        HciClusterCapacitySettingData IJsonModel<HciClusterCapacitySettingData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (HciClusterCapacitySettingData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CapacitySettingData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciClusterCapacitySettingData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(CapacitySettingData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(HciClusterCapacitySettingData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCapacitySettingData(document.RootElement, options);
+            return DeserializeHciClusterCapacitySettingData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static CapacitySettingData DeserializeCapacitySettingData(JsonElement element, ModelReaderWriterOptions options)
+        internal static HciClusterCapacitySettingData DeserializeHciClusterCapacitySettingData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Hci
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CapacitySettingData(
+            return new HciClusterCapacitySettingData(
                 id,
                 name,
                 resourceType,

@@ -50,9 +50,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// machine-level system reserve, workload allocation, and policy reservation. This
         /// is a summed value and must not be treated as the largest VM that can fit.
         /// </param>
-        /// <param name="lastUpdated"> Last CPU inventory or consumption update. </param>
+        /// <param name="lastUpdatedOn"> Last CPU inventory or consumption update. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityCpuSnapshot(int? physicalCoreCount, int? logicalCoreCount, int? processorCount, int? socketCount, float? cpuOvercommitRatio, int? totalEffectiveVirtualCpuCapacity, int? workloadAllocatedVirtualCpu, int? policyReservedVirtualCpu, long? systemReservedVirtualCpu, int? aggregateAvailableVirtualCpu, DateTimeOffset? lastUpdated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityCpuSnapshot(int? physicalCoreCount, int? logicalCoreCount, int? processorCount, int? socketCount, float? cpuOvercommitRatio, int? totalEffectiveVirtualCpuCapacity, int? workloadAllocatedVirtualCpu, int? policyReservedVirtualCpu, long? systemReservedVirtualCpu, int? aggregateAvailableVirtualCpu, DateTimeOffset? lastUpdatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PhysicalCoreCount = physicalCoreCount;
             LogicalCoreCount = logicalCoreCount;
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.Hci.Models
             PolicyReservedVirtualCpu = policyReservedVirtualCpu;
             SystemReservedVirtualCpu = systemReservedVirtualCpu;
             AggregateAvailableVirtualCpu = aggregateAvailableVirtualCpu;
-            LastUpdated = lastUpdated;
+            LastUpdatedOn = lastUpdatedOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -123,6 +123,6 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Last CPU inventory or consumption update. </summary>
         [WirePath("lastUpdated")]
-        public DateTimeOffset? LastUpdated { get; }
+        public DateTimeOffset? LastUpdatedOn { get; }
     }
 }

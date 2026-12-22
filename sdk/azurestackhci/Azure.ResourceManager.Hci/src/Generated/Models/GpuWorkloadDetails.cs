@@ -12,24 +12,24 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> Represents the details of a workload. </summary>
-    public partial class WorkloadDetails
+    public partial class GpuWorkloadDetails
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WorkloadDetails"/>. </summary>
-        internal WorkloadDetails()
+        /// <summary> Initializes a new instance of <see cref="GpuWorkloadDetails"/>. </summary>
+        internal GpuWorkloadDetails()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="WorkloadDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="GpuWorkloadDetails"/>. </summary>
         /// <param name="workloadId"> workload Id to which GPU is assigned. </param>
         /// <param name="workloadName"> This gives information about workload name (VM/AKS) specifically the VM Name or AKS Name. </param>
         /// <param name="workloadStatus"> This gives information about workload status, running or down. </param>
         /// <param name="workloadType"> This tells if workload is VM, AKS, etc. </param>
         /// <param name="slotLocation"> This is the unique instance path for a workload using GPU-P. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WorkloadDetails(string workloadId, string workloadName, string workloadStatus, string workloadType, string slotLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GpuWorkloadDetails(string workloadId, string workloadName, string workloadStatus, string workloadType, string slotLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkloadId = workloadId;
             WorkloadName = workloadName;

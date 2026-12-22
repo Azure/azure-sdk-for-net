@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="workloadInventoryLastUpdatedOn"> Last time the device management extension refreshed the local Hyper-V workload inventory. </param>
         /// <param name="storageInitiators"> Storage fabric initiator ports (iSCSI or Fibre Channel) discovered on the edge machine. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn, EdgeMachineNetworkProfile networkProfile, HciDeploymentOSProfile osProfile, HciDeploymentHardwareProfile hardwareProfile, StorageProfile storageProfile, SbeDeploymentPackageInfo sbeDeploymentPackageInfo, ExtensionProfile extensionProfile, ConfidentialVmProfile confidentialVmProfile, IReadOnlyList<EdgeMachineWorkloadInventoryItem> workloadInventory, DateTimeOffset? workloadInventoryLastUpdatedOn, IReadOnlyList<StorageInitiator> storageInitiators, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn, EdgeMachineNetworkProfile networkProfile, HciDeploymentOSProfile osProfile, HciDeploymentHardwareProfile hardwareProfile, EdgeMachineStorageProfile storageProfile, SbeDeploymentPackageInfo sbeDeploymentPackageInfo, ExtensionProfile extensionProfile, ConfidentialVmProfile confidentialVmProfile, IReadOnlyList<EdgeMachineWorkloadInventoryItem> workloadInventory, DateTimeOffset? workloadInventoryLastUpdatedOn, IReadOnlyList<StorageInitiator> storageInitiators, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LastUpdatedOn = lastUpdatedOn;
             NetworkProfile = networkProfile;
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Storage related information for edge machine. </summary>
         [WirePath("storageProfile")]
-        public StorageProfile StorageProfile { get; }
+        public EdgeMachineStorageProfile StorageProfile { get; }
 
         /// <summary> Solution builder extension (SBE) deployment package information. </summary>
         [WirePath("sbeDeploymentPackageInfo")]

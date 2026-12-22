@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Initializes a new instance of <see cref="CapacitySettingListResult"/>. </summary>
         /// <param name="value"> The CapacitySetting items on this page. </param>
-        internal CapacitySettingListResult(IEnumerable<CapacitySettingData> value)
+        internal CapacitySettingListResult(IEnumerable<HciClusterCapacitySettingData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="value"> The CapacitySetting items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacitySettingListResult(IList<CapacitySettingData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacitySettingListResult(IList<HciClusterCapacitySettingData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> The CapacitySetting items on this page. </summary>
         [WirePath("value")]
-        public IList<CapacitySettingData> Value { get; }
+        public IList<HciClusterCapacitySettingData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="deploymentMode"> Deployment mode for the GPU job. </param>
         /// <param name="provisioningState"> Job provisioning state. </param>
         /// <param name="jobId"> Unique, immutable job id. </param>
-        /// <param name="startTimeUtc"> The UTC date and time at which the job started. </param>
-        /// <param name="endTimeUtc"> The UTC date and time at which the job completed. </param>
+        /// <param name="startsOn"> The UTC date and time at which the job started. </param>
+        /// <param name="endsOn"> The UTC date and time at which the job completed. </param>
         /// <param name="status"> Status of GPU job. </param>
         /// <param name="error"> Error details. </param>
         /// <param name="reportedProperties"> Reported properties specific to the GPU job. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="partitionCount"> Number of partitions to be created on the GPU. </param>
-        internal CreatePartitionGpuJobProperties(string gpuId, EdgeMachineGpuJobType jobType, EceDeploymentMode? deploymentMode, HciProvisioningState? provisioningState, string jobId, DateTimeOffset? startTimeUtc, DateTimeOffset? endTimeUtc, HciJobStatus? status, ResponseError error, HciClusterJobReportedProperties reportedProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties, int partitionCount) : base(gpuId, jobType, deploymentMode, provisioningState, jobId, startTimeUtc, endTimeUtc, status, error, reportedProperties, additionalBinaryDataProperties)
+        internal CreatePartitionGpuJobProperties(string gpuId, EdgeMachineGpuJobType jobType, EceDeploymentMode? deploymentMode, HciProvisioningState? provisioningState, string jobId, DateTimeOffset? startsOn, DateTimeOffset? endsOn, HciJobStatus? status, ResponseError error, HciClusterJobReportedProperties reportedProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties, int partitionCount) : base(gpuId, jobType, deploymentMode, provisioningState, jobId, startsOn, endsOn, status, error, reportedProperties, additionalBinaryDataProperties)
         {
             PartitionCount = partitionCount;
         }
