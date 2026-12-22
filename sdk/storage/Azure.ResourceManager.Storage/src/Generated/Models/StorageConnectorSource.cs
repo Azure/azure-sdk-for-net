@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Storage.Models
 
         /// <summary> Type of the Storage Connector. Not mutable once the Storage Connector is created.". </summary>
         [WirePath("type")]
-        internal StorageConnectorSourceType Type { get; set; }
+        public StorageConnectorSourceType Type { get; internal set; }
     }
 }

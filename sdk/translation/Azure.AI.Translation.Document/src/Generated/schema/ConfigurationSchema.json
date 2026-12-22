@@ -54,13 +54,6 @@
         {
           "type": "object",
           "properties": {
-            "Version": {
-              "type": "string",
-              "enum": [
-                "2024-05-01",
-                "2026-03-01"
-              ]
-            },
             "Audience": {
               "type": "string"
             }

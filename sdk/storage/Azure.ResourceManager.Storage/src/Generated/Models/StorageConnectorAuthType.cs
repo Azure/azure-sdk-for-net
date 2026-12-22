@@ -12,7 +12,7 @@ using Azure.ResourceManager.Storage;
 namespace Azure.ResourceManager.Storage.Models
 {
     /// <summary> The auth type supported for bucket connection in storage connector. </summary>
-    internal readonly partial struct StorageConnectorAuthType : IEquatable<StorageConnectorAuthType>
+    public readonly partial struct StorageConnectorAuthType : IEquatable<StorageConnectorAuthType>
     {
         private readonly string _value;
         /// <summary> Managed Identity auth type. </summary>

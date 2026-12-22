@@ -12,7 +12,7 @@ using Azure.ResourceManager.Storage;
 namespace Azure.ResourceManager.Storage.Models
 {
     /// <summary> The connection type for bucket connection in storage connector. </summary>
-    internal readonly partial struct StorageConnectorConnectionType : IEquatable<StorageConnectorConnectionType>
+    public readonly partial struct StorageConnectorConnectionType : IEquatable<StorageConnectorConnectionType>
     {
         private readonly string _value;
         /// <summary> DataShare connection type. </summary>

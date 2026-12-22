@@ -12,7 +12,7 @@ using Azure.ResourceManager.Network;
 namespace Azure.ResourceManager.Network.Models
 {
     /// <summary> Rule Type. </summary>
-    internal readonly partial struct FirewallPolicyRuleType : IEquatable<FirewallPolicyRuleType>
+    public readonly partial struct FirewallPolicyRuleType : IEquatable<FirewallPolicyRuleType>
     {
         private readonly string _value;
         /// <summary> ApplicationRule. </summary>

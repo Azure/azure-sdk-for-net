@@ -96,21 +96,6 @@
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"
-        },
-        {
-          "type": "object",
-          "properties": {
-            "Version": {
-              "type": "string",
-              "enum": [
-                "2024-02-01",
-                "2024-08-30",
-                "2025-01-15-preview",
-                "2025-04-01-preview",
-                "2025-09-01-preview"
-              ]
-            }
-          }
         }
       ]
     }
