@@ -12,10 +12,6 @@
 - Fixed `MapsGeolocationClient` to use the default Azure Maps endpoint when a shared key or SAS credential is passed with client options, including `null` options.
 - `GetCountryCode` and `GetCountryCodeAsync` now throw `ArgumentNullException` instead of `NullReferenceException` when `ipAddress` is `null`.
 
-### Other Changes
-
-- Migrated client generation from AutoRest to TypeSpec. The client continues to use Azure Maps Geolocation API version `1.0`.
-
 ## 1.0.0-beta.3 (2024-11-07)
 
 ### Bugs Fixed
