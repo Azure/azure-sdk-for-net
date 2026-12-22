@@ -4,6 +4,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text.Json;
 using Azure.ResourceManager.ContainerService.Models;
 using NUnit.Framework;
@@ -12,6 +13,43 @@ namespace Azure.ResourceManager.ContainerService.Tests
 {
     public class ContainerServiceModelFactoryTests
     {
+        [Test]
+        public void SecurityProfileFactoryPreservesPositionalNullArguments()
+        {
+            Expression<Func<ManagedClusterSecurityProfile>> factory =
+                () => ArmContainerServiceModelFactory.ManagedClusterSecurityProfile(null, null, null, null, null);
+            var call = (MethodCallExpression)factory.Body;
+            var profile = factory.Compile()();
+
+            Assert.AreEqual(5, call.Method.GetParameters().Length);
+            Assert.IsNull(profile.Defender);
+            Assert.IsNull(profile.InfrastructureEncryption);
+            Assert.IsNull(profile.IsWorkloadIdentityEnabled);
+            Assert.IsEmpty(profile.CustomCATrustCertificates);
+        }
+
+        [Test]
+        public void ManagedClusterFactoryPreservesPositionalNullArguments()
+        {
+            Expression<Func<ContainerServiceManagedClusterData>> factory =
+                () => ArmContainerServiceModelFactory.ContainerServiceManagedClusterData(
+                    null, null, default, null, null, Azure.Core.AzureLocation.EastUS,
+                    "Succeeded", null, null, null, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null, true,
+                    null, null, null, null, null, null, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null, null,
+                    null, null, null, null, null,
+                    null, null, null, null, null, null);
+            var call = (MethodCallExpression)factory.Body;
+            var cluster = factory.Compile()();
+
+            Assert.AreEqual(59, call.Method.GetParameters().Length);
+            Assert.AreEqual("Succeeded", cluster.ProvisioningState);
+            Assert.AreEqual(true, cluster.IsFipsEnabled);
+            Assert.IsNull(cluster.ControlPlaneScalingSize);
+            Assert.IsNull(cluster.StatusProvisioningError);
+        }
+
         [TestCase(false, false)]
         [TestCase(false, true)]
         [TestCase(true, false)]
