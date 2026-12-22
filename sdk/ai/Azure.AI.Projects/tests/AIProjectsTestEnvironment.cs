@@ -79,11 +79,15 @@ namespace Azure.AI.Projects.Tests
 
         public override Dictionary<string, string> ParseEnvironmentFile()
         {
-            AiTestEnvironmentBootstrap.DisableResourceBootstrapping();
-            return new()
-            {
-                { "OPEN-API-KEY", Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? "api-key" }
-            };
+            var values = AiTestEnvironmentBootstrap.ReadEnvironmentFile(
+                new Dictionary<string, string>
+                {
+                    { "OPEN-API-KEY", Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? "api-key" }
+                },
+                out bool environmentFileFound);
+
+            AiTestEnvironmentBootstrap.ConfigureResourceBootstrapping(this, environmentFileFound);
+            return values;
         }
 
         public override Task WaitForEnvironmentAsync()

@@ -61,6 +61,7 @@ extends:
       AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
       AZURE_TENANT_ID: $(AZURE_TENANT_ID)
       AZURE_TOKEN_CREDENTIALS: AzurePowerShellCredential
+      CLIENTMODEL_DISABLE_BOOTSTRAPPING: 'true'
     PreSteps:
       - task: AzureCLI@2
         displayName: 'Provision Standard Foundry with shared identities'

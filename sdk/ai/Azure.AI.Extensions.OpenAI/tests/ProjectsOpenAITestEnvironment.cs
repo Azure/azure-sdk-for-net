@@ -71,8 +71,9 @@ namespace Azure.AI.Extensions.OpenAI.Tests
 
         public override Dictionary<string, string> ParseEnvironmentFile()
         {
-            AiTestEnvironmentBootstrap.DisableResourceBootstrapping();
-            return new();
+            var values = AiTestEnvironmentBootstrap.ReadEnvironmentFile(null, out bool environmentFileFound);
+            AiTestEnvironmentBootstrap.ConfigureResourceBootstrapping(this, environmentFileFound);
+            return values;
         }
 
         public override Task WaitForEnvironmentAsync()

@@ -2,9 +2,13 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography;
+using System.Text.Json;
 using Azure.Core;
 using Azure.Identity;
+using Microsoft.ClientModel.TestFramework;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using NUnit.Framework.Internal;
@@ -18,6 +22,9 @@ namespace Azure.AI.Tests.Shared
     /// </summary>
     internal static class AiTestEnvironmentBootstrap
     {
+        private const string ServiceDirectory = "ai";
+        private const string DisableBootstrappingSwitch = "CLIENTMODEL_DISABLE_BOOTSTRAPPING";
+
         public static TokenCredential CreateCredential()
         {
             string tenantId = Environment.GetEnvironmentVariable("AZURE_TENANT_ID");
@@ -56,7 +63,82 @@ namespace Azure.AI.Tests.Shared
 
         public static void DisableResourceBootstrapping()
         {
-            Environment.SetEnvironmentVariable("CLIENTMODEL_DISABLE_BOOTSTRAPPING", "true");
+            Environment.SetEnvironmentVariable(DisableBootstrappingSwitch, "true");
+        }
+
+        public static string BootstrappingScriptPath
+        {
+            get
+            {
+                var root = TestEnvironment.RepositoryRoot;
+                if (string.IsNullOrEmpty(root))
+                {
+                    return null;
+                }
+
+                var scriptPath = Path.Combine(root, "eng", "scripts", "New-TestResources-Bootstrapper.ps1");
+                return $"\"{scriptPath}\" {ServiceDirectory}";
+            }
+        }
+
+        public static Dictionary<string, string> ReadEnvironmentFile(IDictionary<string, string> seed, out bool environmentFileFound)
+        {
+            environmentFileFound = false;
+            var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (seed != null)
+            {
+                foreach (var entry in seed)
+                {
+                    values[entry.Key] = entry.Value;
+                }
+            }
+
+            var root = TestEnvironment.RepositoryRoot;
+            if (string.IsNullOrEmpty(root) || !TestEnvironment.IsWindows)
+            {
+                return values;
+            }
+
+            var serviceDirectory = Path.Combine(root, "sdk", ServiceDirectory);
+            var candidates = new[]
+            {
+                Path.Combine(serviceDirectory, "test-resources.bicep.env"),
+                Path.Combine(serviceDirectory, "test-resources.json.env"),
+            };
+
+            foreach (var candidate in candidates)
+            {
+                if (!File.Exists(candidate))
+                {
+                    continue;
+                }
+
+#pragma warning disable CA1416 // DPAPI env files are only produced/consumed on Windows.
+                var decrypted = ProtectedData.Unprotect(File.ReadAllBytes(candidate), null, DataProtectionScope.CurrentUser);
+#pragma warning restore CA1416
+                using var document = JsonDocument.Parse(decrypted);
+                foreach (var property in document.RootElement.EnumerateObject())
+                {
+                    values[property.Name] = property.Value.GetString();
+                }
+
+                environmentFileFound = true;
+                break;
+            }
+
+            return values;
+        }
+
+        public static void ConfigureResourceBootstrapping(TestEnvironment environment, bool environmentFileFound)
+        {
+            if (environmentFileFound ||
+                string.Equals(Environment.GetEnvironmentVariable(DisableBootstrappingSwitch), "true", StringComparison.OrdinalIgnoreCase))
+            {
+                DisableResourceBootstrapping();
+                return;
+            }
+
+            environment.PathToTestResourceBootstrappingScript = BootstrappingScriptPath;
         }
 
         [AttributeUsage(AttributeTargets.Assembly)]
