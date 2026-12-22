@@ -220,6 +220,130 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(namedNullFactory.ResiliencyPosture, Is.Null);
         }
 
+        [Test]
+        public void LegacyFactoriesPreservePartialPositionalArguments()
+        {
+            var serviceLevels = Array.Empty<ServiceLevelTarget>();
+            var goalAssignment = ArmResilienceManagementModelFactory.GoalAssignmentProperties(true, serviceLevels);
+            Assert.That(goalAssignment.IsZonalResiliencyRequired, Is.True);
+            Assert.That(goalAssignment.ServiceLevelResources, Is.Empty);
+            Assert.That(goalAssignment.IsRegionalResiliencyRequired, Is.Null);
+
+            var goalResource = ArmResilienceManagementModelFactory.GoalResourceProperties(default, default, ResilienceManagementProvisioningState.Succeeded);
+            Assert.That(goalResource.ProvisioningState, Is.EqualTo(ResilienceManagementProvisioningState.Succeeded));
+            Assert.That(goalResource.RegionalResiliency, Is.Null);
+
+            var failoverStatus = ArmResilienceManagementModelFactory.RecoveryPlanFailoverOperationStatus();
+            var recoveryPlan = ArmResilienceManagementModelFactory.RecoveryPlanProperties(default, default, default, default, default, failoverStatus);
+            Assert.That(recoveryPlan.LatestFailoverStatus, Is.SameAs(failoverStatus));
+            Assert.That(recoveryPlan.ResiliencyPlanProperties, Is.Null);
+
+            var recoveryResource = ArmResilienceManagementModelFactory.RecoveryResourceProperties(default, default, default, default, default, default, true);
+            Assert.That(recoveryResource.IsAttentionRequired, Is.True);
+            Assert.That(recoveryResource.InclusionDisabledReasons, Is.Empty);
+            Assert.That(recoveryResource.ResourcePhysicalZones, Is.Empty);
+            Assert.That(recoveryResource.AttentionReasons, Is.Empty);
+            Assert.That(recoveryResource.ResourceProtectionSolutions, Is.Empty);
+
+            var solution = ArmResilienceManagementModelFactory.ResourceProtectionSolutionSettings(default, ResourceProtectionStatus.Protected);
+            Assert.That(solution.ProtectionStatus, Is.EqualTo(ResourceProtectionStatus.Protected));
+            Assert.That(solution.ReplicationMode, Is.Null);
+            Assert.That(solution.ActiveLocations, Is.Empty);
+            Assert.That(solution.ActivePhysicalZones, Is.Empty);
+            Assert.That(solution.RecoveryLocations, Is.Empty);
+            Assert.That(solution.ReplicaResources, Is.Empty);
+
+            var drillResource = ArmResilienceManagementModelFactory.ZonalDrillResourceProperties(
+                default, default, default, default, default, default, default, default, default,
+                default, default, default, default, default, default, default, default, new[] { "zone-1" });
+            Assert.That(drillResource.ActivePhysicalZones, Is.EqualTo(new[] { "zone-1" }));
+            Assert.That(drillResource.RecoveryPhysicalZones, Is.Empty);
+            Assert.That(drillResource.ActiveLocations, Is.Empty);
+            Assert.That(drillResource.RecoveryLocations, Is.Empty);
+            Assert.That(drillResource.FaultEligibility, Is.Null);
+            Assert.That(drillResource.FaultIneligibleReason, Is.Null);
+        }
+
+        [Test]
+        public void LegacyFactoriesKeepOptionalAndDefaultLiteralCallsUnambiguous()
+        {
+            Assert.That(ArmResilienceManagementModelFactory.GoalAssignmentProperties().ServiceLevelResources, Is.Empty);
+            Assert.That(ArmResilienceManagementModelFactory.GoalAssignmentProperties(default, default).ServiceLevelResources, Is.Empty);
+            Assert.That(ArmResilienceManagementModelFactory.GoalAssignmentProperties(isZonalResiliencyRequired: true).IsZonalResiliencyRequired, Is.True);
+
+            Assert.That(ArmResilienceManagementModelFactory.GoalResourceProperties().RegionalResiliency, Is.Null);
+            Assert.That(ArmResilienceManagementModelFactory.GoalResourceProperties(default, default, default).ProvisioningState, Is.Null);
+            Assert.That(ArmResilienceManagementModelFactory.GoalResourceProperties(provisioningState: ResilienceManagementProvisioningState.Succeeded).ProvisioningState, Is.EqualTo(ResilienceManagementProvisioningState.Succeeded));
+
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryPlanProperties().LatestFailoverStatus, Is.Null);
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryPlanProperties(default, default, default, default, default, default).LatestFailoverStatus, Is.Null);
+            var failoverStatus = ArmResilienceManagementModelFactory.RecoveryPlanFailoverOperationStatus();
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryPlanProperties(latestFailoverStatus: failoverStatus).LatestFailoverStatus, Is.SameAs(failoverStatus));
+
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryResourceProperties().IsAttentionRequired, Is.Null);
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryResourceProperties(default, default, default, default, default, default, default).IsAttentionRequired, Is.Null);
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryResourceProperties(isAttentionRequired: true).IsAttentionRequired, Is.True);
+
+            Assert.That(ArmResilienceManagementModelFactory.ResourceProtectionSolutionSettings().ProtectionStatus, Is.Null);
+            Assert.That(ArmResilienceManagementModelFactory.ResourceProtectionSolutionSettings(default, default).ProtectionStatus, Is.Null);
+            Assert.That(ArmResilienceManagementModelFactory.ResourceProtectionSolutionSettings(protectionStatus: ResourceProtectionStatus.Protected).ProtectionStatus, Is.EqualTo(ResourceProtectionStatus.Protected));
+
+            Assert.That(ArmResilienceManagementModelFactory.ZonalDrillResourceProperties().ActivePhysicalZones, Is.Empty);
+            Assert.That(ArmResilienceManagementModelFactory.ZonalDrillResourceProperties(
+                default, default, default, default, default, default, default, default, default,
+                default, default, default, default, default, default, default, default, default).ActivePhysicalZones, Is.Empty);
+            Assert.That(ArmResilienceManagementModelFactory.ZonalDrillResourceProperties(activePhysicalZones: new[] { "zone-1" }).ActivePhysicalZones, Is.EqualTo(new[] { "zone-1" }));
+        }
+
+        [Test]
+        public void ExtendedFactoriesPreserveNewFieldsAndCollections()
+        {
+            var objectives = ArmResilienceManagementModelFactory.RegionalObjectives();
+            var goalAssignment = ArmResilienceManagementModelFactory.GoalAssignmentPropertiesWithRegionalResiliency(
+                isRegionalResiliencyRequired: true, regionalObjectives: objectives);
+            Assert.That(goalAssignment.IsRegionalResiliencyRequired, Is.True);
+            Assert.That(goalAssignment.RegionalObjectives, Is.SameAs(objectives));
+            Assert.That(goalAssignment.ServiceLevelResources, Is.Empty);
+
+            var regionalResiliency = ArmResilienceManagementModelFactory.GoalResourceResiliencyProperties();
+            var goalResource = ArmResilienceManagementModelFactory.GoalResourcePropertiesWithRegionalResiliency(regionalResiliency: regionalResiliency);
+            Assert.That(goalResource.RegionalResiliency, Is.SameAs(regionalResiliency));
+
+            var planResiliency = ArmResilienceManagementModelFactory.InfrastructureResiliencyPlanProperties();
+            var recoveryPlan = ArmResilienceManagementModelFactory.RecoveryPlanPropertiesWithResiliency(resiliencyPlanProperties: planResiliency);
+            Assert.That(recoveryPlan.ResiliencyPlanProperties, Is.SameAs(planResiliency));
+
+            var resourceResiliency = ArmResilienceManagementModelFactory.InfrastructureResiliencyResourceProperties();
+            var solution = ArmResilienceManagementModelFactory.ResourceProtectionSolutionSettingsWithReplicationMode(
+                replicationMode: ReplicationMode.ActiveActive, activeLocations: new[] { AzureLocation.WestUS },
+                activePhysicalZones: new[] { "zone-1" }, recoveryLocations: new[] { "eastus" });
+            Assert.That(solution.ReplicationMode, Is.EqualTo(ReplicationMode.ActiveActive));
+            Assert.That(solution.ActiveLocations, Is.EqualTo(new[] { AzureLocation.WestUS }));
+            Assert.That(solution.ActivePhysicalZones, Is.EqualTo(new[] { "zone-1" }));
+            Assert.That(solution.RecoveryLocations, Is.EqualTo(new[] { "eastus" }));
+            Assert.That(solution.ReplicaResources, Is.Empty);
+
+            var recoveryResource = ArmResilienceManagementModelFactory.RecoveryResourcePropertiesWithResiliency(
+                resourcePhysicalZones: new[] { "zone-1" }, inclusionDisabledReasons: new[] { ResourceInclusionDisabledReason.ResourceHighlyAvailable },
+                attentionReasons: new[] { "attention" }, resourceProtectionSolutions: new[] { solution }, resiliencyResourceProperties: resourceResiliency);
+            Assert.That(recoveryResource.ResiliencyResourceProperties, Is.SameAs(resourceResiliency));
+            Assert.That(recoveryResource.ResourcePhysicalZones, Is.EqualTo(new[] { "zone-1" }));
+            Assert.That(recoveryResource.InclusionDisabledReasons, Is.EqualTo(new[] { ResourceInclusionDisabledReason.ResourceHighlyAvailable }));
+            Assert.That(recoveryResource.AttentionReasons, Is.EqualTo(new[] { "attention" }));
+            Assert.That(recoveryResource.ResourceProtectionSolutions, Is.EqualTo(new[] { solution }));
+
+            var drillResource = ArmResilienceManagementModelFactory.ZonalDrillResourcePropertiesWithFaultEligibility(
+                activeLocations: new[] { "westus" }, recoveryLocations: new[] { "eastus" },
+                faultEligibility: FaultEligibility.Ineligible, faultIneligibleReason: FaultIneligibleReason.RecoveryPlanNotConfigured,
+                activePhysicalZones: new[] { "zone-1" }, recoveryPhysicalZones: new[] { "zone-2" });
+            Assert.That(drillResource.FaultEligibility, Is.EqualTo(FaultEligibility.Ineligible));
+            Assert.That(drillResource.FaultIneligibleReason, Is.EqualTo(FaultIneligibleReason.RecoveryPlanNotConfigured));
+            Assert.That(drillResource.ActiveLocations, Is.EqualTo(new[] { "westus" }));
+            Assert.That(drillResource.RecoveryLocations, Is.EqualTo(new[] { "eastus" }));
+            Assert.That(drillResource.ActivePhysicalZones, Is.EqualTo(new[] { "zone-1" }));
+            Assert.That(drillResource.RecoveryPhysicalZones, Is.EqualTo(new[] { "zone-2" }));
+        }
+
         [TestCase(null)]
         [TestCase("future-drill")]
         public void LegacyDrillFactoryPreservesUnknownSubtype(string drillType)

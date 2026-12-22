@@ -38,28 +38,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 default);
         }
 
-        /// <summary> Properties of a goal assignment. </summary>
-        /// <param name="isZonalResiliencyRequired"> Whether zonal resiliency is required for this goal assignment. </param>
-        /// <param name="isRegionalResiliencyRequired"> Whether regional resiliency is required for this goal assignment. </param>
-        /// <param name="regionalObjectives"> Recovery objectives targeted for regional resiliency. </param>
-        /// <param name="serviceLevelResources"> List of service level resources. </param>
-        /// <param name="provisioningState"> The provisioning state of the goal assignment. </param>
-        /// <param name="errorDetails"> Details of any errors encountered during the operation. </param>
-        /// <returns> A new <see cref="Models.GoalAssignmentProperties"/> instance for mocking. </returns>
-        public static GoalAssignmentProperties GoalAssignmentProperties(bool isZonalResiliencyRequired = default, bool? isRegionalResiliencyRequired = default, RegionalObjectives regionalObjectives = default, IEnumerable<ServiceLevelTarget> serviceLevelResources = default, ResilienceManagementProvisioningState? provisioningState = default, ResponseError errorDetails = default)
-        {
-            serviceLevelResources ??= new ChangeTrackingList<ServiceLevelTarget>();
-
-            return new GoalAssignmentProperties(
-                isZonalResiliencyRequired,
-                isRegionalResiliencyRequired,
-                regionalObjectives,
-                (serviceLevelResources ?? new ChangeTrackingList<ServiceLevelTarget>()).ToList(),
-                provisioningState,
-                errorDetails,
-                default);
-        }
-
         /// <summary> Recovery objectives targeted by a goal assignment for regional resiliency. </summary>
         /// <param name="targetRecoveryPointObjective"> Target regional recovery point objective. eg, PT15M for 15 minutes. </param>
         /// <param name="targetRecoveryTimeObjective"> Target regional recovery time objective. eg, PT1H for 1 hour. </param>
@@ -103,17 +81,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 systemData,
                 properties,
                 default);
-        }
-
-        /// <summary> Properties of a goal resource. </summary>
-        /// <param name="resourceArmId"> The fully qualified ARM resource ID represented by this goal resource. </param>
-        /// <param name="zonalResiliency"> The zonal resiliency posture for the ARM resource, including participation, attestation, exclusion reason, and user confirmations. </param>
-        /// <param name="regionalResiliency"> The regional resiliency posture for the ARM resource, including participation, attestation, exclusion reason, and user confirmations. </param>
-        /// <param name="provisioningState"> The provisioning state of the goal resource. </param>
-        /// <returns> A new <see cref="Models.GoalResourceProperties"/> instance for mocking. </returns>
-        public static GoalResourceProperties GoalResourceProperties(ResourceIdentifier resourceArmId = default, GoalResourceResiliencyProperties zonalResiliency = default, GoalResourceResiliencyProperties regionalResiliency = default, ResilienceManagementProvisioningState? provisioningState = default)
-        {
-            return new GoalResourceProperties(resourceArmId, zonalResiliency, regionalResiliency, provisioningState, default);
         }
 
         /// <summary> Resiliency posture for a goal resource. </summary>
@@ -166,32 +133,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 systemData,
                 properties,
                 identity,
-                default);
-        }
-
-        /// <summary> Properties of the recovery orchestration plan. </summary>
-        /// <param name="provisioningState"> The provisioning state of the recovery orchestration plan. </param>
-        /// <param name="planType"> The type of the recovery orchestration plan, which can be set during creation but cannot be changed afterward. </param>
-        /// <param name="planState"> The current state of the recovery orchestration plan. </param>
-        /// <param name="planDescription"> A description of the recovery orchestration plan. </param>
-        /// <param name="recoveryGroupsSetting"> Settings for the recovery orchestration groups associated with the recovery orchestration plan. </param>
-        /// <param name="resiliencyPlanProperties"> Resiliency-specific properties for the recovery plan. </param>
-        /// <param name="latestFailoverStatus"> The status of the most recent failover operation executed. </param>
-        /// <param name="latestValidationStatus"> The status of the most recent validation performed. </param>
-        /// <param name="errorDetails"> Error details associated with the resource. </param>
-        /// <returns> A new <see cref="Models.RecoveryPlanProperties"/> instance for mocking. </returns>
-        public static RecoveryPlanProperties RecoveryPlanProperties(ResilienceManagementProvisioningState? provisioningState = default, RecoveryPlanType planType = default, RecoveryPlanState? planState = default, string planDescription = default, RecoveryGroupsSetting recoveryGroupsSetting = default, RecoveryPlanResiliencyProperties resiliencyPlanProperties = default, RecoveryPlanFailoverOperationStatus latestFailoverStatus = default, RecoveryPlanOperationStatus latestValidationStatus = default, ResponseError errorDetails = default)
-        {
-            return new RecoveryPlanProperties(
-                provisioningState,
-                planType,
-                planState,
-                planDescription,
-                recoveryGroupsSetting,
-                resiliencyPlanProperties,
-                latestFailoverStatus,
-                latestValidationStatus,
-                errorDetails,
                 default);
         }
 
@@ -597,94 +538,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 resourceType,
                 systemData,
                 properties,
-                default);
-        }
-
-        /// <summary> Definition of recovery orchestration resource property associated with recovery orchestration plan. </summary>
-        /// <param name="recoveryResourceUniqueId"> A unique id for the recovery resource, which is a GUID. </param>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="resourceId"> Resource ID of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="resourceLocation"> Original location of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="resourcePhysicalZones"> Physical zones of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="inclusionState"> A state that indicates the resource status with respect to the recovery orchestration plan. </param>
-        /// <param name="inclusionDisabledReasons"> Reasons why inclusion of the resource in a recovery plan is disabled. </param>
-        /// <param name="isAttentionRequired"> Indicating if resource needs user attention and action, details will be found in attentionReasons. </param>
-        /// <param name="attentionReasons"> Reason for the resource to be in need of attention. </param>
-        /// <param name="protectionStatus"> A status that indicates the protection status of a resource with an Azure solution for regional or zonal recovery. </param>
-        /// <param name="resourceProtectionSolutions"> A list of ResourceProtectionSolutions with which the recovery orchestration resource is protected. </param>
-        /// <param name="selectedProtectionSolutionType"> A setting that indicates the protection solution selected. </param>
-        /// <param name="selectedProtectionSolutionSetting"> Resource protection solution settings of the protection solutions recovery orchestration resource is protected with. </param>
-        /// <param name="recoveryGroupId"> The recovery orchestration group id associated with the recovery resources. </param>
-        /// <param name="associatedIdentity"> Identity details associated to the resource, which will be used for performing any operations on it. </param>
-        /// <param name="errorDetails"> Error details associated with the resource. </param>
-        /// <param name="resiliencyResourceProperties"> Resiliency-specific properties for the recovery resource. </param>
-        /// <returns> A new <see cref="Models.RecoveryResourceProperties"/> instance for mocking. </returns>
-        public static RecoveryResourceProperties RecoveryResourceProperties(string recoveryResourceUniqueId = default, ResilienceManagementProvisioningState? provisioningState = default, ResourceIdentifier resourceId = default, AzureLocation? resourceLocation = default, IEnumerable<string> resourcePhysicalZones = default, ResourceInclusionState? inclusionState = default, IEnumerable<ResourceInclusionDisabledReason> inclusionDisabledReasons = default, bool? isAttentionRequired = default, IEnumerable<string> attentionReasons = default, ResourceProtectionStatus? protectionStatus = default, IEnumerable<ResourceProtectionSolutionSettings> resourceProtectionSolutions = default, ResourceProtectionSolutionType? selectedProtectionSolutionType = default, ResourceBaseProtectionSolutionSetting selectedProtectionSolutionSetting = default, string recoveryGroupId = default, ResilienceManagementAssociatedIdentity associatedIdentity = default, ResponseError errorDetails = default, RecoveryResourceResiliencyProperties resiliencyResourceProperties = default)
-        {
-            resourcePhysicalZones ??= new ChangeTrackingList<string>();
-            inclusionDisabledReasons ??= new ChangeTrackingList<ResourceInclusionDisabledReason>();
-            attentionReasons ??= new ChangeTrackingList<string>();
-            resourceProtectionSolutions ??= new ChangeTrackingList<ResourceProtectionSolutionSettings>();
-
-            return new RecoveryResourceProperties(
-                recoveryResourceUniqueId,
-                provisioningState,
-                resourceId,
-                resourceLocation,
-                (resourcePhysicalZones ?? new ChangeTrackingList<string>()).ToList(),
-                inclusionState,
-                (inclusionDisabledReasons ?? new ChangeTrackingList<ResourceInclusionDisabledReason>()).ToList(),
-                isAttentionRequired,
-                (attentionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                protectionStatus,
-                (resourceProtectionSolutions ?? new ChangeTrackingList<ResourceProtectionSolutionSettings>()).ToList(),
-                selectedProtectionSolutionType,
-                selectedProtectionSolutionSetting,
-                recoveryGroupId,
-                associatedIdentity,
-                errorDetails,
-                resiliencyResourceProperties,
-                default);
-        }
-
-        /// <summary> Definition of recovery resource resource protection solution settings. </summary>
-        /// <param name="protectionSolutionType"> A setting that indicates the resource protected with which recovery solution. </param>
-        /// <param name="replicationMode"> Replication mode configured for the protected resource. </param>
-        /// <param name="protectionStatus"> A status that indicates the protection status of a resource with an Azure solution for regional or zonal recovery. </param>
-        /// <param name="resourceId"> Resource ID of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="activeLocation"> Active location of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="activeLocations"> Active locations of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="activePhysicalZones"> Active Resource location and physical zones of Azure Resource. </param>
-        /// <param name="recoveryLocations"> List of recovery locations of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="replicationRole"> Specifies the role of the resource in the replication process. </param>
-        /// <param name="primaryResource"> Primary resource which is getting replicated. </param>
-        /// <param name="replicaResources"> List of Replica resources to which replication is happening. </param>
-        /// <param name="isAutoFailover"> Is AutoFailover configured for the resource replication. </param>
-        /// <param name="failoverState"> Failover state of the recovery orchestration resource. </param>
-        /// <param name="testFailoverState"> TestFailover state of the recovery orchestration resource. </param>
-        /// <returns> A new <see cref="Models.ResourceProtectionSolutionSettings"/> instance for mocking. </returns>
-        public static ResourceProtectionSolutionSettings ResourceProtectionSolutionSettings(ResourceProtectionSolutionType? protectionSolutionType = default, ReplicationMode? replicationMode = default, ResourceProtectionStatus? protectionStatus = default, ResourceIdentifier resourceId = default, AzureLocation? activeLocation = default, IEnumerable<AzureLocation> activeLocations = default, IEnumerable<string> activePhysicalZones = default, IEnumerable<string> recoveryLocations = default, ResourceReplicationRole? replicationRole = default, ResourceIdentifier primaryResource = default, IEnumerable<ResourceIdentifier> replicaResources = default, bool isAutoFailover = default, RecoveryResourceFailoverState? failoverState = default, TestFailoverState? testFailoverState = default)
-        {
-            activeLocations ??= new ChangeTrackingList<AzureLocation>();
-            activePhysicalZones ??= new ChangeTrackingList<string>();
-            recoveryLocations ??= new ChangeTrackingList<string>();
-            replicaResources ??= new ChangeTrackingList<ResourceIdentifier>();
-
-            return new ResourceProtectionSolutionSettings(
-                protectionSolutionType,
-                replicationMode,
-                protectionStatus,
-                resourceId,
-                activeLocation,
-                (activeLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
-                (activePhysicalZones ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
-                replicationRole,
-                primaryResource,
-                (replicaResources ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                isAutoFailover,
-                failoverState,
-                testFailoverState,
                 default);
         }
 
@@ -2066,75 +1919,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return new DrillResourceAttentionReason(faultRbacOnTargetResource, runbookFaultRbacOnTargets, monitoringRbacOnTargets, (resourceState ?? new ChangeTrackingList<DrillResourceState>()).ToList(), default);
         }
 
-        /// <summary> Properties of a resource in a zonal Resiliency Drill. </summary>
-        /// <param name="resourceId"> ARM Id of the underlying resource. </param>
-        /// <param name="resourceType"> Type of the Drill resource. </param>
-        /// <param name="activeLocations"> Active location and zones of the Azure resource. </param>
-        /// <param name="recoveryLocations"> List of recovery locations and zones of the Azure resource. </param>
-        /// <param name="inclusionState"> Inclusion State of the Drill resource in Drill. </param>
-        /// <param name="recoveryPlanInclusionState"> Inclusion State of the Drill resource in Recovery Plan. </param>
-        /// <param name="recoveryPlanExclusionReason"> Exclusion reason of the Drill resource in Recovery Plan. </param>
-        /// <param name="resourceProtectionSolutionType"> Protection Solution Type of the Drill resource. </param>
-        /// <param name="readinessState"> Readiness State of the Drill resource. </param>
-        /// <param name="faultState"> Fault State of the Drill resource. </param>
-        /// <param name="faultProperties"> Fault Properties. </param>
-        /// <param name="forceInclusionState"> ForceInclusion status for this resource. Has the customer forceIncluded it?. </param>
-        /// <param name="attentionReason"> Attention reason if the Status is 'NeedsAttention'. </param>
-        /// <param name="advisorRecommendationTypeId"> Recommendation Type Id for the recommendation. </param>
-        /// <param name="rbacAssignmentError"> Last RBAC assignment error, if any. </param>
-        /// <param name="monitoringRbacAssignmentError"> Monitoring RBAC assignment error, if any. </param>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="faultEligibility">
-        /// Normal fault eligibility for a drill resource. Currently populated for regional resources only.
-        /// Omitted until evaluated. Eligibility does not indicate inclusion or readiness,
-        /// and force inclusion does not change this value.
-        /// </param>
-        /// <param name="faultIneligibleReason">
-        /// Reason the resource is ineligible under normal fault inclusion policy. Currently populated for regional resources only.
-        /// Contains the single applicable recovery-plan reason when Ineligible.
-        /// Omitted when Eligible, Unknown, or not yet evaluated. Failed or incomplete recovery-plan reads do not establish non-inclusion.
-        /// Binding and permission errors are reported separately in attentionReason and error fields.
-        /// </param>
-        /// <param name="activePhysicalZones"> Active Resource location and physical zones of Azure Resource. </param>
-        /// <param name="recoveryPhysicalZones"> Recovery Resource location and physical zones of HA Azure Resource. </param>
-        /// <param name="haStatus"> HA status of the Drill resource. </param>
-        /// <param name="advisorHaRecommendationId"> Associated Advisor Recommendation link, if HA is not enabled on this resource. </param>
-        /// <returns> A new <see cref="Models.ZonalDrillResourceProperties"/> instance for mocking. </returns>
-        public static ZonalDrillResourceProperties ZonalDrillResourceProperties(ResourceIdentifier resourceId = default, ResourceType resourceType = default, IEnumerable<string> activeLocations = default, IEnumerable<string> recoveryLocations = default, DrillResourceInclusionState? inclusionState = default, ResourceInclusionState? recoveryPlanInclusionState = default, RecoveryPlanExclusionReason? recoveryPlanExclusionReason = default, ResourceProtectionSolutionType? resourceProtectionSolutionType = default, DrillResourceReadinessState? readinessState = default, DrillResourceFaultState? faultState = default, FaultProperties faultProperties = default, DrillResourceForceInclusionState? forceInclusionState = default, DrillResourceAttentionReason attentionReason = default, string advisorRecommendationTypeId = default, ResilienceManagementErrorDetail rbacAssignmentError = default, ResilienceManagementErrorDetail monitoringRbacAssignmentError = default, ResilienceManagementProvisioningState? provisioningState = default, FaultEligibility? faultEligibility = default, FaultIneligibleReason? faultIneligibleReason = default, IEnumerable<string> activePhysicalZones = default, IEnumerable<string> recoveryPhysicalZones = default, DrillResourceHighAvailabilityStatus? haStatus = default, ResourceIdentifier advisorHaRecommendationId = default)
-        {
-            activeLocations ??= new ChangeTrackingList<string>();
-            recoveryLocations ??= new ChangeTrackingList<string>();
-            activePhysicalZones ??= new ChangeTrackingList<string>();
-            recoveryPhysicalZones ??= new ChangeTrackingList<string>();
-
-            return new ZonalDrillResourceProperties(
-                resourceId,
-                resourceType,
-                (activeLocations ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
-                inclusionState,
-                recoveryPlanInclusionState,
-                recoveryPlanExclusionReason,
-                resourceProtectionSolutionType,
-                readinessState,
-                faultState,
-                faultProperties,
-                forceInclusionState,
-                attentionReason,
-                advisorRecommendationTypeId,
-                rbacAssignmentError,
-                monitoringRbacAssignmentError,
-                provisioningState,
-                DrillType.Zonal,
-                faultEligibility,
-                faultIneligibleReason,
-                default,
-                (activePhysicalZones ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryPhysicalZones ?? new ChangeTrackingList<string>()).ToList(),
-                haStatus,
-                advisorHaRecommendationId);
-        }
-
         /// <summary> Properties of a resource in a regional Resiliency Drill. </summary>
         /// <param name="resourceId"> ARM Id of the underlying resource. </param>
         /// <param name="resourceType"> Type of the Drill resource. </param>
@@ -2462,62 +2246,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return new UsagePlanEnrollmentProperties(serviceGroupId, provisioningState, errorDetails, default);
         }
 
-        /// <summary> Properties of a goal assignment. </summary>
-        /// <param name="isZonalResiliencyRequired"> Whether zonal resiliency is required for this goal assignment. </param>
-        /// <param name="serviceLevelResources"> List of service level resources. </param>
-        /// <param name="provisioningState"> The provisioning state of the goal assignment. </param>
-        /// <param name="errorDetails"> Details of any errors encountered during the operation. </param>
-        /// <returns> A new <see cref="Models.GoalAssignmentProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static GoalAssignmentProperties GoalAssignmentProperties(bool isZonalResiliencyRequired, IEnumerable<ServiceLevelTarget> serviceLevelResources, ResilienceManagementProvisioningState? provisioningState, ResponseError errorDetails)
-        {
-            return new GoalAssignmentProperties(
-                isZonalResiliencyRequired,
-                default,
-                default,
-                (serviceLevelResources ?? new ChangeTrackingList<ServiceLevelTarget>()).ToList(),
-                provisioningState,
-                errorDetails,
-                default);
-        }
-
-        /// <summary> Properties of a goal resource. </summary>
-        /// <param name="resourceArmId"> The fully qualified ARM resource ID represented by this goal resource. </param>
-        /// <param name="zonalResiliency"> The zonal resiliency posture for the ARM resource, including participation, attestation, exclusion reason, and user confirmations. </param>
-        /// <param name="provisioningState"> The provisioning state of the goal resource. </param>
-        /// <returns> A new <see cref="Models.GoalResourceProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static GoalResourceProperties GoalResourceProperties(ResourceIdentifier resourceArmId, GoalResourceResiliencyProperties zonalResiliency, ResilienceManagementProvisioningState? provisioningState)
-        {
-            return new GoalResourceProperties(resourceArmId, zonalResiliency, default, provisioningState, default);
-        }
-
-        /// <summary> Properties of the recovery orchestration plan. </summary>
-        /// <param name="provisioningState"> The provisioning state of the recovery orchestration plan. </param>
-        /// <param name="planType"> The type of the recovery orchestration plan, which can be set during creation but cannot be changed afterward. </param>
-        /// <param name="planState"> The current state of the recovery orchestration plan. </param>
-        /// <param name="planDescription"> A description of the recovery orchestration plan. </param>
-        /// <param name="recoveryGroupsSetting"> Settings for the recovery orchestration groups associated with the recovery orchestration plan. </param>
-        /// <param name="latestFailoverStatus"> The status of the most recent failover operation executed. </param>
-        /// <param name="latestValidationStatus"> The status of the most recent validation performed. </param>
-        /// <param name="errorDetails"> Error details associated with the resource. </param>
-        /// <returns> A new <see cref="Models.RecoveryPlanProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static RecoveryPlanProperties RecoveryPlanProperties(ResilienceManagementProvisioningState? provisioningState, RecoveryPlanType planType, RecoveryPlanState? planState, string planDescription, RecoveryGroupsSetting recoveryGroupsSetting, RecoveryPlanFailoverOperationStatus latestFailoverStatus, RecoveryPlanOperationStatus latestValidationStatus, ResponseError errorDetails)
-        {
-            return new RecoveryPlanProperties(
-                provisioningState,
-                planType,
-                planState,
-                planDescription,
-                recoveryGroupsSetting,
-                default,
-                latestFailoverStatus,
-                latestValidationStatus,
-                errorDetails,
-                default);
-        }
-
         /// <summary> Properties of the recovery orchestration group. </summary>
         /// <param name="groupUniqueId"> A unique id for the recovery orchestration group, which is a GUID. </param>
         /// <param name="orderId"> The order ID of the recovery orchestration group. </param>
@@ -2535,83 +2263,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 (preActions ?? new ChangeTrackingList<RecoveryGroupBaseAction>()).ToList(),
                 (postActions ?? new ChangeTrackingList<RecoveryGroupBaseAction>()).ToList(),
                 default,
-                default);
-        }
-
-        /// <summary> Definition of recovery orchestration resource property associated with recovery orchestration plan. </summary>
-        /// <param name="recoveryResourceUniqueId"> A unique id for the recovery resource, which is a GUID. </param>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="resourceId"> Resource ID of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="resourceLocation"> Original location of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="resourcePhysicalZones"> Physical zones of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="inclusionState"> A state that indicates the resource status with respect to the recovery orchestration plan. </param>
-        /// <param name="isAttentionRequired"> Indicating if resource needs user attention and action, details will be found in attentionReasons. </param>
-        /// <param name="attentionReasons"> Reason for the resource to be in need of attention. </param>
-        /// <param name="protectionStatus"> A status that indicates the protection status of a resource with an Azure solution for regional or zonal recovery. </param>
-        /// <param name="resourceProtectionSolutions"> A list of ResourceProtectionSolutions with which the recovery orchestration resource is protected. </param>
-        /// <param name="selectedProtectionSolutionType"> A setting that indicates the protection solution selected. </param>
-        /// <param name="selectedProtectionSolutionSetting"> Resource protection solution settings of the protection solutions recovery orchestration resource is protected with. </param>
-        /// <param name="recoveryGroupId"> The recovery orchestration group id associated with the recovery resources. </param>
-        /// <param name="associatedIdentity"> Identity details associated to the resource, which will be used for performing any operations on it. </param>
-        /// <param name="errorDetails"> Error details associated with the resource. </param>
-        /// <returns> A new <see cref="Models.RecoveryResourceProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static RecoveryResourceProperties RecoveryResourceProperties(string recoveryResourceUniqueId, ResilienceManagementProvisioningState? provisioningState, ResourceIdentifier resourceId, AzureLocation? resourceLocation, IEnumerable<string> resourcePhysicalZones, ResourceInclusionState? inclusionState, bool? isAttentionRequired, IEnumerable<string> attentionReasons, ResourceProtectionStatus? protectionStatus, IEnumerable<ResourceProtectionSolutionSettings> resourceProtectionSolutions, ResourceProtectionSolutionType? selectedProtectionSolutionType, ResourceBaseProtectionSolutionSetting selectedProtectionSolutionSetting, string recoveryGroupId, ResilienceManagementAssociatedIdentity associatedIdentity, ResponseError errorDetails)
-        {
-            return new RecoveryResourceProperties(
-                recoveryResourceUniqueId,
-                provisioningState,
-                resourceId,
-                resourceLocation,
-                (resourcePhysicalZones ?? new ChangeTrackingList<string>()).ToList(),
-                inclusionState,
-                default,
-                isAttentionRequired,
-                (attentionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                protectionStatus,
-                (resourceProtectionSolutions ?? new ChangeTrackingList<ResourceProtectionSolutionSettings>()).ToList(),
-                selectedProtectionSolutionType,
-                selectedProtectionSolutionSetting,
-                recoveryGroupId,
-                associatedIdentity,
-                errorDetails,
-                default,
-                default);
-        }
-
-        /// <summary> Definition of recovery resource resource protection solution settings. </summary>
-        /// <param name="protectionSolutionType"> A setting that indicates the resource protected with which recovery solution. </param>
-        /// <param name="protectionStatus"> A status that indicates the protection status of a resource with an Azure solution for regional or zonal recovery. </param>
-        /// <param name="resourceId"> Resource ID of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="activeLocation"> Active location of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="activeLocations"> Active locations of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="activePhysicalZones"> Active Resource location and physical zones of Azure Resource. </param>
-        /// <param name="recoveryLocations"> List of recovery locations of the Azure resource associated with the recovery orchestration plan and linked to the recovery resource. </param>
-        /// <param name="replicationRole"> Specifies the role of the resource in the replication process. </param>
-        /// <param name="primaryResource"> Primary resource which is getting replicated. </param>
-        /// <param name="replicaResources"> List of Replica resources to which replication is happening. </param>
-        /// <param name="isAutoFailover"> Is AutoFailover configured for the resource replication. </param>
-        /// <param name="failoverState"> Failover state of the recovery orchestration resource. </param>
-        /// <param name="testFailoverState"> TestFailover state of the recovery orchestration resource. </param>
-        /// <returns> A new <see cref="Models.ResourceProtectionSolutionSettings"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ResourceProtectionSolutionSettings ResourceProtectionSolutionSettings(ResourceProtectionSolutionType? protectionSolutionType, ResourceProtectionStatus? protectionStatus, ResourceIdentifier resourceId, AzureLocation? activeLocation, IEnumerable<AzureLocation> activeLocations, IEnumerable<string> activePhysicalZones, IEnumerable<string> recoveryLocations, ResourceReplicationRole? replicationRole, ResourceIdentifier primaryResource, IEnumerable<ResourceIdentifier> replicaResources, bool isAutoFailover, RecoveryResourceFailoverState? failoverState, TestFailoverState? testFailoverState)
-        {
-            return new ResourceProtectionSolutionSettings(
-                protectionSolutionType,
-                default,
-                protectionStatus,
-                resourceId,
-                activeLocation,
-                (activeLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
-                (activePhysicalZones ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
-                replicationRole,
-                primaryResource,
-                (replicaResources ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                isAutoFailover,
-                failoverState,
-                testFailoverState,
                 default);
         }
 
@@ -2680,60 +2331,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 lastRunAttestation,
                 default,
                 default);
-        }
-
-        /// <summary> Properties of a resource in a zonal Resiliency Drill. </summary>
-        /// <param name="resourceId"> ARM Id of the underlying resource. </param>
-        /// <param name="resourceType"> Type of the Drill resource. </param>
-        /// <param name="activeLocations"> Active location and zones of the Azure resource. </param>
-        /// <param name="recoveryLocations"> List of recovery locations and zones of the Azure resource. </param>
-        /// <param name="inclusionState"> Inclusion State of the Drill resource in Drill. </param>
-        /// <param name="recoveryPlanInclusionState"> Inclusion State of the Drill resource in Recovery Plan. </param>
-        /// <param name="recoveryPlanExclusionReason"> Exclusion reason of the Drill resource in Recovery Plan. </param>
-        /// <param name="resourceProtectionSolutionType"> Protection Solution Type of the Drill resource. </param>
-        /// <param name="readinessState"> Readiness State of the Drill resource. </param>
-        /// <param name="faultState"> Fault State of the Drill resource. </param>
-        /// <param name="faultProperties"> Fault Properties. </param>
-        /// <param name="forceInclusionState"> ForceInclusion status for this resource. Has the customer forceIncluded it?. </param>
-        /// <param name="attentionReason"> Attention reason if the Status is 'NeedsAttention'. </param>
-        /// <param name="advisorRecommendationTypeId"> Recommendation Type Id for the recommendation. </param>
-        /// <param name="rbacAssignmentError"> Last RBAC assignment error, if any. </param>
-        /// <param name="monitoringRbacAssignmentError"> Monitoring RBAC assignment error, if any. </param>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="activePhysicalZones"> Active Resource location and physical zones of Azure Resource. </param>
-        /// <param name="recoveryPhysicalZones"> Recovery Resource location and physical zones of HA Azure Resource. </param>
-        /// <param name="haStatus"> HA status of the Drill resource. </param>
-        /// <param name="advisorHaRecommendationId"> Associated Advisor Recommendation link, if HA is not enabled on this resource. </param>
-        /// <returns> A new <see cref="Models.ZonalDrillResourceProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ZonalDrillResourceProperties ZonalDrillResourceProperties(ResourceIdentifier resourceId, ResourceType resourceType, IEnumerable<string> activeLocations, IEnumerable<string> recoveryLocations, DrillResourceInclusionState? inclusionState, ResourceInclusionState? recoveryPlanInclusionState, RecoveryPlanExclusionReason? recoveryPlanExclusionReason, ResourceProtectionSolutionType? resourceProtectionSolutionType, DrillResourceReadinessState? readinessState, DrillResourceFaultState? faultState, FaultProperties faultProperties, DrillResourceForceInclusionState? forceInclusionState, DrillResourceAttentionReason attentionReason, string advisorRecommendationTypeId, ResilienceManagementErrorDetail rbacAssignmentError, ResilienceManagementErrorDetail monitoringRbacAssignmentError, ResilienceManagementProvisioningState? provisioningState, IEnumerable<string> activePhysicalZones, IEnumerable<string> recoveryPhysicalZones, DrillResourceHighAvailabilityStatus? haStatus, ResourceIdentifier advisorHaRecommendationId)
-        {
-            return new ZonalDrillResourceProperties(
-                resourceId,
-                resourceType,
-                (activeLocations ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
-                inclusionState,
-                recoveryPlanInclusionState,
-                recoveryPlanExclusionReason,
-                resourceProtectionSolutionType,
-                readinessState,
-                faultState,
-                faultProperties,
-                forceInclusionState,
-                attentionReason,
-                advisorRecommendationTypeId,
-                rbacAssignmentError,
-                monitoringRbacAssignmentError,
-                provisioningState,
-                DrillType.Zonal,
-                default,
-                default,
-                default,
-                (activePhysicalZones ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryPhysicalZones ?? new ChangeTrackingList<string>()).ToList(),
-                haStatus,
-                advisorHaRecommendationId);
         }
 
         /// <summary> Properties of a resource in a regional Resiliency Drill. </summary>
