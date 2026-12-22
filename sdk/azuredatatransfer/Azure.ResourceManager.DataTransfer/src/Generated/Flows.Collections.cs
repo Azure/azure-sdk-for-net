@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DataTransfer
 {
     internal partial class Flows
     {
-        internal partial class GetByConnectionCollectionResultOfT : Pageable<DataTransferFlowData>
+        internal partial class GetByConnectionCollectionResultOfT : Pageable<FlowData>
         {
             private readonly Flows _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByConnectionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DataTransferFlowData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<FlowData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.DataTransfer
                     }
                     FlowListResult result = FlowListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DataTransferFlowData>.FromValues((IReadOnlyList<DataTransferFlowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FlowData>.FromValues((IReadOnlyList<FlowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DataTransfer
             }
         }
 
-        internal partial class GetByConnectionAsyncCollectionResultOfT : AsyncPageable<DataTransferFlowData>
+        internal partial class GetByConnectionAsyncCollectionResultOfT : AsyncPageable<FlowData>
         {
             private readonly Flows _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByConnectionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DataTransferFlowData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<FlowData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DataTransferFlowData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<FlowData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.DataTransfer
                     }
                     FlowListResult result = FlowListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DataTransferFlowData>.FromValues((IReadOnlyList<DataTransferFlowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FlowData>.FromValues((IReadOnlyList<FlowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

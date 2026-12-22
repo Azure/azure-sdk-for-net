@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="matchType"> Specifies the text matching condition for text comparison. For more detail please refer to the MatchType model. </param>
         /// <param name="caseSensitivity"> Specifies the text matching conditions based on casing. For more detail please refer to the Casing model. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="text"/> is null. </exception>
-        public TextMatchingRulesetDeny(string text, TextMatchType matchType, TextMatchingCasing caseSensitivity)
+        public TextMatchingRulesetDeny(string text, MatchType matchType, Casing caseSensitivity)
         {
             Argument.AssertNotNull(text, nameof(text));
 
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="matchType"> Specifies the text matching condition for text comparison. For more detail please refer to the MatchType model. </param>
         /// <param name="caseSensitivity"> Specifies the text matching conditions based on casing. For more detail please refer to the Casing model. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TextMatchingRulesetDeny(string text, TextMatchType matchType, TextMatchingCasing caseSensitivity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TextMatchingRulesetDeny(string text, MatchType matchType, Casing caseSensitivity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Text = text;
             MatchType = matchType;
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public string Text { get; set; }
 
         /// <summary> Specifies the text matching condition for text comparison. For more detail please refer to the MatchType model. </summary>
-        public TextMatchType MatchType { get; set; }
+        public MatchType MatchType { get; set; }
 
         /// <summary> Specifies the text matching conditions based on casing. For more detail please refer to the Casing model. </summary>
-        public TextMatchingCasing CaseSensitivity { get; set; }
+        public Casing CaseSensitivity { get; set; }
     }
 }

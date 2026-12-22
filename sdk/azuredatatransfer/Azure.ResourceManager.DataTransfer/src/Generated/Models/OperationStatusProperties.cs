@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="id"> Operation status ID of the last patch request for this connection. </param>
         /// <param name="message"> Message for the operation for the last patch request for this connection. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OperationStatusProperties(ConnectionPatchOperationStatus? status, string id, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OperationStatusProperties(OperationStatusEnum? status, string id, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             Id = id;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         }
 
         /// <summary> Operation status for the last patch request for this connection. </summary>
-        public ConnectionPatchOperationStatus? Status { get; }
+        public OperationStatusEnum? Status { get; }
 
         /// <summary> Operation status ID of the last patch request for this connection. </summary>
         public string Id { get; }

@@ -20,29 +20,29 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> Initializes a new instance of <see cref="RemoteEndpointSettings"/>. </summary>
         /// <param name="endpoint"> The remote endpoint uri all API calls. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> is null. </exception>
-        public RemoteEndpointSettings(Uri endpoint)
+        public RemoteEndpointSettings(string endpoint)
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
 
             Endpoint = endpoint;
-            AuthenticationMethods = new ChangeTrackingList<ApiFlowAuthentication>();
+            Authentication = new ChangeTrackingList<Authentication>();
         }
 
         /// <summary> Initializes a new instance of <see cref="RemoteEndpointSettings"/>. </summary>
         /// <param name="endpoint"> The remote endpoint uri all API calls. </param>
-        /// <param name="authenticationMethods"> Optional and for advanced used only. A list of authentication methods to use when accessing the remote endpoint. If not provided, the default S2S authentication using Entra (API Flow Managed Identity) and RBAC will be applied. </param>
+        /// <param name="authentication"> Optional and for advanced used only. A list of authentication methods to use when accessing the remote endpoint. If not provided, the default S2S authentication using Entra (API Flow Managed Identity) and RBAC will be applied. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RemoteEndpointSettings(Uri endpoint, IList<ApiFlowAuthentication> authenticationMethods, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RemoteEndpointSettings(string endpoint, IList<Authentication> authentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Endpoint = endpoint;
-            AuthenticationMethods = authenticationMethods;
+            Authentication = authentication;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The remote endpoint uri all API calls. </summary>
-        public Uri Endpoint { get; set; }
+        public string Endpoint { get; set; }
 
         /// <summary> Optional and for advanced used only. A list of authentication methods to use when accessing the remote endpoint. If not provided, the default S2S authentication using Entra (API Flow Managed Identity) and RBAC will be applied. </summary>
-        public IList<ApiFlowAuthentication> AuthenticationMethods { get; }
+        public IList<Authentication> Authentication { get; }
     }
 }

@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DataTransfer;
 
 namespace Azure.ResourceManager.DataTransfer.Models
@@ -122,11 +121,21 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 writer.WritePropertyName("linkedConnectionId"u8);
                 writer.WriteStringValue(LinkedConnectionId);
             }
-            if (Optional.IsCollectionDefined(FlowProfiles))
+            if (Optional.IsCollectionDefined(FlowTypes))
+            {
+                writer.WritePropertyName("flowTypes"u8);
+                writer.WriteStartArray();
+                foreach (FlowType item in FlowTypes)
+                {
+                    writer.WriteStringValue(item.ToString());
+                }
+                writer.WriteEndArray();
+            }
+            if (Optional.IsCollectionDefined(FlowProfileList))
             {
                 writer.WritePropertyName("flowProfileList"u8);
                 writer.WriteStartArray();
-                foreach (FlowProfileMetadata item in FlowProfiles)
+                foreach (FlowProfileMetadata item in FlowProfileList)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -152,10 +161,10 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 writer.WritePropertyName("pin"u8);
                 writer.WriteStringValue(Pin);
             }
-            if (options.Format != "W" && Optional.IsDefined(SubmittedOn))
+            if (options.Format != "W" && Optional.IsDefined(DateSubmitted))
             {
                 writer.WritePropertyName("dateSubmitted"u8);
-                writer.WriteStringValue(SubmittedOn.Value, "O");
+                writer.WriteStringValue(DateSubmitted.Value, "O");
             }
             if (Optional.IsDefined(PrimaryContact))
             {
@@ -181,6 +190,46 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
+            }
+            if (Optional.IsCollectionDefined(Policies))
+            {
+                writer.WritePropertyName("policies"u8);
+                writer.WriteStartArray();
+                foreach (string item in Policies)
+                {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item);
+                }
+                writer.WriteEndArray();
+            }
+            if (Optional.IsCollectionDefined(Schemas))
+            {
+                writer.WritePropertyName("schemas"u8);
+                writer.WriteStartArray();
+                foreach (Schema item in Schemas)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
+            if (Optional.IsCollectionDefined(SchemaUris))
+            {
+                writer.WritePropertyName("schemaUris"u8);
+                writer.WriteStartArray();
+                foreach (Uri item in SchemaUris)
+                {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item.AbsoluteUri);
+                }
+                writer.WriteEndArray();
             }
             if (Optional.IsDefined(ApiHostname))
             {
@@ -230,22 +279,26 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 return null;
             }
             string pipeline = default;
-            DataTransferDirection? direction = default;
+            Direction? direction = default;
             string justification = default;
             ConnectionStatus? status = default;
             IReadOnlyList<ForceDisabledStatus> forceDisabledStatus = default;
             string statusReason = default;
             LinkStatus? linkStatus = default;
-            ResourceIdentifier linkedConnectionId = default;
-            IList<FlowProfileMetadata> flowProfiles = default;
+            string linkedConnectionId = default;
+            IList<FlowType> flowTypes = default;
+            IList<FlowProfileMetadata> flowProfileList = default;
             string requirementId = default;
             string remoteSubscriptionId = default;
             string approver = default;
             string pin = default;
-            DateTimeOffset? submittedOn = default;
+            DateTimeOffset? dateSubmitted = default;
             string primaryContact = default;
             IList<string> secondaryContacts = default;
             ProvisioningState? provisioningState = default;
+            IList<string> policies = default;
+            IList<Schema> schemas = default;
+            IList<Uri> schemaUris = default;
             string apiHostname = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -261,7 +314,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    direction = new DataTransferDirection(prop.Value.GetString());
+                    direction = new Direction(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("justification"u8))
@@ -308,11 +361,21 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 }
                 if (prop.NameEquals("linkedConnectionId"u8))
                 {
+                    linkedConnectionId = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("flowTypes"u8))
+                {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    linkedConnectionId = new ResourceIdentifier(prop.Value.GetString());
+                    List<FlowType> array = new List<FlowType>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(new FlowType(item.GetString()));
+                    }
+                    flowTypes = array;
                     continue;
                 }
                 if (prop.NameEquals("flowProfileList"u8))
@@ -326,7 +389,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         array.Add(FlowProfileMetadata.DeserializeFlowProfileMetadata(item, options));
                     }
-                    flowProfiles = array;
+                    flowProfileList = array;
                     continue;
                 }
                 if (prop.NameEquals("requirementId"u8))
@@ -355,7 +418,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    submittedOn = prop.Value.GetDateTimeOffset("O");
+                    dateSubmitted = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("primaryContact"u8))
@@ -393,6 +456,62 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("policies"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<string> array = new List<string>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(item.GetString());
+                        }
+                    }
+                    policies = array;
+                    continue;
+                }
+                if (prop.NameEquals("schemas"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<Schema> array = new List<Schema>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(Schema.DeserializeSchema(item, options));
+                    }
+                    schemas = array;
+                    continue;
+                }
+                if (prop.NameEquals("schemaUris"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<Uri> array = new List<Uri>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(string.IsNullOrEmpty(item.GetString()) ? null : new Uri(item.GetString(), UriKind.RelativeOrAbsolute));
+                        }
+                    }
+                    schemaUris = array;
+                    continue;
+                }
                 if (prop.NameEquals("apiHostname"u8))
                 {
                     apiHostname = prop.Value.GetString();
@@ -412,15 +531,19 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 statusReason,
                 linkStatus,
                 linkedConnectionId,
-                flowProfiles ?? new ChangeTrackingList<FlowProfileMetadata>(),
+                flowTypes ?? new ChangeTrackingList<FlowType>(),
+                flowProfileList ?? new ChangeTrackingList<FlowProfileMetadata>(),
                 requirementId,
                 remoteSubscriptionId,
                 approver,
                 pin,
-                submittedOn,
+                dateSubmitted,
                 primaryContact,
                 secondaryContacts ?? new ChangeTrackingList<string>(),
                 provisioningState,
+                policies ?? new ChangeTrackingList<string>(),
+                schemas ?? new ChangeTrackingList<Schema>(),
+                schemaUris ?? new ChangeTrackingList<Uri>(),
                 apiHostname,
                 additionalBinaryDataProperties);
         }

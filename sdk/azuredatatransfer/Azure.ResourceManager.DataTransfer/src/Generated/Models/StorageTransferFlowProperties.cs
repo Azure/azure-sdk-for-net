@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// account is derived from this ID.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StorageTransferFlowProperties(string pipeline, Guid? flowId, TransferRole transferRole, ResourceIdentifier remoteTransferFlowResourceId, CommonTransferFlowStatus? status, IReadOnlyList<ForceDisabledStatus> forceDisabledStatus, string flowProfileName, ProvisioningState? provisioningState, ResourceIdentifier storageDataResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal StorageTransferFlowProperties(string pipeline, string flowId, TransferRole transferRole, ResourceIdentifier remoteTransferFlowResourceId, CommonTransferFlowStatus? status, IReadOnlyList<ForceDisabledStatus> forceDisabledStatus, string flowProfileName, ProvisioningState? provisioningState, ResourceIdentifier storageDataResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Pipeline = pipeline;
             FlowId = flowId;
@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public string Pipeline { get; set; }
 
         /// <summary> Dataflow GUID associated with this flow. </summary>
-        public Guid? FlowId { get; }
+        public string FlowId { get; }
 
         /// <summary> Transfer role indicating the direction of data movement. </summary>
         public TransferRole TransferRole { get; set; }

@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             if (options.Format != "W" && Optional.IsDefined(FlowId))
             {
                 writer.WritePropertyName("flowId"u8);
-                writer.WriteStringValue(FlowId.Value);
+                writer.WriteStringValue(FlowId);
             }
             writer.WritePropertyName("transferRole"u8);
             writer.WriteStringValue(TransferRole.ToString());
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 return null;
             }
             string pipeline = default;
-            Guid? flowId = default;
+            string flowId = default;
             TransferRole transferRole = default;
             ResourceIdentifier remoteTransferFlowResourceId = default;
             CommonTransferFlowStatus? status = default;
@@ -176,11 +176,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 }
                 if (prop.NameEquals("flowId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    flowId = new Guid(prop.Value.GetString());
+                    flowId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("transferRole"u8))

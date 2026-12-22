@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.DataTransfer
     /// <summary>
     /// A class representing a FlowProfile along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="FlowProfileResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="DataTransferPipelineResource"/> using the GetFlowProfiles method.
+    /// Otherwise you can get one from its parent resource <see cref="PipelineResource"/> using the GetFlowProfiles method.
     /// </summary>
     public partial class FlowProfileResource : ArmResource
     {

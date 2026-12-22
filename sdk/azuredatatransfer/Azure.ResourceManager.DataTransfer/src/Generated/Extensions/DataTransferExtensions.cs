@@ -45,60 +45,6 @@ namespace Azure.ResourceManager.DataTransfer
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DataTransferConnectionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferArmClient.GetDataTransferConnectionResource(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DataTransferConnectionResource"/> object. </returns>
-        public static DataTransferConnectionResource GetDataTransferConnectionResource(this ArmClient client, ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableDataTransferArmClient(client).GetDataTransferConnectionResource(id);
-        }
-
-        /// <summary>
-        /// Gets an object representing a <see cref="DataTransferFlowResource"/> along with the instance operations that can be performed on it but with no data.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferArmClient.GetDataTransferFlowResource(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DataTransferFlowResource"/> object. </returns>
-        public static DataTransferFlowResource GetDataTransferFlowResource(this ArmClient client, ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableDataTransferArmClient(client).GetDataTransferFlowResource(id);
-        }
-
-        /// <summary>
-        /// Gets an object representing a <see cref="DataTransferPipelineResource"/> along with the instance operations that can be performed on it but with no data.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferArmClient.GetDataTransferPipelineResource(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DataTransferPipelineResource"/> object. </returns>
-        public static DataTransferPipelineResource GetDataTransferPipelineResource(this ArmClient client, ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableDataTransferArmClient(client).GetDataTransferPipelineResource(id);
-        }
-
-        /// <summary>
         /// Gets an object representing a <see cref="FlowProfileResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
@@ -114,6 +60,60 @@ namespace Azure.ResourceManager.DataTransfer
             Argument.AssertNotNull(client, nameof(client));
 
             return GetMockableDataTransferArmClient(client).GetFlowProfileResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="PipelineResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferArmClient.GetPipelineResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="PipelineResource"/> object. </returns>
+        public static PipelineResource GetPipelineResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableDataTransferArmClient(client).GetPipelineResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="ConnectionResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferArmClient.GetConnectionResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="ConnectionResource"/> object. </returns>
+        public static ConnectionResource GetConnectionResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableDataTransferArmClient(client).GetConnectionResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="FlowResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferArmClient.GetFlowResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="FlowResource"/> object. </returns>
+        public static FlowResource GetFlowResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableDataTransferArmClient(client).GetFlowResource(id);
         }
 
         /// <summary>
@@ -153,82 +153,27 @@ namespace Azure.ResourceManager.DataTransfer
         }
 
         /// <summary>
-        /// Gets a collection of DataTransferConnections in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of Pipelines in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetDataTransferConnections()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetPipelines()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of DataTransferConnections and their operations over a DataTransferConnectionResource. </returns>
-        public static DataTransferConnectionCollection GetDataTransferConnections(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of Pipelines and their operations over a PipelineResource. </returns>
+        public static PipelineCollection GetPipelines(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetDataTransferConnections();
-        }
-
-        /// <summary>
-        /// Gets connection resource.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetDataTransferConnectionAsync(string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <param name="connectionName"> The name for the connection to perform the operation on. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static async Task<Response<DataTransferConnectionResource>> GetDataTransferConnectionAsync(this ResourceGroupResource resourceGroupResource, string connectionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return await GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetDataTransferConnectionAsync(connectionName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Gets connection resource.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetDataTransferConnection(string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <param name="connectionName"> The name for the connection to perform the operation on. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static Response<DataTransferConnectionResource> GetDataTransferConnection(this ResourceGroupResource resourceGroupResource, string connectionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetDataTransferConnection(connectionName, cancellationToken);
-        }
-
-        /// <summary>
-        /// Gets a collection of DataTransferPipelines in the <see cref="ResourceGroupResource"/>
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetDataTransferPipelines()"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of DataTransferPipelines and their operations over a DataTransferPipelineResource. </returns>
-        public static DataTransferPipelineCollection GetDataTransferPipelines(this ResourceGroupResource resourceGroupResource)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetDataTransferPipelines();
+            return GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetPipelines();
         }
 
         /// <summary>
         /// Retrieves the specified Pipeline resource.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetDataTransferPipelineAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetPipelineAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -236,18 +181,18 @@ namespace Azure.ResourceManager.DataTransfer
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<DataTransferPipelineResource>> GetDataTransferPipelineAsync(this ResourceGroupResource resourceGroupResource, string pipelineName, CancellationToken cancellationToken = default)
+        public static async Task<Response<PipelineResource>> GetPipelineAsync(this ResourceGroupResource resourceGroupResource, string pipelineName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetDataTransferPipelineAsync(pipelineName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetPipelineAsync(pipelineName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Retrieves the specified Pipeline resource.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetDataTransferPipeline(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetPipeline(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -255,11 +200,66 @@ namespace Azure.ResourceManager.DataTransfer
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<DataTransferPipelineResource> GetDataTransferPipeline(this ResourceGroupResource resourceGroupResource, string pipelineName, CancellationToken cancellationToken = default)
+        public static Response<PipelineResource> GetPipeline(this ResourceGroupResource resourceGroupResource, string pipelineName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetDataTransferPipeline(pipelineName, cancellationToken);
+            return GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetPipeline(pipelineName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets a collection of Connections in the <see cref="ResourceGroupResource"/>
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetConnections()"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        /// <returns> An object representing collection of Connections and their operations over a ConnectionResource. </returns>
+        public static ConnectionCollection GetConnections(this ResourceGroupResource resourceGroupResource)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetConnections();
+        }
+
+        /// <summary>
+        /// Gets connection resource.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetConnectionAsync(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="connectionName"> The name for the connection to perform the operation on. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<ConnectionResource>> GetConnectionAsync(this ResourceGroupResource resourceGroupResource, string connectionName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return await GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetConnectionAsync(connectionName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets connection resource.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferResourceGroupResource.GetConnection(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="connectionName"> The name for the connection to perform the operation on. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<ConnectionResource> GetConnection(this ResourceGroupResource resourceGroupResource, string connectionName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableDataTransferResourceGroupResource(resourceGroupResource).GetConnection(connectionName, cancellationToken);
         }
 
         /// <summary>
@@ -373,75 +373,75 @@ namespace Azure.ResourceManager.DataTransfer
         }
 
         /// <summary>
-        /// Gets connections in a subscription.
+        /// Lists all Pipeline resources within the current subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferSubscriptionResource.GetDataTransferConnectionsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferSubscriptionResource.GetPipelinesAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="DataTransferConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<DataTransferConnectionResource> GetDataTransferConnectionsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="PipelineResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<PipelineResource> GetPipelinesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableDataTransferSubscriptionResource(subscriptionResource).GetDataTransferConnectionsAsync(cancellationToken);
-        }
-
-        /// <summary>
-        /// Gets connections in a subscription.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferSubscriptionResource.GetDataTransferConnections(CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="DataTransferConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<DataTransferConnectionResource> GetDataTransferConnections(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
-
-            return GetMockableDataTransferSubscriptionResource(subscriptionResource).GetDataTransferConnections(cancellationToken);
+            return GetMockableDataTransferSubscriptionResource(subscriptionResource).GetPipelinesAsync(cancellationToken);
         }
 
         /// <summary>
         /// Lists all Pipeline resources within the current subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferSubscriptionResource.GetDataTransferPipelinesAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferSubscriptionResource.GetPipelines(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="DataTransferPipelineResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<DataTransferPipelineResource> GetDataTransferPipelinesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="PipelineResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<PipelineResource> GetPipelines(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableDataTransferSubscriptionResource(subscriptionResource).GetDataTransferPipelinesAsync(cancellationToken);
+            return GetMockableDataTransferSubscriptionResource(subscriptionResource).GetPipelines(cancellationToken);
         }
 
         /// <summary>
-        /// Lists all Pipeline resources within the current subscription.
+        /// Gets connections in a subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferSubscriptionResource.GetDataTransferPipelines(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferSubscriptionResource.GetConnectionsAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="DataTransferPipelineResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<DataTransferPipelineResource> GetDataTransferPipelines(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<ConnectionResource> GetConnectionsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableDataTransferSubscriptionResource(subscriptionResource).GetDataTransferPipelines(cancellationToken);
+            return GetMockableDataTransferSubscriptionResource(subscriptionResource).GetConnectionsAsync(cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets connections in a subscription.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferSubscriptionResource.GetConnections(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="ConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<ConnectionResource> GetConnections(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableDataTransferSubscriptionResource(subscriptionResource).GetConnections(cancellationToken);
         }
 
         /// <summary>
@@ -517,75 +517,147 @@ namespace Azure.ResourceManager.DataTransfer
         }
 
         /// <summary>
-        /// Retrieves a list of FlowProfile resources associated with a specified pipeline.
+        /// Retrieves the list of approved schemas available for Azure Data Transfer. This operation has reached end of life support starting version 2025-05-30-preview. For schema support please create and use a FlowProfile resource.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetDataTransferFlowProfilesAsync(FlowProfileFilterContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetApprovedSchemasAsync(ListApprovedSchemasContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
-        /// <param name="content"> The request body. </param>
+        /// <param name="content"> The request payload for listing approved schemas. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<FlowProfilesListResult>> GetDataTransferFlowProfilesAsync(this TenantResource tenantResource, FlowProfileFilterContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<SchemasListResult>> GetApprovedSchemasAsync(this TenantResource tenantResource, ListApprovedSchemasContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableDataTransferTenantResource(tenantResource).GetDataTransferFlowProfilesAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableDataTransferTenantResource(tenantResource).GetApprovedSchemasAsync(content, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Retrieves the list of approved schemas available for Azure Data Transfer. This operation has reached end of life support starting version 2025-05-30-preview. For schema support please create and use a FlowProfile resource.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetApprovedSchemas(ListApprovedSchemasContent, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
+        /// <param name="content"> The request payload for listing approved schemas. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
+        public static Response<SchemasListResult> GetApprovedSchemas(this TenantResource tenantResource, ListApprovedSchemasContent content, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
+
+            return GetMockableDataTransferTenantResource(tenantResource).GetApprovedSchemas(content, cancellationToken);
         }
 
         /// <summary>
         /// Retrieves a list of FlowProfile resources associated with a specified pipeline.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetDataTransferFlowProfiles(FlowProfileFilterContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetFlowProfilesAsync(ListFlowProfilesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<FlowProfilesListResult> GetDataTransferFlowProfiles(this TenantResource tenantResource, FlowProfileFilterContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<FlowProfilesListResult>> GetFlowProfilesAsync(this TenantResource tenantResource, ListFlowProfilesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableDataTransferTenantResource(tenantResource).GetDataTransferFlowProfiles(content, cancellationToken);
+            return await GetMockableDataTransferTenantResource(tenantResource).GetFlowProfilesAsync(content, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Retrieves a list of FlowProfile resources associated with a specified pipeline.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetFlowProfiles(ListFlowProfilesContent, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
+        /// <param name="content"> The request body. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
+        public static Response<FlowProfilesListResult> GetFlowProfiles(this TenantResource tenantResource, ListFlowProfilesContent content, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
+
+            return GetMockableDataTransferTenantResource(tenantResource).GetFlowProfiles(content, cancellationToken);
+        }
+
+        /// <summary>
+        /// Validates the structure and content of a schema for use in Azure Data Transfer. This operation has reached end of life support starting version 2025-05-30-preview. For schema support please create and use a FlowProfile resource.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.ValidateSchemaAsync(Schema, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
+        /// <param name="schema"> The request body. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
+        public static async Task<Response<ValidateSchemaResult>> ValidateSchemaAsync(this TenantResource tenantResource, Schema schema, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
+
+            return await GetMockableDataTransferTenantResource(tenantResource).ValidateSchemaAsync(schema, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Validates the structure and content of a schema for use in Azure Data Transfer. This operation has reached end of life support starting version 2025-05-30-preview. For schema support please create and use a FlowProfile resource.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.ValidateSchema(Schema, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
+        /// <param name="schema"> The request body. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
+        public static Response<ValidateSchemaResult> ValidateSchema(this TenantResource tenantResource, Schema schema, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
+
+            return GetMockableDataTransferTenantResource(tenantResource).ValidateSchema(schema, cancellationToken);
         }
 
         /// <summary>
         /// Retrieves the pipeline metadata associated with a specified pipeline.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetDataTransferPipelineMetadataAsync(PipelineMetadataFilterContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetPipelineMetadataAsync(ListPipelineMetadataContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<PipelineMetadataResult>> GetDataTransferPipelineMetadataAsync(this TenantResource tenantResource, PipelineMetadataFilterContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<ListPipelineMetadataResult>> GetPipelineMetadataAsync(this TenantResource tenantResource, ListPipelineMetadataContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableDataTransferTenantResource(tenantResource).GetDataTransferPipelineMetadataAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableDataTransferTenantResource(tenantResource).GetPipelineMetadataAsync(content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Retrieves the pipeline metadata associated with a specified pipeline.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetDataTransferPipelineMetadata(PipelineMetadataFilterContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataTransferTenantResource.GetPipelineMetadata(ListPipelineMetadataContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<PipelineMetadataResult> GetDataTransferPipelineMetadata(this TenantResource tenantResource, PipelineMetadataFilterContent content, CancellationToken cancellationToken = default)
+        public static Response<ListPipelineMetadataResult> GetPipelineMetadata(this TenantResource tenantResource, ListPipelineMetadataContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableDataTransferTenantResource(tenantResource).GetDataTransferPipelineMetadata(content, cancellationToken);
+            return GetMockableDataTransferTenantResource(tenantResource).GetPipelineMetadata(content, cancellationToken);
         }
     }
 }

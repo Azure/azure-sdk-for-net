@@ -33,6 +33,6 @@ namespace Azure.ResourceManager.DataTransfer.Models
         }
 
         /// <summary> A source IP address or CIDR range. </summary>
-        public IList<string> SourceAddresses { get; } = new ChangeTrackingList<string>();
+        public IList<string> SourceAddresses { get; }
     }
 }

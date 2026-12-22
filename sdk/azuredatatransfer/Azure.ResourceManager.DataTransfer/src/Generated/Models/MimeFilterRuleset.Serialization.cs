@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            MimeFilterType? @type = default;
+            FilterType? @type = default;
             IList<MimeTypeFilter> filters = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    @type = new MimeFilterType(prop.Value.GetString());
+                    @type = new FilterType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("filters"u8))

@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             if (options.Format != "W" && Optional.IsDefined(FlowProfileId))
             {
                 writer.WritePropertyName("flowProfileId"u8);
-                writer.WriteStringValue(FlowProfileId.Value);
+                writer.WriteStringValue(FlowProfileId);
             }
             writer.WritePropertyName("replicationScenario"u8);
             writer.WriteStringValue(ReplicationScenario.ToString());
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 return null;
             }
             ProvisioningState? provisioningState = default;
-            Guid? flowProfileId = default;
+            string flowProfileId = default;
             DataClassType replicationScenario = default;
             FlowProfileStatus status = default;
             string description = default;
@@ -162,11 +162,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 }
                 if (prop.NameEquals("flowProfileId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    flowProfileId = new Guid(prop.Value.GetString());
+                    flowProfileId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("replicationScenario"u8))

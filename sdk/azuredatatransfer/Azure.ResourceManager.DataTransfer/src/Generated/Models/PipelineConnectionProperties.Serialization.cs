@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 throw new FormatException($"The model {nameof(PipelineConnectionProperties)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(Metadata))
+            if (options.Format != "W" && Optional.IsDefined(InternalMetadata))
             {
                 writer.WritePropertyName("internalMetadata"u8);
-                writer.WriteObjectValue(Metadata, options);
+                writer.WriteObjectValue(InternalMetadata, options);
             }
             foreach (var item in AdditionalProperties)
             {
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            PipelineConnectionMetadata metadata = default;
+            InternalMetadataProperties internalMetadata = default;
             ChangeTrackingDictionary<string, BinaryData> additionalProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -128,12 +128,12 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    metadata = PipelineConnectionMetadata.DeserializePipelineConnectionMetadata(prop.Value, options);
+                    internalMetadata = InternalMetadataProperties.DeserializeInternalMetadataProperties(prop.Value, options);
                     continue;
                 }
                 additionalProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
             }
-            return new PipelineConnectionProperties(metadata, new ReadOnlyDictionary<string, BinaryData>(additionalProperties));
+            return new PipelineConnectionProperties(internalMetadata, new ReadOnlyDictionary<string, BinaryData>(additionalProperties));
         }
     }
 }

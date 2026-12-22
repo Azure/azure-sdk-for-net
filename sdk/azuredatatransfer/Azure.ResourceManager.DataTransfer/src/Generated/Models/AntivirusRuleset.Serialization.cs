@@ -74,11 +74,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 throw new FormatException($"The model {nameof(AntivirusRuleset)} does not support writing '{format}' format.");
             }
-            if (Optional.IsCollectionDefined(Solutions))
+            if (Optional.IsCollectionDefined(AvSolutions))
             {
                 writer.WritePropertyName("avSolutions"u8);
                 writer.WriteStartArray();
-                foreach (AntivirusSolution item in Solutions)
+                foreach (AntivirusSolutions item in AvSolutions)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            IList<AntivirusSolution> solutions = default;
+            IList<AntivirusSolutions> avSolutions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,12 +136,12 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    List<AntivirusSolution> array = new List<AntivirusSolution>();
+                    List<AntivirusSolutions> array = new List<AntivirusSolutions>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AntivirusSolution(item.GetString()));
+                        array.Add(new AntivirusSolutions(item.GetString()));
                     }
-                    solutions = array;
+                    avSolutions = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AntivirusRuleset(solutions ?? new ChangeTrackingList<AntivirusSolution>(), additionalBinaryDataProperties);
+            return new AntivirusRuleset(avSolutions ?? new ChangeTrackingList<AntivirusSolutions>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="type"> Specifies whether the filter is an allow list or deny list. For more detail, please refer to the FilterType model. </param>
         /// <param name="filters"> Defines the Media types (f.k.a MIME types) and associated file extensions to be filtered. For more detail, please refer to the MimeTypeFiler model. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MimeFilterRuleset(MimeFilterType? @type, IList<MimeTypeFilter> filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MimeFilterRuleset(FilterType? @type, IList<MimeTypeFilter> filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             Filters = filters;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         }
 
         /// <summary> Specifies whether the filter is an allow list or deny list. For more detail, please refer to the FilterType model. </summary>
-        public MimeFilterType? Type { get; set; }
+        public FilterType? Type { get; set; }
 
         /// <summary> Defines the Media types (f.k.a MIME types) and associated file extensions to be filtered. For more detail, please refer to the MimeTypeFiler model. </summary>
         public IList<MimeTypeFilter> Filters { get; }

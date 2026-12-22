@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DataTransfer;
 
 namespace Azure.ResourceManager.DataTransfer.Models
@@ -129,19 +128,19 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            AzureLocation location = default;
-            AzureLocation pairedLocation = default;
+            string location = default;
+            string pairedLocation = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("location"u8))
                 {
-                    location = new AzureLocation(prop.Value.GetString());
+                    location = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("pairedLocation"u8))
                 {
-                    pairedLocation = new AzureLocation(prop.Value.GetString());
+                    pairedLocation = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

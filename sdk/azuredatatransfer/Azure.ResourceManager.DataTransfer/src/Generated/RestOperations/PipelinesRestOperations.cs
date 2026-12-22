@@ -274,7 +274,7 @@ namespace Azure.ResourceManager.DataTransfer
             return message;
         }
 
-        internal HttpMessage CreateGetFlowsByConnectionRequest(Guid subscriptionId, string resourceGroupName, string pipelineName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(Guid subscriptionId, string resourceGroupName, string pipelineName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -348,6 +348,29 @@ namespace Azure.ResourceManager.DataTransfer
                 request.Headers.SetValue("Content-Type", "application/json");
             }
             request.Headers.SetValue("Accept", "application/json");
+            return message;
+        }
+
+        internal HttpMessage CreateGetSchemasListRequest(Guid subscriptionId, string resourceGroupName, string pipelineName, RequestContent content, RequestContext context)
+        {
+            RawRequestUriBuilder uri = new RawRequestUriBuilder();
+            uri.Reset(_endpoint);
+            uri.AppendPath("/subscriptions/", false);
+            uri.AppendPath(subscriptionId.ToString(), true);
+            uri.AppendPath("/resourceGroups/", false);
+            uri.AppendPath(resourceGroupName, true);
+            uri.AppendPath("/providers/Microsoft.AzureDataTransfer/pipelines/", false);
+            uri.AppendPath(pipelineName, true);
+            uri.AppendPath("/listSchemas", false);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-06-29-preview", true);
+            HttpMessage message = Pipeline.CreateMessage();
+            Request request = message.Request;
+            request.Uri = uri;
+            request.Method = RequestMethod.Post;
+            _userAgent.Apply(message);
+            request.Headers.SetValue("Content-Type", "application/json");
+            request.Headers.SetValue("Accept", "application/json");
+            request.Content = content;
             return message;
         }
 

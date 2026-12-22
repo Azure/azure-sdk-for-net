@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DataTransfer;
 
 namespace Azure.ResourceManager.DataTransfer.Models
@@ -21,19 +20,19 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> Initializes a new instance of <see cref="ConnectionIdList"/>. </summary>
         public ConnectionIdList()
         {
-            Value = new ChangeTrackingList<ResourceIdentifier>();
+            Value = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ConnectionIdList"/>. </summary>
         /// <param name="value"> Connection ID to target. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConnectionIdList(IList<ResourceIdentifier> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConnectionIdList(IList<string> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Connection ID to target. </summary>
-        public IList<ResourceIdentifier> Value { get; } = new ChangeTrackingList<ResourceIdentifier>();
+        public IList<string> Value { get; } = new ChangeTrackingList<string>();
     }
 }

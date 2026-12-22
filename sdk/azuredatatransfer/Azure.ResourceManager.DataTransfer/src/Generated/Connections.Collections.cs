@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DataTransfer
 {
     internal partial class Connections
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<DataTransferConnectionData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<ConnectionData>
         {
             private readonly Connections _client;
             private readonly Guid _subscriptionId;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DataTransferConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.DataTransfer
                     }
                     ConnectionListResult result = ConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DataTransferConnectionData>.FromValues((IReadOnlyList<DataTransferConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ConnectionData>.FromValues((IReadOnlyList<ConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.DataTransfer
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<DataTransferConnectionData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<ConnectionData>
         {
             private readonly Connections _client;
             private readonly Guid _subscriptionId;
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DataTransferConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DataTransferConnectionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ConnectionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.DataTransfer
                     }
                     ConnectionListResult result = ConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DataTransferConnectionData>.FromValues((IReadOnlyList<DataTransferConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ConnectionData>.FromValues((IReadOnlyList<ConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DataTransfer
             }
         }
 
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<DataTransferConnectionData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<ConnectionData>
         {
             private readonly Connections _client;
             private readonly Guid _subscriptionId;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DataTransferConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.DataTransfer
                     }
                     ConnectionListResult result = ConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DataTransferConnectionData>.FromValues((IReadOnlyList<DataTransferConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ConnectionData>.FromValues((IReadOnlyList<ConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.DataTransfer
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<DataTransferConnectionData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<ConnectionData>
         {
             private readonly Connections _client;
             private readonly Guid _subscriptionId;
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DataTransferConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DataTransferConnectionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ConnectionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -278,7 +278,7 @@ namespace Azure.ResourceManager.DataTransfer
                     }
                     ConnectionListResult result = ConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DataTransferConnectionData>.FromValues((IReadOnlyList<DataTransferConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ConnectionData>.FromValues((IReadOnlyList<ConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.DataTransfer
             }
         }
 
-        internal partial class GetPendingConnectionsCollectionResultOfT : Pageable<PendingConnection>
+        internal partial class GetAllCollectionResultOfT : Pageable<PendingConnection>
         {
             private readonly Connections _client;
             private readonly Guid _subscriptionId;
@@ -324,14 +324,14 @@ namespace Azure.ResourceManager.DataTransfer
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetPendingConnectionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Connections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="connectionName"> The name for the connection to perform the operation on. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPendingConnectionsCollectionResultOfT(Connections client, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(Connections client, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -341,10 +341,10 @@ namespace Azure.ResourceManager.DataTransfer
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetPendingConnectionsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetPendingConnectionsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<PendingConnection>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -371,7 +371,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPendingConnectionsRequest(nextLink, _subscriptionId, _resourceGroupName, _connectionName, _context) : _client.CreateGetPendingConnectionsRequest(_subscriptionId, _resourceGroupName, _connectionName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _connectionName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _connectionName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -386,7 +386,7 @@ namespace Azure.ResourceManager.DataTransfer
             }
         }
 
-        internal partial class GetPendingConnectionsAsyncCollectionResultOfT : AsyncPageable<PendingConnection>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<PendingConnection>
         {
             private readonly Connections _client;
             private readonly Guid _subscriptionId;
@@ -395,14 +395,14 @@ namespace Azure.ResourceManager.DataTransfer
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetPendingConnectionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Connections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="connectionName"> The name for the connection to perform the operation on. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPendingConnectionsAsyncCollectionResultOfT(Connections client, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(Connections client, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -412,10 +412,10 @@ namespace Azure.ResourceManager.DataTransfer
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetPendingConnectionsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetPendingConnectionsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<PendingConnection>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -451,7 +451,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPendingConnectionsRequest(nextLink, _subscriptionId, _resourceGroupName, _connectionName, _context) : _client.CreateGetPendingConnectionsRequest(_subscriptionId, _resourceGroupName, _connectionName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _connectionName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _connectionName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -474,7 +474,7 @@ namespace Azure.ResourceManager.DataTransfer
             }
         }
 
-        internal partial class GetPendingFlowsCollectionResultOfT : Pageable<PendingFlow>
+        internal partial class GetPendingFlowsListCollectionResultOfT : Pageable<PendingFlow>
         {
             private readonly Connections _client;
             private readonly Guid _subscriptionId;
@@ -483,14 +483,14 @@ namespace Azure.ResourceManager.DataTransfer
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetPendingFlowsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetPendingFlowsListCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Connections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="connectionName"> The name for the connection to perform the operation on. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPendingFlowsCollectionResultOfT(Connections client, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPendingFlowsListCollectionResultOfT(Connections client, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -500,10 +500,10 @@ namespace Azure.ResourceManager.DataTransfer
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetPendingFlowsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetPendingFlowsListCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetPendingFlowsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetPendingFlowsListCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<PendingFlow>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -530,7 +530,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPendingFlowsRequest(nextLink, _subscriptionId, _resourceGroupName, _connectionName, _context) : _client.CreateGetPendingFlowsRequest(_subscriptionId, _resourceGroupName, _connectionName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetPendingFlowsListRequest(nextLink, _subscriptionId, _resourceGroupName, _connectionName, _context) : _client.CreateGetPendingFlowsListRequest(_subscriptionId, _resourceGroupName, _connectionName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -545,7 +545,7 @@ namespace Azure.ResourceManager.DataTransfer
             }
         }
 
-        internal partial class GetPendingFlowsAsyncCollectionResultOfT : AsyncPageable<PendingFlow>
+        internal partial class GetPendingFlowsListAsyncCollectionResultOfT : AsyncPageable<PendingFlow>
         {
             private readonly Connections _client;
             private readonly Guid _subscriptionId;
@@ -554,14 +554,14 @@ namespace Azure.ResourceManager.DataTransfer
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetPendingFlowsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetPendingFlowsListAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Connections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="connectionName"> The name for the connection to perform the operation on. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPendingFlowsAsyncCollectionResultOfT(Connections client, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPendingFlowsListAsyncCollectionResultOfT(Connections client, Guid subscriptionId, string resourceGroupName, string connectionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -571,10 +571,10 @@ namespace Azure.ResourceManager.DataTransfer
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetPendingFlowsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetPendingFlowsListAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetPendingFlowsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetPendingFlowsListAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<PendingFlow>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -610,7 +610,7 @@ namespace Azure.ResourceManager.DataTransfer
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPendingFlowsRequest(nextLink, _subscriptionId, _resourceGroupName, _connectionName, _context) : _client.CreateGetPendingFlowsRequest(_subscriptionId, _resourceGroupName, _connectionName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetPendingFlowsListRequest(nextLink, _subscriptionId, _resourceGroupName, _connectionName, _context) : _client.CreateGetPendingFlowsListRequest(_subscriptionId, _resourceGroupName, _connectionName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

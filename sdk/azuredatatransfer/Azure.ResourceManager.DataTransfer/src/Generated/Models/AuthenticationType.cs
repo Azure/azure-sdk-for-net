@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
     {
         private readonly string _value;
         /// <summary> Option to use a JWT Bearer Authentication Token. </summary>
-        private const string JwtValue = "JWT";
+        private const string JWTValue = "JWT";
         /// <summary> Option to not use any form of Authentication. </summary>
         private const string NoneValue = "None";
 
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         }
 
         /// <summary> Option to use a JWT Bearer Authentication Token. </summary>
-        public static AuthenticationType Jwt { get; } = new AuthenticationType(JwtValue);
+        public static AuthenticationType JWT { get; } = new AuthenticationType(JWTValue);
 
         /// <summary> Option to not use any form of Authentication. </summary>
         public static AuthenticationType None { get; } = new AuthenticationType(NoneValue);

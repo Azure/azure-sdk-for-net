@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> Initializes a new instance of <see cref="ListTransferFlowsByPipelineRequestBody"/>. </summary>
         /// <param name="flows"> Filters applied to the storage and messaging transfer flows returned. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ListTransferFlowsByPipelineRequestBody(TransferFlowFilter flows, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ListTransferFlowsByPipelineRequestBody(ListTransferFlowsRequestBody flows, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Flows = flows;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Filters applied to the storage and messaging transfer flows returned. </summary>
-        public TransferFlowFilter Flows { get; set; }
+        public ListTransferFlowsRequestBody Flows { get; set; }
     }
 }

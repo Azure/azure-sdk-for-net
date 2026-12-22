@@ -16,11 +16,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
     {
         private readonly string _value;
         /// <summary> This Flow is using User Datagram Protocol for the video stream. </summary>
-        private const string UdpValue = "UDP";
+        private const string UDPValue = "UDP";
         /// <summary> This Flow is using Secure Reliable Transfer for the video stream. </summary>
-        private const string SrtValue = "SRT";
+        private const string SRTValue = "SRT";
         /// <summary> This Flow is using Real-time Transport Protocol for the video stream. </summary>
-        private const string RtpValue = "RTP";
+        private const string RTPValue = "RTP";
 
         /// <summary> Initializes a new instance of <see cref="StreamProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -33,13 +33,13 @@ namespace Azure.ResourceManager.DataTransfer.Models
         }
 
         /// <summary> This Flow is using User Datagram Protocol for the video stream. </summary>
-        public static StreamProtocol Udp { get; } = new StreamProtocol(UdpValue);
+        public static StreamProtocol UDP { get; } = new StreamProtocol(UDPValue);
 
         /// <summary> This Flow is using Secure Reliable Transfer for the video stream. </summary>
-        public static StreamProtocol Srt { get; } = new StreamProtocol(SrtValue);
+        public static StreamProtocol SRT { get; } = new StreamProtocol(SRTValue);
 
         /// <summary> This Flow is using Real-time Transport Protocol for the video stream. </summary>
-        public static StreamProtocol Rtp { get; } = new StreamProtocol(RtpValue);
+        public static StreamProtocol RTP { get; } = new StreamProtocol(RTPValue);
 
         /// <summary> Determines if two <see cref="StreamProtocol"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
