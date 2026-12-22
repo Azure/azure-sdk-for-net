@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    PrivateEndpointConnectionResourceListResult result = PrivateEndpointConnectionResourceListResult.FromResponse(response);
+                    HorizonDBPrivateEndpointConnectionListResult result = HorizonDBPrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBPrivateEndpointConnectionData>.FromValues((IReadOnlyList<HorizonDBPrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    PrivateEndpointConnectionResourceListResult result = PrivateEndpointConnectionResourceListResult.FromResponse(response);
+                    HorizonDBPrivateEndpointConnectionListResult result = HorizonDBPrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HorizonDBPrivateEndpointConnectionData>.FromValues((IReadOnlyList<HorizonDBPrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

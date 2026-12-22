@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    MonitorResourceListResult result = MonitorResourceListResult.FromResponse(response);
+                    DynatraceMonitorListResult result = DynatraceMonitorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DynatraceMonitorData>.FromValues((IReadOnlyList<DynatraceMonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    MonitorResourceListResult result = MonitorResourceListResult.FromResponse(response);
+                    DynatraceMonitorListResult result = DynatraceMonitorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DynatraceMonitorData>.FromValues((IReadOnlyList<DynatraceMonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    MonitorResourceListResult result = MonitorResourceListResult.FromResponse(response);
+                    DynatraceMonitorListResult result = DynatraceMonitorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DynatraceMonitorData>.FromValues((IReadOnlyList<DynatraceMonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    MonitorResourceListResult result = MonitorResourceListResult.FromResponse(response);
+                    DynatraceMonitorListResult result = DynatraceMonitorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DynatraceMonitorData>.FromValues((IReadOnlyList<DynatraceMonitorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

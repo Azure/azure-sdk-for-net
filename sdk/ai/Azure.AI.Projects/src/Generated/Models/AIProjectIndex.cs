@@ -44,7 +44,7 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> Type of index. </summary>
-        internal IndexType Type { get; set; }
+        public IndexType Type { get; internal set; }
 
         /// <summary> Asset ID, a unique identifier for the asset. </summary>
         public string Id { get; }

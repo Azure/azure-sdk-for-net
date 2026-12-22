@@ -15,7 +15,6 @@ namespace Azure.ResourceManager.ServiceBus
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(ArmDisasterRecoveryListResult))]
     [ModelReaderWriterBuildable(typeof(ArmDisasterRecoveryProperties))]
     [ModelReaderWriterBuildable(typeof(ConfidentialCompute))]
     [ModelReaderWriterBuildable(typeof(FailoverProperties))]
@@ -35,18 +34,12 @@ namespace Azure.ResourceManager.ServiceBus
     [ModelReaderWriterBuildable(typeof(PrivateEndpoint))]
     [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionProperties))]
     [ModelReaderWriterBuildable(typeof(PrivateLinkResourcesListResult))]
-    [ModelReaderWriterBuildable(typeof(RuleListResult))]
     [ModelReaderWriterBuildable(typeof(Ruleproperties))]
-    [ModelReaderWriterBuildable(typeof(SBAuthorizationRuleListResult))]
     [ModelReaderWriterBuildable(typeof(SBAuthorizationRuleProperties))]
-    [ModelReaderWriterBuildable(typeof(SBNamespaceListResult))]
     [ModelReaderWriterBuildable(typeof(SBNamespaceProperties))]
     [ModelReaderWriterBuildable(typeof(SBNamespaceUpdateProperties))]
-    [ModelReaderWriterBuildable(typeof(SBQueueListResult))]
     [ModelReaderWriterBuildable(typeof(SBQueueProperties))]
-    [ModelReaderWriterBuildable(typeof(SBSubscriptionListResult))]
     [ModelReaderWriterBuildable(typeof(SBSubscriptionProperties))]
-    [ModelReaderWriterBuildable(typeof(SBTopicListResult))]
     [ModelReaderWriterBuildable(typeof(SBTopicProperties))]
     [ModelReaderWriterBuildable(typeof(ServiceBusAccessKeys))]
     [ModelReaderWriterBuildable(typeof(ServiceBusAuthorizationRuleData))]

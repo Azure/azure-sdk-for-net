@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    FlowListResult result = FlowListResult.FromResponse(response);
+                    DataTransferFlowListResult result = DataTransferFlowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferFlowData>.FromValues((IReadOnlyList<DataTransferFlowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    FlowListResult result = FlowListResult.FromResponse(response);
+                    DataTransferFlowListResult result = DataTransferFlowListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferFlowData>.FromValues((IReadOnlyList<DataTransferFlowData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

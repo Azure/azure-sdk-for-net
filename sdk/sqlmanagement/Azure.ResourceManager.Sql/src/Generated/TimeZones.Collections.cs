@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    TimeZoneListResult result = TimeZoneListResult.FromResponse(response);
+                    SqlTimeZoneListResult result = SqlTimeZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlTimeZoneData>.FromValues((IReadOnlyList<SqlTimeZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    TimeZoneListResult result = TimeZoneListResult.FromResponse(response);
+                    SqlTimeZoneListResult result = SqlTimeZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlTimeZoneData>.FromValues((IReadOnlyList<SqlTimeZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

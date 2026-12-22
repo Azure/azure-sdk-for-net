@@ -88,8 +88,8 @@ public class TestSteerableConversationContractTests
                 handler,
                 configureOptions: o =>
                 {
-                    o.SteerableConversations = true;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = true;
+                    o.IsResilientBackgroundEnabled = true;
                 },
                 configureTestServices: services =>
                 {
@@ -155,7 +155,7 @@ public class TestSteerableConversationContractTests
         var antecedent = new ResponseObject { Id = antecedentId, Model = "test-model" };
         antecedent.SetCompleted();
         await seedProvider.CreateResponseAsync(
-            new CreateResponsePersistRequest(antecedent, null, null), PlatformContext.Empty);
+            new ResponseCreationContent(antecedent, null, null), PlatformContext.Empty);
 
         var spy = new SpyTaskStore(new LocalTaskStore(tasksDir))
         {
@@ -167,8 +167,8 @@ public class TestSteerableConversationContractTests
             using var factory = new TestWebApplicationFactory(
                 configureOptions: o =>
                 {
-                    o.SteerableConversations = true;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = true;
+                    o.IsResilientBackgroundEnabled = true;
                 },
                 configureTestServices: services =>
                 {
@@ -230,8 +230,8 @@ public class TestSteerableConversationContractTests
                     // Non-steerable conversation, but resilient-background still routes a conversation
                     // through the multi-turn task (registered non-steerable) so a concurrent turn is a
                     // lock conflict rather than a steering enqueue.
-                    o.SteerableConversations = false;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = false;
+                    o.IsResilientBackgroundEnabled = true;
                 });
             using var client = factory.CreateClient();
 
@@ -269,7 +269,7 @@ public class TestSteerableConversationContractTests
                 root,
                 options =>
                 {
-                    options.ResilientBackground = true;
+                    options.IsResilientBackgroundEnabled = true;
                 });
             using var client = factory.CreateClient();
 
@@ -332,7 +332,7 @@ public class TestSteerableConversationContractTests
                 root,
                 options =>
                 {
-                    options.ResilientBackground = true;
+                    options.IsResilientBackgroundEnabled = true;
                 });
             using var client = factory.CreateClient();
 
@@ -371,7 +371,7 @@ public class TestSteerableConversationContractTests
         var antecedent = new ResponseObject { Id = antecedentId, Model = "test-model" };
         antecedent.SetCompleted();
         await seedProvider.CreateResponseAsync(
-            new CreateResponsePersistRequest(antecedent, null, null), PlatformContext.Empty);
+            new ResponseCreationContent(antecedent, null, null), PlatformContext.Empty);
 
         var spy = new SpyTaskStore(new LocalTaskStore(tasksDir))
         {
@@ -383,7 +383,7 @@ public class TestSteerableConversationContractTests
             using var factory = new TestWebApplicationFactory(
                 configureOptions: options =>
                 {
-                    options.ResilientBackground = true;
+                    options.IsResilientBackgroundEnabled = true;
                 },
                 configureTestServices: services =>
                 {
@@ -438,7 +438,7 @@ public class TestSteerableConversationContractTests
                 root,
                 options =>
                 {
-                    options.SteerableConversations = true;
+                    options.IsSteeringEnabled = true;
                 });
             using var client = factory.CreateClient();
 
@@ -479,8 +479,8 @@ public class TestSteerableConversationContractTests
                 root,
                 o =>
                 {
-                    o.SteerableConversations = true;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = true;
+                    o.IsResilientBackgroundEnabled = true;
                 });
             using var client = factory.CreateClient();
 
@@ -514,8 +514,8 @@ public class TestSteerableConversationContractTests
                 root,
                 o =>
                 {
-                    o.SteerableConversations = false;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = false;
+                    o.IsResilientBackgroundEnabled = true;
                 });
             using var client = factory.CreateClient();
 
@@ -552,7 +552,7 @@ public class TestSteerableConversationContractTests
         var antecedent = new ResponseObject { Id = antecedentId, Model = "test-model" };
         antecedent.SetCompleted();
         await seedProvider.CreateResponseAsync(
-            new CreateResponsePersistRequest(antecedent, null, null), PlatformContext.Empty);
+            new ResponseCreationContent(antecedent, null, null), PlatformContext.Empty);
 
         var spy = new SpyTaskStore(new LocalTaskStore(tasksDir));
         try
@@ -560,8 +560,8 @@ public class TestSteerableConversationContractTests
             using var factory = new TestWebApplicationFactory(
                 configureOptions: o =>
                 {
-                    o.SteerableConversations = false;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = false;
+                    o.IsResilientBackgroundEnabled = true;
                 },
                 configureTestServices: services =>
                 {
@@ -611,8 +611,8 @@ public class TestSteerableConversationContractTests
             using var factory = new TestWebApplicationFactory(
                 configureOptions: o =>
                 {
-                    o.SteerableConversations = true;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = true;
+                    o.IsResilientBackgroundEnabled = true;
                 },
                 configureTestServices: services =>
                 {
@@ -649,7 +649,7 @@ public class TestSteerableConversationContractTests
     [Test]
     public async Task ForegroundSteerable_StoreFalse_ReturnsEphemeralResponse_NotRetrievable()
     {
-        // Regression guard (GAP3 final): under SteerableConversations=true EVERY request is
+        // Regression guard (GAP3 final): under IsSteeringEnabled=true EVERY request is
         // pickMultiTurn=true, so a FOREGROUND non-streaming store=false request routes through the
         // multi-turn task for arbitration. store=false responses are NOT persisted/retrievable (B14),
         // so the endpoint must return the in-memory terminal snapshot rather than fetching by id
@@ -666,8 +666,8 @@ public class TestSteerableConversationContractTests
             using var factory = new TestWebApplicationFactory(
                 configureOptions: o =>
                 {
-                    o.SteerableConversations = true;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = true;
+                    o.IsResilientBackgroundEnabled = true;
                 },
                 configureTestServices: services =>
                 {
@@ -743,8 +743,8 @@ public class TestSteerableConversationContractTests
                 handler,
                 configureOptions: o =>
                 {
-                    o.SteerableConversations = true;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = true;
+                    o.IsResilientBackgroundEnabled = true;
                 },
                 configureTestServices: services =>
                 {
@@ -847,8 +847,8 @@ public class TestSteerableConversationContractTests
                 handler,
                 configureOptions: o =>
                 {
-                    o.SteerableConversations = true;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = true;
+                    o.IsResilientBackgroundEnabled = true;
                 },
                 configureTestServices: services =>
                 {
@@ -919,7 +919,7 @@ public class TestSteerableConversationContractTests
     [Test]
     public async Task RealComposition_ForegroundConcurrentTurn_OneSucceedsOtherLocked()
     {
-        // Two concurrent FOREGROUND POSTs on the same conversation (SteerableConversations=false):
+        // Two concurrent FOREGROUND POSTs on the same conversation (IsSteeringEnabled=false):
         // exactly one wins and runs the turn to a terminal 200; the overlapping one is rejected with
         // HTTP 409 conversation_locked. This proves foreground multi-turn now goes through the Core
         // multi-turn task (real engine) and gets concurrency arbitration, not background-gated.
@@ -944,8 +944,8 @@ public class TestSteerableConversationContractTests
                 configureOptions: o =>
                 {
                     // Non-steerable → a concurrent turn is a lock conflict (not a steering enqueue).
-                    o.SteerableConversations = false;
-                    o.ResilientBackground = true;
+                    o.IsSteeringEnabled = false;
+                    o.IsResilientBackgroundEnabled = true;
                 },
                 configureTestServices: services =>
                 {

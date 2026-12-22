@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    PipelineListResult result = PipelineListResult.FromResponse(response);
+                    DataTransferPipelineListResult result = DataTransferPipelineListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferPipelineData>.FromValues((IReadOnlyList<DataTransferPipelineData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    PipelineListResult result = PipelineListResult.FromResponse(response);
+                    DataTransferPipelineListResult result = DataTransferPipelineListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferPipelineData>.FromValues((IReadOnlyList<DataTransferPipelineData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    PipelineListResult result = PipelineListResult.FromResponse(response);
+                    DataTransferPipelineListResult result = DataTransferPipelineListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferPipelineData>.FromValues((IReadOnlyList<DataTransferPipelineData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    PipelineListResult result = PipelineListResult.FromResponse(response);
+                    DataTransferPipelineListResult result = DataTransferPipelineListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferPipelineData>.FromValues((IReadOnlyList<DataTransferPipelineData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

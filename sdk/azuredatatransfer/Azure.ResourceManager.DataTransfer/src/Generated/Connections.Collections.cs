@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    ConnectionListResult result = ConnectionListResult.FromResponse(response);
+                    DataTransferConnectionListResult result = DataTransferConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferConnectionData>.FromValues((IReadOnlyList<DataTransferConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    ConnectionListResult result = ConnectionListResult.FromResponse(response);
+                    DataTransferConnectionListResult result = DataTransferConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferConnectionData>.FromValues((IReadOnlyList<DataTransferConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    ConnectionListResult result = ConnectionListResult.FromResponse(response);
+                    DataTransferConnectionListResult result = DataTransferConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferConnectionData>.FromValues((IReadOnlyList<DataTransferConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.DataTransfer
                     {
                         yield break;
                     }
-                    ConnectionListResult result = ConnectionListResult.FromResponse(response);
+                    DataTransferConnectionListResult result = DataTransferConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataTransferConnectionData>.FromValues((IReadOnlyList<DataTransferConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

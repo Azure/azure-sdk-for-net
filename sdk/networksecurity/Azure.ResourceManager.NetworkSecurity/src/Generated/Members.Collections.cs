@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    MemberListResult result = MemberListResult.FromResponse(response);
+                    AgentFabricMemberListResult result = AgentFabricMemberListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AgentFabricMemberData>.FromValues((IReadOnlyList<AgentFabricMemberData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.NetworkSecurity
                     {
                         yield break;
                     }
-                    MemberListResult result = MemberListResult.FromResponse(response);
+                    AgentFabricMemberListResult result = AgentFabricMemberListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AgentFabricMemberData>.FromValues((IReadOnlyList<AgentFabricMemberData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

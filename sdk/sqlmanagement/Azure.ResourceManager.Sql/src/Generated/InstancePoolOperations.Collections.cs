@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    InstancePoolOperationListResult result = InstancePoolOperationListResult.FromResponse(response);
+                    SqlInstancePoolOperationListResult result = SqlInstancePoolOperationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlInstancePoolOperationData>.FromValues((IReadOnlyList<SqlInstancePoolOperationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    InstancePoolOperationListResult result = InstancePoolOperationListResult.FromResponse(response);
+                    SqlInstancePoolOperationListResult result = SqlInstancePoolOperationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlInstancePoolOperationData>.FromValues((IReadOnlyList<SqlInstancePoolOperationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
