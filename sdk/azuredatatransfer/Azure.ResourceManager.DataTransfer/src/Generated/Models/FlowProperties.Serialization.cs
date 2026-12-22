@@ -83,12 +83,12 @@ namespace Azure.ResourceManager.DataTransfer.Models
             if (options.Format != "W" && Optional.IsDefined(FlowId))
             {
                 writer.WritePropertyName("flowId"u8);
-                writer.WriteStringValue(FlowId);
+                writer.WriteStringValue(FlowId.Value);
             }
             if (Optional.IsDefined(KeyVaultUri))
             {
                 writer.WritePropertyName("keyVaultUri"u8);
-                writer.WriteStringValue(KeyVaultUri);
+                writer.WriteStringValue(KeyVaultUri.AbsoluteUri);
             }
             if (options.Format != "W" && Optional.IsDefined(LinkStatus))
             {
@@ -145,45 +145,15 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 writer.WritePropertyName("flowProfile"u8);
                 writer.WriteObjectValue(FlowProfile, options);
             }
-            if (Optional.IsDefined(FlowDataType))
+            if (Optional.IsDefined(DataClass))
             {
                 writer.WritePropertyName("flowDataType"u8);
-                writer.WriteStringValue(FlowDataType.Value.ToString());
-            }
-            if (Optional.IsDefined(FlowType))
-            {
-                writer.WritePropertyName("flowType"u8);
-                writer.WriteStringValue(FlowType.Value.ToString());
-            }
-            if (Optional.IsDefined(DataType))
-            {
-                writer.WritePropertyName("dataType"u8);
-                writer.WriteStringValue(DataType.Value.ToString());
+                writer.WriteStringValue(DataClass.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
-            }
-            if (Optional.IsCollectionDefined(Policies))
-            {
-                writer.WritePropertyName("policies"u8);
-                writer.WriteStartArray();
-                foreach (string item in Policies)
-                {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
-                    writer.WriteStringValue(item);
-                }
-                writer.WriteEndArray();
-            }
-            if (Optional.IsDefined(Schema))
-            {
-                writer.WritePropertyName("schema"u8);
-                writer.WriteObjectValue(Schema, options);
             }
             if (Optional.IsDefined(MessagingOptions))
             {
@@ -210,20 +180,20 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 writer.WritePropertyName("streamProtocol"u8);
                 writer.WriteStringValue(StreamProtocol.Value.ToString());
             }
-            if (Optional.IsDefined(StreamLatency))
+            if (Optional.IsDefined(StreamLatencyInMilliseconds))
             {
                 writer.WritePropertyName("streamLatency"u8);
-                writer.WriteNumberValue(StreamLatency.Value);
+                writer.WriteNumberValue(StreamLatencyInMilliseconds.Value);
             }
             if (Optional.IsDefined(Passphrase))
             {
                 writer.WritePropertyName("passphrase"u8);
                 writer.WriteStringValue(Passphrase);
             }
-            if (Optional.IsDefined(SourceAddresses))
+            if (Optional.IsDefined(SourceAddressSettings))
             {
                 writer.WritePropertyName("sourceAddresses"u8);
-                writer.WriteObjectValue(SourceAddresses, options);
+                writer.WriteObjectValue(SourceAddressSettings, options);
             }
             if (Optional.IsCollectionDefined(DestinationEndpoints))
             {
@@ -302,11 +272,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            SelectedResource connection = default;
-            string flowId = default;
-            string keyVaultUri = default;
+            SelectedResourceInfo connection = default;
+            Guid? flowId = default;
+            Uri keyVaultUri = default;
             LinkStatus? linkStatus = default;
-            string linkedFlowId = default;
+            ResourceIdentifier linkedFlowId = default;
             FlowStatus? status = default;
             IReadOnlyList<ForceDisabledStatus> forceDisabledStatus = default;
             string storageAccountName = default;
@@ -315,20 +285,16 @@ namespace Azure.ResourceManager.DataTransfer.Models
             string storageTableName = default;
             ResourceIdentifier serviceBusQueueId = default;
             FlowProfileMetadata flowProfile = default;
-            DataClass? flowDataType = default;
-            FlowType? flowType = default;
-            DataType? dataType = default;
+            DataClass? dataClass = default;
             ProvisioningState? provisioningState = default;
-            IList<string> policies = default;
-            Schema schema = default;
-            MessagingOptions messagingOptions = default;
-            ApiFlowOptions apiFlowOptions = default;
+            MessagingConfig messagingOptions = default;
+            ApiFlowConfig apiFlowOptions = default;
             Uri customerManagedKeyVaultUri = default;
             string streamId = default;
             StreamProtocol? streamProtocol = default;
-            long? streamLatency = default;
+            long? streamLatencyInMilliseconds = default;
             string passphrase = default;
-            StreamSourceAddresses sourceAddresses = default;
+            StreamSourceAddresses sourceAddressSettings = default;
             IList<string> destinationEndpoints = default;
             IList<long> destinationEndpointPorts = default;
             ResourceIdentifier eventHubId = default;
@@ -342,17 +308,25 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    connection = SelectedResource.DeserializeSelectedResource(prop.Value, options);
+                    connection = SelectedResourceInfo.DeserializeSelectedResourceInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("flowId"u8))
                 {
-                    flowId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    flowId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("keyVaultUri"u8))
                 {
-                    keyVaultUri = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    keyVaultUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("linkStatus"u8))
@@ -366,7 +340,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 }
                 if (prop.NameEquals("linkedFlowId"u8))
                 {
-                    linkedFlowId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    linkedFlowId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -440,25 +418,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    flowDataType = new DataClass(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("flowType"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    flowType = new FlowType(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("dataType"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    dataType = new DataType(prop.Value.GetString());
+                    dataClass = new DataClass(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -470,43 +430,13 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
-                if (prop.NameEquals("policies"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    List<string> array = new List<string>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
-                    }
-                    policies = array;
-                    continue;
-                }
-                if (prop.NameEquals("schema"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    schema = Schema.DeserializeSchema(prop.Value, options);
-                    continue;
-                }
                 if (prop.NameEquals("messagingOptions"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    messagingOptions = MessagingOptions.DeserializeMessagingOptions(prop.Value, options);
+                    messagingOptions = MessagingConfig.DeserializeMessagingConfig(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("apiFlowOptions"u8))
@@ -515,7 +445,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    apiFlowOptions = ApiFlowOptions.DeserializeApiFlowOptions(prop.Value, options);
+                    apiFlowOptions = ApiFlowConfig.DeserializeApiFlowConfig(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("customerManagedKeyVaultUri"u8))
@@ -547,7 +477,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    streamLatency = prop.Value.GetInt64();
+                    streamLatencyInMilliseconds = prop.Value.GetInt64();
                     continue;
                 }
                 if (prop.NameEquals("passphrase"u8))
@@ -561,7 +491,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    sourceAddresses = StreamSourceAddresses.DeserializeStreamSourceAddresses(prop.Value, options);
+                    sourceAddressSettings = StreamSourceAddresses.DeserializeStreamSourceAddresses(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("destinationEndpoints"u8))
@@ -632,20 +562,16 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 storageTableName,
                 serviceBusQueueId,
                 flowProfile,
-                flowDataType,
-                flowType,
-                dataType,
+                dataClass,
                 provisioningState,
-                policies ?? new ChangeTrackingList<string>(),
-                schema,
                 messagingOptions,
                 apiFlowOptions,
                 customerManagedKeyVaultUri,
                 streamId,
                 streamProtocol,
-                streamLatency,
+                streamLatencyInMilliseconds,
                 passphrase,
-                sourceAddresses,
+                sourceAddressSettings,
                 destinationEndpoints ?? new ChangeTrackingList<string>(),
                 destinationEndpointPorts ?? new ChangeTrackingList<long>(),
                 eventHubId,

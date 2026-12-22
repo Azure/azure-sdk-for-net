@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (string item in Value)
+                foreach (ResourceIdentifier item in Value)
                 {
                     if (item == null)
                     {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            IList<string> value = default;
+            IList<ResourceIdentifier> value = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<ResourceIdentifier> array = new List<ResourceIdentifier>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
                         if (item.ValueKind == JsonValueKind.Null)
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                         }
                         else
                         {
-                            array.Add(item.GetString());
+                            array.Add(new ResourceIdentifier(item.GetString()));
                         }
                     }
                     value = array;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ConnectionIdList(value ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
+            return new ConnectionIdList(value ?? new ChangeTrackingList<ResourceIdentifier>(), additionalBinaryDataProperties);
         }
     }
 }

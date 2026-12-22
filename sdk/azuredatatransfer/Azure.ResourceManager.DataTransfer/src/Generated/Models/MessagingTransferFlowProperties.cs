@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="consumerGroup"> Event Hub consumer group. Only valid when messagingDataResourceId is an Event Hub. Defaults to "$Default". </param>
         /// <param name="messagingOptions"> The messaging options for this flow. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MessagingTransferFlowProperties(string pipeline, string flowId, TransferRole transferRole, ResourceIdentifier remoteTransferFlowResourceId, CommonTransferFlowStatus? status, IReadOnlyList<ForceDisabledStatus> forceDisabledStatus, string flowProfileName, ProvisioningState? provisioningState, ResourceIdentifier messagingDataResourceId, string consumerGroup, MessagingOptions messagingOptions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MessagingTransferFlowProperties(string pipeline, Guid? flowId, TransferRole transferRole, ResourceIdentifier remoteTransferFlowResourceId, CommonTransferFlowStatus? status, IReadOnlyList<ForceDisabledStatus> forceDisabledStatus, string flowProfileName, ProvisioningState? provisioningState, ResourceIdentifier messagingDataResourceId, string consumerGroup, MessagingConfig messagingOptions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Pipeline = pipeline;
             FlowId = flowId;
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public string Pipeline { get; set; }
 
         /// <summary> Dataflow GUID associated with this flow. </summary>
-        public string FlowId { get; }
+        public Guid? FlowId { get; }
 
         /// <summary> Transfer role indicating the direction of data movement. </summary>
         public TransferRole TransferRole { get; set; }
@@ -109,6 +109,6 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public string ConsumerGroup { get; set; }
 
         /// <summary> The messaging options for this flow. </summary>
-        public MessagingOptions MessagingOptions { get; set; }
+        public MessagingConfig MessagingOptions { get; set; }
     }
 }

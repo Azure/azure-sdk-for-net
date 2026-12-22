@@ -19,10 +19,10 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableDataTransferSubscriptionResource : ArmResource
     {
-        private ClientDiagnostics _pipelinesClientDiagnostics;
-        private Pipelines _pipelinesRestClient;
         private ClientDiagnostics _connectionsClientDiagnostics;
         private Connections _connectionsRestClient;
+        private ClientDiagnostics _pipelinesClientDiagnostics;
+        private Pipelines _pipelinesRestClient;
         private ClientDiagnostics _storageTransferFlowsClientDiagnostics;
         private StorageTransferFlows _storageTransferFlowsRestClient;
         private ClientDiagnostics _messagingTransferFlowsClientDiagnostics;
@@ -40,13 +40,13 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         {
         }
 
-        private ClientDiagnostics PipelinesClientDiagnostics => _pipelinesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DataTransfer.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
-
-        private Pipelines PipelinesRestClient => _pipelinesRestClient ??= new Pipelines(PipelinesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureDataTransfer/pipelines", out string apiVersion) ? apiVersion : "2026-06-29-preview");
-
         private ClientDiagnostics ConnectionsClientDiagnostics => _connectionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DataTransfer.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Connections ConnectionsRestClient => _connectionsRestClient ??= new Connections(ConnectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureDataTransfer/connections", out string apiVersion0) ? apiVersion0 : "2026-06-29-preview");
+        private Connections ConnectionsRestClient => _connectionsRestClient ??= new Connections(ConnectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureDataTransfer/connections", out string apiVersion) ? apiVersion : "2026-06-29-preview");
+
+        private ClientDiagnostics PipelinesClientDiagnostics => _pipelinesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DataTransfer.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Pipelines PipelinesRestClient => _pipelinesRestClient ??= new Pipelines(PipelinesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureDataTransfer/pipelines", out string apiVersion0) ? apiVersion0 : "2026-06-29-preview");
 
         private ClientDiagnostics StorageTransferFlowsClientDiagnostics => _storageTransferFlowsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DataTransfer.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -57,15 +57,15 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         private MessagingTransferFlows MessagingTransferFlowsRestClient => _messagingTransferFlowsRestClient ??= new MessagingTransferFlows(MessagingTransferFlowsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureDataTransfer/messagingTransferFlows", out string apiVersion2) ? apiVersion2 : "2026-06-29-preview");
 
         /// <summary>
-        /// Lists all Pipeline resources within the current subscription.
+        /// Gets connections in a subscription.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.AzureDataTransfer/pipelines. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.AzureDataTransfer/connections. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> Pipelines_ListBySubscription. </description>
+        /// <description> Connections_ListBySubscription. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -74,42 +74,14 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="PipelineResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PipelineResource> GetPipelinesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="DataTransferConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<DataTransferConnectionResource> GetDataTransferConnectionsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PipelineData, PipelineResource>(new Pipelines.GetBySubscriptionAsyncCollectionResultOfT(PipelinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataTransferSubscriptionResource.GetPipelines"), data => new PipelineResource(Client, data));
-        }
-
-        /// <summary>
-        /// Lists all Pipeline resources within the current subscription.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.AzureDataTransfer/pipelines. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> Pipelines_ListBySubscription. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-06-29-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="PipelineResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PipelineResource> GetPipelines(CancellationToken cancellationToken = default)
-        {
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<PipelineData, PipelineResource>(new Pipelines.GetBySubscriptionCollectionResultOfT(PipelinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataTransferSubscriptionResource.GetPipelines"), data => new PipelineResource(Client, data));
+            return new AsyncPageableWrapper<DataTransferConnectionData, DataTransferConnectionResource>(new Connections.GetBySubscriptionAsyncCollectionResultOfT(ConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataTransferSubscriptionResource.GetDataTransferConnections"), data => new DataTransferConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -130,26 +102,26 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ConnectionResource> GetConnectionsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="DataTransferConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<DataTransferConnectionResource> GetDataTransferConnections(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConnectionData, ConnectionResource>(new Connections.GetBySubscriptionAsyncCollectionResultOfT(ConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataTransferSubscriptionResource.GetConnections"), data => new ConnectionResource(Client, data));
+            return new PageableWrapper<DataTransferConnectionData, DataTransferConnectionResource>(new Connections.GetBySubscriptionCollectionResultOfT(ConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataTransferSubscriptionResource.GetDataTransferConnections"), data => new DataTransferConnectionResource(Client, data));
         }
 
         /// <summary>
-        /// Gets connections in a subscription.
+        /// Lists all Pipeline resources within the current subscription.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.AzureDataTransfer/connections. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.AzureDataTransfer/pipelines. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> Connections_ListBySubscription. </description>
+        /// <description> Pipelines_ListBySubscription. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -158,14 +130,42 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ConnectionResource> GetConnections(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="DataTransferPipelineResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<DataTransferPipelineResource> GetDataTransferPipelinesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConnectionData, ConnectionResource>(new Connections.GetBySubscriptionCollectionResultOfT(ConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataTransferSubscriptionResource.GetConnections"), data => new ConnectionResource(Client, data));
+            return new AsyncPageableWrapper<DataTransferPipelineData, DataTransferPipelineResource>(new Pipelines.GetBySubscriptionAsyncCollectionResultOfT(PipelinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataTransferSubscriptionResource.GetDataTransferPipelines"), data => new DataTransferPipelineResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists all Pipeline resources within the current subscription.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.AzureDataTransfer/pipelines. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Pipelines_ListBySubscription. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-06-29-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="DataTransferPipelineResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<DataTransferPipelineResource> GetDataTransferPipelines(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<DataTransferPipelineData, DataTransferPipelineResource>(new Pipelines.GetBySubscriptionCollectionResultOfT(PipelinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDataTransferSubscriptionResource.GetDataTransferPipelines"), data => new DataTransferPipelineResource(Client, data));
         }
 
         /// <summary>

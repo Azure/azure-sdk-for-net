@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         internal ListTransferFlowsByPipelineRequestBody Body { get; set; }
 
         /// <summary> Filters applied to the storage and messaging transfer flows returned. </summary>
-        public ListTransferFlowsRequestBody BodyFlows
+        public TransferFlowFilter BodyFlows
         {
             get
             {

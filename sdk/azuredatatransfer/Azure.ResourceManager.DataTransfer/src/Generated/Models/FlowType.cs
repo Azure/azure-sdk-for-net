@@ -38,11 +38,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> This flow sends blobs but is subject to cloud owner approval. </summary>
         private const string OpaqueValue = "Opaque";
         /// <summary> This flow sends Extensible Markup Language that is subject to strict cloud owner approval. </summary>
-        private const string MissionOpaqueXMLValue = "MissionOpaqueXML";
+        private const string MissionOpaqueXmlValue = "MissionOpaqueXML";
         /// <summary> This flow sends blobs that can be used for Virtual Machines. </summary>
         private const string DiskImagesValue = "DiskImages";
         /// <summary> This flow sends data via an Application Programmer Interface. </summary>
-        private const string APIValue = "API";
+        private const string ApiValue = "API";
 
         /// <summary> Initializes a new instance of <see cref="FlowType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -88,13 +88,13 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public static FlowType Opaque { get; } = new FlowType(OpaqueValue);
 
         /// <summary> This flow sends Extensible Markup Language that is subject to strict cloud owner approval. </summary>
-        public static FlowType MissionOpaqueXML { get; } = new FlowType(MissionOpaqueXMLValue);
+        public static FlowType MissionOpaqueXml { get; } = new FlowType(MissionOpaqueXmlValue);
 
         /// <summary> This flow sends blobs that can be used for Virtual Machines. </summary>
         public static FlowType DiskImages { get; } = new FlowType(DiskImagesValue);
 
         /// <summary> This flow sends data via an Application Programmer Interface. </summary>
-        public static FlowType API { get; } = new FlowType(APIValue);
+        public static FlowType Api { get; } = new FlowType(ApiValue);
 
         /// <summary> Determines if two <see cref="FlowType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         internal TextMatchingRuleset TextMatching { get; set; }
 
         /// <summary> Optional. The list of antiviruses to be used as a scanning solution for replicating data. </summary>
-        public IList<AntivirusSolutions> AntivirusAvSolutions
+        public IList<AntivirusSolution> AntivirusSolutions
         {
             get
             {
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 {
                     Antivirus = new AntivirusRuleset();
                 }
-                return Antivirus.AvSolutions;
+                return Antivirus.Solutions;
             }
         }
 

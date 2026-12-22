@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="description"> A user-defined description of the FlowProfile. </param>
         /// <param name="rulesets"> A set of configurable rulesets applied to this FlowProfile. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FlowProfileProperties(ProvisioningState? provisioningState, string flowProfileId, DataClassType replicationScenario, FlowProfileStatus status, string description, FlowProfileRulesets rulesets, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FlowProfileProperties(ProvisioningState? provisioningState, Guid? flowProfileId, DataClassType replicationScenario, FlowProfileStatus status, string description, FlowProfileRulesets rulesets, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             FlowProfileId = flowProfileId;
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> A guid represented as a string for the FlowProfile resource, assigned by the system. </summary>
-        public string FlowProfileId { get; }
+        public Guid? FlowProfileId { get; }
 
         /// <summary> The data replication scenario handled by this FlowProfile. Please not, that this value cannot be updated after creation. </summary>
         public DataClassType ReplicationScenario { get; set; }

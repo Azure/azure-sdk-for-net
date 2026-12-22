@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> Initializes a new instance of <see cref="AntivirusRuleset"/>. </summary>
         public AntivirusRuleset()
         {
-            AvSolutions = new ChangeTrackingList<AntivirusSolutions>();
+            Solutions = new ChangeTrackingList<AntivirusSolution>();
         }
 
         /// <summary> Initializes a new instance of <see cref="AntivirusRuleset"/>. </summary>
-        /// <param name="avSolutions"> Optional. The list of antiviruses to be used as a scanning solution for replicating data. </param>
+        /// <param name="solutions"> Optional. The list of antiviruses to be used as a scanning solution for replicating data. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AntivirusRuleset(IList<AntivirusSolutions> avSolutions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AntivirusRuleset(IList<AntivirusSolution> solutions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            AvSolutions = avSolutions;
+            Solutions = solutions;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Optional. The list of antiviruses to be used as a scanning solution for replicating data. </summary>
-        public IList<AntivirusSolutions> AvSolutions { get; } = new ChangeTrackingList<AntivirusSolutions>();
+        public IList<AntivirusSolution> Solutions { get; } = new ChangeTrackingList<AntivirusSolution>();
     }
 }

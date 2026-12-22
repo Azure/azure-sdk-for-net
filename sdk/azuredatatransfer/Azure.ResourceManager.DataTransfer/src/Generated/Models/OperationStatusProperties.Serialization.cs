@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            OperationStatusEnum? status = default;
+            ConnectionPatchOperationStatus? status = default;
             string id = default;
             string message = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    status = new OperationStatusEnum(prop.Value.GetString());
+                    status = new ConnectionPatchOperationStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("id"u8))

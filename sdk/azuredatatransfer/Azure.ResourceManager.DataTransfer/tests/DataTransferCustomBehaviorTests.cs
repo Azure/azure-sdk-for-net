@@ -128,6 +128,27 @@ namespace Azure.ResourceManager.DataTransfer.Tests
         }
 
         [Test]
+        public void SourceAddressesPreserveNestedWireShape()
+        {
+            FlowProperties properties = new FlowProperties();
+            properties.SourceAddresses.Add("192.0.2.1");
+
+            BinaryData data = ModelReaderWriter.Write(properties, ModelReaderWriterOptions.Json, AzureResourceManagerDataTransferContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(data))
+            {
+                JsonElement addresses = doc.RootElement.GetProperty("sourceAddresses").GetProperty("sourceAddresses");
+                Assert.That(addresses.GetArrayLength(), Is.EqualTo(1));
+                Assert.That(addresses[0].GetString(), Is.EqualTo("192.0.2.1"));
+            }
+
+            FlowProperties roundTripped = ModelReaderWriter.Read<FlowProperties>(data, ModelReaderWriterOptions.Json, AzureResourceManagerDataTransferContext.Default);
+            Assert.That(roundTripped.SourceAddresses, Is.EqualTo(new[] { "192.0.2.1" }));
+
+            PendingFlow pending = ModelReaderWriter.Read<PendingFlow>(data, ModelReaderWriterOptions.Json, AzureResourceManagerDataTransferContext.Default);
+            Assert.That(pending.SourceAddresses, Is.EqualTo(new[] { "192.0.2.1" }));
+        }
+
+        [Test]
         public async Task PipelineGetFlowsByConnectionSerializesOptionalConnectionIds()
         {
             List<string> capturedBodies = new List<string>();

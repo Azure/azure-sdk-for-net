@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.DataTransfer
 {
     /// <summary>
     /// A class representing a collection of <see cref="FlowProfileResource"/> and their operations.
-    /// Each <see cref="FlowProfileResource"/> in the collection will belong to the same instance of <see cref="PipelineResource"/>.
-    /// To get a <see cref="FlowProfileCollection"/> instance call the GetFlowProfiles method from an instance of <see cref="PipelineResource"/>.
+    /// Each <see cref="FlowProfileResource"/> in the collection will belong to the same instance of <see cref="DataTransferPipelineResource"/>.
+    /// To get a <see cref="FlowProfileCollection"/> instance call the GetFlowProfiles method from an instance of <see cref="DataTransferPipelineResource"/>.
     /// </summary>
     public partial class FlowProfileCollection : ArmCollection, IEnumerable<FlowProfileResource>, IAsyncEnumerable<FlowProfileResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.DataTransfer
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != PipelineResource.ResourceType)
+            if (id.ResourceType != DataTransferPipelineResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, PipelineResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, DataTransferPipelineResource.ResourceType), nameof(id));
             }
         }
 

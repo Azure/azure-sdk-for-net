@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             if (options.Format != "W" && Optional.IsDefined(FlowId))
             {
                 writer.WritePropertyName("flowId"u8);
-                writer.WriteStringValue(FlowId);
+                writer.WriteStringValue(FlowId.Value);
             }
             writer.WritePropertyName("transferRole"u8);
             writer.WriteStringValue(TransferRole.ToString());
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 return null;
             }
             string pipeline = default;
-            string flowId = default;
+            Guid? flowId = default;
             TransferRole transferRole = default;
             ResourceIdentifier remoteTransferFlowResourceId = default;
             CommonTransferFlowStatus? status = default;
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             ProvisioningState? provisioningState = default;
             ResourceIdentifier messagingDataResourceId = default;
             string consumerGroup = default;
-            MessagingOptions messagingOptions = default;
+            MessagingConfig messagingOptions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -188,7 +188,11 @@ namespace Azure.ResourceManager.DataTransfer.Models
                 }
                 if (prop.NameEquals("flowId"u8))
                 {
-                    flowId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    flowId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("transferRole"u8))
@@ -254,7 +258,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     {
                         continue;
                     }
-                    messagingOptions = MessagingOptions.DeserializeMessagingOptions(prop.Value, options);
+                    messagingOptions = MessagingConfig.DeserializeMessagingConfig(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

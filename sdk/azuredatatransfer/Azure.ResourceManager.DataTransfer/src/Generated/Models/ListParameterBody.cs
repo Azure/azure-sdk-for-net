@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.DataTransfer.Models
 {
@@ -33,7 +34,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         internal ConnectionIdList Connections { get; set; }
 
         /// <summary> Connection ID to target. </summary>
-        public IList<string> ConnectionsValue
+        public IList<ResourceIdentifier> ConnectionsValue
         {
             get
             {

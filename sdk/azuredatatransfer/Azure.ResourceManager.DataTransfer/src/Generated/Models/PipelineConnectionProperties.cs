@@ -25,16 +25,16 @@ namespace Azure.ResourceManager.DataTransfer.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="PipelineConnectionProperties"/>. </summary>
-        /// <param name="internalMetadata"> Internal metadata of the connection inside pipeline. </param>
+        /// <param name="metadata"> Internal metadata of the connection inside pipeline. </param>
         /// <param name="additionalProperties"></param>
-        internal PipelineConnectionProperties(InternalMetadataProperties internalMetadata, IReadOnlyDictionary<string, BinaryData> additionalProperties)
+        internal PipelineConnectionProperties(PipelineConnectionMetadata metadata, IReadOnlyDictionary<string, BinaryData> additionalProperties)
         {
-            InternalMetadata = internalMetadata;
+            Metadata = metadata;
             _additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>(additionalProperties);
         }
 
         /// <summary> Internal metadata of the connection inside pipeline. </summary>
-        public InternalMetadataProperties InternalMetadata { get; }
+        public PipelineConnectionMetadata Metadata { get; }
 
         /// <summary> Gets the AdditionalProperties. </summary>
         public IReadOnlyDictionary<string, BinaryData> AdditionalProperties => new ReadOnlyDictionary<string, BinaryData>(_additionalBinaryDataProperties);

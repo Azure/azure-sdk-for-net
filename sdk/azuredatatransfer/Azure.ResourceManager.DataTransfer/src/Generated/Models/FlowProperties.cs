@@ -22,7 +22,6 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public FlowProperties()
         {
             ForceDisabledStatus = new ChangeTrackingList<ForceDisabledStatus>();
-            Policies = new ChangeTrackingList<string>();
             DestinationEndpoints = new ChangeTrackingList<string>();
             DestinationEndpointPorts = new ChangeTrackingList<long>();
         }
@@ -41,26 +40,22 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="storageTableName"> Storage Table Name. </param>
         /// <param name="serviceBusQueueId"> Service Bus Queue ID. </param>
         /// <param name="flowProfile"> Type of FlowProfile to use for transfer via the flow. </param>
-        /// <param name="flowDataType"> The Flow's data class. </param>
-        /// <param name="flowType"> The flow type for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="dataType"> Type of data to transfer via the flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
+        /// <param name="dataClass"> The Flow's data class. </param>
         /// <param name="provisioningState"> Provisioning state of the flow. </param>
-        /// <param name="policies"> The policies for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
-        /// <param name="schema"> The selected schema for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </param>
         /// <param name="messagingOptions"> The messaging options for this flow. </param>
         /// <param name="apiFlowOptions"> The API Flow configuration options for Azure Data Transfer API Flow type. </param>
         /// <param name="customerManagedKeyVaultUri"> The URI to the customer managed key for this flow. </param>
         /// <param name="streamId"> The flow stream identifier. </param>
         /// <param name="streamProtocol"> The protocol of the stream. </param>
-        /// <param name="streamLatency"> The latency of the stream in milliseconds. </param>
+        /// <param name="streamLatencyInMilliseconds"> The latency of the stream in milliseconds. </param>
         /// <param name="passphrase"> The passphrase used for SRT streams. </param>
-        /// <param name="sourceAddresses"> The source IP address and CIDR ranges of the stream. </param>
+        /// <param name="sourceAddressSettings"> The source IP address and CIDR ranges of the stream. </param>
         /// <param name="destinationEndpoints"> The destination endpoints of the stream. </param>
         /// <param name="destinationEndpointPorts"> The destination endpoint ports of the stream. </param>
         /// <param name="eventHubId"> Event Hub ID. </param>
         /// <param name="consumerGroup"> Event Hub Consumer Group. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FlowProperties(SelectedResource connection, string flowId, string keyVaultUri, LinkStatus? linkStatus, string linkedFlowId, FlowStatus? status, IReadOnlyList<ForceDisabledStatus> forceDisabledStatus, string storageAccountName, ResourceIdentifier storageAccountId, string storageContainerName, string storageTableName, ResourceIdentifier serviceBusQueueId, FlowProfileMetadata flowProfile, DataClass? flowDataType, FlowType? flowType, DataType? dataType, ProvisioningState? provisioningState, IList<string> policies, Schema schema, MessagingOptions messagingOptions, ApiFlowOptions apiFlowOptions, Uri customerManagedKeyVaultUri, string streamId, StreamProtocol? streamProtocol, long? streamLatency, string passphrase, StreamSourceAddresses sourceAddresses, IList<string> destinationEndpoints, IList<long> destinationEndpointPorts, ResourceIdentifier eventHubId, string consumerGroup, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FlowProperties(SelectedResourceInfo connection, Guid? flowId, Uri keyVaultUri, LinkStatus? linkStatus, ResourceIdentifier linkedFlowId, FlowStatus? status, IReadOnlyList<ForceDisabledStatus> forceDisabledStatus, string storageAccountName, ResourceIdentifier storageAccountId, string storageContainerName, string storageTableName, ResourceIdentifier serviceBusQueueId, FlowProfileMetadata flowProfile, DataClass? dataClass, ProvisioningState? provisioningState, MessagingConfig messagingOptions, ApiFlowConfig apiFlowOptions, Uri customerManagedKeyVaultUri, string streamId, StreamProtocol? streamProtocol, long? streamLatencyInMilliseconds, string passphrase, StreamSourceAddresses sourceAddressSettings, IList<string> destinationEndpoints, IList<long> destinationEndpointPorts, ResourceIdentifier eventHubId, string consumerGroup, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Connection = connection;
             FlowId = flowId;
@@ -75,20 +70,16 @@ namespace Azure.ResourceManager.DataTransfer.Models
             StorageTableName = storageTableName;
             ServiceBusQueueId = serviceBusQueueId;
             FlowProfile = flowProfile;
-            FlowDataType = flowDataType;
-            FlowType = flowType;
-            DataType = dataType;
+            DataClass = dataClass;
             ProvisioningState = provisioningState;
-            Policies = policies;
-            Schema = schema;
             MessagingOptions = messagingOptions;
             ApiFlowOptions = apiFlowOptions;
             CustomerManagedKeyVaultUri = customerManagedKeyVaultUri;
             StreamId = streamId;
             StreamProtocol = streamProtocol;
-            StreamLatency = streamLatency;
+            StreamLatencyInMilliseconds = streamLatencyInMilliseconds;
             Passphrase = passphrase;
-            SourceAddresses = sourceAddresses;
+            SourceAddressSettings = sourceAddressSettings;
             DestinationEndpoints = destinationEndpoints;
             DestinationEndpointPorts = destinationEndpointPorts;
             EventHubId = eventHubId;
@@ -97,19 +88,19 @@ namespace Azure.ResourceManager.DataTransfer.Models
         }
 
         /// <summary> The connection associated with this flow. </summary>
-        public SelectedResource Connection { get; set; }
+        public SelectedResourceInfo Connection { get; set; }
 
         /// <summary> Dataflow GUID associated with this flow. </summary>
-        public string FlowId { get; }
+        public Guid? FlowId { get; }
 
         /// <summary> URI to a Key Vault Secret containing a SAS token. </summary>
-        public string KeyVaultUri { get; set; }
+        public Uri KeyVaultUri { get; set; }
 
         /// <summary> Link status of the current flow. </summary>
         public LinkStatus? LinkStatus { get; }
 
         /// <summary> Resource ID of the linked flow. </summary>
-        public string LinkedFlowId { get; }
+        public ResourceIdentifier LinkedFlowId { get; }
 
         /// <summary> Status of the current flow. </summary>
         public FlowStatus? Status { get; set; }
@@ -136,28 +127,16 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public FlowProfileMetadata FlowProfile { get; set; }
 
         /// <summary> The Flow's data class. </summary>
-        public DataClass? FlowDataType { get; set; }
-
-        /// <summary> The flow type for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </summary>
-        public FlowType? FlowType { get; set; }
-
-        /// <summary> Type of data to transfer via the flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </summary>
-        public DataType? DataType { get; set; }
+        public DataClass? DataClass { get; set; }
 
         /// <summary> Provisioning state of the flow. </summary>
         public ProvisioningState? ProvisioningState { get; }
 
-        /// <summary> The policies for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </summary>
-        public IList<string> Policies { get; }
-
-        /// <summary> The selected schema for this flow. The property has reached end of life support starting version 2025-05-30-preview. Please create and use a FlowProfile resource instead. </summary>
-        public Schema Schema { get; set; }
-
         /// <summary> The messaging options for this flow. </summary>
-        public MessagingOptions MessagingOptions { get; set; }
+        public MessagingConfig MessagingOptions { get; set; }
 
         /// <summary> The API Flow configuration options for Azure Data Transfer API Flow type. </summary>
-        public ApiFlowOptions ApiFlowOptions { get; set; }
+        public ApiFlowConfig ApiFlowOptions { get; set; }
 
         /// <summary> The URI to the customer managed key for this flow. </summary>
         public Uri CustomerManagedKeyVaultUri { get; set; }
@@ -169,13 +148,13 @@ namespace Azure.ResourceManager.DataTransfer.Models
         public StreamProtocol? StreamProtocol { get; set; }
 
         /// <summary> The latency of the stream in milliseconds. </summary>
-        public long? StreamLatency { get; set; }
+        public long? StreamLatencyInMilliseconds { get; set; }
 
         /// <summary> The passphrase used for SRT streams. </summary>
         public string Passphrase { get; set; }
 
         /// <summary> The source IP address and CIDR ranges of the stream. </summary>
-        public StreamSourceAddresses SourceAddresses { get; set; }
+        internal StreamSourceAddresses SourceAddressSettings { get; set; }
 
         /// <summary> The destination endpoints of the stream. </summary>
         public IList<string> DestinationEndpoints { get; }
@@ -188,5 +167,18 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Event Hub Consumer Group. </summary>
         public string ConsumerGroup { get; set; }
+
+        /// <summary> A source IP address or CIDR range. </summary>
+        public IList<string> SourceAddresses
+        {
+            get
+            {
+                if (SourceAddressSettings is null)
+                {
+                    SourceAddressSettings = new StreamSourceAddresses();
+                }
+                return SourceAddressSettings.SourceAddresses;
+            }
+        }
     }
 }

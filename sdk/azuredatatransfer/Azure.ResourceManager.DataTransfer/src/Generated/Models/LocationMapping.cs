@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.DataTransfer.Models
 {
@@ -22,7 +23,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> Initializes a new instance of <see cref="LocationMapping"/>. </summary>
         /// <param name="location"> The Azure location name of the flow in this cloud. </param>
         /// <param name="pairedLocation"> The Azure location name of the corresponding flow in the other cloud. </param>
-        internal LocationMapping(string location, string pairedLocation)
+        internal LocationMapping(AzureLocation location, AzureLocation pairedLocation)
         {
             Location = location;
             PairedLocation = pairedLocation;
@@ -32,7 +33,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <param name="location"> The Azure location name of the flow in this cloud. </param>
         /// <param name="pairedLocation"> The Azure location name of the corresponding flow in the other cloud. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LocationMapping(string location, string pairedLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LocationMapping(AzureLocation location, AzureLocation pairedLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Location = location;
             PairedLocation = pairedLocation;
@@ -40,9 +41,9 @@ namespace Azure.ResourceManager.DataTransfer.Models
         }
 
         /// <summary> The Azure location name of the flow in this cloud. </summary>
-        public string Location { get; }
+        public AzureLocation Location { get; }
 
         /// <summary> The Azure location name of the corresponding flow in the other cloud. </summary>
-        public string PairedLocation { get; }
+        public AzureLocation PairedLocation { get; }
     }
 }

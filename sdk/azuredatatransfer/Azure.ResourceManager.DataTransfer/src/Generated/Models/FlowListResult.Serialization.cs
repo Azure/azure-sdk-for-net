@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (FlowData item in Value)
+            foreach (DataTransferFlowData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DataTransfer.Models
             {
                 return null;
             }
-            IList<FlowData> value = default;
+            IList<DataTransferFlowData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<FlowData> array = new List<FlowData>();
+                    List<DataTransferFlowData> array = new List<DataTransferFlowData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FlowData.DeserializeFlowData(item, options));
+                        array.Add(DataTransferFlowData.DeserializeDataTransferFlowData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FlowListResult(value ?? new ChangeTrackingList<FlowData>(), nextLink, additionalBinaryDataProperties);
+            return new FlowListResult(value ?? new ChangeTrackingList<DataTransferFlowData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

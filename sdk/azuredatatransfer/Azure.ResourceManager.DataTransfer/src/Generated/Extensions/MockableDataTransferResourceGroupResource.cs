@@ -31,76 +31,11 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         {
         }
 
-        /// <summary> Gets a collection of Pipelines in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of Pipelines and their operations over a PipelineResource. </returns>
-        public virtual PipelineCollection GetPipelines()
+        /// <summary> Gets a collection of DataTransferConnections in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of DataTransferConnections and their operations over a DataTransferConnectionResource. </returns>
+        public virtual DataTransferConnectionCollection GetDataTransferConnections()
         {
-            return GetCachedClient(client => new PipelineCollection(client, Id));
-        }
-
-        /// <summary>
-        /// Retrieves the specified Pipeline resource.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> Pipelines_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-06-29-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="pipelineName"> The name of the pipeline on which to operate. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="pipelineName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="pipelineName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<PipelineResource>> GetPipelineAsync(string pipelineName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(pipelineName, nameof(pipelineName));
-
-            return await GetPipelines().GetAsync(pipelineName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Retrieves the specified Pipeline resource.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> Pipelines_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-06-29-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="pipelineName"> The name of the pipeline on which to operate. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="pipelineName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="pipelineName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<PipelineResource> GetPipeline(string pipelineName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(pipelineName, nameof(pipelineName));
-
-            return GetPipelines().Get(pipelineName, cancellationToken);
-        }
-
-        /// <summary> Gets a collection of Connections in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of Connections and their operations over a ConnectionResource. </returns>
-        public virtual ConnectionCollection GetConnections()
-        {
-            return GetCachedClient(client => new ConnectionCollection(client, Id));
+            return GetCachedClient(client => new DataTransferConnectionCollection(client, Id));
         }
 
         /// <summary>
@@ -125,11 +60,11 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="connectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="connectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ConnectionResource>> GetConnectionAsync(string connectionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DataTransferConnectionResource>> GetDataTransferConnectionAsync(string connectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(connectionName, nameof(connectionName));
 
-            return await GetConnections().GetAsync(connectionName, cancellationToken).ConfigureAwait(false);
+            return await GetDataTransferConnections().GetAsync(connectionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -154,11 +89,76 @@ namespace Azure.ResourceManager.DataTransfer.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="connectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="connectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ConnectionResource> GetConnection(string connectionName, CancellationToken cancellationToken = default)
+        public virtual Response<DataTransferConnectionResource> GetDataTransferConnection(string connectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(connectionName, nameof(connectionName));
 
-            return GetConnections().Get(connectionName, cancellationToken);
+            return GetDataTransferConnections().Get(connectionName, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of DataTransferPipelines in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of DataTransferPipelines and their operations over a DataTransferPipelineResource. </returns>
+        public virtual DataTransferPipelineCollection GetDataTransferPipelines()
+        {
+            return GetCachedClient(client => new DataTransferPipelineCollection(client, Id));
+        }
+
+        /// <summary>
+        /// Retrieves the specified Pipeline resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Pipelines_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-06-29-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="pipelineName"> The name of the pipeline on which to operate. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="pipelineName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="pipelineName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<DataTransferPipelineResource>> GetDataTransferPipelineAsync(string pipelineName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(pipelineName, nameof(pipelineName));
+
+            return await GetDataTransferPipelines().GetAsync(pipelineName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Retrieves the specified Pipeline resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Pipelines_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-06-29-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="pipelineName"> The name of the pipeline on which to operate. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="pipelineName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="pipelineName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<DataTransferPipelineResource> GetDataTransferPipeline(string pipelineName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(pipelineName, nameof(pipelineName));
+
+            return GetDataTransferPipelines().Get(pipelineName, cancellationToken);
         }
 
         /// <summary> Gets a collection of StorageTransferFlows in the <see cref="ResourceGroupResource"/>. </summary>
