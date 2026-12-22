@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Hci
                     {
                         yield break;
                     }
-                    CapacitySettingListResult result = CapacitySettingListResult.FromResponse(response);
+                    HciClusterCapacitySettingListResult result = HciClusterCapacitySettingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciClusterCapacitySettingData>.FromValues((IReadOnlyList<HciClusterCapacitySettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Hci
                     {
                         yield break;
                     }
-                    CapacitySettingListResult result = CapacitySettingListResult.FromResponse(response);
+                    HciClusterCapacitySettingListResult result = HciClusterCapacitySettingListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HciClusterCapacitySettingData>.FromValues((IReadOnlyList<HciClusterCapacitySettingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

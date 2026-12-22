@@ -45,7 +45,6 @@ namespace Azure.ResourceManager.FileShares
     [ModelReaderWriterBuildable(typeof(FileShareSnapshotProperties))]
     [ModelReaderWriterBuildable(typeof(FileShareSnapshotResource))]
     [ModelReaderWriterBuildable(typeof(FileShareSnapshotUpdateProperties))]
-    [ModelReaderWriterBuildable(typeof(FileSharesPrivateEndpointConnectionListResult))]
     [ModelReaderWriterBuildable(typeof(FileSharesPrivateLinkResourceListResult))]
     [ModelReaderWriterBuildable(typeof(FileShareUsageDataProperties))]
     [ModelReaderWriterBuildable(typeof(FileShareUsageDataResult))]

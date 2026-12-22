@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    DnsPrivateZoneListResult result = DnsPrivateZoneListResult.FromResponse(response);
+                    OracleDnsPrivateZoneListResult result = OracleDnsPrivateZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleDnsPrivateZoneData>.FromValues((IReadOnlyList<OracleDnsPrivateZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.OracleDatabase
                     {
                         yield break;
                     }
-                    DnsPrivateZoneListResult result = DnsPrivateZoneListResult.FromResponse(response);
+                    OracleDnsPrivateZoneListResult result = OracleDnsPrivateZoneListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<OracleDnsPrivateZoneData>.FromValues((IReadOnlyList<OracleDnsPrivateZoneData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

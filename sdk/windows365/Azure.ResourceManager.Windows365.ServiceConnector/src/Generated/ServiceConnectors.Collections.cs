@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
                     {
                         yield break;
                     }
-                    ServiceConnectorListResult result = ServiceConnectorListResult.FromResponse(response);
+                    Windows365ServiceConnectorListResult result = Windows365ServiceConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<Windows365ServiceConnectorData>.FromValues((IReadOnlyList<Windows365ServiceConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
                     {
                         yield break;
                     }
-                    ServiceConnectorListResult result = ServiceConnectorListResult.FromResponse(response);
+                    Windows365ServiceConnectorListResult result = Windows365ServiceConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<Windows365ServiceConnectorData>.FromValues((IReadOnlyList<Windows365ServiceConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
                     {
                         yield break;
                     }
-                    ServiceConnectorListResult result = ServiceConnectorListResult.FromResponse(response);
+                    Windows365ServiceConnectorListResult result = Windows365ServiceConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<Windows365ServiceConnectorData>.FromValues((IReadOnlyList<Windows365ServiceConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
                     {
                         yield break;
                     }
-                    ServiceConnectorListResult result = ServiceConnectorListResult.FromResponse(response);
+                    Windows365ServiceConnectorListResult result = Windows365ServiceConnectorListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<Windows365ServiceConnectorData>.FromValues((IReadOnlyList<Windows365ServiceConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

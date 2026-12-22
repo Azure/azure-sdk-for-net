@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    UpdateRunListResult result = UpdateRunListResult.FromResponse(response);
+                    ContainerServiceFleetUpdateRunListResult result = ContainerServiceFleetUpdateRunListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetUpdateRunData>.FromValues((IReadOnlyList<ContainerServiceFleetUpdateRunData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
                     {
                         yield break;
                     }
-                    UpdateRunListResult result = UpdateRunListResult.FromResponse(response);
+                    ContainerServiceFleetUpdateRunListResult result = ContainerServiceFleetUpdateRunListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ContainerServiceFleetUpdateRunData>.FromValues((IReadOnlyList<ContainerServiceFleetUpdateRunData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

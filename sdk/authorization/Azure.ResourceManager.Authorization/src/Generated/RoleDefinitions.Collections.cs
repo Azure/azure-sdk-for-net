@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    RoleDefinitionListResult result = RoleDefinitionListResult.FromResponse(response);
+                    AuthorizationRoleDefinitionListResult result = AuthorizationRoleDefinitionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AuthorizationRoleDefinitionData>.FromValues((IReadOnlyList<AuthorizationRoleDefinitionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Authorization
                     {
                         yield break;
                     }
-                    RoleDefinitionListResult result = RoleDefinitionListResult.FromResponse(response);
+                    AuthorizationRoleDefinitionListResult result = AuthorizationRoleDefinitionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AuthorizationRoleDefinitionData>.FromValues((IReadOnlyList<AuthorizationRoleDefinitionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

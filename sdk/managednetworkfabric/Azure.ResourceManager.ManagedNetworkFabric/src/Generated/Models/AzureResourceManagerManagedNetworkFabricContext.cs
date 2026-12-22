@@ -146,7 +146,6 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
     [ModelReaderWriterBuildable(typeof(IPCommunityRule))]
     [ModelReaderWriterBuildable(typeof(IPExtendedCommunityAddOperationProperties))]
     [ModelReaderWriterBuildable(typeof(IPExtendedCommunityIdList))]
-    [ModelReaderWriterBuildable(typeof(IPExtendedCommunityListResult))]
     [ModelReaderWriterBuildable(typeof(IPExtendedCommunityPatchProperties))]
     [ModelReaderWriterBuildable(typeof(IPExtendedCommunityProperties))]
     [ModelReaderWriterBuildable(typeof(IPExtendedCommunityRule))]

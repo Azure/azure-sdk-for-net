@@ -21,7 +21,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.E2E.ResilienceContract;
 /// Non-recovery termination paths for the non-resilient rows (US4). These rows do NOT hand off to
 /// next-lifetime recovery:
 /// <list type="bullet">
-/// <item><b>Row 2</b> (<c>store=true, background=true, ResilientBackground=false</c>) — on a graceful
+/// <item><b>Row 2</b> (<c>store=true, background=true, IsResilientBackgroundEnabled=false</c>) — on a graceful
 /// shutdown that cancels the in-flight handler (Path B), the in-process shutdown loop marks the
 /// response <c>failed</c> (<c>code=server_error</c>) and leaves no in-progress recovery entry. Path C
 /// (crash → mark-failed) is covered by <c>TestRow2PathCCrashFailedTests</c>.</item>
@@ -200,7 +200,7 @@ public sealed class TestRow2Row3Row4PathTests : CrashRecoveryE2ETestBase
     private TestWebApplicationFactory NewNonResilientHost(TestHandler handler)
         => new(
             handler,
-            configureOptions: options => options.SteerableConversations = true,
+            configureOptions: options => options.IsSteeringEnabled = true,
             configureTestServices: services =>
             {
                 services.AddSingleton<ResponsesProvider>(new FileResponsesProvider(ResponsesDir));

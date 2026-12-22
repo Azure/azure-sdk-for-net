@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ScVmm
                     {
                         yield break;
                     }
-                    InventoryItemListResult result = InventoryItemListResult.FromResponse(response);
+                    ScVmmInventoryItemListResult result = ScVmmInventoryItemListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ScVmmInventoryItemData>.FromValues((IReadOnlyList<ScVmmInventoryItemData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ScVmm
                     {
                         yield break;
                     }
-                    InventoryItemListResult result = InventoryItemListResult.FromResponse(response);
+                    ScVmmInventoryItemListResult result = ScVmmInventoryItemListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ScVmmInventoryItemData>.FromValues((IReadOnlyList<ScVmmInventoryItemData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

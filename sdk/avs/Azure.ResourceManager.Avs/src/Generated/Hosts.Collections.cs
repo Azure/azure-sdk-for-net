@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    HostListResult result = HostListResult.FromResponse(response);
+                    AvsHostListResult result = AvsHostListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsHostData>.FromValues((IReadOnlyList<AvsHostData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Avs
                     {
                         yield break;
                     }
-                    HostListResult result = HostListResult.FromResponse(response);
+                    AvsHostListResult result = AvsHostListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AvsHostData>.FromValues((IReadOnlyList<AvsHostData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

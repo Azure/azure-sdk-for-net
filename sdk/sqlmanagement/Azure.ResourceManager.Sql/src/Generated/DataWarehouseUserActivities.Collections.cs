@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DataWarehouseUserActivitiesListResult result = DataWarehouseUserActivitiesListResult.FromResponse(response);
+                    DataWarehouseUserActivityListResult result = DataWarehouseUserActivityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataWarehouseUserActivityData>.FromValues((IReadOnlyList<DataWarehouseUserActivityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    DataWarehouseUserActivitiesListResult result = DataWarehouseUserActivitiesListResult.FromResponse(response);
+                    DataWarehouseUserActivityListResult result = DataWarehouseUserActivityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DataWarehouseUserActivityData>.FromValues((IReadOnlyList<DataWarehouseUserActivityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

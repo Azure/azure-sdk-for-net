@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    ApiCenterWorkspaceListResult result = ApiCenterWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterWorkspaceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ApiCenter
                     {
                         yield break;
                     }
-                    WorkspaceListResult result = WorkspaceListResult.FromResponse(response);
+                    ApiCenterWorkspaceListResult result = ApiCenterWorkspaceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ApiCenterWorkspaceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

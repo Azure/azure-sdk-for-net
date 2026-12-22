@@ -43,7 +43,7 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <summary> Semantic data type of the field value. </summary>
-        internal ContentFieldType Type { get; set; }
+        public ContentFieldType Type { get; internal set; }
 
         /// <summary> Span(s) associated with the field value in the markdown content. </summary>
         public IList<ContentSpan> Spans { get; }

@@ -85,7 +85,7 @@ public class ResponseContextExtensionsTests
     public void NewImageGenCallItemId_StartsWithIgPrefix()
     {
         var context = CreateContext();
-        var id = context.NewImageGenCallItemId();
+        var id = context.NewImageGenerationCallItemId();
         XAssert.StartsWith("ig_", id);
     }
 
@@ -127,7 +127,7 @@ public class ResponseContextExtensionsTests
             context.NewFileSearchCallItemId(),
             context.NewWebSearchCallItemId(),
             context.NewCodeInterpreterCallItemId(),
-            context.NewImageGenCallItemId(),
+            context.NewImageGenerationCallItemId(),
             context.NewMcpCallItemId(),
             context.NewMcpListToolsItemId(),
             context.NewCustomToolCallItemId(),
@@ -151,7 +151,7 @@ public class ResponseContextExtensionsTests
             context.NewFileSearchCallItemId(),
             context.NewWebSearchCallItemId(),
             context.NewCodeInterpreterCallItemId(),
-            context.NewImageGenCallItemId(),
+            context.NewImageGenerationCallItemId(),
             context.NewMcpCallItemId(),
             context.NewMcpListToolsItemId(),
             context.NewCustomToolCallItemId(),

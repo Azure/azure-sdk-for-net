@@ -3,71 +3,40 @@
 
 #nullable disable
 
-#pragma warning disable CS1591
-
 using System;
 using System.ClientModel.Primitives;
-using System.Collections.Generic;
 using System.Text.Json;
-using Azure;
-using Azure.Core;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    public partial class NetAppSecretPasswordKeyVaultPatchProperties : IJsonModel<NetAppSecretPasswordKeyVaultPatchProperties>, IPersistableModel<NetAppSecretPasswordKeyVaultPatchProperties>
+    // Preserve the 1.21.0 GA null-accepting constructor signature that the TypeSpec generator now guards with Argument.AssertNotNull,
+    // and guard KeyVaultUri serialization so null values do not throw NullReferenceException.
+    [CodeGenSuppress("NetAppSecretPasswordKeyVaultPatchProperties", typeof(Uri), typeof(string))]
+    [CodeGenSerialization(nameof(KeyVaultUri), SerializationValueHook = nameof(SerializeKeyVaultUriValue))]
+    public partial class NetAppSecretPasswordKeyVaultPatchProperties
     {
-        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
+        // Preserve 1.21.0 GA null-accepting initialization behavior.
+        /// <summary> Initializes a new instance of <see cref="NetAppSecretPasswordKeyVaultPatchProperties"/>. </summary>
+        /// <param name="keyVaultUri"> The Uri of KeyVault. </param>
+        /// <param name="secretName"> The name of KeyVault password secret. </param>
         public NetAppSecretPasswordKeyVaultPatchProperties(Uri keyVaultUri, string secretName)
         {
             KeyVaultUri = keyVaultUri;
             SecretName = secretName;
         }
 
-        internal NetAppSecretPasswordKeyVaultPatchProperties(Uri keyVaultUri, string secretName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        // Write JSON null when KeyVaultUri is null instead of dereferencing KeyVaultUri.AbsoluteUri.
+        private void SerializeKeyVaultUriValue(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            KeyVaultUri = keyVaultUri;
-            SecretName = secretName;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
-        }
-
-        public Uri KeyVaultUri { get; set; }
-
-        public string SecretName { get; set; }
-
-        protected virtual NetAppSecretPasswordKeyVaultPatchProperties PersistableModelCreateCore(System.BinaryData data, ModelReaderWriterOptions options)
-        {
-            var reader = new Utf8JsonReader(data.ToArray());
-            return JsonModelCreateCore(ref reader, options);
-        }
-
-        protected virtual System.BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
-        {
-            return System.BinaryData.FromString("{}");
-        }
-
-        NetAppSecretPasswordKeyVaultPatchProperties IPersistableModel<NetAppSecretPasswordKeyVaultPatchProperties>.Create(System.BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
-
-        string IPersistableModel<NetAppSecretPasswordKeyVaultPatchProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        System.BinaryData IPersistableModel<NetAppSecretPasswordKeyVaultPatchProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
-
-        void IJsonModel<NetAppSecretPasswordKeyVaultPatchProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-        {
-            writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
-            writer.WriteEndObject();
-        }
-
-        NetAppSecretPasswordKeyVaultPatchProperties IJsonModel<NetAppSecretPasswordKeyVaultPatchProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
-
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-        {
-        }
-
-        protected virtual NetAppSecretPasswordKeyVaultPatchProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-        {
-            return new NetAppSecretPasswordKeyVaultPatchProperties(new Uri("http://localhost"), string.Empty);
+            if (KeyVaultUri is null)
+            {
+                writer.WriteNullValue();
+            }
+            else
+            {
+                writer.WriteStringValue(KeyVaultUri.AbsoluteUri);
+            }
         }
     }
 }
