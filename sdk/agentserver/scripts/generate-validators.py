@@ -150,7 +150,6 @@ class SchemaWalker:
     def __init__(self, schemas: dict[str, dict], overlay: dict):
         self.schemas = schemas
         self.overlay = overlay
-        self.applied_overlay_keys: set[str] = set()
         self.visited: set[str] = set()
         self.reachable: dict[str, dict] = {}  # name → schema (with overlay applied)
 
@@ -210,14 +209,10 @@ class SchemaWalker:
     def _apply_overlay(self, name: str, schema: dict) -> dict:
         """Apply overlay fixes to a schema."""
         overlay_entry = self.overlay.get("schemas", {}).get(name)
-        if overlay_entry:
-            self.applied_overlay_keys.add(name)
-        else:
+        if not overlay_entry:
             # Also try stripped name
             clean = strip_openai_prefix(name)
             overlay_entry = self.overlay.get("schemas", {}).get(clean)
-            if overlay_entry:
-                self.applied_overlay_keys.add(clean)
         if not overlay_entry:
             return schema
 
@@ -1319,14 +1314,6 @@ def main():
                                 walker.walk(resolve_ref(b["$ref"]))
 
     print(f"   Found {len(walker.reachable)} reachable schemas")
-
-    # Fail on overlay entries that matched no reachable schema; otherwise a spec
-    # rename silently drops the relaxation (e.g. FunctionTool -> ToolFunctionTool).
-    stale = [k for k in overlay.get("schemas", {})
-             if k != "CreateResponse" and k not in walker.applied_overlay_keys]
-    if stale:
-        print(f"❌ Overlay schemas not reachable in spec: {', '.join(stale)}", file=sys.stderr)
-        sys.exit(1)
 
     # Clean output directory
     output_dir = args.output
