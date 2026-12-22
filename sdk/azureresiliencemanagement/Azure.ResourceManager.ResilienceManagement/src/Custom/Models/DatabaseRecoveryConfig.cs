@@ -7,8 +7,10 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
-    // Workaround for https://github.com/Azure/azure-sdk-for-net/issues/65628:
+    // Workaround for https://github.com/Azure/typespec-azure/issues/6491
+    // and https://github.com/microsoft/typespec/issues/12905.
     // DatabaseRecoveryConfig is a shared abstract base without its own discriminator value; keep its constructor protected and dispatch concrete database subtypes.
+    // Remove after a generator upgrade provides the abstract base, restricted constructor, subtype dispatch, and unknown-model proxy.
     [PersistableModelProxy(typeof(UnknownDatabaseRecoveryConfig))]
     [CodeGenSuppress("DatabaseRecoveryConfig", typeof(WorkloadType))]
     [CodeGenSuppress("DeserializeDatabaseRecoveryConfig", typeof(JsonElement), typeof(ModelReaderWriterOptions))]

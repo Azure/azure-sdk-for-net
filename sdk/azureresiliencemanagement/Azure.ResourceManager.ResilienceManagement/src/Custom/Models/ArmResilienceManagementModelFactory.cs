@@ -8,10 +8,12 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
-    // Workaround for https://github.com/Azure/azure-sdk-for-net/issues/65628 (multi-level discriminated models):
+    // Workaround for https://github.com/Azure/typespec-azure/issues/6491
+    // and https://github.com/microsoft/typespec/issues/12905:
     // suppress the generated factory overloads that expose a redundant string workloadType parameter and
     // provide clean overloads that bind each subtype's fixed WorkloadType discriminator, matching VmRecoveryConfig
     // and FileShareRecoveryConfig.
+    // Remove the database suppressions and factories after a generator upgrade binds each leaf's fixed discriminator.
     [CodeGenSuppress(nameof(SqlDatabaseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string), typeof(bool?))]
     [CodeGenSuppress(nameof(SapHanaInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
     [CodeGenSuppress(nameof(SapAseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]

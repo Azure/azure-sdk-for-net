@@ -9,8 +9,10 @@ using Azure.Core;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
-    // Workaround for https://github.com/Azure/azure-sdk-for-net/issues/65628:
+    // Workaround for https://github.com/Azure/typespec-azure/issues/6491
+    // and https://github.com/microsoft/typespec/issues/12905.
     // Proxy type backing abstract DatabaseRecoveryConfig for ModelReaderWriter and unknown database discriminators.
+    // Remove with the abstract-base workaround after a generator upgrade supplies the database unknown-model proxy.
     internal partial class UnknownDatabaseRecoveryConfig : DatabaseRecoveryConfig, IJsonModel<DatabaseRecoveryConfig>
     {
         internal UnknownDatabaseRecoveryConfig()

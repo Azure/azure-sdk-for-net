@@ -7,8 +7,10 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
-    // Workaround for https://github.com/Azure/azure-sdk-for-net/issues/65628:
+    // Workaround for https://github.com/Azure/typespec-azure/issues/6491
+    // and https://github.com/microsoft/typespec/issues/12905.
     // TCGC does not collect multi-level discriminated subtypes under DatabaseRecoveryConfig, so dispatch all four database discriminators here.
+    // Remove after a generator upgrade includes the database subtypes in the generated root dispatcher.
     [CodeGenSuppress("DeserializeWorkloadConfig", typeof(JsonElement), typeof(ModelReaderWriterOptions))]
     public abstract partial class WorkloadConfig
     {
