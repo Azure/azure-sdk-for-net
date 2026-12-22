@@ -10,7 +10,7 @@ dotnet add package Azure.AI.AgentServer.Responses
 
 ## Implement the handler
 
-Use `OutputItemReasoningItem()` and `OutputItemMessage()` to emit complete output items with one call each. The convenience generators handle all the inner content events automatically:
+Use `EmitOutputItemReasoningItem()` and `EmitOutputItemMessage()` to emit complete output items with one call each. The convenience generators handle all the inner content events automatically:
 
 ```C# Snippet:Responses_Sample6_MathSolverHandlerConvenience
 public class MathSolverHandler : ResponseHandler
@@ -31,13 +31,13 @@ public class MathSolverHandler : ResponseHandler
         var thought = $"The user asked: \"{question}\". " +
                       "I need to identify the mathematical operation, " +
                       "compute the result, and explain the steps.";
-        foreach (var evt in stream.OutputItemReasoningItem(thought))
+        foreach (var evt in stream.EmitOutputItemReasoningItem(thought))
             yield return evt;
 
         // Output item 1: Message — the final answer.
         var answer = "The answer is 42. Here's how: " +
                      "6 × 7 = 42. The multiplication of 6 and 7 gives 42.";
-        foreach (var evt in stream.OutputItemMessage(answer))
+        foreach (var evt in stream.EmitOutputItemMessage(answer))
             yield return evt;
 
         yield return stream.EmitCompleted();

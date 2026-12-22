@@ -95,7 +95,7 @@ public class MultiOutputTests
         events.Add(msg.EmitDone());            // 6
 
         // Function call (outputIndex=1)
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_abc");
+        var fc = stream.AddOutputItemFunctionCall("call_abc", "get_weather");
         events.Add(fc.EmitAdded());                                    // 7
         events.Add(fc.EmitArgumentsDone("{\"location\":\"Seattle\"}")); // 8
         events.Add(fc.EmitDone());                                     // 9
