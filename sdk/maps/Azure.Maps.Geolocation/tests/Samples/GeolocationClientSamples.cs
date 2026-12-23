@@ -20,7 +20,7 @@ namespace Azure.Maps.Geolocation.Tests
         public void GeolocationClientViaAAD()
         {
             #region Snippet:InstantiateGeolocationClientViaAAD
-            // Create a MapsGeolocationClient that will authenticate through Active Directory
+            // Authenticate with Microsoft Entra ID and the Azure Maps account's client ID.
 #if SNIPPET
             TokenCredential credential = new DefaultAzureCredential();
             string clientId = "<Your Map ClientId>";
@@ -70,7 +70,7 @@ namespace Azure.Maps.Geolocation.Tests
             MapsAccountSasContent sasContent = new MapsAccountSasContent(MapsSigningKey.PrimaryKey, principalId, maxRatePerSecond, start, expiry);
             Response<MapsAccountSasToken> sas = mapsAccount.GetSas(sasContent);
 
-            // Create a SearchClient that will authenticate via SAS token
+            // Authenticate the geolocation client with the SAS token.
             AzureSasCredential sasCredential = new AzureSasCredential(sas.Value.AccountSasToken);
             MapsGeolocationClient client = new MapsGeolocationClient(sasCredential);
             #endregion
@@ -84,12 +84,10 @@ namespace Azure.Maps.Geolocation.Tests
             MapsGeolocationClient client = new MapsGeolocationClient(credential, clientId);
 
             #region Snippet:GetCountryCode
-            //Get location by given IP address
             IPAddress ipAddress = IPAddress.Parse("2001:4898:80e8:b::189");
             Response<CountryRegionResult> result = client.GetCountryCode(ipAddress);
 
-            //Get location result country code
-            Console.WriteLine($"Country code results by given IP Address: {result.Value.IsoCode}");
+            Console.WriteLine(result.Value.IsoCode ?? "No country or region was found.");
             #endregion
 
             Assert.IsTrue(result.Value.IsoCode == "US");
