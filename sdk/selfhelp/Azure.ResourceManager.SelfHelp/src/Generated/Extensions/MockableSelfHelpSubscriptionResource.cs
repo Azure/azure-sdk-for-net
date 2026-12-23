@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SolutionNlpMetadataAsyncCollectionResultOfT(DiscoverySolutionNLPRestClient, Guid.Parse(Id.SubscriptionId), DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpSubscriptionResource.DiscoverSolutionsNlp");
+            return new DiscoverySolutionNLP.DiscoverSolutionsNlpAsyncCollectionResultOfT(DiscoverySolutionNLPRestClient, Guid.Parse(Id.SubscriptionId), DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpSubscriptionResource.DiscoverSolutionsNlp");
         }
 
         /// <summary>
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SolutionNlpMetadataCollectionResultOfT(DiscoverySolutionNLPRestClient, Guid.Parse(Id.SubscriptionId), DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpSubscriptionResource.DiscoverSolutionsNlp");
+            return new DiscoverySolutionNLP.DiscoverSolutionsNlpCollectionResultOfT(DiscoverySolutionNLPRestClient, Guid.Parse(Id.SubscriptionId), DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpSubscriptionResource.DiscoverSolutionsNlp");
         }
     }
 }

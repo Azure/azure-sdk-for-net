@@ -997,10 +997,30 @@ namespace Azure.AI.Extensions.OpenAI
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Extensions.OpenAI.MemoryCommandToolCallOutput>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct MemoryItemKind : System.IEquatable<Azure.AI.Extensions.OpenAI.MemoryItemKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public MemoryItemKind(string value) { throw null; }
+        public static Azure.AI.Extensions.OpenAI.MemoryItemKind ChatSummary { get { throw null; } }
+        public static Azure.AI.Extensions.OpenAI.MemoryItemKind Procedural { get { throw null; } }
+        public static Azure.AI.Extensions.OpenAI.MemoryItemKind UserProfile { get { throw null; } }
+        public bool Equals(Azure.AI.Extensions.OpenAI.MemoryItemKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.AI.Extensions.OpenAI.MemoryItemKind left, Azure.AI.Extensions.OpenAI.MemoryItemKind right) { throw null; }
+        public static implicit operator Azure.AI.Extensions.OpenAI.MemoryItemKind (string value) { throw null; }
+        public static implicit operator Azure.AI.Extensions.OpenAI.MemoryItemKind? (string value) { throw null; }
+        public static bool operator !=(Azure.AI.Extensions.OpenAI.MemoryItemKind left, Azure.AI.Extensions.OpenAI.MemoryItemKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public abstract partial class MemoryOutputItem : System.ClientModel.Primitives.IJsonModel<Azure.AI.Extensions.OpenAI.MemoryOutputItem>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Extensions.OpenAI.MemoryOutputItem>
     {
         internal MemoryOutputItem() { }
         public string Content { get { throw null; } set { } }
+        public Azure.AI.Extensions.OpenAI.MemoryItemKind Kind { get { throw null; } }
         public string MemoryId { get { throw null; } set { } }
         public string Scope { get { throw null; } set { } }
         public System.DateTimeOffset UpdatedAt { get { throw null; } set { } }

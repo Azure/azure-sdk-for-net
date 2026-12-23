@@ -72,7 +72,7 @@ namespace Azure.Generator.Management.Utilities
                 ParameterProvider outputParameter = convenienceParam;
                 if (GetResourceDataTypeOverride(enclosingTypeProvider, convenienceParam.Type) is { } resourceDataTypeOverride)
                 {
-                    outputParameter = RenameWithNewInstance(outputParameter, outputParameter.Name, type: resourceDataTypeOverride);
+                    outputParameter = RenameWithNewInstance(outputParameter, outputParameter.Name, type: resourceDataTypeOverride, preserveName: outputParameter.InputParameter?.IsExactName == true);
                 }
 
                 // Normalize body parameter names based on the type name (e.g., "patch", "details", "data", "content", or camelCase type name)
@@ -85,7 +85,7 @@ namespace Azure.Generator.Management.Utilities
                         var normalizedName = BodyParameterNameNormalizer.GetNormalizedBodyParameterName(outputParameter);
                         if (normalizedName != null)
                         {
-                            outputParameter = RenameWithNewInstance(outputParameter, normalizedName);
+                            outputParameter = RenameWithNewInstance(outputParameter, normalizedName, preserveName: true);
                         }
                     }
                 }
@@ -136,7 +136,7 @@ namespace Azure.Generator.Management.Utilities
                         parameter.InputParameter?.IsExactName != true &&
                         SynthesizedParameterNameHelper.GetExistingParameterName(enclosingTypeProvider, methodName, parameterTypes, index) is { } existingName)
                     {
-                        parameters[index] = RenameWithNewInstance(parameter, existingName);
+                        parameters[index] = RenameWithNewInstance(parameter, existingName, preserveName: true);
                     }
                 }
             }
@@ -144,8 +144,9 @@ namespace Azure.Generator.Management.Utilities
             return parameters;
         }
 
-        private static ParameterProvider RenameWithNewInstance(ParameterProvider outputParameter, string normalizedName, FormattableString? description = null, CSharpType? type = null, ParameterValidationType? validation = null, bool preserveWireInfo = true)
-            => SynthesizedParameterNameHelper.PreserveName(new(
+        private static ParameterProvider RenameWithNewInstance(ParameterProvider outputParameter, string normalizedName, FormattableString? description = null, CSharpType? type = null, ParameterValidationType? validation = null, bool preserveWireInfo = true, bool preserveName = false)
+        {
+            ParameterProvider parameter = new(
                     name: normalizedName,
                     description: description ?? outputParameter.Description,
                     type: type ?? outputParameter.Type,
@@ -168,7 +169,9 @@ namespace Azure.Generator.Management.Utilities
                     // See issue #58484.
                     wireInfo: preserveWireInfo ? outputParameter.WireInfo : new WireInformation(SerializationFormat.Default, string.Empty),
                     validation: validation ?? outputParameter.Validation,
-                    inputParameter: outputParameter.InputParameter));
+                    inputParameter: outputParameter.InputParameter);
+            return preserveName ? SynthesizedParameterNameHelper.PreserveName(parameter) : parameter;
+        }
 
         private static CSharpType? GetResourceDataTypeOverride(TypeProvider? enclosingTypeProvider, CSharpType type)
         {

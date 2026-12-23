@@ -10,6 +10,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -326,7 +327,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    protectedSettingsFromKeyVault = KeyVaultSecretReference.DeserializeKeyVaultSecretReference(prop.Value, options);
+                    protectedSettingsFromKeyVault = ModelReaderWriter.Read<KeyVaultSecretReference>(prop.Value.GetUtf8Bytes(), options, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("provisionAfterExtensions"u8))

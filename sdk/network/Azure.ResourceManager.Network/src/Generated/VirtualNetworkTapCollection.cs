@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualNetworkTapData, VirtualNetworkTapResource>(new VirtualNetworkTapDataAsyncCollectionResultOfT(_virtualNetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VirtualNetworkTapCollection.GetAll"), data => new VirtualNetworkTapResource(Client, data));
+            return new AsyncPageableWrapper<VirtualNetworkTapData, VirtualNetworkTapResource>(new VirtualNetworkTaps.GetByResourceGroupAsyncCollectionResultOfT(_virtualNetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VirtualNetworkTapCollection.GetAll"), data => new VirtualNetworkTapResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualNetworkTapData, VirtualNetworkTapResource>(new VirtualNetworkTapDataCollectionResultOfT(_virtualNetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VirtualNetworkTapCollection.GetAll"), data => new VirtualNetworkTapResource(Client, data));
+            return new PageableWrapper<VirtualNetworkTapData, VirtualNetworkTapResource>(new VirtualNetworkTaps.GetByResourceGroupCollectionResultOfT(_virtualNetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VirtualNetworkTapCollection.GetAll"), data => new VirtualNetworkTapResource(Client, data));
         }
 
         /// <summary>

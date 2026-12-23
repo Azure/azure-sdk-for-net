@@ -36,7 +36,8 @@ jobs:
     displayName: Generate ${{ parameters.kind }} API review artifact
     pool:
       name: ${{ parameters.poolName }}
-      demands: ImageOverride -equals ${{ parameters.imageOverride }}
+      image: ${{ parameters.imageOverride }}
+      os: linux
     variables:
       - template: /eng/pipelines/templates/variables/globals.yml
       - name: BinDirectory
@@ -154,9 +155,13 @@ jobs:
           ARTIFACT_OUTPUT_DIRECTORY: $(ArtifactOutputDirectory)
           SOURCE_DIRECTORY: $(Build.SourcesDirectory)
 
-      - publish: $(ArtifactOutputDirectory)
-        artifact: ${{ parameters.kind }}-$(System.JobAttempt)
+      # The artifact must be available before reporting completion.
+      - task: 1ES.PublishPipelineArtifact@1
         displayName: Publish ${{ parameters.kind }} API review artifact
+        inputs:
+          targetPath: $(ArtifactOutputDirectory)
+          artifactName: ${{ parameters.kind }}-$(System.JobAttempt)
+          sbomEnabled: false
 
       - task: AzurePowerShell@5
         displayName: Report ${{ parameters.kind }} completion

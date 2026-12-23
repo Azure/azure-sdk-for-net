@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataReplicationFabricData, DataReplicationFabricResource>(new DataReplicationFabricDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataReplicationFabricData, DataReplicationFabricResource>(new Fabric.GetAllAsyncCollectionResultOfT(
                 _fabricRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataReplicationFabricData, DataReplicationFabricResource>(new DataReplicationFabricDataCollectionResultOfT(
+            return new PageableWrapper<DataReplicationFabricData, DataReplicationFabricResource>(new Fabric.GetAllCollectionResultOfT(
                 _fabricRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutoScaleVCoreData, AutoScaleVCoreResource>(new AutoScaleVCoreDataAsyncCollectionResultOfT(_autoScaleVCoresRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AutoScaleVCoreCollection.GetAll"), data => new AutoScaleVCoreResource(Client, data));
+            return new AsyncPageableWrapper<AutoScaleVCoreData, AutoScaleVCoreResource>(new AutoScaleVCores.GetByResourceGroupAsyncCollectionResultOfT(_autoScaleVCoresRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AutoScaleVCoreCollection.GetAll"), data => new AutoScaleVCoreResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutoScaleVCoreData, AutoScaleVCoreResource>(new AutoScaleVCoreDataCollectionResultOfT(_autoScaleVCoresRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AutoScaleVCoreCollection.GetAll"), data => new AutoScaleVCoreResource(Client, data));
+            return new PageableWrapper<AutoScaleVCoreData, AutoScaleVCoreResource>(new AutoScaleVCores.GetByResourceGroupCollectionResultOfT(_autoScaleVCoresRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AutoScaleVCoreCollection.GetAll"), data => new AutoScaleVCoreResource(Client, data));
         }
 
         /// <summary>

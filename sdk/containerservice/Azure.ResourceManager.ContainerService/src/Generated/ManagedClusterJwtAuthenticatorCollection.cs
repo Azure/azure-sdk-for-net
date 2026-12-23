@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedClusterJwtAuthenticatorData, ManagedClusterJwtAuthenticatorResource>(new ManagedClusterJwtAuthenticatorDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedClusterJwtAuthenticatorData, ManagedClusterJwtAuthenticatorResource>(new JWTAuthenticators.GetByManagedClusterAsyncCollectionResultOfT(
                 _jwtAuthenticatorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedClusterJwtAuthenticatorData, ManagedClusterJwtAuthenticatorResource>(new ManagedClusterJwtAuthenticatorDataCollectionResultOfT(
+            return new PageableWrapper<ManagedClusterJwtAuthenticatorData, ManagedClusterJwtAuthenticatorResource>(new JWTAuthenticators.GetByManagedClusterCollectionResultOfT(
                 _jwtAuthenticatorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

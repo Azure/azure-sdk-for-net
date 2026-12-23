@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvailabilitySetData, AvailabilitySetResource>(new AvailabilitySetDataAsyncCollectionResultOfT(_availabilitySetsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AvailabilitySetCollection.GetAll"), data => new AvailabilitySetResource(Client, data));
+            return new AsyncPageableWrapper<AvailabilitySetData, AvailabilitySetResource>(new AvailabilitySets.GetAllAsyncCollectionResultOfT(_availabilitySetsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AvailabilitySetCollection.GetAll"), data => new AvailabilitySetResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvailabilitySetData, AvailabilitySetResource>(new AvailabilitySetDataCollectionResultOfT(_availabilitySetsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AvailabilitySetCollection.GetAll"), data => new AvailabilitySetResource(Client, data));
+            return new PageableWrapper<AvailabilitySetData, AvailabilitySetResource>(new AvailabilitySets.GetAllCollectionResultOfT(_availabilitySetsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AvailabilitySetCollection.GetAll"), data => new AvailabilitySetResource(Client, data));
         }
 
         /// <summary>

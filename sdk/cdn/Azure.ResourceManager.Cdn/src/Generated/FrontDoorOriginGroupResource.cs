@@ -433,7 +433,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new FrontDoorUsageAsync1CollectionResultOfT(
+            return new FrontDoorOriginGroups.GetResourceUsagesAsyncCollectionResultOfT(
                 _frontDoorOriginGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new FrontDoorUsage1CollectionResultOfT(
+            return new FrontDoorOriginGroups.GetResourceUsagesCollectionResultOfT(
                 _frontDoorOriginGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

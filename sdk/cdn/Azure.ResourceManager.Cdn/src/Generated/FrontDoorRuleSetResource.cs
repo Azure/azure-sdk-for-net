@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new FrontDoorUsageAsync2CollectionResultOfT(
+            return new RuleSets.GetResourceUsagesAsyncCollectionResultOfT(
                 _ruleSetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -354,7 +354,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new FrontDoorUsage2CollectionResultOfT(
+            return new RuleSets.GetResourceUsagesCollectionResultOfT(
                 _ruleSetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

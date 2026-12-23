@@ -25,13 +25,13 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <summary> Initializes a new instance of <see cref="NetAppKeyVaultClusterPeerPassphrasePatchProperties"/>. </summary>
         /// <param name="keyVaultUri"> The Azure Key Vault URI where the passphrase for cluster peering handshake is stored. </param>
         /// <param name="secretName"> The name of the secret in Azure Key Vault. Passphrase for cluster peering handshake is stored in this secret. </param>
-        /// <param name="userAssignedIdentityResourceId"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. If not provided, system-assigned identity will be used. </param>
+        /// <param name="userAssignedIdentity"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. If not provided, system-assigned identity will be used. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetAppKeyVaultClusterPeerPassphrasePatchProperties(Uri keyVaultUri, string secretName, ResourceIdentifier userAssignedIdentityResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppKeyVaultClusterPeerPassphrasePatchProperties(Uri keyVaultUri, string secretName, ResourceIdentifier userAssignedIdentity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             KeyVaultUri = keyVaultUri;
             SecretName = secretName;
-            UserAssignedIdentityResourceId = userAssignedIdentityResourceId;
+            UserAssignedIdentity = userAssignedIdentity;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -42,6 +42,6 @@ namespace Azure.ResourceManager.NetApp.Models
         public string SecretName { get; set; }
 
         /// <summary> The ARM resource identifier of the user assigned identity used to authenticate with key vault. If not provided, system-assigned identity will be used. </summary>
-        public ResourceIdentifier UserAssignedIdentityResourceId { get; set; }
+        public ResourceIdentifier UserAssignedIdentity { get; set; }
     }
 }

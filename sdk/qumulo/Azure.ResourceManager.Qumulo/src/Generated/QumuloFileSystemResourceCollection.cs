@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Qumulo
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<QumuloFileSystemResourceData, QumuloFileSystemResource>(new QumuloFileSystemResourceDataAsyncCollectionResultOfT(_fileSystemsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "QumuloFileSystemResourceCollection.GetAll"), data => new QumuloFileSystemResource(Client, data));
+            return new AsyncPageableWrapper<QumuloFileSystemResourceData, QumuloFileSystemResource>(new FileSystems.GetByResourceGroupAsyncCollectionResultOfT(_fileSystemsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "QumuloFileSystemResourceCollection.GetAll"), data => new QumuloFileSystemResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Qumulo
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<QumuloFileSystemResourceData, QumuloFileSystemResource>(new QumuloFileSystemResourceDataCollectionResultOfT(_fileSystemsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "QumuloFileSystemResourceCollection.GetAll"), data => new QumuloFileSystemResource(Client, data));
+            return new PageableWrapper<QumuloFileSystemResourceData, QumuloFileSystemResource>(new FileSystems.GetByResourceGroupCollectionResultOfT(_fileSystemsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "QumuloFileSystemResourceCollection.GetAll"), data => new QumuloFileSystemResource(Client, data));
         }
 
         /// <summary>

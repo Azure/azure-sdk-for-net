@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Relationships.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainsRelationshipAsync0CollectionResultOfT(
+            return new ContainsRelationships.GetByResourceGroupContainsRelationshipsAsyncCollectionResultOfT(
                 ContainsRelationshipsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Relationships.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainsRelationship0CollectionResultOfT(
+            return new ContainsRelationships.GetByResourceGroupContainsRelationshipsCollectionResultOfT(
                 ContainsRelationshipsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

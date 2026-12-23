@@ -47,16 +47,16 @@ public class ResponsesServerSettings : ClientSettings
 
     /// <summary>
     /// Gets or sets whether background responses are resilient to process crashes and graceful
-    /// shutdown. Mirrors <see cref="ResponsesServerOptions.ResilientBackground"/>.
+    /// shutdown. Mirrors <see cref="ResponsesServerOptions.IsResilientBackgroundEnabled"/>.
     /// </summary>
-    public bool ResilientBackground { get; set; }
+    public bool IsResilientBackgroundEnabled { get; set; }
 
     /// <summary>
     /// Gets or sets whether in-flight conversations accept steering (mid-turn additional input).
-    /// Mirrors <see cref="ResponsesServerOptions.SteerableConversations"/>. Either Responses
+    /// Mirrors <see cref="ResponsesServerOptions.IsSteeringEnabled"/>. Either Responses
     /// feature flag automatically enables the Core resilient-task runtime.
     /// </summary>
-    public bool SteerableConversations { get; set; }
+    public bool IsSteeringEnabled { get; set; }
 
     /// <summary>
     /// Gets or sets an optional hook that customizes the <c>queued</c> envelope returned to the
@@ -111,34 +111,34 @@ public class ResponsesServerSettings : ClientSettings
             DefaultFetchHistoryCount = fetchCount;
         }
 
-        string? resilientValue = section["ResilientBackground"];
+        string? resilientValue = section["IsResilientBackgroundEnabled"];
         if (!string.IsNullOrWhiteSpace(resilientValue))
         {
             if (!bool.TryParse(resilientValue, out bool resilient))
             {
                 throw InvalidConfiguration(
                     section,
-                    "ResilientBackground",
+                    "IsResilientBackgroundEnabled",
                     resilientValue,
                     "true or false");
             }
 
-            ResilientBackground = resilient;
+            IsResilientBackgroundEnabled = resilient;
         }
 
-        string? steerableValue = section["SteerableConversations"];
+        string? steerableValue = section["IsSteeringEnabled"];
         if (!string.IsNullOrWhiteSpace(steerableValue))
         {
             if (!bool.TryParse(steerableValue, out bool steerable))
             {
                 throw InvalidConfiguration(
                     section,
-                    "SteerableConversations",
+                    "IsSteeringEnabled",
                     steerableValue,
                     "true or false");
             }
 
-            SteerableConversations = steerable;
+            IsSteeringEnabled = steerable;
         }
     }
 
@@ -159,8 +159,8 @@ public class ResponsesServerSettings : ClientSettings
     {
         options.DefaultModel = DefaultModel;
         options.DefaultFetchHistoryCount = DefaultFetchHistoryCount;
-        options.ResilientBackground = ResilientBackground;
-        options.SteerableConversations = SteerableConversations;
+        options.IsResilientBackgroundEnabled = IsResilientBackgroundEnabled;
+        options.IsSteeringEnabled = IsSteeringEnabled;
         options.ResponseAcceptor = ResponseAcceptor;
     }
 }

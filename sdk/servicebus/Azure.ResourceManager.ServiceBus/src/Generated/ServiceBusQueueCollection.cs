@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceBusQueueData, ServiceBusQueueResource>(new ServiceBusQueueDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ServiceBusQueueData, ServiceBusQueueResource>(new Queues.GetByNamespaceAsyncCollectionResultOfT(
                 _queuesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceBusQueueData, ServiceBusQueueResource>(new ServiceBusQueueDataCollectionResultOfT(
+            return new PageableWrapper<ServiceBusQueueData, ServiceBusQueueResource>(new Queues.GetByNamespaceCollectionResultOfT(
                 _queuesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

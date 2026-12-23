@@ -1,7 +1,7 @@
 import:
   - ../../.vscode/cspell.json
 overrides:
-  - filename: '**/sdk/desktopvirtualization/**/*.cs'
+  - filename: '**/sdk/desktopvirtualization/**/*'
     words:
       - AZPROVISION
       - Trycep
@@ -9,6 +9,7 @@ overrides:
       - logix
       - msix
       - msix
+      - nvme
       - redirector
       - ssoadfs
       - SSDLRS
