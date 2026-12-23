@@ -3,6 +3,8 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.Sql.Models;
@@ -73,6 +75,60 @@ namespace Azure.ResourceManager.Sql.Tests
 
             var empty = ModelReaderWriter.Read<ReaderEndpointData>(BinaryData.FromString("{}"), new ModelReaderWriterOptions("W"));
             Assert.IsNull(empty.Location);
+        }
+
+        [TestCase(true, null)]
+        [TestCase(false, null)]
+        [TestCase(true, 0)]
+        [TestCase(false, 0)]
+        [TestCase(true, 1)]
+        [TestCase(false, 1)]
+        public void ReaderEndpointFactoryPreservesDatabaseCollectionPresence(bool usePrimaryInfo, int? databaseCount)
+        {
+            var databaseId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Sql/servers/srv/databases/db");
+            IEnumerable<ResourceIdentifier> databases = databaseCount.HasValue ? Enumerable.Repeat(databaseId, databaseCount.Value) : null;
+            var data = ArmSqlModelFactory.ReaderEndpointData(
+                provisioningState: usePrimaryInfo ? (ReaderEndpointProvisioningState?)null : ReaderEndpointProvisioningState.Succeeded,
+                primaryInfo: usePrimaryInfo ? new ReaderEndpointPrimaryInfo(databaseId, databaseId.Parent) : null,
+                databases: databases);
+
+            using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(data, new ModelReaderWriterOptions("W")));
+            JsonElement properties = document.RootElement.GetProperty("properties");
+            Assert.AreEqual(databaseCount.HasValue, properties.TryGetProperty("databases", out JsonElement value));
+            if (databaseCount.HasValue)
+            {
+                Assert.AreEqual(databaseCount.Value, value.GetArrayLength());
+                if (databaseCount.Value > 0)
+                {
+                    Assert.AreEqual(databaseId.ToString(), value[0].GetString());
+                }
+            }
+        }
+
+        [Test]
+        public void ReaderEndpointFactoryOmitsDefaultProperties()
+        {
+            var data = ArmSqlModelFactory.ReaderEndpointData();
+
+            using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(data, new ModelReaderWriterOptions("W")));
+            Assert.IsFalse(document.RootElement.TryGetProperty("properties", out _));
+        }
+
+        [Test]
+        public void ReaderEndpointFactoryAllowsAddingOmittedDatabases()
+        {
+            var databaseId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Sql/servers/srv/databases/db");
+            var data = ArmSqlModelFactory.ReaderEndpointData(primaryInfo: new ReaderEndpointPrimaryInfo(databaseId, databaseId.Parent));
+
+            using JsonDocument before = JsonDocument.Parse(ModelReaderWriter.Write(data, new ModelReaderWriterOptions("W")));
+            Assert.IsFalse(before.RootElement.GetProperty("properties").TryGetProperty("databases", out _));
+
+            data.Databases.Add(databaseId);
+
+            using JsonDocument after = JsonDocument.Parse(ModelReaderWriter.Write(data, new ModelReaderWriterOptions("W")));
+            JsonElement databases = after.RootElement.GetProperty("properties").GetProperty("databases");
+            Assert.AreEqual(1, databases.GetArrayLength());
+            Assert.AreEqual(databaseId.ToString(), databases[0].GetString());
         }
 
         [Test]
