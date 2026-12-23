@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Dell.Storage;
 
 namespace Azure.ResourceManager.Dell.Storage.Models
@@ -18,19 +19,8 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="DellFileSystemMarketplaceDetails"/>. </summary>
-        /// <param name="planId"> Plan Id. </param>
-        /// <param name="offerId"> Offer Id. </param>
-        /// <param name="planName"> Plan Name. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="planId"/>, <paramref name="offerId"/> or <paramref name="planName"/> is null. </exception>
-        public DellFileSystemMarketplaceDetails(string planId, string offerId, string planName)
+        public DellFileSystemMarketplaceDetails()
         {
-            Argument.AssertNotNull(planId, nameof(planId));
-            Argument.AssertNotNull(offerId, nameof(offerId));
-            Argument.AssertNotNull(planName, nameof(planName));
-
-            PlanId = planId;
-            OfferId = offerId;
-            PlanName = planName;
         }
 
         /// <summary> Initializes a new instance of <see cref="DellFileSystemMarketplaceDetails"/>. </summary>
@@ -43,8 +33,9 @@ namespace Azure.ResourceManager.Dell.Storage.Models
         /// <param name="marketplaceSubscriptionStatus"> Marketplace subscription status. </param>
         /// <param name="endDate"> End Date of the subscription. </param>
         /// <param name="termUnit"> Term Unit. </param>
+        /// <param name="saasResourceId"> SaaS Resource Id for the marketplace subscription. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DellFileSystemMarketplaceDetails(string marketplaceSubscriptionId, string planId, string offerId, string publisherId, string privateOfferId, string planName, DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus, string endDate, string termUnit, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DellFileSystemMarketplaceDetails(string marketplaceSubscriptionId, string planId, string offerId, string publisherId, string privateOfferId, string planName, DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus, string endDate, string termUnit, ResourceIdentifier saasResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MarketplaceSubscriptionId = marketplaceSubscriptionId;
             PlanId = planId;
@@ -55,7 +46,24 @@ namespace Azure.ResourceManager.Dell.Storage.Models
             MarketplaceSubscriptionStatus = marketplaceSubscriptionStatus;
             EndDate = endDate;
             TermUnit = termUnit;
+            SaasResourceId = saasResourceId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
+        /// <summary> Initializes a new instance of <see cref="DellFileSystemMarketplaceDetails"/>. </summary>
+        /// <param name="planId"> Plan Id. </param>
+        /// <param name="offerId"> Offer Id. </param>
+        /// <param name="planName"> Plan Name. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="planId"/>, <paramref name="offerId"/> or <paramref name="planName"/> is null. </exception>
+        public DellFileSystemMarketplaceDetails(string planId, string offerId, string planName) : this()
+        {
+            Argument.AssertNotNull(planId, nameof(planId));
+            Argument.AssertNotNull(offerId, nameof(offerId));
+            Argument.AssertNotNull(planName, nameof(planName));
+
+            PlanId = planId;
+            OfferId = offerId;
+            PlanName = planName;
         }
 
         /// <summary> Marketplace Subscription Id. </summary>
@@ -84,5 +92,8 @@ namespace Azure.ResourceManager.Dell.Storage.Models
 
         /// <summary> Term Unit. </summary>
         public string TermUnit { get; set; }
+
+        /// <summary> SaaS Resource Id for the marketplace subscription. </summary>
+        public ResourceIdentifier SaasResourceId { get; set; }
     }
 }

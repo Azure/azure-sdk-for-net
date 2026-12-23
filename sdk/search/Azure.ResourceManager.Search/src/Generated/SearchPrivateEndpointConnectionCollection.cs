@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SearchPrivateEndpointConnectionData, SearchPrivateEndpointConnectionResource>(new SearchPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SearchPrivateEndpointConnectionData, SearchPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByServiceAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SearchPrivateEndpointConnectionData, SearchPrivateEndpointConnectionResource>(new SearchPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<SearchPrivateEndpointConnectionData, SearchPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByServiceCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

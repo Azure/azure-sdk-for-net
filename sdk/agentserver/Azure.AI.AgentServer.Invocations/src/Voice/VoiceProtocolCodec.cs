@@ -27,7 +27,7 @@ internal static partial class VoiceProtocolCodec
 {
     internal const int MaxFrameBytes = 1024 * 1024;
     internal const int MaxJsonDepth = 256;
-    private const int MaxAdmissionTimeoutMs = 60000;
+    private const long MaxAdmissionTimeoutMs = 60000;
 
     private static readonly HashSet<string> KnownExcludedInbound = new(StringComparer.Ordinal)
     {
@@ -209,9 +209,9 @@ internal static partial class VoiceProtocolCodec
         }
 
         var timeoutElement = RequiredObject(root, "response_timeouts");
-        var noInputTimeoutMs = root.TryGetProperty("no_input_timeout_ms", out _)
-            ? PositiveInteger(root, "no_input_timeout_ms")
-            : (int?)null;
+        var noInputTimeout = root.TryGetProperty("no_input_timeout_ms", out _)
+            ? TimeSpan.FromMilliseconds(PositiveInteger(root, "no_input_timeout_ms"))
+            : (TimeSpan?)null;
         BinaryData? caller = null;
         if (root.TryGetProperty("caller", out var callerElement))
         {
@@ -230,11 +230,11 @@ internal static partial class VoiceProtocolCodec
             RequiredString(root, "protocol_version", nonEmpty: true),
             reconnect,
             new VoiceResponseTimeouts(
-                PositiveInteger(timeoutElement, "first_output_ms"),
-                PositiveInteger(timeoutElement, "idle_ms"),
-                PositiveInteger(timeoutElement, "max_duration_ms")),
+                TimeSpan.FromMilliseconds(PositiveInteger(timeoutElement, "first_output_ms")),
+                TimeSpan.FromMilliseconds(PositiveInteger(timeoutElement, "idle_ms")),
+                TimeSpan.FromMilliseconds(PositiveInteger(timeoutElement, "max_duration_ms"))),
             greeting,
-            noInputTimeoutMs,
+            noInputTimeout,
             caller);
     }
 
@@ -334,7 +334,7 @@ internal static partial class VoiceProtocolCodec
                 return;
             case VoiceSessionRejectedMessage rejected:
                 writer.WriteString("code", ValidateString(rejected.Code, nameof(rejected.Code), nonEmpty: true));
-                writer.WriteBoolean("retriable", rejected.Retriable);
+                writer.WriteBoolean("retriable", rejected.IsRetriable);
                 WriteOptionalString(writer, "message", rejected.Message);
                 return;
             case VoiceResponseCreatedMessage created:
@@ -343,7 +343,7 @@ internal static partial class VoiceProtocolCodec
                     ValidatePrefixedIdentifier(created.ResponseId, nameof(created.ResponseId), "r_"));
                 if (created.InReplyTo is not null)
                 {
-                    if (created.AdmissionTimeoutMs is not null || created.SupersedeKey is not null)
+                    if (created.AdmissionTimeout is not null || created.SupersedeKey is not null)
                     {
                         throw new ArgumentException(
                             "A reply response.created cannot contain proactive admission controls.",
@@ -353,15 +353,17 @@ internal static partial class VoiceProtocolCodec
                 }
                 else
                 {
-                    if (created.AdmissionTimeoutMs is not null)
+                    if (created.AdmissionTimeout is { } admissionTimeout)
                     {
-                        if (created.AdmissionTimeoutMs is <= 0 or > MaxAdmissionTimeoutMs)
+                        // The wire carries whole milliseconds; sub-millisecond precision is truncated.
+                        var admissionTimeoutMs = (long)admissionTimeout.TotalMilliseconds;
+                        if (admissionTimeoutMs is < 1 or > MaxAdmissionTimeoutMs)
                         {
                             throw new ArgumentOutOfRangeException(
-                                nameof(created.AdmissionTimeoutMs),
-                                $"admission_timeout_ms must be between 1 and {MaxAdmissionTimeoutMs}.");
+                                nameof(created.AdmissionTimeout),
+                                $"AdmissionTimeout must be between 1 and {MaxAdmissionTimeoutMs} milliseconds.");
                         }
-                        writer.WriteNumber("admission_timeout_ms", created.AdmissionTimeoutMs.Value);
+                        writer.WriteNumber("admission_timeout_ms", admissionTimeoutMs);
                     }
                     WriteOptionalString(writer, "supersede_key", created.SupersedeKey, nonEmpty: true);
                 }

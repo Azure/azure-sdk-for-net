@@ -53,7 +53,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Converts a string to a <see cref="TextResponseFormatConfigurationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TextResponseFormatConfigurationType?(string value) => value == null ? null : new TextResponseFormatConfigurationType(value);
+        public static implicit operator TextResponseFormatConfigurationType?(string value) => value == null ? (TextResponseFormatConfigurationType?)null : new TextResponseFormatConfigurationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

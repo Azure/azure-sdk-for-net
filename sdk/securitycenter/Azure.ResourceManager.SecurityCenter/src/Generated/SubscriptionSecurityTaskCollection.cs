@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityTaskData, SubscriptionSecurityTaskResource>(new SecurityTaskDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<SecurityTaskData, SubscriptionSecurityTaskResource>(new Tasks.GetByHomeRegionAsyncCollectionResultOfT(
                 _tasksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Name,
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityTaskData, SubscriptionSecurityTaskResource>(new SecurityTaskData0CollectionResultOfT(
+            return new PageableWrapper<SecurityTaskData, SubscriptionSecurityTaskResource>(new Tasks.GetByHomeRegionCollectionResultOfT(
                 _tasksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Name,

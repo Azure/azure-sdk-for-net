@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OutboundFirewallRuleData, OutboundFirewallRuleResource>(new OutboundFirewallRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OutboundFirewallRuleData, OutboundFirewallRuleResource>(new OutboundFirewallRules.GetByServerAsyncCollectionResultOfT(
                 _outboundFirewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OutboundFirewallRuleData, OutboundFirewallRuleResource>(new OutboundFirewallRuleDataCollectionResultOfT(
+            return new PageableWrapper<OutboundFirewallRuleData, OutboundFirewallRuleResource>(new OutboundFirewallRules.GetByServerCollectionResultOfT(
                 _outboundFirewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

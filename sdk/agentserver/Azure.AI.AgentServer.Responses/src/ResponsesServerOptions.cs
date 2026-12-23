@@ -67,7 +67,7 @@ public class ResponsesServerOptions
     /// durability.
     /// </para>
     /// </summary>
-    public bool ResilientBackground { get; set; }
+    public bool IsResilientBackgroundEnabled { get; set; }
 
     /// <summary>
     /// Gets or sets whether in-flight conversations accept steering (mid-turn additional
@@ -79,10 +79,10 @@ public class ResponsesServerOptions
     /// turns are rejected with <c>409 conversation_locked</c>. When <see langword="false"/>
     /// (the default), steering is disabled.
     /// Enabling steering automatically opts the host into the Core resilient-task runtime.
-    /// <see cref="ResilientBackground"/> independently controls whether an interrupted
+    /// <see cref="IsResilientBackgroundEnabled"/> independently controls whether an interrupted
     /// background handler is re-invoked after recovery.
     /// </summary>
-    public bool SteerableConversations { get; set; }
+    public bool IsSteeringEnabled { get; set; }
 
     /// <summary>
     /// Gets or sets an optional hook that customizes the <c>queued</c> envelope returned to the

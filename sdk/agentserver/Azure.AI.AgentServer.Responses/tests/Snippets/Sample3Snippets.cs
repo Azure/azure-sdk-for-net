@@ -68,7 +68,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
                 // Emit a complete text message in one call.
                 var input = await context.GetInputTextAsync(cancellationToken: cancellationToken);
-                foreach (var evt in stream.OutputItemMessage($"Hello! You said: \"{input}\""))
+                foreach (var evt in stream.EmitOutputItemMessage($"Hello! You said: \"{input}\""))
                     yield return evt;
 
                 yield return stream.EmitCompleted();
@@ -93,7 +93,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
                 // Stream tokens as they arrive — each chunk becomes a delta event.
                 var inputText = await context.GetInputTextAsync(cancellationToken: cancellationToken);
-                await foreach (var evt in stream.OutputItemMessage(
+                await foreach (var evt in stream.EmitOutputItemMessage(
                     GenerateTokensAsync(inputText, cancellationToken),
                     cancellationToken))
                 {

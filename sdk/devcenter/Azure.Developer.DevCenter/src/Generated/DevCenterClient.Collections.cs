@@ -52,7 +52,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedProject result = (PagedProject)response;
+                    PagedDevCenterProject result = (PagedDevCenterProject)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -126,7 +126,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedProject result = (PagedProject)response;
+                    PagedDevCenterProject result = (PagedDevCenterProject)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -201,7 +201,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedProject result = (PagedProject)response;
+                    PagedDevCenterProject result = (PagedDevCenterProject)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterProject>.FromValues((IReadOnlyList<DevCenterProject>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -270,7 +270,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedProject result = (PagedProject)response;
+                    PagedDevCenterProject result = (PagedDevCenterProject)response;
                     nextPage = result.NextLink;
                     yield return Page<DevCenterProject>.FromValues((IReadOnlyList<DevCenterProject>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

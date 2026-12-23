@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageAccountData, StorageAccountResource>(new StorageAccountDataAsync0CollectionResultOfT(StorageAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetStorageAccounts"), data => new StorageAccountResource(Client, data));
+            return new AsyncPageableWrapper<StorageAccountData, StorageAccountResource>(new StorageAccounts.GetAllAsyncCollectionResultOfT(StorageAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetStorageAccounts"), data => new StorageAccountResource(Client, data));
         }
 
         /// <summary>
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageAccountData, StorageAccountResource>(new StorageAccountData0CollectionResultOfT(StorageAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetStorageAccounts"), data => new StorageAccountResource(Client, data));
+            return new PageableWrapper<StorageAccountData, StorageAccountResource>(new StorageAccounts.GetAllCollectionResultOfT(StorageAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetStorageAccounts"), data => new StorageAccountResource(Client, data));
         }
 
         /// <summary>
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContextCacheData, ContextCacheResource>(new ContextCacheDataAsync0CollectionResultOfT(ContextCachesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetContextCaches"), data => new ContextCacheResource(Client, data));
+            return new AsyncPageableWrapper<ContextCacheData, ContextCacheResource>(new ContextCaches.GetBySubscriptionAsyncCollectionResultOfT(ContextCachesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetContextCaches"), data => new ContextCacheResource(Client, data));
         }
 
         /// <summary>
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContextCacheData, ContextCacheResource>(new ContextCacheData0CollectionResultOfT(ContextCachesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetContextCaches"), data => new ContextCacheResource(Client, data));
+            return new PageableWrapper<ContextCacheData, ContextCacheResource>(new ContextCaches.GetBySubscriptionCollectionResultOfT(ContextCachesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetContextCaches"), data => new ContextCacheResource(Client, data));
         }
 
         /// <summary>
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageSkuInformationAsyncCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetSkus");
+            return new Skus.GetSkusAsyncCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetSkus");
         }
 
         /// <summary>
@@ -500,7 +500,7 @@ namespace Azure.ResourceManager.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageSkuInformationCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetSkus");
+            return new Skus.GetSkusCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableStorageSubscriptionResource.GetSkus");
         }
 
         /// <summary>
@@ -529,7 +529,7 @@ namespace Azure.ResourceManager.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageUsageAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableStorageSubscriptionResource.GetUsagesByLocation");
+            return new Usages.GetUsagesByLocationAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableStorageSubscriptionResource.GetUsagesByLocation");
         }
 
         /// <summary>
@@ -558,7 +558,7 @@ namespace Azure.ResourceManager.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageUsageCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableStorageSubscriptionResource.GetUsagesByLocation");
+            return new Usages.GetUsagesByLocationCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableStorageSubscriptionResource.GetUsagesByLocation");
         }
     }
 }

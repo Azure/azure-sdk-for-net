@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceTrustedAccessRoleBindingData, ContainerServiceTrustedAccessRoleBindingResource>(new ContainerServiceTrustedAccessRoleBindingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerServiceTrustedAccessRoleBindingData, ContainerServiceTrustedAccessRoleBindingResource>(new TrustedAccessRoleBindings.GetAllAsyncCollectionResultOfT(
                 _trustedAccessRoleBindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceTrustedAccessRoleBindingData, ContainerServiceTrustedAccessRoleBindingResource>(new ContainerServiceTrustedAccessRoleBindingDataCollectionResultOfT(
+            return new PageableWrapper<ContainerServiceTrustedAccessRoleBindingData, ContainerServiceTrustedAccessRoleBindingResource>(new TrustedAccessRoleBindings.GetAllCollectionResultOfT(
                 _trustedAccessRoleBindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

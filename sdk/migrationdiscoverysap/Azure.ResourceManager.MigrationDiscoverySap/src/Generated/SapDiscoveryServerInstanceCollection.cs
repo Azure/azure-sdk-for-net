@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SapDiscoveryServerInstanceData, SapDiscoveryServerInstanceResource>(new SapDiscoveryServerInstanceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SapDiscoveryServerInstanceData, SapDiscoveryServerInstanceResource>(new ServerInstances.GetBySapInstanceAsyncCollectionResultOfT(
                 _serverInstancesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SapDiscoveryServerInstanceData, SapDiscoveryServerInstanceResource>(new SapDiscoveryServerInstanceDataCollectionResultOfT(
+            return new PageableWrapper<SapDiscoveryServerInstanceData, SapDiscoveryServerInstanceResource>(new ServerInstances.GetBySapInstanceCollectionResultOfT(
                 _serverInstancesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

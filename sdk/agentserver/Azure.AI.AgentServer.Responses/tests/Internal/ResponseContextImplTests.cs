@@ -418,7 +418,7 @@ public class ResponseContextImplTests
         public void SetHistoryItemIds(string previousResponseId, string[] ids)
             => _historyItemIds[previousResponseId] = ids;
 
-        public override Task CreateResponseAsync(CreateResponsePersistRequest request, PlatformContext isolation, CancellationToken ct = default)
+        public override Task CreateResponseAsync(ResponseCreationContent request, PlatformContext isolation, CancellationToken ct = default)
             => Task.CompletedTask;
 
         public override Task<ResponseObject> GetResponseAsync(string responseId, PlatformContext isolation, CancellationToken ct = default)

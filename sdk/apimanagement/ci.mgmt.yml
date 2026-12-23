@@ -8,6 +8,7 @@ trigger:
     - release/*
   paths:
     include:
+    - sdk/apimanagement/Azure.ResourceManager.AIGateway
     - sdk/apimanagement/Azure.ResourceManager.ApiManagement
     - sdk/apimanagement/Azure.Provisioning.ApiManagement
 extends:
@@ -16,6 +17,8 @@ extends:
     ServiceDirectory: apimanagement
     LimitForPullRequest: true
     Artifacts:
+    - name: Azure.ResourceManager.AIGateway
+      safeName: AzureResourceManagerAIGateway
     - name: Azure.ResourceManager.ApiManagement
       safeName: AzureResourceManagerApiManagement
     - name: Azure.Provisioning.ApiManagement

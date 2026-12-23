@@ -153,6 +153,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
     [ModelReaderWriterBuildable(typeof(SessionHostProvisioningConfigurationPatchProperties))]
     [ModelReaderWriterBuildable(typeof(SessionHostProvisioningConfigurationProperties))]
     [ModelReaderWriterBuildable(typeof(SessionHostResource))]
+    [ModelReaderWriterBuildable(typeof(ShortcutsExtension))]
     [ModelReaderWriterBuildable(typeof(StartMenuItemList))]
     [ModelReaderWriterBuildable(typeof(StartMenuItemProperties))]
     [ModelReaderWriterBuildable(typeof(SubResource))]
