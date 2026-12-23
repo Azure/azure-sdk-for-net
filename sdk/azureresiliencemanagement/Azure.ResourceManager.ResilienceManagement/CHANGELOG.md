@@ -11,6 +11,12 @@
 - Added `AzureBackupRecoveryServices` and `AzureBackupDataProtection` values to `ResourceProtectionSolutionType`.
 - Added `ResourceInclusionDisabledReason.NotRecoverableInTargetLocations` for resources that cannot be recovered in the target locations.
 
+### Breaking Changes
+
+### Bugs Fixed
+
+### Other Changes
+
 ## 1.1.0-beta.1 (2026-12-21)
 
 ### Features Added
