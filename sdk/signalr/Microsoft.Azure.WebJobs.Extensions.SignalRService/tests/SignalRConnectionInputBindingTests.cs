@@ -220,7 +220,7 @@ namespace SignalRServiceExtension.Tests
         [InlineData(null)]
         [InlineData("missing")]
         [InlineData("invalid")]
-        public async Task BuildAsync_ClaimDeadline_RejectsInvalidIdTokenClaim(string failure)
+        public async Task BuildAsync_ClaimDeadline_ReturnsNullForInvalidIdTokenClaim(string failure)
         {
             var (binding, options) = CreateBinding(null, useValidator: false);
             var expires = DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture);
@@ -234,7 +234,48 @@ namespace SignalRServiceExtension.Tests
                 AuthenticationExpiresOnClaimType = "deadline",
             };
 
-            await Assert.ThrowsAnyAsync<Exception>(() => binding.InvokeBuildAsync(attribute, CreateBindingData()));
+            var provider = await binding.InvokeBuildAsync(attribute, CreateBindingData());
+            Assert.Null(await provider.GetValueAsync());
+            Assert.Null(options.Value);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task BuildAsync_ClaimDeadline_ReturnsNullForExpiredClaimAfterValidation(bool expiredToken)
+        {
+            var (binding, options) = CreateBinding(null);
+            var future = DateTimeOffset.UtcNow.AddHours(1);
+            var past = DateTimeOffset.UtcNow.AddMinutes(-1);
+            var attribute = new SignalRConnectionInfoAttribute
+            {
+                HubName = HubName,
+                IdToken = CreateDeadlineToken(expiredToken ? future : past, expiredToken ? past : future),
+                AuthenticationExpiresOnClaimType = "deadline",
+            };
+
+            var provider = await binding.InvokeBuildAsync(attribute, CreateBindingData());
+
+            Assert.Null(await provider.GetValueAsync());
+            Assert.Null(options.Value);
+        }
+
+        [Fact]
+        public async Task BuildAsync_ClaimDeadline_ValidatesBearerBeforeResolvingMissingIdToken()
+        {
+            var validator = new Mock<ISecurityTokenValidator>(MockBehavior.Strict);
+            validator.Setup(v => v.ValidateToken(It.IsAny<HttpRequest>())).Returns(SecurityTokenResult.Empty());
+            var (binding, options) = CreateBinding(null, tokenValidator: validator.Object);
+            var attribute = new SignalRConnectionInfoAttribute
+            {
+                HubName = HubName,
+                AuthenticationExpiresOnClaimType = "exp",
+            };
+
+            var provider = await binding.InvokeBuildAsync(attribute, CreateBindingData());
+
+            validator.Verify(v => v.ValidateToken(It.IsAny<HttpRequest>()), Times.Once);
+            Assert.Null(await provider.GetValueAsync());
             Assert.Null(options.Value);
         }
 
@@ -254,7 +295,8 @@ namespace SignalRServiceExtension.Tests
         private static (TestableConnectionBinding Binding, StrongBox<NegotiationOptions> CapturedOptions) CreateBinding(
             ISignalRConnectionInfoConfigurer configurer,
             bool useValidator = true,
-            NegotiationResult refreshNegotiationResult = null)
+            NegotiationResult refreshNegotiationResult = null,
+            ISecurityTokenValidator tokenValidator = null)
         {
             var capturedOptions = new StrongBox<NegotiationOptions>();
             var hubContext = new Mock<ServiceHubContext>(MockBehavior.Strict);
@@ -288,7 +330,7 @@ namespace SignalRServiceExtension.Tests
             validator.Setup(v => v.ValidateToken(It.IsAny<HttpRequest>()))
                 .Returns(SecurityTokenResult.Success(new ClaimsPrincipal(new ClaimsIdentity())));
 
-            return (new TestableConnectionBinding(context, configuration, Mock.Of<INameResolver>(), useValidator ? validator.Object : null, configurer), capturedOptions);
+            return (new TestableConnectionBinding(context, configuration, Mock.Of<INameResolver>(), useValidator ? tokenValidator ?? validator.Object : null, configurer), capturedOptions);
         }
 
         private static IReadOnlyDictionary<string, object> CreateBindingData() =>
