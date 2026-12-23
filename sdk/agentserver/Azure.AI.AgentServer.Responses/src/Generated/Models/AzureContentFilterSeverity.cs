@@ -61,7 +61,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Converts a string to a <see cref="AzureContentFilterSeverity"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureContentFilterSeverity?(string value) => value == null ? null : new AzureContentFilterSeverity(value);
+        public static implicit operator AzureContentFilterSeverity?(string value) => value == null ? (AzureContentFilterSeverity?)null : new AzureContentFilterSeverity(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

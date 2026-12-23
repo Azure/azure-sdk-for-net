@@ -11,6 +11,7 @@ namespace Azure.AI.AgentServer.Responses.Models
     internal static partial class McpToolCallStatusExtensions
     {
         /// <param name="value"> The value to serialize. </param>
+#pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
         public static string ToSerialString(this McpToolCallStatus value) => value switch
         {
             McpToolCallStatus.InProgress => "in_progress",
@@ -20,8 +21,10 @@ namespace Azure.AI.AgentServer.Responses.Models
             McpToolCallStatus.Failed => "failed",
             _ => throw new ArgumentOutOfRangeException(nameof(value), value, "Unknown McpToolCallStatus value.")
         };
+#pragma warning restore OPENAI001 // This generated code depends on experimental functionality.
 
         /// <param name="value"> The value to deserialize. </param>
+#pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
         public static McpToolCallStatus ToMcpToolCallStatus(this string value)
         {
             if (StringComparer.OrdinalIgnoreCase.Equals(value, "in_progress"))
@@ -46,5 +49,6 @@ namespace Azure.AI.AgentServer.Responses.Models
             }
             throw new ArgumentOutOfRangeException(nameof(value), value, "Unknown McpToolCallStatus value.");
         }
+#pragma warning restore OPENAI001 // This generated code depends on experimental functionality.
     }
 }

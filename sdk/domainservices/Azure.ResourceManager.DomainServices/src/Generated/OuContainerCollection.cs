@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.DomainServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OuContainerData, OuContainerResource>(new OuContainerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OuContainerData, OuContainerResource>(new OuContainer.GetAllAsyncCollectionResultOfT(
                 _ouContainerRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.DomainServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OuContainerData, OuContainerResource>(new OuContainerDataCollectionResultOfT(
+            return new PageableWrapper<OuContainerData, OuContainerResource>(new OuContainer.GetAllCollectionResultOfT(
                 _ouContainerRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

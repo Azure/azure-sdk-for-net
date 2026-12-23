@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BlobAccessPointConfigurationData, BlobAccessPointConfigurationResource>(new BlobAccessPointConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BlobAccessPointConfigurationData, BlobAccessPointConfigurationResource>(new BlobAccessPointConfigurations.GetByStorageAccountAsyncCollectionResultOfT(
                 _blobAccessPointConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BlobAccessPointConfigurationData, BlobAccessPointConfigurationResource>(new BlobAccessPointConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<BlobAccessPointConfigurationData, BlobAccessPointConfigurationResource>(new BlobAccessPointConfigurations.GetByStorageAccountCollectionResultOfT(
                 _blobAccessPointConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

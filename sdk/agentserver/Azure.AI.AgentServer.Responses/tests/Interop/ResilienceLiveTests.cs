@@ -94,7 +94,7 @@ public class ResilienceLiveTests
         // store override and accept a resilient background POST.
         using var factory = new TestWebApplicationFactory(
             new TestHandler { EventFactory = SimpleCompletedHandler },
-            configureOptions: o => o.ResilientBackground = true);
+            configureOptions: o => o.IsResilientBackgroundEnabled = true);
         using var client = factory.CreateClient();
 
         var response = await client.PostAsync(
@@ -115,7 +115,7 @@ public class ResilienceLiveTests
 
         using var factory = new TestWebApplicationFactory(
             new TestHandler { EventFactory = SimpleCompletedHandler },
-            configureOptions: o => o.ResilientBackground = true);
+            configureOptions: o => o.IsResilientBackgroundEnabled = true);
         using var client = factory.CreateClient();
 
         var create = await client.PostAsync(
@@ -141,7 +141,7 @@ public class ResilienceLiveTests
 
         using var factory = new TestWebApplicationFactory(
             new TestHandler { EventFactory = SimpleStreamingHandler },
-            configureOptions: o => o.ResilientBackground = true);
+            configureOptions: o => o.IsResilientBackgroundEnabled = true);
         using var client = factory.CreateClient();
 
         using var request = new HttpRequestMessage(HttpMethod.Post, "/responses")
@@ -232,7 +232,7 @@ public class ResilienceLiveTests
         {
             using var factory = new TestWebApplicationFactory(
                 new TestHandler { EventFactory = SimpleCompletedHandler },
-                configureOptions: o => o.ResilientBackground = true);
+                configureOptions: o => o.IsResilientBackgroundEnabled = true);
             using var client = factory.CreateClient();
         });
 
@@ -265,7 +265,7 @@ public class ResilienceLiveTests
         var stream = new ResponseEventStream(context, request);
         yield return stream.EmitCreated();
         yield return stream.EmitInProgress();
-        foreach (var evt in stream.OutputItemMessage("Live stream token."))
+        foreach (var evt in stream.EmitOutputItemMessage("Live stream token."))
         {
             yield return evt;
         }

@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppComplianceReportWebhookData, AppComplianceReportWebhookResource>(new AppComplianceReportWebhookDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppComplianceReportWebhookData, AppComplianceReportWebhookResource>(new Webhook.GetAllAsyncCollectionResultOfT(
                 _webhookRestClient,
                 Id.Name,
                 skipToken,
@@ -340,7 +340,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppComplianceReportWebhookData, AppComplianceReportWebhookResource>(new AppComplianceReportWebhookDataCollectionResultOfT(
+            return new PageableWrapper<AppComplianceReportWebhookData, AppComplianceReportWebhookResource>(new Webhook.GetAllCollectionResultOfT(
                 _webhookRestClient,
                 Id.Name,
                 skipToken,

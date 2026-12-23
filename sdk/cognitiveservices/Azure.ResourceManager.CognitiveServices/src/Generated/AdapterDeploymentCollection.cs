@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AdapterDeploymentData, AdapterDeploymentResource>(new AdapterDeploymentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AdapterDeploymentData, AdapterDeploymentResource>(new AdapterDeployments.GetAllAsyncCollectionResultOfT(
                 _adapterDeploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -345,7 +345,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AdapterDeploymentData, AdapterDeploymentResource>(new AdapterDeploymentDataCollectionResultOfT(
+            return new PageableWrapper<AdapterDeploymentData, AdapterDeploymentResource>(new AdapterDeployments.GetAllCollectionResultOfT(
                 _adapterDeploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

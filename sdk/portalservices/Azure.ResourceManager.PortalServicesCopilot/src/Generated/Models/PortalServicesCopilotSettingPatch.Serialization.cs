@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.PortalServicesCopilot.Models
             {
                 return null;
             }
-            CopilotSettingsResourceUpdateProperties properties = default;
+            PortalServicesCopilotSettingUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.PortalServicesCopilot.Models
                     {
                         continue;
                     }
-                    properties = CopilotSettingsResourceUpdateProperties.DeserializeCopilotSettingsResourceUpdateProperties(prop.Value, options);
+                    properties = PortalServicesCopilotSettingUpdateProperties.DeserializePortalServicesCopilotSettingUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

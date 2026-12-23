@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceBusAuthorizationRuleData, ServiceBusDisasterRecoveryAuthorizationRuleResource>(new ServiceBusAuthorizationRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ServiceBusAuthorizationRuleData, ServiceBusDisasterRecoveryAuthorizationRuleResource>(new DisasterRecoveryConfigs.GetAuthorizationRulesAsyncCollectionResultOfT(
                 _disasterRecoveryConfigsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceBusAuthorizationRuleData, ServiceBusDisasterRecoveryAuthorizationRuleResource>(new ServiceBusAuthorizationRuleDataCollectionResultOfT(
+            return new PageableWrapper<ServiceBusAuthorizationRuleData, ServiceBusDisasterRecoveryAuthorizationRuleResource>(new DisasterRecoveryConfigs.GetAuthorizationRulesCollectionResultOfT(
                 _disasterRecoveryConfigsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

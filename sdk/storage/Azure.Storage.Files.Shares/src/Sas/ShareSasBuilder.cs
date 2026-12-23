@@ -344,21 +344,25 @@ namespace Azure.Storage.Sas
             string startTime = SasExtensions.FormatTimesForSasSigning(StartsOn);
             string expiryTime = SasExtensions.FormatTimesForSasSigning(ExpiresOn);
 
+            SasExtensions.ValidateNoNewLine(sharedKeyCredential.AccountName, $"{nameof(StorageSharedKeyCredential)}.{nameof(StorageSharedKeyCredential.AccountName)}");
+            SasExtensions.ValidateNoNewLine(ShareName, nameof(ShareName));
+            SasExtensions.ValidateNoNewLine(FilePath, nameof(FilePath));
+
             // String to sign: http://msdn.microsoft.com/en-us/library/azure/dn140255.aspx
-            return string.Join("\n",
-                Permissions,
-                startTime,
-                expiryTime,
-                GetCanonicalName(sharedKeyCredential.AccountName, ShareName ?? string.Empty, FilePath ?? string.Empty),
-                Identifier,
-                IPRange.ToString(),
-                SasExtensions.ToProtocolString(Protocol),
-                Version,
-                CacheControl,
-                ContentDisposition,
-                ContentEncoding,
-                ContentLanguage,
-                ContentType);
+            return SasExtensions.JoinStringToSign(
+                (nameof(Permissions), Permissions),
+                (nameof(StartsOn), startTime),
+                (nameof(ExpiresOn), expiryTime),
+                ("CanonicalizedResource", GetCanonicalName(sharedKeyCredential.AccountName, ShareName ?? string.Empty, FilePath ?? string.Empty)),
+                (nameof(Identifier), Identifier),
+                (nameof(IPRange), IPRange.ToString()),
+                (nameof(Protocol), SasExtensions.ToProtocolString(Protocol)),
+                (nameof(Version), Version),
+                (nameof(CacheControl), CacheControl),
+                (nameof(ContentDisposition), ContentDisposition),
+                (nameof(ContentEncoding), ContentEncoding),
+                (nameof(ContentLanguage), ContentLanguage),
+                (nameof(ContentType), ContentType));
         }
 
         /// <summary>
@@ -440,28 +444,32 @@ namespace Azure.Storage.Sas
             string signedStart = SasExtensions.FormatTimesForSasSigning(userDelegationKey.SignedStartsOn);
             string signedExpiry = SasExtensions.FormatTimesForSasSigning(userDelegationKey.SignedExpiresOn);
 
+            SasExtensions.ValidateNoNewLine(accountName, nameof(accountName));
+            SasExtensions.ValidateNoNewLine(ShareName, nameof(ShareName));
+            SasExtensions.ValidateNoNewLine(FilePath, nameof(FilePath));
+
             // See http://msdn.microsoft.com/en-us/library/azure/dn140255.aspx
-            return string.Join("\n",
-                    Permissions,
-                    startTime,
-                    expiryTime,
-                    GetCanonicalName(accountName, ShareName ?? string.Empty, FilePath ?? string.Empty),
-                    userDelegationKey.SignedObjectId,
-                    userDelegationKey.SignedTenantId,
-                    signedStart,
-                    signedExpiry,
-                    userDelegationKey.SignedService,
-                    userDelegationKey.SignedVersion,
-                    userDelegationKey.SignedDelegatedUserTenantId,
-                    DelegatedUserObjectId,
-                    IPRange.ToString(),
-                    SasExtensions.ToProtocolString(Protocol),
-                    Version,
-                    CacheControl,
-                    ContentDisposition,
-                    ContentEncoding,
-                    ContentLanguage,
-                    ContentType);
+            return SasExtensions.JoinStringToSign(
+                (nameof(Permissions), Permissions),
+                (nameof(StartsOn), startTime),
+                (nameof(ExpiresOn), expiryTime),
+                ("CanonicalizedResource", GetCanonicalName(accountName, ShareName ?? string.Empty, FilePath ?? string.Empty)),
+                ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedObjectId)}", userDelegationKey.SignedObjectId),
+                ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedTenantId)}", userDelegationKey.SignedTenantId),
+                ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedStartsOn)}", signedStart),
+                ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedExpiresOn)}", signedExpiry),
+                ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedService)}", userDelegationKey.SignedService),
+                ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedVersion)}", userDelegationKey.SignedVersion),
+                ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedDelegatedUserTenantId)}", userDelegationKey.SignedDelegatedUserTenantId),
+                (nameof(DelegatedUserObjectId), DelegatedUserObjectId),
+                (nameof(IPRange), IPRange.ToString()),
+                (nameof(Protocol), SasExtensions.ToProtocolString(Protocol)),
+                (nameof(Version), Version),
+                (nameof(CacheControl), CacheControl),
+                (nameof(ContentDisposition), ContentDisposition),
+                (nameof(ContentEncoding), ContentEncoding),
+                (nameof(ContentLanguage), ContentLanguage),
+                (nameof(ContentType), ContentType));
         }
 
         /// <summary>

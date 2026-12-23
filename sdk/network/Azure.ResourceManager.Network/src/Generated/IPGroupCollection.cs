@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IPGroupData, IPGroupResource>(new IPGroupDataAsyncCollectionResultOfT(_ipGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPGroupCollection.GetAll"), data => new IPGroupResource(Client, data));
+            return new AsyncPageableWrapper<IPGroupData, IPGroupResource>(new IPGroups.GetByResourceGroupAsyncCollectionResultOfT(_ipGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPGroupCollection.GetAll"), data => new IPGroupResource(Client, data));
         }
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IPGroupData, IPGroupResource>(new IPGroupDataCollectionResultOfT(_ipGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPGroupCollection.GetAll"), data => new IPGroupResource(Client, data));
+            return new PageableWrapper<IPGroupData, IPGroupResource>(new IPGroups.GetByResourceGroupCollectionResultOfT(_ipGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPGroupCollection.GetAll"), data => new IPGroupResource(Client, data));
         }
 
         /// <summary>

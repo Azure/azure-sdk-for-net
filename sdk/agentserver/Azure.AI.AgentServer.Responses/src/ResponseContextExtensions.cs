@@ -61,8 +61,8 @@ public static class ResponseContextExtensions
     /// <summary>Generates a new image generation call item ID sharing the response's partition key.</summary>
     /// <param name="context">The response context.</param>
     /// <returns>An image generation call item ID in the format <c>ig_{partitionKey}{entropy}</c>.</returns>
-    public static string NewImageGenCallItemId(this ResponseContext context)
-        => IdGenerator.NewImageGenCallItemId(context.ResponseId);
+    public static string NewImageGenerationCallItemId(this ResponseContext context)
+        => IdGenerator.NewImageGenerationCallItemId(context.ResponseId);
 
     /// <summary>Generates a new MCP tool call item ID sharing the response's partition key.</summary>
     /// <param name="context">The response context.</param>

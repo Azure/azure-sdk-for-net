@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityPartnerProviderData, SecurityPartnerProviderResource>(new SecurityPartnerProviderDataAsyncCollectionResultOfT(_securityPartnerProvidersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityPartnerProviderCollection.GetAll"), data => new SecurityPartnerProviderResource(Client, data));
+            return new AsyncPageableWrapper<SecurityPartnerProviderData, SecurityPartnerProviderResource>(new SecurityPartnerProviders.GetByResourceGroupAsyncCollectionResultOfT(_securityPartnerProvidersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityPartnerProviderCollection.GetAll"), data => new SecurityPartnerProviderResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityPartnerProviderData, SecurityPartnerProviderResource>(new SecurityPartnerProviderDataCollectionResultOfT(_securityPartnerProvidersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityPartnerProviderCollection.GetAll"), data => new SecurityPartnerProviderResource(Client, data));
+            return new PageableWrapper<SecurityPartnerProviderData, SecurityPartnerProviderResource>(new SecurityPartnerProviders.GetByResourceGroupCollectionResultOfT(_securityPartnerProvidersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SecurityPartnerProviderCollection.GetAll"), data => new SecurityPartnerProviderResource(Client, data));
         }
 
         /// <summary>

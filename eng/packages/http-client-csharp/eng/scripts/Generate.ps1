@@ -2,7 +2,9 @@
 param(
     $filter,
     [bool]$Stubbed = $true,
-    [bool]$LaunchOnly = $false
+    [bool]$LaunchOnly = $false,
+    # Maximum number of concurrent generation jobs; 0 uses the default of Invoke-ParallelGeneration.
+    [int]$GenerationParallelism = 0
 )
 
 Import-Module "$PSScriptRoot\Generation.psm1" -DisableNameChecking -Force;
@@ -16,28 +18,21 @@ $packageRoot = Resolve-Path (Join-Path $PSScriptRoot '..' '..')
 Write-Host "Package root: $packageRoot" -ForegroundColor Cyan
 $solutionDir = Join-Path $packageRoot 'generator'
 
+$generationJobs = @()
+$generateBasicTypeSpec = (-not $LaunchOnly) -and ($null -eq $filter -or $filter -eq "Basic-TypeSpec")
+
 if (-not $LaunchOnly) {
     Refresh-Build
 
-    if ($null -eq $filter -or $filter -eq "Basic-TypeSpec") {
-        Write-Host "Generating BasicTypeSpec" -ForegroundColor Cyan
+    if ($generateBasicTypeSpec) {
         $testProjectsLocalDir = Join-Path $packageRoot 'generator' 'TestProjects' 'Local'
 
         $basicTypespecTestProject = Join-Path $testProjectsLocalDir "Basic-TypeSpec"
 
-        Invoke (Get-TspCommand "$basicTypespecTestProject/Basic-TypeSpec.tsp" $basicTypespecTestProject)
-
-        # exit if the generation failed
-        if ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
-        }
-
-        Write-Host "Building BasicTypeSpec" -ForegroundColor Cyan
-        Invoke "dotnet build $packageRoot/generator/TestProjects/Local/Basic-TypeSpec/src/BasicTypeSpec.csproj"
-
-        # exit if the generation failed
-        if ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
+        $generationJobs += @{
+            Name = "Basic-TypeSpec"
+            OutputDir = $basicTypespecTestProject
+            Commands = @(Get-TspCommand "$basicTypespecTestProject/Basic-TypeSpec.tsp" $basicTypespecTestProject)
         }
     }
 }
@@ -66,35 +61,34 @@ foreach ($specFile in Get-Sorted-Specs) {
         New-Item -ItemType Directory -Path $generationDir | Out-Null
     }
 
-    Write-Host "Generating $subPath" -ForegroundColor Cyan
-
-    if ($folders.Contains("versioning")) {
+    if ($folders.Contains("versioning") -or $folders.Contains("srv-driven")) {
         $spectorLaunchProjects.Add($($folders -join "-") + "-v1", $("TestProjects/Spector/$($subPath.Replace([System.IO.Path]::DirectorySeparatorChar, '/'))") + "/v1")
         $spectorLaunchProjects.Add($($folders -join "-") + "-v2", $("TestProjects/Spector/$($subPath.Replace([System.IO.Path]::DirectorySeparatorChar, '/'))") + "/v2")
-        if (-not $LaunchOnly) {
-            Generate-Versioning (Split-Path $specFile) $generationDir -generateStub $stubbed
-        }
-        continue
+    }
+    else {
+        $spectorLaunchProjects.Add(($folders -join "-"), ("TestProjects/Spector/$($subPath.Replace([System.IO.Path]::DirectorySeparatorChar, '/'))"))
     }
 
-    # srv-driven contains two separate specs, for two separate clients. We need to generate both.
-    if ($folders.Contains("srv-driven")) {
-        $spectorLaunchProjects.Add($($folders -join "-") + "-v1", $("TestProjects/Spector/$($subPath.Replace([System.IO.Path]::DirectorySeparatorChar, '/'))") + "/v1")
-        $spectorLaunchProjects.Add($($folders -join "-") + "-v2", $("TestProjects/Spector/$($subPath.Replace([System.IO.Path]::DirectorySeparatorChar, '/'))") + "/v2")
-        if (-not $LaunchOnly) {
-            Generate-Srv-Driven (Split-Path $specFile) $generationDir -generateStub $stubbed
-        }
-        continue
-    }
-
-    $spectorLaunchProjects.Add(($folders -join "-"), ("TestProjects/Spector/$($subPath.Replace([System.IO.Path]::DirectorySeparatorChar, '/'))"))
     if ($LaunchOnly) {
         continue
     }
 
-    Invoke (Get-TspCommand $specFile $generationDir $stubbed)
+    $generationJobs += @{
+        Name = $subPath
+        OutputDir = $generationDir
+        Commands = @(Get-SpecGenerationCommands $specFile $subPath $generationDir -generateStub $stubbed)
+    }
+}
 
-    # exit if the generation failed
+if ($generationJobs.Count -gt 0) {
+    Invoke-ParallelGeneration $generationJobs -ThrottleLimit $GenerationParallelism
+}
+
+if ($generateBasicTypeSpec) {
+    Write-Host "Building BasicTypeSpec" -ForegroundColor Cyan
+    Invoke "dotnet build $packageRoot/generator/TestProjects/Local/Basic-TypeSpec/src/BasicTypeSpec.csproj"
+
+    # exit if the build failed
     if ($LASTEXITCODE -ne 0) {
         exit $LASTEXITCODE
     }

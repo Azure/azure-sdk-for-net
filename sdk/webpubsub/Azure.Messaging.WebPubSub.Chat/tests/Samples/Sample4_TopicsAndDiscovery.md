@@ -1,6 +1,6 @@
 # Topics and discovery
 
-These operations require service API version `2026-08-01-preview`, the client
+These operations require service API version `2026-11-01`, the client
 default. See [authentication and API-version selection](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/README.md#authenticate-the-client).
 
 ## Discover rooms
@@ -36,7 +36,7 @@ the other lists, use `AsPages` with a returned `Page<T>.ContinuationToken`
 when resuming from the SDK's opaque continuation link.
 
 ```C# Snippet:WebPubSubChatDiscoverUserRooms
-await foreach (ChatUserRoom room in client.GetRoomsForUserAsync("user1"))
+await foreach (WebPubSubChatRoom room in client.GetRoomsForUserAsync("user1"))
 {
     Console.WriteLine($"User belongs to {room.Title} ({room.Id})");
 }
@@ -50,8 +50,8 @@ This create-only example fails with status 412 if `planning` already exists;
 use a fresh ID when rerunning it:
 
 ```C# Snippet:WebPubSubChatCreateTopic
-ChatTopic topic = await client.CreateOrReplaceTopicAsync(
-    "room1", "planning", new ChatTopic("Planning"),
+WebPubSubChatTopic topic = await client.CreateOrReplaceTopicAsync(
+    "room1", "planning", new WebPubSubChatTopic("Planning"),
     new MatchConditions { IfNoneMatch = ETag.All });
 Console.WriteLine($"{topic.Id}: {topic.ConversationId}");
 ```
@@ -59,7 +59,7 @@ Console.WriteLine($"{topic.Id}: {topic.ConversationId}");
 ## List topics
 
 ```C# Snippet:WebPubSubChatListTopics
-await foreach (ChatTopic listedTopic in client.GetTopicsAsync("room1", maxPageSize: 20))
+await foreach (WebPubSubChatTopic listedTopic in client.GetTopicsAsync("room1", maxPageSize: 20))
 {
     Console.WriteLine($"{listedTopic.Id}: {listedTopic.Title} ({listedTopic.State})");
 }
@@ -86,8 +86,8 @@ unchanged. The `RequestContent` overload remains available for raw JSON patches:
 ```C# Snippet:WebPubSubChatUpdateTopic
 // Merge patch changes only the supplied properties.
 topic = await client.UpdateTopicAsync(
-    "room1", "planning", new UpdateTopicOptions { State = ChatTopicState.Archived },
-    new MatchConditions { IfMatch = topic.Etag });
+    "room1", "planning", new UpdateTopicOptions { State = WebPubSubChatTopicState.Archived },
+    new MatchConditions { IfMatch = topic.ETag });
 ```
 
 ## Soft delete a topic
@@ -97,7 +97,7 @@ Use the ETag from the previous update. Deletion is not permanent removal:
 ```C# Snippet:WebPubSubChatDeleteTopic
 // Deleting a topic is a soft delete, not a permanent removal.
 await client.DeleteTopicAsync(
-    "room1", "planning", new MatchConditions { IfMatch = topic.Etag });
+    "room1", "planning", new MatchConditions { IfMatch = topic.ETag });
 ```
 
 ## Resume a room listing

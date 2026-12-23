@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.Resources.Deployments
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ArmDeploymentData, ArmDeploymentResource>(new ArmDeploymentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ArmDeploymentData, ArmDeploymentResource>(new ArmDeployments.ListAtScopeAsyncCollectionResultOfT(
                 _armDeploymentsRestClient,
                 Id.ToString(),
                 filter,
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.Resources.Deployments
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ArmDeploymentData, ArmDeploymentResource>(new ArmDeploymentDataCollectionResultOfT(
+            return new PageableWrapper<ArmDeploymentData, ArmDeploymentResource>(new ArmDeployments.ListAtScopeCollectionResultOfT(
                 _armDeploymentsRestClient,
                 Id.ToString(),
                 filter,

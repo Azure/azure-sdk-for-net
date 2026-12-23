@@ -114,6 +114,12 @@ steps:
             -Force `
             -Verbose | Out-Null
 
+          # AzurePowerShell@5 ignores a nested script's exit code, so fail the task explicitly.
+          # $? stays true when the script succeeds after a native command leaves a nonzero $LASTEXITCODE.
+          if (!$? -and $LASTEXITCODE) {
+            exit $LASTEXITCODE
+          }
+
     - ${{ if eq(parameters.PersistOidcToken, true) }}:
       # ARM deployments that take longer than 10-15 minutes (e.g. HSM) can
       # cause post scripts to fail with expired credentials.

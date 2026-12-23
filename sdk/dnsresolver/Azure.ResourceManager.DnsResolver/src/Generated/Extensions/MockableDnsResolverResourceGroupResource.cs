@@ -362,7 +362,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new WritableSubResourceAsyncCollectionResultOfT(
+            return new DnsResolvers.GetDnsResolversByVirtualNetworkAsyncCollectionResultOfT(
                 DnsResolversRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -403,7 +403,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new WritableSubResourceCollectionResultOfT(
+            return new DnsResolvers.GetDnsResolversByVirtualNetworkCollectionResultOfT(
                 DnsResolversRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -444,7 +444,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualNetworkDnsForwardingRulesetAsyncCollectionResultOfT(
+            return new DnsForwardingRulesets.GetDnsForwardingRulesetsByVirtualNetworkAsyncCollectionResultOfT(
                 DnsForwardingRulesetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -485,7 +485,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualNetworkDnsForwardingRulesetCollectionResultOfT(
+            return new DnsForwardingRulesets.GetDnsForwardingRulesetsByVirtualNetworkCollectionResultOfT(
                 DnsForwardingRulesetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -525,7 +525,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new WritableSubResourceAsync0CollectionResultOfT(
+            return new DnsResolverPolicies.GetDnsResolverPoliciesByVirtualNetworkAsyncCollectionResultOfT(
                 DnsResolverPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -564,7 +564,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new WritableSubResource0CollectionResultOfT(
+            return new DnsResolverPolicies.GetDnsResolverPoliciesByVirtualNetworkCollectionResultOfT(
                 DnsResolverPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

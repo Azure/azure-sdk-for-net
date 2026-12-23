@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Maps
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MapsAccountData, MapsAccountResource>(new MapsAccountDataAsyncCollectionResultOfT(_accountsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MapsAccountCollection.GetAll"), data => new MapsAccountResource(Client, data));
+            return new AsyncPageableWrapper<MapsAccountData, MapsAccountResource>(new Accounts.GetByResourceGroupAsyncCollectionResultOfT(_accountsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MapsAccountCollection.GetAll"), data => new MapsAccountResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Maps
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MapsAccountData, MapsAccountResource>(new MapsAccountDataCollectionResultOfT(_accountsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MapsAccountCollection.GetAll"), data => new MapsAccountResource(Client, data));
+            return new PageableWrapper<MapsAccountData, MapsAccountResource>(new Accounts.GetByResourceGroupCollectionResultOfT(_accountsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MapsAccountCollection.GetAll"), data => new MapsAccountResource(Client, data));
         }
 
         /// <summary>

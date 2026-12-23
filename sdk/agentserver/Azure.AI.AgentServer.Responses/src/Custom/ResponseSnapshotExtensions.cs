@@ -39,7 +39,7 @@ public static class ResponseSnapshotExtensions
     /// replaces it with an immutable snapshot of the given <paramref name="accumulator"/>.
     /// Non-lifecycle events are left unchanged.
     /// </summary>
-    /// <param name="evt">The event whose embedded Response to replace.</param>
+    /// <param name="update">The event whose embedded Response to replace.</param>
     /// <param name="accumulator">
     /// The mutable accumulator <see cref="ResponseObject"/> that has been updated by
     /// <c>UpdateFromEvent</c>. A snapshot of this is set on the event.
@@ -50,9 +50,9 @@ public static class ResponseSnapshotExtensions
     /// Snapshotting the accumulator onto the event ensures the buffered event's payload
     /// reflects the full accumulated state at emission time.
     /// </remarks>
-    public static void SnapshotEmbeddedResponse(this ResponseStreamEvent evt, ResponseObject accumulator)
+    public static void SnapshotEmbeddedResponse(this ResponseStreamEvent update, ResponseObject accumulator)
     {
-        switch (evt)
+        switch (update)
         {
             case ResponseCreatedEvent e:
                 e.Response = accumulator.Snapshot();
