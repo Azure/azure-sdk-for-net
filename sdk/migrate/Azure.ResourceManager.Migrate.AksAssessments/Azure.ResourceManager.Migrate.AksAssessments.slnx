@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Azure.ResourceManager.Migrate.AksAssessments.csproj" />
+  <Project Path="tests/Azure.ResourceManager.Migrate.AksAssessments.Tests.csproj" />
+</Solution>
