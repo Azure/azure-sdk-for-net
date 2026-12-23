@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
                 writer.WritePropertyName("version"u8);
                 writer.WriteStringValue(Version);
             }
-            if (Optional.IsDefined(LastHeartbeatUtc))
+            if (Optional.IsDefined(LastHeartbeatOn))
             {
                 writer.WritePropertyName("lastHeartbeatUtc"u8);
-                writer.WriteStringValue(LastHeartbeatUtc.Value, "O");
+                writer.WriteStringValue(LastHeartbeatOn.Value, "O");
             }
             if (Optional.IsDefined(SpnDetails))
             {
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
             }
             string id = default;
             string version = default;
-            DateTimeOffset? lastHeartbeatUtc = default;
+            DateTimeOffset? lastHeartbeatOn = default;
             CollectorAgentSpnPropertiesBase spnDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
                     {
                         continue;
                     }
-                    lastHeartbeatUtc = prop.Value.GetDateTimeOffset("O");
+                    lastHeartbeatOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("spnDetails"u8))
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CollectorAgentPropertiesBase(id, version, lastHeartbeatUtc, spnDetails, additionalBinaryDataProperties);
+            return new CollectorAgentPropertiesBase(id, version, lastHeartbeatOn, spnDetails, additionalBinaryDataProperties);
         }
     }
 }

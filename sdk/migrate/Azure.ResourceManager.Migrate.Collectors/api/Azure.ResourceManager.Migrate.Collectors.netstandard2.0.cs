@@ -431,8 +431,8 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
 {
     public static partial class ArmMigrateCollectorsModelFactory
     {
-        public static Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentPropertiesBase CollectorAgentPropertiesBase(string id = null, string version = null, System.DateTimeOffset? lastHeartbeatUtc = default(System.DateTimeOffset?), Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentSpnPropertiesBase spnDetails = null) { throw null; }
-        public static Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentSpnPropertiesBase CollectorAgentSpnPropertiesBase(string authority = null, string applicationId = null, string audience = null, string objectId = null, string tenantId = null) { throw null; }
+        public static Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentPropertiesBase CollectorAgentPropertiesBase(string id = null, string version = null, System.DateTimeOffset? lastHeartbeatOn = default(System.DateTimeOffset?), Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentSpnPropertiesBase spnDetails = null) { throw null; }
+        public static Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentSpnPropertiesBase CollectorAgentSpnPropertiesBase(System.Uri authority = null, string applicationId = null, string audience = null, string objectId = null, string tenantId = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Collectors.Models.CollectorPropertiesBase CollectorPropertiesBase(Azure.ResourceManager.Migrate.Collectors.Models.ProvisioningState? provisioningState = default(Azure.ResourceManager.Migrate.Collectors.Models.ProvisioningState?), string discoverySiteId = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? updatedOn = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.Migrate.Collectors.Models.CollectorPropertiesBaseWithAgent CollectorPropertiesBaseWithAgent(Azure.ResourceManager.Migrate.Collectors.Models.ProvisioningState? provisioningState = default(Azure.ResourceManager.Migrate.Collectors.Models.ProvisioningState?), Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentPropertiesBase agentProperties = null, string discoverySiteId = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? updatedOn = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.Migrate.Collectors.HypervCollectorData HypervCollectorData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Migrate.Collectors.Models.CollectorPropertiesBaseWithAgent properties = null) { throw null; }
@@ -448,7 +448,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
     {
         public CollectorAgentPropertiesBase() { }
         public string Id { get { throw null; } set { } }
-        public System.DateTimeOffset? LastHeartbeatUtc { get { throw null; } set { } }
+        public System.DateTimeOffset? LastHeartbeatOn { get { throw null; } set { } }
         public Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentSpnPropertiesBase SpnDetails { get { throw null; } set { } }
         public string Version { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentPropertiesBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -466,7 +466,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
         public CollectorAgentSpnPropertiesBase() { }
         public string ApplicationId { get { throw null; } set { } }
         public string Audience { get { throw null; } set { } }
-        public string Authority { get { throw null; } set { } }
+        public System.Uri Authority { get { throw null; } set { } }
         public string ObjectId { get { throw null; } set { } }
         public string TenantId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Migrate.Collectors.Models.CollectorAgentSpnPropertiesBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }

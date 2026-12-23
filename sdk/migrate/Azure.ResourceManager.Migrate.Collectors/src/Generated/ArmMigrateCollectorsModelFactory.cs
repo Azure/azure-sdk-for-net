@@ -55,12 +55,12 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
         /// <summary> Collector agent property class. </summary>
         /// <param name="id"> Gets the collector agent id. </param>
         /// <param name="version"> Gets the collector agent version. </param>
-        /// <param name="lastHeartbeatUtc"> Gets the collector last heartbeat time. </param>
+        /// <param name="lastHeartbeatOn"> Gets the collector last heartbeat time. </param>
         /// <param name="spnDetails"> Gets or sets the SPN details. </param>
         /// <returns> A new <see cref="Models.CollectorAgentPropertiesBase"/> instance for mocking. </returns>
-        public static CollectorAgentPropertiesBase CollectorAgentPropertiesBase(string id = default, string version = default, DateTimeOffset? lastHeartbeatUtc = default, CollectorAgentSpnPropertiesBase spnDetails = default)
+        public static CollectorAgentPropertiesBase CollectorAgentPropertiesBase(string id = default, string version = default, DateTimeOffset? lastHeartbeatOn = default, CollectorAgentSpnPropertiesBase spnDetails = default)
         {
-            return new CollectorAgentPropertiesBase(id, version, lastHeartbeatUtc, spnDetails, default);
+            return new CollectorAgentPropertiesBase(id, version, lastHeartbeatOn, spnDetails, default);
         }
 
         /// <summary> Collector agent SPN details class. </summary>
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
         /// <param name="objectId"> Gets the object id of the AAD application. </param>
         /// <param name="tenantId"> Gets the tenant id of the AAD application. </param>
         /// <returns> A new <see cref="Models.CollectorAgentSpnPropertiesBase"/> instance for mocking. </returns>
-        public static CollectorAgentSpnPropertiesBase CollectorAgentSpnPropertiesBase(string authority = default, string applicationId = default, string audience = default, string objectId = default, string tenantId = default)
+        public static CollectorAgentSpnPropertiesBase CollectorAgentSpnPropertiesBase(Uri authority = default, string applicationId = default, string audience = default, string objectId = default, string tenantId = default)
         {
             return new CollectorAgentSpnPropertiesBase(
                 authority,

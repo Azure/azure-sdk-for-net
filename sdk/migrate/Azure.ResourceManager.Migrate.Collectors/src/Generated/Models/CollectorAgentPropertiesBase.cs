@@ -24,14 +24,14 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
         /// <summary> Initializes a new instance of <see cref="CollectorAgentPropertiesBase"/>. </summary>
         /// <param name="id"> Gets the collector agent id. </param>
         /// <param name="version"> Gets the collector agent version. </param>
-        /// <param name="lastHeartbeatUtc"> Gets the collector last heartbeat time. </param>
+        /// <param name="lastHeartbeatOn"> Gets the collector last heartbeat time. </param>
         /// <param name="spnDetails"> Gets or sets the SPN details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CollectorAgentPropertiesBase(string id, string version, DateTimeOffset? lastHeartbeatUtc, CollectorAgentSpnPropertiesBase spnDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CollectorAgentPropertiesBase(string id, string version, DateTimeOffset? lastHeartbeatOn, CollectorAgentSpnPropertiesBase spnDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Version = version;
-            LastHeartbeatUtc = lastHeartbeatUtc;
+            LastHeartbeatOn = lastHeartbeatOn;
             SpnDetails = spnDetails;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
         public string Version { get; set; }
 
         /// <summary> Gets the collector last heartbeat time. </summary>
-        public DateTimeOffset? LastHeartbeatUtc { get; set; }
+        public DateTimeOffset? LastHeartbeatOn { get; set; }
 
         /// <summary> Gets or sets the SPN details. </summary>
         public CollectorAgentSpnPropertiesBase SpnDetails { get; set; }

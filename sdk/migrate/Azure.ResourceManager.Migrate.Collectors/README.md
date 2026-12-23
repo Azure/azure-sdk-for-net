@@ -1,6 +1,6 @@
-# Azure.ResourceManager.Migrate.Collectors management client library for .NET
+# Azure Migrate Collectors management client library for .NET
 
-This library supports managing Microsoft Azure resources.
+This library supports creating, retrieving, listing, and deleting Azure Migrate Hyper-V, VMware, server, SQL, import, import SQL, and web app collectors.
 
 This library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:
 
@@ -55,6 +55,10 @@ Code samples for using the management library for .NET can be found in the follo
 For more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).
 
 ## Contributing
+
+### Test coverage
+
+The test project includes offline synchronous and asynchronous collector operation, paging, error-handling, and serialization tests. Recorded live-service tests and their deployment and scheduled pipeline setup are tracked in [#65860](https://github.com/Azure/azure-sdk-for-net/issues/65860), with a target completion date of January 6, 2027, before the first preview release. They require a service-enabled Azure test subscription and service-owner setup; live validation has not been completed.
 
 For details on contributing to this repository, see the [contributing
 guide][cg].

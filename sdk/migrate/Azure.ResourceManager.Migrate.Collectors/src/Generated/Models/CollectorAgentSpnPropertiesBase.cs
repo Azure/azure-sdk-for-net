@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
         /// <param name="objectId"> Gets the object id of the AAD application. </param>
         /// <param name="tenantId"> Gets the tenant id of the AAD application. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CollectorAgentSpnPropertiesBase(string authority, string applicationId, string audience, string objectId, string tenantId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CollectorAgentSpnPropertiesBase(Uri authority, string applicationId, string audience, string objectId, string tenantId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Authority = authority;
             ApplicationId = applicationId;
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
         }
 
         /// <summary> Gets the AAD authority endpoint. </summary>
-        public string Authority { get; set; }
+        public Uri Authority { get; set; }
 
         /// <summary> Gets the AAD application id. </summary>
         public string ApplicationId { get; set; }

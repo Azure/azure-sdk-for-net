@@ -4,8 +4,4 @@
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Initial preview of management APIs to create, retrieve, list, and delete Azure Migrate Hyper-V, VMware, server, SQL, import, import SQL, and web app collectors.

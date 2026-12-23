@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
             if (Optional.IsDefined(Authority))
             {
                 writer.WritePropertyName("authority"u8);
-                writer.WriteStringValue(Authority);
+                writer.WriteStringValue(Authority.AbsoluteUri);
             }
             if (Optional.IsDefined(ApplicationId))
             {
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
             {
                 return null;
             }
-            string authority = default;
+            Uri authority = default;
             string applicationId = default;
             string audience = default;
             string objectId = default;
@@ -151,7 +151,11 @@ namespace Azure.ResourceManager.Migrate.Collectors.Models
             {
                 if (prop.NameEquals("authority"u8))
                 {
-                    authority = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    authority = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("applicationId"u8))

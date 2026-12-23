@@ -8,6 +8,7 @@ trigger:
     - release/*
   paths:
     include:
+    - sdk/migrate/Azure.ResourceManager.Migrate.Collectors
     - sdk/migrate/Azure.ResourceManager.Migrate.ContainerAppsAssessments
 
 extends:
