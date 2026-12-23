@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> (API) Replicates request/response data through RESTful API endpoints. </summary>
         private const string ApiEndpointValue = "ApiEndpoint";
         /// <summary> (API) Replicates request/response data through SDK-based integrations. </summary>
-        private const string ApiSDKValue = "ApiSDK";
+        private const string ApiSdkValue = "ApiSDK";
         /// <summary> (Stream) Enables replication of real-time video streaming data. </summary>
         private const string VideoValue = "Video";
         /// <summary> (Files/SoftwareArtifacts/Complex) Replicates generic blobs data using Azure Blob Storage. </summary>
@@ -48,6 +48,9 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> (API) Replicates request/response data through RESTful API endpoints. </summary>
         public static DataClass ApiEndpoint { get; } = new DataClass(ApiEndpointValue);
+
+        /// <summary> (API) Replicates request/response data through SDK-based integrations. </summary>
+        public static DataClass ApiSdk { get; } = new DataClass(ApiSdkValue);
 
         /// <summary> (Stream) Enables replication of real-time video streaming data. </summary>
         public static DataClass Video { get; } = new DataClass(VideoValue);

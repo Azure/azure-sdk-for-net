@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.DataTransfer.Models
         /// <summary> Represents standard message-based data, including Azure Service and Event Hub, used in message replication. </summary>
         private const string MessagingValue = "Messaging";
         /// <summary> Represents transactional request/response data types from API endpoints. </summary>
-        private const string APIValue = "API";
+        private const string ApiValue = "API";
         /// <summary> Represents data types that require continuous, real-time streaming replication (e.g., video). </summary>
         private const string StreamValue = "Stream";
         /// <summary> Represents standard file-based data, including Azure Blob and Table Storage, used in general-purpose replication. </summary>
@@ -40,6 +40,9 @@ namespace Azure.ResourceManager.DataTransfer.Models
 
         /// <summary> Represents standard message-based data, including Azure Service and Event Hub, used in message replication. </summary>
         public static DataClassType Messaging { get; } = new DataClassType(MessagingValue);
+
+        /// <summary> Represents transactional request/response data types from API endpoints. </summary>
+        public static DataClassType Api { get; } = new DataClassType(ApiValue);
 
         /// <summary> Represents data types that require continuous, real-time streaming replication (e.g., video). </summary>
         public static DataClassType Stream { get; } = new DataClassType(StreamValue);
