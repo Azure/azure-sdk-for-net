@@ -1086,6 +1086,21 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
             }
         }
 
+        // Bicep generation moved to provisioning libraries: https://github.com/Azure/azure-sdk-for-net/issues/65843#issuecomment-7980993716.
+        [Test]
+        public void ResourceData_BicepPersistenceRequiresProvisioningLibraries()
+        {
+            var options = new ModelReaderWriterOptions("bicep");
+            var container = new SiteContainerData { Image = "x" };
+            var site = new WebSiteData(AzureLocation.EastUS);
+            var plan = new AppServicePlanData(AzureLocation.EastUS);
+
+            Assert.Throws<FormatException>(() => ((IPersistableModel<SiteContainerData>)container).Write(options));
+            Assert.Throws<FormatException>(() => ((IPersistableModel<WebSiteData>)site).Write(options));
+            Assert.Throws<FormatException>(() => ((IPersistableModel<AppServicePlanData>)plan).Write(options));
+            Assert.Throws<FormatException>(() => ModelReaderWriter.Write(container, options, AzureResourceManagerAppServiceContext.Default));
+        }
+
         [Test]
         public void SiteContainerData_OmitsUndefinedImage([Values("J", "W")] string format)
         {

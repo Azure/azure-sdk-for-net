@@ -10,6 +10,10 @@
 - Added resource types for site authentication settings V2 (`WebSiteAuthSettingsV2Resource`, `WebSiteSlotAuthSettingsV2Resource`), deployment status (`CsmSiteDeploymentStatusResource`, `CsmSiteSlotDeploymentStatusResource`, `CsmDeploymentStatusData`), App Service Environment addresses (`AppServiceEnvironmentAddressResource`), deleted sites at location (`DeletedSiteAtLocationResource`), MySQL migration status (`SiteMigrateMySqlStatusResource`), and site network features (`SiteNetworkFeatureResource`).
 - Added `WebSiteData.PlatformReleaseChannel` (`PlatformReleaseChannel`), `WebSiteData.IsSiteScopedCertificatesEnabled`, `AppServiceSupportedTlsVersion.Tls1_3`, `OutboundVnetRouting.IsManagedIdentityTrafficEnabled`, `DefaultIdentity.ManagedServiceIdentityType` (`AppServiceManagedServiceIdentityType`, superseding obsolete `IdentityType` / `ManagedServiceIdentityType`), and `WebSiteResource.SwapSlot` / `SwapSlotAsync`.
 
+### Breaking Changes
+
+- Removed Bicep persistence serialization from management resource data models. Use `Azure.Provisioning.AppService` for Bicep generation instead.
+
 ### Other Changes
 
 - Upgraded dependent `Azure.Core` to `1.65.1`.
