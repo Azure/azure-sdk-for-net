@@ -175,6 +175,28 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Theory]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public async Task BindAsync_ResultParameter_RejectsMalformedIdToken(bool configureDeadline, bool projectClaims)
+        {
+            var (binding, service) = CreateBinding(useResultParameter: true);
+
+            var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
+            {
+                HubName = HubName,
+                IdToken = "not-a-jwt",
+                AuthenticationExpiresOnClaimType = configureDeadline ? "exp" : null,
+                ClaimTypeList = projectClaims ? new[] { "sub" } : null,
+            }, CreateRequest());
+
+            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
+            Assert.Equal(SignalRRefreshStatus.Unauthorized, result.Status);
+            Assert.Null(result.ConnectionInfo);
+            service.VerifyNoOtherCalls();
+        }
+
+        [Theory]
         [InlineData("configured-user", "configured-user")]
         [InlineData(" ", null)]
         public async Task BindAsync_ExplicitUserIdIsForwardedForSameUserCheck(string userId, string expectedUserId)

@@ -66,7 +66,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 var signalRConnectionDetail = new SignalRConnectionDetail
                 {
                     UserId = attrResolved.UserId,
-                    Claims = azureSignalRClient.GetCustomClaims(attrResolved.IdToken, attrResolved.ClaimTypeList),
+                    Claims = AzureSignalRClient.GetCustomClaims(attrResolved.IdToken, attrResolved.ClaimTypeList),
                 };
                 _signalRConnectionInfoConfigurer?.Configure(tokenResult, request, signalRConnectionDetail);
 

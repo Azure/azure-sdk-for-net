@@ -120,7 +120,7 @@ The function should normally map `MissingConnectionToken` to 400, `Unauthorized`
 
 On negotiate, `EnableAuthenticationRefresh = true` returns `tokenLifetimeSeconds`. `AuthenticationExpiresOnClaimType` defaults to `null`. Negotiate does not derive an application authentication deadline from the token by default, and refresh leaves the existing deadline unchanged. To set the initial deadline from the ID token and update it on refresh, set `AuthenticationExpiresOnClaimType = "exp"` on both bindings. You can also select another Unix-seconds claim in a validated `IdToken`; the resulting deadline is capped at the token's `exp`.
 
-When `AuthenticationExpiresOnClaimType` is configured, the `[SignalRConnectionInfo]` binding returns null if the ID token or its deadline is missing, malformed, or expired. The function can turn that result into an HTTP 401 response.
+When `AuthenticationExpiresOnClaimType` is configured, both negotiate bindings return `null` if the ID token or its deadline is missing, malformed, or expired. The function can turn that result into an HTTP 401 response.
 
 On success, return `accessToken` and `tokenLifetimeSeconds` from the binding result. Refresh renews the existing connection, so the response does not need a new URL:
 

@@ -144,8 +144,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             };
         }
 
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Breaking change")]
-        public IList<Claim> GetCustomClaims(string idToken, string[] claimTypeList)
+        internal static IList<Claim> GetCustomClaims(string idToken, string[] claimTypeList)
         {
             var customClaims = new List<Claim>();
 

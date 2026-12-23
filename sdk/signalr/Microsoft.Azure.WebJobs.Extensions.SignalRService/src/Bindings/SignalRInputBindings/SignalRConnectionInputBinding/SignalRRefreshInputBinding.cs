@@ -3,11 +3,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.SignalR.Management;
 using Microsoft.Azure.WebJobs.Host.Bindings;
 using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json.Linq;
 
 namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
@@ -50,17 +52,19 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             }
 
             DateTimeOffset? authenticationExpiresOn;
+            IList<Claim> claims;
             try
             {
                 authenticationExpiresOn = attrResolved.ResolveAuthenticationExpiresOn();
+                claims = AzureSignalRClient.GetCustomClaims(attrResolved.IdToken, attrResolved.ClaimTypeList);
             }
             catch (Exception ex) when (ReturnsRefreshResult &&
-                (ex is ArgumentException || ex is FormatException || ex is InvalidOperationException))
+                (ex is ArgumentException || ex is FormatException || ex is InvalidOperationException || ex is SecurityTokenMalformedException))
             {
                 return CreateValueProvider(SignalRRefreshStatus.Unauthorized);
             }
+
             var azureSignalRClient = await Utils.GetAzureSignalRClientAsync(attrResolved.ConnectionStringSetting, attrResolved.HubName, _managerStore).ConfigureAwait(false);
-            var claims = azureSignalRClient.GetCustomClaims(attrResolved.IdToken, attrResolved.ClaimTypeList);
 
             try
             {

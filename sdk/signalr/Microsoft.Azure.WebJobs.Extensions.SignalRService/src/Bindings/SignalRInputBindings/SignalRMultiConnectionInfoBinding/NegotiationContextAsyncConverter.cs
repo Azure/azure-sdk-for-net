@@ -1,11 +1,13 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Azure.SignalR;
 using Microsoft.Azure.SignalR.Management;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
 {
@@ -22,7 +24,17 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         public async Task<NegotiationContext> ConvertAsync(
             SignalRNegotiationAttribute input, CancellationToken cancellationToken)
         {
-            var authenticationExpiresOn = input.ResolveAuthenticationExpiresOn();
+            DateTimeOffset? authenticationExpiresOn;
+            try
+            {
+                authenticationExpiresOn = input.ResolveAuthenticationExpiresOn();
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is FormatException ||
+                ex is InvalidOperationException || ex is SecurityTokenMalformedException)
+            {
+                return null;
+            }
+
             var serviceHubContext = await _serviceManagerStore
                 .GetOrAddByConnectionStringKey(input.ConnectionStringSetting)
                 .GetAsync(input.HubName).ConfigureAwait(false) as ServiceHubContext;

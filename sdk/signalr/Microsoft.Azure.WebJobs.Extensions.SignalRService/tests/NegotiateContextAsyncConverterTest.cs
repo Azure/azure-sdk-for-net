@@ -101,6 +101,39 @@ namespace SignalRServiceExtension.Tests
             subHub.Verify(c => c.NegotiateWithTokenLifetimeAsync(It.IsAny<NegotiationOptions>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
         }
 
+        [Theory]
+        [InlineData("missing-token")]
+        [InlineData("malformed-token")]
+        [InlineData("missing-claim")]
+        [InlineData("expired-token")]
+        [InlineData("expired-claim")]
+        public async Task ConvertAsync_InvalidAuthenticationDeadline_ReturnsNullWithoutResolvingEndpoints(string failure)
+        {
+            var now = DateTimeOffset.UtcNow;
+            var expiresOn = failure == "expired-token" ? now.AddMinutes(-1) : now.AddHours(1);
+            var deadline = failure == "expired-claim" ? now.AddMinutes(-1) : now.AddMinutes(30);
+            var idToken = failure switch
+            {
+                "missing-token" => null,
+                "malformed-token" => "not-a-jwt",
+                _ => new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
+                    claims: failure == "missing-claim" ? null : new[] { new Claim("deadline", deadline.ToUnixTimeSeconds().ToString()) },
+                    expires: expiresOn.UtcDateTime)),
+            };
+            var store = new Mock<IServiceManagerStore>(MockBehavior.Strict);
+            var converter = new NegotiationContextAsyncConverter(store.Object);
+
+            var context = await converter.ConvertAsync(new SignalRNegotiationAttribute
+            {
+                HubName = HubName,
+                IdToken = idToken,
+                AuthenticationExpiresOnClaimType = "deadline",
+            }, CancellationToken.None);
+
+            Assert.Null(context);
+            store.VerifyNoOtherCalls();
+        }
+
         private static void AddEndpointsToConfiguration(IConfiguration configuration, ServiceEndpoint endpoint)
         {
             configuration[$"{Constants.AzureSignalREndpoints}:{endpoint.Name}:{endpoint.EndpointType}"] = endpoint.ConnectionString;
