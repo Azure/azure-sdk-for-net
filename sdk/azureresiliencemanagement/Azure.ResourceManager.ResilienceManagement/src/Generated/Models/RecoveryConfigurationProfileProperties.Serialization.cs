@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 if (prop.NameEquals("workloadType"u8))
                 {
-                    DeserializeWorkloadType(prop, ref workloadType);
+                    workloadType = new WorkloadType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("targetScope"u8))

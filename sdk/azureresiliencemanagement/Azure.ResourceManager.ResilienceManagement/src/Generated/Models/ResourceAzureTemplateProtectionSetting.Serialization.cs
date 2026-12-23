@@ -82,9 +82,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("templateSpecVersionId"u8);
-            SerializeTemplateSpecVersionId(writer, options);
+            writer.WriteStringValue(TemplateSpecVersionId);
             writer.WritePropertyName("deploymentScope"u8);
-            SerializeDeploymentScope(writer, options);
+            writer.WriteStringValue(DeploymentScope);
             if (Optional.IsDefined(DeploymentLocation))
             {
                 writer.WritePropertyName("deploymentLocation"u8);
@@ -131,12 +131,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("templateSpecVersionId"u8))
                 {
-                    DeserializeTemplateSpecVersionId(prop, ref templateSpecVersionId);
+                    templateSpecVersionId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("deploymentScope"u8))
                 {
-                    DeserializeDeploymentScope(prop, ref deploymentScope);
+                    deploymentScope = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("deploymentLocation"u8))

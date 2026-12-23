@@ -81,9 +81,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 throw new FormatException($"The model {nameof(RecoveryConfigurationProfileAssociation)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("workloadType"u8);
-            SerializeWorkloadType(writer, options);
+            writer.WriteStringValue(WorkloadType.ToString());
             writer.WritePropertyName("recoveryConfigProfileId"u8);
-            SerializeRecoveryConfigurationProfileId(writer, options);
+            writer.WriteStringValue(RecoveryConfigurationProfileId);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -133,12 +133,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 if (prop.NameEquals("workloadType"u8))
                 {
-                    DeserializeWorkloadType(prop, ref workloadType);
+                    workloadType = new WorkloadType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("recoveryConfigProfileId"u8))
                 {
-                    DeserializeRecoveryConfigurationProfileId(prop, ref recoveryConfigurationProfileId);
+                    recoveryConfigurationProfileId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

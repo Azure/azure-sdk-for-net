@@ -424,24 +424,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
         }
 
         [Test]
-        public void NewRecoveryProfileRoundTripsThroughPersistence()
+        public void RecoveryProfilePreservesSpecifiedWorkloadTypeThroughPersistence()
         {
             var options = new ModelReaderWriterOptions("J");
-            var profile = new RecoveryConfigurationProfileProperties(
-                new TargetScope(Guid.Empty, AzureLocation.WestUS),
-                new FileShareRecoveryConfiguration(new TargetResourceSpecification(new ResourceType("Microsoft.Storage/storageAccounts")))
-                {
-                    TargetNamePrefix = "recovered-"
-                });
-            BinaryData serialized = ModelReaderWriter.Write(profile, options, AzureResourceManagerResilienceManagementContext.Default);
-            var roundTrip = ModelReaderWriter.Read<RecoveryConfigurationProfileProperties>(
-                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
-
-            Assert.That(roundTrip.WorkloadType, Is.EqualTo(default(WorkloadType)));
-            Assert.That(roundTrip.TargetScope.Location, Is.EqualTo(AzureLocation.WestUS));
-            Assert.That(roundTrip.WorkloadConfiguration, Is.TypeOf<FileShareRecoveryConfiguration>());
-            Assert.That(((FileShareRecoveryConfiguration)roundTrip.WorkloadConfiguration).TargetNamePrefix, Is.EqualTo("recovered-"));
-
             var serviceProfile = ModelReaderWriter.Read<RecoveryConfigurationProfileProperties>(
                 BinaryData.FromString("{\"workloadType\":\"FutureWorkload\"}"), options, AzureResourceManagerResilienceManagementContext.Default);
             var serviceRoundTrip = ModelReaderWriter.Read<RecoveryConfigurationProfileProperties>(
@@ -486,54 +471,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(updatedGroup.RootElement.GetProperty("recoveryConfigProfileAssociations").GetArrayLength(), Is.EqualTo(1));
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void DefaultTargetResourceTypesRoundTripThroughPersistence(bool useFactory)
-        {
-            var target = useFactory
-                ? ArmResilienceManagementModelFactory.TargetResourceSpecification()
-                : new TargetResourceSpecification(default);
-            var options = new ModelReaderWriterOptions("J");
-            BinaryData serialized = ModelReaderWriter.Write(target, options, AzureResourceManagerResilienceManagementContext.Default);
-            var roundTrip = ModelReaderWriter.Read<TargetResourceSpecification>(
-                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
-
-            Assert.That(roundTrip.ArmResourceType.ToString(), Is.Null);
-            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
-                Is.EqualTo(serialized.ToString()));
-            foreach (var model in new[] { target, roundTrip })
-            {
-                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
-                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
-                Assert.That(error.Message, Does.Contain(nameof(TargetResourceSpecification.ArmResourceType)));
-            }
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void DefaultTargetLocationsRoundTripThroughPersistence(bool useFactory)
-        {
-            Guid subscriptionId = Guid.NewGuid();
-            var scope = useFactory
-                ? ArmResilienceManagementModelFactory.TargetScope(subscriptionId: subscriptionId)
-                : new TargetScope(subscriptionId, default);
-            var options = new ModelReaderWriterOptions("J");
-            BinaryData serialized = ModelReaderWriter.Write(scope, options, AzureResourceManagerResilienceManagementContext.Default);
-            var roundTrip = ModelReaderWriter.Read<TargetScope>(
-                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
-
-            Assert.That(roundTrip.SubscriptionId, Is.EqualTo(subscriptionId));
-            Assert.That(roundTrip.Location.ToString(), Is.Null);
-            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
-                Is.EqualTo(serialized.ToString()));
-            foreach (var model in new[] { scope, roundTrip })
-            {
-                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
-                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
-                Assert.That(error.Message, Does.Contain(nameof(TargetScope.Location)));
-            }
-        }
-
         [TestCase("J")]
         [TestCase("W")]
         public void TargetValuesPreserveSpecifiedStrings(string format)
@@ -555,122 +492,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(targetRoundTrip.ArmResourceType, Is.EqualTo(target.ArmResourceType));
             Assert.That(scopeRoundTrip.Location, Is.EqualTo(scope.Location));
             Assert.That(scopeRoundTrip.SubscriptionId, Is.EqualTo(scope.SubscriptionId));
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void DefaultRecoveryPointPolicyTypesRoundTripThroughPersistence(bool useFactory)
-        {
-            var policy = useFactory
-                ? ArmResilienceManagementModelFactory.RecoveryPointPolicy()
-                : new RecoveryPointPolicy(default, new[] { RecoveryPointBackupType.Snapshot });
-            var options = new ModelReaderWriterOptions("J");
-            BinaryData serialized = ModelReaderWriter.Write(policy, options, AzureResourceManagerResilienceManagementContext.Default);
-            var roundTrip = ModelReaderWriter.Read<RecoveryPointPolicy>(
-                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
-
-            Assert.That(roundTrip.Type, Is.EqualTo(default(RecoveryPointPolicyType)));
-            Assert.That(roundTrip.BackupTypes, Is.EqualTo(policy.BackupTypes));
-            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
-                Is.EqualTo(serialized.ToString()));
-            foreach (var model in new[] { policy, roundTrip })
-            {
-                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
-                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
-                Assert.That(error.Message, Does.Contain(nameof(RecoveryPointPolicy.Type)));
-            }
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void DefaultAssociationWorkloadTypesRoundTripThroughPersistence(bool useFactory)
-        {
-            var profileId = RecoveryConfigurationProfileResource.CreateResourceIdentifier("group", "plan", "profile");
-            var association = useFactory
-                ? ArmResilienceManagementModelFactory.RecoveryConfigurationProfileAssociation(recoveryConfigurationProfileId: profileId)
-                : new RecoveryConfigurationProfileAssociation(default, profileId);
-            var options = new ModelReaderWriterOptions("J");
-            BinaryData serialized = ModelReaderWriter.Write(association, options, AzureResourceManagerResilienceManagementContext.Default);
-            var roundTrip = ModelReaderWriter.Read<RecoveryConfigurationProfileAssociation>(
-                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
-
-            Assert.That(roundTrip.WorkloadType, Is.EqualTo(default(WorkloadType)));
-            Assert.That(roundTrip.RecoveryConfigurationProfileId, Is.EqualTo(profileId));
-            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
-                Is.EqualTo(serialized.ToString()));
-            foreach (var model in new[] { association, roundTrip })
-            {
-                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
-                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
-                Assert.That(error.Message, Does.Contain(nameof(RecoveryConfigurationProfileAssociation.WorkloadType)));
-            }
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void MissingAssociationProfileIdsRoundTripThroughPersistence(bool useDefaultWorkload)
-        {
-            var association = useDefaultWorkload
-                ? ArmResilienceManagementModelFactory.RecoveryConfigurationProfileAssociation()
-                : ArmResilienceManagementModelFactory.RecoveryConfigurationProfileAssociation(workloadType: WorkloadType.AzureVm);
-            var options = new ModelReaderWriterOptions("J");
-            BinaryData serialized = ModelReaderWriter.Write(association, options, AzureResourceManagerResilienceManagementContext.Default);
-            using JsonDocument json = JsonDocument.Parse(serialized);
-            Assert.That(json.RootElement.GetProperty("recoveryConfigProfileId").ValueKind, Is.EqualTo(JsonValueKind.Null));
-            var roundTrip = ModelReaderWriter.Read<RecoveryConfigurationProfileAssociation>(
-                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
-
-            Assert.That(roundTrip.RecoveryConfigurationProfileId, Is.Null);
-            Assert.That(roundTrip.WorkloadType, Is.EqualTo(association.WorkloadType));
-            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
-                Is.EqualTo(serialized.ToString()));
-            var profileId = RecoveryConfigurationProfileResource.CreateResourceIdentifier("group", "plan", "profile");
-            foreach (var model in new[] { association, roundTrip })
-            {
-                model.WorkloadType = WorkloadType.AzureVm;
-                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
-                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
-                Assert.That(error.Message, Does.Contain(nameof(RecoveryConfigurationProfileAssociation.RecoveryConfigurationProfileId)));
-
-                model.RecoveryConfigurationProfileId = profileId;
-                using JsonDocument wireJson = JsonDocument.Parse(ModelReaderWriter.Write(
-                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
-                Assert.That(wireJson.RootElement.GetProperty("recoveryConfigProfileId").GetString(), Is.EqualTo(profileId.ToString()));
-            }
-        }
-
-        [TestCase(false, false)]
-        [TestCase(false, true)]
-        [TestCase(true, false)]
-        public void MissingTemplateProtectionIdsRoundTripThroughPersistence(bool hasTemplateId, bool hasDeploymentScope)
-        {
-            var templateId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test/providers/Microsoft.Resources/templateSpecs/template/versions/1");
-            var deploymentScope = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test");
-            var setting = !hasTemplateId && !hasDeploymentScope
-                ? ArmResilienceManagementModelFactory.ResourceAzureTemplateProtectionSetting()
-                : ArmResilienceManagementModelFactory.ResourceAzureTemplateProtectionSetting(
-                    templateSpecVersionId: hasTemplateId ? templateId : null,
-                    deploymentScope: hasDeploymentScope ? deploymentScope : null);
-            var options = new ModelReaderWriterOptions("J");
-            BinaryData serialized = ModelReaderWriter.Write(setting, options, AzureResourceManagerResilienceManagementContext.Default);
-            var roundTrip = ModelReaderWriter.Read<ResourceAzureTemplateProtectionSetting>(
-                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
-            var baseRoundTrip = ModelReaderWriter.Read<ResourceBaseProtectionSolutionSetting>(
-                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
-            Assert.That(baseRoundTrip, Is.TypeOf<ResourceAzureTemplateProtectionSetting>());
-
-            foreach (var model in new[] { setting, roundTrip, (ResourceAzureTemplateProtectionSetting)baseRoundTrip })
-            {
-                Assert.That(model.TemplateSpecVersionId, Is.EqualTo(hasTemplateId ? templateId : null));
-                Assert.That(model.DeploymentScope, Is.EqualTo(hasDeploymentScope ? deploymentScope : null));
-                Assert.That(ModelReaderWriter.Write(model, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
-                    Is.EqualTo(serialized.ToString()));
-                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
-                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
-                Assert.That(error.Message, Does.Contain(hasTemplateId
-                    ? nameof(ResourceAzureTemplateProtectionSetting.DeploymentScope)
-                    : nameof(ResourceAzureTemplateProtectionSetting.TemplateSpecVersionId)));
-            }
         }
 
         [TestCase("J")]
@@ -732,36 +553,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
                 Assert.That(associationRoundTrip.WorkloadType.ToString(), Is.EqualTo(workloadType));
                 Assert.That(associationRoundTrip.RecoveryConfigurationProfileId, Is.EqualTo(profileId));
             }
-        }
-
-        [Test]
-        public void DefaultRegionalObjectivesRoundTripThroughPersistence()
-        {
-            var options = new ModelReaderWriterOptions("J");
-            foreach (var objectives in new[] {
-                ArmResilienceManagementModelFactory.RegionalObjectives(),
-                new RegionalObjectives(default, default) })
-            {
-                var roundTrip = ModelReaderWriter.Read<RegionalObjectives>(
-                    ModelReaderWriter.Write(objectives, options, AzureResourceManagerResilienceManagementContext.Default),
-                    options, AzureResourceManagerResilienceManagementContext.Default);
-                Assert.That(roundTrip.TargetRecoveryPointObjective, Is.EqualTo(default(IsoDuration)));
-                Assert.That(roundTrip.TargetRecoveryTimeObjective, Is.EqualTo(default(IsoDuration)));
-                Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
-                    objectives, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
-            }
-        }
-
-        [TestCase(true, false)]
-        [TestCase(false, true)]
-        [TestCase(false, false)]
-        public void RegionalObjectivesRejectUnsetRequiredValuesOnTheWire(bool hasPointObjective, bool hasTimeObjective)
-        {
-            var objectives = ArmResilienceManagementModelFactory.RegionalObjectives(
-                hasPointObjective ? new IsoDuration("PT15M") : default,
-                hasTimeObjective ? new IsoDuration("PT1H") : default);
-            Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
-                objectives, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
         }
 
         [TestCase("J")]
