@@ -1,14 +1,17 @@
 # Release History
 
-## 1.19.0-beta.1 (Unreleased)
+## 1.19.0-beta.1 (2026-12-23)
 
 ### Features Added
 
+- Upgraded the default Network API version from 2026-05-01 to 2026-07-01.
+- Added IPv6 address support for Azure Firewall hub IP addresses.
+- Added geo-linked network security perimeters with creation mode and remote perimeter resource ID settings.
+- Added Application Gateway TLS server name indication settings for probes and backend settings, including certificate chain, expiry, and server name validation options.
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- `NetworkSecurityPerimeterCollection.CreateOrUpdate` and `CreateOrUpdateAsync` now return polling long-running operations. When passing `WaitUntil.Started`, wait for completion with `WaitForCompletion`/`WaitForCompletionAsync`, or poll with `UpdateStatus`/`UpdateStatusAsync` until `HasCompleted` is true, before reading `Value`.
 
 ## 1.18.0 (2026-11-24)
 

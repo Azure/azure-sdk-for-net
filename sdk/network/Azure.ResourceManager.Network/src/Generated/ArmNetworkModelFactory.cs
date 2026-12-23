@@ -334,53 +334,6 @@ namespace Azure.ResourceManager.Network.Models
                 eTag);
         }
 
-        /// <param name="id"> Resource ID. </param>
-        /// <param name="name"> Name of the resource. </param>
-        /// <param name="resourceType"> Resource type. </param>
-        /// <param name="protocol"> The protocol used for the probe. </param>
-        /// <param name="host"> Host name to send the probe to. </param>
-        /// <param name="serverNameIndication"> Server name indication for TLS protocol probe. </param>
-        /// <param name="path"> Relative path of probe. Valid path starts from '/'. Probe is sent to &lt;Protocol&gt;://&lt;host&gt;:&lt;port&gt;&lt;path&gt;. </param>
-        /// <param name="intervalInSeconds"> The probing interval in seconds. This is the time interval between two consecutive probes. Acceptable values are from 1 second to 86400 seconds. </param>
-        /// <param name="timeoutInSeconds"> The probe timeout in seconds. Probe marked as failed if valid response is not received with this timeout period. Acceptable values are from 1 second to 86400 seconds. </param>
-        /// <param name="unhealthyThreshold"> The probe retry count. Backend server is marked down after consecutive probe failure count reaches UnhealthyThreshold. Acceptable values are from 1 second to 20. </param>
-        /// <param name="pickHostNameFromBackendHttpSettings"> Whether the host header should be picked from the backend http settings. Default value is false. </param>
-        /// <param name="pickHostNameFromBackendSettings"> Whether the server name indication should be picked from the backend settings for Tls protocol. Default value is false. </param>
-        /// <param name="minServers"> Minimum number of servers that are always marked healthy. Default value is 0. </param>
-        /// <param name="match"> Criterion for classifying a healthy probe response. </param>
-        /// <param name="isProbeProxyProtocolHeaderEnabled"> Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false. </param>
-        /// <param name="pickServerNameIndicationFromBackendSettings"> Whether to pick server name indication from the backend settings for Tls protocol. Default value is true. </param>
-        /// <param name="provisioningState"> The provisioning state of the probe resource. </param>
-        /// <param name="port"> Custom port which will be used for probing the backend servers. The valid value ranges from 1 to 65535. In case not set, port from http settings will be used. This property is valid for Basic, Standard_v2 and WAF_v2 only. </param>
-        /// <param name="eTag"> A unique read-only string that changes whenever the resource is updated. </param>
-        /// <returns> A new <see cref="Models.ApplicationGatewayProbe"/> instance for mocking. </returns>
-        public static ApplicationGatewayProbe ApplicationGatewayProbe(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, ApplicationGatewayProtocol? protocol = default, string host = default, string serverNameIndication = default, string path = default, int? intervalInSeconds = default, int? timeoutInSeconds = default, int? unhealthyThreshold = default, bool? pickHostNameFromBackendHttpSettings = default, bool? pickHostNameFromBackendSettings = default, int? minServers = default, ApplicationGatewayProbeHealthResponseMatch match = default, bool? isProbeProxyProtocolHeaderEnabled = default, bool? pickServerNameIndicationFromBackendSettings = default, NetworkProvisioningState? provisioningState = default, int? port = default, ETag? eTag = default)
-        {
-            return new ApplicationGatewayProbe(
-                id,
-                default,
-                name,
-                resourceType,
-                protocol is null && host is null && serverNameIndication is null && path is null && intervalInSeconds is null && timeoutInSeconds is null && unhealthyThreshold is null && pickHostNameFromBackendHttpSettings is null && pickHostNameFromBackendSettings is null && minServers is null && match is null && isProbeProxyProtocolHeaderEnabled is null && pickServerNameIndicationFromBackendSettings is null && provisioningState is null && port is null ? default : new ApplicationGatewayProbePropertiesFormat(
-                    protocol,
-                    host,
-                    serverNameIndication,
-                    path,
-                    intervalInSeconds,
-                    timeoutInSeconds,
-                    unhealthyThreshold,
-                    pickHostNameFromBackendHttpSettings,
-                    pickHostNameFromBackendSettings,
-                    minServers,
-                    match,
-                    isProbeProxyProtocolHeaderEnabled,
-                    pickServerNameIndicationFromBackendSettings,
-                    provisioningState,
-                    port,
-                    default),
-                eTag);
-        }
-
         /// <summary> Application gateway probe health response match. </summary>
         /// <param name="body"> Body that must be contained in the health response. Default value is empty. </param>
         /// <param name="statusCodes"> Allowed ranges of healthy status codes. Default range of healthy status codes is 200-399. </param>
@@ -1782,47 +1735,6 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="id"> Resource ID. </param>
         /// <param name="name"> Name of the resource. </param>
         /// <param name="resourceType"> Resource type. </param>
-        /// <param name="port"> The destination port on the backend. </param>
-        /// <param name="protocol"> The protocol used to communicate with the backend. </param>
-        /// <param name="timeoutInSeconds"> Connection timeout in seconds. Application Gateway will fail the request if response is not received within ConnectionTimeout. Acceptable values are from 1 second to 86400 seconds. </param>
-        /// <param name="trustedRootCertificates"> Array of references to application gateway trusted root certificates. </param>
-        /// <param name="hostName"> Server name indication to be sent to the backend servers for Tls protocol. </param>
-        /// <param name="pickHostNameFromBackendAddress"> Whether to pick server name indication from the host name of the backend server for Tls protocol. Default value is false. </param>
-        /// <param name="isL4ClientIPPreservationEnabled"> Whether to send Proxy Protocol header to backend servers over TCP or TLS protocols. Default value is false. </param>
-        /// <param name="pickServerNameIndicationFromBackendAddress"> Whether to pick server name indication from the backend server name for Tls protocol. Default value is false. </param>
-        /// <param name="isValidateCertChainAndExpiryEnabled"> Verify or skip both chain and expiry validations of the certificate on the backend server. Default is set to true. </param>
-        /// <param name="isValidateSniEnabled"> When enabled, verifies if the Common Name of the certificate provided by the backend server matches the Server Name Indication (SNI) value. Default value is true. </param>
-        /// <param name="provisioningState"> The provisioning state of the backend HTTP settings resource. </param>
-        /// <param name="probeId"> Resource ID. </param>
-        /// <param name="eTag"> A unique read-only string that changes whenever the resource is updated. </param>
-        /// <returns> A new <see cref="Models.ApplicationGatewayBackendSettings"/> instance for mocking. </returns>
-        public static ApplicationGatewayBackendSettings ApplicationGatewayBackendSettings(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, int? port = default, ApplicationGatewayProtocol? protocol = default, int? timeoutInSeconds = default, IEnumerable<WritableSubResource> trustedRootCertificates = default, string hostName = default, bool? pickHostNameFromBackendAddress = default, bool? isL4ClientIPPreservationEnabled = default, bool? pickServerNameIndicationFromBackendAddress = default, bool? isValidateCertChainAndExpiryEnabled = default, bool? isValidateSniEnabled = default, NetworkProvisioningState? provisioningState = default, ResourceIdentifier probeId = default, ETag? eTag = default)
-        {
-            return new ApplicationGatewayBackendSettings(
-                id,
-                default,
-                name,
-                resourceType,
-                port is null && protocol is null && timeoutInSeconds is null && probeId is null && trustedRootCertificates is null && hostName is null && pickHostNameFromBackendAddress is null && isL4ClientIPPreservationEnabled is null && pickServerNameIndicationFromBackendAddress is null && isValidateCertChainAndExpiryEnabled is null && isValidateSniEnabled is null && provisioningState is null ? default : new ApplicationGatewayBackendSettingsPropertiesFormat(
-                    port,
-                    protocol,
-                    timeoutInSeconds,
-                    probeId is null ? default : new NetworkSubResource(probeId, default),
-                    (trustedRootCertificates ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
-                    hostName,
-                    pickHostNameFromBackendAddress,
-                    isL4ClientIPPreservationEnabled,
-                    pickServerNameIndicationFromBackendAddress,
-                    isValidateCertChainAndExpiryEnabled,
-                    isValidateSniEnabled,
-                    provisioningState,
-                    default),
-                eTag);
-        }
-
-        /// <param name="id"> Resource ID. </param>
-        /// <param name="name"> Name of the resource. </param>
-        /// <param name="resourceType"> Resource type. </param>
         /// <param name="protocol"> Protocol of the HTTP listener. </param>
         /// <param name="hostName"> Host name of HTTP listener. </param>
         /// <param name="requireServerNameIndication"> Applicable only if protocol is https. Enables SNI for multi-hosting. </param>
@@ -2579,35 +2491,6 @@ namespace Azure.ResourceManager.Network.Models
         public static ApplicationGatewayBackendHealthServer ApplicationGatewayBackendHealthServer(string address = default, NetworkInterfaceIPConfigurationData ipConfiguration = default, ApplicationGatewayBackendHealthServerHealth? health = default, string healthProbeLog = default)
         {
             return new ApplicationGatewayBackendHealthServer(address, ipConfiguration, health, healthProbeLog, default);
-        }
-
-        /// <param name="protocol"> The protocol used for the probe. </param>
-        /// <param name="host"> Host name to send the probe to. </param>
-        /// <param name="serverNameIndication"> Server name indication for TLS protocol probe. </param>
-        /// <param name="path"> Relative path of probe. Valid path starts from '/'. Probe is sent to &lt;Protocol&gt;://&lt;host&gt;:&lt;port&gt;&lt;path&gt;. </param>
-        /// <param name="timeout"> The probe timeout in seconds. Probe marked as failed if valid response is not received with this timeout period. Acceptable values are from 1 second to 86400 seconds. </param>
-        /// <param name="pickHostNameFromBackendHttpSettings"> Whether the host header should be picked from the backend http settings. Default value is false. </param>
-        /// <param name="isProbeProxyProtocolHeaderEnabled"> Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false. </param>
-        /// <param name="pickServerNameIndicationFromBackendSettings"> Whether to pick server name indication from the backend settings for Tls protocol. Default value is true. </param>
-        /// <param name="match"> Criterion for classifying a healthy probe response. </param>
-        /// <param name="backendAddressPoolId"> Resource ID. </param>
-        /// <param name="backendHttpSettingsId"> Resource ID. </param>
-        /// <returns> A new <see cref="Models.ApplicationGatewayOnDemandProbe"/> instance for mocking. </returns>
-        public static ApplicationGatewayOnDemandProbe ApplicationGatewayOnDemandProbe(ApplicationGatewayProtocol? protocol = default, string host = default, string serverNameIndication = default, string path = default, int? timeout = default, bool? pickHostNameFromBackendHttpSettings = default, bool? isProbeProxyProtocolHeaderEnabled = default, bool? pickServerNameIndicationFromBackendSettings = default, ApplicationGatewayProbeHealthResponseMatch match = default, ResourceIdentifier backendAddressPoolId = default, ResourceIdentifier backendHttpSettingsId = default)
-        {
-            return new ApplicationGatewayOnDemandProbe(
-                protocol,
-                host,
-                serverNameIndication,
-                path,
-                timeout,
-                pickHostNameFromBackendHttpSettings,
-                isProbeProxyProtocolHeaderEnabled,
-                pickServerNameIndicationFromBackendSettings,
-                match,
-                backendAddressPoolId is null ? default : new NetworkSubResource(backendAddressPoolId, default),
-                backendHttpSettingsId is null ? default : new NetworkSubResource(backendHttpSettingsId, default),
-                default);
         }
 
         /// <summary> Result of on demand test probe. </summary>

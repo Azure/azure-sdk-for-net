@@ -81,23 +81,5 @@ namespace Azure.ResourceManager.Network
                 Properties.CreateMode = value;
             }
         }
-
-        /// <summary> The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}". </summary>
-        [WirePath("properties.remotePerimeterId")]
-        public string RemotePerimeterId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.RemotePerimeterId;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterProperties();
-                }
-                Properties.RemotePerimeterId = value;
-            }
-        }
     }
 }
