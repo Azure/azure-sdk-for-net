@@ -39,14 +39,5 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments
 
         /// <summary> The resource-specific properties for this resource. </summary>
         internal SqlGraphAssessmentOptionsProperties Properties { get; }
-
-        /// <summary> Gets or sets the edges. </summary>
-        public IDictionary<string, SqlAssessmentOptionsOutboundEdgeGroup> SqlGraphAssessmentOptionsEdges
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Edges;
-            }
-        }
     }
 }

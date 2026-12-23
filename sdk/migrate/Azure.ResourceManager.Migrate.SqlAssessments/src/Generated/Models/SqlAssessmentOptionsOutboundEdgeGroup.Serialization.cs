@@ -81,14 +81,14 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             }
             writer.WritePropertyName("targetLocations"u8);
             writer.WriteStartArray();
-            foreach (AzureLocation item in TargetLocations)
+            foreach (SqlAssessmentLocation item in TargetLocations)
             {
                 writer.WriteStringValue(item.ToString());
             }
             writer.WriteEndArray();
             writer.WritePropertyName("currencies"u8);
             writer.WriteStartArray();
-            foreach (AzureCurrency item in Currencies)
+            foreach (SqlAssessmentCurrency item in Currencies)
             {
                 writer.WriteStringValue(item.ToString());
             }
@@ -158,14 +158,14 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             writer.WriteEndArray();
             writer.WritePropertyName("azureOfferCode"u8);
             writer.WriteStartArray();
-            foreach (AzureOffer item in AzureOfferCode)
+            foreach (SqlAssessmentOffer item in AzureOfferCode)
             {
                 writer.WriteStringValue(item.ToString());
             }
             writer.WriteEndArray();
             writer.WritePropertyName("azureOfferCodeForVm"u8);
             writer.WriteStartArray();
-            foreach (AzureOffer item in AzureOfferCodeForVm)
+            foreach (SqlAssessmentOffer item in AzureOfferCodeForVm)
             {
                 writer.WriteStringValue(item.ToString());
             }
@@ -212,8 +212,8 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             {
                 return null;
             }
-            IList<AzureLocation> targetLocations = default;
-            IList<AzureCurrency> currencies = default;
+            IList<SqlAssessmentLocation> targetLocations = default;
+            IList<SqlAssessmentCurrency> currencies = default;
             IList<SavingsOptions> savingsOptions = default;
             IList<LicensingProgram> licensingProgram = default;
             IList<ComputeTier> computeTiers = default;
@@ -223,27 +223,27 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             IList<AzureVmFamily> azureVmFamilies = default;
             IList<VmFamilyCategoryItem> azureVmFamilyCategories = default;
             IList<PremiumDiskSupport> premiumDiskSupport = default;
-            IList<AzureOffer> azureOfferCode = default;
-            IList<AzureOffer> azureOfferCodeForVm = default;
+            IList<SqlAssessmentOffer> azureOfferCode = default;
+            IList<SqlAssessmentOffer> azureOfferCodeForVm = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("targetLocations"u8))
                 {
-                    List<AzureLocation> array = new List<AzureLocation>();
+                    List<SqlAssessmentLocation> array = new List<SqlAssessmentLocation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AzureLocation(item.GetString()));
+                        array.Add(new SqlAssessmentLocation(item.GetString()));
                     }
                     targetLocations = array;
                     continue;
                 }
                 if (prop.NameEquals("currencies"u8))
                 {
-                    List<AzureCurrency> array = new List<AzureCurrency>();
+                    List<SqlAssessmentCurrency> array = new List<SqlAssessmentCurrency>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AzureCurrency(item.GetString()));
+                        array.Add(new SqlAssessmentCurrency(item.GetString()));
                     }
                     currencies = array;
                     continue;
@@ -340,20 +340,20 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 }
                 if (prop.NameEquals("azureOfferCode"u8))
                 {
-                    List<AzureOffer> array = new List<AzureOffer>();
+                    List<SqlAssessmentOffer> array = new List<SqlAssessmentOffer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AzureOffer(item.GetString()));
+                        array.Add(new SqlAssessmentOffer(item.GetString()));
                     }
                     azureOfferCode = array;
                     continue;
                 }
                 if (prop.NameEquals("azureOfferCodeForVm"u8))
                 {
-                    List<AzureOffer> array = new List<AzureOffer>();
+                    List<SqlAssessmentOffer> array = new List<SqlAssessmentOffer>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AzureOffer(item.GetString()));
+                        array.Add(new SqlAssessmentOffer(item.GetString()));
                     }
                     azureOfferCodeForVm = array;
                     continue;
@@ -364,8 +364,8 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 }
             }
             return new SqlAssessmentOptionsOutboundEdgeGroup(
-                targetLocations ?? new ChangeTrackingList<AzureLocation>(),
-                currencies ?? new ChangeTrackingList<AzureCurrency>(),
+                targetLocations ?? new ChangeTrackingList<SqlAssessmentLocation>(),
+                currencies ?? new ChangeTrackingList<SqlAssessmentCurrency>(),
                 savingsOptions ?? new ChangeTrackingList<SavingsOptions>(),
                 licensingProgram ?? new ChangeTrackingList<LicensingProgram>(),
                 computeTiers ?? new ChangeTrackingList<ComputeTier>(),
@@ -375,8 +375,8 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 azureVmFamilies ?? new ChangeTrackingList<AzureVmFamily>(),
                 azureVmFamilyCategories ?? new ChangeTrackingList<VmFamilyCategoryItem>(),
                 premiumDiskSupport ?? new ChangeTrackingList<PremiumDiskSupport>(),
-                azureOfferCode ?? new ChangeTrackingList<AzureOffer>(),
-                azureOfferCodeForVm ?? new ChangeTrackingList<AzureOffer>(),
+                azureOfferCode ?? new ChangeTrackingList<SqlAssessmentOffer>(),
+                azureOfferCodeForVm ?? new ChangeTrackingList<SqlAssessmentOffer>(),
                 additionalBinaryDataProperties);
         }
     }

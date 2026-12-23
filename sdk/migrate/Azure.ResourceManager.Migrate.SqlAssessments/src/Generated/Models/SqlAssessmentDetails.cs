@@ -11,24 +11,24 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Assessment details class. </summary>
-    public partial class AssessmentDetails
+    public partial class SqlAssessmentDetails
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AssessmentDetails"/>. </summary>
-        public AssessmentDetails()
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentDetails"/>. </summary>
+        public SqlAssessmentDetails()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AssessmentDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentDetails"/>. </summary>
         /// <param name="confidenceRatingInPercentage"> Confidence Rating in Percentage. </param>
         /// <param name="pricesOn"> Last time when rates were queried. </param>
         /// <param name="createdOn"> Date and Time when assessment was created. </param>
         /// <param name="updatedOn"> Date and Time when assessment was last updated. </param>
         /// <param name="status"> Whether assessment is in valid state and all machines have been assessed. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AssessmentDetails(float? confidenceRatingInPercentage, DateTimeOffset? pricesOn, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, AssessmentStatus? status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlAssessmentDetails(float? confidenceRatingInPercentage, DateTimeOffset? pricesOn, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, SqlAssessmentStatus? status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConfidenceRatingInPercentage = confidenceRatingInPercentage;
             PricesOn = pricesOn;
@@ -51,6 +51,6 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public DateTimeOffset? UpdatedOn { get; }
 
         /// <summary> Whether assessment is in valid state and all machines have been assessed. </summary>
-        public AssessmentStatus? Status { get; }
+        public SqlAssessmentStatus? Status { get; }
     }
 }

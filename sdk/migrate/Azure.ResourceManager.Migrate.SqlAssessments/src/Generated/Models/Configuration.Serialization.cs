@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             {
                 return null;
             }
-            AzureTarget? azureTarget = default;
+            SqlAssessmentTarget? azureTarget = default;
             AssessmentSizingCriterion? sizingCriterion = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    azureTarget = new AzureTarget(prop.Value.GetString());
+                    azureTarget = new SqlAssessmentTarget(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sizingCriterion"u8))

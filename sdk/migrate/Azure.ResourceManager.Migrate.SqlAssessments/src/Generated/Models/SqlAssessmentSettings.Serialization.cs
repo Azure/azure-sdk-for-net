@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.SqlAssessments;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
@@ -77,7 +78,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             if (Optional.IsDefined(AzureLocation))
             {
                 writer.WritePropertyName("azureLocation"u8);
-                writer.WriteStringValue(AzureLocation);
+                writer.WriteStringValue(AzureLocation.Value);
             }
             if (Optional.IsDefined(Currency))
             {
@@ -133,7 +134,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             {
                 writer.WritePropertyName("preferredTargets"u8);
                 writer.WriteStartArray();
-                foreach (AzureTarget item in PreferredTargets)
+                foreach (SqlAssessmentTarget item in PreferredTargets)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -231,25 +232,25 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             {
                 return null;
             }
-            string azureLocation = default;
-            AzureCurrency? currency = default;
+            AzureLocation? azureLocation = default;
+            SqlAssessmentCurrency? currency = default;
             float? scalingFactor = default;
             float? discountPercentage = default;
             AssessmentSizingCriterion? sizingCriterion = default;
-            PerformanceData performanceData = default;
+            SqlAssessmentPerformanceConfiguration performanceData = default;
             SavingsSettings savingsSettings = default;
             BillingSettings billingSettings = default;
             EnvironmentType? environmentType = default;
             OSLicense? osLicense = default;
             EntityUptime entityUptime = default;
-            IList<AzureTarget> preferredTargets = default;
+            IList<SqlAssessmentTarget> preferredTargets = default;
             SqlMiSettingsV3 azureSqlManagedInstanceSettings = default;
             SqlDBSettingsV3 azureSqlDatabaseSettings = default;
             SqlVmSettings azureSqlVmSettings = default;
             MultiSubnetIntent? multiSubnetIntent = default;
             AsyncCommitModeIntent? asyncCommitModeIntent = default;
             bool? isInternetAccessAvailable = default;
-            AzureLocation? disasterRecoveryLocation = default;
+            SqlAssessmentLocation? disasterRecoveryLocation = default;
             bool? enableHadrAssessment = default;
             AzureSecurityOfferingType? azureSecurityOfferingType = default;
             SqlServerLicense? sqlServerLicense = default;
@@ -258,7 +259,11 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             {
                 if (prop.NameEquals("azureLocation"u8))
                 {
-                    azureLocation = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    azureLocation = new AzureLocation(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("currency"u8))
@@ -267,7 +272,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    currency = new AzureCurrency(prop.Value.GetString());
+                    currency = new SqlAssessmentCurrency(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("scalingFactor"u8))
@@ -303,7 +308,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    performanceData = PerformanceData.DeserializePerformanceData(prop.Value, options);
+                    performanceData = SqlAssessmentPerformanceConfiguration.DeserializeSqlAssessmentPerformanceConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("savingsSettings"u8))
@@ -357,10 +362,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    List<AzureTarget> array = new List<AzureTarget>();
+                    List<SqlAssessmentTarget> array = new List<SqlAssessmentTarget>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AzureTarget(item.GetString()));
+                        array.Add(new SqlAssessmentTarget(item.GetString()));
                     }
                     preferredTargets = array;
                     continue;
@@ -425,7 +430,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    disasterRecoveryLocation = new AzureLocation(prop.Value.GetString());
+                    disasterRecoveryLocation = new SqlAssessmentLocation(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("enableHadrAssessment"u8))
@@ -472,7 +477,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 environmentType,
                 osLicense,
                 entityUptime,
-                preferredTargets ?? new ChangeTrackingList<AzureTarget>(),
+                preferredTargets ?? new ChangeTrackingList<SqlAssessmentTarget>(),
                 azureSqlManagedInstanceSettings,
                 azureSqlDatabaseSettings,
                 azureSqlVmSettings,

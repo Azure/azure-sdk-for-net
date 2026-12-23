@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="moreInformation"> The more information list. </param>
         /// <param name="impactedObjects"> Gets the list of impacted objects. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlAssessmentMigrationIssue(string issueCode, MigrationIssuesCategory? issueCategory, string issueDescription, string possibleCause, IReadOnlyList<string> recommendedActions, IReadOnlyList<MoreInformation> moreInformation, IReadOnlyList<ImpactedAssessmentObject> impactedObjects, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlAssessmentMigrationIssue(string issueCode, SqlMigrationIssueCategory? issueCategory, string issueDescription, string possibleCause, IReadOnlyList<string> recommendedActions, IReadOnlyList<MoreInformation> moreInformation, IReadOnlyList<ImpactedAssessmentObject> impactedObjects, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IssueCode = issueCode;
             IssueCategory = issueCategory;
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public string IssueCode { get; }
 
         /// <summary> The issue category. </summary>
-        public MigrationIssuesCategory? IssueCategory { get; }
+        public SqlMigrationIssueCategory? IssueCategory { get; }
 
         /// <summary> The issue description. </summary>
         public string IssueDescription { get; }

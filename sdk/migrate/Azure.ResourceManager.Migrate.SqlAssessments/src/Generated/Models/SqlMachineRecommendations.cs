@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         {
             TotalCost = new ChangeTrackingList<CostDetailsCommon>();
             TotalSavings = new ChangeTrackingList<SavingsDetailsCommon>();
-            MigrationIssues = new ChangeTrackingList<MigrationIssues>();
+            MigrationIssues = new ChangeTrackingList<SqlMigrationIssue>();
             Skus = new ChangeTrackingList<SkusMigrationSuitability>();
             MigrationGuidelines = new ChangeTrackingList<SqlMigrationGuideline>();
         }
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="skus"> The Skus list. </param>
         /// <param name="migrationGuidelines"> Gets the list of migration guidelines applicable to this target. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlMachineRecommendations(Configuration configuration, RecommendedFor recommendedFor, MigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<CostDetailsCommon> totalCost, IReadOnlyList<SavingsDetailsCommon> totalSavings, IReadOnlyList<MigrationIssues> migrationIssues, IReadOnlyList<SkusMigrationSuitability> skus, IReadOnlyList<SqlMigrationGuideline> migrationGuidelines, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlMachineRecommendations(Configuration configuration, RecommendedFor recommendedFor, SqlAssessmentMigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<CostDetailsCommon> totalCost, IReadOnlyList<SavingsDetailsCommon> totalSavings, IReadOnlyList<SqlMigrationIssue> migrationIssues, IReadOnlyList<SkusMigrationSuitability> skus, IReadOnlyList<SqlMigrationGuideline> migrationGuidelines, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Configuration = configuration;
             RecommendedFor = recommendedFor;
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         internal RecommendedFor RecommendedFor { get; }
 
         /// <summary> The migration Platform. </summary>
-        public MigrationPlatform? MigrationPlatform { get; }
+        public SqlAssessmentMigrationPlatform? MigrationPlatform { get; }
 
         /// <summary> The confidence score. </summary>
         public float? ConfidenceScore { get; }
@@ -81,22 +81,13 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public IReadOnlyList<SavingsDetailsCommon> TotalSavings { get; }
 
         /// <summary> The migration issues list. </summary>
-        public IReadOnlyList<MigrationIssues> MigrationIssues { get; }
+        public IReadOnlyList<SqlMigrationIssue> MigrationIssues { get; }
 
         /// <summary> The Skus list. </summary>
         public IReadOnlyList<SkusMigrationSuitability> Skus { get; }
 
         /// <summary> Gets the list of migration guidelines applicable to this target. </summary>
         public IReadOnlyList<SqlMigrationGuideline> MigrationGuidelines { get; }
-
-        /// <summary> The list of strategy type. </summary>
-        public IReadOnlyList<StrategyType> RecommendedForStrategies
-        {
-            get
-            {
-                return RecommendedFor is null ? default : RecommendedFor.Strategies;
-            }
-        }
 
         /// <summary> The migration suitability. </summary>
         public CloudSuitabilityCommon? MigrationSuitabilityReadiness

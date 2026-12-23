@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Migration Issues Category. </summary>
-    public readonly partial struct MigrationIssuesCategory : IEquatable<MigrationIssuesCategory>
+    public readonly partial struct SqlMigrationIssueCategory : IEquatable<SqlMigrationIssueCategory>
     {
         private readonly string _value;
         /// <summary> Issue - Migration Issues Category. </summary>
@@ -22,10 +22,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> Internal - Migration Issues Category. </summary>
         private const string InternalValue = "Internal";
 
-        /// <summary> Initializes a new instance of <see cref="MigrationIssuesCategory"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlMigrationIssueCategory"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public MigrationIssuesCategory(string value)
+        public SqlMigrationIssueCategory(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -33,38 +33,38 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Issue - Migration Issues Category. </summary>
-        public static MigrationIssuesCategory Issue { get; } = new MigrationIssuesCategory(IssueValue);
+        public static SqlMigrationIssueCategory Issue { get; } = new SqlMigrationIssueCategory(IssueValue);
 
         /// <summary> Warning - Migration Issues Category. </summary>
-        public static MigrationIssuesCategory Warning { get; } = new MigrationIssuesCategory(WarningValue);
+        public static SqlMigrationIssueCategory Warning { get; } = new SqlMigrationIssueCategory(WarningValue);
 
         /// <summary> Internal - Migration Issues Category. </summary>
-        public static MigrationIssuesCategory Internal { get; } = new MigrationIssuesCategory(InternalValue);
+        public static SqlMigrationIssueCategory Internal { get; } = new SqlMigrationIssueCategory(InternalValue);
 
-        /// <summary> Determines if two <see cref="MigrationIssuesCategory"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlMigrationIssueCategory"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(MigrationIssuesCategory left, MigrationIssuesCategory right) => left.Equals(right);
+        public static bool operator ==(SqlMigrationIssueCategory left, SqlMigrationIssueCategory right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="MigrationIssuesCategory"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlMigrationIssueCategory"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(MigrationIssuesCategory left, MigrationIssuesCategory right) => !left.Equals(right);
+        public static bool operator !=(SqlMigrationIssueCategory left, SqlMigrationIssueCategory right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="MigrationIssuesCategory"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlMigrationIssueCategory"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrationIssuesCategory(string value) => new MigrationIssuesCategory(value);
+        public static implicit operator SqlMigrationIssueCategory(string value) => new SqlMigrationIssueCategory(value);
 
-        /// <summary> Converts a string to a <see cref="MigrationIssuesCategory"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlMigrationIssueCategory"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrationIssuesCategory?(string value) => value == null ? (MigrationIssuesCategory?)null : new MigrationIssuesCategory(value);
+        public static implicit operator SqlMigrationIssueCategory?(string value) => value == null ? (SqlMigrationIssueCategory?)null : new SqlMigrationIssueCategory(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MigrationIssuesCategory other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlMigrationIssueCategory other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(MigrationIssuesCategory other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlMigrationIssueCategory other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

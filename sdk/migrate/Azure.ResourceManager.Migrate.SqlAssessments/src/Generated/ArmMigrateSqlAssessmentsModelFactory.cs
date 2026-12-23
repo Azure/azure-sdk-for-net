@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="details"> Gets or sets the details of the assessment. </param>
         /// <param name="fallbackMachineAssessmentArmId"> Gets or sets the machine assessment ARM ID for VM fallback. </param>
         /// <returns> A new <see cref="Models.SqlAssessmentV3Properties"/> instance for mocking. </returns>
-        public static SqlAssessmentV3Properties SqlAssessmentV3Properties(ProvisioningState? provisioningState = default, Scope scope = default, SqlAssessmentSettings settings = default, AssessmentDetails details = default, string fallbackMachineAssessmentArmId = default)
+        public static SqlAssessmentV3Properties SqlAssessmentV3Properties(ProvisioningState? provisioningState = default, Scope scope = default, SqlAssessmentSettings settings = default, SqlAssessmentDetails details = default, ResourceIdentifier fallbackMachineAssessmentArmId = default)
         {
             return new SqlAssessmentV3Properties(
                 provisioningState,
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="serverGroupId"> The server group arm id. </param>
         /// <param name="azureResourceGraphQuery"> The ARG query. </param>
         /// <returns> A new <see cref="Models.Scope"/> instance for mocking. </returns>
-        public static Scope Scope(ScopeType? scopeType = default, string serverGroupId = default, string azureResourceGraphQuery = default)
+        public static Scope Scope(ScopeType? scopeType = default, ResourceIdentifier serverGroupId = default, string azureResourceGraphQuery = default)
         {
             return new Scope(scopeType, serverGroupId, azureResourceGraphQuery, default);
         }
@@ -98,9 +98,9 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="azureSecurityOfferingType"> Gets or sets a value indicating azure security offering type. </param>
         /// <param name="sqlServerLicense"> SQL server license. </param>
         /// <returns> A new <see cref="Models.SqlAssessmentSettings"/> instance for mocking. </returns>
-        public static SqlAssessmentSettings SqlAssessmentSettings(string azureLocation = default, AzureCurrency? currency = default, float? scalingFactor = default, float? discountPercentage = default, AssessmentSizingCriterion? sizingCriterion = default, PerformanceData performanceData = default, SavingsSettings savingsSettings = default, BillingSettings billingSettings = default, EnvironmentType? environmentType = default, OSLicense? osLicense = default, EntityUptime entityUptime = default, IEnumerable<AzureTarget> preferredTargets = default, SqlMiSettingsV3 azureSqlManagedInstanceSettings = default, SqlDBSettingsV3 azureSqlDatabaseSettings = default, IEnumerable<AzureVmFamily> azureSqlVmInstanceSeries = default, MultiSubnetIntent? multiSubnetIntent = default, AsyncCommitModeIntent? asyncCommitModeIntent = default, bool? isInternetAccessAvailable = default, AzureLocation? disasterRecoveryLocation = default, bool? enableHadrAssessment = default, AzureSecurityOfferingType? azureSecurityOfferingType = default, SqlServerLicense? sqlServerLicense = default)
+        public static SqlAssessmentSettings SqlAssessmentSettings(AzureLocation? azureLocation = default, SqlAssessmentCurrency? currency = default, float? scalingFactor = default, float? discountPercentage = default, AssessmentSizingCriterion? sizingCriterion = default, SqlAssessmentPerformanceConfiguration performanceData = default, SavingsSettings savingsSettings = default, BillingSettings billingSettings = default, EnvironmentType? environmentType = default, OSLicense? osLicense = default, EntityUptime entityUptime = default, IEnumerable<SqlAssessmentTarget> preferredTargets = default, SqlMiSettingsV3 azureSqlManagedInstanceSettings = default, SqlDBSettingsV3 azureSqlDatabaseSettings = default, IEnumerable<AzureVmFamily> azureSqlVmInstanceSeries = default, MultiSubnetIntent? multiSubnetIntent = default, AsyncCommitModeIntent? asyncCommitModeIntent = default, bool? isInternetAccessAvailable = default, SqlAssessmentLocation? disasterRecoveryLocation = default, bool? enableHadrAssessment = default, AzureSecurityOfferingType? azureSecurityOfferingType = default, SqlServerLicense? sqlServerLicense = default)
         {
-            preferredTargets ??= new ChangeTrackingList<AzureTarget>();
+            preferredTargets ??= new ChangeTrackingList<SqlAssessmentTarget>();
 
             return new SqlAssessmentSettings(
                 azureLocation,
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 environmentType,
                 osLicense,
                 entityUptime,
-                (preferredTargets ?? new ChangeTrackingList<AzureTarget>()).ToList(),
+                (preferredTargets ?? new ChangeTrackingList<SqlAssessmentTarget>()).ToList(),
                 azureSqlManagedInstanceSettings,
                 azureSqlDatabaseSettings,
                 azureSqlVmInstanceSeries is null ? default : new SqlVmSettings((azureSqlVmInstanceSeries ?? new ChangeTrackingList<AzureVmFamily>()).ToList(), default),
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// </param>
         /// <param name="perfDataStartsOn"> Gets or sets the start time to consider performance data for assessment. </param>
         /// <param name="perfDataEndsOn"> Gets or sets the end time to consider performance data for assessment. </param>
-        /// <returns> A new <see cref="Models.PerformanceData"/> instance for mocking. </returns>
-        public static PerformanceData PerformanceData(Percentile? percentile = default, TimeRange? timeRange = default, DateTimeOffset? perfDataStartsOn = default, DateTimeOffset? perfDataEndsOn = default)
+        /// <returns> A new <see cref="Models.SqlAssessmentPerformanceConfiguration"/> instance for mocking. </returns>
+        public static SqlAssessmentPerformanceConfiguration SqlAssessmentPerformanceConfiguration(Percentile? percentile = default, TimeRange? timeRange = default, DateTimeOffset? perfDataStartsOn = default, DateTimeOffset? perfDataEndsOn = default)
         {
-            return new PerformanceData(percentile, timeRange, perfDataStartsOn, perfDataEndsOn, default);
+            return new SqlAssessmentPerformanceConfiguration(percentile, timeRange, perfDataStartsOn, perfDataEndsOn, default);
         }
 
         /// <summary> Savings settings class. </summary>
         /// <param name="savingsOptions"> Gets or sets the savings options. </param>
         /// <param name="azureOfferCode"> Gets or sets the Azure offer code. </param>
         /// <returns> A new <see cref="Models.SavingsSettings"/> instance for mocking. </returns>
-        public static SavingsSettings SavingsSettings(SavingsOptions? savingsOptions = default, AzureOffer? azureOfferCode = default)
+        public static SavingsSettings SavingsSettings(SavingsOptions? savingsOptions = default, SqlAssessmentOffer? azureOfferCode = default)
         {
             return new SavingsSettings(savingsOptions, azureOfferCode, default);
         }
@@ -198,10 +198,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="createdOn"> Date and Time when assessment was created. </param>
         /// <param name="updatedOn"> Date and Time when assessment was last updated. </param>
         /// <param name="status"> Whether assessment is in valid state and all machines have been assessed. </param>
-        /// <returns> A new <see cref="Models.AssessmentDetails"/> instance for mocking. </returns>
-        public static AssessmentDetails AssessmentDetails(float? confidenceRatingInPercentage = default, DateTimeOffset? pricesOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, AssessmentStatus? status = default)
+        /// <returns> A new <see cref="Models.SqlAssessmentDetails"/> instance for mocking. </returns>
+        public static SqlAssessmentDetails SqlAssessmentDetails(float? confidenceRatingInPercentage = default, DateTimeOffset? pricesOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, SqlAssessmentStatus? status = default)
         {
-            return new AssessmentDetails(
+            return new SqlAssessmentDetails(
                 confidenceRatingInPercentage,
                 pricesOn,
                 createdOn,
@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="assessmentReportUri"> Hyperlink to download report. </param>
         /// <param name="expiresOn"> Expiry date of download url. </param>
         /// <returns> A new <see cref="Models.DownloadUri"/> instance for mocking. </returns>
-        public static DownloadUri DownloadUri(string assessmentReportUri = default, DateTimeOffset expiresOn = default)
+        public static DownloadUri DownloadUri(Uri assessmentReportUri = default, DateTimeOffset expiresOn = default)
         {
             return new DownloadUri(assessmentReportUri, expiresOn, default);
         }
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="createdOn"> When was machine first created. </param>
         /// <param name="updatedOn"> When was machine last updated. </param>
         /// <returns> A new <see cref="Models.AssessedSqlMachineV3Properties"/> instance for mocking. </returns>
-        public static AssessedSqlMachineV3Properties AssessedSqlMachineV3Properties(MigrateWorkloadType? workloadType = default, IEnumerable<Linkages> linkages = default, IEnumerable<SqlMachineRecommendations> recommendations = default, SqlMachineExtendedDetails extendedDetails = default, AssessedMachineType? assessedMachineType = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default)
+        public static AssessedSqlMachineV3Properties AssessedSqlMachineV3Properties(SqlAssessmentWorkloadType? workloadType = default, IEnumerable<Linkages> linkages = default, IEnumerable<SqlMachineRecommendations> recommendations = default, SqlMachineExtendedDetails extendedDetails = default, AssessedMachineType? assessedMachineType = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default)
         {
             linkages ??= new ChangeTrackingList<Linkages>();
             recommendations ??= new ChangeTrackingList<SqlMachineRecommendations>();
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="kind"> The linkage kind. </param>
         /// <param name="armId"> The arm id. </param>
         /// <returns> A new <see cref="Models.Linkages"/> instance for mocking. </returns>
-        public static Linkages Linkages(string workloadName = default, LinkageType? linkageType = default, LinkageKind? kind = default, string armId = default)
+        public static Linkages Linkages(string workloadName = default, LinkageType? linkageType = default, LinkageKind? kind = default, ResourceIdentifier armId = default)
         {
             return new Linkages(workloadName, linkageType, kind, armId, default);
         }
@@ -292,11 +292,11 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="skus"> The Skus list. </param>
         /// <param name="migrationGuidelines"> Gets the list of migration guidelines applicable to this target. </param>
         /// <returns> A new <see cref="Models.SqlMachineRecommendations"/> instance for mocking. </returns>
-        public static SqlMachineRecommendations SqlMachineRecommendations(Configuration configuration = default, IEnumerable<StrategyType> recommendedForStrategies = default, MigrationPlatform? migrationPlatform = default, float? confidenceScore = default, CloudSuitabilityCommon? migrationSuitabilityReadiness = default, CloudSuitabilityCommon? securitySuitabilityReadiness = default, IEnumerable<CostDetailsCommon> totalCost = default, IEnumerable<SavingsDetailsCommon> totalSavings = default, IEnumerable<MigrationIssues> migrationIssues = default, IEnumerable<SkusMigrationSuitability> skus = default, IEnumerable<SqlMigrationGuideline> migrationGuidelines = default)
+        public static SqlMachineRecommendations SqlMachineRecommendations(Configuration configuration = default, IEnumerable<StrategyType> recommendedForStrategies = default, SqlAssessmentMigrationPlatform? migrationPlatform = default, float? confidenceScore = default, CloudSuitabilityCommon? migrationSuitabilityReadiness = default, CloudSuitabilityCommon? securitySuitabilityReadiness = default, IEnumerable<CostDetailsCommon> totalCost = default, IEnumerable<SavingsDetailsCommon> totalSavings = default, IEnumerable<SqlMigrationIssue> migrationIssues = default, IEnumerable<SkusMigrationSuitability> skus = default, IEnumerable<SqlMigrationGuideline> migrationGuidelines = default)
         {
             totalCost ??= new ChangeTrackingList<CostDetailsCommon>();
             totalSavings ??= new ChangeTrackingList<SavingsDetailsCommon>();
-            migrationIssues ??= new ChangeTrackingList<MigrationIssues>();
+            migrationIssues ??= new ChangeTrackingList<SqlMigrationIssue>();
             skus ??= new ChangeTrackingList<SkusMigrationSuitability>();
             migrationGuidelines ??= new ChangeTrackingList<SqlMigrationGuideline>();
 
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 securitySuitabilityReadiness is null ? default : new SecuritySuitability(securitySuitabilityReadiness, default),
                 (totalCost ?? new ChangeTrackingList<CostDetailsCommon>()).ToList(),
                 (totalSavings ?? new ChangeTrackingList<SavingsDetailsCommon>()).ToList(),
-                (migrationIssues ?? new ChangeTrackingList<MigrationIssues>()).ToList(),
+                (migrationIssues ?? new ChangeTrackingList<SqlMigrationIssue>()).ToList(),
                 (skus ?? new ChangeTrackingList<SkusMigrationSuitability>()).ToList(),
                 (migrationGuidelines ?? new ChangeTrackingList<SqlMigrationGuideline>()).ToList(),
                 default);
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="azureTarget"> The azure target. </param>
         /// <param name="sizingCriterion"> The azure target. </param>
         /// <returns> A new <see cref="Models.Configuration"/> instance for mocking. </returns>
-        public static Configuration Configuration(AzureTarget? azureTarget = default, AssessmentSizingCriterion? sizingCriterion = default)
+        public static Configuration Configuration(SqlAssessmentTarget? azureTarget = default, AssessmentSizingCriterion? sizingCriterion = default)
         {
             return new Configuration(azureTarget, sizingCriterion, default);
         }
@@ -371,13 +371,13 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="possibleCause"> The possible causes. </param>
         /// <param name="recommendedActions"> The recommended action. </param>
         /// <param name="moreInformation"> The more information list. </param>
-        /// <returns> A new <see cref="Models.MigrationIssues"/> instance for mocking. </returns>
-        public static MigrationIssues MigrationIssues(string issueCode = default, MigrationIssuesCategory? issueCategory = default, string issueDescription = default, string possibleCause = default, IEnumerable<string> recommendedActions = default, IEnumerable<MoreInformation> moreInformation = default)
+        /// <returns> A new <see cref="Models.SqlMigrationIssue"/> instance for mocking. </returns>
+        public static SqlMigrationIssue SqlMigrationIssue(string issueCode = default, SqlMigrationIssueCategory? issueCategory = default, string issueDescription = default, string possibleCause = default, IEnumerable<string> recommendedActions = default, IEnumerable<MoreInformation> moreInformation = default)
         {
             recommendedActions ??= new ChangeTrackingList<string>();
             moreInformation ??= new ChangeTrackingList<MoreInformation>();
 
-            return new MigrationIssues(
+            return new SqlMigrationIssue(
                 issueCode,
                 issueCategory,
                 issueDescription,
@@ -391,7 +391,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="title"> The title of the information. </param>
         /// <param name="uri"> The URL of the information. </param>
         /// <returns> A new <see cref="Models.MoreInformation"/> instance for mocking. </returns>
-        public static MoreInformation MoreInformation(string title = default, string uri = default)
+        public static MoreInformation MoreInformation(string title = default, Uri uri = default)
         {
             return new MoreInformation(title, uri, default);
         }
@@ -586,11 +586,11 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="netGigabytesTransmittedPerMonth"> Gets the net gigabytes transmitted per month. </param>
         /// <param name="macAddress"> Gets the mac address. </param>
         /// <param name="ipAddresses"> Gets the ip addresses. </param>
-        /// <param name="megabytesPerSecondRecieved"> Gets the megabytes per second received. </param>
+        /// <param name="megabytesPerSecondReceived"> Gets the megabytes per second received. </param>
         /// <param name="megabytesPerSecondTransmitted"> Gets the megabytes per second transmitted. </param>
         /// <param name="displayName"> Display Name of the Machine. </param>
         /// <returns> A new <see cref="Models.AssessedSqlNetworkAdaptersV3"/> instance for mocking. </returns>
-        public static AssessedSqlNetworkAdaptersV3 AssessedSqlNetworkAdaptersV3(string name = default, float? netGigabytesTransmittedPerMonth = default, string macAddress = default, IEnumerable<string> ipAddresses = default, float? megabytesPerSecondRecieved = default, float? megabytesPerSecondTransmitted = default, string displayName = default)
+        public static AssessedSqlNetworkAdaptersV3 AssessedSqlNetworkAdaptersV3(string name = default, float? netGigabytesTransmittedPerMonth = default, string macAddress = default, IEnumerable<string> ipAddresses = default, float? megabytesPerSecondReceived = default, float? megabytesPerSecondTransmitted = default, string displayName = default)
         {
             ipAddresses ??= new ChangeTrackingList<string>();
 
@@ -599,7 +599,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 netGigabytesTransmittedPerMonth,
                 macAddress,
                 (ipAddresses ?? new ChangeTrackingList<string>()).ToList(),
-                megabytesPerSecondRecieved,
+                megabytesPerSecondReceived,
                 megabytesPerSecondTransmitted,
                 displayName,
                 default);
@@ -631,7 +631,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="createdOn"> When was assessed SQL instance first created. </param>
         /// <param name="updatedOn"> When was assessed SQL instance last updated. </param>
         /// <returns> A new <see cref="Models.AssessedSqlInstanceV3Properties"/> instance for mocking. </returns>
-        public static AssessedSqlInstanceV3Properties AssessedSqlInstanceV3Properties(MigrateWorkloadType? workloadType = default, IEnumerable<Linkages> linkages = default, IEnumerable<SqlEntityRecommendations> recommendations = default, SqlInstanceExtendedDetails extendedDetails = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default)
+        public static AssessedSqlInstanceV3Properties AssessedSqlInstanceV3Properties(SqlAssessmentWorkloadType? workloadType = default, IEnumerable<Linkages> linkages = default, IEnumerable<SqlEntityRecommendations> recommendations = default, SqlInstanceExtendedDetails extendedDetails = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default)
         {
             linkages ??= new ChangeTrackingList<Linkages>();
             recommendations ??= new ChangeTrackingList<SqlEntityRecommendations>();
@@ -663,7 +663,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="migrationTargetPlatform"> Gets the migration target platform. </param>
         /// <param name="fallbackMachineAssessmentArmId"> Gets or sets the machine assessment ARM ID for VM fallback. </param>
         /// <returns> A new <see cref="Models.SqlEntityRecommendations"/> instance for mocking. </returns>
-        public static SqlEntityRecommendations SqlEntityRecommendations(Configuration configuration = default, IEnumerable<StrategyType> recommendedForStrategies = default, MigrationPlatform? migrationPlatform = default, float? confidenceScore = default, CloudSuitabilityCommon? migrationSuitabilityReadiness = default, CloudSuitabilityCommon? securitySuitabilityReadiness = default, IEnumerable<CostDetailsCommon> totalCost = default, IEnumerable<SavingsDetailsCommon> totalSavings = default, IEnumerable<SqlAssessmentMigrationIssue> migrationIssues = default, IEnumerable<SkusMigrationSuitability> skus = default, bool? shouldProvisionReplicas = default, SkuReplicationMode? skuReplicationMode = default, IEnumerable<SqlMigrationGuideline> migrationGuidelines = default, IEnumerable<SqlRecommendationReasoning> recommendationReasonings = default, TargetType? migrationTargetPlatform = default, string fallbackMachineAssessmentArmId = default)
+        public static SqlEntityRecommendations SqlEntityRecommendations(Configuration configuration = default, IEnumerable<StrategyType> recommendedForStrategies = default, SqlAssessmentMigrationPlatform? migrationPlatform = default, float? confidenceScore = default, CloudSuitabilityCommon? migrationSuitabilityReadiness = default, CloudSuitabilityCommon? securitySuitabilityReadiness = default, IEnumerable<CostDetailsCommon> totalCost = default, IEnumerable<SavingsDetailsCommon> totalSavings = default, IEnumerable<SqlAssessmentMigrationIssue> migrationIssues = default, IEnumerable<SkusMigrationSuitability> skus = default, bool? shouldProvisionReplicas = default, SkuReplicationMode? skuReplicationMode = default, IEnumerable<SqlMigrationGuideline> migrationGuidelines = default, IEnumerable<SqlRecommendationReasoning> recommendationReasonings = default, TargetType? migrationTargetPlatform = default, ResourceIdentifier fallbackMachineAssessmentArmId = default)
         {
             totalCost ??= new ChangeTrackingList<CostDetailsCommon>();
             totalSavings ??= new ChangeTrackingList<SavingsDetailsCommon>();
@@ -701,7 +701,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="moreInformation"> The more information list. </param>
         /// <param name="impactedObjects"> Gets the list of impacted objects. </param>
         /// <returns> A new <see cref="Models.SqlAssessmentMigrationIssue"/> instance for mocking. </returns>
-        public static SqlAssessmentMigrationIssue SqlAssessmentMigrationIssue(string issueCode = default, MigrationIssuesCategory? issueCategory = default, string issueDescription = default, string possibleCause = default, IEnumerable<string> recommendedActions = default, IEnumerable<MoreInformation> moreInformation = default, IEnumerable<ImpactedAssessmentObject> impactedObjects = default)
+        public static SqlAssessmentMigrationIssue SqlAssessmentMigrationIssue(string issueCode = default, SqlMigrationIssueCategory? issueCategory = default, string issueDescription = default, string possibleCause = default, IEnumerable<string> recommendedActions = default, IEnumerable<MoreInformation> moreInformation = default, IEnumerable<ImpactedAssessmentObject> impactedObjects = default)
         {
             recommendedActions ??= new ChangeTrackingList<string>();
             moreInformation ??= new ChangeTrackingList<MoreInformation>();
@@ -899,7 +899,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="createdOn"> When was assessed SQL database first created. </param>
         /// <param name="updatedOn"> When was assessed SQL database last updated. </param>
         /// <returns> A new <see cref="Models.AssessedSqlDatabaseV3Properties"/> instance for mocking. </returns>
-        public static AssessedSqlDatabaseV3Properties AssessedSqlDatabaseV3Properties(MigrateWorkloadType? workloadType = default, IEnumerable<Linkages> linkages = default, IEnumerable<SqlEntityRecommendations> recommendations = default, SqlDBExtendedDetails extendedDetails = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default)
+        public static AssessedSqlDatabaseV3Properties AssessedSqlDatabaseV3Properties(SqlAssessmentWorkloadType? workloadType = default, IEnumerable<Linkages> linkages = default, IEnumerable<SqlEntityRecommendations> recommendations = default, SqlDBExtendedDetails extendedDetails = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default)
         {
             linkages ??= new ChangeTrackingList<Linkages>();
             recommendations ??= new ChangeTrackingList<SqlEntityRecommendations>();
@@ -959,7 +959,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="sqlAvailabilityGroupEntityId"> Gets the availability group entity id. </param>
         /// <param name="sqlAvailabilityReplicaId"> Gets the availability replica id. </param>
         /// <returns> A new <see cref="Models.SqlAvailabilityGroupDataOverview"/> instance for mocking. </returns>
-        public static SqlAvailabilityGroupDataOverview SqlAvailabilityGroupDataOverview(string availabilityGroupId = default, string availabilityGroupName = default, string sqlAvailabilityGroupSdsArmId = default, string sqlAvailabilityGroupEntityId = default, string sqlAvailabilityReplicaId = default)
+        public static SqlAvailabilityGroupDataOverview SqlAvailabilityGroupDataOverview(string availabilityGroupId = default, string availabilityGroupName = default, ResourceIdentifier sqlAvailabilityGroupSdsArmId = default, string sqlAvailabilityGroupEntityId = default, string sqlAvailabilityReplicaId = default)
         {
             return new SqlAvailabilityGroupDataOverview(
                 availabilityGroupId,
@@ -1022,7 +1022,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="platform"> The migration platform. </param>
         /// <param name="count"> The count of a type of source. </param>
         /// <returns> A new <see cref="Models.SourceDetails"/> instance for mocking. </returns>
-        public static SourceDetails SourceDetails(AssessmentSource? sourceName = default, MigrateWorkloadType? sourceType = default, MigrationPlatform? platform = default, int? count = default)
+        public static SourceDetails SourceDetails(SqlAssessmentSource? sourceName = default, SqlAssessmentWorkloadType? sourceType = default, SqlAssessmentMigrationPlatform? platform = default, int? count = default)
         {
             return new SourceDetails(sourceName, sourceType, platform, count, default);
         }
@@ -1033,7 +1033,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="platform"> The migration platform. </param>
         /// <param name="count"> The count of a type of source. </param>
         /// <returns> A new <see cref="Models.TargetDetails"/> instance for mocking. </returns>
-        public static TargetDetails TargetDetails(AzureTarget? targetName = default, MigrateWorkloadType? targetType = default, MigrationPlatform? platform = default, int? count = default)
+        public static TargetDetails TargetDetails(SqlAssessmentTarget? targetName = default, SqlAssessmentWorkloadType? targetType = default, SqlAssessmentMigrationPlatform? platform = default, int? count = default)
         {
             return new TargetDetails(targetName, targetType, platform, count, default);
         }
@@ -1049,7 +1049,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="savingsDetails"> The savings details. </param>
         /// <param name="confidenceScore"> The confidence score. </param>
         /// <returns> A new <see cref="Models.TargetSourcePair"/> instance for mocking. </returns>
-        public static TargetSourcePair TargetSourcePair(AssessmentSource? sourceRef = default, AzureTarget? targetRef = default, int? sourceCount = default, int? targetCount = default, MigrationDetails migrationDetails = default, IEnumerable<ManagementDetails> managementDetails = default, IEnumerable<CostDetailsCommon> costDetails = default, IEnumerable<SavingsDetailsCommon> savingsDetails = default, double? confidenceScore = default)
+        public static TargetSourcePair TargetSourcePair(SqlAssessmentSource? sourceRef = default, SqlAssessmentTarget? targetRef = default, int? sourceCount = default, int? targetCount = default, SqlAssessmentMigrationDetails migrationDetails = default, IEnumerable<ManagementDetails> managementDetails = default, IEnumerable<CostDetailsCommon> costDetails = default, IEnumerable<SavingsDetailsCommon> savingsDetails = default, double? confidenceScore = default)
         {
             managementDetails ??= new ChangeTrackingList<ManagementDetails>();
             costDetails ??= new ChangeTrackingList<CostDetailsCommon>();
@@ -1071,12 +1071,12 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> Migration details. </summary>
         /// <param name="readinessSummary"> The readiness summary. </param>
         /// <param name="migrationType"> The migration type. </param>
-        /// <returns> A new <see cref="Models.MigrationDetails"/> instance for mocking. </returns>
-        public static MigrationDetails MigrationDetails(IEnumerable<NameValuePairCloudSuitabilityCommon> readinessSummary = default, MigrationType? migrationType = default)
+        /// <returns> A new <see cref="Models.SqlAssessmentMigrationDetails"/> instance for mocking. </returns>
+        public static SqlAssessmentMigrationDetails SqlAssessmentMigrationDetails(IEnumerable<NameValuePairCloudSuitabilityCommon> readinessSummary = default, SqlAssessmentMigrationType? migrationType = default)
         {
             readinessSummary ??= new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>();
 
-            return new MigrationDetails((readinessSummary ?? new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>()).ToList(), migrationType, default);
+            return new SqlAssessmentMigrationDetails((readinessSummary ?? new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>()).ToList(), migrationType, default);
         }
 
         /// <summary> The generic name value pair. </summary>
@@ -1092,7 +1092,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="name"> The management summary name. </param>
         /// <param name="readinessSummary"> The management suitability summary. </param>
         /// <returns> A new <see cref="Models.ManagementDetails"/> instance for mocking. </returns>
-        public static ManagementDetails ManagementDetails(AzureManagementOfferingType? name = default, IEnumerable<NameValuePairCloudSuitabilityCommon> readinessSummary = default)
+        public static ManagementDetails ManagementDetails(SqlAssessmentManagementOfferingType? name = default, IEnumerable<NameValuePairCloudSuitabilityCommon> readinessSummary = default)
         {
             readinessSummary ??= new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>();
 
@@ -1131,10 +1131,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="azureOfferCode"> Gets or sets the Azure Offer Code. </param>
         /// <param name="azureOfferCodeForVm"> Gets or sets the Azure Offer Code. </param>
         /// <returns> A new <see cref="Models.SqlAssessmentOptionsOutboundEdgeGroup"/> instance for mocking. </returns>
-        public static SqlAssessmentOptionsOutboundEdgeGroup SqlAssessmentOptionsOutboundEdgeGroup(IEnumerable<AzureLocation> targetLocations = default, IEnumerable<AzureCurrency> currencies = default, IEnumerable<SavingsOptions> savingsOptions = default, IEnumerable<LicensingProgram> licensingProgram = default, IEnumerable<ComputeTier> computeTiers = default, IEnumerable<HardwareGeneration> hardwareGenerations = default, IEnumerable<TargetType> targetTypes = default, IEnumerable<AzureSqlServiceTier> serviceTiers = default, IEnumerable<AzureVmFamily> azureVmFamilies = default, IEnumerable<VmFamilyCategoryItem> azureVmFamilyCategories = default, IEnumerable<PremiumDiskSupport> premiumDiskSupport = default, IEnumerable<AzureOffer> azureOfferCode = default, IEnumerable<AzureOffer> azureOfferCodeForVm = default)
+        public static SqlAssessmentOptionsOutboundEdgeGroup SqlAssessmentOptionsOutboundEdgeGroup(IEnumerable<SqlAssessmentLocation> targetLocations = default, IEnumerable<SqlAssessmentCurrency> currencies = default, IEnumerable<SavingsOptions> savingsOptions = default, IEnumerable<LicensingProgram> licensingProgram = default, IEnumerable<ComputeTier> computeTiers = default, IEnumerable<HardwareGeneration> hardwareGenerations = default, IEnumerable<TargetType> targetTypes = default, IEnumerable<AzureSqlServiceTier> serviceTiers = default, IEnumerable<AzureVmFamily> azureVmFamilies = default, IEnumerable<VmFamilyCategoryItem> azureVmFamilyCategories = default, IEnumerable<PremiumDiskSupport> premiumDiskSupport = default, IEnumerable<SqlAssessmentOffer> azureOfferCode = default, IEnumerable<SqlAssessmentOffer> azureOfferCodeForVm = default)
         {
-            targetLocations ??= new ChangeTrackingList<AzureLocation>();
-            currencies ??= new ChangeTrackingList<AzureCurrency>();
+            targetLocations ??= new ChangeTrackingList<SqlAssessmentLocation>();
+            currencies ??= new ChangeTrackingList<SqlAssessmentCurrency>();
             savingsOptions ??= new ChangeTrackingList<SavingsOptions>();
             licensingProgram ??= new ChangeTrackingList<LicensingProgram>();
             computeTiers ??= new ChangeTrackingList<ComputeTier>();
@@ -1144,12 +1144,12 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             azureVmFamilies ??= new ChangeTrackingList<AzureVmFamily>();
             azureVmFamilyCategories ??= new ChangeTrackingList<VmFamilyCategoryItem>();
             premiumDiskSupport ??= new ChangeTrackingList<PremiumDiskSupport>();
-            azureOfferCode ??= new ChangeTrackingList<AzureOffer>();
-            azureOfferCodeForVm ??= new ChangeTrackingList<AzureOffer>();
+            azureOfferCode ??= new ChangeTrackingList<SqlAssessmentOffer>();
+            azureOfferCodeForVm ??= new ChangeTrackingList<SqlAssessmentOffer>();
 
             return new SqlAssessmentOptionsOutboundEdgeGroup(
-                (targetLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
-                (currencies ?? new ChangeTrackingList<AzureCurrency>()).ToList(),
+                (targetLocations ?? new ChangeTrackingList<SqlAssessmentLocation>()).ToList(),
+                (currencies ?? new ChangeTrackingList<SqlAssessmentCurrency>()).ToList(),
                 (savingsOptions ?? new ChangeTrackingList<SavingsOptions>()).ToList(),
                 (licensingProgram ?? new ChangeTrackingList<LicensingProgram>()).ToList(),
                 (computeTiers ?? new ChangeTrackingList<ComputeTier>()).ToList(),
@@ -1159,8 +1159,8 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 (azureVmFamilies ?? new ChangeTrackingList<AzureVmFamily>()).ToList(),
                 (azureVmFamilyCategories ?? new ChangeTrackingList<VmFamilyCategoryItem>()).ToList(),
                 (premiumDiskSupport ?? new ChangeTrackingList<PremiumDiskSupport>()).ToList(),
-                (azureOfferCode ?? new ChangeTrackingList<AzureOffer>()).ToList(),
-                (azureOfferCodeForVm ?? new ChangeTrackingList<AzureOffer>()).ToList(),
+                (azureOfferCode ?? new ChangeTrackingList<SqlAssessmentOffer>()).ToList(),
+                (azureOfferCodeForVm ?? new ChangeTrackingList<SqlAssessmentOffer>()).ToList(),
                 default);
         }
     }

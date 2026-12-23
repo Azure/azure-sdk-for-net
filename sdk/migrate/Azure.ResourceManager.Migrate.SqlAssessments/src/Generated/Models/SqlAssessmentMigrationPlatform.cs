@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Migration Platform. </summary>
-    public readonly partial struct MigrationPlatform : IEquatable<MigrationPlatform>
+    public readonly partial struct SqlAssessmentMigrationPlatform : IEquatable<SqlAssessmentMigrationPlatform>
     {
         private readonly string _value;
         /// <summary> Unknown - Migration Platform. </summary>
@@ -24,10 +24,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> SaaS - Migration Platform. </summary>
         private const string SaaSValue = "SaaS";
 
-        /// <summary> Initializes a new instance of <see cref="MigrationPlatform"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentMigrationPlatform"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public MigrationPlatform(string value)
+        public SqlAssessmentMigrationPlatform(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -35,41 +35,41 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Unknown - Migration Platform. </summary>
-        public static MigrationPlatform Unknown { get; } = new MigrationPlatform(UnknownValue);
+        public static SqlAssessmentMigrationPlatform Unknown { get; } = new SqlAssessmentMigrationPlatform(UnknownValue);
 
         /// <summary> PaaS - Migration Platform. </summary>
-        public static MigrationPlatform PaaS { get; } = new MigrationPlatform(PaaSValue);
+        public static SqlAssessmentMigrationPlatform PaaS { get; } = new SqlAssessmentMigrationPlatform(PaaSValue);
 
         /// <summary> IaaS - Migration Platform. </summary>
-        public static MigrationPlatform IaaS { get; } = new MigrationPlatform(IaaSValue);
+        public static SqlAssessmentMigrationPlatform IaaS { get; } = new SqlAssessmentMigrationPlatform(IaaSValue);
 
         /// <summary> SaaS - Migration Platform. </summary>
-        public static MigrationPlatform SaaS { get; } = new MigrationPlatform(SaaSValue);
+        public static SqlAssessmentMigrationPlatform SaaS { get; } = new SqlAssessmentMigrationPlatform(SaaSValue);
 
-        /// <summary> Determines if two <see cref="MigrationPlatform"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentMigrationPlatform"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(MigrationPlatform left, MigrationPlatform right) => left.Equals(right);
+        public static bool operator ==(SqlAssessmentMigrationPlatform left, SqlAssessmentMigrationPlatform right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="MigrationPlatform"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentMigrationPlatform"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(MigrationPlatform left, MigrationPlatform right) => !left.Equals(right);
+        public static bool operator !=(SqlAssessmentMigrationPlatform left, SqlAssessmentMigrationPlatform right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="MigrationPlatform"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentMigrationPlatform"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrationPlatform(string value) => new MigrationPlatform(value);
+        public static implicit operator SqlAssessmentMigrationPlatform(string value) => new SqlAssessmentMigrationPlatform(value);
 
-        /// <summary> Converts a string to a <see cref="MigrationPlatform"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentMigrationPlatform"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrationPlatform?(string value) => value == null ? (MigrationPlatform?)null : new MigrationPlatform(value);
+        public static implicit operator SqlAssessmentMigrationPlatform?(string value) => value == null ? (SqlAssessmentMigrationPlatform?)null : new SqlAssessmentMigrationPlatform(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MigrationPlatform other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlAssessmentMigrationPlatform other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(MigrationPlatform other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlAssessmentMigrationPlatform other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

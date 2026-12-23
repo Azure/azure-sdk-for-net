@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="platform"> The migration platform. </param>
         /// <param name="count"> The count of a type of source. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TargetDetails(AzureTarget? targetName, MigrateWorkloadType? targetType, MigrationPlatform? platform, int? count, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TargetDetails(SqlAssessmentTarget? targetName, SqlAssessmentWorkloadType? targetType, SqlAssessmentMigrationPlatform? platform, int? count, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TargetName = targetName;
             TargetType = targetType;
@@ -37,13 +37,13 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> The target name. </summary>
-        public AzureTarget? TargetName { get; }
+        public SqlAssessmentTarget? TargetName { get; }
 
         /// <summary> The target type. </summary>
-        public MigrateWorkloadType? TargetType { get; }
+        public SqlAssessmentWorkloadType? TargetType { get; }
 
         /// <summary> The migration platform. </summary>
-        public MigrationPlatform? Platform { get; }
+        public SqlAssessmentMigrationPlatform? Platform { get; }
 
         /// <summary> The count of a type of source. </summary>
         public int? Count { get; }

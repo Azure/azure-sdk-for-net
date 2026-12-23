@@ -14,51 +14,51 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Migration issues. </summary>
-    public partial class MigrationIssues : IJsonModel<MigrationIssues>
+    public partial class SqlMigrationIssue : IJsonModel<SqlMigrationIssue>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual MigrationIssues PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual SqlMigrationIssue PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MigrationIssues>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SqlMigrationIssue>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMigrationIssues(document.RootElement, options);
+                        return DeserializeSqlMigrationIssue(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(MigrationIssues)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SqlMigrationIssue)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MigrationIssues>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SqlMigrationIssue>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateSqlAssessmentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(MigrationIssues)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SqlMigrationIssue)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MigrationIssues>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SqlMigrationIssue>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MigrationIssues IPersistableModel<MigrationIssues>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SqlMigrationIssue IPersistableModel<SqlMigrationIssue>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<MigrationIssues>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<SqlMigrationIssue>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<MigrationIssues>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<SqlMigrationIssue>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MigrationIssues>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SqlMigrationIssue>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MigrationIssues)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(SqlMigrationIssue)} does not support writing '{format}' format.");
             }
             if (options.Format != "W" && Optional.IsDefined(IssueCode))
             {
@@ -138,31 +138,31 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MigrationIssues IJsonModel<MigrationIssues>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SqlMigrationIssue IJsonModel<SqlMigrationIssue>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual MigrationIssues JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual SqlMigrationIssue JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MigrationIssues>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SqlMigrationIssue>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MigrationIssues)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(SqlMigrationIssue)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMigrationIssues(document.RootElement, options);
+            return DeserializeSqlMigrationIssue(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static MigrationIssues DeserializeMigrationIssues(JsonElement element, ModelReaderWriterOptions options)
+        internal static SqlMigrationIssue DeserializeSqlMigrationIssue(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
             string issueCode = default;
-            MigrationIssuesCategory? issueCategory = default;
+            SqlMigrationIssueCategory? issueCategory = default;
             string issueDescription = default;
             string possibleCause = default;
             IReadOnlyList<string> recommendedActions = default;
@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    issueCategory = new MigrationIssuesCategory(prop.Value.GetString());
+                    issueCategory = new SqlMigrationIssueCategory(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("issueDescription"u8))
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MigrationIssues(
+            return new SqlMigrationIssue(
                 issueCode,
                 issueCategory,
                 issueDescription,

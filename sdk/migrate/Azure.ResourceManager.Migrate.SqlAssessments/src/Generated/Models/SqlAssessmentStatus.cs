@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Assessment Status. </summary>
-    public readonly partial struct AssessmentStatus : IEquatable<AssessmentStatus>
+    public readonly partial struct SqlAssessmentStatus : IEquatable<SqlAssessmentStatus>
     {
         private readonly string _value;
         /// <summary> Assessment is Created. </summary>
@@ -34,10 +34,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> Assessment has Failed. </summary>
         private const string FailedValue = "Failed";
 
-        /// <summary> Initializes a new instance of <see cref="AssessmentStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentStatus"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public AssessmentStatus(string value)
+        public SqlAssessmentStatus(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -45,56 +45,56 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Assessment is Created. </summary>
-        public static AssessmentStatus Created { get; } = new AssessmentStatus(CreatedValue);
+        public static SqlAssessmentStatus Created { get; } = new SqlAssessmentStatus(CreatedValue);
 
         /// <summary> Assessment is Updated. </summary>
-        public static AssessmentStatus Updated { get; } = new AssessmentStatus(UpdatedValue);
+        public static SqlAssessmentStatus Updated { get; } = new SqlAssessmentStatus(UpdatedValue);
 
         /// <summary> Assessment is currently running. </summary>
-        public static AssessmentStatus Running { get; } = new AssessmentStatus(RunningValue);
+        public static SqlAssessmentStatus Running { get; } = new SqlAssessmentStatus(RunningValue);
 
         /// <summary> Assessment is Completed or Ready. </summary>
-        public static AssessmentStatus Completed { get; } = new AssessmentStatus(CompletedValue);
+        public static SqlAssessmentStatus Completed { get; } = new SqlAssessmentStatus(CompletedValue);
 
         /// <summary> Assessment is Failed i.e. it is now invalid. </summary>
-        public static AssessmentStatus Invalid { get; } = new AssessmentStatus(InvalidValue);
+        public static SqlAssessmentStatus Invalid { get; } = new SqlAssessmentStatus(InvalidValue);
 
         /// <summary> Assessment is Out of Sync. </summary>
-        public static AssessmentStatus OutOfSync { get; } = new AssessmentStatus(OutOfSyncValue);
+        public static SqlAssessmentStatus OutOfSync { get; } = new SqlAssessmentStatus(OutOfSyncValue);
 
         /// <summary> Assessment is Out Dated. </summary>
-        public static AssessmentStatus OutDated { get; } = new AssessmentStatus(OutDatedValue);
+        public static SqlAssessmentStatus OutDated { get; } = new SqlAssessmentStatus(OutDatedValue);
 
         /// <summary> Assessment is Deleted. </summary>
-        public static AssessmentStatus Deleted { get; } = new AssessmentStatus(DeletedValue);
+        public static SqlAssessmentStatus Deleted { get; } = new SqlAssessmentStatus(DeletedValue);
 
         /// <summary> Assessment has Failed. </summary>
-        public static AssessmentStatus Failed { get; } = new AssessmentStatus(FailedValue);
+        public static SqlAssessmentStatus Failed { get; } = new SqlAssessmentStatus(FailedValue);
 
-        /// <summary> Determines if two <see cref="AssessmentStatus"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentStatus"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(AssessmentStatus left, AssessmentStatus right) => left.Equals(right);
+        public static bool operator ==(SqlAssessmentStatus left, SqlAssessmentStatus right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AssessmentStatus"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentStatus"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(AssessmentStatus left, AssessmentStatus right) => !left.Equals(right);
+        public static bool operator !=(SqlAssessmentStatus left, SqlAssessmentStatus right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AssessmentStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AssessmentStatus(string value) => new AssessmentStatus(value);
+        public static implicit operator SqlAssessmentStatus(string value) => new SqlAssessmentStatus(value);
 
-        /// <summary> Converts a string to a <see cref="AssessmentStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AssessmentStatus?(string value) => value == null ? (AssessmentStatus?)null : new AssessmentStatus(value);
+        public static implicit operator SqlAssessmentStatus?(string value) => value == null ? (SqlAssessmentStatus?)null : new SqlAssessmentStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AssessmentStatus other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlAssessmentStatus other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(AssessmentStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlAssessmentStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Azure Offer. </summary>
-    public readonly partial struct AzureOffer : IEquatable<AzureOffer>
+    public readonly partial struct SqlAssessmentOffer : IEquatable<SqlAssessmentOffer>
     {
         private readonly string _value;
         /// <summary> Unknown - Azure Offer. </summary>
@@ -38,10 +38,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> SavingsPlan3Year Azure Offer. </summary>
         private const string SavingsPlan3YearValue = "SavingsPlan3Year";
 
-        /// <summary> Initializes a new instance of <see cref="AzureOffer"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentOffer"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public AzureOffer(string value)
+        public SqlAssessmentOffer(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -49,62 +49,62 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Unknown - Azure Offer. </summary>
-        public static AzureOffer Unknown { get; } = new AzureOffer(UnknownValue);
+        public static SqlAssessmentOffer Unknown { get; } = new SqlAssessmentOffer(UnknownValue);
 
         /// <summary> MSAZR0003P Azure Offer. </summary>
-        public static AzureOffer Msazr0003P { get; } = new AzureOffer(Msazr0003PValue);
+        public static SqlAssessmentOffer Msazr0003P { get; } = new SqlAssessmentOffer(Msazr0003PValue);
 
         /// <summary> MSAZR0023P Azure Offer. </summary>
-        public static AzureOffer Msazr0023P { get; } = new AzureOffer(Msazr0023PValue);
+        public static SqlAssessmentOffer Msazr0023P { get; } = new SqlAssessmentOffer(Msazr0023PValue);
 
         /// <summary> MSMCAZR0044P Azure Offer. </summary>
-        public static AzureOffer Msmcazr0044P { get; } = new AzureOffer(Msmcazr0044PValue);
+        public static SqlAssessmentOffer Msmcazr0044P { get; } = new SqlAssessmentOffer(Msmcazr0044PValue);
 
         /// <summary> MSMCAZR0059P Azure Offer. </summary>
-        public static AzureOffer Msmcazr0059P { get; } = new AzureOffer(Msmcazr0059PValue);
+        public static SqlAssessmentOffer Msmcazr0059P { get; } = new SqlAssessmentOffer(Msmcazr0059PValue);
 
         /// <summary> MSMCAZR0060P Azure Offer. </summary>
-        public static AzureOffer Msmcazr0060P { get; } = new AzureOffer(Msmcazr0060PValue);
+        public static SqlAssessmentOffer Msmcazr0060P { get; } = new SqlAssessmentOffer(Msmcazr0060PValue);
 
         /// <summary> MSMCAZR0063P Azure Offer. </summary>
-        public static AzureOffer Msmcazr0063P { get; } = new AzureOffer(Msmcazr0063PValue);
+        public static SqlAssessmentOffer Msmcazr0063P { get; } = new SqlAssessmentOffer(Msmcazr0063PValue);
 
         /// <summary> MSAZRUSGOV0003P Azure Offer. </summary>
-        public static AzureOffer Msazrusgov0003P { get; } = new AzureOffer(Msazrusgov0003PValue);
+        public static SqlAssessmentOffer Msazrusgov0003P { get; } = new SqlAssessmentOffer(Msazrusgov0003PValue);
 
         /// <summary> EA Azure Offer. </summary>
-        public static AzureOffer EA { get; } = new AzureOffer(EAValue);
+        public static SqlAssessmentOffer EA { get; } = new SqlAssessmentOffer(EAValue);
 
         /// <summary> SavingsPlan1Year Azure Offer. </summary>
-        public static AzureOffer SavingsPlan1Year { get; } = new AzureOffer(SavingsPlan1YearValue);
+        public static SqlAssessmentOffer SavingsPlan1Year { get; } = new SqlAssessmentOffer(SavingsPlan1YearValue);
 
         /// <summary> SavingsPlan3Year Azure Offer. </summary>
-        public static AzureOffer SavingsPlan3Year { get; } = new AzureOffer(SavingsPlan3YearValue);
+        public static SqlAssessmentOffer SavingsPlan3Year { get; } = new SqlAssessmentOffer(SavingsPlan3YearValue);
 
-        /// <summary> Determines if two <see cref="AzureOffer"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentOffer"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(AzureOffer left, AzureOffer right) => left.Equals(right);
+        public static bool operator ==(SqlAssessmentOffer left, SqlAssessmentOffer right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AzureOffer"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentOffer"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(AzureOffer left, AzureOffer right) => !left.Equals(right);
+        public static bool operator !=(SqlAssessmentOffer left, SqlAssessmentOffer right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AzureOffer"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentOffer"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureOffer(string value) => new AzureOffer(value);
+        public static implicit operator SqlAssessmentOffer(string value) => new SqlAssessmentOffer(value);
 
-        /// <summary> Converts a string to a <see cref="AzureOffer"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentOffer"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureOffer?(string value) => value == null ? (AzureOffer?)null : new AzureOffer(value);
+        public static implicit operator SqlAssessmentOffer?(string value) => value == null ? (SqlAssessmentOffer?)null : new SqlAssessmentOffer(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AzureOffer other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlAssessmentOffer other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(AzureOffer other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlAssessmentOffer other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

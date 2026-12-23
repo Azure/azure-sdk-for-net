@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             if (options.Format != "W")
             {
                 writer.WritePropertyName("assessmentReportUrl"u8);
-                writer.WriteStringValue(AssessmentReportUri);
+                writer.WriteStringValue(AssessmentReportUri.AbsoluteUri);
             }
             if (options.Format != "W")
             {
@@ -134,14 +134,14 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             {
                 return null;
             }
-            string assessmentReportUri = default;
+            Uri assessmentReportUri = default;
             DateTimeOffset expiresOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("assessmentReportUrl"u8))
                 {
-                    assessmentReportUri = prop.Value.GetString();
+                    assessmentReportUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("expirationTime"u8))

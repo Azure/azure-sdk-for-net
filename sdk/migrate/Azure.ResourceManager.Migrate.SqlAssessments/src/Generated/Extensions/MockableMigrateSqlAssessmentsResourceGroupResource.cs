@@ -98,32 +98,5 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Mocking
 
             return GetSqlAssessmentV3s(projectName).Get(assessmentName, cancellationToken);
         }
-
-        /// <summary>
-        /// Get a SqlGraphAssessmentOptions
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/sqlAssessmentOptions/default. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> SqlGraphAssessmentOptionsOperations_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2024-03-03-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="SqlGraphAssessmentOptionsResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <returns> Returns a <see cref="SqlGraphAssessmentOptionsResource"/> object. </returns>
-        public virtual SqlGraphAssessmentOptionsResource GetSqlGraphAssessmentOptions()
-        {
-            return new SqlGraphAssessmentOptionsResource(Client, Id.AppendProviderResource("Microsoft.Migrate", "assessmentProjects", "default"));
-        }
     }
 }

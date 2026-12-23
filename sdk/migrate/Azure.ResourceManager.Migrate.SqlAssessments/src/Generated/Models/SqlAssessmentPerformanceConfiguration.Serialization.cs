@@ -14,51 +14,51 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Performance data class. </summary>
-    public partial class PerformanceData : IJsonModel<PerformanceData>
+    public partial class SqlAssessmentPerformanceConfiguration : IJsonModel<SqlAssessmentPerformanceConfiguration>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PerformanceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual SqlAssessmentPerformanceConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PerformanceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SqlAssessmentPerformanceConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePerformanceData(document.RootElement, options);
+                        return DeserializeSqlAssessmentPerformanceConfiguration(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PerformanceData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SqlAssessmentPerformanceConfiguration)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PerformanceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SqlAssessmentPerformanceConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateSqlAssessmentsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PerformanceData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SqlAssessmentPerformanceConfiguration)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PerformanceData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SqlAssessmentPerformanceConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PerformanceData IPersistableModel<PerformanceData>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SqlAssessmentPerformanceConfiguration IPersistableModel<SqlAssessmentPerformanceConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PerformanceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<SqlAssessmentPerformanceConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PerformanceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<SqlAssessmentPerformanceConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PerformanceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SqlAssessmentPerformanceConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PerformanceData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(SqlAssessmentPerformanceConfiguration)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Percentile))
             {
@@ -113,24 +113,24 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PerformanceData IJsonModel<PerformanceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SqlAssessmentPerformanceConfiguration IJsonModel<SqlAssessmentPerformanceConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PerformanceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual SqlAssessmentPerformanceConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PerformanceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SqlAssessmentPerformanceConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PerformanceData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(SqlAssessmentPerformanceConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePerformanceData(document.RootElement, options);
+            return DeserializeSqlAssessmentPerformanceConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PerformanceData DeserializePerformanceData(JsonElement element, ModelReaderWriterOptions options)
+        internal static SqlAssessmentPerformanceConfiguration DeserializeSqlAssessmentPerformanceConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PerformanceData(percentile, timeRange, perfDataStartsOn, perfDataEndsOn, additionalBinaryDataProperties);
+            return new SqlAssessmentPerformanceConfiguration(percentile, timeRange, perfDataStartsOn, perfDataEndsOn, additionalBinaryDataProperties);
         }
     }
 }

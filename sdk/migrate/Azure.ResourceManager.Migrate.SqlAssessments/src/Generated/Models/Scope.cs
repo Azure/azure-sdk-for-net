@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
@@ -26,7 +27,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="serverGroupId"> The server group arm id. </param>
         /// <param name="azureResourceGraphQuery"> The ARG query. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal Scope(ScopeType? scopeType, string serverGroupId, string azureResourceGraphQuery, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Scope(ScopeType? scopeType, ResourceIdentifier serverGroupId, string azureResourceGraphQuery, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ScopeType = scopeType;
             ServerGroupId = serverGroupId;
@@ -38,7 +39,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public ScopeType? ScopeType { get; set; }
 
         /// <summary> The server group arm id. </summary>
-        public string ServerGroupId { get; set; }
+        public ResourceIdentifier ServerGroupId { get; set; }
 
         /// <summary> The ARG query. </summary>
         public string AzureResourceGraphQuery { get; set; }

@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.SqlAssessments;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
@@ -228,7 +229,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             }
             Configuration configuration = default;
             RecommendedFor recommendedFor = default;
-            MigrationPlatform? migrationPlatform = default;
+            SqlAssessmentMigrationPlatform? migrationPlatform = default;
             float? confidenceScore = default;
             MigrationSuitability migrationSuitability = default;
             SecuritySuitability securitySuitability = default;
@@ -241,7 +242,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             IReadOnlyList<SqlMigrationGuideline> migrationGuidelines = default;
             IReadOnlyList<SqlRecommendationReasoning> recommendationReasonings = default;
             TargetType? migrationTargetPlatform = default;
-            string fallbackMachineAssessmentArmId = default;
+            ResourceIdentifier fallbackMachineAssessmentArmId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -269,7 +270,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    migrationPlatform = new MigrationPlatform(prop.Value.GetString());
+                    migrationPlatform = new SqlAssessmentMigrationPlatform(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("confidenceScore"u8))
@@ -412,7 +413,11 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 }
                 if (prop.NameEquals("fallbackMachineAssessmentArmId"u8))
                 {
-                    fallbackMachineAssessmentArmId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    fallbackMachineAssessmentArmId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

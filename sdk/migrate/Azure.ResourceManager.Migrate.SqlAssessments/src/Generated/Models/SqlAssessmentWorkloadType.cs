@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Migration Workload type. </summary>
-    public readonly partial struct MigrateWorkloadType : IEquatable<MigrateWorkloadType>
+    public readonly partial struct SqlAssessmentWorkloadType : IEquatable<SqlAssessmentWorkloadType>
     {
         private readonly string _value;
         /// <summary> Unknown - Migration Workload type. </summary>
@@ -34,10 +34,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> ManagementServer - Migration Workload type. </summary>
         private const string ManagementServerValue = "ManagementServer";
 
-        /// <summary> Initializes a new instance of <see cref="MigrateWorkloadType"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentWorkloadType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public MigrateWorkloadType(string value)
+        public SqlAssessmentWorkloadType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -45,56 +45,56 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Unknown - Migration Workload type. </summary>
-        public static MigrateWorkloadType Unknown { get; } = new MigrateWorkloadType(UnknownValue);
+        public static SqlAssessmentWorkloadType Unknown { get; } = new SqlAssessmentWorkloadType(UnknownValue);
 
         /// <summary> Machine - Migration Workload type. </summary>
-        public static MigrateWorkloadType Machine { get; } = new MigrateWorkloadType(MachineValue);
+        public static SqlAssessmentWorkloadType Machine { get; } = new SqlAssessmentWorkloadType(MachineValue);
 
         /// <summary> Server - Migration Workload type. </summary>
-        public static MigrateWorkloadType Server { get; } = new MigrateWorkloadType(ServerValue);
+        public static SqlAssessmentWorkloadType Server { get; } = new SqlAssessmentWorkloadType(ServerValue);
 
         /// <summary> Instance - Migration Workload type. </summary>
-        public static MigrateWorkloadType Instance { get; } = new MigrateWorkloadType(InstanceValue);
+        public static SqlAssessmentWorkloadType Instance { get; } = new SqlAssessmentWorkloadType(InstanceValue);
 
         /// <summary> WebServer - Migration Workload type. </summary>
-        public static MigrateWorkloadType WebServer { get; } = new MigrateWorkloadType(WebServerValue);
+        public static SqlAssessmentWorkloadType WebServer { get; } = new SqlAssessmentWorkloadType(WebServerValue);
 
         /// <summary> WebApplication - Migration Workload type. </summary>
-        public static MigrateWorkloadType WebApplication { get; } = new MigrateWorkloadType(WebApplicationValue);
+        public static SqlAssessmentWorkloadType WebApplication { get; } = new SqlAssessmentWorkloadType(WebApplicationValue);
 
         /// <summary> Database - Migration Workload type. </summary>
-        public static MigrateWorkloadType Database { get; } = new MigrateWorkloadType(DatabaseValue);
+        public static SqlAssessmentWorkloadType Database { get; } = new SqlAssessmentWorkloadType(DatabaseValue);
 
         /// <summary> Host - Migration Workload type. </summary>
-        public static MigrateWorkloadType Host { get; } = new MigrateWorkloadType(HostValue);
+        public static SqlAssessmentWorkloadType Host { get; } = new SqlAssessmentWorkloadType(HostValue);
 
         /// <summary> ManagementServer - Migration Workload type. </summary>
-        public static MigrateWorkloadType ManagementServer { get; } = new MigrateWorkloadType(ManagementServerValue);
+        public static SqlAssessmentWorkloadType ManagementServer { get; } = new SqlAssessmentWorkloadType(ManagementServerValue);
 
-        /// <summary> Determines if two <see cref="MigrateWorkloadType"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentWorkloadType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(MigrateWorkloadType left, MigrateWorkloadType right) => left.Equals(right);
+        public static bool operator ==(SqlAssessmentWorkloadType left, SqlAssessmentWorkloadType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="MigrateWorkloadType"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentWorkloadType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(MigrateWorkloadType left, MigrateWorkloadType right) => !left.Equals(right);
+        public static bool operator !=(SqlAssessmentWorkloadType left, SqlAssessmentWorkloadType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="MigrateWorkloadType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentWorkloadType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrateWorkloadType(string value) => new MigrateWorkloadType(value);
+        public static implicit operator SqlAssessmentWorkloadType(string value) => new SqlAssessmentWorkloadType(value);
 
-        /// <summary> Converts a string to a <see cref="MigrateWorkloadType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentWorkloadType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrateWorkloadType?(string value) => value == null ? (MigrateWorkloadType?)null : new MigrateWorkloadType(value);
+        public static implicit operator SqlAssessmentWorkloadType?(string value) => value == null ? (SqlAssessmentWorkloadType?)null : new SqlAssessmentWorkloadType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MigrateWorkloadType other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlAssessmentWorkloadType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(MigrateWorkloadType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlAssessmentWorkloadType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

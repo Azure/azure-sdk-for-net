@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Azure management Offering type. </summary>
-    public readonly partial struct AzureManagementOfferingType : IEquatable<AzureManagementOfferingType>
+    public readonly partial struct SqlAssessmentManagementOfferingType : IEquatable<SqlAssessmentManagementOfferingType>
     {
         private readonly string _value;
         /// <summary> No - Azure management Offering type. </summary>
@@ -26,10 +26,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> AzureBackup - Azure management Offering type. </summary>
         private const string AzureBackupValue = "AzureBackup";
 
-        /// <summary> Initializes a new instance of <see cref="AzureManagementOfferingType"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentManagementOfferingType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public AzureManagementOfferingType(string value)
+        public SqlAssessmentManagementOfferingType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -37,44 +37,44 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> No - Azure management Offering type. </summary>
-        public static AzureManagementOfferingType No { get; } = new AzureManagementOfferingType(NoValue);
+        public static SqlAssessmentManagementOfferingType No { get; } = new SqlAssessmentManagementOfferingType(NoValue);
 
         /// <summary> SCOMMI - Azure management Offering type. </summary>
-        public static AzureManagementOfferingType SCOMMI { get; } = new AzureManagementOfferingType(SCOMMIValue);
+        public static SqlAssessmentManagementOfferingType SCOMMI { get; } = new SqlAssessmentManagementOfferingType(SCOMMIValue);
 
         /// <summary> AzMon - Azure management Offering type. </summary>
-        public static AzureManagementOfferingType AzMon { get; } = new AzureManagementOfferingType(AzMonValue);
+        public static SqlAssessmentManagementOfferingType AzMon { get; } = new SqlAssessmentManagementOfferingType(AzMonValue);
 
         /// <summary> AUM - Azure management Offering type. </summary>
-        public static AzureManagementOfferingType AUM { get; } = new AzureManagementOfferingType(AUMValue);
+        public static SqlAssessmentManagementOfferingType AUM { get; } = new SqlAssessmentManagementOfferingType(AUMValue);
 
         /// <summary> AzureBackup - Azure management Offering type. </summary>
-        public static AzureManagementOfferingType AzureBackup { get; } = new AzureManagementOfferingType(AzureBackupValue);
+        public static SqlAssessmentManagementOfferingType AzureBackup { get; } = new SqlAssessmentManagementOfferingType(AzureBackupValue);
 
-        /// <summary> Determines if two <see cref="AzureManagementOfferingType"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentManagementOfferingType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(AzureManagementOfferingType left, AzureManagementOfferingType right) => left.Equals(right);
+        public static bool operator ==(SqlAssessmentManagementOfferingType left, SqlAssessmentManagementOfferingType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AzureManagementOfferingType"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentManagementOfferingType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(AzureManagementOfferingType left, AzureManagementOfferingType right) => !left.Equals(right);
+        public static bool operator !=(SqlAssessmentManagementOfferingType left, SqlAssessmentManagementOfferingType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AzureManagementOfferingType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentManagementOfferingType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureManagementOfferingType(string value) => new AzureManagementOfferingType(value);
+        public static implicit operator SqlAssessmentManagementOfferingType(string value) => new SqlAssessmentManagementOfferingType(value);
 
-        /// <summary> Converts a string to a <see cref="AzureManagementOfferingType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentManagementOfferingType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureManagementOfferingType?(string value) => value == null ? (AzureManagementOfferingType?)null : new AzureManagementOfferingType(value);
+        public static implicit operator SqlAssessmentManagementOfferingType?(string value) => value == null ? (SqlAssessmentManagementOfferingType?)null : new SqlAssessmentManagementOfferingType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AzureManagementOfferingType other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlAssessmentManagementOfferingType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(AzureManagementOfferingType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlAssessmentManagementOfferingType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

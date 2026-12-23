@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> General - Sql Migration Guideline Category. </summary>
         private const string GeneralValue = "General";
         /// <summary> FailoverCluterInstanceGuideLine - Sql Migration Guideline Category. </summary>
-        private const string FailoverCluterInstanceGuideLineValue = "FailoverCluterInstanceGuideLine";
+        private const string FailoverClusterInstanceGuidelineValue = "FailoverCluterInstanceGuideLine";
         /// <summary> AvailabilityGroupGuideline - Sql Migration Guideline Category. </summary>
         private const string AvailabilityGroupGuidelineValue = "AvailabilityGroupGuideline";
 
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public static SqlMigrationGuidelineCategory General { get; } = new SqlMigrationGuidelineCategory(GeneralValue);
 
         /// <summary> FailoverCluterInstanceGuideLine - Sql Migration Guideline Category. </summary>
-        public static SqlMigrationGuidelineCategory FailoverCluterInstanceGuideLine { get; } = new SqlMigrationGuidelineCategory(FailoverCluterInstanceGuideLineValue);
+        public static SqlMigrationGuidelineCategory FailoverClusterInstanceGuideline { get; } = new SqlMigrationGuidelineCategory(FailoverClusterInstanceGuidelineValue);
 
         /// <summary> AvailabilityGroupGuideline - Sql Migration Guideline Category. </summary>
         public static SqlMigrationGuidelineCategory AvailabilityGroupGuideline { get; } = new SqlMigrationGuidelineCategory(AvailabilityGroupGuidelineValue);

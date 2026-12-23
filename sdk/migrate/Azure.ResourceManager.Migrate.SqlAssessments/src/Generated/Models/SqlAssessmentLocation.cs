@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Location for Azure. </summary>
-    public readonly partial struct AzureLocation : IEquatable<AzureLocation>
+    public readonly partial struct SqlAssessmentLocation : IEquatable<SqlAssessmentLocation>
     {
         private readonly string _value;
         /// <summary> Unknown Location for Azure. </summary>
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> SpainCentral Location for Azure. </summary>
         private const string SpainCentralValue = "SpainCentral";
 
-        /// <summary> Initializes a new instance of <see cref="AzureLocation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentLocation"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public AzureLocation(string value)
+        public SqlAssessmentLocation(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -161,230 +161,230 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Unknown Location for Azure. </summary>
-        public static AzureLocation Unknown { get; } = new AzureLocation(UnknownValue);
+        public static SqlAssessmentLocation Unknown { get; } = new SqlAssessmentLocation(UnknownValue);
 
         /// <summary> EastAsia Location for Azure. </summary>
-        public static AzureLocation EastAsia { get; } = new AzureLocation(EastAsiaValue);
+        public static SqlAssessmentLocation EastAsia { get; } = new SqlAssessmentLocation(EastAsiaValue);
 
         /// <summary> SoutheastAsia Location for Azure. </summary>
-        public static AzureLocation SoutheastAsia { get; } = new AzureLocation(SoutheastAsiaValue);
+        public static SqlAssessmentLocation SoutheastAsia { get; } = new SqlAssessmentLocation(SoutheastAsiaValue);
 
         /// <summary> AustraliaEast Location for Azure. </summary>
-        public static AzureLocation AustraliaEast { get; } = new AzureLocation(AustraliaEastValue);
+        public static SqlAssessmentLocation AustraliaEast { get; } = new SqlAssessmentLocation(AustraliaEastValue);
 
         /// <summary> AustraliaSoutheast Location for Azure. </summary>
-        public static AzureLocation AustraliaSoutheast { get; } = new AzureLocation(AustraliaSoutheastValue);
+        public static SqlAssessmentLocation AustraliaSoutheast { get; } = new SqlAssessmentLocation(AustraliaSoutheastValue);
 
         /// <summary> BrazilSouth Location for Azure. </summary>
-        public static AzureLocation BrazilSouth { get; } = new AzureLocation(BrazilSouthValue);
+        public static SqlAssessmentLocation BrazilSouth { get; } = new SqlAssessmentLocation(BrazilSouthValue);
 
         /// <summary> CanadaCentral Location for Azure. </summary>
-        public static AzureLocation CanadaCentral { get; } = new AzureLocation(CanadaCentralValue);
+        public static SqlAssessmentLocation CanadaCentral { get; } = new SqlAssessmentLocation(CanadaCentralValue);
 
         /// <summary> CanadaEast Location for Azure. </summary>
-        public static AzureLocation CanadaEast { get; } = new AzureLocation(CanadaEastValue);
+        public static SqlAssessmentLocation CanadaEast { get; } = new SqlAssessmentLocation(CanadaEastValue);
 
         /// <summary> WestEurope Location for Azure. </summary>
-        public static AzureLocation WestEurope { get; } = new AzureLocation(WestEuropeValue);
+        public static SqlAssessmentLocation WestEurope { get; } = new SqlAssessmentLocation(WestEuropeValue);
 
         /// <summary> NorthEurope Location for Azure. </summary>
-        public static AzureLocation NorthEurope { get; } = new AzureLocation(NorthEuropeValue);
+        public static SqlAssessmentLocation NorthEurope { get; } = new SqlAssessmentLocation(NorthEuropeValue);
 
         /// <summary> CentralIndia Location for Azure. </summary>
-        public static AzureLocation CentralIndia { get; } = new AzureLocation(CentralIndiaValue);
+        public static SqlAssessmentLocation CentralIndia { get; } = new SqlAssessmentLocation(CentralIndiaValue);
 
         /// <summary> SouthIndia Location for Azure. </summary>
-        public static AzureLocation SouthIndia { get; } = new AzureLocation(SouthIndiaValue);
+        public static SqlAssessmentLocation SouthIndia { get; } = new SqlAssessmentLocation(SouthIndiaValue);
 
         /// <summary> WestIndia Location for Azure. </summary>
-        public static AzureLocation WestIndia { get; } = new AzureLocation(WestIndiaValue);
+        public static SqlAssessmentLocation WestIndia { get; } = new SqlAssessmentLocation(WestIndiaValue);
 
         /// <summary> JapanEast Location for Azure. </summary>
-        public static AzureLocation JapanEast { get; } = new AzureLocation(JapanEastValue);
+        public static SqlAssessmentLocation JapanEast { get; } = new SqlAssessmentLocation(JapanEastValue);
 
         /// <summary> JapanWest Location for Azure. </summary>
-        public static AzureLocation JapanWest { get; } = new AzureLocation(JapanWestValue);
+        public static SqlAssessmentLocation JapanWest { get; } = new SqlAssessmentLocation(JapanWestValue);
 
         /// <summary> KoreaCentral Location for Azure. </summary>
-        public static AzureLocation KoreaCentral { get; } = new AzureLocation(KoreaCentralValue);
+        public static SqlAssessmentLocation KoreaCentral { get; } = new SqlAssessmentLocation(KoreaCentralValue);
 
         /// <summary> KoreaSouth Location for Azure. </summary>
-        public static AzureLocation KoreaSouth { get; } = new AzureLocation(KoreaSouthValue);
+        public static SqlAssessmentLocation KoreaSouth { get; } = new SqlAssessmentLocation(KoreaSouthValue);
 
         /// <summary> UkWest Location for Azure. </summary>
-        public static AzureLocation UkWest { get; } = new AzureLocation(UkWestValue);
+        public static SqlAssessmentLocation UkWest { get; } = new SqlAssessmentLocation(UkWestValue);
 
         /// <summary> UkSouth Location for Azure. </summary>
-        public static AzureLocation UkSouth { get; } = new AzureLocation(UkSouthValue);
+        public static SqlAssessmentLocation UkSouth { get; } = new SqlAssessmentLocation(UkSouthValue);
 
         /// <summary> NorthCentralUs Location for Azure. </summary>
-        public static AzureLocation NorthCentralUs { get; } = new AzureLocation(NorthCentralUsValue);
+        public static SqlAssessmentLocation NorthCentralUs { get; } = new SqlAssessmentLocation(NorthCentralUsValue);
 
         /// <summary> EastUs Location for Azure. </summary>
-        public static AzureLocation EastUs { get; } = new AzureLocation(EastUsValue);
+        public static SqlAssessmentLocation EastUs { get; } = new SqlAssessmentLocation(EastUsValue);
 
         /// <summary> WestUs2 Location for Azure. </summary>
-        public static AzureLocation WestUs2 { get; } = new AzureLocation(WestUs2Value);
+        public static SqlAssessmentLocation WestUs2 { get; } = new SqlAssessmentLocation(WestUs2Value);
 
         /// <summary> SouthCentralUs Location for Azure. </summary>
-        public static AzureLocation SouthCentralUs { get; } = new AzureLocation(SouthCentralUsValue);
+        public static SqlAssessmentLocation SouthCentralUs { get; } = new SqlAssessmentLocation(SouthCentralUsValue);
 
         /// <summary> CentralUs Location for Azure. </summary>
-        public static AzureLocation CentralUs { get; } = new AzureLocation(CentralUsValue);
+        public static SqlAssessmentLocation CentralUs { get; } = new SqlAssessmentLocation(CentralUsValue);
 
         /// <summary> EastUs2 Location for Azure. </summary>
-        public static AzureLocation EastUs2 { get; } = new AzureLocation(EastUs2Value);
+        public static SqlAssessmentLocation EastUs2 { get; } = new SqlAssessmentLocation(EastUs2Value);
 
         /// <summary> WestUs Location for Azure. </summary>
-        public static AzureLocation WestUs { get; } = new AzureLocation(WestUsValue);
+        public static SqlAssessmentLocation WestUs { get; } = new SqlAssessmentLocation(WestUsValue);
 
         /// <summary> WestCentralUs Location for Azure. </summary>
-        public static AzureLocation WestCentralUs { get; } = new AzureLocation(WestCentralUsValue);
+        public static SqlAssessmentLocation WestCentralUs { get; } = new SqlAssessmentLocation(WestCentralUsValue);
 
         /// <summary> GermanyCentral Location for Azure. </summary>
-        public static AzureLocation GermanyCentral { get; } = new AzureLocation(GermanyCentralValue);
+        public static SqlAssessmentLocation GermanyCentral { get; } = new SqlAssessmentLocation(GermanyCentralValue);
 
         /// <summary> GermanyNortheast Location for Azure. </summary>
-        public static AzureLocation GermanyNortheast { get; } = new AzureLocation(GermanyNortheastValue);
+        public static SqlAssessmentLocation GermanyNortheast { get; } = new SqlAssessmentLocation(GermanyNortheastValue);
 
         /// <summary> ChinaNorth Location for Azure. </summary>
-        public static AzureLocation ChinaNorth { get; } = new AzureLocation(ChinaNorthValue);
+        public static SqlAssessmentLocation ChinaNorth { get; } = new SqlAssessmentLocation(ChinaNorthValue);
 
         /// <summary> ChinaEast Location for Azure. </summary>
-        public static AzureLocation ChinaEast { get; } = new AzureLocation(ChinaEastValue);
+        public static SqlAssessmentLocation ChinaEast { get; } = new SqlAssessmentLocation(ChinaEastValue);
 
         /// <summary> USGovArizona Location for Azure. </summary>
-        public static AzureLocation USGovArizona { get; } = new AzureLocation(USGovArizonaValue);
+        public static SqlAssessmentLocation USGovArizona { get; } = new SqlAssessmentLocation(USGovArizonaValue);
 
         /// <summary> USGovTexas Location for Azure. </summary>
-        public static AzureLocation USGovTexas { get; } = new AzureLocation(USGovTexasValue);
+        public static SqlAssessmentLocation USGovTexas { get; } = new SqlAssessmentLocation(USGovTexasValue);
 
         /// <summary> USGovIowa Location for Azure. </summary>
-        public static AzureLocation USGovIowa { get; } = new AzureLocation(USGovIowaValue);
+        public static SqlAssessmentLocation USGovIowa { get; } = new SqlAssessmentLocation(USGovIowaValue);
 
         /// <summary> USGovVirginia Location for Azure. </summary>
-        public static AzureLocation USGovVirginia { get; } = new AzureLocation(USGovVirginiaValue);
+        public static SqlAssessmentLocation USGovVirginia { get; } = new SqlAssessmentLocation(USGovVirginiaValue);
 
         /// <summary> USDoDCentral Location for Azure. </summary>
-        public static AzureLocation USDoDCentral { get; } = new AzureLocation(USDoDCentralValue);
+        public static SqlAssessmentLocation USDoDCentral { get; } = new SqlAssessmentLocation(USDoDCentralValue);
 
         /// <summary> USDoDEast Location for Azure. </summary>
-        public static AzureLocation USDoDEast { get; } = new AzureLocation(USDoDEastValue);
+        public static SqlAssessmentLocation USDoDEast { get; } = new SqlAssessmentLocation(USDoDEastValue);
 
         /// <summary> FranceCentral Location for Azure. </summary>
-        public static AzureLocation FranceCentral { get; } = new AzureLocation(FranceCentralValue);
+        public static SqlAssessmentLocation FranceCentral { get; } = new SqlAssessmentLocation(FranceCentralValue);
 
         /// <summary> AustraliaCentral Location for Azure. </summary>
-        public static AzureLocation AustraliaCentral { get; } = new AzureLocation(AustraliaCentralValue);
+        public static SqlAssessmentLocation AustraliaCentral { get; } = new SqlAssessmentLocation(AustraliaCentralValue);
 
         /// <summary> SouthAfricaNorth Location for Azure. </summary>
-        public static AzureLocation SouthAfricaNorth { get; } = new AzureLocation(SouthAfricaNorthValue);
+        public static SqlAssessmentLocation SouthAfricaNorth { get; } = new SqlAssessmentLocation(SouthAfricaNorthValue);
 
         /// <summary> FranceSouth Location for Azure. </summary>
-        public static AzureLocation FranceSouth { get; } = new AzureLocation(FranceSouthValue);
+        public static SqlAssessmentLocation FranceSouth { get; } = new SqlAssessmentLocation(FranceSouthValue);
 
         /// <summary> AustraliaCentral2 Location for Azure. </summary>
-        public static AzureLocation AustraliaCentral2 { get; } = new AzureLocation(AustraliaCentral2Value);
+        public static SqlAssessmentLocation AustraliaCentral2 { get; } = new SqlAssessmentLocation(AustraliaCentral2Value);
 
         /// <summary> SouthAfricaWest Location for Azure. </summary>
-        public static AzureLocation SouthAfricaWest { get; } = new AzureLocation(SouthAfricaWestValue);
+        public static SqlAssessmentLocation SouthAfricaWest { get; } = new SqlAssessmentLocation(SouthAfricaWestValue);
 
         /// <summary> GermanyNorth Location for Azure. </summary>
-        public static AzureLocation GermanyNorth { get; } = new AzureLocation(GermanyNorthValue);
+        public static SqlAssessmentLocation GermanyNorth { get; } = new SqlAssessmentLocation(GermanyNorthValue);
 
         /// <summary> GermanyWestCentral Location for Azure. </summary>
-        public static AzureLocation GermanyWestCentral { get; } = new AzureLocation(GermanyWestCentralValue);
+        public static SqlAssessmentLocation GermanyWestCentral { get; } = new SqlAssessmentLocation(GermanyWestCentralValue);
 
         /// <summary> NorwayEast Location for Azure. </summary>
-        public static AzureLocation NorwayEast { get; } = new AzureLocation(NorwayEastValue);
+        public static SqlAssessmentLocation NorwayEast { get; } = new SqlAssessmentLocation(NorwayEastValue);
 
         /// <summary> NorwayWest Location for Azure. </summary>
-        public static AzureLocation NorwayWest { get; } = new AzureLocation(NorwayWestValue);
+        public static SqlAssessmentLocation NorwayWest { get; } = new SqlAssessmentLocation(NorwayWestValue);
 
         /// <summary> ChinaEast2 Location for Azure. </summary>
-        public static AzureLocation ChinaEast2 { get; } = new AzureLocation(ChinaEast2Value);
+        public static SqlAssessmentLocation ChinaEast2 { get; } = new SqlAssessmentLocation(ChinaEast2Value);
 
         /// <summary> ChinaNorth2 Location for Azure. </summary>
-        public static AzureLocation ChinaNorth2 { get; } = new AzureLocation(ChinaNorth2Value);
+        public static SqlAssessmentLocation ChinaNorth2 { get; } = new SqlAssessmentLocation(ChinaNorth2Value);
 
         /// <summary> SwitzerlandNorth Location for Azure. </summary>
-        public static AzureLocation SwitzerlandNorth { get; } = new AzureLocation(SwitzerlandNorthValue);
+        public static SqlAssessmentLocation SwitzerlandNorth { get; } = new SqlAssessmentLocation(SwitzerlandNorthValue);
 
         /// <summary> SwitzerlandWest Location for Azure. </summary>
-        public static AzureLocation SwitzerlandWest { get; } = new AzureLocation(SwitzerlandWestValue);
+        public static SqlAssessmentLocation SwitzerlandWest { get; } = new SqlAssessmentLocation(SwitzerlandWestValue);
 
         /// <summary> UAENorth Location for Azure. </summary>
-        public static AzureLocation UAENorth { get; } = new AzureLocation(UAENorthValue);
+        public static SqlAssessmentLocation UAENorth { get; } = new SqlAssessmentLocation(UAENorthValue);
 
         /// <summary> UAECentral Location for Azure. </summary>
-        public static AzureLocation UAECentral { get; } = new AzureLocation(UAECentralValue);
+        public static SqlAssessmentLocation UAECentral { get; } = new SqlAssessmentLocation(UAECentralValue);
 
         /// <summary> UsNatEast Location for Azure. </summary>
-        public static AzureLocation UsNatEast { get; } = new AzureLocation(UsNatEastValue);
+        public static SqlAssessmentLocation UsNatEast { get; } = new SqlAssessmentLocation(UsNatEastValue);
 
         /// <summary> UsNatWest Location for Azure. </summary>
-        public static AzureLocation UsNatWest { get; } = new AzureLocation(UsNatWestValue);
+        public static SqlAssessmentLocation UsNatWest { get; } = new SqlAssessmentLocation(UsNatWestValue);
 
         /// <summary> UsSecEast Location for Azure. </summary>
-        public static AzureLocation UsSecEast { get; } = new AzureLocation(UsSecEastValue);
+        public static SqlAssessmentLocation UsSecEast { get; } = new SqlAssessmentLocation(UsSecEastValue);
 
         /// <summary> UsSecCentral Location for Azure. </summary>
-        public static AzureLocation UsSecCentral { get; } = new AzureLocation(UsSecCentralValue);
+        public static SqlAssessmentLocation UsSecCentral { get; } = new SqlAssessmentLocation(UsSecCentralValue);
 
         /// <summary> UsSecWest Location for Azure. </summary>
-        public static AzureLocation UsSecWest { get; } = new AzureLocation(UsSecWestValue);
+        public static SqlAssessmentLocation UsSecWest { get; } = new SqlAssessmentLocation(UsSecWestValue);
 
         /// <summary> SwedenCentral Location for Azure. </summary>
-        public static AzureLocation SwedenCentral { get; } = new AzureLocation(SwedenCentralValue);
+        public static SqlAssessmentLocation SwedenCentral { get; } = new SqlAssessmentLocation(SwedenCentralValue);
 
         /// <summary> QatarCentral Location for Azure. </summary>
-        public static AzureLocation QatarCentral { get; } = new AzureLocation(QatarCentralValue);
+        public static SqlAssessmentLocation QatarCentral { get; } = new SqlAssessmentLocation(QatarCentralValue);
 
         /// <summary> JioIndiaWest Location for Azure. </summary>
-        public static AzureLocation JioIndiaWest { get; } = new AzureLocation(JioIndiaWestValue);
+        public static SqlAssessmentLocation JioIndiaWest { get; } = new SqlAssessmentLocation(JioIndiaWestValue);
 
         /// <summary> ItalyNorth Location for Azure. </summary>
-        public static AzureLocation ItalyNorth { get; } = new AzureLocation(ItalyNorthValue);
+        public static SqlAssessmentLocation ItalyNorth { get; } = new SqlAssessmentLocation(ItalyNorthValue);
 
         /// <summary> PolandCentral Location for Azure. </summary>
-        public static AzureLocation PolandCentral { get; } = new AzureLocation(PolandCentralValue);
+        public static SqlAssessmentLocation PolandCentral { get; } = new SqlAssessmentLocation(PolandCentralValue);
 
         /// <summary> IsraelCentral Location for Azure. </summary>
-        public static AzureLocation IsraelCentral { get; } = new AzureLocation(IsraelCentralValue);
+        public static SqlAssessmentLocation IsraelCentral { get; } = new SqlAssessmentLocation(IsraelCentralValue);
 
         /// <summary> MexicoCentral Location for Azure. </summary>
-        public static AzureLocation MexicoCentral { get; } = new AzureLocation(MexicoCentralValue);
+        public static SqlAssessmentLocation MexicoCentral { get; } = new SqlAssessmentLocation(MexicoCentralValue);
 
         /// <summary> NewZealandNorth Location for Azure. </summary>
-        public static AzureLocation NewZealandNorth { get; } = new AzureLocation(NewZealandNorthValue);
+        public static SqlAssessmentLocation NewZealandNorth { get; } = new SqlAssessmentLocation(NewZealandNorthValue);
 
         /// <summary> SpainCentral Location for Azure. </summary>
-        public static AzureLocation SpainCentral { get; } = new AzureLocation(SpainCentralValue);
+        public static SqlAssessmentLocation SpainCentral { get; } = new SqlAssessmentLocation(SpainCentralValue);
 
-        /// <summary> Determines if two <see cref="AzureLocation"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentLocation"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(AzureLocation left, AzureLocation right) => left.Equals(right);
+        public static bool operator ==(SqlAssessmentLocation left, SqlAssessmentLocation right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AzureLocation"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentLocation"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(AzureLocation left, AzureLocation right) => !left.Equals(right);
+        public static bool operator !=(SqlAssessmentLocation left, SqlAssessmentLocation right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AzureLocation"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentLocation"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureLocation(string value) => new AzureLocation(value);
+        public static implicit operator SqlAssessmentLocation(string value) => new SqlAssessmentLocation(value);
 
-        /// <summary> Converts a string to a <see cref="AzureLocation"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentLocation"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureLocation?(string value) => value == null ? (AzureLocation?)null : new AzureLocation(value);
+        public static implicit operator SqlAssessmentLocation?(string value) => value == null ? (SqlAssessmentLocation?)null : new SqlAssessmentLocation(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AzureLocation other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlAssessmentLocation other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(AzureLocation other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlAssessmentLocation other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

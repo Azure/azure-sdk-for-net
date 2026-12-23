@@ -28,17 +28,17 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="netGigabytesTransmittedPerMonth"> Gets the net gigabytes transmitted per month. </param>
         /// <param name="macAddress"> Gets the mac address. </param>
         /// <param name="ipAddresses"> Gets the ip addresses. </param>
-        /// <param name="megabytesPerSecondRecieved"> Gets the megabytes per second received. </param>
+        /// <param name="megabytesPerSecondReceived"> Gets the megabytes per second received. </param>
         /// <param name="megabytesPerSecondTransmitted"> Gets the megabytes per second transmitted. </param>
         /// <param name="displayName"> Display Name of the Machine. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AssessedSqlNetworkAdaptersV3(string name, float? netGigabytesTransmittedPerMonth, string macAddress, IReadOnlyList<string> ipAddresses, float? megabytesPerSecondRecieved, float? megabytesPerSecondTransmitted, string displayName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AssessedSqlNetworkAdaptersV3(string name, float? netGigabytesTransmittedPerMonth, string macAddress, IReadOnlyList<string> ipAddresses, float? megabytesPerSecondReceived, float? megabytesPerSecondTransmitted, string displayName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             NetGigabytesTransmittedPerMonth = netGigabytesTransmittedPerMonth;
             MacAddress = macAddress;
             IPAddresses = ipAddresses;
-            MegabytesPerSecondRecieved = megabytesPerSecondRecieved;
+            MegabytesPerSecondReceived = megabytesPerSecondReceived;
             MegabytesPerSecondTransmitted = megabytesPerSecondTransmitted;
             DisplayName = displayName;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public IReadOnlyList<string> IPAddresses { get; }
 
         /// <summary> Gets the megabytes per second received. </summary>
-        public float? MegabytesPerSecondRecieved { get; }
+        public float? MegabytesPerSecondReceived { get; }
 
         /// <summary> Gets the megabytes per second transmitted. </summary>
         public float? MegabytesPerSecondTransmitted { get; }

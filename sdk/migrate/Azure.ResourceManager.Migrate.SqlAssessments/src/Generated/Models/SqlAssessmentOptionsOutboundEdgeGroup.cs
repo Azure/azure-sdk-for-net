@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="premiumDiskSupport"> Gets or sets the premium disk support. </param>
         /// <param name="azureOfferCode"> Gets or sets the Azure Offer Code. </param>
         /// <param name="azureOfferCodeForVm"> Gets or sets the Azure Offer Code. </param>
-        internal SqlAssessmentOptionsOutboundEdgeGroup(IEnumerable<AzureLocation> targetLocations, IEnumerable<AzureCurrency> currencies, IEnumerable<SavingsOptions> savingsOptions, IEnumerable<LicensingProgram> licensingProgram, IEnumerable<ComputeTier> computeTiers, IEnumerable<HardwareGeneration> hardwareGenerations, IEnumerable<TargetType> targetTypes, IEnumerable<AzureSqlServiceTier> serviceTiers, IEnumerable<AzureVmFamily> azureVmFamilies, IEnumerable<VmFamilyCategoryItem> azureVmFamilyCategories, IEnumerable<PremiumDiskSupport> premiumDiskSupport, IEnumerable<AzureOffer> azureOfferCode, IEnumerable<AzureOffer> azureOfferCodeForVm)
+        internal SqlAssessmentOptionsOutboundEdgeGroup(IEnumerable<SqlAssessmentLocation> targetLocations, IEnumerable<SqlAssessmentCurrency> currencies, IEnumerable<SavingsOptions> savingsOptions, IEnumerable<LicensingProgram> licensingProgram, IEnumerable<ComputeTier> computeTiers, IEnumerable<HardwareGeneration> hardwareGenerations, IEnumerable<TargetType> targetTypes, IEnumerable<AzureSqlServiceTier> serviceTiers, IEnumerable<AzureVmFamily> azureVmFamilies, IEnumerable<VmFamilyCategoryItem> azureVmFamilyCategories, IEnumerable<PremiumDiskSupport> premiumDiskSupport, IEnumerable<SqlAssessmentOffer> azureOfferCode, IEnumerable<SqlAssessmentOffer> azureOfferCodeForVm)
         {
             TargetLocations = targetLocations.ToList();
             Currencies = currencies.ToList();
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="azureOfferCode"> Gets or sets the Azure Offer Code. </param>
         /// <param name="azureOfferCodeForVm"> Gets or sets the Azure Offer Code. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlAssessmentOptionsOutboundEdgeGroup(IList<AzureLocation> targetLocations, IList<AzureCurrency> currencies, IList<SavingsOptions> savingsOptions, IList<LicensingProgram> licensingProgram, IList<ComputeTier> computeTiers, IList<HardwareGeneration> hardwareGenerations, IList<TargetType> targetTypes, IList<AzureSqlServiceTier> serviceTiers, IList<AzureVmFamily> azureVmFamilies, IList<VmFamilyCategoryItem> azureVmFamilyCategories, IList<PremiumDiskSupport> premiumDiskSupport, IList<AzureOffer> azureOfferCode, IList<AzureOffer> azureOfferCodeForVm, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlAssessmentOptionsOutboundEdgeGroup(IList<SqlAssessmentLocation> targetLocations, IList<SqlAssessmentCurrency> currencies, IList<SavingsOptions> savingsOptions, IList<LicensingProgram> licensingProgram, IList<ComputeTier> computeTiers, IList<HardwareGeneration> hardwareGenerations, IList<TargetType> targetTypes, IList<AzureSqlServiceTier> serviceTiers, IList<AzureVmFamily> azureVmFamilies, IList<VmFamilyCategoryItem> azureVmFamilyCategories, IList<PremiumDiskSupport> premiumDiskSupport, IList<SqlAssessmentOffer> azureOfferCode, IList<SqlAssessmentOffer> azureOfferCodeForVm, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TargetLocations = targetLocations;
             Currencies = currencies;
@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Gets or sets the Azure Locations. </summary>
-        public IList<AzureLocation> TargetLocations { get; }
+        public IList<SqlAssessmentLocation> TargetLocations { get; }
 
         /// <summary> Gets or sets the Azure Currency. </summary>
-        public IList<AzureCurrency> Currencies { get; }
+        public IList<SqlAssessmentCurrency> Currencies { get; }
 
         /// <summary> Gets or sets the Assessment Savings Options. </summary>
         public IList<SavingsOptions> SavingsOptions { get; }
@@ -115,9 +115,9 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public IList<PremiumDiskSupport> PremiumDiskSupport { get; }
 
         /// <summary> Gets or sets the Azure Offer Code. </summary>
-        public IList<AzureOffer> AzureOfferCode { get; }
+        public IList<SqlAssessmentOffer> AzureOfferCode { get; }
 
         /// <summary> Gets or sets the Azure Offer Code. </summary>
-        public IList<AzureOffer> AzureOfferCodeForVm { get; }
+        public IList<SqlAssessmentOffer> AzureOfferCodeForVm { get; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Azure Target. </summary>
-    public readonly partial struct AzureTarget : IEquatable<AzureTarget>
+    public readonly partial struct SqlAssessmentTarget : IEquatable<SqlAssessmentTarget>
     {
         private readonly string _value;
         /// <summary> Unknown - Azure Target. </summary>
@@ -44,10 +44,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> Avs - Azure Target. </summary>
         private const string AvsValue = "Avs";
 
-        /// <summary> Initializes a new instance of <see cref="AzureTarget"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentTarget"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public AzureTarget(string value)
+        public SqlAssessmentTarget(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -55,71 +55,71 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Unknown - Azure Target. </summary>
-        public static AzureTarget Unknown { get; } = new AzureTarget(UnknownValue);
+        public static SqlAssessmentTarget Unknown { get; } = new SqlAssessmentTarget(UnknownValue);
 
         /// <summary> SqlDatabase - Azure Target. </summary>
-        public static AzureTarget SqlDatabase { get; } = new AzureTarget(SqlDatabaseValue);
+        public static SqlAssessmentTarget SqlDatabase { get; } = new SqlAssessmentTarget(SqlDatabaseValue);
 
         /// <summary> SqlMI - Azure Target. </summary>
-        public static AzureTarget SqlMI { get; } = new AzureTarget(SqlMIValue);
+        public static SqlAssessmentTarget SqlMI { get; } = new SqlAssessmentTarget(SqlMIValue);
 
         /// <summary> FlexServerPG - Azure Target. </summary>
-        public static AzureTarget FlexServerPG { get; } = new AzureTarget(FlexServerPGValue);
+        public static SqlAssessmentTarget FlexServerPG { get; } = new SqlAssessmentTarget(FlexServerPGValue);
 
         /// <summary> OracleIaasVM - Azure Target. </summary>
-        public static AzureTarget OracleIaasVM { get; } = new AzureTarget(OracleIaasVMValue);
+        public static SqlAssessmentTarget OracleIaasVM { get; } = new SqlAssessmentTarget(OracleIaasVMValue);
 
         /// <summary> AzureSpringApps - Azure Target. </summary>
-        public static AzureTarget AzureSpringApps { get; } = new AzureTarget(AzureSpringAppsValue);
+        public static SqlAssessmentTarget AzureSpringApps { get; } = new SqlAssessmentTarget(AzureSpringAppsValue);
 
         /// <summary> SAPAzureInstance - Azure Target. </summary>
-        public static AzureTarget SAPAzureInstance { get; } = new AzureTarget(SAPAzureInstanceValue);
+        public static SqlAssessmentTarget SAPAzureInstance { get; } = new SqlAssessmentTarget(SAPAzureInstanceValue);
 
         /// <summary> AKS - Azure Target. </summary>
-        public static AzureTarget AKS { get; } = new AzureTarget(AKSValue);
+        public static SqlAssessmentTarget AKS { get; } = new SqlAssessmentTarget(AKSValue);
 
         /// <summary> MySQLAzureFlexServer - Azure Target. </summary>
-        public static AzureTarget MySQLAzureFlexServer { get; } = new AzureTarget(MySQLAzureFlexServerValue);
+        public static SqlAssessmentTarget MySQLAzureFlexServer { get; } = new SqlAssessmentTarget(MySQLAzureFlexServerValue);
 
         /// <summary> AzureSQLVM - Azure Target. </summary>
-        public static AzureTarget AzureSQLVM { get; } = new AzureTarget(AzureSQLVMValue);
+        public static SqlAssessmentTarget AzureSQLVM { get; } = new SqlAssessmentTarget(AzureSQLVMValue);
 
         /// <summary> AzureVM - Azure Target. </summary>
-        public static AzureTarget AzureVM { get; } = new AzureTarget(AzureVMValue);
+        public static SqlAssessmentTarget AzureVM { get; } = new SqlAssessmentTarget(AzureVMValue);
 
         /// <summary> AzureAppService - Azure Target. </summary>
-        public static AzureTarget AzureAppService { get; } = new AzureTarget(AzureAppServiceValue);
+        public static SqlAssessmentTarget AzureAppService { get; } = new SqlAssessmentTarget(AzureAppServiceValue);
 
         /// <summary> AzureAppServiceContainer - Azure Target. </summary>
-        public static AzureTarget AzureAppServiceContainer { get; } = new AzureTarget(AzureAppServiceContainerValue);
+        public static SqlAssessmentTarget AzureAppServiceContainer { get; } = new SqlAssessmentTarget(AzureAppServiceContainerValue);
 
         /// <summary> Avs - Azure Target. </summary>
-        public static AzureTarget Avs { get; } = new AzureTarget(AvsValue);
+        public static SqlAssessmentTarget Avs { get; } = new SqlAssessmentTarget(AvsValue);
 
-        /// <summary> Determines if two <see cref="AzureTarget"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentTarget"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(AzureTarget left, AzureTarget right) => left.Equals(right);
+        public static bool operator ==(SqlAssessmentTarget left, SqlAssessmentTarget right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AzureTarget"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentTarget"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(AzureTarget left, AzureTarget right) => !left.Equals(right);
+        public static bool operator !=(SqlAssessmentTarget left, SqlAssessmentTarget right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AzureTarget"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentTarget"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureTarget(string value) => new AzureTarget(value);
+        public static implicit operator SqlAssessmentTarget(string value) => new SqlAssessmentTarget(value);
 
-        /// <summary> Converts a string to a <see cref="AzureTarget"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentTarget"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureTarget?(string value) => value == null ? (AzureTarget?)null : new AzureTarget(value);
+        public static implicit operator SqlAssessmentTarget?(string value) => value == null ? (SqlAssessmentTarget?)null : new SqlAssessmentTarget(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AzureTarget other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlAssessmentTarget other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(AzureTarget other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlAssessmentTarget other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

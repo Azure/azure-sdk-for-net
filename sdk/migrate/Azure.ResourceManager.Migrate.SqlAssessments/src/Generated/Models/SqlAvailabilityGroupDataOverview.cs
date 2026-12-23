@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
@@ -28,7 +29,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="sqlAvailabilityGroupEntityId"> Gets the availability group entity id. </param>
         /// <param name="sqlAvailabilityReplicaId"> Gets the availability replica id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlAvailabilityGroupDataOverview(string availabilityGroupId, string availabilityGroupName, string sqlAvailabilityGroupSdsArmId, string sqlAvailabilityGroupEntityId, string sqlAvailabilityReplicaId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlAvailabilityGroupDataOverview(string availabilityGroupId, string availabilityGroupName, ResourceIdentifier sqlAvailabilityGroupSdsArmId, string sqlAvailabilityGroupEntityId, string sqlAvailabilityReplicaId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AvailabilityGroupId = availabilityGroupId;
             AvailabilityGroupName = availabilityGroupName;
@@ -45,7 +46,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public string AvailabilityGroupName { get; }
 
         /// <summary> Gets the availability group arm id. </summary>
-        public string SqlAvailabilityGroupSdsArmId { get; }
+        public ResourceIdentifier SqlAvailabilityGroupSdsArmId { get; }
 
         /// <summary> Gets the availability group entity id. </summary>
         public string SqlAvailabilityGroupEntityId { get; }

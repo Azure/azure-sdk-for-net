@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.SqlAssessments;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
@@ -132,7 +133,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 return null;
             }
             ScopeType? scopeType = default;
-            string serverGroupId = default;
+            ResourceIdentifier serverGroupId = default;
             string azureResourceGraphQuery = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -148,7 +149,11 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 }
                 if (prop.NameEquals("serverGroupId"u8))
                 {
-                    serverGroupId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    serverGroupId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("azureResourceGraphQuery"u8))

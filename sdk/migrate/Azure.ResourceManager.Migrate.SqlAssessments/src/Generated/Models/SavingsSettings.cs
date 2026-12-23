@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="savingsOptions"> Gets or sets the savings options. </param>
         /// <param name="azureOfferCode"> Gets or sets the Azure offer code. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SavingsSettings(SavingsOptions? savingsOptions, AzureOffer? azureOfferCode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SavingsSettings(SavingsOptions? savingsOptions, SqlAssessmentOffer? azureOfferCode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SavingsOptions = savingsOptions;
             AzureOfferCode = azureOfferCode;
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public SavingsOptions? SavingsOptions { get; set; }
 
         /// <summary> Gets or sets the Azure offer code. </summary>
-        public AzureOffer? AzureOfferCode { get; set; }
+        public SqlAssessmentOffer? AzureOfferCode { get; set; }
     }
 }

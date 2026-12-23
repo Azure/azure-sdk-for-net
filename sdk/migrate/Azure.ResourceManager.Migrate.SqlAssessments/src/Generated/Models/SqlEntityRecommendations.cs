@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.SqlAssessments;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
@@ -46,7 +47,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="migrationTargetPlatform"> Gets the migration target platform. </param>
         /// <param name="fallbackMachineAssessmentArmId"> Gets or sets the machine assessment ARM ID for VM fallback. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlEntityRecommendations(Configuration configuration, RecommendedFor recommendedFor, MigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<CostDetailsCommon> totalCost, IReadOnlyList<SavingsDetailsCommon> totalSavings, IReadOnlyList<SqlAssessmentMigrationIssue> migrationIssues, IReadOnlyList<SkusMigrationSuitability> skus, bool? shouldProvisionReplicas, SkuReplicationMode? skuReplicationMode, IReadOnlyList<SqlMigrationGuideline> migrationGuidelines, IReadOnlyList<SqlRecommendationReasoning> recommendationReasonings, TargetType? migrationTargetPlatform, string fallbackMachineAssessmentArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlEntityRecommendations(Configuration configuration, RecommendedFor recommendedFor, SqlAssessmentMigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<CostDetailsCommon> totalCost, IReadOnlyList<SavingsDetailsCommon> totalSavings, IReadOnlyList<SqlAssessmentMigrationIssue> migrationIssues, IReadOnlyList<SkusMigrationSuitability> skus, bool? shouldProvisionReplicas, SkuReplicationMode? skuReplicationMode, IReadOnlyList<SqlMigrationGuideline> migrationGuidelines, IReadOnlyList<SqlRecommendationReasoning> recommendationReasonings, TargetType? migrationTargetPlatform, ResourceIdentifier fallbackMachineAssessmentArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Configuration = configuration;
             RecommendedFor = recommendedFor;
@@ -74,7 +75,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         internal RecommendedFor RecommendedFor { get; }
 
         /// <summary> The migration Platform. </summary>
-        public MigrationPlatform? MigrationPlatform { get; }
+        public SqlAssessmentMigrationPlatform? MigrationPlatform { get; }
 
         /// <summary> The confidence score. </summary>
         public float? ConfidenceScore { get; }
@@ -113,16 +114,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public TargetType? MigrationTargetPlatform { get; }
 
         /// <summary> Gets or sets the machine assessment ARM ID for VM fallback. </summary>
-        public string FallbackMachineAssessmentArmId { get; }
-
-        /// <summary> The list of strategy type. </summary>
-        public IReadOnlyList<StrategyType> RecommendedForStrategies
-        {
-            get
-            {
-                return RecommendedFor is null ? default : RecommendedFor.Strategies;
-            }
-        }
+        public ResourceIdentifier FallbackMachineAssessmentArmId { get; }
 
         /// <summary> The migration suitability. </summary>
         public CloudSuitabilityCommon? MigrationSuitabilityReadiness

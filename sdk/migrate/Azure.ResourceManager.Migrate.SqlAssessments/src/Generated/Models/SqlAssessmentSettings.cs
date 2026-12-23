@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.SqlAssessments;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> Initializes a new instance of <see cref="SqlAssessmentSettings"/>. </summary>
         public SqlAssessmentSettings()
         {
-            PreferredTargets = new ChangeTrackingList<AzureTarget>();
+            PreferredTargets = new ChangeTrackingList<SqlAssessmentTarget>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SqlAssessmentSettings"/>. </summary>
@@ -56,7 +57,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="azureSecurityOfferingType"> Gets or sets a value indicating azure security offering type. </param>
         /// <param name="sqlServerLicense"> SQL server license. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlAssessmentSettings(string azureLocation, AzureCurrency? currency, float? scalingFactor, float? discountPercentage, AssessmentSizingCriterion? sizingCriterion, PerformanceData performanceData, SavingsSettings savingsSettings, BillingSettings billingSettings, EnvironmentType? environmentType, OSLicense? osLicense, EntityUptime entityUptime, IList<AzureTarget> preferredTargets, SqlMiSettingsV3 azureSqlManagedInstanceSettings, SqlDBSettingsV3 azureSqlDatabaseSettings, SqlVmSettings azureSqlVmSettings, MultiSubnetIntent? multiSubnetIntent, AsyncCommitModeIntent? asyncCommitModeIntent, bool? isInternetAccessAvailable, AzureLocation? disasterRecoveryLocation, bool? enableHadrAssessment, AzureSecurityOfferingType? azureSecurityOfferingType, SqlServerLicense? sqlServerLicense, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlAssessmentSettings(AzureLocation? azureLocation, SqlAssessmentCurrency? currency, float? scalingFactor, float? discountPercentage, AssessmentSizingCriterion? sizingCriterion, SqlAssessmentPerformanceConfiguration performanceData, SavingsSettings savingsSettings, BillingSettings billingSettings, EnvironmentType? environmentType, OSLicense? osLicense, EntityUptime entityUptime, IList<SqlAssessmentTarget> preferredTargets, SqlMiSettingsV3 azureSqlManagedInstanceSettings, SqlDBSettingsV3 azureSqlDatabaseSettings, SqlVmSettings azureSqlVmSettings, MultiSubnetIntent? multiSubnetIntent, AsyncCommitModeIntent? asyncCommitModeIntent, bool? isInternetAccessAvailable, SqlAssessmentLocation? disasterRecoveryLocation, bool? enableHadrAssessment, AzureSecurityOfferingType? azureSecurityOfferingType, SqlServerLicense? sqlServerLicense, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AzureLocation = azureLocation;
             Currency = currency;
@@ -84,10 +85,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Azure Location or Azure region where to which the machines will be migrated. </summary>
-        public string AzureLocation { get; set; }
+        public AzureLocation? AzureLocation { get; set; }
 
         /// <summary> Currency in which prices should be reported. </summary>
-        public AzureCurrency? Currency { get; set; }
+        public SqlAssessmentCurrency? Currency { get; set; }
 
         /// <summary>
         /// Percentage of buffer that user wants on performance metrics when recommending
@@ -102,7 +103,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public AssessmentSizingCriterion? SizingCriterion { get; set; }
 
         /// <summary> Gets or sets the performance data. </summary>
-        public PerformanceData PerformanceData { get; set; }
+        public SqlAssessmentPerformanceConfiguration PerformanceData { get; set; }
 
         /// <summary> Gets or sets the savings settings. </summary>
         public SavingsSettings SavingsSettings { get; set; }
@@ -123,7 +124,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public EntityUptime EntityUptime { get; set; }
 
         /// <summary> Gets or sets SQL the preferred azure targets. </summary>
-        public IList<AzureTarget> PreferredTargets { get; }
+        public IList<SqlAssessmentTarget> PreferredTargets { get; }
 
         /// <summary> Gets or sets user configurable SQL managed instance settings. </summary>
         public SqlMiSettingsV3 AzureSqlManagedInstanceSettings { get; set; }
@@ -147,7 +148,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// Gets or sets the Azure Location or Azure region where to which the machines
         /// will be migrated.
         /// </summary>
-        public AzureLocation? DisasterRecoveryLocation { get; set; }
+        public SqlAssessmentLocation? DisasterRecoveryLocation { get; set; }
 
         /// <summary> Gets or sets a value indicating whether HADR assessments needs to be created. </summary>
         public bool? EnableHadrAssessment { get; set; }

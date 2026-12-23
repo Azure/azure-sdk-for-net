@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             {
                 writer.WritePropertyName("migrationIssues"u8);
                 writer.WriteStartArray();
-                foreach (MigrationIssues item in MigrationIssues)
+                foreach (SqlMigrationIssue item in MigrationIssues)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -198,13 +198,13 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             }
             Configuration configuration = default;
             RecommendedFor recommendedFor = default;
-            MigrationPlatform? migrationPlatform = default;
+            SqlAssessmentMigrationPlatform? migrationPlatform = default;
             float? confidenceScore = default;
             MigrationSuitability migrationSuitability = default;
             SecuritySuitability securitySuitability = default;
             IReadOnlyList<CostDetailsCommon> totalCost = default;
             IReadOnlyList<SavingsDetailsCommon> totalSavings = default;
-            IReadOnlyList<MigrationIssues> migrationIssues = default;
+            IReadOnlyList<SqlMigrationIssue> migrationIssues = default;
             IReadOnlyList<SkusMigrationSuitability> skus = default;
             IReadOnlyList<SqlMigrationGuideline> migrationGuidelines = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    migrationPlatform = new MigrationPlatform(prop.Value.GetString());
+                    migrationPlatform = new SqlAssessmentMigrationPlatform(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("confidenceScore"u8))
@@ -298,10 +298,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    List<MigrationIssues> array = new List<MigrationIssues>();
+                    List<SqlMigrationIssue> array = new List<SqlMigrationIssue>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Models.MigrationIssues.DeserializeMigrationIssues(item, options));
+                        array.Add(SqlMigrationIssue.DeserializeSqlMigrationIssue(item, options));
                     }
                     migrationIssues = array;
                     continue;
@@ -348,7 +348,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 securitySuitability,
                 totalCost ?? new ChangeTrackingList<CostDetailsCommon>(),
                 totalSavings ?? new ChangeTrackingList<SavingsDetailsCommon>(),
-                migrationIssues ?? new ChangeTrackingList<MigrationIssues>(),
+                migrationIssues ?? new ChangeTrackingList<SqlMigrationIssue>(),
                 skus ?? new ChangeTrackingList<SkusMigrationSuitability>(),
                 migrationGuidelines ?? new ChangeTrackingList<SqlMigrationGuideline>(),
                 additionalBinaryDataProperties);

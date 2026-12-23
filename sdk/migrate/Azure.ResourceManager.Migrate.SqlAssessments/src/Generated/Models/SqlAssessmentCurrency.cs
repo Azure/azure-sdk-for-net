@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Currency for Azure. </summary>
-    public readonly partial struct AzureCurrency : IEquatable<AzureCurrency>
+    public readonly partial struct SqlAssessmentCurrency : IEquatable<SqlAssessmentCurrency>
     {
         private readonly string _value;
         /// <summary> Unknown Currency for Azure. </summary>
@@ -68,10 +68,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> CNY Currency for Azure. </summary>
         private const string CNYValue = "CNY";
 
-        /// <summary> Initializes a new instance of <see cref="AzureCurrency"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentCurrency"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public AzureCurrency(string value)
+        public SqlAssessmentCurrency(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -79,107 +79,107 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Unknown Currency for Azure. </summary>
-        public static AzureCurrency Unknown { get; } = new AzureCurrency(UnknownValue);
+        public static SqlAssessmentCurrency Unknown { get; } = new SqlAssessmentCurrency(UnknownValue);
 
         /// <summary> USD Currency for Azure. </summary>
-        public static AzureCurrency USD { get; } = new AzureCurrency(USDValue);
+        public static SqlAssessmentCurrency USD { get; } = new SqlAssessmentCurrency(USDValue);
 
         /// <summary> DKK Currency for Azure. </summary>
-        public static AzureCurrency DKK { get; } = new AzureCurrency(DKKValue);
+        public static SqlAssessmentCurrency DKK { get; } = new SqlAssessmentCurrency(DKKValue);
 
         /// <summary> CAD Currency for Azure. </summary>
-        public static AzureCurrency CAD { get; } = new AzureCurrency(CADValue);
+        public static SqlAssessmentCurrency CAD { get; } = new SqlAssessmentCurrency(CADValue);
 
         /// <summary> IDR Currency for Azure. </summary>
-        public static AzureCurrency IDR { get; } = new AzureCurrency(IDRValue);
+        public static SqlAssessmentCurrency IDR { get; } = new SqlAssessmentCurrency(IDRValue);
 
         /// <summary> JPY Currency for Azure. </summary>
-        public static AzureCurrency JPY { get; } = new AzureCurrency(JPYValue);
+        public static SqlAssessmentCurrency JPY { get; } = new SqlAssessmentCurrency(JPYValue);
 
         /// <summary> KRW Currency for Azure. </summary>
-        public static AzureCurrency KRW { get; } = new AzureCurrency(KRWValue);
+        public static SqlAssessmentCurrency KRW { get; } = new SqlAssessmentCurrency(KRWValue);
 
         /// <summary> NZD Currency for Azure. </summary>
-        public static AzureCurrency NZD { get; } = new AzureCurrency(NZDValue);
+        public static SqlAssessmentCurrency NZD { get; } = new SqlAssessmentCurrency(NZDValue);
 
         /// <summary> NOK Currency for Azure. </summary>
-        public static AzureCurrency NOK { get; } = new AzureCurrency(NOKValue);
+        public static SqlAssessmentCurrency NOK { get; } = new SqlAssessmentCurrency(NOKValue);
 
         /// <summary> RUB Currency for Azure. </summary>
-        public static AzureCurrency RUB { get; } = new AzureCurrency(RUBValue);
+        public static SqlAssessmentCurrency RUB { get; } = new SqlAssessmentCurrency(RUBValue);
 
         /// <summary> SAR Currency for Azure. </summary>
-        public static AzureCurrency SAR { get; } = new AzureCurrency(SARValue);
+        public static SqlAssessmentCurrency SAR { get; } = new SqlAssessmentCurrency(SARValue);
 
         /// <summary> ZAR Currency for Azure. </summary>
-        public static AzureCurrency ZAR { get; } = new AzureCurrency(ZARValue);
+        public static SqlAssessmentCurrency ZAR { get; } = new SqlAssessmentCurrency(ZARValue);
 
         /// <summary> SEK Currency for Azure. </summary>
-        public static AzureCurrency SEK { get; } = new AzureCurrency(SEKValue);
+        public static SqlAssessmentCurrency SEK { get; } = new SqlAssessmentCurrency(SEKValue);
 
         /// <summary> TRY Currency for Azure. </summary>
-        public static AzureCurrency TRY { get; } = new AzureCurrency(TRYValue);
+        public static SqlAssessmentCurrency TRY { get; } = new SqlAssessmentCurrency(TRYValue);
 
         /// <summary> GBP Currency for Azure. </summary>
-        public static AzureCurrency GBP { get; } = new AzureCurrency(GBPValue);
+        public static SqlAssessmentCurrency GBP { get; } = new SqlAssessmentCurrency(GBPValue);
 
         /// <summary> MXN Currency for Azure. </summary>
-        public static AzureCurrency MXN { get; } = new AzureCurrency(MXNValue);
+        public static SqlAssessmentCurrency MXN { get; } = new SqlAssessmentCurrency(MXNValue);
 
         /// <summary> MYR Currency for Azure. </summary>
-        public static AzureCurrency MYR { get; } = new AzureCurrency(MYRValue);
+        public static SqlAssessmentCurrency MYR { get; } = new SqlAssessmentCurrency(MYRValue);
 
         /// <summary> INR Currency for Azure. </summary>
-        public static AzureCurrency INR { get; } = new AzureCurrency(INRValue);
+        public static SqlAssessmentCurrency INR { get; } = new SqlAssessmentCurrency(INRValue);
 
         /// <summary> HKD Currency for Azure. </summary>
-        public static AzureCurrency HKD { get; } = new AzureCurrency(HKDValue);
+        public static SqlAssessmentCurrency HKD { get; } = new SqlAssessmentCurrency(HKDValue);
 
         /// <summary> BRL Currency for Azure. </summary>
-        public static AzureCurrency BRL { get; } = new AzureCurrency(BRLValue);
+        public static SqlAssessmentCurrency BRL { get; } = new SqlAssessmentCurrency(BRLValue);
 
         /// <summary> TWD Currency for Azure. </summary>
-        public static AzureCurrency TWD { get; } = new AzureCurrency(TWDValue);
+        public static SqlAssessmentCurrency TWD { get; } = new SqlAssessmentCurrency(TWDValue);
 
         /// <summary> EUR Currency for Azure. </summary>
-        public static AzureCurrency EUR { get; } = new AzureCurrency(EURValue);
+        public static SqlAssessmentCurrency EUR { get; } = new SqlAssessmentCurrency(EURValue);
 
         /// <summary> CHF Currency for Azure. </summary>
-        public static AzureCurrency CHF { get; } = new AzureCurrency(CHFValue);
+        public static SqlAssessmentCurrency CHF { get; } = new SqlAssessmentCurrency(CHFValue);
 
         /// <summary> ARS Currency for Azure. </summary>
-        public static AzureCurrency ARS { get; } = new AzureCurrency(ARSValue);
+        public static SqlAssessmentCurrency ARS { get; } = new SqlAssessmentCurrency(ARSValue);
 
         /// <summary> AUD Currency for Azure. </summary>
-        public static AzureCurrency AUD { get; } = new AzureCurrency(AUDValue);
+        public static SqlAssessmentCurrency AUD { get; } = new SqlAssessmentCurrency(AUDValue);
 
         /// <summary> CNY Currency for Azure. </summary>
-        public static AzureCurrency CNY { get; } = new AzureCurrency(CNYValue);
+        public static SqlAssessmentCurrency CNY { get; } = new SqlAssessmentCurrency(CNYValue);
 
-        /// <summary> Determines if two <see cref="AzureCurrency"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentCurrency"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(AzureCurrency left, AzureCurrency right) => left.Equals(right);
+        public static bool operator ==(SqlAssessmentCurrency left, SqlAssessmentCurrency right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AzureCurrency"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentCurrency"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(AzureCurrency left, AzureCurrency right) => !left.Equals(right);
+        public static bool operator !=(SqlAssessmentCurrency left, SqlAssessmentCurrency right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AzureCurrency"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentCurrency"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureCurrency(string value) => new AzureCurrency(value);
+        public static implicit operator SqlAssessmentCurrency(string value) => new SqlAssessmentCurrency(value);
 
-        /// <summary> Converts a string to a <see cref="AzureCurrency"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentCurrency"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureCurrency?(string value) => value == null ? (AzureCurrency?)null : new AzureCurrency(value);
+        public static implicit operator SqlAssessmentCurrency?(string value) => value == null ? (SqlAssessmentCurrency?)null : new SqlAssessmentCurrency(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AzureCurrency other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlAssessmentCurrency other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(AzureCurrency other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlAssessmentCurrency other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

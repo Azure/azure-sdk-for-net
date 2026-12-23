@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             {
                 return null;
             }
-            AzureManagementOfferingType? name = default;
+            SqlAssessmentManagementOfferingType? name = default;
             IReadOnlyList<NameValuePairCloudSuitabilityCommon> readinessSummary = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    name = new AzureManagementOfferingType(prop.Value.GetString());
+                    name = new SqlAssessmentManagementOfferingType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("readinessSummary"u8))

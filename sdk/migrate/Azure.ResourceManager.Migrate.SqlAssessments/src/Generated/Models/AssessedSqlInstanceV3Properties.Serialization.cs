@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             {
                 return null;
             }
-            MigrateWorkloadType? workloadType = default;
+            SqlAssessmentWorkloadType? workloadType = default;
             IReadOnlyList<Linkages> linkages = default;
             IReadOnlyList<SqlEntityRecommendations> recommendations = default;
             SqlInstanceExtendedDetails extendedDetails = default;
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    workloadType = new MigrateWorkloadType(prop.Value.GetString());
+                    workloadType = new SqlAssessmentWorkloadType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("linkages"u8))

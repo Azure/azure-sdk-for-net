@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
@@ -28,7 +29,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="details"> Gets or sets the details of the assessment. </param>
         /// <param name="fallbackMachineAssessmentArmId"> Gets or sets the machine assessment ARM ID for VM fallback. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlAssessmentV3Properties(ProvisioningState? provisioningState, Scope scope, SqlAssessmentSettings settings, AssessmentDetails details, string fallbackMachineAssessmentArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlAssessmentV3Properties(ProvisioningState? provisioningState, Scope scope, SqlAssessmentSettings settings, SqlAssessmentDetails details, ResourceIdentifier fallbackMachineAssessmentArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Scope = scope;
@@ -48,9 +49,9 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public SqlAssessmentSettings Settings { get; set; }
 
         /// <summary> Gets or sets the details of the assessment. </summary>
-        public AssessmentDetails Details { get; set; }
+        public SqlAssessmentDetails Details { get; set; }
 
         /// <summary> Gets or sets the machine assessment ARM ID for VM fallback. </summary>
-        public string FallbackMachineAssessmentArmId { get; set; }
+        public ResourceIdentifier FallbackMachineAssessmentArmId { get; set; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Assessment Source. </summary>
-    public readonly partial struct AssessmentSource : IEquatable<AssessmentSource>
+    public readonly partial struct SqlAssessmentSource : IEquatable<SqlAssessmentSource>
     {
         private readonly string _value;
         /// <summary> Unknown - Assessment Source. </summary>
@@ -40,10 +40,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <summary> WebApps - Assessment Source. </summary>
         private const string WebAppsValue = "WebApps";
 
-        /// <summary> Initializes a new instance of <see cref="AssessmentSource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentSource"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public AssessmentSource(string value)
+        public SqlAssessmentSource(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -51,65 +51,65 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> Unknown - Assessment Source. </summary>
-        public static AssessmentSource Unknown { get; } = new AssessmentSource(UnknownValue);
+        public static SqlAssessmentSource Unknown { get; } = new SqlAssessmentSource(UnknownValue);
 
         /// <summary> Machine - Assessment Source. </summary>
-        public static AssessmentSource Machine { get; } = new AssessmentSource(MachineValue);
+        public static SqlAssessmentSource Machine { get; } = new SqlAssessmentSource(MachineValue);
 
         /// <summary> IIS - Assessment Source. </summary>
-        public static AssessmentSource IIS { get; } = new AssessmentSource(IISValue);
+        public static SqlAssessmentSource IIS { get; } = new SqlAssessmentSource(IISValue);
 
         /// <summary> TomCat - Assessment Source. </summary>
-        public static AssessmentSource TomCat { get; } = new AssessmentSource(TomCatValue);
+        public static SqlAssessmentSource TomCat { get; } = new SqlAssessmentSource(TomCatValue);
 
         /// <summary> OracleServer - Assessment Source. </summary>
-        public static AssessmentSource OracleServer { get; } = new AssessmentSource(OracleServerValue);
+        public static SqlAssessmentSource OracleServer { get; } = new SqlAssessmentSource(OracleServerValue);
 
         /// <summary> OracleDatabase - Assessment Source. </summary>
-        public static AssessmentSource OracleDatabase { get; } = new AssessmentSource(OracleDatabaseValue);
+        public static SqlAssessmentSource OracleDatabase { get; } = new SqlAssessmentSource(OracleDatabaseValue);
 
         /// <summary> SAPInstance - Assessment Source. </summary>
-        public static AssessmentSource SAPInstance { get; } = new AssessmentSource(SAPInstanceValue);
+        public static SqlAssessmentSource SAPInstance { get; } = new SqlAssessmentSource(SAPInstanceValue);
 
         /// <summary> SpringbootApplication - Assessment Source. </summary>
-        public static AssessmentSource SpringbootApplication { get; } = new AssessmentSource(SpringbootApplicationValue);
+        public static SqlAssessmentSource SpringbootApplication { get; } = new SqlAssessmentSource(SpringbootApplicationValue);
 
         /// <summary> MySQLServer - Assessment Source. </summary>
-        public static AssessmentSource MySQLServer { get; } = new AssessmentSource(MySQLServerValue);
+        public static SqlAssessmentSource MySQLServer { get; } = new SqlAssessmentSource(MySQLServerValue);
 
         /// <summary> SqlInstance - Assessment Source. </summary>
-        public static AssessmentSource SqlInstance { get; } = new AssessmentSource(SqlInstanceValue);
+        public static SqlAssessmentSource SqlInstance { get; } = new SqlAssessmentSource(SqlInstanceValue);
 
         /// <summary> SqlDatabase - Assessment Source. </summary>
-        public static AssessmentSource SqlDatabase { get; } = new AssessmentSource(SqlDatabaseValue);
+        public static SqlAssessmentSource SqlDatabase { get; } = new SqlAssessmentSource(SqlDatabaseValue);
 
         /// <summary> WebApps - Assessment Source. </summary>
-        public static AssessmentSource WebApps { get; } = new AssessmentSource(WebAppsValue);
+        public static SqlAssessmentSource WebApps { get; } = new SqlAssessmentSource(WebAppsValue);
 
-        /// <summary> Determines if two <see cref="AssessmentSource"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentSource"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(AssessmentSource left, AssessmentSource right) => left.Equals(right);
+        public static bool operator ==(SqlAssessmentSource left, SqlAssessmentSource right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AssessmentSource"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SqlAssessmentSource"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(AssessmentSource left, AssessmentSource right) => !left.Equals(right);
+        public static bool operator !=(SqlAssessmentSource left, SqlAssessmentSource right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AssessmentSource"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AssessmentSource(string value) => new AssessmentSource(value);
+        public static implicit operator SqlAssessmentSource(string value) => new SqlAssessmentSource(value);
 
-        /// <summary> Converts a string to a <see cref="AssessmentSource"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SqlAssessmentSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AssessmentSource?(string value) => value == null ? (AssessmentSource?)null : new AssessmentSource(value);
+        public static implicit operator SqlAssessmentSource?(string value) => value == null ? (SqlAssessmentSource?)null : new SqlAssessmentSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AssessmentSource other && Equals(other);
+        public override bool Equals(object obj) => obj is SqlAssessmentSource other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(AssessmentSource other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SqlAssessmentSource other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

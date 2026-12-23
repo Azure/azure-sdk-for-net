@@ -12,19 +12,19 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Migration issues. </summary>
-    public partial class MigrationIssues
+    public partial class SqlMigrationIssue
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MigrationIssues"/>. </summary>
-        internal MigrationIssues()
+        /// <summary> Initializes a new instance of <see cref="SqlMigrationIssue"/>. </summary>
+        internal SqlMigrationIssue()
         {
             RecommendedActions = new ChangeTrackingList<string>();
             MoreInformation = new ChangeTrackingList<MoreInformation>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="MigrationIssues"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlMigrationIssue"/>. </summary>
         /// <param name="issueCode"> The issue id. </param>
         /// <param name="issueCategory"> The issue category. </param>
         /// <param name="issueDescription"> The issue description. </param>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="recommendedActions"> The recommended action. </param>
         /// <param name="moreInformation"> The more information list. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationIssues(string issueCode, MigrationIssuesCategory? issueCategory, string issueDescription, string possibleCause, IReadOnlyList<string> recommendedActions, IReadOnlyList<MoreInformation> moreInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlMigrationIssue(string issueCode, SqlMigrationIssueCategory? issueCategory, string issueDescription, string possibleCause, IReadOnlyList<string> recommendedActions, IReadOnlyList<MoreInformation> moreInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IssueCode = issueCode;
             IssueCategory = issueCategory;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public string IssueCode { get; }
 
         /// <summary> The issue category. </summary>
-        public MigrationIssuesCategory? IssueCategory { get; }
+        public SqlMigrationIssueCategory? IssueCategory { get; }
 
         /// <summary> The issue description. </summary>
         public string IssueDescription { get; }

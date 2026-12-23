@@ -11,17 +11,17 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Performance data class. </summary>
-    public partial class PerformanceData
+    public partial class SqlAssessmentPerformanceConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PerformanceData"/>. </summary>
-        public PerformanceData()
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentPerformanceConfiguration"/>. </summary>
+        public SqlAssessmentPerformanceConfiguration()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="PerformanceData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentPerformanceConfiguration"/>. </summary>
         /// <param name="percentile">
         /// Percentile of the utilization data values to be considered while assessing
         /// machines.
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="perfDataStartsOn"> Gets or sets the start time to consider performance data for assessment. </param>
         /// <param name="perfDataEndsOn"> Gets or sets the end time to consider performance data for assessment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PerformanceData(Percentile? percentile, TimeRange? timeRange, DateTimeOffset? perfDataStartsOn, DateTimeOffset? perfDataEndsOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlAssessmentPerformanceConfiguration(Percentile? percentile, TimeRange? timeRange, DateTimeOffset? perfDataStartsOn, DateTimeOffset? perfDataEndsOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Percentile = percentile;
             TimeRange = timeRange;

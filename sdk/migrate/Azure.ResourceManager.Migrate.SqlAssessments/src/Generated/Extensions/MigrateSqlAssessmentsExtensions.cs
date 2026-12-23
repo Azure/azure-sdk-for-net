@@ -196,22 +196,5 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments
 
             return GetMockableMigrateSqlAssessmentsResourceGroupResource(resourceGroupResource).GetSqlAssessmentV3(projectName, assessmentName, cancellationToken);
         }
-
-        /// <summary>
-        /// Gets an object representing a <see cref="SqlGraphAssessmentOptionsResource"/> along with the instance operations that can be performed on it in the <see cref="ResourceGroupResource"/>.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateSqlAssessmentsResourceGroupResource.GetSqlGraphAssessmentOptions()"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> Returns a <see cref="SqlGraphAssessmentOptionsResource"/> object. </returns>
-        public static SqlGraphAssessmentOptionsResource GetSqlGraphAssessmentOptions(this ResourceGroupResource resourceGroupResource)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return GetMockableMigrateSqlAssessmentsResourceGroupResource(resourceGroupResource).GetSqlGraphAssessmentOptions();
-        }
     }
 }

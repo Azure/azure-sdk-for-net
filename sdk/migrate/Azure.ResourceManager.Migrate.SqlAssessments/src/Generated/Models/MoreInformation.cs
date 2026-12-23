@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="title"> The title of the information. </param>
         /// <param name="uri"> The URL of the information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MoreInformation(string title, string uri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MoreInformation(string title, Uri uri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Title = title;
             Uri = uri;
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public string Title { get; }
 
         /// <summary> The URL of the information. </summary>
-        public string Uri { get; }
+        public Uri Uri { get; }
     }
 }

@@ -12,22 +12,22 @@ using Azure.ResourceManager.Migrate.SqlAssessments;
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
     /// <summary> Migration details. </summary>
-    public partial class MigrationDetails
+    public partial class SqlAssessmentMigrationDetails
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MigrationDetails"/>. </summary>
-        internal MigrationDetails()
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentMigrationDetails"/>. </summary>
+        internal SqlAssessmentMigrationDetails()
         {
             ReadinessSummary = new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="MigrationDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SqlAssessmentMigrationDetails"/>. </summary>
         /// <param name="readinessSummary"> The readiness summary. </param>
         /// <param name="migrationType"> The migration type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationDetails(IReadOnlyList<NameValuePairCloudSuitabilityCommon> readinessSummary, MigrationType? migrationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlAssessmentMigrationDetails(IReadOnlyList<NameValuePairCloudSuitabilityCommon> readinessSummary, SqlAssessmentMigrationType? migrationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ReadinessSummary = readinessSummary;
             MigrationType = migrationType;
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public IReadOnlyList<NameValuePairCloudSuitabilityCommon> ReadinessSummary { get; }
 
         /// <summary> The migration type. </summary>
-        public MigrationType? MigrationType { get; }
+        public SqlAssessmentMigrationType? MigrationType { get; }
     }
 }

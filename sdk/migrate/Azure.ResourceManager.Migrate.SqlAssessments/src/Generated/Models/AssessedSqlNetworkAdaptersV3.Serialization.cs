@@ -104,10 +104,10 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(MegabytesPerSecondRecieved))
+            if (Optional.IsDefined(MegabytesPerSecondReceived))
             {
                 writer.WritePropertyName("megabytesPerSecondRecieved"u8);
-                writer.WriteNumberValue(MegabytesPerSecondRecieved.Value);
+                writer.WriteNumberValue(MegabytesPerSecondReceived.Value);
             }
             if (Optional.IsDefined(MegabytesPerSecondTransmitted))
             {
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             float? netGigabytesTransmittedPerMonth = default;
             string macAddress = default;
             IReadOnlyList<string> ipAddresses = default;
-            float? megabytesPerSecondRecieved = default;
+            float? megabytesPerSecondReceived = default;
             float? megabytesPerSecondTransmitted = default;
             string displayName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    megabytesPerSecondRecieved = prop.Value.GetSingle();
+                    megabytesPerSecondReceived = prop.Value.GetSingle();
                     continue;
                 }
                 if (prop.NameEquals("megabytesPerSecondTransmitted"u8))
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 netGigabytesTransmittedPerMonth,
                 macAddress,
                 ipAddresses ?? new ChangeTrackingList<string>(),
-                megabytesPerSecondRecieved,
+                megabytesPerSecondReceived,
                 megabytesPerSecondTransmitted,
                 displayName,
                 additionalBinaryDataProperties);

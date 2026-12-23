@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.SqlAssessments;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
@@ -143,7 +144,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
             }
             string availabilityGroupId = default;
             string availabilityGroupName = default;
-            string sqlAvailabilityGroupSdsArmId = default;
+            ResourceIdentifier sqlAvailabilityGroupSdsArmId = default;
             string sqlAvailabilityGroupEntityId = default;
             string sqlAvailabilityReplicaId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -161,7 +162,11 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 }
                 if (prop.NameEquals("sqlAvailabilityGroupSdsArmId"u8))
                 {
-                    sqlAvailabilityGroupSdsArmId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    sqlAvailabilityGroupSdsArmId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sqlAvailabilityGroupEntityId"u8))

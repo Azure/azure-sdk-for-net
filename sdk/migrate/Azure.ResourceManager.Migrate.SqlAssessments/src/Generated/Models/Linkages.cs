@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
 {
@@ -27,7 +28,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="kind"> The linkage kind. </param>
         /// <param name="armId"> The arm id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal Linkages(string workloadName, LinkageType? linkageType, LinkageKind? kind, string armId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Linkages(string workloadName, LinkageType? linkageType, LinkageKind? kind, ResourceIdentifier armId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkloadName = workloadName;
             LinkageType = linkageType;
@@ -46,6 +47,6 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         public LinkageKind? Kind { get; }
 
         /// <summary> The arm id. </summary>
-        public string ArmId { get; }
+        public ResourceIdentifier ArmId { get; }
     }
 }

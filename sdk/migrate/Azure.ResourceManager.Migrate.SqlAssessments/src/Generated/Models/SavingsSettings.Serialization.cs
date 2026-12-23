@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 return null;
             }
             SavingsOptions? savingsOptions = default;
-            AzureOffer? azureOfferCode = default;
+            SqlAssessmentOffer? azureOfferCode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    azureOfferCode = new AzureOffer(prop.Value.GetString());
+                    azureOfferCode = new SqlAssessmentOffer(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

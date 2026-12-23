@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                 return null;
             }
             string issueCode = default;
-            MigrationIssuesCategory? issueCategory = default;
+            SqlMigrationIssueCategory? issueCategory = default;
             string issueDescription = default;
             string possibleCause = default;
             IReadOnlyList<string> recommendedActions = default;
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
                     {
                         continue;
                     }
-                    issueCategory = new MigrationIssuesCategory(prop.Value.GetString());
+                    issueCategory = new SqlMigrationIssueCategory(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("issueDescription"u8))

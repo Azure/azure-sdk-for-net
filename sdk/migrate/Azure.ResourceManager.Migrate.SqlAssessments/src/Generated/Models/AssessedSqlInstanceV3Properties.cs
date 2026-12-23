@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="createdOn"> When was assessed SQL instance first created. </param>
         /// <param name="updatedOn"> When was assessed SQL instance last updated. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AssessedSqlInstanceV3Properties(MigrateWorkloadType? workloadType, IReadOnlyList<Linkages> linkages, IReadOnlyList<SqlEntityRecommendations> recommendations, SqlInstanceExtendedDetails extendedDetails, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AssessedSqlInstanceV3Properties(SqlAssessmentWorkloadType? workloadType, IReadOnlyList<Linkages> linkages, IReadOnlyList<SqlEntityRecommendations> recommendations, SqlInstanceExtendedDetails extendedDetails, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkloadType = workloadType;
             Linkages = linkages;
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> The workload type. </summary>
-        public MigrateWorkloadType? WorkloadType { get; }
+        public SqlAssessmentWorkloadType? WorkloadType { get; }
 
         /// <summary> The linkages list. </summary>
         public IReadOnlyList<Linkages> Linkages { get; }

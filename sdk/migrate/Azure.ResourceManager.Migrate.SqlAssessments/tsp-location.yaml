@@ -1,5 +1,5 @@
 directory: specification/migrate/resource-manager/Microsoft.Migrate/SqlAssessments
-commit: 5358ec75ba8d3f22747ba0e5d1ff029c1a89b912
+commit: 9690c16e91aa0837ccd9a1f7d3bada23fdd8bc78
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

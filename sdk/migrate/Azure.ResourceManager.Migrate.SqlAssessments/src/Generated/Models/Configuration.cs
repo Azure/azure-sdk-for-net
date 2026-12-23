@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         /// <param name="azureTarget"> The azure target. </param>
         /// <param name="sizingCriterion"> The azure target. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal Configuration(AzureTarget? azureTarget, AssessmentSizingCriterion? sizingCriterion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Configuration(SqlAssessmentTarget? azureTarget, AssessmentSizingCriterion? sizingCriterion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AzureTarget = azureTarget;
             SizingCriterion = sizingCriterion;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Migrate.SqlAssessments.Models
         }
 
         /// <summary> The azure target. </summary>
-        public AzureTarget? AzureTarget { get; }
+        public SqlAssessmentTarget? AzureTarget { get; }
 
         /// <summary> The azure target. </summary>
         public AssessmentSizingCriterion? SizingCriterion { get; }

@@ -1,4 +1,4 @@
-# Azure.ResourceManager.Migrate.SqlAssessments management client library for .NET
+# Azure Resource Manager Migrate SQL Assessments client library for .NET
 
 This library supports managing Microsoft Azure resources.
 
