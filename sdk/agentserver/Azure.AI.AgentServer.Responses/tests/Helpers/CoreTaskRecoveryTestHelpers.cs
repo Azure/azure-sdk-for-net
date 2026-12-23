@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using Azure.AI.AgentServer.Core.Tasks.Engine;
 using Azure.AI.AgentServer.Core.Tasks.Providers;
 using Azure.AI.AgentServer.Core.Tasks.Serialization;
+using Azure.AI.AgentServer.Responses.Internal;
 using Azure.AI.AgentServer.Responses.Internal.Resilience;
 
 namespace Azure.AI.AgentServer.Responses.Tests.Helpers;
@@ -21,7 +22,7 @@ internal static class CoreTaskRecoveryTestHelpers
         var store = new LocalTaskStore(tasksDir);
         await store.CreateAsync(new TaskCreateRequest
         {
-            Id = payload.ResponseId,
+            Id = LifecycleId(payload),
             AgentName = TaskEngineConstants.DefaultAgentName,
             SessionId = TaskEngineConstants.DefaultSessionId,
             Title = taskName,
@@ -50,11 +51,14 @@ internal static class CoreTaskRecoveryTestHelpers
         return ResponseRecoveryPayload.FromTaskInput(BinaryData.FromString(input.ToJsonString()));
     }
 
+    private static string LifecycleId(ResponseRecoveryPayload payload)
+        => new ResponseStorePartition(payload.UserIdKey).GetLifecycleId(payload.ResponseId);
+
     private static JsonObject BuildTaskPayload(ResponseRecoveryPayload payload)
         => new()
         {
             [TaskWireKeys.PayloadInput] = JsonNode.Parse(payload.ToTaskInput().ToString()),
-            [TaskWireKeys.PayloadLastInputId] = payload.ResponseId,
+            [TaskWireKeys.PayloadLastInputId] = LifecycleId(payload),
             [TaskWireKeys.PayloadTurnStartedAt] = DateTimeOffset.UtcNow.ToString("O"),
             [TaskWireKeys.PayloadSchemaVersion] = TaskWireKeys.SchemaVersionValue,
         };

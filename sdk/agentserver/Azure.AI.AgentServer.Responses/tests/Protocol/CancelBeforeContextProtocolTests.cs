@@ -6,6 +6,7 @@ using System.Net;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
+using Azure.AI.AgentServer.Core.Streaming;
 using Azure.AI.AgentServer.Core.Tasks;
 using Azure.AI.AgentServer.Responses.Internal;
 using Azure.AI.AgentServer.Responses.Internal.Resilience;
@@ -112,6 +113,7 @@ public sealed class CancelBeforeContextProtocolTests
         private readonly ResponsesProvider _provider;
         private readonly ResponsesCancellationSignalProvider _cancellationProvider;
         private readonly ResponseExecutionTracker _tracker;
+        private readonly AgentEventStreamRegistry _eventStreamRegistry;
         private readonly IOptions<ResponsesServerOptions> _options;
         private readonly ILogger<ResponseOrchestrator> _logger;
 
@@ -121,6 +123,7 @@ public sealed class CancelBeforeContextProtocolTests
             ResponsesProvider provider,
             ResponsesCancellationSignalProvider cancellationProvider,
             ResponseExecutionTracker tracker,
+            AgentEventStreamRegistry eventStreamRegistry,
             IOptions<ResponsesServerOptions> options,
             ILogger<ResponseOrchestrator> logger)
         {
@@ -129,6 +132,7 @@ public sealed class CancelBeforeContextProtocolTests
             _provider = provider;
             _cancellationProvider = cancellationProvider;
             _tracker = tracker;
+            _eventStreamRegistry = eventStreamRegistry;
             _options = options;
             _logger = logger;
         }
@@ -144,6 +148,7 @@ public sealed class CancelBeforeContextProtocolTests
                 _provider,
                 _cancellationProvider,
                 _tracker,
+                _eventStreamRegistry,
                 _options,
                 _logger);
             return await inner.RunAsync(context, cancellationToken).ConfigureAwait(false);

@@ -101,7 +101,7 @@ internal sealed class EventStreamObserver : IAsyncObserver<ResponseStreamEvent>
             hasCreated);
     }
 
-    private static void GetSequenceSeed(
+    internal static void GetSequenceSeed(
         string? lastEventId,
         out long nextSequenceNumber,
         out bool hasCreated)
