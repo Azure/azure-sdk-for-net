@@ -6,7 +6,6 @@
 #nullable disable
 
 using System;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -17,40 +16,40 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary>
-    /// A class representing a ArcDeviceInfo along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ArcDeviceInfoResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetArcDeviceInfos method.
+    /// A class representing a ArcDeviceInformation along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ArcDeviceInformationResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetAllArcDeviceInformation method.
     /// </summary>
-    public partial class ArcDeviceInfoResource : ArmResource
+    public partial class ArcDeviceInformationResource : ArmResource
     {
-        private readonly ClientDiagnostics _arcDeviceInfosClientDiagnostics;
-        private readonly ArcDeviceInfos _arcDeviceInfosRestClient;
-        private readonly GuestConfigurationInventoryDeviceInfoData _data;
+        private readonly ClientDiagnostics _arcDeviceInformationClientDiagnostics;
+        private readonly ArcDeviceInformation _arcDeviceInformationRestClient;
+        private readonly GuestConfigurationInventoryDeviceInformationData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.GuestConfiguration/deviceInfos";
 
-        /// <summary> Initializes a new instance of ArcDeviceInfoResource for mocking. </summary>
-        protected ArcDeviceInfoResource()
+        /// <summary> Initializes a new instance of ArcDeviceInformationResource for mocking. </summary>
+        protected ArcDeviceInformationResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ArcDeviceInfoResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ArcDeviceInformationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal ArcDeviceInfoResource(ArmClient client, GuestConfigurationInventoryDeviceInfoData data) : this(client, data.Id)
+        internal ArcDeviceInformationResource(ArmClient client, GuestConfigurationInventoryDeviceInformationData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ArcDeviceInfoResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ArcDeviceInformationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal ArcDeviceInfoResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal ArcDeviceInformationResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string arcDeviceInfoApiVersion);
-            _arcDeviceInfosClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", ResourceType.Namespace, Diagnostics);
-            _arcDeviceInfosRestClient = new ArcDeviceInfos(_arcDeviceInfosClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, arcDeviceInfoApiVersion ?? "2026-03-19-preview");
+            TryGetApiVersion(ResourceType, out string arcDeviceInformationApiVersion);
+            _arcDeviceInformationClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", ResourceType.Namespace, Diagnostics);
+            _arcDeviceInformationRestClient = new ArcDeviceInformation(_arcDeviceInformationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, arcDeviceInformationApiVersion ?? "2026-03-19-preview");
             ValidateResourceId(id);
         }
 
@@ -58,7 +57,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual GuestConfigurationInventoryDeviceInfoData Data
+        public virtual GuestConfigurationInventoryDeviceInformationData Data
         {
             get
             {
@@ -74,21 +73,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="subscriptionId"> The subscriptionId. </param>
         /// <param name="resourceGroupName"> The resourceGroupName. </param>
         /// <param name="machineName"> The machineName. </param>
-        /// <param name="deviceInfoName"> The deviceInfoName. </param>
-        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string machineName, string deviceInfoName)
+        /// <param name="deviceInformationName"> The deviceInformationName. </param>
+        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string machineName, string deviceInformationName)
         {
-            string resourceId = $"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}";
+            string resourceId = $"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInformationName}";
             return new ResourceIdentifier(resourceId);
-        }
-
-        /// <param name="id"></param>
-        [Conditional("DEBUG")]
-        internal static void ValidateResourceId(ResourceIdentifier id)
-        {
-            if (id.ResourceType != ResourceType)
-            {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ResourceType), nameof(id));
-            }
         }
 
         /// <summary>
@@ -108,14 +97,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ArcDeviceInfoResource"/>. </description>
+        /// <description> <see cref="ArcDeviceInformationResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<ArcDeviceInfoResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ArcDeviceInformationResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _arcDeviceInfosClientDiagnostics.CreateScope("ArcDeviceInfoResource.Get");
+            using DiagnosticScope scope = _arcDeviceInformationClientDiagnostics.CreateScope("ArcDeviceInformationResource.Get");
             scope.Start();
             try
             {
@@ -123,14 +112,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _arcDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInformationData> response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ArcDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ArcDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -156,14 +145,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ArcDeviceInfoResource"/>. </description>
+        /// <description> <see cref="ArcDeviceInformationResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<ArcDeviceInfoResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<ArcDeviceInformationResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _arcDeviceInfosClientDiagnostics.CreateScope("ArcDeviceInfoResource.Get");
+            using DiagnosticScope scope = _arcDeviceInformationClientDiagnostics.CreateScope("ArcDeviceInformationResource.Get");
             scope.Start();
             try
             {
@@ -171,14 +160,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _arcDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInformationData> response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ArcDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ArcDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {

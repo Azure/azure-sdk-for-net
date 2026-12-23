@@ -14,24 +14,24 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary> A device info inventory resource. </summary>
-    public partial class GuestConfigurationInventoryDeviceInfoData : ResourceData
+    public partial class GuestConfigurationInventoryDeviceInformationData : ResourceData
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryDeviceInfoData"/>. </summary>
-        internal GuestConfigurationInventoryDeviceInfoData()
+        /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryDeviceInformationData"/>. </summary>
+        internal GuestConfigurationInventoryDeviceInformationData()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryDeviceInfoData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryDeviceInformationData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GuestConfigurationInventoryDeviceInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GuestConfigurationInventoryDeviceInfoProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal GuestConfigurationInventoryDeviceInformationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GuestConfigurationInventoryDeviceInformationProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -39,6 +39,6 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
 
         /// <summary> The resource-specific properties for this resource. </summary>
         [WirePath("properties")]
-        public GuestConfigurationInventoryDeviceInfoProperties Properties { get; }
+        public GuestConfigurationInventoryDeviceInformationProperties Properties { get; }
     }
 }

@@ -12,24 +12,24 @@ using Azure.ResourceManager.GuestConfiguration.Inventory;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 {
     /// <summary> Properties of a device info inventory item. </summary>
-    public partial class GuestConfigurationInventoryDeviceInfoProperties
+    public partial class GuestConfigurationInventoryDeviceInformationProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryDeviceInfoProperties"/>. </summary>
-        internal GuestConfigurationInventoryDeviceInfoProperties()
+        /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryDeviceInformationProperties"/>. </summary>
+        internal GuestConfigurationInventoryDeviceInformationProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryDeviceInfoProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="GuestConfigurationInventoryDeviceInformationProperties"/>. </summary>
         /// <param name="lastObservedOn"> The date and time when the inventory item was last observed on the machine. </param>
         /// <param name="biosVersion"> The BIOS version reported by the system. </param>
         /// <param name="biosReleasedOn"> The BIOS release date reported by the system. </param>
         /// <param name="systemManufacturer"> The system manufacturer name. </param>
         /// <param name="systemProductName"> The system product name. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GuestConfigurationInventoryDeviceInfoProperties(DateTimeOffset? lastObservedOn, string biosVersion, DateTimeOffset? biosReleasedOn, string systemManufacturer, string systemProductName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GuestConfigurationInventoryDeviceInformationProperties(DateTimeOffset? lastObservedOn, string biosVersion, DateTimeOffset? biosReleasedOn, string systemManufacturer, string systemProductName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LastObservedOn = lastObservedOn;
             BiosVersion = biosVersion;

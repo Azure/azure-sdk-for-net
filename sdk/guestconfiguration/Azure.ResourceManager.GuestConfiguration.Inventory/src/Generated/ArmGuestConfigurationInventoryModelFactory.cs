@@ -333,10 +333,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Inventory.GuestConfigurationInventoryDeviceInfoData"/> instance for mocking. </returns>
-        public static GuestConfigurationInventoryDeviceInfoData GuestConfigurationInventoryDeviceInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GuestConfigurationInventoryDeviceInfoProperties properties = default)
+        /// <returns> A new <see cref="Inventory.GuestConfigurationInventoryDeviceInformationData"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryDeviceInformationData GuestConfigurationInventoryDeviceInformationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GuestConfigurationInventoryDeviceInformationProperties properties = default)
         {
-            return new GuestConfigurationInventoryDeviceInfoData(
+            return new GuestConfigurationInventoryDeviceInformationData(
                 id,
                 name,
                 resourceType,
@@ -351,10 +351,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="biosReleasedOn"> The BIOS release date reported by the system. </param>
         /// <param name="systemManufacturer"> The system manufacturer name. </param>
         /// <param name="systemProductName"> The system product name. </param>
-        /// <returns> A new <see cref="Models.GuestConfigurationInventoryDeviceInfoProperties"/> instance for mocking. </returns>
-        public static GuestConfigurationInventoryDeviceInfoProperties GuestConfigurationInventoryDeviceInfoProperties(DateTimeOffset? lastObservedOn = default, string biosVersion = default, DateTimeOffset? biosReleasedOn = default, string systemManufacturer = default, string systemProductName = default)
+        /// <returns> A new <see cref="Models.GuestConfigurationInventoryDeviceInformationProperties"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryDeviceInformationProperties GuestConfigurationInventoryDeviceInformationProperties(DateTimeOffset? lastObservedOn = default, string biosVersion = default, DateTimeOffset? biosReleasedOn = default, string systemManufacturer = default, string systemProductName = default)
         {
-            return new GuestConfigurationInventoryDeviceInfoProperties(
+            return new GuestConfigurationInventoryDeviceInformationProperties(
                 lastObservedOn,
                 biosVersion,
                 biosReleasedOn,

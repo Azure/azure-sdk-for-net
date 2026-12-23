@@ -481,79 +481,79 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="VmDeviceInfoResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="VmDeviceInformationResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmDeviceInfoResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmDeviceInformationResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="VmDeviceInfoResource"/> object. </returns>
-        public static VmDeviceInfoResource GetVmDeviceInfoResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="VmDeviceInformationResource"/> object. </returns>
+        public static VmDeviceInformationResource GetVmDeviceInformationResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmDeviceInfoResource(id);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmDeviceInformationResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="VmDeviceInfoCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="VmDeviceInformationCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmDeviceInfos(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetAllVmDeviceInformation(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="VmDeviceInfoResource"/> objects. </returns>
-        public static VmDeviceInfoCollection GetVmDeviceInfos(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="VmDeviceInformationResource"/> objects. </returns>
+        public static VmDeviceInformationCollection GetAllVmDeviceInformation(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmDeviceInfos(scope);
-        }
-
-        /// <summary>
-        /// Get a specific device info inventory item for a virtual machine.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmDeviceInfo(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static Response<VmDeviceInfoResource> GetVmDeviceInfo(this ArmClient client, ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmDeviceInfo(scope, deviceInfoName, cancellationToken);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetAllVmDeviceInformation(scope);
         }
 
         /// <summary>
         /// Get a specific device info inventory item for a virtual machine.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmDeviceInfoAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmDeviceInformation(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<VmDeviceInfoResource>> GetVmDeviceInfoAsync(this ArmClient client, ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
+        public static Response<VmDeviceInformationResource> GetVmDeviceInformation(this ArmClient client, ResourceIdentifier scope, string deviceInformationName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableGuestConfigurationInventoryArmClient(client).GetVmDeviceInfoAsync(scope, deviceInfoName, cancellationToken).ConfigureAwait(false);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmDeviceInformation(scope, deviceInformationName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get a specific device info inventory item for a virtual machine.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmDeviceInformationAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<VmDeviceInformationResource>> GetVmDeviceInformationAsync(this ArmClient client, ResourceIdentifier scope, string deviceInformationName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return await GetMockableGuestConfigurationInventoryArmClient(client).GetVmDeviceInformationAsync(scope, deviceInformationName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1089,79 +1089,79 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ArcDeviceInfoResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ArcDeviceInformationResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcDeviceInfoResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcDeviceInformationResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ArcDeviceInfoResource"/> object. </returns>
-        public static ArcDeviceInfoResource GetArcDeviceInfoResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ArcDeviceInformationResource"/> object. </returns>
+        public static ArcDeviceInformationResource GetArcDeviceInformationResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcDeviceInfoResource(id);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcDeviceInformationResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="ArcDeviceInfoCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="ArcDeviceInformationCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcDeviceInfos(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetAllArcDeviceInformation(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="ArcDeviceInfoResource"/> objects. </returns>
-        public static ArcDeviceInfoCollection GetArcDeviceInfos(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="ArcDeviceInformationResource"/> objects. </returns>
+        public static ArcDeviceInformationCollection GetAllArcDeviceInformation(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcDeviceInfos(scope);
-        }
-
-        /// <summary>
-        /// Get a specific device info inventory item for an Arc machine.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcDeviceInfo(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static Response<ArcDeviceInfoResource> GetArcDeviceInfo(this ArmClient client, ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcDeviceInfo(scope, deviceInfoName, cancellationToken);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetAllArcDeviceInformation(scope);
         }
 
         /// <summary>
         /// Get a specific device info inventory item for an Arc machine.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcDeviceInfoAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcDeviceInformation(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ArcDeviceInfoResource>> GetArcDeviceInfoAsync(this ArmClient client, ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
+        public static Response<ArcDeviceInformationResource> GetArcDeviceInformation(this ArmClient client, ResourceIdentifier scope, string deviceInformationName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableGuestConfigurationInventoryArmClient(client).GetArcDeviceInfoAsync(scope, deviceInfoName, cancellationToken).ConfigureAwait(false);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcDeviceInformation(scope, deviceInformationName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get a specific device info inventory item for an Arc machine.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcDeviceInformationAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<ArcDeviceInformationResource>> GetArcDeviceInformationAsync(this ArmClient client, ResourceIdentifier scope, string deviceInformationName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return await GetMockableGuestConfigurationInventoryArmClient(client).GetArcDeviceInformationAsync(scope, deviceInformationName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>

@@ -8,7 +8,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -42,16 +41,6 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             _vmServicesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", VmServiceResource.ResourceType.Namespace, Diagnostics);
             _vmServicesRestClient = new VmServices(_vmServicesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, vmServiceApiVersion ?? "2026-03-19-preview");
             ValidateResourceId(id);
-        }
-
-        /// <param name="id"></param>
-        [Conditional("DEBUG")]
-        internal static void ValidateResourceId(ResourceIdentifier id)
-        {
-            if (id.ResourceType != "Microsoft.Compute/virtualMachines")
-            {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, "Microsoft.Compute/virtualMachines"), nameof(id));
-            }
         }
 
         /// <summary>

@@ -8,7 +8,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -19,41 +18,31 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary>
-    /// A class representing a collection of <see cref="VmDeviceInfoResource"/> and their operations.
-    /// Each <see cref="VmDeviceInfoResource"/> in the collection will belong to the same instance of <see cref="ArmResource"/>.
-    /// To get a <see cref="VmDeviceInfoCollection"/> instance call the GetVmDeviceInfos method from an instance of <see cref="ArmResource"/>.
+    /// A class representing a collection of <see cref="VmDeviceInformationResource"/> and their operations.
+    /// Each <see cref="VmDeviceInformationResource"/> in the collection will belong to the same instance of <see cref="ArmResource"/>.
+    /// To get a <see cref="VmDeviceInformationCollection"/> instance call the GetAllVmDeviceInformation method from an instance of <see cref="ArmResource"/>.
     /// </summary>
-    public partial class VmDeviceInfoCollection : ArmCollection, IEnumerable<VmDeviceInfoResource>, IAsyncEnumerable<VmDeviceInfoResource>
+    public partial class VmDeviceInformationCollection : ArmCollection, IEnumerable<VmDeviceInformationResource>, IAsyncEnumerable<VmDeviceInformationResource>
     {
-        private readonly ClientDiagnostics _vmDeviceInfosClientDiagnostics;
-        private readonly VmDeviceInfos _vmDeviceInfosRestClient;
+        private readonly ClientDiagnostics _vmDeviceInformationClientDiagnostics;
+        private readonly VmDeviceInformation _vmDeviceInformationRestClient;
 
-        /// <summary> Initializes a new instance of VmDeviceInfoCollection for mocking. </summary>
-        protected VmDeviceInfoCollection()
+        /// <summary> Initializes a new instance of VmDeviceInformationCollection for mocking. </summary>
+        protected VmDeviceInformationCollection()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="VmDeviceInfoCollection"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="VmDeviceInformationCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal VmDeviceInfoCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal VmDeviceInformationCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(VmDeviceInfoResource.ResourceType, out string vmDeviceInfoApiVersion);
-            _vmDeviceInfosClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", VmDeviceInfoResource.ResourceType.Namespace, Diagnostics);
-            _vmDeviceInfosRestClient = new VmDeviceInfos(_vmDeviceInfosClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, vmDeviceInfoApiVersion ?? "2026-03-19-preview");
+            TryGetApiVersion(VmDeviceInformationResource.ResourceType, out string vmDeviceInformationApiVersion);
+            _vmDeviceInformationClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", VmDeviceInformationResource.ResourceType.Namespace, Diagnostics);
+            _vmDeviceInformationRestClient = new VmDeviceInformation(_vmDeviceInformationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, vmDeviceInformationApiVersion ?? "2026-03-19-preview");
             ValidateResourceId(id);
         }
 
-        /// <param name="id"></param>
-        [Conditional("DEBUG")]
-        internal static void ValidateResourceId(ResourceIdentifier id)
-        {
-            if (id.ResourceType != "Microsoft.Compute/virtualMachines")
-            {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, "Microsoft.Compute/virtualMachines"), nameof(id));
-            }
-        }
-
         /// <summary>
         /// Get a specific device info inventory item for a virtual machine.
         /// <list type="bullet">
@@ -71,15 +60,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<VmDeviceInfoResource>> GetAsync(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<VmDeviceInformationResource>> GetAsync(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _vmDeviceInfosClientDiagnostics.CreateScope("VmDeviceInfoCollection.Get");
+            using DiagnosticScope scope = _vmDeviceInformationClientDiagnostics.CreateScope("VmDeviceInformationCollection.Get");
             scope.Start();
             try
             {
@@ -87,14 +76,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _vmDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _vmDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInformationData> response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new VmDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new VmDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -120,15 +109,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<VmDeviceInfoResource> Get(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<VmDeviceInformationResource> Get(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _vmDeviceInfosClientDiagnostics.CreateScope("VmDeviceInfoCollection.Get");
+            using DiagnosticScope scope = _vmDeviceInformationClientDiagnostics.CreateScope("VmDeviceInformationCollection.Get");
             scope.Start();
             try
             {
@@ -136,14 +125,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _vmDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _vmDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInformationData> response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new VmDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new VmDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -170,20 +159,20 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="VmDeviceInfoResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<VmDeviceInfoResource> GetAllAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="VmDeviceInformationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<VmDeviceInformationResource> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GuestConfigurationInventoryDeviceInfoData, VmDeviceInfoResource>(new VmDeviceInfos.GetAllAsyncCollectionResultOfT(
-                _vmDeviceInfosRestClient,
+            return new AsyncPageableWrapper<GuestConfigurationInventoryDeviceInformationData, VmDeviceInformationResource>(new VmDeviceInformation.GetAllAsyncCollectionResultOfT(
+                _vmDeviceInformationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "VmDeviceInfoCollection.GetAll"), data => new VmDeviceInfoResource(Client, data));
+                "VmDeviceInformationCollection.GetAll"), data => new VmDeviceInformationResource(Client, data));
         }
 
         /// <summary>
@@ -204,20 +193,20 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="VmDeviceInfoResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<VmDeviceInfoResource> GetAll(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="VmDeviceInformationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<VmDeviceInformationResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GuestConfigurationInventoryDeviceInfoData, VmDeviceInfoResource>(new VmDeviceInfos.GetAllCollectionResultOfT(
-                _vmDeviceInfosRestClient,
+            return new PageableWrapper<GuestConfigurationInventoryDeviceInformationData, VmDeviceInformationResource>(new VmDeviceInformation.GetAllCollectionResultOfT(
+                _vmDeviceInformationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "VmDeviceInfoCollection.GetAll"), data => new VmDeviceInfoResource(Client, data));
+                "VmDeviceInformationCollection.GetAll"), data => new VmDeviceInformationResource(Client, data));
         }
 
         /// <summary>
@@ -237,15 +226,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<bool>> ExistsAsync(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<bool>> ExistsAsync(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _vmDeviceInfosClientDiagnostics.CreateScope("VmDeviceInfoCollection.Exists");
+            using DiagnosticScope scope = _vmDeviceInformationClientDiagnostics.CreateScope("VmDeviceInformationCollection.Exists");
             scope.Start();
             try
             {
@@ -253,17 +242,17 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _vmDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _vmDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInformationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInformationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -294,15 +283,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<bool> Exists(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<bool> Exists(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _vmDeviceInfosClientDiagnostics.CreateScope("VmDeviceInfoCollection.Exists");
+            using DiagnosticScope scope = _vmDeviceInformationClientDiagnostics.CreateScope("VmDeviceInformationCollection.Exists");
             scope.Start();
             try
             {
@@ -310,17 +299,17 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _vmDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _vmDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInformationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInformationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -351,15 +340,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<VmDeviceInfoResource>> GetIfExistsAsync(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<NullableResponse<VmDeviceInformationResource>> GetIfExistsAsync(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _vmDeviceInfosClientDiagnostics.CreateScope("VmDeviceInfoCollection.GetIfExists");
+            using DiagnosticScope scope = _vmDeviceInformationClientDiagnostics.CreateScope("VmDeviceInformationCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -367,26 +356,26 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _vmDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _vmDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInformationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInformationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<VmDeviceInfoResource>(response.GetRawResponse());
+                    return new NoValueResponse<VmDeviceInformationResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new VmDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new VmDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -412,15 +401,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<VmDeviceInfoResource> GetIfExists(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual NullableResponse<VmDeviceInformationResource> GetIfExists(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _vmDeviceInfosClientDiagnostics.CreateScope("VmDeviceInfoCollection.GetIfExists");
+            using DiagnosticScope scope = _vmDeviceInformationClientDiagnostics.CreateScope("VmDeviceInformationCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -428,26 +417,26 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _vmDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _vmDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInformationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInformationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<VmDeviceInfoResource>(response.GetRawResponse());
+                    return new NoValueResponse<VmDeviceInformationResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new VmDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new VmDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -456,7 +445,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             }
         }
 
-        IEnumerator<VmDeviceInfoResource> IEnumerable<VmDeviceInfoResource>.GetEnumerator()
+        IEnumerator<VmDeviceInformationResource> IEnumerable<VmDeviceInformationResource>.GetEnumerator()
         {
             return GetAll().GetEnumerator();
         }
@@ -467,7 +456,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         }
 
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        IAsyncEnumerator<VmDeviceInfoResource> IAsyncEnumerable<VmDeviceInfoResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
+        IAsyncEnumerator<VmDeviceInformationResource> IAsyncEnumerable<VmDeviceInformationResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
             return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }

@@ -17,11 +17,11 @@ using Azure.ResourceManager.GuestConfiguration.Inventory.Models;
 
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
-    internal partial class VmDeviceInfos
+    internal partial class VmDeviceInformation
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<GuestConfigurationInventoryDeviceInfoData>
+        internal partial class GetAllCollectionResultOfT : Pageable<GuestConfigurationInventoryDeviceInformationData>
         {
-            private readonly VmDeviceInfos _client;
+            private readonly VmDeviceInformation _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _vmName;
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The VmDeviceInfos client used to send requests. </param>
+            /// <param name="client"> The VmDeviceInformation client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="vmName"> The name of the virtual machine. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResultOfT(VmDeviceInfos client, Guid subscriptionId, string resourceGroupName, string vmName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(VmDeviceInformation client, Guid subscriptionId, string resourceGroupName, string vmName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<GuestConfigurationInventoryDeviceInfoData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<GuestConfigurationInventoryDeviceInformationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                     }
                     DeviceInfoList result = DeviceInfoList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<GuestConfigurationInventoryDeviceInfoData>.FromValues((IReadOnlyList<GuestConfigurationInventoryDeviceInfoData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<GuestConfigurationInventoryDeviceInformationData>.FromValues((IReadOnlyList<GuestConfigurationInventoryDeviceInformationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,9 +89,9 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<GuestConfigurationInventoryDeviceInfoData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<GuestConfigurationInventoryDeviceInformationData>
         {
-            private readonly VmDeviceInfos _client;
+            private readonly VmDeviceInformation _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _vmName;
@@ -99,13 +99,13 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The VmDeviceInfos client used to send requests. </param>
+            /// <param name="client"> The VmDeviceInformation client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="vmName"> The name of the virtual machine. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResultOfT(VmDeviceInfos client, Guid subscriptionId, string resourceGroupName, string vmName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(VmDeviceInformation client, Guid subscriptionId, string resourceGroupName, string vmName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<GuestConfigurationInventoryDeviceInfoData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<GuestConfigurationInventoryDeviceInformationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<GuestConfigurationInventoryDeviceInfoData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<GuestConfigurationInventoryDeviceInformationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                     }
                     DeviceInfoList result = DeviceInfoList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<GuestConfigurationInventoryDeviceInfoData>.FromValues((IReadOnlyList<GuestConfigurationInventoryDeviceInfoData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<GuestConfigurationInventoryDeviceInformationData>.FromValues((IReadOnlyList<GuestConfigurationInventoryDeviceInformationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

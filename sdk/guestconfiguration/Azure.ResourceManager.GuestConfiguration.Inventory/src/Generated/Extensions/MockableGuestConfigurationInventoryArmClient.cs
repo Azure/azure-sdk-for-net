@@ -294,48 +294,48 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
             return await GetVmGroups(scope).GetAsync(groupName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="VmDeviceInfoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="VmDeviceInformationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="VmDeviceInfoResource"/> object. </returns>
-        public virtual VmDeviceInfoResource GetVmDeviceInfoResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="VmDeviceInformationResource"/> object. </returns>
+        public virtual VmDeviceInformationResource GetVmDeviceInformationResource(ResourceIdentifier id)
         {
-            return new VmDeviceInfoResource(Client, id);
+            return new VmDeviceInformationResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="VmDeviceInfoCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="VmDeviceInformationCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="VmDeviceInfoResource"/> objects. </returns>
-        public virtual VmDeviceInfoCollection GetVmDeviceInfos(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="VmDeviceInformationResource"/> objects. </returns>
+        public virtual VmDeviceInformationCollection GetAllVmDeviceInformation(ResourceIdentifier scope)
         {
-            return new VmDeviceInfoCollection(Client, scope);
-        }
-
-        /// <summary> Get a specific device info inventory item for a virtual machine. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<VmDeviceInfoResource> GetVmDeviceInfo(ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
-
-            return GetVmDeviceInfos(scope).Get(deviceInfoName, cancellationToken);
+            return new VmDeviceInformationCollection(Client, scope);
         }
 
         /// <summary> Get a specific device info inventory item for a virtual machine. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<VmDeviceInfoResource>> GetVmDeviceInfoAsync(ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
+        public virtual Response<VmDeviceInformationResource> GetVmDeviceInformation(ResourceIdentifier scope, string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            return await GetVmDeviceInfos(scope).GetAsync(deviceInfoName, cancellationToken).ConfigureAwait(false);
+            return GetAllVmDeviceInformation(scope).Get(deviceInformationName, cancellationToken);
+        }
+
+        /// <summary> Get a specific device info inventory item for a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<VmDeviceInformationResource>> GetVmDeviceInformationAsync(ResourceIdentifier scope, string deviceInformationName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
+
+            return await GetAllVmDeviceInformation(scope).GetAsync(deviceInformationName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="VmFirmwareResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -646,48 +646,48 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
             return await GetArcGroups(scope).GetAsync(groupName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="ArcDeviceInfoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ArcDeviceInformationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ArcDeviceInfoResource"/> object. </returns>
-        public virtual ArcDeviceInfoResource GetArcDeviceInfoResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ArcDeviceInformationResource"/> object. </returns>
+        public virtual ArcDeviceInformationResource GetArcDeviceInformationResource(ResourceIdentifier id)
         {
-            return new ArcDeviceInfoResource(Client, id);
+            return new ArcDeviceInformationResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="ArcDeviceInfoCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="ArcDeviceInformationCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="ArcDeviceInfoResource"/> objects. </returns>
-        public virtual ArcDeviceInfoCollection GetArcDeviceInfos(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="ArcDeviceInformationResource"/> objects. </returns>
+        public virtual ArcDeviceInformationCollection GetAllArcDeviceInformation(ResourceIdentifier scope)
         {
-            return new ArcDeviceInfoCollection(Client, scope);
-        }
-
-        /// <summary> Get a specific device info inventory item for an Arc machine. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<ArcDeviceInfoResource> GetArcDeviceInfo(ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
-
-            return GetArcDeviceInfos(scope).Get(deviceInfoName, cancellationToken);
+            return new ArcDeviceInformationCollection(Client, scope);
         }
 
         /// <summary> Get a specific device info inventory item for an Arc machine. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ArcDeviceInfoResource>> GetArcDeviceInfoAsync(ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
+        public virtual Response<ArcDeviceInformationResource> GetArcDeviceInformation(ResourceIdentifier scope, string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            return await GetArcDeviceInfos(scope).GetAsync(deviceInfoName, cancellationToken).ConfigureAwait(false);
+            return GetAllArcDeviceInformation(scope).Get(deviceInformationName, cancellationToken);
+        }
+
+        /// <summary> Get a specific device info inventory item for an Arc machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ArcDeviceInformationResource>> GetArcDeviceInformationAsync(ResourceIdentifier scope, string deviceInformationName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
+
+            return await GetAllArcDeviceInformation(scope).GetAsync(deviceInformationName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="ArcFirmwareResource"/> along with the instance operations that can be performed on it but with no data. </summary>

@@ -8,7 +8,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -19,41 +18,31 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary>
-    /// A class representing a collection of <see cref="ArcDeviceInfoResource"/> and their operations.
-    /// Each <see cref="ArcDeviceInfoResource"/> in the collection will belong to the same instance of <see cref="ArmResource"/>.
-    /// To get a <see cref="ArcDeviceInfoCollection"/> instance call the GetArcDeviceInfos method from an instance of <see cref="ArmResource"/>.
+    /// A class representing a collection of <see cref="ArcDeviceInformationResource"/> and their operations.
+    /// Each <see cref="ArcDeviceInformationResource"/> in the collection will belong to the same instance of <see cref="ArmResource"/>.
+    /// To get a <see cref="ArcDeviceInformationCollection"/> instance call the GetAllArcDeviceInformation method from an instance of <see cref="ArmResource"/>.
     /// </summary>
-    public partial class ArcDeviceInfoCollection : ArmCollection, IEnumerable<ArcDeviceInfoResource>, IAsyncEnumerable<ArcDeviceInfoResource>
+    public partial class ArcDeviceInformationCollection : ArmCollection, IEnumerable<ArcDeviceInformationResource>, IAsyncEnumerable<ArcDeviceInformationResource>
     {
-        private readonly ClientDiagnostics _arcDeviceInfosClientDiagnostics;
-        private readonly ArcDeviceInfos _arcDeviceInfosRestClient;
+        private readonly ClientDiagnostics _arcDeviceInformationClientDiagnostics;
+        private readonly ArcDeviceInformation _arcDeviceInformationRestClient;
 
-        /// <summary> Initializes a new instance of ArcDeviceInfoCollection for mocking. </summary>
-        protected ArcDeviceInfoCollection()
+        /// <summary> Initializes a new instance of ArcDeviceInformationCollection for mocking. </summary>
+        protected ArcDeviceInformationCollection()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ArcDeviceInfoCollection"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ArcDeviceInformationCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal ArcDeviceInfoCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal ArcDeviceInformationCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ArcDeviceInfoResource.ResourceType, out string arcDeviceInfoApiVersion);
-            _arcDeviceInfosClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", ArcDeviceInfoResource.ResourceType.Namespace, Diagnostics);
-            _arcDeviceInfosRestClient = new ArcDeviceInfos(_arcDeviceInfosClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, arcDeviceInfoApiVersion ?? "2026-03-19-preview");
+            TryGetApiVersion(ArcDeviceInformationResource.ResourceType, out string arcDeviceInformationApiVersion);
+            _arcDeviceInformationClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", ArcDeviceInformationResource.ResourceType.Namespace, Diagnostics);
+            _arcDeviceInformationRestClient = new ArcDeviceInformation(_arcDeviceInformationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, arcDeviceInformationApiVersion ?? "2026-03-19-preview");
             ValidateResourceId(id);
         }
 
-        /// <param name="id"></param>
-        [Conditional("DEBUG")]
-        internal static void ValidateResourceId(ResourceIdentifier id)
-        {
-            if (id.ResourceType != "Microsoft.HybridCompute/machines")
-            {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, "Microsoft.HybridCompute/machines"), nameof(id));
-            }
-        }
-
         /// <summary>
         /// Get a specific device info inventory item for an Arc machine.
         /// <list type="bullet">
@@ -71,15 +60,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<ArcDeviceInfoResource>> GetAsync(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<ArcDeviceInformationResource>> GetAsync(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _arcDeviceInfosClientDiagnostics.CreateScope("ArcDeviceInfoCollection.Get");
+            using DiagnosticScope scope = _arcDeviceInformationClientDiagnostics.CreateScope("ArcDeviceInformationCollection.Get");
             scope.Start();
             try
             {
@@ -87,14 +76,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _arcDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInformationData> response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ArcDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ArcDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -120,15 +109,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<ArcDeviceInfoResource> Get(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<ArcDeviceInformationResource> Get(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _arcDeviceInfosClientDiagnostics.CreateScope("ArcDeviceInfoCollection.Get");
+            using DiagnosticScope scope = _arcDeviceInformationClientDiagnostics.CreateScope("ArcDeviceInformationCollection.Get");
             scope.Start();
             try
             {
@@ -136,14 +125,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _arcDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInformationData> response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ArcDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ArcDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -170,20 +159,20 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ArcDeviceInfoResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ArcDeviceInfoResource> GetAllAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ArcDeviceInformationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ArcDeviceInformationResource> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GuestConfigurationInventoryDeviceInfoData, ArcDeviceInfoResource>(new ArcDeviceInfos.GetAllAsyncCollectionResultOfT(
-                _arcDeviceInfosRestClient,
+            return new AsyncPageableWrapper<GuestConfigurationInventoryDeviceInformationData, ArcDeviceInformationResource>(new ArcDeviceInformation.GetAllAsyncCollectionResultOfT(
+                _arcDeviceInformationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "ArcDeviceInfoCollection.GetAll"), data => new ArcDeviceInfoResource(Client, data));
+                "ArcDeviceInformationCollection.GetAll"), data => new ArcDeviceInformationResource(Client, data));
         }
 
         /// <summary>
@@ -204,20 +193,20 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ArcDeviceInfoResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ArcDeviceInfoResource> GetAll(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ArcDeviceInformationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ArcDeviceInformationResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GuestConfigurationInventoryDeviceInfoData, ArcDeviceInfoResource>(new ArcDeviceInfos.GetAllCollectionResultOfT(
-                _arcDeviceInfosRestClient,
+            return new PageableWrapper<GuestConfigurationInventoryDeviceInformationData, ArcDeviceInformationResource>(new ArcDeviceInformation.GetAllCollectionResultOfT(
+                _arcDeviceInformationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "ArcDeviceInfoCollection.GetAll"), data => new ArcDeviceInfoResource(Client, data));
+                "ArcDeviceInformationCollection.GetAll"), data => new ArcDeviceInformationResource(Client, data));
         }
 
         /// <summary>
@@ -237,15 +226,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<bool>> ExistsAsync(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<bool>> ExistsAsync(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _arcDeviceInfosClientDiagnostics.CreateScope("ArcDeviceInfoCollection.Exists");
+            using DiagnosticScope scope = _arcDeviceInformationClientDiagnostics.CreateScope("ArcDeviceInformationCollection.Exists");
             scope.Start();
             try
             {
@@ -253,17 +242,17 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _arcDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInformationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInformationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -294,15 +283,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<bool> Exists(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<bool> Exists(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _arcDeviceInfosClientDiagnostics.CreateScope("ArcDeviceInfoCollection.Exists");
+            using DiagnosticScope scope = _arcDeviceInformationClientDiagnostics.CreateScope("ArcDeviceInformationCollection.Exists");
             scope.Start();
             try
             {
@@ -310,17 +299,17 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _arcDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInformationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInformationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -351,15 +340,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<ArcDeviceInfoResource>> GetIfExistsAsync(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<NullableResponse<ArcDeviceInformationResource>> GetIfExistsAsync(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _arcDeviceInfosClientDiagnostics.CreateScope("ArcDeviceInfoCollection.GetIfExists");
+            using DiagnosticScope scope = _arcDeviceInformationClientDiagnostics.CreateScope("ArcDeviceInformationCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -367,26 +356,26 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _arcDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInformationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInformationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<ArcDeviceInfoResource>(response.GetRawResponse());
+                    return new NoValueResponse<ArcDeviceInformationResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new ArcDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ArcDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -412,15 +401,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="deviceInfoName"> The system product name, used as the unique identifier for the device info inventory item. </param>
+        /// <param name="deviceInformationName"> The system product name, used as the unique identifier for the device info inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<ArcDeviceInfoResource> GetIfExists(string deviceInfoName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInformationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInformationName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual NullableResponse<ArcDeviceInformationResource> GetIfExists(string deviceInformationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+            Argument.AssertNotNullOrEmpty(deviceInformationName, nameof(deviceInformationName));
 
-            using DiagnosticScope scope = _arcDeviceInfosClientDiagnostics.CreateScope("ArcDeviceInfoCollection.GetIfExists");
+            using DiagnosticScope scope = _arcDeviceInformationClientDiagnostics.CreateScope("ArcDeviceInformationCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -428,26 +417,26 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
+                HttpMessage message = _arcDeviceInformationRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInformationName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInformationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInformationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInformationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<ArcDeviceInfoResource>(response.GetRawResponse());
+                    return new NoValueResponse<ArcDeviceInformationResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new ArcDeviceInfoResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ArcDeviceInformationResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -456,7 +445,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             }
         }
 
-        IEnumerator<ArcDeviceInfoResource> IEnumerable<ArcDeviceInfoResource>.GetEnumerator()
+        IEnumerator<ArcDeviceInformationResource> IEnumerable<ArcDeviceInformationResource>.GetEnumerator()
         {
             return GetAll().GetEnumerator();
         }
@@ -467,7 +456,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         }
 
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        IAsyncEnumerator<ArcDeviceInfoResource> IAsyncEnumerable<ArcDeviceInfoResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
+        IAsyncEnumerator<ArcDeviceInformationResource> IAsyncEnumerable<ArcDeviceInformationResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
             return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }

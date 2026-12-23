@@ -18,58 +18,58 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary> A device info inventory resource. </summary>
-    public partial class GuestConfigurationInventoryDeviceInfoData : ResourceData, IJsonModel<GuestConfigurationInventoryDeviceInfoData>
+    public partial class GuestConfigurationInventoryDeviceInformationData : ResourceData, IJsonModel<GuestConfigurationInventoryDeviceInformationData>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationInventoryDeviceInfoData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationInventoryDeviceInformationData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeGuestConfigurationInventoryDeviceInfoData(document.RootElement, options);
+                        return DeserializeGuestConfigurationInventoryDeviceInformationData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(GuestConfigurationInventoryDeviceInfoData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(GuestConfigurationInventoryDeviceInformationData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationInventoryDeviceInfoData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationInventoryDeviceInformationData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(GuestConfigurationInventoryDeviceInfoData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(GuestConfigurationInventoryDeviceInformationData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<GuestConfigurationInventoryDeviceInfoData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<GuestConfigurationInventoryDeviceInformationData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GuestConfigurationInventoryDeviceInfoData IPersistableModel<GuestConfigurationInventoryDeviceInfoData>.Create(BinaryData data, ModelReaderWriterOptions options) => (GuestConfigurationInventoryDeviceInfoData)PersistableModelCreateCore(data, options);
+        GuestConfigurationInventoryDeviceInformationData IPersistableModel<GuestConfigurationInventoryDeviceInformationData>.Create(BinaryData data, ModelReaderWriterOptions options) => (GuestConfigurationInventoryDeviceInformationData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<GuestConfigurationInventoryDeviceInfoData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<GuestConfigurationInventoryDeviceInformationData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="GuestConfigurationInventoryDeviceInfoData"/> from. </param>
-        internal static GuestConfigurationInventoryDeviceInfoData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="GuestConfigurationInventoryDeviceInformationData"/> from. </param>
+        internal static GuestConfigurationInventoryDeviceInformationData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeGuestConfigurationInventoryDeviceInfoData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeGuestConfigurationInventoryDeviceInformationData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<GuestConfigurationInventoryDeviceInfoData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<GuestConfigurationInventoryDeviceInformationData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -80,10 +80,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationInventoryDeviceInfoData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationInventoryDeviceInformationData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(GuestConfigurationInventoryDeviceInfoData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(GuestConfigurationInventoryDeviceInformationData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(Properties))
@@ -110,24 +110,24 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GuestConfigurationInventoryDeviceInfoData IJsonModel<GuestConfigurationInventoryDeviceInfoData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (GuestConfigurationInventoryDeviceInfoData)JsonModelCreateCore(ref reader, options);
+        GuestConfigurationInventoryDeviceInformationData IJsonModel<GuestConfigurationInventoryDeviceInformationData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (GuestConfigurationInventoryDeviceInformationData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationInventoryDeviceInfoData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<GuestConfigurationInventoryDeviceInformationData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(GuestConfigurationInventoryDeviceInfoData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(GuestConfigurationInventoryDeviceInformationData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeGuestConfigurationInventoryDeviceInfoData(document.RootElement, options);
+            return DeserializeGuestConfigurationInventoryDeviceInformationData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static GuestConfigurationInventoryDeviceInfoData DeserializeGuestConfigurationInventoryDeviceInfoData(JsonElement element, ModelReaderWriterOptions options)
+        internal static GuestConfigurationInventoryDeviceInformationData DeserializeGuestConfigurationInventoryDeviceInformationData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            GuestConfigurationInventoryDeviceInfoProperties properties = default;
+            GuestConfigurationInventoryDeviceInformationProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                     {
                         continue;
                     }
-                    properties = GuestConfigurationInventoryDeviceInfoProperties.DeserializeGuestConfigurationInventoryDeviceInfoProperties(prop.Value, options);
+                    properties = GuestConfigurationInventoryDeviceInformationProperties.DeserializeGuestConfigurationInventoryDeviceInformationProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new GuestConfigurationInventoryDeviceInfoData(
+            return new GuestConfigurationInventoryDeviceInformationData(
                 id,
                 name,
                 resourceType,

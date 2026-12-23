@@ -42,6 +42,95 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Tests
             return response;
         }
 
+        private static IEnumerable<TestCaseData> InventoryFactories()
+        {
+            yield return new TestCaseData("applications",
+                new Func<ArmClient, ResourceIdentifier, ArmResource>[] { (c, id) => c.GetVmApplicationResource(id), (c, id) => c.GetArcApplicationResource(id) },
+                new Func<ArmClient, ResourceIdentifier, ArmCollection>[] { (c, id) => c.GetVmApplications(id), (c, id) => c.GetArcApplications(id) });
+            yield return new TestCaseData("certificates",
+                new Func<ArmClient, ResourceIdentifier, ArmResource>[] { (c, id) => c.GetVmCertificateResource(id), (c, id) => c.GetArcCertificateResource(id) },
+                new Func<ArmClient, ResourceIdentifier, ArmCollection>[] { (c, id) => c.GetVmCertificates(id), (c, id) => c.GetArcCertificates(id) });
+            yield return new TestCaseData("deviceInfos",
+                new Func<ArmClient, ResourceIdentifier, ArmResource>[] { (c, id) => c.GetVmDeviceInformationResource(id), (c, id) => c.GetArcDeviceInformationResource(id) },
+                new Func<ArmClient, ResourceIdentifier, ArmCollection>[] { (c, id) => c.GetAllVmDeviceInformation(id), (c, id) => c.GetAllArcDeviceInformation(id) });
+            yield return new TestCaseData("firmwareResources",
+                new Func<ArmClient, ResourceIdentifier, ArmResource>[] { (c, id) => c.GetVmFirmwareResource(id), (c, id) => c.GetArcFirmwareResource(id) },
+                new Func<ArmClient, ResourceIdentifier, ArmCollection>[] { (c, id) => c.GetVmFirmwares(id), (c, id) => c.GetArcFirmwares(id) });
+            yield return new TestCaseData("groups",
+                new Func<ArmClient, ResourceIdentifier, ArmResource>[] { (c, id) => c.GetVmGroupResource(id), (c, id) => c.GetArcGroupResource(id) },
+                new Func<ArmClient, ResourceIdentifier, ArmCollection>[] { (c, id) => c.GetVmGroups(id), (c, id) => c.GetArcGroups(id) });
+            yield return new TestCaseData("services",
+                new Func<ArmClient, ResourceIdentifier, ArmResource>[] { (c, id) => c.GetVmServiceResource(id), (c, id) => c.GetArcServiceResource(id) },
+                new Func<ArmClient, ResourceIdentifier, ArmCollection>[] { (c, id) => c.GetVmServices(id), (c, id) => c.GetArcServices(id) });
+            yield return new TestCaseData("users",
+                new Func<ArmClient, ResourceIdentifier, ArmResource>[] { (c, id) => c.GetVmUserResource(id), (c, id) => c.GetArcUserResource(id) },
+                new Func<ArmClient, ResourceIdentifier, ArmCollection>[] { (c, id) => c.GetVmUsers(id), (c, id) => c.GetArcUsers(id) });
+            yield return new TestCaseData("windowsRoles",
+                new Func<ArmClient, ResourceIdentifier, ArmResource>[] { (c, id) => c.GetVmWindowsRoleResource(id), (c, id) => c.GetArcWindowsRoleResource(id) },
+                new Func<ArmClient, ResourceIdentifier, ArmCollection>[] { (c, id) => c.GetVmWindowsRoles(id), (c, id) => c.GetArcWindowsRoles(id) });
+        }
+
+        [TestCaseSource(nameof(InventoryFactories))]
+        public void InventoryFactories_RejectMismatchedScopesBeforeSendingRequests(
+            string segment,
+            Func<ArmClient, ResourceIdentifier, ArmResource>[] resourceFactories,
+            Func<ArmClient, ResourceIdentifier, ArmCollection>[] collectionFactories)
+        {
+            int requestCount = 0;
+            ArmClient client = CreateMockArmClient(_ =>
+            {
+                requestCount++;
+                return new MockResponse(500);
+            });
+            var scopes = new[] { VmScope, ArcScope };
+            for (int i = 0; i < scopes.Length; i++)
+            {
+                ResourceIdentifier validId = new ResourceIdentifier($"{scopes[i]}/providers/Microsoft.GuestConfiguration/{segment}/item1");
+                ResourceIdentifier wrongParentId = new ResourceIdentifier($"{scopes[1 - i]}/providers/Microsoft.GuestConfiguration/{segment}/item1");
+                ResourceIdentifier wrongTypeId = new ResourceIdentifier($"{scopes[i]}/providers/Microsoft.GuestConfiguration/otherInventory/item1");
+
+                Assert.That(resourceFactories[i](client, validId).Id, Is.EqualTo(validId));
+                Assert.That(collectionFactories[i](client, scopes[i]).Id, Is.EqualTo(scopes[i]));
+                Assert.That(Assert.Throws<ArgumentException>(() => resourceFactories[i](client, wrongParentId)).ParamName, Is.EqualTo("id"));
+                Assert.That(Assert.Throws<ArgumentException>(() => resourceFactories[i](client, wrongTypeId)).ParamName, Is.EqualTo("id"));
+                Assert.That(Assert.Throws<ArgumentException>(() => collectionFactories[i](client, scopes[1 - i])).ParamName, Is.EqualTo("id"));
+            }
+            Assert.That(requestCount, Is.Zero);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public async Task GetDeviceInformation_PreservesDeviceInfosWireRoute(bool isArc)
+        {
+            ResourceIdentifier scope = isArc ? ArcScope : VmScope;
+            string resourceId = $"{scope}/providers/Microsoft.GuestConfiguration/deviceInfos/dev1";
+            var requestedUris = new List<Uri>();
+            ArmClient client = CreateMockArmClient(request =>
+            {
+                requestedUris.Add(request.Uri.ToUri());
+                return CreateJsonResponse(200, "{" +
+                    $"\"id\":\"{resourceId}\"," +
+                    "\"name\":\"dev1\"," +
+                    "\"type\":\"Microsoft.GuestConfiguration/deviceInfos\"," +
+                    "\"properties\":{\"biosVersion\":\"1.0.0\",\"systemProductName\":\"Virtual Machine\"}}");
+            });
+
+            GuestConfigurationInventoryDeviceInformationData syncData = isArc
+                ? client.GetArcDeviceInformation(ArcScope, deviceInformationName: "dev1").Value.Data
+                : client.GetVmDeviceInformation(VmScope, deviceInformationName: "dev1").Value.Data;
+            GuestConfigurationInventoryDeviceInformationData asyncData = isArc
+                ? (await client.GetArcDeviceInformationAsync(ArcScope, deviceInformationName: "dev1")).Value.Data
+                : (await client.GetVmDeviceInformationAsync(VmScope, deviceInformationName: "dev1")).Value.Data;
+            Assert.That(syncData.Properties.BiosVersion, Is.EqualTo("1.0.0"));
+            Assert.That(asyncData.Properties.SystemProductName, Is.EqualTo("Virtual Machine"));
+            Assert.That(requestedUris.Count, Is.EqualTo(2));
+            Assert.That(requestedUris.All(uri => uri.AbsolutePath == resourceId), Is.True);
+            ResourceIdentifier id = isArc
+                ? ArcDeviceInformationResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, MachineName, deviceInformationName: "dev1")
+                : VmDeviceInformationResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, VmName, deviceInformationName: "dev1");
+            Assert.That(id.ToString(), Is.EqualTo(resourceId));
+        }
+
         [Test]
         public async Task GetVmApplication_SyncAndAsync_DeserializesPropertiesAndHandlesNotFound()
         {
@@ -337,7 +426,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Tests
             Assert.That(certProps.ExtendedKeyUsage, Is.EqualTo(new[] { "1.3.6.1.5.5.7.3.1" }));
             Assert.That(certProps.SubjectAlternativeNames, Is.EqualTo(new[] { "contoso.example" }));
 
-            GuestConfigurationInventoryDeviceInfoProperties devProps = (await client.GetArcDeviceInfoAsync(ArcScope, "dev1")).Value.Data.Properties;
+            GuestConfigurationInventoryDeviceInformationProperties devProps = (await client.GetArcDeviceInformationAsync(ArcScope, deviceInformationName: "dev1")).Value.Data.Properties;
             Assert.That(devProps.BiosVersion, Is.EqualTo("1.0.0"));
             Assert.That(devProps.BiosReleasedOn, Is.EqualTo(new DateTimeOffset(2025, 11, 15, 0, 0, 0, TimeSpan.Zero)));
 
