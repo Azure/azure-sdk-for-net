@@ -79,8 +79,18 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 throw new FormatException($"The model {nameof(EdgeSolutionTemplateVersionProperties)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("configurations"u8);
-            writer.WriteStringValue(Configurations);
+            if (Optional.IsDefined(ConfigurationsData))
+            {
+                writer.WritePropertyName("configurations"u8);
+#if NET6_0_OR_GREATER
+                writer.WriteRawValue(ConfigurationsData);
+#else
+                using (JsonDocument document = JsonDocument.Parse(ConfigurationsData))
+                {
+                    JsonSerializer.Serialize(writer, document.RootElement);
+                }
+#endif
+            }
             writer.WritePropertyName("specification"u8);
             writer.WriteStartObject();
             foreach (var item in Specification)
@@ -105,6 +115,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 writer.WritePropertyName("orchestratorType"u8);
                 writer.WriteStringValue(OrchestratorType.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(ValidationState))
+            {
+                writer.WritePropertyName("internalState"u8);
+                writer.WriteStringValue(ValidationState.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -153,16 +168,21 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 return null;
             }
-            string configurations = default;
+            BinaryData configurationsData = default;
             IDictionary<string, BinaryData> specification = default;
             SolutionVersionOrchestratorType? orchestratorType = default;
+            SolutionTemplateVersionValidationState? validationState = default;
             WorkloadOrchestrationProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("configurations"u8))
                 {
-                    configurations = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    configurationsData = prop.Value.GetUtf8Bytes();
                     continue;
                 }
                 if (prop.NameEquals("specification"u8))
@@ -191,6 +211,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     orchestratorType = new SolutionVersionOrchestratorType(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("internalState"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    validationState = new SolutionTemplateVersionValidationState(prop.Value.GetString());
+                    continue;
+                }
                 if (prop.NameEquals("provisioningState"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -205,7 +234,13 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EdgeSolutionTemplateVersionProperties(configurations, specification ?? new ChangeTrackingDictionary<string, BinaryData>(), orchestratorType, provisioningState, additionalBinaryDataProperties);
+            return new EdgeSolutionTemplateVersionProperties(
+                configurationsData,
+                specification ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                orchestratorType,
+                validationState,
+                provisioningState,
+                additionalBinaryDataProperties);
         }
     }
 }

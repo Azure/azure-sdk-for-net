@@ -276,6 +276,11 @@ function Invoke-AutoReleaseResolution {
           {
             Write-Host "Updating release plan for package '$packageName' (artifact name: '$name', package name: '$packageName')"
             $cliArgs = @("release-plan", "update-release-status", "--package-name", $packageName, "--language", $LanguageDisplayName, "--status", "Release In Progress", "--sdk-pull-request", $prLink)
+            if ($packageName -imatch '^(?:@azure/provisioning-|Azure\.Provisioning\.)')
+            {
+              Write-Host "Provisioning SDK identified for package '$packageName'."
+              $cliArgs += "--is-provisioning"
+            }
             if ($PipelineUrl)
             {
                 $cliArgs += @("--release-pipeline", $PipelineUrl)

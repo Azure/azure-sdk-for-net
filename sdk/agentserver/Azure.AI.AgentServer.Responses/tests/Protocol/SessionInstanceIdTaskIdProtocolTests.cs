@@ -279,8 +279,8 @@ public sealed class SessionInstanceIdTaskIdProtocolTests
             handler,
             configureOptions: options =>
             {
-                options.ResilientBackground = true;
-                options.SteerableConversations = steerable;
+                options.IsResilientBackgroundEnabled = true;
+                options.IsSteeringEnabled = steerable;
             },
             configureTestServices: services =>
             {

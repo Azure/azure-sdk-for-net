@@ -1,0 +1,103 @@
+name: PR Re-Review Detection Notification
+
+on:
+  workflow_run:
+    workflows: ["Pull Request Re-Review"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  resolve_notification_target:
+    if: ${{ github.event.workflow_run.event != 'workflow_dispatch' && github.event.workflow_run.conclusion != 'cancelled' }}
+    runs-on: ubuntu-latest
+    outputs:
+      pull_request: ${{ steps.target.outputs.result }}
+    steps:
+      - name: Resolve notification concurrency key
+        id: target
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          result-encoding: string
+          script: |
+            const run = context.payload.workflow_run;
+            if (run.path !== '.github/workflows/pr-re-review.lock.yml' || !['pull_request', 'pull_request_target'].includes(run.event)) return '';
+            const target = /^Re-review PR #([1-9][0-9]*) at [0-9a-f]{40}(?: against [0-9a-f]{40})?$/.exec(run.display_title);
+            if (!target || !Number.isSafeInteger(Number(target[1]))) throw new Error('Invalid re-review run name');
+            return target[1];
+  notify_detection_failure:
+    needs: [resolve_notification_target]
+    if: ${{ needs.resolve_notification_target.outputs.pull_request != '' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pr-re-review-notification-${{ needs.resolve_notification_target.outputs.pull_request }}
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      # Only trusted workflow metadata is inspected; no checkout or artifact download.
+      - name: Notify that manual review is needed after detection failed
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            if (run.path !== '.github/workflows/pr-re-review.lock.yml' || !['pull_request', 'pull_request_target'].includes(run.event) || run.conclusion === 'cancelled') {
+              core.info('Not a completed live re-review to notify.');
+              return;
+            }
+            const { owner, repo } = context.repo;
+            if (!Number.isSafeInteger(run.id) || !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1) throw new Error('Missing re-review run or attempt number');
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, { owner, repo, run_id: run.id, attempt_number: run.run_attempt, per_page: 100 });
+            const detection = jobs.find(job => job.name === 'detection' && job.run_attempt === run.run_attempt);
+            const validation = jobs.find(job => job.name === 'validate_agent_output' && job.run_attempt === run.run_attempt);
+            if (!detection || detection.conclusion === 'skipped' || (detection.conclusion === 'success' && validation?.conclusion !== 'skipped')) {
+              core.info('No failed detection or detection-gated validation skip to notify.');
+              return;
+            }
+            // Fork workflow_run payloads can omit pull_requests; the workflow's run-name
+            // contains only the event's PR number and analyzed SHAs, not the PR title.
+            const target = /^Re-review PR #([1-9][0-9]*) at ([0-9a-f]{40})(?: against ([0-9a-f]{40}))?$/.exec(run.display_title);
+            if (!target) throw new Error('Missing pull request number or analyzed head SHA in re-review run name');
+            const pull_number = Number(target[1]);
+            if (!Number.isSafeInteger(pull_number)) throw new Error('Invalid pull request number');
+            const head = target[2];
+            const pr = await github.rest.pulls.get({ owner, repo, pull_number });
+            if (run.event === 'pull_request' && (pr.data.head.repo?.full_name !== run.head_repository?.full_name || pr.data.head.ref !== run.head_branch)) {
+              throw new Error('The named pull request does not match the re-review run source branch');
+            }
+            if (pr.data.state !== 'open' || pr.data.draft || pr.data.head.sha !== head) {
+              core.info('The pull request is closed, draft, or has a different head; no notification to post.');
+              return;
+            }
+            const startedAt = Date.parse(run.run_started_at);
+            if (!Number.isFinite(startedAt) || !Number.isSafeInteger(run.workflow_id)) throw new Error('Missing re-review workflow ID or attempt start time');
+            const expectedTitle = `Re-review PR #${pull_number} at ${head} against ${pr.data.base.sha}`;
+            const runs = await github.paginate(github.rest.actions.listWorkflowRuns, { owner, repo, workflow_id: run.workflow_id, head_sha: head, per_page: 100 });
+            for (const candidate of runs) {
+              const candidateStartedAt = Date.parse(candidate.run_started_at);
+              if (candidate.path !== run.path || !['pull_request', 'pull_request_target'].includes(candidate.event) || candidate.display_title !== expectedTitle ||
+                  !['in_progress', 'completed'].includes(candidate.status) || candidate.conclusion === 'cancelled' ||
+                  candidateStartedAt < startedAt || !Number.isFinite(candidateStartedAt) ||
+                  (candidateStartedAt === startedAt && candidate.id < run.id) ||
+                  (candidate.id === run.id && candidate.run_attempt <= run.run_attempt)) continue;
+              const candidateJobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, { owner, repo, run_id: candidate.id, attempt_number: candidate.run_attempt, per_page: 100 });
+              if (['agent', 'detection', 'validate_agent_output', 'safe_outputs', 'assess_publication', 'update_manual_review'].every(name =>
+                  candidateJobs.some(job => job.name === name && job.run_attempt === candidate.run_attempt && job.conclusion === 'success'))) {
+                core.info('A newer run or attempt confirmed publication for the current head and base; no stale failure notification to post.');
+                return;
+              }
+            }
+            const marker = `<!-- pr-re-review-manual-review:pr-${pull_number} -->`;
+            const sourceMarker = `<!-- pr-re-review-detection-source:${new Date(startedAt).toISOString()} -->`;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pull_number, per_page: 100 });
+            const previous = comments.find(comment => comment.user?.login === 'github-actions[bot]' && /^<!-- pr-re-review-manual-review:(?:\d+|pr-\d+) -->/.test(comment.body || '') && comment.body.includes('Please request a manual review'));
+            const url = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${run.id}`;
+            const runLink = '[View workflow run]' + `(${url})`;
+            const body = `${marker}\n${sourceMarker}\nThe automated re-review could not validate its results because threat detection did not succeed. Please request a manual review of commit \`${head}\` against the current base unless a later automated re-review completes. ${runLink}.\n\n&#45; by copilot`;
+            if (previous) {
+              if (previous.body !== body) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pull_number, body });
+            }

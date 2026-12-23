@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiskAccessData, DiskAccessResource>(new DiskAccessDataAsyncCollectionResultOfT(_diskAccessesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DiskAccessCollection.GetAll"), data => new DiskAccessResource(Client, data));
+            return new AsyncPageableWrapper<DiskAccessData, DiskAccessResource>(new DiskAccesses.GetByResourceGroupAsyncCollectionResultOfT(_diskAccessesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DiskAccessCollection.GetAll"), data => new DiskAccessResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiskAccessData, DiskAccessResource>(new DiskAccessDataCollectionResultOfT(_diskAccessesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DiskAccessCollection.GetAll"), data => new DiskAccessResource(Client, data));
+            return new PageableWrapper<DiskAccessData, DiskAccessResource>(new DiskAccesses.GetByResourceGroupCollectionResultOfT(_diskAccessesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DiskAccessCollection.GetAll"), data => new DiskAccessResource(Client, data));
         }
 
         /// <summary>

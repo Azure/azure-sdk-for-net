@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.NetApp.Models
                 writer.WritePropertyName("secretName"u8);
                 writer.WriteStringValue(SecretName);
             }
-            if (Optional.IsDefined(UserAssignedIdentityResourceId))
+            if (Optional.IsDefined(UserAssignedIdentity))
             {
                 writer.WritePropertyName("userAssignedIdentityResourceId"u8);
-                writer.WriteStringValue(UserAssignedIdentityResourceId);
+                writer.WriteStringValue(UserAssignedIdentity);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             Uri keyVaultUri = default;
             string secretName = default;
-            ResourceIdentifier userAssignedIdentityResourceId = default;
+            ResourceIdentifier userAssignedIdentity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     {
                         continue;
                     }
-                    userAssignedIdentityResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    userAssignedIdentity = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NetAppKeyVaultClusterPeerPassphrasePatchProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, additionalBinaryDataProperties);
+            return new NetAppKeyVaultClusterPeerPassphrasePatchProperties(keyVaultUri, secretName, userAssignedIdentity, additionalBinaryDataProperties);
         }
     }
 }

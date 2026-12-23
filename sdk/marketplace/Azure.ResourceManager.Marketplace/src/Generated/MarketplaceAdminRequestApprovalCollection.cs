@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MarketplaceAdminRequestApprovalData, MarketplaceAdminRequestApprovalResource>(new MarketplaceAdminRequestApprovalDataAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceAdminRequestApprovalCollection.GetAll"), data => new MarketplaceAdminRequestApprovalResource(Client, data));
+            return new AsyncPageableWrapper<MarketplaceAdminRequestApprovalData, MarketplaceAdminRequestApprovalResource>(new PrivateStore.AdminRequestApprovalsListAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceAdminRequestApprovalCollection.GetAll"), data => new MarketplaceAdminRequestApprovalResource(Client, data));
         }
 
         /// <summary>
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MarketplaceAdminRequestApprovalData, MarketplaceAdminRequestApprovalResource>(new MarketplaceAdminRequestApprovalDataCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceAdminRequestApprovalCollection.GetAll"), data => new MarketplaceAdminRequestApprovalResource(Client, data));
+            return new PageableWrapper<MarketplaceAdminRequestApprovalData, MarketplaceAdminRequestApprovalResource>(new PrivateStore.AdminRequestApprovalsListCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "MarketplaceAdminRequestApprovalCollection.GetAll"), data => new MarketplaceAdminRequestApprovalResource(Client, data));
         }
 
         /// <summary>

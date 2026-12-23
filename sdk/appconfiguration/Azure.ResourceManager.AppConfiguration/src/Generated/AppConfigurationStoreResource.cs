@@ -446,7 +446,7 @@ namespace Azure.ResourceManager.AppConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new AppConfigurationStoreApiKeyAsyncCollectionResultOfT(
+            return new ConfigurationStores.GetKeysAsyncCollectionResultOfT(
                 _configurationStoresRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -486,7 +486,7 @@ namespace Azure.ResourceManager.AppConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new AppConfigurationStoreApiKeyCollectionResultOfT(
+            return new ConfigurationStores.GetKeysCollectionResultOfT(
                 _configurationStoresRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -735,7 +735,7 @@ namespace Azure.ResourceManager.AppConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkSecurityPerimeterConfigurationAsyncCollectionResultOfT(
+            return new NetworkSecurityPerimeterConfigurations.GetNetworkSecurityPerimeterConfigurationsAsyncCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -773,7 +773,7 @@ namespace Azure.ResourceManager.AppConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkSecurityPerimeterConfigurationCollectionResultOfT(
+            return new NetworkSecurityPerimeterConfigurations.GetNetworkSecurityPerimeterConfigurationsCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

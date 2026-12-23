@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.DevHub
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevHubTemplateData, DevHubTemplateResource>(new DevHubTemplateDataAsyncCollectionResultOfT(_templateRestClient, Guid.Parse(Id.SubscriptionId), context, "DevHubTemplateCollection.GetAll"), data => new DevHubTemplateResource(Client, data));
+            return new AsyncPageableWrapper<DevHubTemplateData, DevHubTemplateResource>(new Template.GetAllAsyncCollectionResultOfT(_templateRestClient, Guid.Parse(Id.SubscriptionId), context, "DevHubTemplateCollection.GetAll"), data => new DevHubTemplateResource(Client, data));
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.DevHub
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevHubTemplateData, DevHubTemplateResource>(new DevHubTemplateDataCollectionResultOfT(_templateRestClient, Guid.Parse(Id.SubscriptionId), context, "DevHubTemplateCollection.GetAll"), data => new DevHubTemplateResource(Client, data));
+            return new PageableWrapper<DevHubTemplateData, DevHubTemplateResource>(new Template.GetAllCollectionResultOfT(_templateRestClient, Guid.Parse(Id.SubscriptionId), context, "DevHubTemplateCollection.GetAll"), data => new DevHubTemplateResource(Client, data));
         }
 
         /// <summary>

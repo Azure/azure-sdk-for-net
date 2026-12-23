@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
@@ -82,7 +83,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             if (Optional.IsDefined(Region))
             {
                 writer.WritePropertyName("region"u8);
-                writer.WriteStringValue(Region);
+                writer.WriteStringValue(Region.Value);
             }
             if (Optional.IsDefined(AvailabilityZone))
             {
@@ -142,7 +143,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             string sku = default;
-            string region = default;
+            AzureLocation? region = default;
             string availabilityZone = default;
             string score = default;
             bool? isQuotaAvailable = default;
@@ -156,7 +157,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 if (prop.NameEquals("region"u8))
                 {
-                    region = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    region = new AzureLocation(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("availabilityZone"u8))

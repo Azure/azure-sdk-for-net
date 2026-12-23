@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkflowTriggerData, WorkflowTriggerResource>(new WorkflowTriggerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WorkflowTriggerData, WorkflowTriggerResource>(new WorkflowTriggers.GetAllAsyncCollectionResultOfT(
                 _workflowTriggersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkflowTriggerData, WorkflowTriggerResource>(new WorkflowTriggerDataCollectionResultOfT(
+            return new PageableWrapper<WorkflowTriggerData, WorkflowTriggerResource>(new WorkflowTriggers.GetAllCollectionResultOfT(
                 _workflowTriggersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

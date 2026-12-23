@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.CloudHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthModelDiscoveryRuleData, HealthModelDiscoveryRuleResource>(new HealthModelDiscoveryRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HealthModelDiscoveryRuleData, HealthModelDiscoveryRuleResource>(new DiscoveryRules.GetByHealthModelAsyncCollectionResultOfT(
                 _discoveryRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.CloudHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthModelDiscoveryRuleData, HealthModelDiscoveryRuleResource>(new HealthModelDiscoveryRuleDataCollectionResultOfT(
+            return new PageableWrapper<HealthModelDiscoveryRuleData, HealthModelDiscoveryRuleResource>(new DiscoveryRules.GetByHealthModelCollectionResultOfT(
                 _discoveryRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

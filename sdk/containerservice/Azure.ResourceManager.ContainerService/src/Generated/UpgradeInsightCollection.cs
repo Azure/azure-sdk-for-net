@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UpgradeInsightData, UpgradeInsightResource>(new UpgradeInsightDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<UpgradeInsightData, UpgradeInsightResource>(new UpgradeInsights.GetAllAsyncCollectionResultOfT(
                 _upgradeInsightsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UpgradeInsightData, UpgradeInsightResource>(new UpgradeInsightDataCollectionResultOfT(
+            return new PageableWrapper<UpgradeInsightData, UpgradeInsightResource>(new UpgradeInsights.GetAllCollectionResultOfT(
                 _upgradeInsightsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

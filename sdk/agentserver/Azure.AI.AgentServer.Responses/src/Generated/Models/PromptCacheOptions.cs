@@ -20,7 +20,7 @@ namespace Azure.AI.AgentServer.Responses.Models
         /// <summary> Initializes a new instance of <see cref="PromptCacheOptions"/>. </summary>
         /// <param name="ttl"> The minimum lifetime applied to each cache breakpoint. </param>
         /// <param name="mode"> Whether implicit prompt-cache breakpoints were enabled. </param>
-        internal PromptCacheOptions(PromptCacheTTLEnum ttl, PromptCacheModeEnum mode)
+        internal PromptCacheOptions(PromptCacheOptionsTtl ttl, PromptCacheModeEnum mode)
         {
             Ttl = ttl;
             Mode = mode;
@@ -31,7 +31,7 @@ namespace Azure.AI.AgentServer.Responses.Models
         /// <param name="mode"> Whether implicit prompt-cache breakpoints were enabled. </param>
         /// <param name="comparisonResponseId"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PromptCacheOptions(PromptCacheTTLEnum ttl, PromptCacheModeEnum mode, string comparisonResponseId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PromptCacheOptions(PromptCacheOptionsTtl ttl, PromptCacheModeEnum mode, string comparisonResponseId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Ttl = ttl;
             Mode = mode;
@@ -40,7 +40,7 @@ namespace Azure.AI.AgentServer.Responses.Models
         }
 
         /// <summary> The minimum lifetime applied to each cache breakpoint. </summary>
-        public PromptCacheTTLEnum Ttl { get; }
+        public PromptCacheOptionsTtl Ttl { get; }
 
         /// <summary> Whether implicit prompt-cache breakpoints were enabled. </summary>
         public PromptCacheModeEnum Mode { get; }

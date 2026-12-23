@@ -47,6 +47,9 @@ param (
     [string] $ServiceDirectory,
 
     [Parameter()]
+    [string] $TestResourcesDirectory,
+
+    [Parameter()]
     [ValidateSet('AzureCloud', 'AzureUSGovernment', 'AzureChinaCloud', 'Dogfood')]
     [string] $Environment = 'AzureCloud',
 
@@ -222,23 +225,35 @@ if ($wellKnownSubscriptions.ContainsKey($subscriptionName)) {
 
 Log "Selected subscription '$subscriptionName'"
 
-if ($ServiceDirectory) {
-    $root = [System.IO.Path]::Combine("$PSScriptRoot/../../../sdk", $ServiceDirectory) | Resolve-Path
-
-    $preRemovalScript = Join-Path -Path $root -ChildPath "remove-$ResourceType-resources-pre.ps1"
-    if (Test-Path $preRemovalScript) {
-        Log "Invoking pre resource removal script '$preRemovalScript'"
-
-        if (!$PSCmdlet.ParameterSetName.StartsWith('ResourceGroup')) {
-            $PSBoundParameters.Add('ResourceGroupName', $ResourceGroupName);
+if ($TestResourcesDirectory -or $ServiceDirectory) {
+    if ($TestResourcesDirectory) {
+        if (!(Test-Path -LiteralPath $TestResourcesDirectory -PathType Container)) {
+            throw "TestResourcesDirectory '$TestResourcesDirectory' does not exist or is not a directory."
         }
-
-        &$preRemovalScript @PSBoundParameters
+        $root = Resolve-Path -LiteralPath $TestResourcesDirectory -ErrorAction Stop
+        Write-Verbose "Overriding test resources search directory to '$root'"
+    } else {
+        $root = [System.IO.Path]::Combine("$PSScriptRoot/../../../sdk", $ServiceDirectory) | Resolve-Path
     }
 
-    # Make sure environment files from New-TestResources -OutFile are removed.
-    Get-ChildItem -Path $root -Filter "$ResourceType-resources.json.env" -Recurse | Remove-Item -Force:$Force
-    Get-ChildItem -Path $root -Filter ".env" -Recurse -Force | Remove-Item -Force
+    $preRemovalScript = Join-Path -Path $root -ChildPath "remove-$ResourceType-resources-pre.ps1"
+    if (Test-Path -LiteralPath $preRemovalScript) {
+        Log "Invoking pre resource removal script '$preRemovalScript'"
+
+        $PSBoundParameters['ResourceGroupName'] = $ResourceGroupName
+        $null = $PSBoundParameters.Remove('TestResourcesDirectory')
+        try {
+            &$preRemovalScript @PSBoundParameters
+        } catch {
+            Write-Warning "Pre resource removal script '$preRemovalScript' failed: $_. Continuing with resource group deletion." -WarningAction Continue
+        }
+    }
+
+    if (!$TestResourcesDirectory) {
+        # Make sure environment files from New-TestResources -OutFile are removed.
+        Get-ChildItem -Path $root -Filter "$ResourceType-resources.json.env" -Recurse | Remove-Item -Force:$Force
+        Get-ChildItem -Path $root -Filter ".env" -Recurse -Force | Remove-Item -Force
+    }
 }
 
 $verifyDeleteScript = {
@@ -322,7 +337,15 @@ A service principal secret (password) to provision test resources when a provisi
 
 .PARAMETER ServiceDirectory
 A directory under 'sdk' in the repository root - optionally with subdirectories
-specified - in which to discover pre removal script named 'remove-test-resources-pre.json'.
+specified - in which to discover a pre removal script named 'remove-test-resources-pre.ps1'
+(or 'remove-perf-resources-pre.ps1' for perf resources). ServiceDirectory is also used
+for resource and environment variable naming. Hook failures warn but do not prevent
+resource group deletion.
+
+.PARAMETER TestResourcesDirectory
+An override directory in which to discover the pre removal script instead of
+'sdk/<ServiceDirectory>'. This can be an absolute or relative path and must exist.
+Recursive environment file cleanup is only performed when this override is not used.
 
 .PARAMETER Environment
 Name of the cloud environment. The default is the Azure Public Cloud

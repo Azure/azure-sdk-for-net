@@ -49,7 +49,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Converts a string to a <see cref="ReasoningModeEnum"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ReasoningModeEnum?(string value) => value == null ? null : new ReasoningModeEnum(value);
+        public static implicit operator ReasoningModeEnum?(string value) => value == null ? (ReasoningModeEnum?)null : new ReasoningModeEnum(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

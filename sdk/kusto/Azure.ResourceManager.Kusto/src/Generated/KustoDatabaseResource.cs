@@ -456,7 +456,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoDatabasePrincipalAsync0CollectionResultOfT(
+            return new Databases.AddPrincipalsAsyncCollectionResultOfT(
                 _databasesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -500,7 +500,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoDatabasePrincipal0CollectionResultOfT(
+            return new Databases.AddPrincipalsCollectionResultOfT(
                 _databasesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -970,7 +970,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoDatabasePrincipalAsyncCollectionResultOfT(
+            return new Databases.GetPrincipalsAsyncCollectionResultOfT(
                 _databasesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1009,7 +1009,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoDatabasePrincipalCollectionResultOfT(
+            return new Databases.GetPrincipalsCollectionResultOfT(
                 _databasesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1052,7 +1052,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoDatabasePrincipalAsync1CollectionResultOfT(
+            return new Databases.RemovePrincipalsAsyncCollectionResultOfT(
                 _databasesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1096,7 +1096,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoDatabasePrincipal1CollectionResultOfT(
+            return new Databases.RemovePrincipalsCollectionResultOfT(
                 _databasesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
