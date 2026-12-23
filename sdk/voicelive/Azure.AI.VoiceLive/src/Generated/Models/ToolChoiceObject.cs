@@ -31,7 +31,7 @@ namespace Azure.AI.VoiceLive
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal ToolType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public ToolType Type { get; internal set; }
     }
 }

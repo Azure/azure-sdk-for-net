@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Attribute changed by this mutation. </summary>
-        internal TargetAttribute Type { get; set; }
+        public TargetAttribute Type { get; internal set; }
     }
 }

@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -20,19 +21,19 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="ApplicationProfile"/>. </summary>
         public ApplicationProfile()
         {
-            GalleryApplications = new ChangeTrackingList<VMGalleryApplication>();
+            GalleryApplications = new ChangeTrackingList<VirtualMachineGalleryApplication>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ApplicationProfile"/>. </summary>
         /// <param name="galleryApplications"> Specifies the gallery applications that should be made available to the VM. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationProfile(IList<VMGalleryApplication> galleryApplications, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationProfile(IList<VirtualMachineGalleryApplication> galleryApplications, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             GalleryApplications = galleryApplications;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Specifies the gallery applications that should be made available to the VM. </summary>
-        public IList<VMGalleryApplication> GalleryApplications { get; } = new ChangeTrackingList<VMGalleryApplication>();
+        public IList<VirtualMachineGalleryApplication> GalleryApplications { get; } = new ChangeTrackingList<VirtualMachineGalleryApplication>();
     }
 }

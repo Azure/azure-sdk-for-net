@@ -89,7 +89,7 @@ public class ServiceRegistrationTests
     {
         var services = new ServiceCollection();
         services.AddSingleton<ResponseHandler>(new TestHandler());
-        services.AddResponsesServer(o => o.ResilientBackground = true);
+        services.AddResponsesServer(o => o.IsResilientBackgroundEnabled = true);
 
         using var sp = services.BuildServiceProvider();
 
@@ -138,7 +138,7 @@ public class ServiceRegistrationTests
         void AddApplicationBacking() =>
             services.AddAgentEventStreams(options => options.UseInMemoryLive());
         void AddResponses() =>
-            services.AddResponsesServer(options => options.ResilientBackground = true);
+            services.AddResponsesServer(options => options.IsResilientBackgroundEnabled = true);
 
         if (applicationFirst)
         {
@@ -174,7 +174,7 @@ public class ServiceRegistrationTests
     {
         var services = new ServiceCollection();
         services.AddSingleton<ResponseHandler>(new TestHandler());
-        services.AddResponsesServer(o => o.ResilientBackground = true);
+        services.AddResponsesServer(o => o.IsResilientBackgroundEnabled = true);
 
         using var sp = services.BuildServiceProvider();
         var state = sp.GetRequiredService<ResponsesProvider>();
@@ -188,12 +188,12 @@ public class ServiceRegistrationTests
     {
         var services = new ServiceCollection();
         services.AddSingleton<ResponseHandler>(new TestHandler());
-        services.AddResponsesServer(o => o.ResilientBackground = false);
+        services.AddResponsesServer(o => o.IsResilientBackgroundEnabled = false);
 
         using var sp = services.BuildServiceProvider();
         var state = sp.GetRequiredService<ResponsesProvider>();
 
-        // CC1: the file-backed provider is the local default even when ResilientBackground is off.
+        // CC1: the file-backed provider is the local default even when IsResilientBackgroundEnabled is off.
         // The InMemoryResponsesProvider stays registered but is no longer selected.
         Assert.That(state, Is.InstanceOf<Azure.AI.AgentServer.Responses.Internal.Resilience.FileResponsesProvider>());
         Assert.That(sp.GetRequiredService<InMemoryResponsesProvider>(), Is.Not.Null);
@@ -308,7 +308,7 @@ public class ServiceRegistrationTests
 
     private sealed class StubResponsesProvider : ResponsesProvider
     {
-        public override Task CreateResponseAsync(CreateResponsePersistRequest request, PlatformContext isolation, CancellationToken ct = default) => Task.CompletedTask;
+        public override Task CreateResponseAsync(ResponseCreationContent request, PlatformContext isolation, CancellationToken ct = default) => Task.CompletedTask;
         public override Task<ResponseObject> GetResponseAsync(string responseId, PlatformContext isolation, CancellationToken ct = default)
             => throw new ResourceNotFoundException("not found");
         public override Task UpdateResponseAsync(ResponseObject response, PlatformContext isolation, CancellationToken ct = default) => Task.CompletedTask;
@@ -337,7 +337,7 @@ public class ServiceRegistrationTests
         private readonly ConcurrentDictionary<string, ResponseObject> _responses = new();
         public ConcurrentBag<string> Calls { get; } = new();
 
-        public override Task CreateResponseAsync(CreateResponsePersistRequest request, PlatformContext isolation, CancellationToken ct = default)
+        public override Task CreateResponseAsync(ResponseCreationContent request, PlatformContext isolation, CancellationToken ct = default)
         {
             Calls.Add("CreateResponseAsync");
             _responses.TryAdd(request.Response.Id, request.Response);

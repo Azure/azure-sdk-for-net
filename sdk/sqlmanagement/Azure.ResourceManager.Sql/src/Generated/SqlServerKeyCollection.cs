@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerKeyData, SqlServerKeyResource>(new SqlServerKeyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerKeyData, SqlServerKeyResource>(new ServerKeys.GetByServerAsyncCollectionResultOfT(
                 _serverKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerKeyData, SqlServerKeyResource>(new SqlServerKeyDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerKeyData, SqlServerKeyResource>(new ServerKeys.GetByServerCollectionResultOfT(
                 _serverKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

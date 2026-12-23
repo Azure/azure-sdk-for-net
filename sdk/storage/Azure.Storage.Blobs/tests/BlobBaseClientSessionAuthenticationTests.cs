@@ -1050,25 +1050,25 @@ namespace Azure.Storage.Blobs.Test
         [LiveOnly(Reason = "Cannot record tests caching Session authentication")]
         public async Task DownloadAsync_Sessions_SharedSessionProvider()
         {
-            // A customer-supplied SessionProvider is the only way two independently
+            // A customer-supplied SessionCache is the only way two independently
             // constructed clients can share a session cache.
             var countingPolicy = new SessionAuthCountingPolicy(null);
 
-            // The provider owns its own pipeline for CreateSession traffic, so the
-            // counting policy has to be attached to the provider's options as well.
-            BlobClientOptions providerOptions = GetOptions();
-            providerOptions.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
-            SessionProvider sharedProvider = new ContainerSessionProvider(
+            // The cache owns its own pipeline for CreateSession traffic, so the
+            // counting policy has to be attached to the cache's options as well.
+            BlobClientOptions cacheOptions = GetOptions();
+            cacheOptions.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
+            SessionCache sharedCache = new TokenCredentialSessionCache(
                 new Uri(Tenants.TestConfigOAuth.BlobServiceEndpoint),
                 TestEnvironment.Credential,
-                providerOptions);
+                cacheOptions);
 
             BlobServiceClient setupServiceClient = GetServiceClient_OAuth();
             await using DisposingContainer testA = await GetTestContainerAsync(service: setupServiceClient);
             await using DisposingContainer testB = await GetTestContainerAsync(service: setupServiceClient);
 
             // Arrange — 2 distinct blobs per container. For each, build an independent top-level client sharing the
-            // provider; without the shared provider each would manage its own session.
+            // cache; without the shared cache each would manage its own session.
             var data = GetRandomBuffer(Constants.KB);
             List<BlockBlobClient> blobs = new List<BlockBlobClient>(4);
             foreach (DisposingContainer test in new[] { testA, testB })
@@ -1085,7 +1085,7 @@ namespace Azure.Storage.Blobs.Test
                     options.SessionOptions = new SessionOptions()
                     {
                         SessionMode = SessionMode.Enabled,
-                        SessionProvider = sharedProvider,
+                        SessionCache = sharedCache,
                     };
                     options.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
                     blobs.Add(InstrumentClient(new BlockBlobClient(
@@ -1114,7 +1114,7 @@ namespace Azure.Storage.Blobs.Test
 
             // Assert — one CreateSession per container despite 4 independent clients
             Assert.AreEqual(2, countingPolicy.CreateSessionCount,
-                "A shared provider should mint exactly one session per container, regardless of client count");
+                "A shared cache should mint exactly one session per container, regardless of client count");
             Assert.AreEqual(4, countingPolicy.GetSessionAuthCount,
                 "Expected all download requests to use Session authorization");
             Assert.AreEqual(0, countingPolicy.BearerGetBlobCount,
@@ -1125,11 +1125,11 @@ namespace Azure.Storage.Blobs.Test
             IReadOnlyList<string> sessionTokens = countingPolicy.GetBlobSessionTokens;
             Assert.AreEqual(4, sessionTokens.Count);
             Assert.AreEqual(sessionTokens[0], sessionTokens[1],
-                "Independent clients in container A should share the provider's cached session token");
+                "Independent clients in container A should share the cached session token");
             Assert.AreEqual(sessionTokens[2], sessionTokens[3],
-                "Independent clients in container B should share the provider's cached session token");
+                "Independent clients in container B should share the cached session token");
             Assert.AreNotEqual(sessionTokens[0], sessionTokens[2],
-                "Sessions must remain scoped per container even when the provider is shared");
+                "Sessions must remain scoped per container even when the cache is shared");
         }
 
         [RecordedTest]
@@ -1139,14 +1139,14 @@ namespace Azure.Storage.Blobs.Test
             var containerName = GetNewContainerName();
             var countingPolicy = new SessionAuthCountingPolicy(containerName);
 
-            // The Session provider owns the shared pipeline for CreateSession traffic.
+            // The session cache owns the shared pipeline for CreateSession traffic.
             // The counting policy is attached purely for testing/asserting purposes.
-            BlobClientOptions providerOptions = GetOptions();
-            providerOptions.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
-            SessionProvider sharedProvider = new ContainerSessionProvider(
+            BlobClientOptions cacheOptions = GetOptions();
+            cacheOptions.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
+            SessionCache sharedCache = new TokenCredentialSessionCache(
                 new Uri(Tenants.TestConfigOAuth.BlobServiceEndpoint),
                 TestEnvironment.Credential,
-                providerOptions);
+                cacheOptions);
 
             BlobServiceClient setupServiceClient = GetServiceClient_OAuth();
             await using DisposingContainer test = await GetTestContainerAsync(containerName: containerName, service: setupServiceClient);
@@ -1155,7 +1155,7 @@ namespace Azure.Storage.Blobs.Test
             countingPolicy.Start();
 
             // Each iteration uploads a blob, builds an independent client for it sharing the
-            // provider, and downloads. Without SessionProvider each client would mint its own session.
+            // cache, and downloads. Without SessionCache each client would mint its own session.
             for (int i = 0; i < 3; i++)
             {
                 BlockBlobClient uploadClient = InstrumentClient(test.Container.GetBlockBlobClient(GetNewBlobName()));
@@ -1168,7 +1168,7 @@ namespace Azure.Storage.Blobs.Test
                 options.SessionOptions = new SessionOptions()
                 {
                     SessionMode = SessionMode.Enabled,
-                    SessionProvider = sharedProvider,
+                    SessionCache = sharedCache,
                 };
                 options.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
                 BlockBlobClient blob = InstrumentClient(new BlockBlobClient(
@@ -1182,7 +1182,7 @@ namespace Azure.Storage.Blobs.Test
 
             // Assert — a single session served all three independently created clients
             Assert.AreEqual(1, countingPolicy.CreateSessionCount,
-                "A shared provider should mint exactly one session for the container, regardless of client count");
+                "A shared cache should mint exactly one session for the container, regardless of client count");
             Assert.AreEqual(3, countingPolicy.GetSessionAuthCount,
                 "Expected all download requests to use Session authorization");
             Assert.AreEqual(0, countingPolicy.BearerGetBlobCount,
@@ -1191,7 +1191,7 @@ namespace Azure.Storage.Blobs.Test
             IReadOnlyList<string> sessionTokens = countingPolicy.GetBlobSessionTokens;
             Assert.AreEqual(3, sessionTokens.Count);
             Assert.AreEqual(1, sessionTokens.Distinct().Count(),
-                "Independently created clients should share the provider's cached session token");
+                "Independently created clients should share the cached session token");
         }
 
         [RecordedTest]
@@ -1199,20 +1199,20 @@ namespace Azure.Storage.Blobs.Test
         public async Task DownloadToAsync_Sessions_SharedSessionProvider()
         {
             // DownloadTo fans a single logical download out into many concurrent ranged
-            // GETs. Combined with a shared provider and a cold cache, this races several
-            // independent clients through session acquisition at once. Verify the provider
+            // GETs. Combined with a shared cache and a cold cache, this races several
+            // independent clients through session acquisition at once. Verify the cache
             // collapses that race into exactly one CreateSession per container, while
             // still keeping sessions scoped per container.
             var countingPolicy = new SessionAuthCountingPolicy(null);
 
-            // The provider owns its own pipeline for CreateSession traffic, so the
-            // counting policy has to be attached to the provider's options as well.
-            BlobClientOptions providerOptions = GetOptions();
-            providerOptions.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
-            SessionProvider sharedProvider = new ContainerSessionProvider(
+            // The cache owns its own pipeline for CreateSession traffic, so the
+            // counting policy has to be attached to the cache's options as well.
+            BlobClientOptions cacheOptions = GetOptions();
+            cacheOptions.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
+            SessionCache sharedCache = new TokenCredentialSessionCache(
                 new Uri(Tenants.TestConfigOAuth.BlobServiceEndpoint),
                 TestEnvironment.Credential,
-                providerOptions);
+                cacheOptions);
 
             BlobServiceClient setupServiceClient = GetServiceClient_OAuth();
             await using DisposingContainer testA = await GetTestContainerAsync(service: setupServiceClient);
@@ -1241,7 +1241,7 @@ namespace Azure.Storage.Blobs.Test
                     options.SessionOptions = new SessionOptions()
                     {
                         SessionMode = SessionMode.Enabled,
-                        SessionProvider = sharedProvider,
+                        SessionCache = sharedCache,
                     };
                     options.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
                     blobs.Add(InstrumentClient(new BlockBlobClient(
@@ -1284,7 +1284,7 @@ namespace Azure.Storage.Blobs.Test
             // Assert — the concurrent cold-cache race collapses to one session per
             // container, despite four independent clients and many parallel range GETs.
             Assert.AreEqual(2, countingPolicy.CreateSessionCount,
-                "A shared provider should mint exactly one session per container, even when concurrent partitioned downloads race a cold cache");
+                "A shared cache should mint exactly one session per container, even when concurrent partitioned downloads race a cold cache");
             Assert.AreEqual(expectedGetBlobCountPerBlob * blobs.Count, countingPolicy.GetSessionAuthCount,
                 "Expected every range GET request from each partitioned download to use Session authorization");
             Assert.AreEqual(0, countingPolicy.BearerGetBlobCount,
@@ -1412,20 +1412,20 @@ namespace Azure.Storage.Blobs.Test
             var containerName = GetNewContainerName();
             var countingPolicy = new SessionAuthCountingPolicy(containerName);
 
-            // The provider owns its own pipeline for CreateSession traffic, so the
-            // counting policy has to be attached to the provider's options as well.
-            BlobClientOptions providerOptions = GetOptions();
-            providerOptions.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
-            SessionProvider sharedProvider = new ContainerSessionProvider(
+            // The cache owns its own pipeline for CreateSession traffic, so the
+            // counting policy has to be attached to the cache's options as well.
+            BlobClientOptions cacheOptions = GetOptions();
+            cacheOptions.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
+            SessionCache sharedCache = new TokenCredentialSessionCache(
                 new Uri(Tenants.TestConfigOAuth.BlobServiceEndpoint),
                 TestEnvironment.Credential,
-                providerOptions);
+                cacheOptions);
 
             BlobClientOptions options = GetOptions();
             options.SessionOptions = new SessionOptions()
             {
                 SessionMode = SessionMode.Enabled,
-                SessionProvider = sharedProvider,
+                SessionCache = sharedCache,
             };
             options.AddPolicy(countingPolicy, HttpPipelinePosition.PerRetry);
             BlobServiceClient oauthServiceClient = GetServiceClient_OAuth(options);
@@ -1457,7 +1457,7 @@ namespace Azure.Storage.Blobs.Test
 
             // Assert — session authentication was applied to every buffer fill
             Assert.AreEqual(1, countingPolicy.CreateSessionCount,
-                "A shared provider should mint exactly one session for the container");
+                "A shared cache should mint exactly one session for the container");
             Assert.AreEqual(LayoutTestChunkCount, countingPolicy.GetSessionAuthCount,
                 $"Expected exactly {LayoutTestChunkCount} buffer-fill GETs ({LayoutTestBlobSize} blob in {LayoutTestChunkSize} buffers), all using Session authorization");
             Assert.AreEqual(0, countingPolicy.BearerGetBlobCount,
@@ -1468,7 +1468,7 @@ namespace Azure.Storage.Blobs.Test
             foreach (string sessionToken in sessionTokens)
             {
                 Assert.AreEqual(sessionTokens[0], sessionToken,
-                    "All buffer fills should share the provider's cached session token");
+                    "All buffer fills should share the cached session token");
             }
         }
 

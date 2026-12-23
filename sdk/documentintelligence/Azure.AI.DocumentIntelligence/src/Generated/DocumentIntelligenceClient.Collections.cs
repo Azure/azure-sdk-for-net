@@ -54,7 +54,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedAnalyzeBatchOperation result = (PagedAnalyzeBatchOperation)response;
+                    PagedAnalyzeBatchOperationDetails result = (PagedAnalyzeBatchOperationDetails)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -131,7 +131,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedAnalyzeBatchOperation result = (PagedAnalyzeBatchOperation)response;
+                    PagedAnalyzeBatchOperationDetails result = (PagedAnalyzeBatchOperationDetails)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -209,7 +209,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedAnalyzeBatchOperation result = (PagedAnalyzeBatchOperation)response;
+                    PagedAnalyzeBatchOperationDetails result = (PagedAnalyzeBatchOperationDetails)response;
                     nextPage = result.NextLink;
                     yield return Page<AnalyzeBatchOperationDetails>.FromValues((IReadOnlyList<AnalyzeBatchOperationDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -281,7 +281,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         yield break;
                     }
-                    PagedAnalyzeBatchOperation result = (PagedAnalyzeBatchOperation)response;
+                    PagedAnalyzeBatchOperationDetails result = (PagedAnalyzeBatchOperationDetails)response;
                     nextPage = result.NextLink;
                     yield return Page<AnalyzeBatchOperationDetails>.FromValues((IReadOnlyList<AnalyzeBatchOperationDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

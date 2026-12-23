@@ -60,7 +60,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedConversation result = (PagedConversation)response;
+                    PagedCommunicationConversation result = (PagedCommunicationConversation)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -143,7 +143,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedConversation result = (PagedConversation)response;
+                    PagedCommunicationConversation result = (PagedCommunicationConversation)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -227,7 +227,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedConversation result = (PagedConversation)response;
+                    PagedCommunicationConversation result = (PagedCommunicationConversation)response;
                     nextPage = result.NextLink;
                     yield return Page<CommunicationConversation>.FromValues((IReadOnlyList<CommunicationConversation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -305,7 +305,7 @@ namespace Azure.Communication.Messages
                     {
                         yield break;
                     }
-                    PagedConversation result = (PagedConversation)response;
+                    PagedCommunicationConversation result = (PagedCommunicationConversation)response;
                     nextPage = result.NextLink;
                     yield return Page<CommunicationConversation>.FromValues((IReadOnlyList<CommunicationConversation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

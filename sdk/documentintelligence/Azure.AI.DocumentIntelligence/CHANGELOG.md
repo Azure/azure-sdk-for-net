@@ -6,6 +6,7 @@
 
 - Added `DocumentIntelligenceClientSettings` to support creating a `DocumentIntelligenceClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
 - Added `DocumentIntelligenceAdministrationClientSettings` to support creating a `DocumentIntelligenceAdministrationClient` from `IConfiguration`, including configuration-based credential resolution and dependency injection registration.
+- Exposed `DocumentIntelligenceOperationDetails.Kind` and its `OperationKind` discriminator type.
 
 ### Breaking Changes
 

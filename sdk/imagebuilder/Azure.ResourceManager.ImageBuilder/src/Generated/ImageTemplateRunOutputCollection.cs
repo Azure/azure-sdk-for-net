@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.ImageBuilder
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ImageTemplateRunOutputData, ImageTemplateRunOutputResource>(new ImageTemplateRunOutputDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ImageTemplateRunOutputData, ImageTemplateRunOutputResource>(new VirtualMachineImageTemplates.GetRunOutputsAsyncCollectionResultOfT(
                 _virtualMachineImageTemplatesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.ImageBuilder
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ImageTemplateRunOutputData, ImageTemplateRunOutputResource>(new ImageTemplateRunOutputDataCollectionResultOfT(
+            return new PageableWrapper<ImageTemplateRunOutputData, ImageTemplateRunOutputResource>(new VirtualMachineImageTemplates.GetRunOutputsCollectionResultOfT(
                 _virtualMachineImageTemplatesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

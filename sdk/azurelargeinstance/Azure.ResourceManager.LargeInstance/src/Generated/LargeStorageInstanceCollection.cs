@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.LargeInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LargeStorageInstanceData, LargeStorageInstanceResource>(new LargeStorageInstanceDataAsyncCollectionResultOfT(_azureLargeStorageInstanceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "LargeStorageInstanceCollection.GetAll"), data => new LargeStorageInstanceResource(Client, data));
+            return new AsyncPageableWrapper<LargeStorageInstanceData, LargeStorageInstanceResource>(new AzureLargeStorageInstance.GetByResourceGroupAsyncCollectionResultOfT(_azureLargeStorageInstanceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "LargeStorageInstanceCollection.GetAll"), data => new LargeStorageInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.LargeInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LargeStorageInstanceData, LargeStorageInstanceResource>(new LargeStorageInstanceDataCollectionResultOfT(_azureLargeStorageInstanceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "LargeStorageInstanceCollection.GetAll"), data => new LargeStorageInstanceResource(Client, data));
+            return new PageableWrapper<LargeStorageInstanceData, LargeStorageInstanceResource>(new AzureLargeStorageInstance.GetByResourceGroupCollectionResultOfT(_azureLargeStorageInstanceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "LargeStorageInstanceCollection.GetAll"), data => new LargeStorageInstanceResource(Client, data));
         }
 
         /// <summary>

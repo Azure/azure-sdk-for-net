@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstanceDataAsync0CollectionResultOfT(SapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapVirtualInstances"), data => new SapVirtualInstanceResource(Client, data));
+            return new AsyncPageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstances.GetBySubscriptionAsyncCollectionResultOfT(SapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapVirtualInstances"), data => new SapVirtualInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstanceData0CollectionResultOfT(SapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapVirtualInstances"), data => new SapVirtualInstanceResource(Client, data));
+            return new PageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstances.GetBySubscriptionCollectionResultOfT(SapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapVirtualInstances"), data => new SapVirtualInstanceResource(Client, data));
         }
 
         /// <summary>

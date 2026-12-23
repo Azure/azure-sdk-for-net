@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         {
             TryGetApiVersion(NetworkDeviceSkuResource.ResourceType, out string networkDeviceSkuApiVersion);
             _networkDeviceSkusClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ManagedNetworkFabric", NetworkDeviceSkuResource.ResourceType.Namespace, Diagnostics);
-            _networkDeviceSkusRestClient = new NetworkDeviceSkus(_networkDeviceSkusClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, networkDeviceSkuApiVersion ?? "2025-07-15");
+            _networkDeviceSkusRestClient = new NetworkDeviceSkus(_networkDeviceSkusClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, networkDeviceSkuApiVersion ?? "2026-01-15-preview");
             ValidateResourceId(id);
         }
 
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15. </description>
+        /// <description> 2026-01-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15. </description>
+        /// <description> 2026-01-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15. </description>
+        /// <description> 2026-01-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkDeviceSkuData, NetworkDeviceSkuResource>(new NetworkDeviceSkuDataAsyncCollectionResultOfT(_networkDeviceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "NetworkDeviceSkuCollection.GetAll"), data => new NetworkDeviceSkuResource(Client, data));
+            return new AsyncPageableWrapper<NetworkDeviceSkuData, NetworkDeviceSkuResource>(new NetworkDeviceSkus.GetBySubscriptionAsyncCollectionResultOfT(_networkDeviceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "NetworkDeviceSkuCollection.GetAll"), data => new NetworkDeviceSkuResource(Client, data));
         }
 
         /// <summary>
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15. </description>
+        /// <description> 2026-01-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkDeviceSkuData, NetworkDeviceSkuResource>(new NetworkDeviceSkuDataCollectionResultOfT(_networkDeviceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "NetworkDeviceSkuCollection.GetAll"), data => new NetworkDeviceSkuResource(Client, data));
+            return new PageableWrapper<NetworkDeviceSkuData, NetworkDeviceSkuResource>(new NetworkDeviceSkus.GetBySubscriptionCollectionResultOfT(_networkDeviceSkusRestClient, Guid.Parse(Id.SubscriptionId), context, "NetworkDeviceSkuCollection.GetAll"), data => new NetworkDeviceSkuResource(Client, data));
         }
 
         /// <summary>
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15. </description>
+        /// <description> 2026-01-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -279,7 +279,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15. </description>
+        /// <description> 2026-01-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15. </description>
+        /// <description> 2026-01-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -397,7 +397,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15. </description>
+        /// <description> 2026-01-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

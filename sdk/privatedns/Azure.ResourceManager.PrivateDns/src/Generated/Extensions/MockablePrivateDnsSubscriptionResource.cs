@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.PrivateDns.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PrivateDnsZoneData, PrivateDnsZoneResource>(new PrivateDnsZoneDataAsync0CollectionResultOfT(PrivateZonesRestClient, Id.SubscriptionId, top, context, "MockablePrivateDnsSubscriptionResource.GetPrivateDnsZones"), data => new PrivateDnsZoneResource(Client, data));
+            return new AsyncPageableWrapper<PrivateDnsZoneData, PrivateDnsZoneResource>(new PrivateZones.GetAllAsyncCollectionResultOfT(PrivateZonesRestClient, Id.SubscriptionId, top, context, "MockablePrivateDnsSubscriptionResource.GetPrivateDnsZones"), data => new PrivateDnsZoneResource(Client, data));
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.PrivateDns.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PrivateDnsZoneData, PrivateDnsZoneResource>(new PrivateDnsZoneData0CollectionResultOfT(PrivateZonesRestClient, Id.SubscriptionId, top, context, "MockablePrivateDnsSubscriptionResource.GetPrivateDnsZones"), data => new PrivateDnsZoneResource(Client, data));
+            return new PageableWrapper<PrivateDnsZoneData, PrivateDnsZoneResource>(new PrivateZones.GetAllCollectionResultOfT(PrivateZonesRestClient, Id.SubscriptionId, top, context, "MockablePrivateDnsSubscriptionResource.GetPrivateDnsZones"), data => new PrivateDnsZoneResource(Client, data));
         }
 
         /// <summary>
