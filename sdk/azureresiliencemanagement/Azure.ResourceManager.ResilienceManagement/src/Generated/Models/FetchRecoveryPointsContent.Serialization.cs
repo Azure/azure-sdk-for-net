@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 writer.WritePropertyName("recoveryGroups"u8);
                 writer.WriteStartArray();
-                foreach (RecoveryGroupsInput item in RecoveryGroups)
+                foreach (RecoveryGroupSelection item in RecoveryGroups)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 return null;
             }
             RecoveryPointPolicy recoveryPointPolicy = default;
-            IList<RecoveryGroupsInput> recoveryGroups = default;
+            IList<RecoveryGroupSelection> recoveryGroups = default;
             IList<RecoveryResourcePolicySet> recoveryResources = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -173,10 +173,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    List<RecoveryGroupsInput> array = new List<RecoveryGroupsInput>();
+                    List<RecoveryGroupSelection> array = new List<RecoveryGroupSelection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RecoveryGroupsInput.DeserializeRecoveryGroupsInput(item, options));
+                        array.Add(RecoveryGroupSelection.DeserializeRecoveryGroupSelection(item, options));
                     }
                     recoveryGroups = array;
                     continue;
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FetchRecoveryPointsContent(recoveryPointPolicy, recoveryGroups ?? new ChangeTrackingList<RecoveryGroupsInput>(), recoveryResources ?? new ChangeTrackingList<RecoveryResourcePolicySet>(), additionalBinaryDataProperties);
+            return new FetchRecoveryPointsContent(recoveryPointPolicy, recoveryGroups ?? new ChangeTrackingList<RecoveryGroupSelection>(), recoveryResources ?? new ChangeTrackingList<RecoveryResourcePolicySet>(), additionalBinaryDataProperties);
         }
     }
 }

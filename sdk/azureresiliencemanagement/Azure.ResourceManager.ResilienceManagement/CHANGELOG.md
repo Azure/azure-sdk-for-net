@@ -1,16 +1,22 @@
 # Release History
 
+## 1.1.0-beta.2 (Unreleased)
+
+### Features Added
+
+- Added support for API version `2026-12-30-preview`.
+- Added recovery plan restore and restore-validation actions, with resource and group selection and request-only recovery point policy overrides.
+- Added recovery point queries with shared policies for selected recovery resources.
+- Added nested child errors through `ResilienceManagementJobErrorInfo.AdditionalErrorDetails`.
+- Added `AzureBackupRecoveryServices` and `AzureBackupDataProtection` values to `ResourceProtectionSolutionType`.
+- Added `ResourceInclusionDisabledReason.NotRecoverableInTargetLocations` for resources that cannot be recovered in the target locations.
+
 ## 1.1.0-beta.1 (2026-12-21)
 
 ### Features Added
 
-- Added support for API version `2026-12-30-preview`, including cyber recovery configuration profiles and regional resiliency goals.
-- Added recovery plan restore and restore-validation actions, with resource and group selection and request-only recovery point policy overrides.
-- Added recovery point queries with shared policies for selected recovery resources.
+- Added support for API version `2026-11-30-preview`, including cyber recovery configuration profiles and regional resiliency goals.
 - Exposed the zonal and regional resiliency requirement models on unified resilience goals.
-- Added nested child errors through `ResilienceManagementJobErrorInfo.AdditionalErrorDetails`.
-- Added `AzureBackupRecoveryServices` and `AzureBackupDataProtection` values to `ResourceProtectionSolutionType`.
-- Added `ResourceInclusionDisabledReason.NotRecoverableInTargetLocations` for resources that cannot be recovered in the target locations.
 
 ## 1.0.0 (2026-10-13)
 
