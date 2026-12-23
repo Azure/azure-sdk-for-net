@@ -3,7 +3,8 @@
   <PropertyGroup>
     <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>
 
-    <NoWarn>$(NoWarn);CS8002;SA1402;SA1507;SA1508;SA1633;SA1028;SA1505;NU1604;OPENAI001;AOAI001</NoWarn>
+    <!-- We don't care about XML doc comments on test types and members -->
+    <NoWarn>$(NoWarn);CS1591;CS8002;SA1402;SA1507;SA1508;SA1633;SA1028;SA1505;NU1604;OPENAI001;AOAI001</NoWarn>
     <LangVersion>preview</LangVersion>
     <Nullable>enable</Nullable>
   </PropertyGroup>
