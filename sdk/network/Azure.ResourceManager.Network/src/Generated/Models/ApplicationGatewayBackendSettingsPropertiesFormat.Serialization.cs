@@ -126,6 +126,21 @@ namespace Azure.ResourceManager.Network.Models
                 writer.WritePropertyName("enableL4ClientIpPreservation"u8);
                 writer.WriteBooleanValue(IsL4ClientIPPreservationEnabled.Value);
             }
+            if (Optional.IsDefined(PickServerNameIndicationFromBackendAddress))
+            {
+                writer.WritePropertyName("pickServerNameIndicationFromBackendAddress"u8);
+                writer.WriteBooleanValue(PickServerNameIndicationFromBackendAddress.Value);
+            }
+            if (Optional.IsDefined(IsValidateCertChainAndExpiryEnabled))
+            {
+                writer.WritePropertyName("validateCertChainAndExpiry"u8);
+                writer.WriteBooleanValue(IsValidateCertChainAndExpiryEnabled.Value);
+            }
+            if (Optional.IsDefined(IsValidateSniEnabled))
+            {
+                writer.WritePropertyName("validateSNI"u8);
+                writer.WriteBooleanValue(IsValidateSniEnabled.Value);
+            }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
                 writer.WritePropertyName("provisioningState"u8);
@@ -181,6 +196,9 @@ namespace Azure.ResourceManager.Network.Models
             string hostName = default;
             bool? pickHostNameFromBackendAddress = default;
             bool? isL4ClientIPPreservationEnabled = default;
+            bool? pickServerNameIndicationFromBackendAddress = default;
+            bool? isValidateCertChainAndExpiryEnabled = default;
+            bool? isValidateSniEnabled = default;
             NetworkProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -265,6 +283,33 @@ namespace Azure.ResourceManager.Network.Models
                     isL4ClientIPPreservationEnabled = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("pickServerNameIndicationFromBackendAddress"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    pickServerNameIndicationFromBackendAddress = prop.Value.GetBoolean();
+                    continue;
+                }
+                if (prop.NameEquals("validateCertChainAndExpiry"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    isValidateCertChainAndExpiryEnabled = prop.Value.GetBoolean();
+                    continue;
+                }
+                if (prop.NameEquals("validateSNI"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    isValidateSniEnabled = prop.Value.GetBoolean();
+                    continue;
+                }
                 if (prop.NameEquals("provisioningState"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -288,6 +333,9 @@ namespace Azure.ResourceManager.Network.Models
                 hostName,
                 pickHostNameFromBackendAddress,
                 isL4ClientIPPreservationEnabled,
+                pickServerNameIndicationFromBackendAddress,
+                isValidateCertChainAndExpiryEnabled,
+                isValidateSniEnabled,
                 provisioningState,
                 additionalBinaryDataProperties);
         }

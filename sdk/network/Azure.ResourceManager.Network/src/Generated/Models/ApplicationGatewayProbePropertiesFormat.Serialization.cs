@@ -84,6 +84,11 @@ namespace Azure.ResourceManager.Network.Models
                 writer.WritePropertyName("host"u8);
                 writer.WriteStringValue(Host);
             }
+            if (Optional.IsDefined(ServerNameIndication))
+            {
+                writer.WritePropertyName("serverNameIndication"u8);
+                writer.WriteStringValue(ServerNameIndication);
+            }
             if (Optional.IsDefined(Path))
             {
                 writer.WritePropertyName("path"u8);
@@ -128,6 +133,11 @@ namespace Azure.ResourceManager.Network.Models
             {
                 writer.WritePropertyName("enableProbeProxyProtocolHeader"u8);
                 writer.WriteBooleanValue(IsProbeProxyProtocolHeaderEnabled.Value);
+            }
+            if (Optional.IsDefined(PickServerNameIndicationFromBackendSettings))
+            {
+                writer.WritePropertyName("pickServerNameIndicationFromBackendSettings"u8);
+                writer.WriteBooleanValue(PickServerNameIndicationFromBackendSettings.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -183,6 +193,7 @@ namespace Azure.ResourceManager.Network.Models
             }
             ApplicationGatewayProtocol? protocol = default;
             string host = default;
+            string serverNameIndication = default;
             string path = default;
             int? intervalInSeconds = default;
             int? timeoutInSeconds = default;
@@ -192,6 +203,7 @@ namespace Azure.ResourceManager.Network.Models
             int? minServers = default;
             ApplicationGatewayProbeHealthResponseMatch match = default;
             bool? isProbeProxyProtocolHeaderEnabled = default;
+            bool? pickServerNameIndicationFromBackendSettings = default;
             NetworkProvisioningState? provisioningState = default;
             int? port = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -209,6 +221,11 @@ namespace Azure.ResourceManager.Network.Models
                 if (prop.NameEquals("host"u8))
                 {
                     host = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("serverNameIndication"u8))
+                {
+                    serverNameIndication = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("path"u8))
@@ -288,6 +305,15 @@ namespace Azure.ResourceManager.Network.Models
                     isProbeProxyProtocolHeaderEnabled = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("pickServerNameIndicationFromBackendSettings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    pickServerNameIndicationFromBackendSettings = prop.Value.GetBoolean();
+                    continue;
+                }
                 if (prop.NameEquals("provisioningState"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -314,6 +340,7 @@ namespace Azure.ResourceManager.Network.Models
             return new ApplicationGatewayProbePropertiesFormat(
                 protocol,
                 host,
+                serverNameIndication,
                 path,
                 intervalInSeconds,
                 timeoutInSeconds,
@@ -323,6 +350,7 @@ namespace Azure.ResourceManager.Network.Models
                 minServers,
                 match,
                 isProbeProxyProtocolHeaderEnabled,
+                pickServerNameIndicationFromBackendSettings,
                 provisioningState,
                 port,
                 additionalBinaryDataProperties);
