@@ -42,6 +42,15 @@ internal static partial class PromptCacheBreakpointConfigValidator
                 errors.Add(new ValidationError("$.mode", $"Value '{modeProp.GetString()}' is not valid. Allowed: explicit"));
         }
 
+        // Optional: ttl
+        if (element.TryGetProperty("ttl", out var ttlProp))
+        {
+            if (ttlProp.ValueKind != JsonValueKind.String)
+                errors.Add(new ValidationError("$.ttl", $"Expected string, got {ttlProp.ValueKind}"));
+            else if (ttlProp.GetString() is not ("30m" or "12h"))
+                errors.Add(new ValidationError("$.ttl", $"Value '{ttlProp.GetString()}' is not valid. Allowed: 30m, 12h"));
+        }
+
         ValidateCustom(element, errors);
 
         return errors.Count == 0 ? ValidationResult.Success : ValidationResult.Failure(errors);

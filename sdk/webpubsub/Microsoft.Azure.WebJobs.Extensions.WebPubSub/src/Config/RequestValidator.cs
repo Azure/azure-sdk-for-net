@@ -7,6 +7,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using Azure.Core;
+using Microsoft.Azure.WebPubSub.Common;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Primitives;
@@ -111,6 +112,11 @@ internal class RequestValidator
 
     public bool IsValidSignature(string originHeader, string signatureHeader, string connectionId)
     {
+        if (!ConnectionIdValidator.IsValid(connectionId))
+        {
+            return false;
+        }
+
         if (_skipValidation)
         {
             // No restriction

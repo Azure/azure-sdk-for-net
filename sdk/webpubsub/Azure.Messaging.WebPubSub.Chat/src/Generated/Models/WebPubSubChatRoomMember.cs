@@ -30,13 +30,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Initializes a new instance of <see cref="WebPubSubChatRoomMember"/>. </summary>
         /// <param name="userId"> User ID of the member. </param>
         /// <param name="roleName"> Room role assigned to the user within this room. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebPubSubChatRoomMember(string userId, string roleName, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebPubSubChatRoomMember(string userId, string roleName, ETag eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             UserId = userId;
             RoleName = roleName;
-            Etag = etag;
+            ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -47,6 +47,6 @@ namespace Azure.Messaging.WebPubSub.Chat
         public string RoleName { get; set; }
 
         /// <summary> The entity tag for this resource. </summary>
-        public ETag Etag { get; }
+        public ETag ETag { get; }
     }
 }

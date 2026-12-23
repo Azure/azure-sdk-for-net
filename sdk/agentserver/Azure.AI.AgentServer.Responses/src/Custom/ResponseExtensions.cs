@@ -24,7 +24,7 @@ public static class ResponseExtensions
     /// A list of instruction items, or an empty list if instructions is <c>null</c>.
     /// </returns>
     /// <exception cref="ArgumentNullException"><paramref name="response"/> is <c>null</c>.</exception>
-    public static List<Item> GetInstructionItems(this ResponseObject response)
+    internal static List<Item> GetInstructionItems(this ResponseObject response)
     {
         Argument.AssertNotNull(response, nameof(response));
         return new List<Item>(response.Instructions);

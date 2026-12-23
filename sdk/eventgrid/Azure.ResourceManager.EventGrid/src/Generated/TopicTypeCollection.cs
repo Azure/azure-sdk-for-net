@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.EventGrid
         {
             TryGetApiVersion(TopicTypeResource.ResourceType, out string topicTypeApiVersion);
             _topicTypesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.EventGrid", TopicTypeResource.ResourceType.Namespace, Diagnostics);
-            _topicTypesRestClient = new TopicTypes(_topicTypesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, topicTypeApiVersion ?? "2025-07-15-preview");
+            _topicTypesRestClient = new TopicTypes(_topicTypesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, topicTypeApiVersion ?? "2026-06-15-preview");
             ValidateResourceId(id);
         }
 
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.EventGrid
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.EventGrid
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.EventGrid
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TopicTypeData, TopicTypeResource>(new TopicTypeDataAsyncCollectionResultOfT(_topicTypesRestClient, context, "TopicTypeCollection.GetAll"), data => new TopicTypeResource(Client, data));
+            return new AsyncPageableWrapper<TopicTypeData, TopicTypeResource>(new TopicTypes.GetAllAsyncCollectionResultOfT(_topicTypesRestClient, context, "TopicTypeCollection.GetAll"), data => new TopicTypeResource(Client, data));
         }
 
         /// <summary>
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.EventGrid
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TopicTypeData, TopicTypeResource>(new TopicTypeDataCollectionResultOfT(_topicTypesRestClient, context, "TopicTypeCollection.GetAll"), data => new TopicTypeResource(Client, data));
+            return new PageableWrapper<TopicTypeData, TopicTypeResource>(new TopicTypes.GetAllCollectionResultOfT(_topicTypesRestClient, context, "TopicTypeCollection.GetAll"), data => new TopicTypeResource(Client, data));
         }
 
         /// <summary>
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.EventGrid
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -279,7 +279,7 @@ namespace Azure.ResourceManager.EventGrid
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.EventGrid
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -397,7 +397,7 @@ namespace Azure.ResourceManager.EventGrid
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

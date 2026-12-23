@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PureStoragePoolData, PureStoragePoolResource>(new PureStoragePoolDataAsyncCollectionResultOfT(_storagePoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PureStoragePoolCollection.GetAll"), data => new PureStoragePoolResource(Client, data));
+            return new AsyncPageableWrapper<PureStoragePoolData, PureStoragePoolResource>(new StoragePools.GetByResourceGroupAsyncCollectionResultOfT(_storagePoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PureStoragePoolCollection.GetAll"), data => new PureStoragePoolResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PureStoragePoolData, PureStoragePoolResource>(new PureStoragePoolDataCollectionResultOfT(_storagePoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PureStoragePoolCollection.GetAll"), data => new PureStoragePoolResource(Client, data));
+            return new PageableWrapper<PureStoragePoolData, PureStoragePoolResource>(new StoragePools.GetByResourceGroupCollectionResultOfT(_storagePoolsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PureStoragePoolCollection.GetAll"), data => new PureStoragePoolResource(Client, data));
         }
 
         /// <summary>

@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BackupEngineData, BackupEngineResource>(new BackupEngineDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BackupEngineData, BackupEngineResource>(new BackupEngines.GetAllAsyncCollectionResultOfT(
                 _backupEnginesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BackupEngineData, BackupEngineResource>(new BackupEngineDataCollectionResultOfT(
+            return new PageableWrapper<BackupEngineData, BackupEngineResource>(new BackupEngines.GetAllCollectionResultOfT(
                 _backupEnginesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

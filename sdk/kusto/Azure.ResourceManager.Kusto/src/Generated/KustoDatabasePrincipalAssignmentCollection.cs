@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KustoDatabasePrincipalAssignmentData, KustoDatabasePrincipalAssignmentResource>(new KustoDatabasePrincipalAssignmentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<KustoDatabasePrincipalAssignmentData, KustoDatabasePrincipalAssignmentResource>(new DatabasePrincipalAssignments.GetAllAsyncCollectionResultOfT(
                 _databasePrincipalAssignmentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KustoDatabasePrincipalAssignmentData, KustoDatabasePrincipalAssignmentResource>(new KustoDatabasePrincipalAssignmentDataCollectionResultOfT(
+            return new PageableWrapper<KustoDatabasePrincipalAssignmentData, KustoDatabasePrincipalAssignmentResource>(new DatabasePrincipalAssignments.GetAllCollectionResultOfT(
                 _databasePrincipalAssignmentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

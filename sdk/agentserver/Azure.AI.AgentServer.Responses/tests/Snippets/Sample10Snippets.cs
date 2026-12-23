@@ -80,9 +80,11 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 // upstream's. This gives full control over the response
                 // envelope (ID, metadata, status) while the upstream only
                 // contributes content.
+                // ResponseEventStream seeds the envelope from the request
+                // (ID, model, agent reference, conversation, metadata).
                 int seq = 0;
-                var conversationId = request.GetConversationId();
-                var response = new ResponseResult { Id = context.ResponseId, Model = request.Model ?? "", Status = ResponseStatus.InProgress, AgentReference = request.AgentReference, BackgroundModeEnabled = request.BackgroundModeEnabled, ConversationOptions = conversationId != null ? new ResponseConversationOptions(conversationId) : null, PreviousResponseId = request.PreviousResponseId };
+                var response = new ResponseEventStream(context, request).Response;
+                response.Status = ResponseStatus.InProgress;
                 yield return new StreamingResponseCreatedUpdate { SequenceNumber = (int)(seq++), Response = response };
                 yield return new StreamingResponseInProgressUpdate { SequenceNumber = (int)(seq++), Response = response };
 

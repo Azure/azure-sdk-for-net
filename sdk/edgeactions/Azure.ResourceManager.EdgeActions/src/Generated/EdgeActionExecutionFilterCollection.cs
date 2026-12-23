@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.EdgeActions
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeActionExecutionFilterData, EdgeActionExecutionFilterResource>(new EdgeActionExecutionFilterDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeActionExecutionFilterData, EdgeActionExecutionFilterResource>(new EdgeActionExecutionFilters.GetByEdgeActionAsyncCollectionResultOfT(
                 _edgeActionExecutionFiltersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.EdgeActions
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeActionExecutionFilterData, EdgeActionExecutionFilterResource>(new EdgeActionExecutionFilterDataCollectionResultOfT(
+            return new PageableWrapper<EdgeActionExecutionFilterData, EdgeActionExecutionFilterResource>(new EdgeActionExecutionFilters.GetByEdgeActionCollectionResultOfT(
                 _edgeActionExecutionFiltersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

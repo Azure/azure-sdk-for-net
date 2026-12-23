@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.ContainerServicePreparedImgSpec
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PreparedImageSpecificationVersionData, PreparedImageSpecificationVersionResource>(new PreparedImageSpecificationVersionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PreparedImageSpecificationVersionData, PreparedImageSpecificationVersionResource>(new PreparedImageSpecifications.GetVersionsAsyncCollectionResultOfT(
                 _preparedImageSpecificationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.ContainerServicePreparedImgSpec
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PreparedImageSpecificationVersionData, PreparedImageSpecificationVersionResource>(new PreparedImageSpecificationVersionDataCollectionResultOfT(
+            return new PageableWrapper<PreparedImageSpecificationVersionData, PreparedImageSpecificationVersionResource>(new PreparedImageSpecifications.GetVersionsCollectionResultOfT(
                 _preparedImageSpecificationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

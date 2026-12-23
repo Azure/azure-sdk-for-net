@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleDBVersionData, OracleDBVersionResource>(new OracleDBVersionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OracleDBVersionData, OracleDBVersionResource>(new DBVersions.GetByLocationAsyncCollectionResultOfT(
                 _dbVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleDBVersionData, OracleDBVersionResource>(new OracleDBVersionDataCollectionResultOfT(
+            return new PageableWrapper<OracleDBVersionData, OracleDBVersionResource>(new DBVersions.GetByLocationCollectionResultOfT(
                 _dbVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,

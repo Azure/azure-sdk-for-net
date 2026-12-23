@@ -197,19 +197,19 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <summary> Storage properties of a server. </summary>
         /// <param name="storageSizeInGB"> Size of storage assigned to a server. </param>
         /// <param name="autoGrow"> Flag to enable or disable the automatic growth of storage size of a server when available space is nearing zero and conditions allow for automatically growing storage size. </param>
-        /// <param name="autoGrowMaxThresholdMb"> Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB. </param>
+        /// <param name="autoGrowMaxSizeInMB"> Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB. </param>
         /// <param name="autoGrowIncrementPercent"> Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment or a utilization threshold. </param>
         /// <param name="tier"> Storage tier of a server. </param>
         /// <param name="iops"> Maximum IOPS supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS. </param>
         /// <param name="throughput"> Maximum throughput supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS. </param>
         /// <param name="storageType"> Type of storage assigned to a server. Allowed values are Premium_LRS, PremiumV2_LRS, or UltraSSD_LRS. If not specified, it defaults to Premium_LRS. </param>
         /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerStorage"/> instance for mocking. </returns>
-        public static PostgreSqlFlexibleServerStorage PostgreSqlFlexibleServerStorage(int? storageSizeInGB = default, StorageAutoGrow? autoGrow = default, int? autoGrowMaxThresholdMb = default, int? autoGrowIncrementPercent = default, PostgreSqlManagedDiskPerformanceTier? tier = default, int? iops = default, int? throughput = default, PostgreSqlFlexibleServersStorageType? storageType = default)
+        public static PostgreSqlFlexibleServerStorage PostgreSqlFlexibleServerStorage(int? storageSizeInGB = default, StorageAutoGrow? autoGrow = default, int? autoGrowMaxSizeInMB = default, int? autoGrowIncrementPercent = default, PostgreSqlManagedDiskPerformanceTier? tier = default, int? iops = default, int? throughput = default, PostgreSqlFlexibleServersStorageType? storageType = default)
         {
             return new PostgreSqlFlexibleServerStorage(
                 storageSizeInGB,
                 autoGrow,
-                autoGrowMaxThresholdMb,
+                autoGrowMaxSizeInMB,
                 autoGrowIncrementPercent,
                 tier,
                 iops,
@@ -359,28 +359,28 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="resourceGroupName"> Name of the resource group. </param>
         /// <param name="serverName"> Name of the server. </param>
         /// <param name="state"> State of the network migration operation. </param>
-        /// <returns> A new <see cref="Models.DBMigrateNetworkStatus"/> instance for mocking. </returns>
-        public static DBMigrateNetworkStatus DBMigrateNetworkStatus(Guid? subscriptionId = default, string resourceGroupName = default, string serverName = default, DBNetworkMigrationState? state = default)
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerNetworkMigrationStatus"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerNetworkMigrationStatus PostgreSqlFlexibleServerNetworkMigrationStatus(Guid? subscriptionId = default, string resourceGroupName = default, string serverName = default, PostgreSqlFlexibleServerNetworkMigrationState? state = default)
         {
-            return new DBMigrateNetworkStatus(subscriptionId, resourceGroupName, serverName, state, default);
+            return new PostgreSqlFlexibleServerNetworkMigrationStatus(subscriptionId, resourceGroupName, serverName, state, default);
         }
 
         /// <summary> Request model for starting a major version upgrade precheck. </summary>
         /// <param name="targetVersion"> The target major version to upgrade to. </param>
-        /// <returns> A new <see cref="Models.StartMajorVersionUpgradePrecheckContent"/> instance for mocking. </returns>
-        public static StartMajorVersionUpgradePrecheckContent StartMajorVersionUpgradePrecheckContent(PostgreSqlFlexibleServerVersion targetVersion = default)
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent(PostgreSqlFlexibleServerVersion targetVersion = default)
         {
-            return new StartMajorVersionUpgradePrecheckContent(targetVersion, default);
+            return new PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent(targetVersion, default);
         }
 
         /// <summary> Response model for starting a major version upgrade precheck. </summary>
         /// <param name="name"> The precheck validation ID. </param>
-        /// <param name="createOn"> The time when the precheck was created. </param>
+        /// <param name="createdOn"> The time when the precheck was created. </param>
         /// <param name="status"> The status of the precheck validation. </param>
-        /// <returns> A new <see cref="Models.StartMajorVersionUpgradePrecheckResult"/> instance for mocking. </returns>
-        public static StartMajorVersionUpgradePrecheckResult StartMajorVersionUpgradePrecheckResult(string name = default, DateTimeOffset? createOn = default, MajorVersionUpgradePrecheckStatus? status = default)
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult(string name = default, DateTimeOffset? createdOn = default, PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus? status = default)
         {
-            return new StartMajorVersionUpgradePrecheckResult(name, createOn, status, default);
+            return new PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult(name, createdOn, status, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -419,6 +419,24 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                     unit,
                     documentationLink,
                     default),
+                default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="charset"> Character set of the database. </param>
+        /// <param name="collation"> Collation of the database. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerDatabaseData"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerDatabaseData PostgreSqlFlexibleServerDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string charset = default, string collation = default)
+        {
+            return new PostgreSqlFlexibleServerDatabaseData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                charset is null && collation is null ? default : new DatabaseProperties(charset, collation, default),
                 default);
         }
 
@@ -484,10 +502,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="FlexibleServers.MaintenanceEventData"/> instance for mocking. </returns>
-        public static MaintenanceEventData MaintenanceEventData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MaintenanceEventProperties properties = default)
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerMaintenanceEventData"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerMaintenanceEventData PostgreSqlFlexibleServerMaintenanceEventData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PostgreSqlFlexibleServerMaintenanceEventProperties properties = default)
         {
-            return new MaintenanceEventData(
+            return new PostgreSqlFlexibleServerMaintenanceEventData(
                 id,
                 name,
                 resourceType,
@@ -509,10 +527,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="rescheduledFromOn"> The previous scheduled start time before the most recent reschedule (UTC). Null if the event has never been rescheduled. </param>
         /// <param name="lastUpdatedOn"> The time this maintenance event record was last updated (UTC). </param>
         /// <param name="originalStartsOn"> The initial scheduled start time before any reschedule (UTC). Equals startTime when the event has never been rescheduled. </param>
-        /// <returns> A new <see cref="Models.MaintenanceEventProperties"/> instance for mocking. </returns>
-        public static MaintenanceEventProperties MaintenanceEventProperties(string maintenanceEventId = default, PostgreSqlFlexibleServerMaintenanceType maintenanceType = default, string description = default, MaintenanceEventStatus status = default, DateTimeOffset startsOn = default, DateTimeOffset endsOn = default, string estimatedDowntime = default, bool isDeferrable = default, DateTimeOffset? deferralDeadlineOn = default, DateTimeOffset? rescheduledFromOn = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset originalStartsOn = default)
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerMaintenanceEventProperties"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerMaintenanceEventProperties PostgreSqlFlexibleServerMaintenanceEventProperties(string maintenanceEventId = default, PostgreSqlFlexibleServerMaintenanceType maintenanceType = default, string description = default, PostgreSqlFlexibleServerMaintenanceEventStatus status = default, DateTimeOffset startsOn = default, DateTimeOffset endsOn = default, TimeSpan? estimatedDowntime = default, bool isDeferrable = default, DateTimeOffset? deferralDeadlineOn = default, DateTimeOffset? rescheduledFromOn = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset originalStartsOn = default)
         {
-            return new MaintenanceEventProperties(
+            return new PostgreSqlFlexibleServerMaintenanceEventProperties(
                 maintenanceEventId,
                 maintenanceType,
                 description,
@@ -530,10 +548,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
 
         /// <summary> Parameters to reschedule a maintenance event. </summary>
         /// <param name="postponeToOn"> New start time in RFC3339 format. </param>
-        /// <returns> A new <see cref="Models.MaintenanceEventRescheduleContent"/> instance for mocking. </returns>
-        public static MaintenanceEventRescheduleContent MaintenanceEventRescheduleContent(DateTimeOffset postponeToOn = default)
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerMaintenanceEventRescheduleContent"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerMaintenanceEventRescheduleContent PostgreSqlFlexibleServerMaintenanceEventRescheduleContent(DateTimeOffset postponeToOn = default)
         {
-            return new MaintenanceEventRescheduleContent(postponeToOn, default);
+            return new PostgreSqlFlexibleServerMaintenanceEventRescheduleContent(postponeToOn, default);
         }
 
         /// <summary> Response model for maintenance event reschedule and apply-now actions. </summary>
@@ -544,10 +562,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="plannedEndsOn"> The planned end time of the maintenance event (UTC). </param>
         /// <param name="isAppliedNow"> A value indicating whether this was an apply-now (immediate) action. True for ApplyNow; false for Reschedule. </param>
         /// <param name="lastUpdatedOn"> The time this maintenance event record was last updated (UTC). </param>
-        /// <returns> A new <see cref="Models.MaintenanceEventActionResult"/> instance for mocking. </returns>
-        public static MaintenanceEventActionResult MaintenanceEventActionResult(string maintenanceEventId = default, ResourceIdentifier serverId = default, MaintenanceEventStatus? status = default, DateTimeOffset? plannedStartsOn = default, DateTimeOffset? plannedEndsOn = default, bool? isAppliedNow = default, DateTimeOffset? lastUpdatedOn = default)
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerMaintenanceEventActionResult"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerMaintenanceEventActionResult PostgreSqlFlexibleServerMaintenanceEventActionResult(string maintenanceEventId = default, ResourceIdentifier serverId = default, PostgreSqlFlexibleServerMaintenanceEventStatus? status = default, DateTimeOffset? plannedStartsOn = default, DateTimeOffset? plannedEndsOn = default, bool? isAppliedNow = default, DateTimeOffset? lastUpdatedOn = default)
         {
-            return new MaintenanceEventActionResult(
+            return new PostgreSqlFlexibleServerMaintenanceEventActionResult(
                 maintenanceEventId,
                 serverId,
                 status,
@@ -564,10 +582,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="FlexibleServers.MajorVersionUpgradePrecheckData"/> instance for mocking. </returns>
-        public static MajorVersionUpgradePrecheckData MajorVersionUpgradePrecheckData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MajorVersionUpgradePrecheckProperties properties = default)
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties properties = default)
         {
-            return new MajorVersionUpgradePrecheckData(
+            return new PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData(
                 id,
                 name,
                 resourceType,
@@ -577,35 +595,35 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         }
 
         /// <summary> Major version upgrade precheck resource with validation results. </summary>
-        /// <param name="createOn"> The time when the precheck was created. </param>
+        /// <param name="createdOn"> The time when the precheck was created. </param>
         /// <param name="status"> The status of the precheck validation. </param>
         /// <param name="precheckResult"> The detailed result of the precheck operation. </param>
         /// <param name="targetVersion"> The target PostgreSQL major version for the upgrade. </param>
         /// <param name="policyDetails"> Array of policy validation details. </param>
-        /// <returns> A new <see cref="Models.MajorVersionUpgradePrecheckProperties"/> instance for mocking. </returns>
-        public static MajorVersionUpgradePrecheckProperties MajorVersionUpgradePrecheckProperties(DateTimeOffset? createOn = default, MajorVersionUpgradePrecheckStatus? status = default, MajorVersionUpgradePrecheckResult precheckResult = default, PostgreSqlFlexibleServerVersion? targetVersion = default, IEnumerable<MajorVersionUpgradePrecheckPolicyDetail> policyDetails = default)
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties(DateTimeOffset? createdOn = default, PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus? status = default, PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult precheckResult = default, PostgreSqlFlexibleServerVersion? targetVersion = default, IEnumerable<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail> policyDetails = default)
         {
-            policyDetails ??= new ChangeTrackingList<MajorVersionUpgradePrecheckPolicyDetail>();
+            policyDetails ??= new ChangeTrackingList<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail>();
 
-            return new MajorVersionUpgradePrecheckProperties(
-                createOn,
+            return new PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties(
+                createdOn,
                 status,
                 precheckResult,
                 targetVersion,
-                (policyDetails ?? new ChangeTrackingList<MajorVersionUpgradePrecheckPolicyDetail>()).ToList(),
+                (policyDetails ?? new ChangeTrackingList<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail>()).ToList(),
                 default);
         }
 
         /// <summary> Precheck result details. </summary>
         /// <param name="action"> The action performed. </param>
         /// <param name="upgradeSequence"> The upgrade sequence information. </param>
-        /// <param name="errorInfo"> Array of error information. </param>
-        /// <returns> A new <see cref="Models.MajorVersionUpgradePrecheckResult"/> instance for mocking. </returns>
-        public static MajorVersionUpgradePrecheckResult MajorVersionUpgradePrecheckResult(string action = default, PostgreSqlMajorVersionUpgradeSequence upgradeSequence = default, IEnumerable<MajorVersionUpgradePrecheckErrorInfo> errorInfo = default)
+        /// <param name="errors"> Array of error information. </param>
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult(string action = default, PostgreSqlMajorVersionUpgradeSequence upgradeSequence = default, IEnumerable<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError> errors = default)
         {
-            errorInfo ??= new ChangeTrackingList<MajorVersionUpgradePrecheckErrorInfo>();
+            errors ??= new ChangeTrackingList<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError>();
 
-            return new MajorVersionUpgradePrecheckResult(action, upgradeSequence, (errorInfo ?? new ChangeTrackingList<MajorVersionUpgradePrecheckErrorInfo>()).ToList(), default);
+            return new PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult(action, upgradeSequence, (errors ?? new ChangeTrackingList<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError>()).ToList(), default);
         }
 
         /// <summary> Upgrade sequence information. </summary>
@@ -620,10 +638,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <summary> Error information from precheck validation. </summary>
         /// <param name="errorCode"> The error code. </param>
         /// <param name="errorMessage"> The error message. </param>
-        /// <returns> A new <see cref="Models.MajorVersionUpgradePrecheckErrorInfo"/> instance for mocking. </returns>
-        public static MajorVersionUpgradePrecheckErrorInfo MajorVersionUpgradePrecheckErrorInfo(int? errorCode = default, string errorMessage = default)
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError(int? errorCode = default, string errorMessage = default)
         {
-            return new MajorVersionUpgradePrecheckErrorInfo(errorCode, errorMessage, default);
+            return new PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError(errorCode, errorMessage, default);
         }
 
         /// <summary> Policy validation details. </summary>
@@ -632,10 +650,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="errorCode"> The error code if validation failed. </param>
         /// <param name="errorMessage"> The error message if validation failed. </param>
         /// <param name="policyDescription"> Description of what the policy validates. </param>
-        /// <returns> A new <see cref="Models.MajorVersionUpgradePrecheckPolicyDetail"/> instance for mocking. </returns>
-        public static MajorVersionUpgradePrecheckPolicyDetail MajorVersionUpgradePrecheckPolicyDetail(string policyName = default, bool? isPassed = default, int? errorCode = default, string errorMessage = default, string policyDescription = default)
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail(string policyName = default, bool? isPassed = default, int? errorCode = default, string errorMessage = default, string policyDescription = default)
         {
-            return new MajorVersionUpgradePrecheckPolicyDetail(
+            return new PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail(
                 policyName,
                 isPassed,
                 errorCode,
@@ -1064,7 +1082,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tuningOptionsState"> State of the tuning option. </param>
         /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerTuningOptionData"/> instance for mocking. </returns>
-        public static PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string tuningOptionsState)
+        public static PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string tuningOptionsState = default)
         {
             return new PostgreSqlFlexibleServerTuningOptionData(
                 id,
@@ -1391,79 +1409,6 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         public static PostgreSqlFlexibleServerBackupProperties PostgreSqlFlexibleServerBackupProperties(int? backupRetentionDays, PostgreSqlFlexibleServerGeoRedundantBackupEnum? geoRedundantBackup, DateTimeOffset? earliestRestoreOn)
         {
             return new PostgreSqlFlexibleServerBackupProperties(backupRetentionDays, geoRedundantBackup, default, earliestRestoreOn, default);
-        }
-
-        /// <summary> Properties of a migration. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="migrationId"> Identifier of a migration. </param>
-        /// <param name="currentStatus"> Current status of a migration. </param>
-        /// <param name="migrationInstanceResourceId"> Identifier of the private endpoint migration instance. </param>
-        /// <param name="migrationMode"> Mode used to perform the migration: Online or Offline. </param>
-        /// <param name="migrationOption"> Supported option for a migration. </param>
-        /// <param name="sourceType"> Source server type used for the migration: ApsaraDB_RDS, AWS, AWS_AURORA, AWS_EC2, AWS_RDS, AzureVM, Crunchy_PostgreSQL, Digital_Ocean_Droplets, Digital_Ocean_PostgreSQL, EDB, EDB_Oracle_Server, EDB_PostgreSQL, GCP, GCP_AlloyDB, GCP_CloudSQL, GCP_Compute, Heroku_PostgreSQL, Huawei_Compute, Huawei_RDS, OnPremises, PostgreSQLCosmosDB, PostgreSQLFlexibleServer, PostgreSQLSingleServer, or Supabase_PostgreSQL. </param>
-        /// <param name="sslMode"> SSL mode used by a migration. Default SSL mode for 'PostgreSQLSingleServer' is 'VerifyFull'. Default SSL mode for other source types is 'Prefer'. </param>
-        /// <param name="sourceDbServerMetadata"> Metadata of source database server. </param>
-        /// <param name="targetDbServerMetadata"> Metadata of target database server. </param>
-        /// <param name="sourceDbServerResourceId"> Identifier of the source database server resource, when 'sourceType' is 'PostgreSQLSingleServer'. For other source types this must be set to ipaddress:port@username or hostname:port@username. </param>
-        /// <param name="sourceDbServerFullyQualifiedDomainName"> Fully qualified domain name (FQDN) or IP address of the source server. This property is optional. When provided, the migration service will always use it to connect to the source server. </param>
-        /// <param name="targetDbServerResourceId"> Identifier of the target database server resource. </param>
-        /// <param name="targetDbServerFullyQualifiedDomainName"> Fully qualified domain name (FQDN) or IP address of the target server. This property is optional. When provided, the migration service will always use it to connect to the target server. </param>
-        /// <param name="secretParameters"> Migration secret parameters. </param>
-        /// <param name="dbsToMigrate"> Names of databases to migrate. </param>
-        /// <param name="setupLogicalReplicationOnSourceDbIfNeeded"> Indicates whether to setup logical replication on source server, if needed. </param>
-        /// <param name="overwriteDbsInTarget"> Indicates if databases on the target server can be overwritten when already present. If set to 'False', when the migration workflow detects that the database already exists on the target server, it will wait for a confirmation. </param>
-        /// <param name="migrationWindowStartTimeInUtc"> Start time (UTC) for migration window. </param>
-        /// <param name="migrationWindowEndTimeInUtc"> End time (UTC) for migration window. </param>
-        /// <param name="migrateRoles"> Indicates if roles and permissions must be migrated. </param>
-        /// <param name="startDataMigration"> Indicates if data migration must start right away. </param>
-        /// <param name="triggerCutover"> Indicates if cutover must be triggered for the entire migration. </param>
-        /// <param name="dbsToTriggerCutoverOn"> When you want to trigger cutover for specific databases set 'triggerCutover' to 'True' and the names of the specific databases in this array. </param>
-        /// <param name="cancel"> Indicates if cancel must be triggered for the entire migration. </param>
-        /// <param name="dbsToCancelMigrationOn"> When you want to trigger cancel for specific databases set 'triggerCutover' to 'True' and the names of the specific databases in this array. </param>
-        /// <returns> A new <see cref="FlexibleServers.PostgreSqlMigrationData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static PostgreSqlMigrationData PostgreSqlMigrationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string migrationId, PostgreSqlMigrationStatus currentStatus, ResourceIdentifier migrationInstanceResourceId, PostgreSqlMigrationMode? migrationMode, MigrationOption? migrationOption, PostgreSqlFlexibleServersSourceType? sourceType, PostgreSqlFlexibleServersSslMode? sslMode, PostgreSqlServerMetadata sourceDbServerMetadata, PostgreSqlServerMetadata targetDbServerMetadata, ResourceIdentifier sourceDbServerResourceId, string sourceDbServerFullyQualifiedDomainName, ResourceIdentifier targetDbServerResourceId, string targetDbServerFullyQualifiedDomainName, PostgreSqlMigrationSecretParameters secretParameters, IEnumerable<string> dbsToMigrate, PostgreSqlMigrationLogicalReplicationOnSourceDb? setupLogicalReplicationOnSourceDbIfNeeded, PostgreSqlMigrationOverwriteDbsInTarget? overwriteDbsInTarget, DateTimeOffset? migrationWindowStartTimeInUtc, DateTimeOffset? migrationWindowEndTimeInUtc, MigrateRolesEnum? migrateRoles, PostgreSqlMigrationStartDataMigration? startDataMigration, PostgreSqlMigrationTriggerCutover? triggerCutover, IEnumerable<string> dbsToTriggerCutoverOn, PostgreSqlMigrationCancel? cancel, IEnumerable<string> dbsToCancelMigrationOn)
-        {
-            return new PostgreSqlMigrationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                migrationId is null && currentStatus is null && migrationInstanceResourceId is null && migrationMode is null && migrationOption is null && sourceType is null && sslMode is null && sourceDbServerMetadata is null && targetDbServerMetadata is null && sourceDbServerResourceId is null && sourceDbServerFullyQualifiedDomainName is null && targetDbServerResourceId is null && targetDbServerFullyQualifiedDomainName is null && secretParameters is null && dbsToMigrate is null && setupLogicalReplicationOnSourceDbIfNeeded is null && overwriteDbsInTarget is null && migrationWindowStartTimeInUtc is null && migrationWindowEndTimeInUtc is null && migrateRoles is null && startDataMigration is null && triggerCutover is null && dbsToTriggerCutoverOn is null && cancel is null && dbsToCancelMigrationOn is null ? default : new MigrationProperties(
-                    migrationId,
-                    currentStatus,
-                    migrationInstanceResourceId,
-                    migrationMode,
-                    migrationOption,
-                    sourceType,
-                    sslMode,
-                    sourceDbServerMetadata,
-                    targetDbServerMetadata,
-                    sourceDbServerResourceId,
-                    sourceDbServerFullyQualifiedDomainName,
-                    targetDbServerResourceId,
-                    targetDbServerFullyQualifiedDomainName,
-                    secretParameters,
-                    (dbsToMigrate ?? new ChangeTrackingList<string>()).ToList(),
-                    setupLogicalReplicationOnSourceDbIfNeeded,
-                    overwriteDbsInTarget,
-                    migrationWindowStartTimeInUtc,
-                    migrationWindowEndTimeInUtc,
-                    migrateRoles,
-                    startDataMigration,
-                    triggerCutover,
-                    (dbsToTriggerCutoverOn ?? new ChangeTrackingList<string>()).ToList(),
-                    cancel,
-                    (dbsToCancelMigrationOn ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                default);
         }
     }
 }

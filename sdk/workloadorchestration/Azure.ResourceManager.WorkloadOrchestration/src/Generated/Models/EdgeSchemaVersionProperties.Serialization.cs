@@ -80,7 +80,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 throw new FormatException($"The model {nameof(EdgeSchemaVersionProperties)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
-            writer.WriteStringValue(Value);
+#if NET6_0_OR_GREATER
+            writer.WriteRawValue(ValueData);
+#else
+            using (JsonDocument document = JsonDocument.Parse(ValueData))
+            {
+                JsonSerializer.Serialize(writer, document.RootElement);
+            }
+#endif
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
                 writer.WritePropertyName("provisioningState"u8);
@@ -128,14 +135,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             {
                 return null;
             }
-            string value = default;
+            BinaryData valueData = default;
             WorkloadOrchestrationProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    value = prop.Value.GetString();
+                    valueData = prop.Value.GetUtf8Bytes();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -152,7 +159,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EdgeSchemaVersionProperties(value, provisioningState, additionalBinaryDataProperties);
+            return new EdgeSchemaVersionProperties(valueData, provisioningState, additionalBinaryDataProperties);
         }
     }
 }

@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.NetApp
         internal NetAppExternalClusterCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             _externalClustersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetApp", NetAppExternalClusterResource.ResourceType.Namespace, Diagnostics);
-            _externalClustersRestClient = new ExternalClusters(_externalClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/externalClusters", out string externalClustersApiVersionOverride) ? externalClustersApiVersionOverride : "2026-09-15-preview");
+            _externalClustersRestClient = new ExternalClusters(_externalClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetApp/externalClusters", out string externalClustersApiVersionOverride) ? externalClustersApiVersionOverride : "2026-10-15-preview");
             ValidateResourceId(id);
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new NetAppExternalClusterDataAsyncCollectionResultOfT(_externalClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalClusterCollection.GetAll"), data => new NetAppExternalClusterResource(Client, data));
+            return new AsyncPageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new ExternalClusters.GetByResourceGroupAsyncCollectionResultOfT(_externalClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalClusterCollection.GetAll"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new NetAppExternalClusterDataCollectionResultOfT(_externalClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalClusterCollection.GetAll"), data => new NetAppExternalClusterResource(Client, data));
+            return new PageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new ExternalClusters.GetByResourceGroupCollectionResultOfT(_externalClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalClusterCollection.GetAll"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -394,7 +394,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -451,7 +451,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -512,7 +512,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

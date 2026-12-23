@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkGroupStaticMemberData, NetworkGroupStaticMemberResource>(new NetworkGroupStaticMemberDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkGroupStaticMemberData, NetworkGroupStaticMemberResource>(new StaticMembers.GetAllAsyncCollectionResultOfT(
                 _staticMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkGroupStaticMemberData, NetworkGroupStaticMemberResource>(new NetworkGroupStaticMemberDataCollectionResultOfT(
+            return new PageableWrapper<NetworkGroupStaticMemberData, NetworkGroupStaticMemberResource>(new StaticMembers.GetAllCollectionResultOfT(
                 _staticMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

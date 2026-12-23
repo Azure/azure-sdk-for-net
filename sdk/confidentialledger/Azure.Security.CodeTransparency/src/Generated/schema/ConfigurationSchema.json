@@ -37,6 +37,12 @@
         {
           "type": "object",
           "properties": {
+            "Version": {
+              "type": "string",
+              "enum": [
+                "2026-03-26"
+              ]
+            },
             "CacheTimeToLive": {
               "type": "string"
             },
