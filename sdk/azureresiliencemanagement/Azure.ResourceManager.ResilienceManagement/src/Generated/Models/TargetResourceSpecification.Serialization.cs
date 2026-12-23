@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 throw new FormatException($"The model {nameof(TargetResourceSpecification)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("armResourceType"u8);
-            writer.WriteStringValue(ArmResourceType);
+            SerializeArmResourceType(writer, options);
             if (Optional.IsDefined(ProvisioningMode))
             {
                 writer.WritePropertyName("provisioningMode"u8);
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 if (prop.NameEquals("armResourceType"u8))
                 {
-                    armResourceType = new ResourceType(prop.Value.GetString());
+                    DeserializeArmResourceType(prop, ref armResourceType);
                     continue;
                 }
                 if (prop.NameEquals("provisioningMode"u8))

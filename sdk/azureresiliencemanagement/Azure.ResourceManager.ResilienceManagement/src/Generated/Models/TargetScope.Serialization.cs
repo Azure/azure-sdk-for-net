@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             writer.WritePropertyName("subscriptionId"u8);
             writer.WriteStringValue(SubscriptionId);
             writer.WritePropertyName("location"u8);
-            writer.WriteStringValue(Location);
+            SerializeLocation(writer, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("location"u8))
                 {
-                    location = new AzureLocation(prop.Value.GetString());
+                    DeserializeLocation(prop, ref location);
                     continue;
                 }
                 if (options.Format != "W")

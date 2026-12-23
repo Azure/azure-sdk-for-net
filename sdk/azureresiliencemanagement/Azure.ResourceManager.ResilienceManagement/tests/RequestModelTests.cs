@@ -486,6 +486,77 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(updatedGroup.RootElement.GetProperty("recoveryConfigProfileAssociations").GetArrayLength(), Is.EqualTo(1));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DefaultTargetResourceTypesRoundTripThroughPersistence(bool useFactory)
+        {
+            var target = useFactory
+                ? ArmResilienceManagementModelFactory.TargetResourceSpecification()
+                : new TargetResourceSpecification(default);
+            var options = new ModelReaderWriterOptions("J");
+            BinaryData serialized = ModelReaderWriter.Write(target, options, AzureResourceManagerResilienceManagementContext.Default);
+            var roundTrip = ModelReaderWriter.Read<TargetResourceSpecification>(
+                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
+
+            Assert.That(roundTrip.ArmResourceType.ToString(), Is.Null);
+            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
+                Is.EqualTo(serialized.ToString()));
+            foreach (var model in new[] { target, roundTrip })
+            {
+                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
+                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+                Assert.That(error.Message, Does.Contain(nameof(TargetResourceSpecification.ArmResourceType)));
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DefaultTargetLocationsRoundTripThroughPersistence(bool useFactory)
+        {
+            Guid subscriptionId = Guid.NewGuid();
+            var scope = useFactory
+                ? ArmResilienceManagementModelFactory.TargetScope(subscriptionId: subscriptionId)
+                : new TargetScope(subscriptionId, default);
+            var options = new ModelReaderWriterOptions("J");
+            BinaryData serialized = ModelReaderWriter.Write(scope, options, AzureResourceManagerResilienceManagementContext.Default);
+            var roundTrip = ModelReaderWriter.Read<TargetScope>(
+                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
+
+            Assert.That(roundTrip.SubscriptionId, Is.EqualTo(subscriptionId));
+            Assert.That(roundTrip.Location.ToString(), Is.Null);
+            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
+                Is.EqualTo(serialized.ToString()));
+            foreach (var model in new[] { scope, roundTrip })
+            {
+                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
+                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+                Assert.That(error.Message, Does.Contain(nameof(TargetScope.Location)));
+            }
+        }
+
+        [TestCase("J")]
+        [TestCase("W")]
+        public void TargetValuesPreserveSpecifiedStrings(string format)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            var target = new TargetResourceSpecification(new ResourceType("Microsoft.Contoso/widgets"));
+            var scope = new TargetScope(Guid.NewGuid(), new AzureLocation("futurelocation"));
+            BinaryData targetData = ModelReaderWriter.Write(target, options, AzureResourceManagerResilienceManagementContext.Default);
+            BinaryData scopeData = ModelReaderWriter.Write(scope, options, AzureResourceManagerResilienceManagementContext.Default);
+            using JsonDocument targetJson = JsonDocument.Parse(targetData);
+            using JsonDocument scopeJson = JsonDocument.Parse(scopeData);
+            Assert.That(targetJson.RootElement.GetProperty("armResourceType").GetString(), Is.EqualTo("Microsoft.Contoso/widgets"));
+            Assert.That(scopeJson.RootElement.GetProperty("location").GetString(), Is.EqualTo("futurelocation"));
+
+            var targetRoundTrip = ModelReaderWriter.Read<TargetResourceSpecification>(
+                targetData, options, AzureResourceManagerResilienceManagementContext.Default);
+            var scopeRoundTrip = ModelReaderWriter.Read<TargetScope>(
+                scopeData, options, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(targetRoundTrip.ArmResourceType, Is.EqualTo(target.ArmResourceType));
+            Assert.That(scopeRoundTrip.Location, Is.EqualTo(scope.Location));
+            Assert.That(scopeRoundTrip.SubscriptionId, Is.EqualTo(scope.SubscriptionId));
+        }
+
         [Test]
         public void DefaultRegionalObjectivesRoundTripThroughPersistence()
         {
