@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SandboxCustomImageData, SandboxCustomImageResource>(new SandboxCustomImageDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SandboxCustomImageData, SandboxCustomImageResource>(new SandboxCustomImages.GetByClusterAsyncCollectionResultOfT(
                 _sandboxCustomImagesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SandboxCustomImageData, SandboxCustomImageResource>(new SandboxCustomImageDataCollectionResultOfT(
+            return new PageableWrapper<SandboxCustomImageData, SandboxCustomImageResource>(new SandboxCustomImages.GetByClusterCollectionResultOfT(
                 _sandboxCustomImagesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

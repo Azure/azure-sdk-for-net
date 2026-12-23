@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KustoScriptData, KustoScriptResource>(new KustoScriptDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<KustoScriptData, KustoScriptResource>(new Scripts.GetByDatabaseAsyncCollectionResultOfT(
                 _scriptsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KustoScriptData, KustoScriptResource>(new KustoScriptDataCollectionResultOfT(
+            return new PageableWrapper<KustoScriptData, KustoScriptResource>(new Scripts.GetByDatabaseCollectionResultOfT(
                 _scriptsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

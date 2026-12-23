@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MonitorIssueData, MonitorIssueResource>(new MonitorIssueDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MonitorIssueData, MonitorIssueResource>(new Issue.GetAllAsyncCollectionResultOfT(
                 _issueRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MonitorIssueData, MonitorIssueResource>(new MonitorIssueDataCollectionResultOfT(
+            return new PageableWrapper<MonitorIssueData, MonitorIssueResource>(new Issue.GetAllCollectionResultOfT(
                 _issueRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRouteLagAuthorizationData, ExpressRouteLagAuthorizationResource>(new ExpressRouteLagAuthorizationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ExpressRouteLagAuthorizationData, ExpressRouteLagAuthorizationResource>(new ExpressRouteLagAuthorizations.GetAllAsyncCollectionResultOfT(
                 _expressRouteLagAuthorizationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRouteLagAuthorizationData, ExpressRouteLagAuthorizationResource>(new ExpressRouteLagAuthorizationDataCollectionResultOfT(
+            return new PageableWrapper<ExpressRouteLagAuthorizationData, ExpressRouteLagAuthorizationResource>(new ExpressRouteLagAuthorizations.GetAllCollectionResultOfT(
                 _expressRouteLagAuthorizationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

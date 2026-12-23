@@ -40,6 +40,17 @@ internal static partial class ResponseUsageInputTokensDetailsValidator
                 errors.Add(new ValidationError("$.cache_write_tokens", $"Expected integer, got {cacheWriteTokensProp.ValueKind}"));
         }
 
+        // Optional: cache_write_tokens_details
+        if (element.TryGetProperty("cache_write_tokens_details", out var cacheWriteTokensDetailsProp))
+        {
+            var cacheWriteTokensDetailsResult = CacheWriteTokensDetailsValidator.Validate(cacheWriteTokensDetailsProp);
+            if (!cacheWriteTokensDetailsResult.IsValid)
+            {
+                foreach (var e in cacheWriteTokensDetailsResult.Errors)
+                    errors.Add(new ValidationError("$.cache_write_tokens_details" + e.Path.Substring(1), e.Message));
+            }
+        }
+
         // Required: cached_tokens
         if (!element.TryGetProperty("cached_tokens", out var cachedTokensProp))
             errors.Add(new ValidationError("$.cached_tokens", "Required property 'cached_tokens' is missing"));

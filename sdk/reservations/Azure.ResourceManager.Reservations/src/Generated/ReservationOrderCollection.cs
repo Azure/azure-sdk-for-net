@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.Reservations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ReservationOrderData, ReservationOrderResource>(new ReservationOrderDataAsyncCollectionResultOfT(_reservationOrderRestClient, context, "ReservationOrderCollection.GetAll"), data => new ReservationOrderResource(Client, data));
+            return new AsyncPageableWrapper<ReservationOrderData, ReservationOrderResource>(new ReservationOrder.GetAllAsyncCollectionResultOfT(_reservationOrderRestClient, context, "ReservationOrderCollection.GetAll"), data => new ReservationOrderResource(Client, data));
         }
 
         /// <summary>
@@ -313,7 +313,7 @@ namespace Azure.ResourceManager.Reservations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ReservationOrderData, ReservationOrderResource>(new ReservationOrderDataCollectionResultOfT(_reservationOrderRestClient, context, "ReservationOrderCollection.GetAll"), data => new ReservationOrderResource(Client, data));
+            return new PageableWrapper<ReservationOrderData, ReservationOrderResource>(new ReservationOrder.GetAllCollectionResultOfT(_reservationOrderRestClient, context, "ReservationOrderCollection.GetAll"), data => new ReservationOrderResource(Client, data));
         }
 
         /// <summary>

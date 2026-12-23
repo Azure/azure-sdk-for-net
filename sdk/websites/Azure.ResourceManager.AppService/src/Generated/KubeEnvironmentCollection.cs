@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KubeEnvironmentData, KubeEnvironmentResource>(new KubeEnvironmentDataAsyncCollectionResultOfT(_kubeEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KubeEnvironmentCollection.GetAll"), data => new KubeEnvironmentResource(Client, data));
+            return new AsyncPageableWrapper<KubeEnvironmentData, KubeEnvironmentResource>(new KubeEnvironments.GetByResourceGroupAsyncCollectionResultOfT(_kubeEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KubeEnvironmentCollection.GetAll"), data => new KubeEnvironmentResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KubeEnvironmentData, KubeEnvironmentResource>(new KubeEnvironmentDataCollectionResultOfT(_kubeEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KubeEnvironmentCollection.GetAll"), data => new KubeEnvironmentResource(Client, data));
+            return new PageableWrapper<KubeEnvironmentData, KubeEnvironmentResource>(new KubeEnvironments.GetByResourceGroupCollectionResultOfT(_kubeEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KubeEnvironmentCollection.GetAll"), data => new KubeEnvironmentResource(Client, data));
         }
 
         /// <summary>

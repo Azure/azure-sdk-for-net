@@ -103,7 +103,7 @@ public class MyAgent : ResponseHandler
         // One-liner for a complete text message with all SSE events
         var stream = new ResponseEventStream(context, request);
         yield return stream.EmitCreated();
-        await foreach (var e in stream.OutputItemMessage("Hello"))
+        await foreach (var e in stream.EmitOutputItemMessage("Hello"))
             yield return e;
         yield return stream.EmitCompleted();
     }
@@ -162,7 +162,7 @@ public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
     yield return stream.EmitInProgress();
 
     // Stream tokens — sequence numbers, indices, and all inner events are automatic
-    await foreach (var e in stream.OutputItemMessage(GetTokens(cancellationToken), cancellationToken))
+    await foreach (var e in stream.EmitOutputItemMessage(GetTokens(cancellationToken), cancellationToken))
         yield return e;
 
     yield return stream.EmitCompleted();

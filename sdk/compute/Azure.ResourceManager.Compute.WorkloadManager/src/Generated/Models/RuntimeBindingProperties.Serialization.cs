@@ -92,6 +92,21 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                 writer.WritePropertyName("providerResourceId"u8);
                 writer.WriteStringValue(ProviderResourceId);
             }
+            if (options.Format != "W" && Optional.IsDefined(State))
+            {
+                writer.WritePropertyName("state"u8);
+                writer.WriteStringValue(State.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(Ownership))
+            {
+                writer.WritePropertyName("ownership"u8);
+                writer.WriteStringValue(Ownership.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(Message))
+            {
+                writer.WritePropertyName("message"u8);
+                writer.WriteStringValue(Message);
+            }
             writer.WritePropertyName("provisioningMode"u8);
             writer.WriteStringValue(ProvisioningMode.ToString());
             if (Optional.IsDefined(IdentityProfile))

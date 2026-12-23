@@ -280,7 +280,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new BillingBenefitsSavingsPlanDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new SavingsPlanOperationGroup.GetBillingBenefitsSavingsPlansAsyncCollectionResultOfT(
                 SavingsPlanOperationGroupRestClient,
                 filter,
                 @orderby,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new BillingBenefitsSavingsPlanData0CollectionResultOfT(
+            return new PageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new SavingsPlanOperationGroup.GetBillingBenefitsSavingsPlansCollectionResultOfT(
                 SavingsPlanOperationGroupRestClient,
                 filter,
                 @orderby,
@@ -460,7 +460,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MaccData, MaccResource>(new MockableBillingBenefitsTenantResourceGetMaccsAsyncCollectionResultOfT(SellerResourceRestClient, SellerResourceListContent.ToRequestContent(content), context, "MockableBillingBenefitsTenantResource.GetMaccs"), data => new MaccResource(Client, data));
+            return new AsyncPageableWrapper<MaccData, MaccResource>(new SellerResource.GetMaccsAsyncCollectionResultOfT(SellerResourceRestClient, SellerResourceListContent.ToRequestContent(content), context, "MockableBillingBenefitsTenantResource.GetMaccs"), data => new MaccResource(Client, data));
         }
 
         /// <summary>
@@ -492,7 +492,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MaccData, MaccResource>(new MockableBillingBenefitsTenantResourceGetMaccsCollectionResultOfT(SellerResourceRestClient, SellerResourceListContent.ToRequestContent(content), context, "MockableBillingBenefitsTenantResource.GetMaccs"), data => new MaccResource(Client, data));
+            return new PageableWrapper<MaccData, MaccResource>(new SellerResource.GetMaccsCollectionResultOfT(SellerResourceRestClient, SellerResourceListContent.ToRequestContent(content), context, "MockableBillingBenefitsTenantResource.GetMaccs"), data => new MaccResource(Client, data));
         }
     }
 }

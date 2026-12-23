@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LogAnalyticsQueryData, LogAnalyticsQueryResource>(new LogAnalyticsQueryDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LogAnalyticsQueryData, LogAnalyticsQueryResource>(new Queries.GetAllAsyncCollectionResultOfT(
                 _queriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LogAnalyticsQueryData, LogAnalyticsQueryResource>(new LogAnalyticsQueryDataCollectionResultOfT(
+            return new PageableWrapper<LogAnalyticsQueryData, LogAnalyticsQueryResource>(new Queries.GetAllCollectionResultOfT(
                 _queriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

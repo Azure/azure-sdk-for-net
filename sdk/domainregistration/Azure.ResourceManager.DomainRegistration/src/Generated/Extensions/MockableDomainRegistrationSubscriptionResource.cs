@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.DomainRegistration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceDomainData, AppServiceDomainResource>(new AppServiceDomainDataAsync0CollectionResultOfT(DomainsRestClient, Id.SubscriptionId, context, "MockableDomainRegistrationSubscriptionResource.GetAppServiceDomains"), data => new AppServiceDomainResource(Client, data));
+            return new AsyncPageableWrapper<AppServiceDomainData, AppServiceDomainResource>(new Domains.GetAllAsyncCollectionResultOfT(DomainsRestClient, Id.SubscriptionId, context, "MockableDomainRegistrationSubscriptionResource.GetAppServiceDomains"), data => new AppServiceDomainResource(Client, data));
         }
 
         /// <summary>
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.DomainRegistration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceDomainData, AppServiceDomainResource>(new AppServiceDomainData0CollectionResultOfT(DomainsRestClient, Id.SubscriptionId, context, "MockableDomainRegistrationSubscriptionResource.GetAppServiceDomains"), data => new AppServiceDomainResource(Client, data));
+            return new PageableWrapper<AppServiceDomainData, AppServiceDomainResource>(new Domains.GetAllCollectionResultOfT(DomainsRestClient, Id.SubscriptionId, context, "MockableDomainRegistrationSubscriptionResource.GetAppServiceDomains"), data => new AppServiceDomainResource(Client, data));
         }
 
         /// <summary>
@@ -380,7 +380,7 @@ namespace Azure.ResourceManager.DomainRegistration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceDomainNameIdentifierAsyncCollectionResultOfT(DomainsOperationGroupRestClient, Id.SubscriptionId, DomainRecommendationSearchContent.ToRequestContent(content), context, "MockableDomainRegistrationSubscriptionResource.GetRecommendations");
+            return new DomainsOperationGroup.GetRecommendationsAsyncCollectionResultOfT(DomainsOperationGroupRestClient, Id.SubscriptionId, DomainRecommendationSearchContent.ToRequestContent(content), context, "MockableDomainRegistrationSubscriptionResource.GetRecommendations");
         }
 
         /// <summary>
@@ -412,7 +412,7 @@ namespace Azure.ResourceManager.DomainRegistration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceDomainNameIdentifierCollectionResultOfT(DomainsOperationGroupRestClient, Id.SubscriptionId, DomainRecommendationSearchContent.ToRequestContent(content), context, "MockableDomainRegistrationSubscriptionResource.GetRecommendations");
+            return new DomainsOperationGroup.GetRecommendationsCollectionResultOfT(DomainsOperationGroupRestClient, Id.SubscriptionId, DomainRecommendationSearchContent.ToRequestContent(content), context, "MockableDomainRegistrationSubscriptionResource.GetRecommendations");
         }
     }
 }

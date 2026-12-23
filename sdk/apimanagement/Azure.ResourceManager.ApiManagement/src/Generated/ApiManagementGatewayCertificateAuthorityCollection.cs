@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementGatewayCertificateAuthorityData, ApiManagementGatewayCertificateAuthorityResource>(new ApiManagementGatewayCertificateAuthorityDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementGatewayCertificateAuthorityData, ApiManagementGatewayCertificateAuthorityResource>(new GatewayCertificateAuthority.GetByServiceAsyncCollectionResultOfT(
                 _gatewayCertificateAuthorityRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementGatewayCertificateAuthorityData, ApiManagementGatewayCertificateAuthorityResource>(new ApiManagementGatewayCertificateAuthorityDataCollectionResultOfT(
+            return new PageableWrapper<ApiManagementGatewayCertificateAuthorityData, ApiManagementGatewayCertificateAuthorityResource>(new GatewayCertificateAuthority.GetByServiceCollectionResultOfT(
                 _gatewayCertificateAuthorityRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

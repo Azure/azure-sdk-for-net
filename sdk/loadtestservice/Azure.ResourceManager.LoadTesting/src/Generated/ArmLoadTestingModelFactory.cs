@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new LoadTestingResourcePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), description is null && encryption is null ? default : new LoadTestResourceUpdateProperties(description, encryption, default), default);
+            return new LoadTestingResourcePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), description is null && encryption is null ? default : new LoadTestingResourceUpdateProperties(description, encryption, default), default);
         }
 
         /// <summary> A collection of related endpoints from the same service for which the Batch service requires outbound access. </summary>

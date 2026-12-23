@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ManagedApplications
         /// <param name="data"> The resource that is the target of operations. </param>
         internal ApplicationDefinitionResource(ArmClient client, ApplicationDefinitionData data) : this(client, data.Id)
         {
-            HasData = true;
+            this.HasData = true;
             _data = data;
         }
 
