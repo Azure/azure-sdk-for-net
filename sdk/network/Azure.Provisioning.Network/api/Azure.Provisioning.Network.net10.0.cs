@@ -31,6 +31,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class AddressPrefixSetPropertiesFormat : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -72,6 +74,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class AdvertisedPublicPrefixProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -118,6 +122,8 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.BicepList<Azure.Provisioning.Network.ApplicationGatewayBackendSettings> BackendSettingsCollection { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Network.ApplicationGatewayCustomError> CustomErrorConfigurations { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.ApplicationGatewaySslPolicyName> DefaultPredefinedSslPolicy { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.ApplicationGatewayDeploymentTier> DeploymentTier { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> EnableConfidentialCompute { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> EnableFips { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> EnableHttp2 { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Network.ApplicationGatewayEntraJwtValidationConfig> EntraJwtValidationConfigs { get { throw null; } set { } }
@@ -164,6 +170,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ApplicationGatewayAdvancedRoutingCondition : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -294,6 +302,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ApplicationGatewayBackendAddress : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -346,8 +356,11 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> HostName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsL4ClientIPPreservationEnabled { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> IsValidateCertChainAndExpiryEnabled { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> IsValidateSniEnabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> PickHostNameFromBackendAddress { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> PickServerNameIndicationFromBackendAddress { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> Port { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ProbeId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.ApplicationGatewayProtocol> Protocol { get { throw null; } set { } }
@@ -407,6 +420,13 @@ namespace Azure.Provisioning.Network
         HttpStatus502 = 7,
         HttpStatus503 = 8,
         HttpStatus504 = 9,
+    }
+    public enum ApplicationGatewayDeploymentTier
+    {
+        Standard = 0,
+        NetworkIsolated = 1,
+        Accelerated = 2,
+        Elastic = 3,
     }
     public partial class ApplicationGatewayEntraJwtValidationConfig : Azure.Provisioning.Network.NetworkSubResource
     {
@@ -647,6 +667,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ApplicationGatewayPrivateLinkConfiguration : Azure.Provisioning.Network.NetworkSubResource
@@ -685,10 +707,12 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.BicepValue<string> Path { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> PickHostNameFromBackendHttpSettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> PickHostNameFromBackendSettings { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> PickServerNameIndicationFromBackendSettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> Port { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.ApplicationGatewayProtocol> Protocol { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceType> ResourceType { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ServerNameIndication { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> TimeoutInSeconds { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> UnhealthyThreshold { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
@@ -1068,6 +1092,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum ApplicationGatewayWafRuleActionType
@@ -1202,6 +1228,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class AuthenticationPolicyPropertiesFormat : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1261,6 +1289,7 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.Network.AzureFirewallSku Sku { get { throw null; } set { } }
         public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> TcpIdleTimeoutInMinutes { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.AzureFirewallThreatIntelMode> ThreatIntelMode { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> VirtualHubId { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<string> Zones { get { throw null; } set { } }
@@ -1273,6 +1302,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class AzureFirewallApplicationRule : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1460,6 +1491,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class BackendAddressPool : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1559,6 +1592,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum BackendAddressSyncMode
@@ -1583,6 +1618,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class BastionHost : Azure.Provisioning.Primitives.ProvisionableResource
@@ -1620,6 +1657,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class BastionHostIPConfiguration : Azure.Provisioning.Network.NetworkSubResource
@@ -1676,6 +1715,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class BgpSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1745,6 +1786,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum CommissionedState
@@ -1799,6 +1842,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum ConnectionAnalyzerDiagnosticOperation
@@ -1908,6 +1953,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ConnectionMonitorDestination : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2073,6 +2120,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ConnectionPolicyProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2117,6 +2166,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ConnectivityConfigurationPropertiesConnectivityCapabilities : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2240,6 +2291,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum CustomIPPrefixType
@@ -2281,6 +2334,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum DdosCustomPolicyProtocol
@@ -2367,6 +2422,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class DdosSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2452,6 +2509,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum DeleteExistingPeering
@@ -2531,6 +2590,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class DscpQosDefinition : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2639,6 +2700,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRouteCircuitAuthorization : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2661,6 +2724,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRouteCircuitConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2686,6 +2751,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRouteCircuitPeering : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2726,6 +2793,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum ExpressRouteCircuitPeeringAdvertisedPublicPrefixState
@@ -2819,6 +2888,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRouteCrossConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2848,6 +2919,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRouteCrossConnectionPeering : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2881,6 +2954,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRouteDiagnosticsSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2912,6 +2987,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum ExpressRouteGatewayAdminState
@@ -2949,6 +3026,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRouteLagAuthorization : Azure.Provisioning.Primitives.ProvisionableResource
@@ -2966,6 +3045,8 @@ namespace Azure.Provisioning.Network
         public static partial class ResourceVersions
         {
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRouteLagAuthorizationPropertiesFormat : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3085,6 +3166,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum ExpressRouteLinkAdminState
@@ -3180,6 +3263,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRoutePortAuthorization : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3202,6 +3287,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum ExpressRoutePortAuthorizationUseStatus
@@ -3239,6 +3326,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ExpressRoutePortsLocationBandwidths : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3274,6 +3363,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class FirewallPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3352,6 +3443,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class FirewallPolicyCertificateAuthority : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3387,6 +3480,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class FirewallPolicyExplicitProxy : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3513,6 +3608,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class FirewallPolicyKubeSelectorGroupProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3603,6 +3700,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class FirewallPolicyRuleCollectionGroupDraft : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3623,6 +3722,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class FirewallPolicyRuleCollectionInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3679,6 +3780,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class FirstPartyServiceTagPropertiesFormat : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3775,6 +3878,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum FlowLogFormatType
@@ -3889,6 +3994,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class GatewayCustomBgpIPAddressIPConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -3966,7 +4073,9 @@ namespace Azure.Provisioning.Network
     {
         public HubIPAddresses() { }
         public Azure.Provisioning.BicepValue<string> PrivateIPAddress { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> PrivateIPv6Address { get { throw null; } set { } }
         public Azure.Provisioning.Network.HubPublicIPAddresses PublicIPs { get { throw null; } set { } }
+        public Azure.Provisioning.Network.HubPublicIPAddresses PublicIPv6s { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class HubIPConfiguration : Azure.Provisioning.Primitives.ProvisionableResource
@@ -3990,6 +4099,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class HubPublicIPAddresses : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -4030,6 +4141,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum HubRoutingPreference
@@ -4062,6 +4175,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class IdentityIntegrationAuthenticationPolicy : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4082,6 +4197,8 @@ namespace Azure.Provisioning.Network
         {
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum IkeEncryption
@@ -4212,6 +4329,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class InboundSecurityRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -4233,6 +4352,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class InboundSecurityRules : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -4241,6 +4362,7 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.BicepList<string> AppliesOn { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> DestinationPortRange { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<string> DestinationPortRanges { get { throw null; } set { } }
+        public Azure.Provisioning.Network.NetworkVirtualApplianceLoadBalancerConfiguration LoadBalancerConfiguration { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.InboundSecurityRulesProtocol> Protocol { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> SourceAddressPrefix { get { throw null; } set { } }
@@ -4265,7 +4387,11 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        public Azure.Provisioning.Network.InterconnectGroupPropertiesFormat Properties { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.Guid> ResourceGuid { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.InterconnectGroupScope> Scope { get { throw null; } set { } }
+        public Azure.Provisioning.Network.SubgroupProfile SubgroupProfile { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Network.InterconnectGroupSubgroup> Subgroups { get { throw null; } }
         public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Network.InterconnectGroup FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -4276,17 +4402,9 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
-    }
-    public partial class InterconnectGroupPropertiesFormat : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public InterconnectGroupPropertiesFormat() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkProvisioningState> ProvisioningState { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> ResourceGuid { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.InterconnectGroupScope> Scope { get { throw null; } set { } }
-        public Azure.Provisioning.Network.SubgroupProfile SubgroupProfile { get { throw null; } set { } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.Network.InterconnectGroupSubgroup> Subgroups { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
     }
     public enum InterconnectGroupScope
     {
@@ -4297,9 +4415,12 @@ namespace Azure.Provisioning.Network
     {
         internal InterconnectGroupSubgroup() : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> InterconnectBlockId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> InternalSubgroupId { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Network.InterconnectGroup Parent { get { throw null; } set { } }
-        public Azure.Provisioning.Network.SubgroupProperties Properties { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Network.NetworkSubResource> VirtualMachines { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Network.InterconnectGroupSubgroup FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
@@ -4308,6 +4429,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum IPAddressDeleteOption
@@ -4340,6 +4463,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum IpamIPType
@@ -4368,6 +4493,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class IpamPoolPrefixAllocation : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -4412,6 +4539,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum IPsecEncryption
@@ -4587,6 +4716,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class LoadBalancerBackendAddress : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -4753,6 +4884,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class LoadBalancingRuleProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -4812,6 +4945,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum ManagedRuleEnabledState
@@ -4988,6 +5123,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NatGatewaySkuName
@@ -5082,6 +5219,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NetworkGroupMemberType
@@ -5109,6 +5248,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkHttpConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -5150,6 +5291,7 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.BicepValue<string> MacAddress { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkInterfaceMigrationPhase> MigrationPhase { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> NetworkAdapterIndex { get { throw null; } set { } }
         public Azure.Provisioning.Network.NetworkSecurityGroup NetworkSecurityGroup { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkInterfaceNicType> NicType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> Primary { get { throw null; } }
@@ -5241,6 +5383,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NetworkInterfaceAuxiliaryMode
@@ -5368,6 +5512,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkInterfaceIPConfigurationPrivateLinkConnectionProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -5478,6 +5624,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NetworkIPAllocationMethod
@@ -5551,6 +5699,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkManagerConfigurationCommit : Azure.Provisioning.Primitives.ProvisionableResource
@@ -5571,6 +5721,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkManagerConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -5592,6 +5744,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkManagerPropertiesNetworkManagerScopes : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -5624,6 +5778,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkManagerRoutingGroupItem : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -5655,6 +5811,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkManagerRoutingRules : Azure.Provisioning.Primitives.ProvisionableResource
@@ -5680,6 +5838,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkManagerSecurityGroupItem : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -5709,6 +5869,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkManagerSecurityUserRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -5738,6 +5900,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkManagerSecurityUserRules : Azure.Provisioning.Primitives.ProvisionableResource
@@ -5762,6 +5926,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkPrivateEndpointConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -5831,6 +5997,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkPrivateLinkServiceConnection : Azure.Provisioning.Network.NetworkSubResource
@@ -5876,6 +6044,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NetworkProtocol
@@ -6007,16 +6177,20 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkSecurityPerimeter : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public NetworkSecurityPerimeter(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkSecurityPerimeterCreateMode> CreateMode { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.Guid> PerimeterGuid { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkSecurityPerimeterProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> RemotePerimeterId { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
@@ -6029,6 +6203,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkSecurityPerimeterAccessRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -6057,6 +6233,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NetworkSecurityPerimeterAccessRuleDirection
@@ -6086,6 +6264,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NetworkSecurityPerimeterAssociationAccessMode
@@ -6101,6 +6281,11 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } }
         public Azure.Provisioning.BicepValue<System.Guid> PerimeterGuid { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
+    }
+    public enum NetworkSecurityPerimeterCreateMode
+    {
+        Default = 0,
+        GeoLinkedPerimeter = 1,
     }
     public partial class NetworkSecurityPerimeterLink : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -6129,6 +6314,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NetworkSecurityPerimeterLinkProvisioningState
@@ -6168,6 +6355,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NetworkSecurityPerimeterLinkStatus
@@ -6196,6 +6385,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkSecurityPerimeterProfile : Azure.Provisioning.Primitives.ProvisionableResource
@@ -6217,6 +6408,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum NetworkSecurityPerimeterProvisioningState
@@ -6265,6 +6458,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkVerifierWorkspaceProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -6291,6 +6486,7 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.Resources.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Resources.WritableSubResource> InboundSecurityRules { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Resources.WritableSubResource> InternetIngressPublicIPs { get { throw null; } set { } }
+        public Azure.Provisioning.Network.NetworkVirtualApplianceLoadBalancerConfiguration LoadBalancerConfiguration { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.Network.NetworkVirtualApplianceMigrationStatus MigrationStatus { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
@@ -6317,6 +6513,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkVirtualApplianceConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -6341,7 +6539,22 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
+    }
+    public partial class NetworkVirtualApplianceLoadBalancerConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public NetworkVirtualApplianceLoadBalancerConfiguration() { }
+        public Azure.Provisioning.BicepValue<int> IdleTimeoutInMinutes { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkVirtualApplianceLoadDistribution> LoadDistribution { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum NetworkVirtualApplianceLoadDistribution
+    {
+        Default = 0,
+        SourceIP = 1,
+        SourceIPProtocol = 2,
     }
     public partial class NetworkVirtualApplianceMigrationStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -6376,6 +6589,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkVirtualApplianceSkuInstances : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -6472,6 +6687,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class NetworkWatcherHttpHeader : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -6633,6 +6850,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum OutputType
@@ -6710,6 +6929,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class PacketCapture : Azure.Provisioning.Primitives.ProvisionableResource
@@ -6740,6 +6961,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class PacketCaptureFilter : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -6822,6 +7045,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     [System.ObsoleteAttribute("This type is deprecated and it will be removed in a future version. Please use PeerExpressRouteCircuitConnection instead.")]
@@ -6924,6 +7149,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum PreferredRoutingGateway
@@ -7000,6 +7227,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class PrivateEndpoint : Azure.Provisioning.Primitives.ProvisionableResource
@@ -7073,6 +7302,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum PrivateEndpointBillingSku
@@ -7178,6 +7409,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum PrivateLinkServiceAccessMode
@@ -7304,6 +7537,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class PropagatedRouteTable : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -7443,6 +7678,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class PublicIPAddressDnsSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -7565,6 +7802,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class PublicIPPrefixSku : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -7624,6 +7863,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ReachabilityAnalysisIntentProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -7654,6 +7895,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ReachabilityAnalysisRunProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -7727,6 +7970,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class RouteFilterRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -7750,6 +7995,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum RouteFilterRuleType
@@ -7777,6 +8024,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class RouteMapAction : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -7926,6 +8175,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class RouteTable : Azure.Provisioning.Primitives.ProvisionableResource
@@ -8020,6 +8271,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum RouteTableUsageMode
@@ -8075,6 +8328,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class RoutingPolicy : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -8150,6 +8405,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum ScopeConnectionState
@@ -8203,6 +8460,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum SecurityConfigurationRuleAccess
@@ -8246,6 +8505,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum SecurityPartnerProviderConnectionStatus
@@ -8362,6 +8623,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum SecurityRuleAccess
@@ -8489,6 +8752,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ServiceEndpointPolicyDefinition : Azure.Provisioning.Primitives.ProvisionableResource
@@ -8564,6 +8829,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ServiceEndpointProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -8601,6 +8868,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class ServiceGatewaySku : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -8661,6 +8930,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class StaticCidrProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -8700,15 +8971,6 @@ namespace Azure.Provisioning.Network
     {
         None = 0,
         VerticalConnect = 1,
-    }
-    public partial class SubgroupProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public SubgroupProperties() { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> InterconnectBlockId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> InternalSubgroupId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkProvisioningState> ProvisioningState { get { throw null; } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.Network.NetworkSubResource> VirtualMachines { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
     }
     public partial class SubnetResource : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -8818,6 +9080,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     [System.ObsoleteAttribute("This type is deprecated and it will be removed in a future version. Please use NetworkManagerConnection instead.")]
@@ -8955,6 +9219,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualApplianceSkuProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -9007,6 +9273,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualHubRoute : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -9035,6 +9303,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualHubRouteV2 : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -9066,6 +9336,7 @@ namespace Azure.Provisioning.Network
         public Azure.Provisioning.BicepValue<string> MacAddress { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkInterfaceMigrationPhase> MigrationPhase { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> NetworkAdapterIndex { get { throw null; } set { } }
         public Azure.Provisioning.Network.NetworkSecurityGroup NetworkSecurityGroup { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Network.NetworkInterfaceNicType> NicType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> Primary { get { throw null; } }
@@ -9083,7 +9354,13 @@ namespace Azure.Provisioning.Network
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2018_10_01;
+            public static readonly string V2025_05_01;
+            public static readonly string V2025_07_01;
+            public static readonly string V2025_09_01;
+            public static readonly string V2026_01_01;
+            public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualMachineScaleSetNetworkInterfaceIPConfiguration : Azure.Provisioning.Primitives.ProvisionableResource
@@ -9112,7 +9389,13 @@ namespace Azure.Provisioning.Network
         public static Azure.Provisioning.Network.VirtualMachineScaleSetNetworkInterfaceIPConfiguration FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2018_10_01;
+            public static readonly string V2025_05_01;
+            public static readonly string V2025_07_01;
+            public static readonly string V2025_09_01;
+            public static readonly string V2026_01_01;
+            public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddress : Azure.Provisioning.Primitives.ProvisionableResource
@@ -9148,7 +9431,13 @@ namespace Azure.Provisioning.Network
         public static Azure.Provisioning.Network.VirtualMachineScaleSetNetworkInterfaceIPConfigurationPublicIPAddress FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2018_10_01;
+            public static readonly string V2025_05_01;
+            public static readonly string V2025_07_01;
+            public static readonly string V2025_09_01;
+            public static readonly string V2026_01_01;
+            public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualNetwork : Azure.Provisioning.Primitives.ProvisionableResource
@@ -9256,6 +9545,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualNetworkAddressSpace : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -9292,6 +9583,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualNetworkApplianceCapability : Azure.Provisioning.Primitives.ProvisionableResource
@@ -9308,6 +9601,8 @@ namespace Azure.Provisioning.Network
         public static partial class ResourceVersions
         {
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum VirtualNetworkApplianceCapabilityIPVersion
@@ -9409,6 +9704,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualNetworkGatewayAutoScaleBounds : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -9466,6 +9763,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum VirtualNetworkGatewayConnectionMode
@@ -9565,6 +9864,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualNetworkGatewayPolicyGroup : Azure.Provisioning.Network.NetworkSubResource
@@ -9749,6 +10050,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum VirtualNetworkPeeringLevel
@@ -9845,6 +10148,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualRouter : Azure.Provisioning.Primitives.ProvisionableResource
@@ -9870,6 +10175,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualRouterPeering : Azure.Provisioning.Primitives.ProvisionableResource
@@ -9891,6 +10198,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VirtualWan : Azure.Provisioning.Primitives.ProvisionableResource
@@ -9918,6 +10227,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum VnetLocalRouteOverrideCriterion
@@ -10044,6 +10355,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum VpnConnectionStatus
@@ -10079,6 +10392,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum VpnGatewayGeneration
@@ -10119,6 +10434,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum VpnGatewayTunnelingProtocol
@@ -10156,6 +10473,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VpnLinkConnectionSharedKeyProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -10242,6 +10561,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VpnServerConfigurationPolicyGroup : Azure.Provisioning.Primitives.ProvisionableResource
@@ -10265,6 +10586,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VpnServerConfigurationPolicyGroupMember : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -10318,6 +10641,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VpnSiteLink : Azure.Provisioning.Primitives.ProvisionableResource
@@ -10341,6 +10666,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public partial class VpnSiteLinkConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -10378,6 +10705,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     [System.ObsoleteAttribute("This type is deprecated and it will be removed in a future version. Please use VpnSiteLinkConnection instead.")]
@@ -10517,6 +10846,8 @@ namespace Azure.Provisioning.Network
             public static readonly string V2025_09_01;
             public static readonly string V2026_01_01;
             public static readonly string V2026_03_01;
+            public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
         }
     }
     public enum WebApplicationFirewallPolicyResourceState

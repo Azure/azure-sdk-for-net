@@ -27,7 +27,7 @@ namespace Azure.Provisioning.Network
         /// <summary> Creates a new NetworkSecurityPerimeter. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public NetworkSecurityPerimeter(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/networkSecurityPerimeters", resourceVersion ?? "2026-03-01")
+        public NetworkSecurityPerimeter(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/networkSecurityPerimeters", resourceVersion ?? "2026-07-01")
         {
         }
 
@@ -137,6 +137,40 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the CreateMode. </summary>
+        public BicepValue<NetworkSecurityPerimeterCreateMode> CreateMode
+        {
+            get
+            {
+                return Properties is null ? default : Properties.CreateMode;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new NetworkSecurityPerimeterProperties();
+                }
+                Properties.CreateMode = value;
+            }
+        }
+
+        /// <summary> Gets or sets the RemotePerimeterId. </summary>
+        public BicepValue<string> RemotePerimeterId
+        {
+            get
+            {
+                return Properties is null ? default : Properties.RemotePerimeterId;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new NetworkSecurityPerimeterProperties();
+                }
+                Properties.RemotePerimeterId = value;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for NetworkSecurityPerimeter. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -171,6 +205,10 @@ namespace Azure.Provisioning.Network
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
+            /// <summary> API version "2026-05-01". </summary>
+            public static readonly string V2026_05_01 = "2026-05-01";
             /// <summary> API version "2026-03-01". </summary>
             public static readonly string V2026_03_01 = "2026-03-01";
             /// <summary> API version "2026-01-01". </summary>

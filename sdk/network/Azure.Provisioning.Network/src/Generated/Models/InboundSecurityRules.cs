@@ -19,6 +19,7 @@ namespace Azure.Provisioning.Network
         private BicepValue<int> _destinationPortRange;
         private BicepList<string> _destinationPortRanges;
         private BicepList<string> _appliesOn;
+        private NetworkVirtualApplianceLoadBalancerConfiguration _loadBalancerConfiguration;
 
         /// <summary> Creates a new InboundSecurityRules. </summary>
         public InboundSecurityRules()
@@ -115,6 +116,21 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the LoadBalancerConfiguration. </summary>
+        public NetworkVirtualApplianceLoadBalancerConfiguration LoadBalancerConfiguration
+        {
+            get
+            {
+                Initialize();
+                return _loadBalancerConfiguration;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _loadBalancerConfiguration, value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for InboundSecurityRules. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -125,6 +141,7 @@ namespace Azure.Provisioning.Network
             _destinationPortRange = DefineProperty<int>(nameof(DestinationPortRange), new string[] { "destinationPortRange" });
             _destinationPortRanges = DefineListProperty<string>(nameof(DestinationPortRanges), new string[] { "destinationPortRanges" });
             _appliesOn = DefineListProperty<string>(nameof(AppliesOn), new string[] { "appliesOn" });
+            _loadBalancerConfiguration = DefineModelProperty<NetworkVirtualApplianceLoadBalancerConfiguration>(nameof(LoadBalancerConfiguration), new string[] { "loadBalancerConfiguration" });
             DefineAdditionalProperties();
         }
 

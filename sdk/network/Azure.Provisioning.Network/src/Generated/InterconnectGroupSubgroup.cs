@@ -22,7 +22,7 @@ namespace Azure.Provisioning.Network
         /// <summary> Creates a new InterconnectGroupSubgroup. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal InterconnectGroupSubgroup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/interconnectGroups/subgroups", resourceVersion ?? "2026-03-01")
+        internal InterconnectGroupSubgroup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/interconnectGroups/subgroups", resourceVersion ?? "2026-07-01")
         {
         }
 
@@ -52,7 +52,7 @@ namespace Azure.Provisioning.Network
         }
 
         /// <summary> Gets the Properties. </summary>
-        public SubgroupProperties Properties
+        internal SubgroupProperties Properties
         {
             get
             {
@@ -73,6 +73,42 @@ namespace Azure.Provisioning.Network
             {
                 Initialize();
                 _parent.Value = value;
+            }
+        }
+
+        /// <summary> Gets the InternalSubgroupId. </summary>
+        public BicepValue<string> InternalSubgroupId
+        {
+            get
+            {
+                return Properties is null ? default : Properties.InternalSubgroupId;
+            }
+        }
+
+        /// <summary> Gets the VirtualMachines. </summary>
+        public BicepList<NetworkSubResource> VirtualMachines
+        {
+            get
+            {
+                return Properties is null ? default : Properties.VirtualMachines;
+            }
+        }
+
+        /// <summary> Gets the ProvisioningState. </summary>
+        public BicepValue<NetworkProvisioningState> ProvisioningState
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ProvisioningState;
+            }
+        }
+
+        /// <summary> Gets or sets the Id. </summary>
+        public BicepValue<ResourceIdentifier> InterconnectBlockId
+        {
+            get
+            {
+                return Properties is null ? default : Properties.InterconnectBlockId;
             }
         }
 
@@ -103,6 +139,10 @@ namespace Azure.Provisioning.Network
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
+            /// <summary> API version "2026-05-01". </summary>
+            public static readonly string V2026_05_01 = "2026-05-01";
             /// <summary> API version "2026-03-01". </summary>
             public static readonly string V2026_03_01 = "2026-03-01";
             /// <summary> API version "2026-01-01". </summary>

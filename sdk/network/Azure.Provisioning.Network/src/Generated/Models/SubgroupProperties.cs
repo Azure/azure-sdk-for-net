@@ -12,7 +12,7 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.Network
 {
     /// <summary> Properties of subgroup. </summary>
-    public partial class SubgroupProperties : ProvisionableConstruct
+    internal partial class SubgroupProperties : ProvisionableConstruct
     {
         private BicepValue<string> _internalSubgroupId;
         private NetworkSubResource _interconnectBlock;

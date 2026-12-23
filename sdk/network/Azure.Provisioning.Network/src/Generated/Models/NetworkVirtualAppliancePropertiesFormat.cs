@@ -16,6 +16,7 @@ namespace Azure.Provisioning.Network
     internal partial class NetworkVirtualAppliancePropertiesFormat : ProvisionableConstruct
     {
         private VirtualApplianceSkuProperties _nvaSku;
+        private NetworkVirtualApplianceLoadBalancerConfiguration _loadBalancerConfiguration;
         private BicepValue<string> _addressPrefix;
         private BicepValue<string> _addressPrefixV6;
         private BicepList<string> _bootStrapConfigurationBlobs;
@@ -57,6 +58,21 @@ namespace Azure.Provisioning.Network
             {
                 Initialize();
                 AssignOrReplace(ref _nvaSku, value);
+            }
+        }
+
+        /// <summary> Gets or sets the LoadBalancerConfiguration. </summary>
+        public NetworkVirtualApplianceLoadBalancerConfiguration LoadBalancerConfiguration
+        {
+            get
+            {
+                Initialize();
+                return _loadBalancerConfiguration;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _loadBalancerConfiguration, value);
             }
         }
 
@@ -389,6 +405,7 @@ namespace Azure.Provisioning.Network
         {
             base.DefineProvisionableProperties();
             _nvaSku = DefineModelProperty<VirtualApplianceSkuProperties>(nameof(NvaSku), new string[] { "nvaSku" });
+            _loadBalancerConfiguration = DefineModelProperty<NetworkVirtualApplianceLoadBalancerConfiguration>(nameof(LoadBalancerConfiguration), new string[] { "loadBalancerConfiguration" });
             _addressPrefix = DefineProperty<string>(nameof(AddressPrefix), new string[] { "addressPrefix" }, isOutput: true);
             _addressPrefixV6 = DefineProperty<string>(nameof(AddressPrefixV6), new string[] { "addressPrefixV6" }, isOutput: true);
             _bootStrapConfigurationBlobs = DefineListProperty<string>(nameof(BootStrapConfigurationBlobs), new string[] { "bootStrapConfigurationBlobs" });

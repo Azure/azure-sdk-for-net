@@ -15,6 +15,8 @@ namespace Azure.Provisioning.Network
     {
         private HubPublicIPAddresses _publicIPs;
         private BicepValue<string> _privateIPAddress;
+        private HubPublicIPAddresses _publicIPv6s;
+        private BicepValue<string> _privateIPv6Address;
 
         /// <summary> Creates a new HubIPAddresses. </summary>
         public HubIPAddresses()
@@ -51,12 +53,44 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the PublicIPv6s. </summary>
+        public HubPublicIPAddresses PublicIPv6s
+        {
+            get
+            {
+                Initialize();
+                return _publicIPv6s;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _publicIPv6s, value);
+            }
+        }
+
+        /// <summary> Gets or sets the PrivateIPv6Address. </summary>
+        public BicepValue<string> PrivateIPv6Address
+        {
+            get
+            {
+                Initialize();
+                return _privateIPv6Address;
+            }
+            set
+            {
+                Initialize();
+                _privateIPv6Address.Assign(value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for HubIPAddresses. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _publicIPs = DefineModelProperty<HubPublicIPAddresses>(nameof(PublicIPs), new string[] { "publicIPs" });
             _privateIPAddress = DefineProperty<string>(nameof(PrivateIPAddress), new string[] { "privateIPAddress" });
+            _publicIPv6s = DefineModelProperty<HubPublicIPAddresses>(nameof(PublicIPv6s), new string[] { "publicIPv6s" });
+            _privateIPv6Address = DefineProperty<string>(nameof(PrivateIPv6Address), new string[] { "privateIPv6Address" });
             DefineAdditionalProperties();
         }
 

@@ -1,4 +1,6 @@
 directory: specification/network/resource-manager/Microsoft.Network/Network
-commit: 6e7bc5e131eede910d9eab0c2e260dbba89f8c01
+commit: e4aab311ed3999744c90582b9f6763ec2e656f00
 repo: Azure/azure-rest-api-specs
-emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json
