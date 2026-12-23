@@ -639,6 +639,65 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             }
         }
 
+        [TestCase(false, false)]
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        public void MissingTemplateProtectionIdsRoundTripThroughPersistence(bool hasTemplateId, bool hasDeploymentScope)
+        {
+            var templateId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test/providers/Microsoft.Resources/templateSpecs/template/versions/1");
+            var deploymentScope = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test");
+            var setting = !hasTemplateId && !hasDeploymentScope
+                ? ArmResilienceManagementModelFactory.ResourceAzureTemplateProtectionSetting()
+                : ArmResilienceManagementModelFactory.ResourceAzureTemplateProtectionSetting(
+                    templateSpecVersionId: hasTemplateId ? templateId : null,
+                    deploymentScope: hasDeploymentScope ? deploymentScope : null);
+            var options = new ModelReaderWriterOptions("J");
+            BinaryData serialized = ModelReaderWriter.Write(setting, options, AzureResourceManagerResilienceManagementContext.Default);
+            var roundTrip = ModelReaderWriter.Read<ResourceAzureTemplateProtectionSetting>(
+                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
+            var baseRoundTrip = ModelReaderWriter.Read<ResourceBaseProtectionSolutionSetting>(
+                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(baseRoundTrip, Is.TypeOf<ResourceAzureTemplateProtectionSetting>());
+
+            foreach (var model in new[] { setting, roundTrip, (ResourceAzureTemplateProtectionSetting)baseRoundTrip })
+            {
+                Assert.That(model.TemplateSpecVersionId, Is.EqualTo(hasTemplateId ? templateId : null));
+                Assert.That(model.DeploymentScope, Is.EqualTo(hasDeploymentScope ? deploymentScope : null));
+                Assert.That(ModelReaderWriter.Write(model, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
+                    Is.EqualTo(serialized.ToString()));
+                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
+                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+                Assert.That(error.Message, Does.Contain(hasTemplateId
+                    ? nameof(ResourceAzureTemplateProtectionSetting.DeploymentScope)
+                    : nameof(ResourceAzureTemplateProtectionSetting.TemplateSpecVersionId)));
+            }
+        }
+
+        [TestCase("J")]
+        [TestCase("W")]
+        public void TemplateProtectionPreservesSpecifiedIds(string format)
+        {
+            var templateId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test/providers/Microsoft.Resources/templateSpecs/template/versions/1");
+            var deploymentScope = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000");
+            var options = new ModelReaderWriterOptions(format);
+            foreach (var setting in new[] {
+                ArmResilienceManagementModelFactory.ResourceAzureTemplateProtectionSetting(templateId, deploymentScope, AzureLocation.WestUS),
+                new ResourceAzureTemplateProtectionSetting(templateId, deploymentScope) { DeploymentLocation = AzureLocation.WestUS } })
+            {
+                BinaryData serialized = ModelReaderWriter.Write(setting, options, AzureResourceManagerResilienceManagementContext.Default);
+                using JsonDocument json = JsonDocument.Parse(serialized);
+                Assert.That(json.RootElement.GetProperty("protectionSolutionType").GetString(), Is.EqualTo("AzureTemplate"));
+                Assert.That(json.RootElement.GetProperty("templateSpecVersionId").GetString(), Is.EqualTo(templateId.ToString()));
+                Assert.That(json.RootElement.GetProperty("deploymentScope").GetString(), Is.EqualTo(deploymentScope.ToString()));
+                Assert.That(json.RootElement.GetProperty("deploymentLocation").GetString(), Is.EqualTo("westus"));
+                var roundTrip = ModelReaderWriter.Read<ResourceAzureTemplateProtectionSetting>(
+                    serialized, options, AzureResourceManagerResilienceManagementContext.Default);
+                Assert.That(roundTrip.TemplateSpecVersionId, Is.EqualTo(templateId));
+                Assert.That(roundTrip.DeploymentScope, Is.EqualTo(deploymentScope));
+                Assert.That(roundTrip.DeploymentLocation, Is.EqualTo(AzureLocation.WestUS));
+            }
+        }
+
         [TestCase("J", "Latest", "AzureVm")]
         [TestCase("W", "Latest", "AzureVm")]
         [TestCase("J", "FuturePolicy", "FutureWorkload")]
