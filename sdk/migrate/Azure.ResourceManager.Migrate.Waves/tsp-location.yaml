@@ -1,0 +1,6 @@
+directory: specification/migrate/resource-manager/Microsoft.Migrate/Waves
+commit: 8d2dbe80d202778476c245f6274618ae10a10bd4
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
