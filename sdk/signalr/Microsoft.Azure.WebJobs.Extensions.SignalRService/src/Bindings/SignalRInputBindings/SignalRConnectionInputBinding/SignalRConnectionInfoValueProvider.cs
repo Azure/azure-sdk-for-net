@@ -10,25 +10,17 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
 {
     internal class SignalRConnectionInfoValueProvider : IValueProvider
     {
-        private readonly SignalRConnectionInfo _info;
-        private readonly SignalRRefreshResult _refreshResult;
+        private readonly object _value;
         private readonly string _invokeString;
 
         public Type Type { get; }
 
         // todo: fix invoke string in another PR
-        public SignalRConnectionInfoValueProvider(SignalRConnectionInfo info, Type type, string invokeString)
+        public SignalRConnectionInfoValueProvider(object value, Type type, string invokeString)
         {
-            _info = info;
+            _value = value;
             _invokeString = invokeString;
             Type = type;
-        }
-
-        internal SignalRConnectionInfoValueProvider(SignalRRefreshResult result, string invokeString)
-        {
-            _refreshResult = result;
-            _invokeString = invokeString;
-            Type = typeof(SignalRRefreshResult);
         }
 
         public Task<object> GetValueAsync()
@@ -43,26 +35,21 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
 
         private object GetUserTypeInfo()
         {
-            if (_refreshResult != null)
-            {
-                return _refreshResult;
-            }
-
-            if (_info == null)
+            if (_value == null)
             {
                 return null;
             }
 
             if (Type == typeof(JObject))
             {
-                return JObject.FromObject(_info);
+                return JObject.FromObject(_value);
             }
             if (Type == typeof(string))
             {
-                return JObject.FromObject(_info).ToString();
+                return JObject.FromObject(_value).ToString();
             }
 
-            return _info;
+            return _value;
         }
     }
 }

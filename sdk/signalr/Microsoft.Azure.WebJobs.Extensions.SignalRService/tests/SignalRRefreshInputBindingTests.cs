@@ -101,6 +101,20 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Fact]
+        public async Task BindAsync_JsonParameter_SerializesMissingConnectionTokenResult()
+        {
+            var (binding, service) = CreateBinding(useJsonParameter: true);
+            var request = CreateRequest();
+            request.Headers.Remove(HeaderName);
+
+            var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute { HubName = HubName }, request);
+
+            var json = Newtonsoft.Json.Linq.JObject.Parse(Assert.IsType<string>(await provider.GetValueAsync()));
+            Assert.Equal((int)SignalRRefreshStatus.MissingConnectionToken, (int)json["Status"]);
+            service.VerifyNoOtherCalls();
+        }
+
+        [Fact]
         public async Task BindAsync_ResultParameter_ReturnsSucceeded()
         {
             var (binding, service) = CreateBinding(useResultParameter: true);
@@ -303,7 +317,7 @@ namespace SignalRServiceExtension.Tests
                 typeof(RefreshConnectionAuthenticationResult), BindingFlags.Instance | BindingFlags.NonPublic,
                 binder: null, args: new object[] { "refreshed-token", 111 }, culture: null);
 
-        private static (TestableRefreshBinding Binding, Mock<ServiceHubContext> Service) CreateBinding(bool useResultParameter = false)
+        private static (TestableRefreshBinding Binding, Mock<ServiceHubContext> Service) CreateBinding(bool useResultParameter = false, bool useJsonParameter = false)
         {
             var service = new Mock<ServiceHubContext>(MockBehavior.Strict);
             StaticServiceHubContextStore.ServiceManagerStore = Mock.Of<IServiceManagerStore>(s =>
@@ -313,7 +327,8 @@ namespace SignalRServiceExtension.Tests
             {
                 [ConnectionSetting] = "Endpoint=http://localhost;AccessKey=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789;Version=1.0;",
             }).Build();
-            var method = useResultParameter ? nameof(ParameterHolder.RefreshResult) : nameof(ParameterHolder.Refresh);
+            var method = useJsonParameter ? nameof(ParameterHolder.RefreshJson) :
+                useResultParameter ? nameof(ParameterHolder.RefreshResult) : nameof(ParameterHolder.Refresh);
             var parameter = typeof(ParameterHolder).GetMethod(method).GetParameters()[0];
             var context = new BindingProviderContext(parameter,
                 new Dictionary<string, Type>(StringComparer.OrdinalIgnoreCase) { ["Headers"] = typeof(IDictionary<string, string>) }, CancellationToken.None);
@@ -324,6 +339,7 @@ namespace SignalRServiceExtension.Tests
         {
             public static void Refresh([SignalRRefresh(HubName = HubName)] SignalRConnectionInfo info) { }
             public static void RefreshResult([SignalRRefresh(HubName = HubName)] SignalRRefreshResult result) { }
+            public static void RefreshJson([SignalRRefresh(HubName = HubName)] string result) { }
         }
 
         private sealed class TestableRefreshBinding : SignalRRefreshInputBinding

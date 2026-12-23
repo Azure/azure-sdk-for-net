@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.SignalR.Management;
 using Microsoft.Azure.WebJobs.Host.Bindings;
 using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json.Linq;
 
 namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
 {
@@ -17,6 +18,8 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         private const string ConnectionTokenHeaderName = "X-SignalR-Connection-Token";
         private readonly IServiceManagerStore _managerStore;
         private readonly Type _userType;
+        private bool ReturnsRefreshResult => _userType == typeof(SignalRRefreshResult) ||
+            _userType == typeof(JObject) || _userType == typeof(string) || _userType == typeof(object);
 
         public SignalRRefreshInputBinding(
             BindingProviderContext context,
@@ -51,7 +54,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             {
                 authenticationExpiresOn = attrResolved.ResolveAuthenticationExpiresOn();
             }
-            catch (Exception ex) when (_userType == typeof(SignalRRefreshResult) &&
+            catch (Exception ex) when (ReturnsRefreshResult &&
                 (ex is ArgumentException || ex is FormatException || ex is InvalidOperationException))
             {
                 return CreateValueProvider(SignalRRefreshStatus.Unauthorized);
@@ -65,19 +68,19 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                     connectionToken, attrResolved.UserId, authenticationExpiresOn, claims, attrResolved.TokenLifetimeSeconds).ConfigureAwait(false);
                 return CreateValueProvider(SignalRRefreshStatus.Succeeded, info);
             }
-            catch (AzureSignalRConnectionUserMismatchException) when (_userType == typeof(SignalRRefreshResult))
+            catch (AzureSignalRConnectionUserMismatchException) when (ReturnsRefreshResult)
             {
                 return CreateValueProvider(SignalRRefreshStatus.Forbidden);
             }
-            catch (AzureSignalRConnectionNotFoundException) when (_userType == typeof(SignalRRefreshResult))
+            catch (AzureSignalRConnectionNotFoundException) when (ReturnsRefreshResult)
             {
                 return CreateValueProvider(SignalRRefreshStatus.ConnectionNotFound);
             }
         }
 
         private IValueProvider CreateValueProvider(SignalRRefreshStatus status, SignalRConnectionInfo info = null) =>
-            _userType == typeof(SignalRRefreshResult)
-                ? new SignalRConnectionInfoValueProvider(new SignalRRefreshResult(status, info), "")
+            ReturnsRefreshResult
+                ? new SignalRConnectionInfoValueProvider(new SignalRRefreshResult(status, info), _userType, "")
                 : new SignalRConnectionInfoValueProvider(info, _userType, "");
     }
 }
