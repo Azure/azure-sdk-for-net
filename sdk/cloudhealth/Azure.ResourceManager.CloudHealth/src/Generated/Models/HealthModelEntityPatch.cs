@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.CloudHealth.Models
 {
-    /// <summary> Updates an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted or null properties preserve their stored values. Canvas position and icon properties merge recursively. A supplied tags dictionary replaces the stored dictionary; an empty dictionary clears it. Signal groups, signal aggregation groups, and alerts can only be changed through PUT. Use PUT for removals that cannot be represented by this update. </summary>
+    /// <summary> Updates an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted properties preserve their stored values. Explicit null values are not accepted. Canvas position and icon properties merge recursively. A supplied tags dictionary replaces the stored dictionary; an empty dictionary clears it. Signal groups, signal aggregation groups, and alerts can only be changed through PUT. Use PUT for removals that cannot be represented by this update. </summary>
     public partial class HealthModelEntityPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

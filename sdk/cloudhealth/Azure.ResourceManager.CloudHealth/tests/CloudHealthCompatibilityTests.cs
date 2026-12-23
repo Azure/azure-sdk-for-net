@@ -277,8 +277,10 @@ namespace Azure.ResourceManager.CloudHealth.Tests
         {
             RequestMethod method = default;
             string content = string.Empty;
+            int requestCount = 0;
             HealthModelEntityResource resource = CreateEntityResource(request =>
             {
+                requestCount++;
                 method = request.Method;
                 content = ReadContent(request);
             });
@@ -295,17 +297,21 @@ namespace Azure.ResourceManager.CloudHealth.Tests
                 patch.Properties.Tags.Clear();
             }
 
+            Response<HealthModelEntityResource> response;
             if (isAsync)
             {
-                await resource.UpdatePropertiesAsync(WaitUntil.Started, patch);
+                response = await resource.UpdatePropertiesAsync(patch);
             }
             else
             {
-                resource.UpdateProperties(WaitUntil.Started, patch);
+                response = resource.UpdateProperties(patch);
             }
 
             using JsonDocument document = JsonDocument.Parse(content);
             JsonElement properties = document.RootElement.GetProperty("properties");
+            Assert.That(requestCount, Is.EqualTo(1));
+            Assert.That(response.GetRawResponse().Status, Is.EqualTo(200));
+            Assert.That(response.Value.Id, Is.EqualTo(EntityId));
             Assert.That(method, Is.EqualTo(RequestMethod.Patch));
             Assert.That(properties.GetProperty("canvasPosition").GetProperty("x").GetSingle(), Is.EqualTo(3));
             Assert.That(properties.GetProperty("canvasPosition").TryGetProperty("y", out _), Is.False);

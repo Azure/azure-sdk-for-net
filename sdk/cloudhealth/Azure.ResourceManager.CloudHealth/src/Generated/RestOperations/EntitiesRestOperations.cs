@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.CloudHealth
             return message;
         }
 
-        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string healthModelName, string entityName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUpdatePropertiesRequest(Guid subscriptionId, string resourceGroupName, string healthModelName, string entityName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
