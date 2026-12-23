@@ -5731,7 +5731,7 @@ namespace Azure.ResourceManager.AppService.Models
                 image is null && targetPort is null && isMain is null && startUpCommand is null && authType is null && userName is null && passwordSecret is null && userManagedIdentityClientId is null && createdOn is null && lastModifiedOn is null && volumeMounts is null && environmentVariables is null ? default : new SiteContainerProperties(
                     image,
                     targetPort,
-                    isMain.GetValueOrDefault(),
+                    isMain,
                     startUpCommand,
                     authType,
                     userName,

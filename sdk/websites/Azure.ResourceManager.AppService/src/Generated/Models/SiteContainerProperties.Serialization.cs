@@ -13,7 +13,6 @@ using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
 {
-    /// <summary> SiteContainer resource specific properties. </summary>
     internal partial class SiteContainerProperties : IJsonModel<SiteContainerProperties>
     {
         /// <summary> Initializes a new instance of <see cref="SiteContainerProperties"/> for deserialization. </summary>
@@ -70,101 +69,6 @@ namespace Azure.ResourceManager.AppService.Models
             writer.WriteEndObject();
         }
 
-        /// <param name="writer"> The JSON writer. </param>
-        /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-        {
-            string format = options.Format == "W" ? ((IPersistableModel<SiteContainerProperties>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
-            {
-                throw new FormatException($"The model {nameof(SiteContainerProperties)} does not support writing '{format}' format.");
-            }
-            writer.WritePropertyName("image"u8);
-            writer.WriteStringValue(Image);
-            if (Optional.IsDefined(TargetPort))
-            {
-                writer.WritePropertyName("targetPort"u8);
-                writer.WriteStringValue(TargetPort);
-            }
-            writer.WritePropertyName("isMain"u8);
-            writer.WriteBooleanValue(IsMain);
-            if (Optional.IsDefined(StartUpCommand))
-            {
-                writer.WritePropertyName("startUpCommand"u8);
-                writer.WriteStringValue(StartUpCommand);
-            }
-            if (Optional.IsDefined(AuthType))
-            {
-                writer.WritePropertyName("authType"u8);
-                writer.WriteStringValue(AuthType.Value.ToSerialString());
-            }
-            if (Optional.IsDefined(UserName))
-            {
-                writer.WritePropertyName("userName"u8);
-                writer.WriteStringValue(UserName);
-            }
-            if (Optional.IsDefined(PasswordSecret))
-            {
-                writer.WritePropertyName("passwordSecret"u8);
-                writer.WriteStringValue(PasswordSecret);
-            }
-            if (Optional.IsDefined(UserManagedIdentityClientId))
-            {
-                writer.WritePropertyName("userManagedIdentityClientId"u8);
-                writer.WriteStringValue(UserManagedIdentityClientId);
-            }
-            if (options.Format != "W" && Optional.IsDefined(CreatedOn))
-            {
-                writer.WritePropertyName("createdTime"u8);
-                writer.WriteStringValue(CreatedOn.Value, "O");
-            }
-            if (options.Format != "W" && Optional.IsDefined(LastModifiedOn))
-            {
-                writer.WritePropertyName("lastModifiedTime"u8);
-                writer.WriteStringValue(LastModifiedOn.Value, "O");
-            }
-            if (Optional.IsCollectionDefined(VolumeMounts))
-            {
-                writer.WritePropertyName("volumeMounts"u8);
-                writer.WriteStartArray();
-                foreach (SiteContainerVolumeMount item in VolumeMounts)
-                {
-                    writer.WriteObjectValue(item, options);
-                }
-                writer.WriteEndArray();
-            }
-            if (Optional.IsDefined(InheritAppSettingsAndConnectionStrings))
-            {
-                writer.WritePropertyName("inheritAppSettingsAndConnectionStrings"u8);
-                writer.WriteBooleanValue(InheritAppSettingsAndConnectionStrings.Value);
-            }
-            if (Optional.IsCollectionDefined(EnvironmentVariables))
-            {
-                writer.WritePropertyName("environmentVariables"u8);
-                writer.WriteStartArray();
-                foreach (WebAppEnvironmentVariable item in EnvironmentVariables)
-                {
-                    writer.WriteObjectValue(item, options);
-                }
-                writer.WriteEndArray();
-            }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
-            {
-                foreach (var item in _additionalBinaryDataProperties)
-                {
-                    writer.WritePropertyName(item.Key);
-#if NET6_0_OR_GREATER
-                    writer.WriteRawValue(item.Value);
-#else
-                    using (JsonDocument document = JsonDocument.Parse(item.Value))
-                    {
-                        JsonSerializer.Serialize(writer, document.RootElement);
-                    }
-#endif
-                }
-            }
-        }
-
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         SiteContainerProperties IJsonModel<SiteContainerProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
@@ -192,7 +96,7 @@ namespace Azure.ResourceManager.AppService.Models
             }
             string image = default;
             string targetPort = default;
-            bool isMain = default;
+            bool? isMain = default;
             string startUpCommand = default;
             SiteContainerAuthType? authType = default;
             string userName = default;

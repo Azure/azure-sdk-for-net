@@ -11,7 +11,6 @@ using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
 {
-    /// <summary> SiteContainer resource specific properties. </summary>
     internal partial class SiteContainerProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -20,11 +19,8 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Initializes a new instance of <see cref="SiteContainerProperties"/>. </summary>
         /// <param name="image"> Image Name. </param>
         /// <param name="isMain"> &lt;code&gt;true&lt;/code&gt; if the container is the main site container; &lt;code&gt;false&lt;/code&gt; otherwise. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="image"/> is null. </exception>
-        public SiteContainerProperties(string image, bool isMain)
+        public SiteContainerProperties(string image, bool? isMain)
         {
-            Argument.AssertNotNull(image, nameof(image));
-
             Image = image;
             IsMain = isMain;
             VolumeMounts = new ChangeTrackingList<SiteContainerVolumeMount>();
@@ -46,7 +42,7 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="inheritAppSettingsAndConnectionStrings"> &lt;code&gt;true&lt;/code&gt; if all AppSettings and ConnectionStrings have to be passed to the container as environment variables; &lt;code&gt;false&lt;/code&gt; otherwise. </param>
         /// <param name="environmentVariables"> List of environment variables. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SiteContainerProperties(string image, string targetPort, bool isMain, string startUpCommand, SiteContainerAuthType? authType, string userName, string passwordSecret, string userManagedIdentityClientId, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, IList<SiteContainerVolumeMount> volumeMounts, bool? inheritAppSettingsAndConnectionStrings, IList<WebAppEnvironmentVariable> environmentVariables, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SiteContainerProperties(string image, string targetPort, bool? isMain, string startUpCommand, SiteContainerAuthType? authType, string userName, string passwordSecret, string userManagedIdentityClientId, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, IList<SiteContainerVolumeMount> volumeMounts, bool? inheritAppSettingsAndConnectionStrings, IList<WebAppEnvironmentVariable> environmentVariables, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Image = image;
             TargetPort = targetPort;
@@ -71,10 +67,6 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Target Port. </summary>
         [WirePath("targetPort")]
         public string TargetPort { get; set; }
-
-        /// <summary> &lt;code&gt;true&lt;/code&gt; if the container is the main site container; &lt;code&gt;false&lt;/code&gt; otherwise. </summary>
-        [WirePath("isMain")]
-        public bool IsMain { get; set; }
 
         /// <summary> StartUp Command. </summary>
         [WirePath("startUpCommand")]

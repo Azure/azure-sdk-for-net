@@ -193,10 +193,9 @@ namespace Azure.ResourceManager.AppService.Models
         /// <returns> A new <see cref="Models.FunctionAppScaleAndConcurrency"/> instance for mocking. </returns>
         public static FunctionAppScaleAndConcurrency FunctionAppScaleAndConcurrency(IEnumerable<FunctionAppAlwaysReadyConfig> alwaysReady = default, int? functionAppMaximumInstanceCount = default, int? functionAppInstanceMemoryMB = default, int? concurrentHttpPerInstanceConcurrency = default)
         {
-            alwaysReady ??= new ChangeTrackingList<FunctionAppAlwaysReadyConfig>();
-
+            // A missing collection must remain undefined rather than serialize as an explicitly empty array.
             return new FunctionAppScaleAndConcurrency(
-                alwaysReady.ToList(),
+                alwaysReady is null ? new ChangeTrackingList<FunctionAppAlwaysReadyConfig>() : alwaysReady.ToList(),
                 functionAppMaximumInstanceCount,
                 functionAppInstanceMemoryMB,
                 concurrentHttpPerInstanceConcurrency is null ? default : new FunctionsScaleAndConcurrencyTriggers(new FunctionsScaleAndConcurrencyTriggersHttp(concurrentHttpPerInstanceConcurrency, default), default),
@@ -632,7 +631,7 @@ namespace Azure.ResourceManager.AppService.Models
                 image is null && targetPort is null && isMain is null && startUpCommand is null && authType is null && userName is null && passwordSecret is null && userManagedIdentityClientId is null && createdOn is null && lastModifiedOn is null && volumeMounts is null && inheritAppSettingsAndConnectionStrings is null && environmentVariables is null ? default : new SiteContainerProperties(
                     image,
                     targetPort,
-                    isMain.GetValueOrDefault(),
+                    isMain,
                     startUpCommand,
                     authType,
                     userName,

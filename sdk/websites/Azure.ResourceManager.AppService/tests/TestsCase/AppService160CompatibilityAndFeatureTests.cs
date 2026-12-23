@@ -1015,6 +1015,78 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
         }
 
         [Test]
+        public void FunctionAppScaleAndConcurrency_ModelFactory_PreservesAlwaysReadyDefinedState([Values("J", "W")] string format)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            FunctionAppScaleAndConcurrency omitted = ArmAppServiceModelFactory.FunctionAppScaleAndConcurrency(
+                concurrentHttpPerInstanceConcurrency: 8);
+            using (JsonDocument doc = JsonDocument.Parse(ModelReaderWriter.Write(omitted, options, AzureResourceManagerAppServiceContext.Default)))
+            {
+                Assert.IsFalse(doc.RootElement.TryGetProperty("alwaysReady", out _));
+                Assert.AreEqual(8, doc.RootElement.GetProperty("triggers").GetProperty("http").GetProperty("perInstanceConcurrency").GetInt32());
+            }
+
+            FunctionAppScaleAndConcurrency empty = ArmAppServiceModelFactory.FunctionAppScaleAndConcurrency(
+                alwaysReady: Array.Empty<FunctionAppAlwaysReadyConfig>());
+            using (JsonDocument doc = JsonDocument.Parse(ModelReaderWriter.Write(empty, options, AzureResourceManagerAppServiceContext.Default)))
+            {
+                Assert.AreEqual(0, doc.RootElement.GetProperty("alwaysReady").GetArrayLength());
+            }
+
+            omitted.AlwaysReady.Add(new FunctionAppAlwaysReadyConfig { Name = "http", AlwaysReadyInstanceCount = 2 });
+            using (JsonDocument doc = JsonDocument.Parse(ModelReaderWriter.Write(omitted, options, AzureResourceManagerAppServiceContext.Default)))
+            {
+                Assert.AreEqual(1, doc.RootElement.GetProperty("alwaysReady").GetArrayLength());
+                Assert.AreEqual("http", doc.RootElement.GetProperty("alwaysReady")[0].GetProperty("name").GetString());
+                Assert.AreEqual(2, doc.RootElement.GetProperty("alwaysReady")[0].GetProperty("instanceCount").GetInt32());
+            }
+        }
+
+        [Test]
+        public void SiteContainerData_PreservesNullableIsMain([Values(null, false, true)] bool? isMain, [Values("J", "W")] string format)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            string isMainJson = isMain.HasValue ? ",\"isMain\":" + (isMain.Value ? "true" : "false") : string.Empty;
+            SiteContainerData[] containers =
+            {
+                isMain.HasValue
+                    ? ArmAppServiceModelFactory.SiteContainerData(image: "x", isMain: isMain)
+                    : ArmAppServiceModelFactory.SiteContainerData(image: "x"),
+                new SiteContainerData { Image = "x", IsMain = isMain },
+                ModelReaderWriter.Read<SiteContainerData>(
+                    BinaryData.FromString("{\"properties\":{\"image\":\"x\"" + isMainJson + "}}"),
+                    options, AzureResourceManagerAppServiceContext.Default)
+            };
+
+            foreach (SiteContainerData container in containers)
+            {
+                Assert.AreEqual(isMain, container.IsMain);
+                BinaryData json = ModelReaderWriter.Write(container, options, AzureResourceManagerAppServiceContext.Default);
+                using (JsonDocument doc = JsonDocument.Parse(json))
+                {
+                    JsonElement properties = doc.RootElement.GetProperty("properties");
+                    Assert.AreEqual("x", properties.GetProperty("image").GetString());
+                    Assert.AreEqual(isMain.HasValue, properties.TryGetProperty("isMain", out JsonElement value));
+                    if (isMain.HasValue)
+                    {
+                        Assert.AreEqual(isMain.Value, value.GetBoolean());
+                    }
+                }
+                SiteContainerData roundTripped = ModelReaderWriter.Read<SiteContainerData>(json, options, AzureResourceManagerAppServiceContext.Default);
+                Assert.AreEqual(isMain, roundTripped.IsMain);
+
+                container.IsMain = null;
+                Assert.IsNull(container.IsMain);
+                using (JsonDocument doc = JsonDocument.Parse(ModelReaderWriter.Write(container, options, AzureResourceManagerAppServiceContext.Default)))
+                {
+                    JsonElement properties = doc.RootElement.GetProperty("properties");
+                    Assert.AreEqual("x", properties.GetProperty("image").GetString());
+                    Assert.IsFalse(properties.TryGetProperty("isMain", out _));
+                }
+            }
+        }
+
+        [Test]
         public void FunctionAppScaleAndConcurrency_ExposesSingleConcurrencyPropertyAndAlignedModelFactory()
         {
             Assert.IsNull(typeof(FunctionAppScaleAndConcurrency).GetProperty("TriggersConcurrentHttpPerInstanceConcurrency"));
