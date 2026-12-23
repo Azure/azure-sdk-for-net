@@ -1,5 +1,5 @@
 directory: specification/migrate/resource-manager/Microsoft.Migrate/Collectors
-commit: 05a4ba92a754c3dd4d36c8a2d909947b889f7fb0
+commit: de98f261e702806427a04bdec5bc8250516a08e7
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
