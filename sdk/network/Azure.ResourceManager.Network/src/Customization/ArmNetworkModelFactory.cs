@@ -14,6 +14,9 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.Network.Models
 {
+    // The flattened property is customized to ResourceIdentifier, but the factory still follows its string wire storage.
+    // Suppress that new beta signature so the factory accepts the same ARM ID type as the public property.
+    [CodeGenSuppress("NetworkSecurityPerimeterData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(NetworkSecurityPerimeterProvisioningState?), typeof(Guid?), typeof(NetworkSecurityPerimeterCreateMode?), typeof(string))]
     // Keep the 1.18.0 positional parameter order; generation inserts new TLS settings between released optional parameters (https://github.com/Azure/azure-sdk-for-net/issues/65616).
     [CodeGenSuppress("ApplicationGatewayProbe", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(ApplicationGatewayProtocol?), typeof(string), typeof(string), typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(bool?), typeof(bool?), typeof(int?), typeof(ApplicationGatewayProbeHealthResponseMatch), typeof(bool?), typeof(bool?), typeof(NetworkProvisioningState?), typeof(int?), typeof(ETag?))]
     [CodeGenSuppress("ApplicationGatewayBackendSettings", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(int?), typeof(ApplicationGatewayProtocol?), typeof(int?), typeof(IEnumerable<WritableSubResource>), typeof(string), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(NetworkProvisioningState?), typeof(ResourceIdentifier), typeof(ETag?))]
@@ -39,6 +42,33 @@ namespace Azure.ResourceManager.Network.Models
     [CodeGenSuppress("VirtualNetworkGatewayData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ExtendedLocation), typeof(ETag?), typeof(ManagedServiceIdentity), typeof(VirtualNetworkGatewayAutoScaleBounds), typeof(IEnumerable<VirtualNetworkGatewayIPConfiguration>), typeof(VirtualNetworkGatewayType?), typeof(VpnType?), typeof(VpnGatewayGeneration?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ResourceIdentifier), typeof(VirtualNetworkGatewaySku), typeof(VpnClientConfiguration), typeof(IEnumerable<VirtualNetworkGatewayPolicyGroup>), typeof(BgpSettings), typeof(VirtualNetworkAddressSpace), typeof(Guid?), typeof(NetworkProvisioningState?), typeof(bool?), typeof(string), typeof(ResourceIdentifier), typeof(IEnumerable<VirtualNetworkGatewayNatRuleData>), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ExpressRouteGatewayAdminState?), typeof(ExpressRouteGatewayResiliencyModel?))]
     public static partial class ArmNetworkModelFactory
     {
+        // Match the typed RemotePerimeterId facade while retaining string storage for empty primary-perimeter wire values.
+        // Without this replacement, generation exposes a string parameter from the internal properties model instead.
+        /// <summary> Initializes a network security perimeter for mocking. </summary>
+        /// <param name="id"> Resource ID. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"> Resource type. </param>
+        /// <param name="systemData"> Resource metadata. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="perimeterGuid"> Perimeter GUID. </param>
+        /// <param name="createMode"> Perimeter creation mode. </param>
+        /// <param name="remotePerimeterId"> Primary perimeter resource ID, or null for a primary perimeter. </param>
+        /// <returns> A network security perimeter for mocking. </returns>
+        public static NetworkSecurityPerimeterData NetworkSecurityPerimeterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkSecurityPerimeterProvisioningState? provisioningState = default, Guid? perimeterGuid = default, NetworkSecurityPerimeterCreateMode? createMode = default, ResourceIdentifier remotePerimeterId = default)
+        {
+            return new NetworkSecurityPerimeterData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                provisioningState is null && perimeterGuid is null && createMode is null && remotePerimeterId is null ? default : new NetworkSecurityPerimeterProperties(provisioningState, perimeterGuid, createMode, remotePerimeterId, default),
+                default);
+        }
+
         // Append new options after all released parameters so omitted and positional arguments retain their meaning.
         /// <summary> Initializes an Application Gateway probe for mocking. </summary>
         /// <param name="id"> Resource ID. </param>
