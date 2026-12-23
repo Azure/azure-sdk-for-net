@@ -1,4 +1,4 @@
-# Azure.ResourceManager.Migrate.WebAppAssessments management client library for .NET
+# Azure Migrate Web App Assessments management client library for .NET
 
 This library supports managing Microsoft Azure resources.
 
