@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             if (options.Format != "W")
             {
                 writer.WritePropertyName("workloadConfig"u8);
-                writer.WriteObjectValue(WorkloadConfiguration, options);
+                writer.WriteObjectValue(WorkloadConfig, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,13 +121,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 return null;
             }
-            WorkloadConfiguration workloadConfiguration = default;
+            WorkloadConfig workloadConfig = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("workloadConfig"u8))
                 {
-                    workloadConfiguration = WorkloadConfiguration.DeserializeWorkloadConfiguration(prop.Value, options);
+                    workloadConfig = WorkloadConfig.DeserializeWorkloadConfig(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EffectiveConfiguration(workloadConfiguration, additionalBinaryDataProperties);
+            return new EffectiveConfiguration(workloadConfig, additionalBinaryDataProperties);
         }
     }
 }

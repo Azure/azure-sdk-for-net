@@ -35,6 +35,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         private const string AzureNetAppFilesValue = "AzureNetAppFiles";
         /// <summary> Resource is protected with Azure Cosmos DB multiregion replication using customer-managed failover, where recovery promotes a secondary region to the write region. </summary>
         private const string AzureCosmosDBValue = "AzureCosmosDB";
+        /// <summary> Resource is protected with Azure Backup using a Recovery Services vault. </summary>
+        private const string AzureBackupRecoveryServicesValue = "AzureBackupRecoveryServices";
+        /// <summary> Resource is protected with Azure Backup using a Data Protection backup vault. </summary>
+        private const string AzureBackupDataProtectionValue = "AzureBackupDataProtection";
 
         /// <summary> Initializes a new instance of <see cref="ResourceProtectionSolutionType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -75,6 +79,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Resource is protected with Azure Cosmos DB multiregion replication using customer-managed failover, where recovery promotes a secondary region to the write region. </summary>
         public static ResourceProtectionSolutionType AzureCosmosDB { get; } = new ResourceProtectionSolutionType(AzureCosmosDBValue);
+
+        /// <summary> Resource is protected with Azure Backup using a Recovery Services vault. </summary>
+        public static ResourceProtectionSolutionType AzureBackupRecoveryServices { get; } = new ResourceProtectionSolutionType(AzureBackupRecoveryServicesValue);
+
+        /// <summary> Resource is protected with Azure Backup using a Data Protection backup vault. </summary>
+        public static ResourceProtectionSolutionType AzureBackupDataProtection { get; } = new ResourceProtectionSolutionType(AzureBackupDataProtectionValue);
 
         /// <summary> Determines if two <see cref="ResourceProtectionSolutionType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

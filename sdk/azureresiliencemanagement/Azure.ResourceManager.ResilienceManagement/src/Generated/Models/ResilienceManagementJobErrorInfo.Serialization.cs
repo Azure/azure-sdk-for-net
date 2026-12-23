@@ -99,6 +99,16 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 writer.WriteEndArray();
             }
+            if (options.Format != "W" && Optional.IsCollectionDefined(AdditionalErrorDetails))
+            {
+                writer.WritePropertyName("additionalErrorDetails"u8);
+                writer.WriteStartArray();
+                foreach (ResilienceManagementJobErrorInfo item in AdditionalErrorDetails)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -144,6 +154,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             string errorCode = default;
             string errorMessage = default;
             IReadOnlyList<string> recommendations = default;
+            IReadOnlyList<ResilienceManagementJobErrorInfo> additionalErrorDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -178,12 +189,26 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     recommendations = array;
                     continue;
                 }
+                if (prop.NameEquals("additionalErrorDetails"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<ResilienceManagementJobErrorInfo> array = new List<ResilienceManagementJobErrorInfo>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(DeserializeResilienceManagementJobErrorInfo(item, options));
+                    }
+                    additionalErrorDetails = array;
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ResilienceManagementJobErrorInfo(errorCode, errorMessage, recommendations ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
+            return new ResilienceManagementJobErrorInfo(errorCode, errorMessage, recommendations ?? new ChangeTrackingList<string>(), additionalErrorDetails ?? new ChangeTrackingList<ResilienceManagementJobErrorInfo>(), additionalBinaryDataProperties);
         }
     }
 }
