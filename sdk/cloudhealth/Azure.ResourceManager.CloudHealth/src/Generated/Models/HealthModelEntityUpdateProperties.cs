@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <param name="canvasPosition"> Positioning properties to merge into the entity's model canvas position. </param>
         /// <param name="icon"> Icon properties to merge into the entity's visual icon definition. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HealthModelEntityUpdateProperties(string displayName, float? healthObjective, HealthModelEntityImpact? impact, IDictionary<string, string> tags, HealthModelEntityCoordinatesContent canvasPosition, HealthModelEntityIconContent icon, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HealthModelEntityUpdateProperties(string displayName, float? healthObjective, HealthModelEntityImpact? impact, IDictionary<string, string> tags, HealthModelEntityCoordinatesPatch canvasPosition, HealthModelEntityIconPatch icon, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             HealthObjective = healthObjective;
@@ -55,9 +55,9 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Positioning properties to merge into the entity's model canvas position. </summary>
-        public HealthModelEntityCoordinatesContent CanvasPosition { get; set; }
+        public HealthModelEntityCoordinatesPatch CanvasPosition { get; set; }
 
         /// <summary> Icon properties to merge into the entity's visual icon definition. </summary>
-        public HealthModelEntityIconContent Icon { get; set; }
+        public HealthModelEntityIconPatch Icon { get; set; }
     }
 }

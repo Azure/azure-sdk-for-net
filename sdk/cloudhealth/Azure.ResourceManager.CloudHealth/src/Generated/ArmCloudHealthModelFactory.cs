@@ -625,7 +625,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <param name="canvasPosition"> Positioning properties to merge into the entity's model canvas position. </param>
         /// <param name="icon"> Icon properties to merge into the entity's visual icon definition. </param>
         /// <returns> A new <see cref="Models.HealthModelEntityUpdateProperties"/> instance for mocking. </returns>
-        public static HealthModelEntityUpdateProperties HealthModelEntityUpdateProperties(string displayName = default, float? healthObjective = default, HealthModelEntityImpact? impact = default, IDictionary<string, string> tags = default, HealthModelEntityCoordinatesContent canvasPosition = default, HealthModelEntityIconContent icon = default)
+        public static HealthModelEntityUpdateProperties HealthModelEntityUpdateProperties(string displayName = default, float? healthObjective = default, HealthModelEntityImpact? impact = default, IDictionary<string, string> tags = default, HealthModelEntityCoordinatesPatch canvasPosition = default, HealthModelEntityIconPatch icon = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -642,19 +642,19 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <summary> Positioning properties to update. </summary>
         /// <param name="x"> X Coordinate. </param>
         /// <param name="y"> Y Coordinate. </param>
-        /// <returns> A new <see cref="Models.HealthModelEntityCoordinatesContent"/> instance for mocking. </returns>
-        public static HealthModelEntityCoordinatesContent HealthModelEntityCoordinatesContent(float? x = default, float? y = default)
+        /// <returns> A new <see cref="Models.HealthModelEntityCoordinatesPatch"/> instance for mocking. </returns>
+        public static HealthModelEntityCoordinatesPatch HealthModelEntityCoordinatesPatch(float? x = default, float? y = default)
         {
-            return new HealthModelEntityCoordinatesContent(x, y, default);
+            return new HealthModelEntityCoordinatesPatch(x, y, default);
         }
 
         /// <summary> Visual icon properties to update. </summary>
         /// <param name="iconName"> Name of the built-in icon, or 'Custom' to use customData. </param>
         /// <param name="customData"> Custom data. Base64-encoded SVG data. If set, this overrides the built-in icon. </param>
-        /// <returns> A new <see cref="Models.HealthModelEntityIconContent"/> instance for mocking. </returns>
-        public static HealthModelEntityIconContent HealthModelEntityIconContent(string iconName = default, string customData = default)
+        /// <returns> A new <see cref="Models.HealthModelEntityIconPatch"/> instance for mocking. </returns>
+        public static HealthModelEntityIconPatch HealthModelEntityIconPatch(string iconName = default, string customData = default)
         {
-            return new HealthModelEntityIconContent(iconName, customData, default);
+            return new HealthModelEntityIconPatch(iconName, customData, default);
         }
 
         /// <summary> Request body for getting entity health history. </summary>

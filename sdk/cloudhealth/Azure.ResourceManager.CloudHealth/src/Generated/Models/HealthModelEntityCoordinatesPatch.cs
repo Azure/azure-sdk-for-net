@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary> Positioning properties to update. </summary>
-    public partial class HealthModelEntityCoordinatesContent
+    public partial class HealthModelEntityCoordinatesPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="HealthModelEntityCoordinatesContent"/>. </summary>
-        public HealthModelEntityCoordinatesContent()
+        /// <summary> Initializes a new instance of <see cref="HealthModelEntityCoordinatesPatch"/>. </summary>
+        public HealthModelEntityCoordinatesPatch()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="HealthModelEntityCoordinatesContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="HealthModelEntityCoordinatesPatch"/>. </summary>
         /// <param name="x"> X Coordinate. </param>
         /// <param name="y"> Y Coordinate. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HealthModelEntityCoordinatesContent(float? x, float? y, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HealthModelEntityCoordinatesPatch(float? x, float? y, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             X = x;
             Y = y;

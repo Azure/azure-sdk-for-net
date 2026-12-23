@@ -161,8 +161,8 @@ namespace Azure.ResourceManager.CloudHealth.Models
             float? healthObjective = default;
             HealthModelEntityImpact? impact = default;
             IDictionary<string, string> tags = default;
-            HealthModelEntityCoordinatesContent canvasPosition = default;
-            HealthModelEntityIconContent icon = default;
+            HealthModelEntityCoordinatesPatch canvasPosition = default;
+            HealthModelEntityIconPatch icon = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     {
                         continue;
                     }
-                    canvasPosition = HealthModelEntityCoordinatesContent.DeserializeHealthModelEntityCoordinatesContent(prop.Value, options);
+                    canvasPosition = HealthModelEntityCoordinatesPatch.DeserializeHealthModelEntityCoordinatesPatch(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("icon"u8))
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     {
                         continue;
                     }
-                    icon = HealthModelEntityIconContent.DeserializeHealthModelEntityIconContent(prop.Value, options);
+                    icon = HealthModelEntityIconPatch.DeserializeHealthModelEntityIconPatch(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

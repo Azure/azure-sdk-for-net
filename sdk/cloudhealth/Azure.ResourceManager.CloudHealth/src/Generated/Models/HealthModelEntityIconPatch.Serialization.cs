@@ -13,52 +13,52 @@ using Azure.ResourceManager.CloudHealth;
 
 namespace Azure.ResourceManager.CloudHealth.Models
 {
-    /// <summary> Positioning properties to update. </summary>
-    public partial class HealthModelEntityCoordinatesContent : IJsonModel<HealthModelEntityCoordinatesContent>
+    /// <summary> Visual icon properties to update. </summary>
+    public partial class HealthModelEntityIconPatch : IJsonModel<HealthModelEntityIconPatch>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual HealthModelEntityCoordinatesContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual HealthModelEntityIconPatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HealthModelEntityCoordinatesContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HealthModelEntityIconPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeHealthModelEntityCoordinatesContent(document.RootElement, options);
+                        return DeserializeHealthModelEntityIconPatch(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(HealthModelEntityCoordinatesContent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(HealthModelEntityIconPatch)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HealthModelEntityCoordinatesContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HealthModelEntityIconPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerCloudHealthContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(HealthModelEntityCoordinatesContent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(HealthModelEntityIconPatch)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<HealthModelEntityCoordinatesContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<HealthModelEntityIconPatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HealthModelEntityCoordinatesContent IPersistableModel<HealthModelEntityCoordinatesContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        HealthModelEntityIconPatch IPersistableModel<HealthModelEntityIconPatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<HealthModelEntityCoordinatesContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<HealthModelEntityIconPatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<HealthModelEntityCoordinatesContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<HealthModelEntityIconPatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,20 +69,20 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HealthModelEntityCoordinatesContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HealthModelEntityIconPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(HealthModelEntityCoordinatesContent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(HealthModelEntityIconPatch)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(X))
+            if (Optional.IsDefined(IconName))
             {
-                writer.WritePropertyName("x"u8);
-                writer.WriteNumberValue(X.Value);
+                writer.WritePropertyName("iconName"u8);
+                writer.WriteStringValue(IconName);
             }
-            if (Optional.IsDefined(Y))
+            if (Optional.IsDefined(CustomData))
             {
-                writer.WritePropertyName("y"u8);
-                writer.WriteNumberValue(Y.Value);
+                writer.WritePropertyName("customData"u8);
+                writer.WriteStringValue(CustomData);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -103,50 +103,42 @@ namespace Azure.ResourceManager.CloudHealth.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HealthModelEntityCoordinatesContent IJsonModel<HealthModelEntityCoordinatesContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        HealthModelEntityIconPatch IJsonModel<HealthModelEntityIconPatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual HealthModelEntityCoordinatesContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual HealthModelEntityIconPatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HealthModelEntityCoordinatesContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HealthModelEntityIconPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(HealthModelEntityCoordinatesContent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(HealthModelEntityIconPatch)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeHealthModelEntityCoordinatesContent(document.RootElement, options);
+            return DeserializeHealthModelEntityIconPatch(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static HealthModelEntityCoordinatesContent DeserializeHealthModelEntityCoordinatesContent(JsonElement element, ModelReaderWriterOptions options)
+        internal static HealthModelEntityIconPatch DeserializeHealthModelEntityIconPatch(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            float? x = default;
-            float? y = default;
+            string iconName = default;
+            string customData = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("x"u8))
+                if (prop.NameEquals("iconName"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    x = prop.Value.GetSingle();
+                    iconName = prop.Value.GetString();
                     continue;
                 }
-                if (prop.NameEquals("y"u8))
+                if (prop.NameEquals("customData"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    y = prop.Value.GetSingle();
+                    customData = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -154,7 +146,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new HealthModelEntityCoordinatesContent(x, y, additionalBinaryDataProperties);
+            return new HealthModelEntityIconPatch(iconName, customData, additionalBinaryDataProperties);
         }
     }
 }

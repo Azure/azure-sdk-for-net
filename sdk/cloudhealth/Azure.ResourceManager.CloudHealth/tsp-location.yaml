@@ -1,5 +1,5 @@
 directory: specification/cloudhealth/resource-manager/Microsoft.CloudHealth/CloudHealth
-commit: 72b8f49d3a973dc4750a2d664679408b89e7668b
+commit: 2d2b418c74e77eae552033ed047c56184997e2a1
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

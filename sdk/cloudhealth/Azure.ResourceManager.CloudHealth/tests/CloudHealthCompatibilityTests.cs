@@ -286,8 +286,8 @@ namespace Azure.ResourceManager.CloudHealth.Tests
             {
                 Properties = new HealthModelEntityUpdateProperties
                 {
-                    CanvasPosition = new HealthModelEntityCoordinatesContent { X = 3 },
-                    Icon = new HealthModelEntityIconContent { CustomData = "icon" }
+                    CanvasPosition = new HealthModelEntityCoordinatesPatch { X = 3 },
+                    Icon = new HealthModelEntityIconPatch { CustomData = "icon" }
                 }
             };
             if (clearTags)

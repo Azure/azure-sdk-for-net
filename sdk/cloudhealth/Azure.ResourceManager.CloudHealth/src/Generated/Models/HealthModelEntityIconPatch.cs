@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary> Visual icon properties to update. </summary>
-    public partial class HealthModelEntityIconContent
+    public partial class HealthModelEntityIconPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="HealthModelEntityIconContent"/>. </summary>
-        public HealthModelEntityIconContent()
+        /// <summary> Initializes a new instance of <see cref="HealthModelEntityIconPatch"/>. </summary>
+        public HealthModelEntityIconPatch()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="HealthModelEntityIconContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="HealthModelEntityIconPatch"/>. </summary>
         /// <param name="iconName"> Name of the built-in icon, or 'Custom' to use customData. </param>
         /// <param name="customData"> Custom data. Base64-encoded SVG data. If set, this overrides the built-in icon. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HealthModelEntityIconContent(string iconName, string customData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HealthModelEntityIconPatch(string iconName, string customData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IconName = iconName;
             CustomData = customData;
