@@ -1,24 +1,12 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-using System;
-using System.Collections.Generic;
-using System.Security.Claims;
-using System.Threading;
 using System.Threading.Tasks;
 
 namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
 {
     internal interface IAzureSignalRSender
     {
-        Task<SignalRConnectionInfo> RefreshConnectionInfoAsync(
-            string connectionToken,
-            string userId,
-            DateTimeOffset? authenticationExpiresOn,
-            IList<Claim> claims,
-            int tokenLifetimeSeconds,
-            CancellationToken cancellationToken = default);
-
         Task SendToAll(SignalRData data);
 
         Task SendToConnection(string connectionId, SignalRData data);

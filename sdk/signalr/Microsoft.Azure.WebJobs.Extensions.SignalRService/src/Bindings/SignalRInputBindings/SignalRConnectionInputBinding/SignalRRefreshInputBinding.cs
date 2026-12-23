@@ -3,7 +3,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.SignalR.Management;
@@ -29,8 +28,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         }
 
         protected override async Task<IValueProvider> BuildAsync(SignalRRefreshAttribute attrResolved,
-            IReadOnlyDictionary<string, object> bindingData,
-            CancellationToken cancellationToken)
+            IReadOnlyDictionary<string, object> bindingData)
         {
             if (!bindingData.TryGetValue(HttpRequestName, out var requestObj) || requestObj is not HttpRequest request)
             {
@@ -64,7 +62,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             try
             {
                 var info = await azureSignalRClient.RefreshConnectionInfoAsync(
-                    connectionToken, attrResolved.UserId, authenticationExpiresOn, claims, attrResolved.TokenLifetimeSeconds, cancellationToken).ConfigureAwait(false);
+                    connectionToken, attrResolved.UserId, authenticationExpiresOn, claims, attrResolved.TokenLifetimeSeconds).ConfigureAwait(false);
                 return CreateValueProvider(SignalRRefreshStatus.Succeeded, info);
             }
             catch (AzureSignalRConnectionUserMismatchException) when (_userType == typeof(SignalRRefreshResult))

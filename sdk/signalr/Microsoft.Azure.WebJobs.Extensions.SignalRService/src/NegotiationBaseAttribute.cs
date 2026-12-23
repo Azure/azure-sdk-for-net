@@ -50,11 +50,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         public int TokenLifetimeSeconds { get; set; }
 
         /// <summary>
-        /// Gets or sets whether negotiated connections close when application authentication expires.
-        /// </summary>
-        public bool CloseOnAuthenticationExpiration { get; set; }
-
-        /// <summary>
         /// Gets or sets the claim type in <see cref="IdToken"/> that contains the application authentication
         /// deadline in Unix seconds. The deadline cannot extend beyond the token's <c>exp</c> claim.
         /// The default is <see langword="null"/>, which does not derive a deadline from the token.

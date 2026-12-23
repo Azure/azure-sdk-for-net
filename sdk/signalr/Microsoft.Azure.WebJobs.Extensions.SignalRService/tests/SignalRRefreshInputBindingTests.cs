@@ -332,7 +332,7 @@ namespace SignalRServiceExtension.Tests
                 : base(context, configuration, nameResolver) { }
 
             public Task<IValueProvider> BuildForTestAsync(SignalRRefreshAttribute attribute, HttpRequest request) =>
-                BuildAsync(attribute, new Dictionary<string, object> { ["$request"] = request }, CancellationToken.None);
+                BuildAsync(attribute, new Dictionary<string, object> { ["$request"] = request });
         }
     }
 }

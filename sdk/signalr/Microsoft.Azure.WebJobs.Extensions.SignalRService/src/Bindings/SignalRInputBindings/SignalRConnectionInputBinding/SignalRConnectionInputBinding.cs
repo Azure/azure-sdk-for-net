@@ -3,7 +3,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs.Host.Bindings;
@@ -33,8 +32,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         }
 
         protected override async Task<IValueProvider> BuildAsync(SignalRConnectionInfoAttribute attrResolved,
-            IReadOnlyDictionary<string, object> bindingData,
-            CancellationToken cancellationToken)
+            IReadOnlyDictionary<string, object> bindingData)
         {
             bindingData.TryGetValue(HttpRequestName, out var requestObj);
             var request = requestObj as HttpRequest;
@@ -61,14 +59,14 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 var customizedInfo = await azureSignalRClient.GetClientConnectionInfoAsync(signalRConnectionDetail.UserId,
                     signalRConnectionDetail.Claims, httpContext, attrResolved.EnableAuthenticationRefresh,
                     attrResolved.TokenLifetimeSeconds, authenticationExpiresOn,
-                    attrResolved.CloseOnAuthenticationExpiration, cancellationToken).ConfigureAwait(false);
+                    attrResolved.CloseOnAuthenticationExpiration).ConfigureAwait(false);
                 return new SignalRConnectionInfoValueProvider(customizedInfo, _userType, "");
             }
 
             var info = await azureSignalRClient.GetClientConnectionInfoAsync(attrResolved.UserId, attrResolved.IdToken,
                 attrResolved.ClaimTypeList, httpContext, attrResolved.EnableAuthenticationRefresh,
                 attrResolved.TokenLifetimeSeconds, authenticationExpiresOn,
-                attrResolved.CloseOnAuthenticationExpiration, cancellationToken).ConfigureAwait(false);
+                attrResolved.CloseOnAuthenticationExpiration).ConfigureAwait(false);
             return new SignalRConnectionInfoValueProvider(info, _userType, "");
         }
     }

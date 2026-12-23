@@ -312,7 +312,7 @@ namespace SignalRServiceExtension.Tests
             }
 
             public Task<IValueProvider> InvokeBuildAsync(SignalRConnectionInfoAttribute attr, IReadOnlyDictionary<string, object> bindingData) =>
-                BuildAsync(attr, bindingData, CancellationToken.None);
+                BuildAsync(attr, bindingData);
         }
     }
 }

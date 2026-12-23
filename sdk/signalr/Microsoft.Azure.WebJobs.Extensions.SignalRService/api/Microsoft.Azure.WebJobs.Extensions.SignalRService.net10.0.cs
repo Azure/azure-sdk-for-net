@@ -61,7 +61,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         protected NegotiationBaseAttribute() { }
         public string AuthenticationExpiresOnClaimType { get { throw null; } set { } }
         public string[] ClaimTypeList { get { throw null; } set { } }
-        public bool CloseOnAuthenticationExpiration { get { throw null; } set { } }
         public string ConnectionStringSetting { get { throw null; } set { } }
         [Microsoft.Azure.WebJobs.Description.AutoResolveAttribute]
         public string HubName { get { throw null; } set { } }
@@ -169,6 +168,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     public partial class SignalRConnectionInfoAttribute : Microsoft.Azure.WebJobs.Extensions.SignalRService.NegotiationBaseAttribute
     {
         public SignalRConnectionInfoAttribute() { }
+        public bool CloseOnAuthenticationExpiration { get { throw null; } set { } }
         public bool EnableAuthenticationRefresh { get { throw null; } set { } }
     }
     [Microsoft.Azure.WebJobs.Description.BindingAttribute]
@@ -236,6 +236,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     public partial class SignalRNegotiationAttribute : Microsoft.Azure.WebJobs.Extensions.SignalRService.NegotiationBaseAttribute
     {
         public SignalRNegotiationAttribute() { }
+        public bool CloseOnAuthenticationExpiration { get { throw null; } set { } }
         public bool EnableAuthenticationRefresh { get { throw null; } set { } }
     }
     public partial class SignalROptions : Microsoft.Azure.WebJobs.Hosting.IOptionsFormatter

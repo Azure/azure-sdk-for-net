@@ -118,8 +118,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             string userId,
             DateTimeOffset? authenticationExpiresOn,
             IList<Claim> claims,
-            int tokenLifetimeSeconds,
-            CancellationToken cancellationToken = default)
+            int tokenLifetimeSeconds)
         {
             if (string.IsNullOrEmpty(connectionToken))
             {
@@ -137,8 +136,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                     AuthenticationExpiresOn = authenticationExpiresOn,
                     Claims = claims == null ? null : BuildJwtClaims(claims, AzureSignalRUserPrefix).ToList(),
                     TokenLifetime = TimeSpan.FromSeconds(lifetimeSeconds),
-                },
-                cancellationToken).ConfigureAwait(false);
+                }).ConfigureAwait(false);
             return new SignalRConnectionInfo
             {
                 AccessToken = result.AccessToken,
