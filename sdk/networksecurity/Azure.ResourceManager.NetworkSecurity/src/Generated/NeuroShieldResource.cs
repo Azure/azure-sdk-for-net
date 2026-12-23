@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.NetworkSecurity
         {
             TryGetApiVersion(ResourceType, out string neuroShieldApiVersion);
             _neuroShieldsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetworkSecurity", ResourceType.Namespace, Diagnostics);
-            _neuroShieldsRestClient = new NeuroShields(_neuroShieldsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkSecurity/neuroShields", out string neuroShieldsApiVersionOverride) ? neuroShieldsApiVersionOverride : "2026-10-01-preview");
+            _neuroShieldsRestClient = new NeuroShields(_neuroShieldsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             _neuroShieldFindingsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetworkSecurity", ResourceType.Namespace, Diagnostics);
             _neuroShieldFindingsRestClient = new NeuroShieldFindings(_neuroShieldFindingsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, neuroShieldApiVersion ?? "2026-10-01-preview");
             _neuroShieldMitigationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetworkSecurity", ResourceType.Namespace, Diagnostics);
@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NeuroShieldFindingData, NeuroShieldFindingResource>(new NeuroShieldFindingDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NeuroShieldFindingData, NeuroShieldFindingResource>(new NeuroShieldFindings.GetNeuroShieldFindingsAsyncCollectionResultOfT(
                 _neuroShieldFindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -477,7 +477,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NeuroShieldFindingData, NeuroShieldFindingResource>(new NeuroShieldFindingData0CollectionResultOfT(
+            return new PageableWrapper<NeuroShieldFindingData, NeuroShieldFindingResource>(new NeuroShieldFindings.GetNeuroShieldFindingsCollectionResultOfT(
                 _neuroShieldFindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -519,7 +519,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigations.GetNeuroShieldMitigationsAsyncCollectionResultOfT(
                 _neuroShieldMitigationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -561,7 +561,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigationData0CollectionResultOfT(
+            return new PageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigations.GetNeuroShieldMitigationsCollectionResultOfT(
                 _neuroShieldMitigationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

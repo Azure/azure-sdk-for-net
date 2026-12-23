@@ -8,7 +8,7 @@ using Azure.AI.AgentServer.Responses.Models;
 using Azure.AI.AgentServer.Responses.Tests.Helpers;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
-using CreateResponsePersistRequest = Azure.AI.AgentServer.Responses.CreateResponsePersistRequest;
+using ResponseCreationContent = Azure.AI.AgentServer.Responses.ResponseCreationContent;
 
 namespace Azure.AI.AgentServer.Responses.Tests.Orchestration;
 
@@ -67,7 +67,7 @@ public class GetAsyncTests : IDisposable
         // After FinalizeExecutionAsync evicts from tracker, GET falls to provider.
         var response = new ResponseObject { Id = "resp_get_ok", Model = "test", Status = ResponseStatus.Completed };
         await _provider.CreateResponseAsync(
-            new CreateResponsePersistRequest(response, null, null), PlatformContext.Empty);
+            new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         var result = await _orchestrator.GetAsync("resp_get_ok", PlatformContext.Empty);
 
@@ -92,7 +92,7 @@ public class GetAsyncTests : IDisposable
         // After eviction, bg responses are served from provider too.
         var response = new ResponseObject { Id = "resp_get_bg_done", Model = "test", Status = ResponseStatus.Completed };
         await _provider.CreateResponseAsync(
-            new CreateResponsePersistRequest(response, null, null), PlatformContext.Empty);
+            new ResponseCreationContent(response, null, null), PlatformContext.Empty);
 
         var result = await _orchestrator.GetAsync("resp_get_bg_done", PlatformContext.Empty);
 

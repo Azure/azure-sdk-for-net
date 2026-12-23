@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FrontDoorSecretData, FrontDoorSecretResource>(new FrontDoorSecretDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FrontDoorSecretData, FrontDoorSecretResource>(new Secrets.GetByProfileAsyncCollectionResultOfT(
                 _secretsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FrontDoorSecretData, FrontDoorSecretResource>(new FrontDoorSecretDataCollectionResultOfT(
+            return new PageableWrapper<FrontDoorSecretData, FrontDoorSecretResource>(new Secrets.GetByProfileCollectionResultOfT(
                 _secretsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

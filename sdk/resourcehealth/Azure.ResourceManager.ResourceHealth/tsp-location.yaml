@@ -1,4 +1,6 @@
 directory: specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth
-commit: 2f721197be559e0f970f3943dff734b7bc39e29b
+commit: 42a1ab367284dd2733670531cf9b58f8c5416287
 repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

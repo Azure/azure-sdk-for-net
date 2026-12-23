@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            NamespaceAssetUpdateProperties properties = default;
+            DeviceRegistryNamespaceAssetUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    properties = NamespaceAssetUpdateProperties.DeserializeNamespaceAssetUpdateProperties(prop.Value, options);
+                    properties = DeviceRegistryNamespaceAssetUpdateProperties.DeserializeDeviceRegistryNamespaceAssetUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

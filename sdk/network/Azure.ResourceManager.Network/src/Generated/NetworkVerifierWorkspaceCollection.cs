@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkVerifierWorkspaceData, NetworkVerifierWorkspaceResource>(new NetworkVerifierWorkspaceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkVerifierWorkspaceData, NetworkVerifierWorkspaceResource>(new VerifierWorkspaces.GetAllAsyncCollectionResultOfT(
                 _verifierWorkspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -338,7 +338,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkVerifierWorkspaceData, NetworkVerifierWorkspaceResource>(new NetworkVerifierWorkspaceDataCollectionResultOfT(
+            return new PageableWrapper<NetworkVerifierWorkspaceData, NetworkVerifierWorkspaceResource>(new VerifierWorkspaces.GetAllCollectionResultOfT(
                 _verifierWorkspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

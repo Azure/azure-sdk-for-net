@@ -8,11 +8,11 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The kind of telemetry export endpoint. </summary>
-    internal readonly partial struct TelemetryEndpointKind : IEquatable<TelemetryEndpointKind>
+    public readonly partial struct TelemetryEndpointKind : IEquatable<TelemetryEndpointKind>
     {
         private readonly string _value;
         /// <summary> OpenTelemetry Protocol (OTLP) endpoint. </summary>
-        private const string OTLPValue = "OTLP";
+        private const string OtlpValue = "OTLP";
 
         /// <summary> Initializes a new instance of <see cref="TelemetryEndpointKind"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -23,9 +23,6 @@ namespace Azure.AI.Projects.Agents
 
             _value = value;
         }
-
-        /// <summary> OpenTelemetry Protocol (OTLP) endpoint. </summary>
-        public static TelemetryEndpointKind OTLP { get; } = new TelemetryEndpointKind(OTLPValue);
 
         /// <summary> Determines if two <see cref="TelemetryEndpointKind"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

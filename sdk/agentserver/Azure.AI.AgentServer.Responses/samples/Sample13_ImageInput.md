@@ -11,7 +11,7 @@ The server library deserializes all three into a `ResponseContentPart` whose `Ki
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Handle URL image input
@@ -45,7 +45,7 @@ public class ImageUrlHandler : ResponseHandler
             ? $"I received {imageUrls.Count} image(s). First URL: {imageUrls[0]}"
             : "No images found in the input.";
 
-        foreach (var evt in stream.OutputItemMessage(description))
+        foreach (var evt in stream.EmitOutputItemMessage(description))
             yield return evt;
 
         yield return stream.EmitCompleted();
@@ -80,9 +80,9 @@ public class ImageBase64Handler : ResponseHandler
             .ToList();
 
         string reply;
-        if (images.Count > 0 && DataUrl.TryDecodeBytes(images[0].InputImageUri, out byte[] imageBytes))
+        if (images.Count > 0 && DataUri.TryDecodeBytes(images[0].InputImageUri, out byte[] imageBytes))
         {
-            string? mediaType = DataUrl.GetMediaType(images[0].InputImageUri);
+            string? mediaType = DataUri.GetMediaType(images[0].InputImageUri);
             reply = $"Received a {mediaType ?? "unknown"} image ({imageBytes.Length} bytes).";
         }
         else
@@ -90,7 +90,7 @@ public class ImageBase64Handler : ResponseHandler
             reply = "No base64 images found in the input.";
         }
 
-        foreach (var evt in stream.OutputItemMessage(reply))
+        foreach (var evt in stream.EmitOutputItemMessage(reply))
             yield return evt;
 
         yield return stream.EmitCompleted();
@@ -128,7 +128,7 @@ public class ImageFileIdHandler : ResponseHandler
             ? $"Received {images.Count} image(s) by file ID. First: {images[0].InputImageFileId}"
             : "No file_id images found in the input.";
 
-        foreach (var evt in stream.OutputItemMessage(reply))
+        foreach (var evt in stream.EmitOutputItemMessage(reply))
             yield return evt;
 
         yield return stream.EmitCompleted();

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.NotificationHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NotificationHubAuthorizationRuleData, NotificationHubAuthorizationRuleResource>(new NotificationHubAuthorizationRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NotificationHubAuthorizationRuleData, NotificationHubAuthorizationRuleResource>(new SharedAccessAuthorizationRuleResources.GetAuthorizationRulesAsyncCollectionResultOfT(
                 _sharedAccessAuthorizationRuleResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.NotificationHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NotificationHubAuthorizationRuleData, NotificationHubAuthorizationRuleResource>(new NotificationHubAuthorizationRuleDataCollectionResultOfT(
+            return new PageableWrapper<NotificationHubAuthorizationRuleData, NotificationHubAuthorizationRuleResource>(new SharedAccessAuthorizationRuleResources.GetAuthorizationRulesCollectionResultOfT(
                 _sharedAccessAuthorizationRuleResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

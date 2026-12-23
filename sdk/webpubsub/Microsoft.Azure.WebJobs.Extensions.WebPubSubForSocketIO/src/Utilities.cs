@@ -22,6 +22,12 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
         private const string NamespaceGroupType = "0";
         private const string statusCodeProperty = "statusCode";
         private const string ackProperty = "ack";
+        private const string InvalidIdentifierMessage = "Room names, namespaces, and socket IDs must not contain invalid characters.";
+        internal const string NamespaceParameterName = nameof(SocketIOAction.Namespace);
+        internal const string RoomParameterName = nameof(AddSocketToRoomAction.Room);
+        internal const string SocketIdParameterName = nameof(AddSocketToRoomAction.SocketId);
+        internal const string RoomsParameterName = nameof(SendToRoomsAction.Rooms);
+        internal const string ExceptRoomsParameterName = nameof(SendToRoomsAction.ExceptRooms);
 
         public static string GetContentType(WebPubSubDataType dataType) =>
             dataType switch
@@ -185,28 +191,17 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
             return false;
         }
 
-        internal static void ValidateRoomJoinIdentifiers(string room, string @namespace, string socketId)
+        internal static void ValidateSocketRoomIdentifiers(string room, string @namespace, string socketId)
         {
-            ValidateRoomJoinIdentifier(room, nameof(AddSocketToRoomAction.Room));
-            ValidateRoomJoinIdentifier(@namespace, nameof(AddSocketToRoomAction.Namespace));
-            ValidateRoomJoinIdentifier(socketId, nameof(AddSocketToRoomAction.SocketId));
+            ValidateIdentifier(room, RoomParameterName);
+            ValidateIdentifier(@namespace, NamespaceParameterName);
+            ValidateIdentifier(socketId, SocketIdParameterName);
         }
 
-        // Unpaired UTF-16 surrogates can become U+FFFD either in the Functions host's JSON parser
-        // (before this extension sees the action) or in the default UTF-8 group-name encoder.
-        // For example, "\uD800" and "\uFFFD" can target the same group even though the application's
-        // room authorization compared them as different names.
-        //
-        // After JSON parsing, the original value is lost: strict UTF-8 encoding alone cannot
-        // distinguish a replaced surrogate from an intentional U+FFFD. We reject both unpaired
-        // surrogates and U+FFFD, knowingly disallowing legitimate U+FFFD in join identifiers.
-        // Valid surrogate pairs, including emoji, remain supported.
-        //
-        // Scope this restriction to joins so existing rooms can still receive messages and have
-        // members removed. This prevents new ambiguous joins; it does not remove existing members.
-        internal static void ValidateRoomJoinIdentifier(string value, string paramName)
+        // Namespaces, rooms, and socket IDs are encoded into group names, so they must be well-formed text.
+        internal static void ValidateIdentifier(string value, string paramName)
         {
-            // Keep the collector's existing null/empty validation.
+            // Null and empty values are handled by the callers' existing validation.
             if (value == null)
             {
                 return;
@@ -216,17 +211,16 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
             {
                 if (value[i] == '\uFFFD' || char.IsLowSurrogate(value[i]))
                 {
-                    throw new ArgumentException("Room join identifiers must not contain U+FFFD or unpaired UTF-16 surrogates.", paramName);
+                    throw new ArgumentException(InvalidIdentifierMessage, paramName);
                 }
 
                 if (char.IsHighSurrogate(value[i]))
                 {
                     if (i + 1 >= value.Length || !char.IsLowSurrogate(value[i + 1]))
                     {
-                        throw new ArgumentException("Room join identifiers must not contain U+FFFD or unpaired UTF-16 surrogates.", paramName);
+                        throw new ArgumentException(InvalidIdentifierMessage, paramName);
                     }
 
-                    // A paired low surrogate must not be rejected as an isolated one on the next iteration.
                     i++;
                 }
             }
@@ -234,17 +228,23 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
 
         public static string GetGroupNameByNamespace(string @namespace)
         {
-            return NamespaceGroupType + Separator + Base64UrlEncoder.Encode(@namespace) + Separator;
+            return NamespaceGroupType + Separator + EncodeIdentifier(@namespace, NamespaceParameterName) + Separator;
         }
 
-        public static string GetGroupNameByNamespaceRoom(string @namespace, string room)
+        public static string GetGroupNameByNamespaceRoom(string @namespace, string room, string roomParameterName = RoomParameterName)
         {
-            return $"{NamespaceGroupType}{Separator}{Base64UrlEncoder.Encode(@namespace)}{Separator}{Base64UrlEncoder.Encode(room)}";
+            return $"{NamespaceGroupType}{Separator}{EncodeIdentifier(@namespace, NamespaceParameterName)}{Separator}{EncodeIdentifier(room, roomParameterName)}";
         }
 
-        public static string GenerateRoomFilter(string @namespace, string room, bool containsNamespace)
+        private static string EncodeIdentifier(string value, string paramName)
         {
-            return GenerateRoomFilter(@namespace, new string[] { room }, null, containsNamespace);
+            ValidateIdentifier(value, paramName);
+            return Base64UrlEncoder.Encode(value);
+        }
+
+        public static string GenerateRoomFilter(string @namespace, string room, bool containsNamespace, string roomParameterName = RoomParameterName)
+        {
+            return GenerateRoomFilter(@namespace, new string[] { room }, null, containsNamespace, roomParameterName);
         }
 
         public static string GenerateExceptRoomFilter(string @namespace, string exceptRoom, bool containsNamespace)
@@ -252,7 +252,13 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
             return GenerateRoomFilter(@namespace, null, new string[] { exceptRoom }, containsNamespace);
         }
 
-        public static string GenerateRoomFilter(string @namespace, IList<string> rooms, IList<string> exceptRooms, bool containsNamespace)
+        public static string GenerateRoomFilter(
+            string @namespace,
+            IList<string> rooms,
+            IList<string> exceptRooms,
+            bool containsNamespace,
+            string roomsParameterName = RoomsParameterName,
+            string exceptRoomsParameterName = ExceptRoomsParameterName)
         {
             var filter = containsNamespace ? $"'{GetGroupNameByNamespace(@namespace)}' in groups" : string.Empty;
             if ((rooms == null || rooms.Count == 0) && (exceptRooms == null || exceptRooms.Count == 0))
@@ -262,20 +268,20 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
 
             if (rooms != null && rooms.Count > 0)
             {
-                filter = $"'{GetGroupNameByNamespaceRoom(@namespace, rooms[0])}' in groups";
+                filter = $"'{GetGroupNameByNamespaceRoom(@namespace, rooms[0], roomsParameterName)}' in groups";
                 for (int i = 1; i < rooms.Count; i++)
                 {
-                    filter += $" or '{GetGroupNameByNamespaceRoom(@namespace, rooms[i])}' in groups";
+                    filter += $" or '{GetGroupNameByNamespaceRoom(@namespace, rooms[i], roomsParameterName)}' in groups";
                 }
             }
 
             var denyFilter = string.Empty;
             if (exceptRooms != null && exceptRooms.Count > 0)
             {
-                denyFilter = $"not ('{GetGroupNameByNamespaceRoom(@namespace, exceptRooms[0])}' in groups)";
+                denyFilter = $"not ('{GetGroupNameByNamespaceRoom(@namespace, exceptRooms[0], exceptRoomsParameterName)}' in groups)";
                 for (int i = 1; i < exceptRooms.Count; i++)
                 {
-                    denyFilter += $" and not ('{GetGroupNameByNamespaceRoom(@namespace, exceptRooms[i])}' in groups)";
+                    denyFilter += $" and not ('{GetGroupNameByNamespaceRoom(@namespace, exceptRooms[i], exceptRoomsParameterName)}' in groups)";
                 }
             }
 

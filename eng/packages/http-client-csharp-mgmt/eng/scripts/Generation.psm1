@@ -162,9 +162,126 @@ function Generate-Versioning {
 }
 
 
+# Debugger attachment must happen one process at a time, with output streamed immediately.
+function Invoke-DebugGeneration {
+    [CmdletBinding()]
+    param ([Parameter(Mandatory = $true)][object[]]$Jobs)
+
+    foreach ($job in $Jobs) {
+        foreach ($command in $job.Commands) {
+            Invoke $command
+            if ($LASTEXITCODE -ne 0) {
+                throw "Generation failed for: $($job.Name)"
+            }
+        }
+    }
+}
+
+# Runs generation jobs concurrently. Each job is a hashtable with a Name, an OutputDir and an ordered list of Commands;
+# commands within a job run sequentially, jobs run in parallel. Output is grouped by job.
+function Invoke-ParallelGeneration {
+    param (
+      [Parameter(Mandatory = $true)]
+      [object[]]$Jobs,
+      [int]$ThrottleLimit = 0
+    )
+
+    if ($ThrottleLimit -le 0) {
+        $ThrottleLimit = $env:CSHARP_GENERATION_PARALLELISM ? [int]$env:CSHARP_GENERATION_PARALLELISM : [Environment]::ProcessorCount
+    }
+    $ThrottleLimit = [Math]::Max(1, $ThrottleLimit)
+
+    # Generation deletes every project file under its output directory, so a job whose output directory is
+    # nested inside another job's output directory is merged into that job and runs after it.
+    $mergedJobs = [System.Collections.Generic.List[hashtable]]::new()
+    foreach ($job in $Jobs | Sort-Object { $_.OutputDir ? ([System.IO.Path]::GetFullPath($_.OutputDir)).Length : 0 }) {
+        $root = $job.OutputDir ? [System.IO.Path]::GetFullPath($job.OutputDir).TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar : $null
+        $parent = $root ? ($mergedJobs | Where-Object { $_.Root -and $root.StartsWith($_.Root, [System.StringComparison]::OrdinalIgnoreCase) } | Select-Object -First 1) : $null
+        if ($parent) {
+            $parent.Name = "$($parent.Name), $($job.Name)"
+            $parent.Commands = @($parent.Commands) + @($job.Commands)
+        }
+        else {
+            $mergedJobs.Add(@{ Name = $job.Name; Root = $root; Commands = @($job.Commands) })
+        }
+    }
+    $Jobs = $mergedJobs.ToArray()
+
+    Write-Host "Running $($Jobs.Count) generation job(s) with parallelism $ThrottleLimit" -ForegroundColor Cyan
+    $stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+    $workingDirectory = $repoRoot
+    $useShell = $IsLinux -or $IsMacOS
+
+    $results = @($Jobs | ForEach-Object -ThrottleLimit $ThrottleLimit -Parallel {
+        $job = $_
+        $jobStopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+        $output = [System.Collections.Generic.List[string]]::new()
+        $executedCommands = [System.Collections.Generic.List[string]]::new()
+        $exitCode = 0
+
+        try {
+            $ErrorActionPreference = 'Stop'
+            Set-Location $using:workingDirectory
+            foreach ($command in $job.Commands) {
+                $executedCommands.Add($command)
+                $lines = if ($using:useShell) { sh -c "$command 2>&1" } else { cmd /c "$command 2>&1" }
+                foreach ($line in $lines) {
+                    $output.Add("$line")
+                }
+                if ($LASTEXITCODE -ne 0) {
+                    $exitCode = $LASTEXITCODE
+                    break
+                }
+            }
+        }
+        catch {
+            $output.Add($_.ToString())
+            $exitCode = 1
+        }
+
+        @{
+            Name     = $job.Name
+            ExitCode = $exitCode
+            Commands = $executedCommands.ToArray()
+            Output   = $output.ToArray()
+            Elapsed  = $jobStopwatch.Elapsed
+        }
+    })
+
+    $failed = @()
+    if ($results.Count -ne $Jobs.Count) {
+        $failed += @{ Name = 'missing worker result' }
+    }
+    foreach ($result in $results | Sort-Object { $_.Name }) {
+        foreach ($command in $result.Commands) {
+            Write-Host "> $command"
+        }
+        Write-Output $result.Output
+        if ($result.ExitCode -ne 0) {
+            Write-Host "Failed to generate $($result.Name) (exit code $($result.ExitCode))" -ForegroundColor Red
+            $failed += $result
+        }
+        else {
+            Write-Host "Generated $($result.Name) in $($result.Elapsed.ToString('mm\:ss\.ff'))"
+        }
+    }
+
+    Write-Host "Generation completed in $($stopwatch.Elapsed.ToString('hh\:mm\:ss\.ff'))" -ForegroundColor Cyan
+
+    if ($failed.Count -gt 0) {
+        $global:LASTEXITCODE = 1
+        throw "Generation failed for: $(($failed | ForEach-Object { $_.Name }) -join ', ')"
+    }
+
+    $global:LASTEXITCODE = 0
+}
+
+
 Export-ModuleMember -Function "Invoke"
 Export-ModuleMember -Function "Get-Mgmt-TspCommand"
 Export-ModuleMember -Function "Refresh-Mgmt-Build"
 Export-ModuleMember -Function "Compare-Paths"
 Export-ModuleMember -Function "Generate-Srv-Driven"
 Export-ModuleMember -Function "Generate-Versioning"
+Export-ModuleMember -Function "Invoke-ParallelGeneration"
+Export-ModuleMember -Function "Invoke-DebugGeneration"

@@ -80,8 +80,8 @@ internal sealed class ResponseContextImpl : ResponseContext
         _isSteeredTurn = isSteeredTurn;
         _pendingInputCountProvider = pendingInputCountProvider;
         _historyLimit = options?.Value.DefaultFetchHistoryCount ?? ResponsesServerOptions.DefaultFetchHistoryCountValue;
-        _steerable = options?.Value.SteerableConversations ?? false;
-        _resilientBackground = options?.Value.ResilientBackground ?? false;
+        _steerable = options?.Value.IsSteeringEnabled ?? false;
+        _resilientBackground = options?.Value.IsResilientBackgroundEnabled ?? false;
         _conversationChainId = new Lazy<string>(DeriveConversationChainId);
         _inputItemsResolved = new Lazy<Task<IReadOnlyList<Item>>>(() => ResolveInputItemsAsync(resolveReferences: true));
         _inputItemsUnresolved = new Lazy<Task<IReadOnlyList<Item>>>(() => ResolveInputItemsAsync(resolveReferences: false));
@@ -153,7 +153,7 @@ internal sealed class ResponseContextImpl : ResponseContext
                 "ExitForRecoveryAsync() cannot be called on a store=false response — there is no durable state to recover.");
         }
 
-        // Deferral only applies to resilient background responses (ResilientBackground=true +
+        // Deferral only applies to resilient background responses (IsResilientBackgroundEnabled=true +
         // background=true + store!=false). For any other configuration there is no next-lifetime
         // recovery to defer to, so completing without deferring matches the base no-op contract.
         var isResilientBackground = _resilientBackground

@@ -1,6 +1,6 @@
 # Release History
 
-## 1.3.0-beta.3 (Unreleased)
+## 1.3.0-beta.5 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,29 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.3.0-beta.4 (2026-12-17)
+
+### Features Added
+
+- Upgraded the service API version to `2026-12-10-preview`.
+- Added `ConfluentOfferDetail.SaasResourceId` (`ResourceIdentifier`) and the corresponding `ArmConfluentModelFactory.ConfluentOfferDetail` parameter for the ARM SaaS resource ID.
+
+## 1.3.0-beta.3 (2026-12-14)
+
+### Features Added
+
+- Upgraded the service API version to `2026-10-21-preview`.
+- Added Confluent monitor resources and tag rules for selecting Azure logs sent to Confluent.
+
+### Bugs Fixed
+
+- Restored JSON serialization and deserialization for the backward-compatible `SCClusterRecord` and `SCEnvironmentRecord` models.
+
+### Other Changes
+
+- Updated preview connector model names from `1.3.0-beta.2` with Confluent-specific names.
+- Updated preview `ActivateSaaSParameterContent.SaasGuid` (and its constructor and model factory parameters) from `string` to `Guid`.
 
 ## 1.3.0-beta.2 (2026-09-04)
 

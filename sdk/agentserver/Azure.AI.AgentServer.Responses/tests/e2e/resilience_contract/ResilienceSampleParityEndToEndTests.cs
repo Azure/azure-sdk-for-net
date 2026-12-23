@@ -62,7 +62,7 @@ public sealed class ResilienceSampleParityEndToEndTests
             using var factory = NewFactory(
                 root,
                 new TestHandler { EventFactory = ThreePhaseStreamingHandler },
-                o => o.ResilientBackground = true);
+                o => o.IsResilientBackgroundEnabled = true);
             using var client = factory.CreateClient();
 
             // Drive the published flow: a resilient background streaming POST.
@@ -133,7 +133,7 @@ public sealed class ResilienceSampleParityEndToEndTests
         {
             string phase = phaseOrder[i];
             string text = $"[{phase}] {prompt}";
-            foreach (var evt in stream.OutputItemMessage(text))
+            foreach (var evt in stream.EmitOutputItemMessage(text))
             {
                 yield return evt;
             }
@@ -170,8 +170,8 @@ public sealed class ResilienceSampleParityEndToEndTests
                 handler,
                 o =>
                 {
-                    o.ResilientBackground = resilientBackground;
-                    o.SteerableConversations = true;
+                    o.IsResilientBackgroundEnabled = resilientBackground;
+                    o.IsSteeringEnabled = true;
                 });
             using var client = factory.CreateClient();
 
@@ -258,8 +258,8 @@ public sealed class ResilienceSampleParityEndToEndTests
                 handler,
                 o =>
                 {
-                    o.ResilientBackground = true;
-                    o.SteerableConversations = false;
+                    o.IsResilientBackgroundEnabled = true;
+                    o.IsSteeringEnabled = false;
                 });
             using var client = factory.CreateClient();
 

@@ -1,0 +1,6 @@
+directory: specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway
+commit: 60432dfd80b8dcee0c2a64c294572e66fa77e445
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

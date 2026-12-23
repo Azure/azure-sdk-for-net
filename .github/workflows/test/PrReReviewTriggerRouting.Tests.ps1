@@ -216,6 +216,13 @@ BeforeAll {
     function Test-WorkflowCondition {
         param([string]$Expression, [System.Collections.IDictionary]$Context)
 
+        $hasStatusCheck = $Expression -match '\b(?:always|cancelled|failure|success)\('
+        if (-not $hasStatusCheck -and $Context.Contains('needs')) {
+            foreach ($need in $Context.needs.Values) {
+                if ($need.Contains('result') -and $need.result -ne 'success') { return $false }
+            }
+        }
+        $Expression = $Expression.Replace('!cancelled()', 'true').Replace('always()', 'true')
         return Test-ExpressionTruthy (Resolve-WorkflowExpression $Expression $Context)
     }
 
@@ -235,6 +242,33 @@ BeforeAll {
 }
 
 Describe 'pr-re-review trigger routing' {
+    It 'keeps setup actions pinned to an immutable commit after regeneration' {
+        $refs = [regex]::Matches(($LockLines -join "`n"), 'uses: github/gh-aw-actions/setup@(\S+)')
+        $refs.Count | Should -BeGreaterThan 0
+        foreach ($reference in $refs) {
+            $reference.Groups[1].Value | Should -Match '^[0-9a-f]{40}$'
+        }
+    }
+
+    It 'uses a gateway that labels nested review threads and trusts only the intended additional bots' {
+        $manifestLine = $LockLines | Where-Object { $_.StartsWith('# gh-aw-manifest: ', [StringComparison]::Ordinal) }
+        $manifestLine | Should -HaveCount 1
+        $manifest = $manifestLine.Substring('# gh-aw-manifest: '.Length) | ConvertFrom-Json
+        $gateway = @($manifest.containers | Where-Object { $_.image.StartsWith('ghcr.io/github/gh-aw-mcpg:', [StringComparison]::Ordinal) })
+        $gateway | Should -HaveCount 1
+        [version]($gateway[0].image -replace '^.*:v', '') | Should -BeGreaterOrEqual ([version]'0.5.2')
+        $agent = (Get-YamlSection (Get-YamlSection $LockLines 'jobs' 0) 'agent' 2) -join "`n"
+        $match = [regex]::Match($agent, '"trustedBots": (\[[^\r\n]*\])')
+        $match.Success | Should -BeTrue
+        $bots = @($match.Groups[1].Value | ConvertFrom-Json)
+        $bots | Should -HaveCount 3
+        foreach ($bot in 'azure-pipelines[bot]', 'copilot-pull-request-reviewer', 'copilot-pull-request-reviewer[bot]') {
+            $bots | Should -Contain $bot
+        }
+        $agent | Should -Match '"min-integrity": "\$GITHUB_MCP_GUARD_MIN_INTEGRITY"'
+        $agent | Should -Not -Match '"(guard-)?mode": "(filter|allow)"'
+    }
+
     It 'triggers only on synchronize and ready_for_review under <EventName>' -ForEach @(
         @{ EventName = 'pull_request' }
         @{ EventName = 'pull_request_target' }
@@ -289,8 +323,17 @@ Describe 'pr-re-review trigger routing' {
         # A failed or skipped gate leaves the output empty.
         @{ WithinCap = ''; Runs = $false }
     ) {
-        $needs = @{ activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }; size_gate = @{ outputs = @{ within_cap = $WithinCap } } }
+        $needs = @{ activation = @{ result = 'success'; outputs = @{ daily_ai_credits_exceeded = 'false' } }; notify_oversized_review = @{ result = 'skipped' }; size_gate = @{ result = 'success'; outputs = @{ within_cap = $WithinCap } } }
         Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
+    }
+
+    It 'does not start the agent when <Job> did not succeed' -ForEach @(
+        @{ Job = 'activation' }
+        @{ Job = 'size_gate' }
+    ) {
+        $needs = @{ activation = @{ result = 'success'; outputs = @{ daily_ai_credits_exceeded = 'false' } }; notify_oversized_review = @{ result = 'skipped' }; size_gate = @{ result = 'success'; outputs = @{ within_cap = 'true' } } }
+        $needs[$Job].result = 'failure'
+        Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -BeFalse
     }
 
     It 'keys workflow concurrency by event so the skipped twin run never cancels the real run' {

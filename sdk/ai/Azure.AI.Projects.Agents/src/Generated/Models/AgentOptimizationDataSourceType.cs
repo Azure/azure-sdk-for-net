@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Source types supported by optimization evaluation sets. </summary>
-    internal readonly partial struct AgentOptimizationDataSourceType : IEquatable<AgentOptimizationDataSourceType>
+    public readonly partial struct AgentOptimizationDataSourceType : IEquatable<AgentOptimizationDataSourceType>
     {
         private readonly string _value;
         /// <summary> Test cases supplied directly in the optimization request. </summary>

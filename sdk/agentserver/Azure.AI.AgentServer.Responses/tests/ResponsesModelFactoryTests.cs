@@ -26,7 +26,7 @@ public class ResponsesModelFactoryTests
     [Test]
     public void ResponsesModelFactory_Response_ReturnsValidInstance()
     {
-        var response = ResponsesModelFactory.ResponseObject(id: "resp_test");
+        var response = ResponsesModelFactory.ResponseResult(id: "resp_test");
         Assert.That(response, Is.Not.Null);
         Assert.That(response.Id, Is.EqualTo("resp_test"));
     }
@@ -34,7 +34,7 @@ public class ResponsesModelFactoryTests
     [Test]
     public void ResponsesModelFactory_Response_UsesNamedOptionalParameters()
     {
-        var response = ResponsesModelFactory.ResponseObject(
+        var response = ResponsesModelFactory.ResponseResult(
             id: "resp_test",
             model: "gpt-4o",
             status: ResponseStatus.Completed);
@@ -47,25 +47,12 @@ public class ResponsesModelFactoryTests
     [Test]
     public void ResponsesModelFactory_ResponseError_ReturnsValidInstance()
     {
-        var error = ResponsesModelFactory.ResponseErrorInfo(
+        var error = ResponsesModelFactory.ResponseError(
             code: ResponseErrorCode.ServerError,
             message: "Something went wrong");
 
         Assert.That(error, Is.Not.Null);
         Assert.That(error.Code, Is.EqualTo(ResponseErrorCode.ServerError));
         Assert.That(error.Message, Is.EqualTo("Something went wrong"));
-    }
-
-    [Test]
-    public void ResponsesModelFactory_ResponseCreatedEvent_ReturnsValidInstance()
-    {
-        var response = ResponsesModelFactory.ResponseObject(id: "resp_123", model: "gpt-4o");
-        var evt = ResponsesModelFactory.ResponseCreatedEvent(
-            response: response,
-            sequenceNumber: 1);
-
-        Assert.That(evt, Is.Not.Null);
-        Assert.That(evt.Response, Is.EqualTo(response));
-        Assert.That(evt.SequenceNumber, Is.EqualTo(1));
     }
 }

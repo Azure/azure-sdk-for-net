@@ -299,7 +299,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SiteRecoveryPolicyData, SiteRecoveryPolicyResource>(new SiteRecoveryPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SiteRecoveryPolicyData, SiteRecoveryPolicyResource>(new ReplicationPolicies.GetAllAsyncCollectionResultOfT(
                 _replicationPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SiteRecoveryPolicyData, SiteRecoveryPolicyResource>(new SiteRecoveryPolicyDataCollectionResultOfT(
+            return new PageableWrapper<SiteRecoveryPolicyData, SiteRecoveryPolicyResource>(new ReplicationPolicies.GetAllCollectionResultOfT(
                 _replicationPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
