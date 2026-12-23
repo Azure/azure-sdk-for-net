@@ -1,0 +1,6 @@
+directory: specification/migrate/resource-manager/Microsoft.Migrate/Collectors
+commit: 4ee029450264ef1191e33337d1853c715df968c4
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
