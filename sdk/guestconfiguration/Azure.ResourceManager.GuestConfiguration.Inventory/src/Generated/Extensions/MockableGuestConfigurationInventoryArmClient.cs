@@ -356,30 +356,30 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
 
         /// <summary> Get a specific firmware inventory item for a virtual machine. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<VmFirmwareResource> GetVmFirmware(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<VmFirmwareResource> GetVmFirmware(ResourceIdentifier scope, string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
-            return GetVmFirmwares(scope).Get(firmwareResourceName, cancellationToken);
+            return GetVmFirmwares(scope).Get(firmwareName, cancellationToken);
         }
 
         /// <summary> Get a specific firmware inventory item for a virtual machine. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<VmFirmwareResource>> GetVmFirmwareAsync(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<VmFirmwareResource>> GetVmFirmwareAsync(ResourceIdentifier scope, string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
-            return await GetVmFirmwares(scope).GetAsync(firmwareResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetVmFirmwares(scope).GetAsync(firmwareName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="ArcApplicationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -708,30 +708,30 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
 
         /// <summary> Get a specific firmware inventory item for an Arc machine. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ArcFirmwareResource> GetArcFirmware(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<ArcFirmwareResource> GetArcFirmware(ResourceIdentifier scope, string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
-            return GetArcFirmwares(scope).Get(firmwareResourceName, cancellationToken);
+            return GetArcFirmwares(scope).Get(firmwareName, cancellationToken);
         }
 
         /// <summary> Get a specific firmware inventory item for an Arc machine. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ArcFirmwareResource>> GetArcFirmwareAsync(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ArcFirmwareResource>> GetArcFirmwareAsync(ResourceIdentifier scope, string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
-            return await GetArcFirmwares(scope).GetAsync(firmwareResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetArcFirmwares(scope).GetAsync(firmwareName, cancellationToken).ConfigureAwait(false);
         }
     }
 }

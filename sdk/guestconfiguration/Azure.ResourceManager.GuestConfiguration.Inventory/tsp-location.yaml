@@ -1,5 +1,5 @@
 directory: specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory
-commit: 15a840e7fdb7e46421b1360e2aa80a7dcfb3dcf8
+commit: 286949486cbd27b12bc33240790ab9ebc3a73f1f
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

@@ -188,11 +188,46 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Tests
             Assert.That(items[1].Data.Properties.FirmwareClasses, Is.EqualTo(new[] { "TPM" }));
             Assert.That(requestedUris.All(u => u.Contains("/providers/Microsoft.HybridCompute/machines/test-arc-machine/providers/Microsoft.GuestConfiguration/firmwareResources")), Is.True);
 
-            ResourceIdentifier expectedVmId = VmFirmwareResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, VmName, "fw1");
+            ResourceIdentifier expectedVmId = VmFirmwareResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, VmName, firmwareName: "fw1");
             Assert.That(expectedVmId.ToString(), Is.EqualTo($"{VmScope}/providers/Microsoft.GuestConfiguration/firmwareResources/fw1"));
 
-            ResourceIdentifier expectedArcId = ArcFirmwareResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, MachineName, "fw1");
+            ResourceIdentifier expectedArcId = ArcFirmwareResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, MachineName, firmwareName: "fw1");
             Assert.That(expectedArcId.ToString(), Is.EqualTo($"{ArcScope}/providers/Microsoft.GuestConfiguration/firmwareResources/fw1"));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public async Task GetFirmware_SyncAndAsync_PreservesFirmwareResourcesRoute(bool isArc)
+        {
+            ResourceIdentifier scope = isArc ? ArcScope : VmScope;
+            string resourceId = $"{scope}/providers/Microsoft.GuestConfiguration/firmwareResources/fw1";
+            string json = "{" +
+                $"\"id\":\"{resourceId}\"," +
+                "\"name\":\"fw1\"," +
+                "\"type\":\"Microsoft.GuestConfiguration/firmwareResources\"," +
+                "\"properties\":{\"firmwareClasses\":[\"UEFI\"]}" +
+            "}";
+            var requestedUris = new List<Uri>();
+            ArmClient client = CreateMockArmClient(request =>
+            {
+                requestedUris.Add(request.Uri.ToUri());
+                return CreateJsonResponse(200, json);
+            });
+
+            GuestConfigurationInventoryFirmwareData syncData = isArc
+                ? client.GetArcFirmware(ArcScope, firmwareName: "fw1").Value.Data
+                : client.GetVmFirmware(VmScope, firmwareName: "fw1").Value.Data;
+            GuestConfigurationInventoryFirmwareData asyncData = isArc
+                ? (await client.GetArcFirmwareAsync(ArcScope, firmwareName: "fw1")).Value.Data
+                : (await client.GetVmFirmwareAsync(VmScope, firmwareName: "fw1")).Value.Data;
+
+            Assert.That(syncData.Id.ToString(), Is.EqualTo(resourceId));
+            Assert.That(syncData.Properties.FirmwareClasses, Is.EqualTo(new[] { "UEFI" }));
+            Assert.That(asyncData.Id.ToString(), Is.EqualTo(resourceId));
+            Assert.That(asyncData.Properties.FirmwareClasses, Is.EqualTo(new[] { "UEFI" }));
+            Assert.That(requestedUris.Count, Is.EqualTo(2));
+            Assert.That(requestedUris.All(uri => uri.AbsolutePath == resourceId), Is.True);
+            Assert.That(requestedUris.All(uri => uri.Query.Contains("api-version=2026-03-19-preview")), Is.True);
         }
 
         [Test]

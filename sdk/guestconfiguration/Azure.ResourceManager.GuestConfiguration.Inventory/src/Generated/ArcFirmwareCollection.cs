@@ -71,13 +71,13 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<ArcFirmwareResource>> GetAsync(string firmwareResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<ArcFirmwareResource>> GetAsync(string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
             using DiagnosticScope scope = _arcFirmwaresClientDiagnostics.CreateScope("ArcFirmwareCollection.Get");
             scope.Start();
@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareResourceName, context);
+                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<GuestConfigurationInventoryFirmwareData> response = Response.FromValue(GuestConfigurationInventoryFirmwareData.FromResponse(result), result);
                 if (response.Value == null)
@@ -120,13 +120,13 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<ArcFirmwareResource> Get(string firmwareResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<ArcFirmwareResource> Get(string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
             using DiagnosticScope scope = _arcFirmwaresClientDiagnostics.CreateScope("ArcFirmwareCollection.Get");
             scope.Start();
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareResourceName, context);
+                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<GuestConfigurationInventoryFirmwareData> response = Response.FromValue(GuestConfigurationInventoryFirmwareData.FromResponse(result), result);
                 if (response.Value == null)
@@ -237,13 +237,13 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<bool>> ExistsAsync(string firmwareResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<bool>> ExistsAsync(string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
             using DiagnosticScope scope = _arcFirmwaresClientDiagnostics.CreateScope("ArcFirmwareCollection.Exists");
             scope.Start();
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareResourceName, context);
+                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<GuestConfigurationInventoryFirmwareData> response = default;
@@ -294,13 +294,13 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<bool> Exists(string firmwareResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<bool> Exists(string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
             using DiagnosticScope scope = _arcFirmwaresClientDiagnostics.CreateScope("ArcFirmwareCollection.Exists");
             scope.Start();
@@ -310,7 +310,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareResourceName, context);
+                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<GuestConfigurationInventoryFirmwareData> response = default;
@@ -351,13 +351,13 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<ArcFirmwareResource>> GetIfExistsAsync(string firmwareResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<NullableResponse<ArcFirmwareResource>> GetIfExistsAsync(string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
             using DiagnosticScope scope = _arcFirmwaresClientDiagnostics.CreateScope("ArcFirmwareCollection.GetIfExists");
             scope.Start();
@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareResourceName, context);
+                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<GuestConfigurationInventoryFirmwareData> response = default;
@@ -412,13 +412,13 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<ArcFirmwareResource> GetIfExists(string firmwareResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual NullableResponse<ArcFirmwareResource> GetIfExists(string firmwareName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+            Argument.AssertNotNullOrEmpty(firmwareName, nameof(firmwareName));
 
             using DiagnosticScope scope = _arcFirmwaresClientDiagnostics.CreateScope("ArcFirmwareCollection.GetIfExists");
             scope.Start();
@@ -428,7 +428,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareResourceName, context);
+                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, firmwareName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<GuestConfigurationInventoryFirmwareData> response = default;

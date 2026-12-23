@@ -601,15 +601,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<VmFirmwareResource> GetVmFirmware(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public static Response<VmFirmwareResource> GetVmFirmware(this ArmClient client, ResourceIdentifier scope, string firmwareName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmware(scope, firmwareResourceName, cancellationToken);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmware(scope, firmwareName, cancellationToken);
         }
 
         /// <summary>
@@ -621,15 +621,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<VmFirmwareResource>> GetVmFirmwareAsync(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public static async Task<Response<VmFirmwareResource>> GetVmFirmwareAsync(this ArmClient client, ResourceIdentifier scope, string firmwareName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmwareAsync(scope, firmwareResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmwareAsync(scope, firmwareName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1209,15 +1209,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ArcFirmwareResource> GetArcFirmware(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public static Response<ArcFirmwareResource> GetArcFirmware(this ArmClient client, ResourceIdentifier scope, string firmwareName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmware(scope, firmwareResourceName, cancellationToken);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmware(scope, firmwareName, cancellationToken);
         }
 
         /// <summary>
@@ -1229,15 +1229,15 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="firmwareResourceName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
+        /// <param name="firmwareName"> The firmware class, used as the unique identifier for the firmware inventory item. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ArcFirmwareResource>> GetArcFirmwareAsync(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public static async Task<Response<ArcFirmwareResource>> GetArcFirmwareAsync(this ArmClient client, ResourceIdentifier scope, string firmwareName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmwareAsync(scope, firmwareResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmwareAsync(scope, firmwareName, cancellationToken).ConfigureAwait(false);
         }
     }
 }
