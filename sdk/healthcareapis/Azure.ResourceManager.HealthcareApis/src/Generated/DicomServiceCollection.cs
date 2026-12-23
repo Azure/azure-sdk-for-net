@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DicomServiceData, DicomServiceResource>(new DicomServiceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DicomServiceData, DicomServiceResource>(new DicomServices.GetByWorkspaceAsyncCollectionResultOfT(
                 _dicomServicesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DicomServiceData, DicomServiceResource>(new DicomServiceDataCollectionResultOfT(
+            return new PageableWrapper<DicomServiceData, DicomServiceResource>(new DicomServices.GetByWorkspaceCollectionResultOfT(
                 _dicomServicesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRouteGatewayData, ExpressRouteGatewayResource>(new ExpressRouteGatewayDataAsyncCollectionResultOfT(_expressRouteGatewaysRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ExpressRouteGatewayCollection.GetAll"), data => new ExpressRouteGatewayResource(Client, data));
+            return new AsyncPageableWrapper<ExpressRouteGatewayData, ExpressRouteGatewayResource>(new ExpressRouteGateways.GetByResourceGroupAsyncCollectionResultOfT(_expressRouteGatewaysRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ExpressRouteGatewayCollection.GetAll"), data => new ExpressRouteGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRouteGatewayData, ExpressRouteGatewayResource>(new ExpressRouteGatewayDataCollectionResultOfT(_expressRouteGatewaysRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ExpressRouteGatewayCollection.GetAll"), data => new ExpressRouteGatewayResource(Client, data));
+            return new PageableWrapper<ExpressRouteGatewayData, ExpressRouteGatewayResource>(new ExpressRouteGateways.GetByResourceGroupCollectionResultOfT(_expressRouteGatewaysRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ExpressRouteGatewayCollection.GetAll"), data => new ExpressRouteGatewayResource(Client, data));
         }
 
         /// <summary>

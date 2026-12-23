@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.NetApp
         {
             TryGetApiVersion(NetAppClusterPeerResource.ResourceType, out string netAppClusterPeerApiVersion);
             _clusterPeersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetApp", NetAppClusterPeerResource.ResourceType.Namespace, Diagnostics);
-            _clusterPeersRestClient = new ClusterPeers(_clusterPeersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, netAppClusterPeerApiVersion ?? "2026-09-15-preview");
+            _clusterPeersRestClient = new ClusterPeers(_clusterPeersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, netAppClusterPeerApiVersion ?? "2026-10-15-preview");
             ValidateResourceId(id);
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppClusterPeerData, NetAppClusterPeerResource>(new NetAppClusterPeerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetAppClusterPeerData, NetAppClusterPeerResource>(new ClusterPeers.GetByParentAsyncCollectionResultOfT(
                 _clusterPeersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppClusterPeerData, NetAppClusterPeerResource>(new NetAppClusterPeerDataCollectionResultOfT(
+            return new PageableWrapper<NetAppClusterPeerData, NetAppClusterPeerResource>(new ClusterPeers.GetByParentCollectionResultOfT(
                 _clusterPeersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -347,7 +347,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -408,7 +408,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

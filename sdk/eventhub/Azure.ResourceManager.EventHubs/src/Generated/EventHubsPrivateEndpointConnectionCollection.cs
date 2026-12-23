@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventHubsPrivateEndpointConnectionData, EventHubsPrivateEndpointConnectionResource>(new EventHubsPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EventHubsPrivateEndpointConnectionData, EventHubsPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventHubsPrivateEndpointConnectionData, EventHubsPrivateEndpointConnectionResource>(new EventHubsPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<EventHubsPrivateEndpointConnectionData, EventHubsPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

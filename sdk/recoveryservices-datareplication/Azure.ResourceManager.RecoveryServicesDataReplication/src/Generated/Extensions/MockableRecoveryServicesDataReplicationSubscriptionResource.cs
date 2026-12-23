@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataReplicationVaultData, DataReplicationVaultResource>(new DataReplicationVaultDataAsync0CollectionResultOfT(VaultRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRecoveryServicesDataReplicationSubscriptionResource.GetDataReplicationVaults"), data => new DataReplicationVaultResource(Client, data));
+            return new AsyncPageableWrapper<DataReplicationVaultData, DataReplicationVaultResource>(new Vault.GetBySubscriptionAsyncCollectionResultOfT(VaultRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRecoveryServicesDataReplicationSubscriptionResource.GetDataReplicationVaults"), data => new DataReplicationVaultResource(Client, data));
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataReplicationVaultData, DataReplicationVaultResource>(new DataReplicationVaultData0CollectionResultOfT(VaultRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRecoveryServicesDataReplicationSubscriptionResource.GetDataReplicationVaults"), data => new DataReplicationVaultResource(Client, data));
+            return new PageableWrapper<DataReplicationVaultData, DataReplicationVaultResource>(new Vault.GetBySubscriptionCollectionResultOfT(VaultRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRecoveryServicesDataReplicationSubscriptionResource.GetDataReplicationVaults"), data => new DataReplicationVaultResource(Client, data));
         }
 
         /// <summary>
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataReplicationFabricData, DataReplicationFabricResource>(new DataReplicationFabricDataAsync0CollectionResultOfT(FabricRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRecoveryServicesDataReplicationSubscriptionResource.GetDataReplicationFabrics"), data => new DataReplicationFabricResource(Client, data));
+            return new AsyncPageableWrapper<DataReplicationFabricData, DataReplicationFabricResource>(new Fabric.GetBySubscriptionAsyncCollectionResultOfT(FabricRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRecoveryServicesDataReplicationSubscriptionResource.GetDataReplicationFabrics"), data => new DataReplicationFabricResource(Client, data));
         }
 
         /// <summary>
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataReplicationFabricData, DataReplicationFabricResource>(new DataReplicationFabricData0CollectionResultOfT(FabricRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRecoveryServicesDataReplicationSubscriptionResource.GetDataReplicationFabrics"), data => new DataReplicationFabricResource(Client, data));
+            return new PageableWrapper<DataReplicationFabricData, DataReplicationFabricResource>(new Fabric.GetBySubscriptionCollectionResultOfT(FabricRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRecoveryServicesDataReplicationSubscriptionResource.GetDataReplicationFabrics"), data => new DataReplicationFabricResource(Client, data));
         }
 
         /// <summary>

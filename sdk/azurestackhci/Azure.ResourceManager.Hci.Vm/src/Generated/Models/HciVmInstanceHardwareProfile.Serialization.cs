@@ -89,10 +89,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 writer.WritePropertyName("memoryMB"u8);
                 writer.WriteNumberValue(MemoryInMB.Value);
             }
-            if (Optional.IsDefined(DynamicMemoryConfig))
+            if (Optional.IsDefined(DynamicMemoryConfiguration))
             {
                 writer.WritePropertyName("dynamicMemoryConfig"u8);
-                writer.WriteObjectValue(DynamicMemoryConfig, options);
+                writer.WriteObjectValue(DynamicMemoryConfiguration, options);
             }
             if (Optional.IsCollectionDefined(VirtualMachineGPUs))
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             HciVmSize? vmSize = default;
             int? processors = default;
             long? memoryInMB = default;
-            HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfig = default;
+            HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfiguration = default;
             IList<HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     {
                         continue;
                     }
-                    dynamicMemoryConfig = HciVmInstanceHardwareProfileDynamicMemoryConfiguration.DeserializeHciVmInstanceHardwareProfileDynamicMemoryConfiguration(prop.Value, options);
+                    dynamicMemoryConfiguration = HciVmInstanceHardwareProfileDynamicMemoryConfiguration.DeserializeHciVmInstanceHardwareProfileDynamicMemoryConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("virtualMachineGPUs"u8))
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 vmSize,
                 processors,
                 memoryInMB,
-                dynamicMemoryConfig,
+                dynamicMemoryConfiguration,
                 virtualMachineGPUs ?? new ChangeTrackingList<HciVmInstanceHardwareProfileGpuConfiguration>(),
                 additionalBinaryDataProperties);
         }

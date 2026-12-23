@@ -18,7 +18,7 @@ public sealed class TaskStreamAdoptionTests
     {
         using var registry = new CountingEventStreamRegistry();
         using var factory = new TestWebApplicationFactory(
-            configureOptions: options => options.ResilientBackground = true,
+            configureOptions: options => options.IsResilientBackgroundEnabled = true,
             configureTestServices: services =>
                 services.AddSingleton<AgentEventStreamRegistry>(registry));
         using var client = factory.CreateClient();

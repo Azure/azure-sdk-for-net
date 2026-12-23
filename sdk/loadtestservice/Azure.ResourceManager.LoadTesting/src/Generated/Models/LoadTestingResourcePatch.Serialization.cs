@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
             }
             ManagedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
-            LoadTestResourceUpdateProperties properties = default;
+            LoadTestingResourceUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
                     {
                         continue;
                     }
-                    properties = LoadTestResourceUpdateProperties.DeserializeLoadTestResourceUpdateProperties(prop.Value, options);
+                    properties = LoadTestingResourceUpdateProperties.DeserializeLoadTestingResourceUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

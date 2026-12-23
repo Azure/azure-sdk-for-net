@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConnectedClusterLoadBalancerData, ConnectedClusterLoadBalancerResource>(new ConnectedClusterLoadBalancerDataAsyncCollectionResultOfT(_loadBalancersRestClient, Id.ToString(), context, "ConnectedClusterLoadBalancerCollection.GetAll"), data => new ConnectedClusterLoadBalancerResource(Client, data));
+            return new AsyncPageableWrapper<ConnectedClusterLoadBalancerData, ConnectedClusterLoadBalancerResource>(new LoadBalancers.GetAllAsyncCollectionResultOfT(_loadBalancersRestClient, Id.ToString(), context, "ConnectedClusterLoadBalancerCollection.GetAll"), data => new ConnectedClusterLoadBalancerResource(Client, data));
         }
 
         /// <summary>
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConnectedClusterLoadBalancerData, ConnectedClusterLoadBalancerResource>(new ConnectedClusterLoadBalancerDataCollectionResultOfT(_loadBalancersRestClient, Id.ToString(), context, "ConnectedClusterLoadBalancerCollection.GetAll"), data => new ConnectedClusterLoadBalancerResource(Client, data));
+            return new PageableWrapper<ConnectedClusterLoadBalancerData, ConnectedClusterLoadBalancerResource>(new LoadBalancers.GetAllCollectionResultOfT(_loadBalancersRestClient, Id.ToString(), context, "ConnectedClusterLoadBalancerCollection.GetAll"), data => new ConnectedClusterLoadBalancerResource(Client, data));
         }
 
         /// <summary>

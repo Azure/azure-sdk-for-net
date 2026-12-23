@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlManagedInstanceData, SqlManagedInstanceResource>(new SqlManagedInstanceDataAsyncCollectionResultOfT(_sqlManagedInstancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlManagedInstanceCollection.GetAll"), data => new SqlManagedInstanceResource(Client, data));
+            return new AsyncPageableWrapper<SqlManagedInstanceData, SqlManagedInstanceResource>(new SqlManagedInstances.GetByResourceGroupAsyncCollectionResultOfT(_sqlManagedInstancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlManagedInstanceCollection.GetAll"), data => new SqlManagedInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlManagedInstanceData, SqlManagedInstanceResource>(new SqlManagedInstanceDataCollectionResultOfT(_sqlManagedInstancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlManagedInstanceCollection.GetAll"), data => new SqlManagedInstanceResource(Client, data));
+            return new PageableWrapper<SqlManagedInstanceData, SqlManagedInstanceResource>(new SqlManagedInstances.GetByResourceGroupCollectionResultOfT(_sqlManagedInstancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlManagedInstanceCollection.GetAll"), data => new SqlManagedInstanceResource(Client, data));
         }
 
         /// <summary>

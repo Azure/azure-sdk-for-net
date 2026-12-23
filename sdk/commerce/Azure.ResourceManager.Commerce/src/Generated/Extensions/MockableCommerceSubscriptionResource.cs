@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.Commerce.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CommerceUsageAggregationAsyncCollectionResultOfT(
+            return new UsageAggregates.GetUsageAggregatesAsyncCollectionResultOfT(
                 UsageAggregatesRestClient,
                 Id.SubscriptionId,
                 reportedStartsOn,
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.Commerce.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CommerceUsageAggregationCollectionResultOfT(
+            return new UsageAggregates.GetUsageAggregatesCollectionResultOfT(
                 UsageAggregatesRestClient,
                 Id.SubscriptionId,
                 reportedStartsOn,

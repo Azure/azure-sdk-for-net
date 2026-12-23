@@ -62,7 +62,7 @@ public static class ResponsesServerEndpointRouteBuilderExtensions
         {
             IServiceProvider provider = context.HttpContext.RequestServices;
             ResponsesServerOptions options = provider.GetRequiredService<IOptions<ResponsesServerOptions>>().Value;
-            bool enabled = options.ResilientBackground || options.SteerableConversations;
+            bool enabled = options.IsResilientBackgroundEnabled || options.IsSteeringEnabled;
             using (provider.EnterResilientTaskScope("responses", enabled))
             {
                 object? result = await next(context);
@@ -115,7 +115,7 @@ public static class ResponsesServerEndpointRouteBuilderExtensions
     /// <summary>
     /// Fails loudly at startup when resilient background responses are enabled but the composed
     /// persistence providers cannot survive a process restart. Enabling
-    /// <see cref="ResponsesServerOptions.ResilientBackground"/> promises that a background response
+    /// <see cref="ResponsesServerOptions.IsResilientBackgroundEnabled"/> promises that a background response
     /// interrupted by a crash or graceful shutdown is re-invoked after the sandbox auto-recovers;
     /// that promise cannot be kept if response state lives only in memory. Rather than silently
     /// downgrading to weaker durability, the server refuses to start and names the offending
@@ -126,7 +126,7 @@ public static class ResponsesServerEndpointRouteBuilderExtensions
         // Wires up internal implementation types that use OpenAI experimental types; nothing experimental is exposed to the caller.
 #pragma warning disable OPENAI001
         var options = services.GetService<Microsoft.Extensions.Options.IOptions<ResponsesServerOptions>>()?.Value;
-        if (options is null || (!options.ResilientBackground && !options.SteerableConversations))
+        if (options is null || (!options.IsResilientBackgroundEnabled && !options.IsSteeringEnabled))
         {
             return;
         }
@@ -137,18 +137,18 @@ public static class ResponsesServerEndpointRouteBuilderExtensions
         if (!resilientTasksEnabled)
         {
             throw new InvalidOperationException(
-                "ResilientBackground/SteerableConversations requires the Core resilient-task runtime. " +
+                "IsResilientBackgroundEnabled/IsSteeringEnabled requires the Core resilient-task runtime. " +
                 "Ensure AddResponsesServer() is registered before host startup and restore " +
                 "the Core resilient-task runtime if its registration was replaced.");
         }
 
-        if (options.ResilientBackground)
+        if (options.IsResilientBackgroundEnabled)
         {
             var provider = services.GetService<ResponsesProvider>();
             if (provider is null)
             {
                 throw new InvalidOperationException(
-                    "ResilientBackground is enabled but no ResponsesProvider is registered. " +
+                    "IsResilientBackgroundEnabled is enabled but no ResponsesProvider is registered. " +
                     "Call AddResponsesServer() (which registers a durable file-backed provider for " +
                     "resilient local operation) or register a resilient-capable ResponsesProvider " +
                     "before calling MapResponsesServer().");
@@ -157,12 +157,12 @@ public static class ResponsesServerEndpointRouteBuilderExtensions
             if (provider is Internal.InMemoryResponsesProvider)
             {
                 throw new InvalidOperationException(
-                    "ResilientBackground is enabled but the registered ResponsesProvider is the " +
+                    "IsResilientBackgroundEnabled is enabled but the registered ResponsesProvider is the " +
                     "in-memory provider, whose state does not survive a process restart. Resilient " +
                     "background responses require a durable provider (the SDK selects a file-backed " +
                     "provider automatically for local resilient operation, or a hosted storage " +
                     "provider in a hosted environment). Register a durable ResponsesProvider or " +
-                    "disable ResilientBackground.");
+                    "disable IsResilientBackgroundEnabled.");
             }
         }
 
@@ -174,12 +174,12 @@ public static class ResponsesServerEndpointRouteBuilderExtensions
         // unregistered" desync can no longer occur. This defensive guard remains as a safety net: if
         // a consumer somehow removed the task subsystem while a resilient/steerable option is
         // enabled, it fails loud at startup rather than as a per-request 500.
-        if ((options.ResilientBackground || options.SteerableConversations)
+        if ((options.IsResilientBackgroundEnabled || options.IsSteeringEnabled)
             && services.GetKeyedService<Core.Tasks.TaskDefinition<Internal.Resilience.ResponseTaskInput, Internal.Resilience.ResponseTaskOutput>>(
                 Internal.Resilience.ResponsesResilientTaskHandler.OneShotTaskName) is null)
         {
             throw new InvalidOperationException(
-                "ResilientBackground/SteerableConversations is enabled but the Core resilient-task " +
+                "IsResilientBackgroundEnabled/IsSteeringEnabled is enabled but the Core resilient-task " +
                 "subsystem is not registered. AddResponsesServer() composes it for both " +
                 "local and hosted hosts; if you removed or replaced the task subsystem registration, restore it " +
                 "or disable the resilient/steerable options.");

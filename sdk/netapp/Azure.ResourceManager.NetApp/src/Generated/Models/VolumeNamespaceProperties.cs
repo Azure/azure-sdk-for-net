@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <summary> Initializes a new instance of <see cref="VolumeNamespaceProperties"/>. </summary>
         /// <param name="originVolume"> Indicates whether this volume is designated as an origin for cache volumes. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VolumeNamespaceProperties(OriginVolume? originVolume, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VolumeNamespaceProperties(NetAppOriginVolumeState? originVolume, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OriginVolume = originVolume;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Indicates whether this volume is designated as an origin for cache volumes. </summary>
-        public OriginVolume? OriginVolume { get; set; }
+        public NetAppOriginVolumeState? OriginVolume { get; set; }
     }
 }

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutoscaleSettingData, AutoscaleSettingResource>(new AutoscaleSettingDataAsyncCollectionResultOfT(_autoscaleSettingsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AutoscaleSettingCollection.GetAll"), data => new AutoscaleSettingResource(Client, data));
+            return new AsyncPageableWrapper<AutoscaleSettingData, AutoscaleSettingResource>(new AutoscaleSettings.GetByResourceGroupAsyncCollectionResultOfT(_autoscaleSettingsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AutoscaleSettingCollection.GetAll"), data => new AutoscaleSettingResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutoscaleSettingData, AutoscaleSettingResource>(new AutoscaleSettingDataCollectionResultOfT(_autoscaleSettingsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AutoscaleSettingCollection.GetAll"), data => new AutoscaleSettingResource(Client, data));
+            return new PageableWrapper<AutoscaleSettingData, AutoscaleSettingResource>(new AutoscaleSettings.GetByResourceGroupCollectionResultOfT(_autoscaleSettingsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AutoscaleSettingCollection.GetAll"), data => new AutoscaleSettingResource(Client, data));
         }
 
         /// <summary>

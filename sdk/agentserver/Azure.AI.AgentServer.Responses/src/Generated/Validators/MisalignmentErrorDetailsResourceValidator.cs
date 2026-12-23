@@ -45,6 +45,13 @@ internal static partial class MisalignmentErrorDetailsResourceValidator
                 errors.Add(new ValidationError("$.error_type", $"Expected string, got {errorTypeProp.ValueKind}"));
         }
 
+        // Optional: review_target
+        if (element.TryGetProperty("review_target", out var reviewTargetProp) && reviewTargetProp.ValueKind != JsonValueKind.Null)
+        {
+            if (reviewTargetProp.ValueKind != JsonValueKind.String)
+                errors.Add(new ValidationError("$.review_target", $"Expected string, got {reviewTargetProp.ValueKind}"));
+        }
+
         // Optional: steer
         if (element.TryGetProperty("steer", out var steerProp))
         {

@@ -138,5 +138,19 @@ namespace Azure.Messaging.WebPubSub.Client.Tests
             Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () => await _wpsClient.SendToGroupAsync("group", BinaryData.FromString("test"), WebPubSubDataType.Text, -1));
             Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () => await _wpsClient.SendEventAsync("event", BinaryData.FromString("test"), WebPubSubDataType.Text, -1));
         }
+
+        [TestCase("1,\"group\":\"other\"")]
+        [TestCase("{\"m\":1},\"type\":\"leaveGroup\",\"group\":\"other\"")]
+        [TestCase("{\"m\":1},\"ackId\":42")]
+        [TestCase("not json")]
+        [TestCase("")]
+        public void OperationWithInvalidJsonContentTest(string content)
+        {
+            var data = BinaryData.FromString(content);
+            Assert.ThrowsAsync<ArgumentException>(async () => await _wpsClient.SendToGroupAsync("group", data, WebPubSubDataType.Json));
+            Assert.ThrowsAsync<ArgumentException>(async () => await _wpsClient.SendEventAsync("event", data, WebPubSubDataType.Json));
+            Assert.ThrowsAsync<ArgumentException>(async () => await _wpsClient.InvokeEventAsync("event", data, WebPubSubDataType.Json));
+            _protocolMoc.Verify(p => p.GetMessageBytes(It.IsAny<WebPubSubMessage>()), Times.Never);
+        }
     }
 }

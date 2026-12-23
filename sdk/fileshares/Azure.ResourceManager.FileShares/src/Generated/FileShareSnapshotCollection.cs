@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.FileShares
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FileShareSnapshotData, FileShareSnapshotResource>(new FileShareSnapshotDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FileShareSnapshotData, FileShareSnapshotResource>(new FileShareSnapshots.GetByFileShareAsyncCollectionResultOfT(
                 _fileShareSnapshotsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.FileShares
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FileShareSnapshotData, FileShareSnapshotResource>(new FileShareSnapshotDataCollectionResultOfT(
+            return new PageableWrapper<FileShareSnapshotData, FileShareSnapshotResource>(new FileShareSnapshots.GetByFileShareCollectionResultOfT(
                 _fileShareSnapshotsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

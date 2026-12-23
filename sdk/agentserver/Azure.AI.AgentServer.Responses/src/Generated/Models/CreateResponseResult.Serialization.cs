@@ -137,10 +137,17 @@ namespace Azure.AI.AgentServer.Responses
                     writer.WriteNull("top_p"u8);
                 }
             }
-            if (Optional.IsDefined(User))
+            if (Optional.IsDefined(User, _userIsDefined))
             {
-                writer.WritePropertyName("user"u8);
-                writer.WriteStringValue(User);
+                if (User != null)
+                {
+                    writer.WritePropertyName("user"u8);
+                    writer.WriteStringValue(User);
+                }
+                else
+                {
+                    writer.WriteNull("user"u8);
+                }
             }
             if (Optional.IsDefined(SafetyIdentifier, _safetyIdentifierIsDefined))
             {
@@ -229,7 +236,7 @@ namespace Azure.AI.AgentServer.Responses
             {
                 writer.WritePropertyName("tools"u8);
                 writer.WriteStartArray();
-                foreach (Tool item in Tools)
+                foreach (ResponseTool item in Tools)
                 {
                     if (item == null)
                     {
@@ -257,6 +264,11 @@ namespace Azure.AI.AgentServer.Responses
             {
                 writer.WritePropertyName("prompt"u8);
                 writer.WriteObjectValue(Prompt, options);
+            }
+            if (Optional.IsDefined(Image))
+            {
+                writer.WritePropertyName("image"u8);
+                writer.WriteObjectValue(Image, options);
             }
             if (Optional.IsDefined(ServiceTier, _serviceTierIsDefined))
             {
@@ -291,6 +303,15 @@ namespace Azure.AI.AgentServer.Responses
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status.Value.ToSerialString());
             }
+            if (Optional.IsDefined(AccessPrograms))
+            {
+                writer.WritePropertyName("access_programs"u8);
+                writer.WriteObjectValue(AccessPrograms, options);
+            }
+            else
+            {
+                writer.WriteNull("access_programs"u8);
+            }
             writer.WritePropertyName("created_at"u8);
             writer.WriteNumberValue(CreatedOn, "U");
             if (Optional.IsDefined(CompletedOn, _completedOnIsDefined))
@@ -324,6 +345,16 @@ namespace Azure.AI.AgentServer.Responses
             else
             {
                 writer.WriteNull("incomplete_details"u8);
+            }
+            if (Optional.IsCollectionDefined(InputTransformations))
+            {
+                writer.WritePropertyName("input_transformations"u8);
+                writer.WriteStartArray();
+                foreach (ReasoningInputTransformation item in InputTransformations)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
             }
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
             writer.WritePropertyName("output"u8);
@@ -382,12 +413,24 @@ namespace Azure.AI.AgentServer.Responses
                 }
             }
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
-            if (Optional.IsDefined(Usage))
+            if (Optional.IsDefined(Usage, _usageIsDefined))
             {
-                writer.WritePropertyName("usage"u8);
-                writer.WriteObjectValue(Usage, options);
+                if (Usage != null)
+                {
+                    writer.WritePropertyName("usage"u8);
+                    writer.WriteObjectValue(Usage, options);
+                }
+                else
+                {
+                    writer.WriteNull("usage"u8);
+                }
             }
 #pragma warning restore OPENAI001 // This generated code depends on experimental functionality.
+            if (Optional.IsDefined(ToolUsage))
+            {
+                writer.WritePropertyName("tool_usage"u8);
+                writer.WriteObjectValue(ToolUsage, options);
+            }
             if (Optional.IsDefined(PromptCacheOptions))
             {
                 writer.WritePropertyName("prompt_cache_options"u8);
@@ -521,6 +564,7 @@ namespace Azure.AI.AgentServer.Responses
             double? temperature = default;
             bool topPIsDefined = false;
             double? topP = default;
+            bool userIsDefined = false;
             string user = default;
             bool safetyIdentifierIsDefined = false;
             string safetyIdentifier = default;
@@ -536,9 +580,10 @@ namespace Azure.AI.AgentServer.Responses
             bool maxToolCallsIsDefined = false;
             long? maxToolCalls = default;
             ResponseTextParam text = default;
-            IList<Tool> tools = default;
+            IList<ResponseTool> tools = default;
             BinaryData toolChoice = default;
             Prompt prompt = default;
+            ResolvedImageOptions image = default;
             bool serviceTierIsDefined = false;
             CreateResponseRequestServiceTier? serviceTier = default;
             bool truncationIsDefined = false;
@@ -546,18 +591,22 @@ namespace Azure.AI.AgentServer.Responses
             string id = default;
             string @object = default;
             CreateResponseResponseStatus? status = default;
+            AccessProgramsBody accessPrograms = default;
             DateTimeOffset createdOn = default;
             bool completedOnIsDefined = false;
             DateTimeOffset? completedOn = default;
-            Error error = default;
+            OpenAI.Responses.ResponseError error = default;
             ResponseIncompleteDetails incompleteDetails = default;
+            IList<ReasoningInputTransformation> inputTransformations = default;
             IList<ResponseItem> output = default;
             bool reasoningIsDefined = false;
             Reasoning reasoning = default;
             BinaryData instructions = default;
             bool outputTextIsDefined = false;
             string outputText = default;
-            ResponseUsage usage = default;
+            bool usageIsDefined = false;
+            ResponseTokenUsage usage = default;
+            ResponseToolUsage toolUsage = default;
             PromptCacheOptions promptCacheOptions = default;
             PromptCacheDiagnostics promptCacheDiagnostics = default;
             bool moderationIsDefined = false;
@@ -621,6 +670,12 @@ namespace Azure.AI.AgentServer.Responses
                 }
                 if (prop.NameEquals("user"u8))
                 {
+                    userIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        user = null;
+                        continue;
+                    }
                     user = prop.Value.GetString();
                     continue;
                 }
@@ -710,7 +765,7 @@ namespace Azure.AI.AgentServer.Responses
                     {
                         continue;
                     }
-                    List<Tool> array = new List<Tool>();
+                    List<ResponseTool> array = new List<ResponseTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
                         if (item.ValueKind == JsonValueKind.Null)
@@ -719,7 +774,7 @@ namespace Azure.AI.AgentServer.Responses
                         }
                         else
                         {
-                            array.Add(ModelReaderWriter.Read<Tool>(item.GetUtf8Bytes(), options, AzureAIAgentServerResponsesContext.Default));
+                            array.Add(ModelReaderWriter.Read<ResponseTool>(item.GetUtf8Bytes(), options, AzureAIAgentServerResponsesContext.Default));
                         }
                     }
                     tools = array;
@@ -741,6 +796,15 @@ namespace Azure.AI.AgentServer.Responses
                         continue;
                     }
                     prompt = Prompt.DeserializePrompt(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("image"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    image = ResolvedImageOptions.DeserializeResolvedImageOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("service_tier"u8))
@@ -784,6 +848,16 @@ namespace Azure.AI.AgentServer.Responses
                     status = prop.Value.GetString().ToCreateResponseResponseStatus();
                     continue;
                 }
+                if (prop.NameEquals("access_programs"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        accessPrograms = null;
+                        continue;
+                    }
+                    accessPrograms = AccessProgramsBody.DeserializeAccessProgramsBody(prop.Value, options);
+                    continue;
+                }
                 if (prop.NameEquals("created_at"u8))
                 {
                     createdOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
@@ -807,7 +881,7 @@ namespace Azure.AI.AgentServer.Responses
                         error = null;
                         continue;
                     }
-                    error = ModelReaderWriter.Read<Error>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentServerResponsesContext.Default);
+                    error = ModelReaderWriter.Read<OpenAI.Responses.ResponseError>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentServerResponsesContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("incomplete_details"u8))
@@ -818,6 +892,20 @@ namespace Azure.AI.AgentServer.Responses
                         continue;
                     }
                     incompleteDetails = ResponseIncompleteDetails.DeserializeResponseIncompleteDetails(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("input_transformations"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<ReasoningInputTransformation> array = new List<ReasoningInputTransformation>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(ReasoningInputTransformation.DeserializeReasoningInputTransformation(item, options));
+                    }
+                    inputTransformations = array;
                     continue;
                 }
                 if (prop.NameEquals("output"u8))
@@ -871,11 +959,22 @@ namespace Azure.AI.AgentServer.Responses
                 }
                 if (prop.NameEquals("usage"u8))
                 {
+                    usageIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        usage = null;
+                        continue;
+                    }
+                    usage = ModelReaderWriter.Read<ResponseTokenUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentServerResponsesContext.Default);
+                    continue;
+                }
+                if (prop.NameEquals("tool_usage"u8))
+                {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    usage = ModelReaderWriter.Read<ResponseUsage>(prop.Value.GetUtf8Bytes(), options, AzureAIAgentServerResponsesContext.Default);
+                    toolUsage = ResponseToolUsage.DeserializeResponseToolUsage(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("prompt_cache_options"u8))
@@ -1000,23 +1099,27 @@ namespace Azure.AI.AgentServer.Responses
                 background,
                 maxToolCalls,
                 text,
-                tools ?? new ChangeTrackingList<Tool>(),
+                tools ?? new ChangeTrackingList<ResponseTool>(),
                 toolChoice,
                 prompt,
+                image,
                 serviceTier,
                 truncation,
                 id,
                 @object,
                 status,
+                accessPrograms,
                 createdOn,
                 completedOn,
                 error,
                 incompleteDetails,
+                inputTransformations ?? new ChangeTrackingList<ReasoningInputTransformation>(),
                 output ?? new ChangeTrackingList<ResponseItem>(),
                 reasoning,
                 instructions,
                 outputText,
                 usage,
+                toolUsage,
                 promptCacheOptions,
                 promptCacheDiagnostics,
                 moderation,
@@ -1034,6 +1137,7 @@ namespace Azure.AI.AgentServer.Responses
                 _topLogprobsIsDefined = topLogprobsIsDefined,
                 _temperatureIsDefined = temperatureIsDefined,
                 _topPIsDefined = topPIsDefined,
+                _userIsDefined = userIsDefined,
                 _safetyIdentifierIsDefined = safetyIdentifierIsDefined,
                 _promptCacheKeyIsDefined = promptCacheKeyIsDefined,
                 _promptCacheRetentionIsDefined = promptCacheRetentionIsDefined,
@@ -1045,6 +1149,7 @@ namespace Azure.AI.AgentServer.Responses
                 _completedOnIsDefined = completedOnIsDefined,
                 _reasoningIsDefined = reasoningIsDefined,
                 _outputTextIsDefined = outputTextIsDefined,
+                _usageIsDefined = usageIsDefined,
                 _moderationIsDefined = moderationIsDefined,
                 _conversationIsDefined = conversationIsDefined,
                 _maxOutputTokensIsDefined = maxOutputTokensIsDefined

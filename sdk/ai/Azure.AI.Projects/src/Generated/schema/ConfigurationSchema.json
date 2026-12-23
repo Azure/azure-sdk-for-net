@@ -37,6 +37,13 @@
         {
           "type": "object",
           "properties": {
+            "Version": {
+              "type": "string",
+              "enum": [
+                "2025-05-01",
+                "v1"
+              ]
+            },
             "UserAgentApplicationId": {
               "type": "string"
             }

@@ -178,9 +178,9 @@ public static class ResponsesServerServiceCollectionExtensions
                 .Value;
             TimeSpan streamTtl = serviceProvider
                 .GetRequiredService<IOptions<InMemoryProviderOptions>>()
-                .Value.EventStreamTtl;
-            bool resilientTasksEnabled = responseOptions.ResilientBackground
-                || responseOptions.SteerableConversations;
+                .Value.EventStreamTimeToLive;
+            bool resilientTasksEnabled = responseOptions.IsResilientBackgroundEnabled
+                || responseOptions.IsSteeringEnabled;
             var streamOptions = new AgentEventStreamOptions();
             if (resilientTasksEnabled && hostedStorage is null)
             {
@@ -208,7 +208,7 @@ public static class ResponsesServerServiceCollectionExtensions
         // environments; hosted mode selects the hosted task store via AddResilientTasks(credential),
         // matching Python's hosted behavior.
         //
-        // The multi-turn task is registered steerable only when SteerableConversations is set:
+        // The multi-turn task is registered steerable only when IsSteeringEnabled is set:
         // a non-steerable multi-turn conversation turns concurrent overlap into a Core lock conflict
         // (→ HTTP 409 conversation_locked), which is exactly the concurrency protection a plain
         // conversation_id chain requires. Handler re-invocation remains resilient-background-only;

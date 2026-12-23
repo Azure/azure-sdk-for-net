@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PostRulestackRuleData, PostRulestackRuleResource>(new PostRulestackRuleDataAsyncCollectionResultOfT(_postRulesRestClient, Id.Name, context, "PostRulestackRuleCollection.GetAll"), data => new PostRulestackRuleResource(Client, data));
+            return new AsyncPageableWrapper<PostRulestackRuleData, PostRulestackRuleResource>(new PostRules.GetAllAsyncCollectionResultOfT(_postRulesRestClient, Id.Name, context, "PostRulestackRuleCollection.GetAll"), data => new PostRulestackRuleResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PostRulestackRuleData, PostRulestackRuleResource>(new PostRulestackRuleDataCollectionResultOfT(_postRulesRestClient, Id.Name, context, "PostRulestackRuleCollection.GetAll"), data => new PostRulestackRuleResource(Client, data));
+            return new PageableWrapper<PostRulestackRuleData, PostRulestackRuleResource>(new PostRules.GetAllCollectionResultOfT(_postRulesRestClient, Id.Name, context, "PostRulestackRuleCollection.GetAll"), data => new PostRulestackRuleResource(Client, data));
         }
 
         /// <summary>

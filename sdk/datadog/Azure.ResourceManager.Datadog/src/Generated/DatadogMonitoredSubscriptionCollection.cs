@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatadogMonitoredSubscriptionData, DatadogMonitoredSubscriptionResource>(new DatadogMonitoredSubscriptionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DatadogMonitoredSubscriptionData, DatadogMonitoredSubscriptionResource>(new MonitoredSubscriptions.GetAllAsyncCollectionResultOfT(
                 _monitoredSubscriptionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatadogMonitoredSubscriptionData, DatadogMonitoredSubscriptionResource>(new DatadogMonitoredSubscriptionDataCollectionResultOfT(
+            return new PageableWrapper<DatadogMonitoredSubscriptionData, DatadogMonitoredSubscriptionResource>(new MonitoredSubscriptions.GetAllCollectionResultOfT(
                 _monitoredSubscriptionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

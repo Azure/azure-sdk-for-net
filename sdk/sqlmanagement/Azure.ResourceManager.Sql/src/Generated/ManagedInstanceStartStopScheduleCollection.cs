@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedInstanceStartStopScheduleData, ManagedInstanceStartStopScheduleResource>(new ManagedInstanceStartStopScheduleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedInstanceStartStopScheduleData, ManagedInstanceStartStopScheduleResource>(new StartStopManagedInstanceSchedules.GetByInstanceAsyncCollectionResultOfT(
                 _startStopManagedInstanceSchedulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -310,7 +310,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedInstanceStartStopScheduleData, ManagedInstanceStartStopScheduleResource>(new ManagedInstanceStartStopScheduleDataCollectionResultOfT(
+            return new PageableWrapper<ManagedInstanceStartStopScheduleData, ManagedInstanceStartStopScheduleResource>(new StartStopManagedInstanceSchedules.GetByInstanceCollectionResultOfT(
                 _startStopManagedInstanceSchedulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

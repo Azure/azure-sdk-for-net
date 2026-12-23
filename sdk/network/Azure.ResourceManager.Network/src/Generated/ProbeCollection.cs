@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ProbeData, ProbeResource>(new ProbeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ProbeData, ProbeResource>(new LoadBalancerProbes.GetAllAsyncCollectionResultOfT(
                 _loadBalancerProbesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ProbeData, ProbeResource>(new ProbeDataCollectionResultOfT(
+            return new PageableWrapper<ProbeData, ProbeResource>(new LoadBalancerProbes.GetAllCollectionResultOfT(
                 _loadBalancerProbesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

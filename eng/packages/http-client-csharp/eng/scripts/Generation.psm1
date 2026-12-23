@@ -150,7 +150,7 @@ function Compare-Paths {
     return $normalizedPath1.Contains($normalizedPath2)
 }
 
-function Generate-Srv-Driven {
+function Get-SrvDrivenCommands {
     param (
       [string]$specFilePath,
       [string]$outputDir,
@@ -174,8 +174,23 @@ function Generate-Srv-Driven {
     $v1SpecFilePath = $(Join-Path $specFilePath "old.tsp")
     $v2SpecFilePath = $(Join-Path $specFilePath "main.tsp")
 
-    Invoke (Get-TspCommand $v1SpecFilePath $v1Dir -generateStub $generateStub)
-    Invoke (Get-TspCommand $v2SpecFilePath $v2Dir -generateStub $generateStub)
+    return @(
+        (Get-TspCommand $v1SpecFilePath $v1Dir -generateStub $generateStub)
+        (Get-TspCommand $v2SpecFilePath $v2Dir -generateStub $generateStub)
+    )
+}
+
+function Generate-Srv-Driven {
+    param (
+      [string]$specFilePath,
+      [string]$outputDir,
+      [bool]$generateStub = $false,
+      [bool]$createOutputDirIfNotExist = $true
+    )
+
+    foreach ($command in Get-SrvDrivenCommands $specFilePath $outputDir -generateStub $generateStub -createOutputDirIfNotExist $createOutputDirIfNotExist) {
+        Invoke $command
+    }
 
     # exit if the generation failed
     if ($LASTEXITCODE -ne 0) {
@@ -183,7 +198,7 @@ function Generate-Srv-Driven {
     }
 }
 
-function Generate-Versioning {
+function Get-VersioningCommands {
     param (
       [string]$specFilePath,
       [string]$outputDir,
@@ -207,8 +222,10 @@ function Generate-Versioning {
     $v1LibraryNameOverride = $namespaceRoot + ".V1"
     $v2LibraryNameOverride = $namespaceRoot + ".V2"
 
-    Invoke (Get-TspCommand $specFilePath $v1Dir -generateStub $generateStub -apiVersion "v1" -libraryNameOverride $v1LibraryNameOverride)
-    Invoke (Get-TspCommand $specFilePath $v2Dir -generateStub $generateStub -apiVersion "v2" -libraryNameOverride $v2LibraryNameOverride)
+    $commands = @(
+        (Get-TspCommand $specFilePath $v1Dir -generateStub $generateStub -apiVersion "v1" -libraryNameOverride $v1LibraryNameOverride)
+        (Get-TspCommand $specFilePath $v2Dir -generateStub $generateStub -apiVersion "v2" -libraryNameOverride $v2LibraryNameOverride)
+    )
 
     if ($outputFolders.Contains("removed")) {
         $v2PreviewDir = $(Join-Path $outputDir "v2Preview")
@@ -216,13 +233,135 @@ function Generate-Versioning {
             New-Item -ItemType Directory -Path $v2PreviewDir | Out-Null
         }
         $v2PreviewLibraryNameOverride = $namespaceRoot + ".V2Preview"
-        Invoke (Get-TspCommand $specFilePath $v2PreviewDir -generateStub $generateStub -apiVersion "v2preview" -libraryNameOverride $v2PreviewLibraryNameOverride)
+        $commands += Get-TspCommand $specFilePath $v2PreviewDir -generateStub $generateStub -apiVersion "v2preview" -libraryNameOverride $v2PreviewLibraryNameOverride
+    }
+
+    return $commands
+}
+
+function Generate-Versioning {
+    param (
+      [string]$specFilePath,
+      [string]$outputDir,
+      [bool]$generateStub = $false,
+      [bool]$createOutputDirIfNotExist = $true
+    )
+
+    foreach ($command in Get-VersioningCommands $specFilePath $outputDir -generateStub $generateStub -createOutputDirIfNotExist $createOutputDirIfNotExist) {
+        Invoke $command
     }
 
     # exit if the generation failed
     if ($LASTEXITCODE -ne 0) {
         exit $LASTEXITCODE
     }
+}
+
+function Get-SpecGenerationCommands {
+    param (
+      [string]$specFile,
+      [string]$subPath,
+      [string]$outputDir,
+      [bool]$generateStub = $false,
+      [bool]$createOutputDirIfNotExist = $true
+    )
+
+    $folders = $subPath.Split([System.IO.Path]::DirectorySeparatorChar)
+
+    if ($folders.Contains("versioning")) {
+        return Get-VersioningCommands (Split-Path $specFile) $outputDir -generateStub $generateStub -createOutputDirIfNotExist $createOutputDirIfNotExist
+    }
+
+    # srv-driven contains two separate specs, for two separate clients. We need to generate both.
+    if ($folders.Contains("srv-driven")) {
+        return Get-SrvDrivenCommands (Split-Path $specFile) $outputDir -generateStub $generateStub -createOutputDirIfNotExist $createOutputDirIfNotExist
+    }
+
+    return @(Get-TspCommand $specFile $outputDir $generateStub)
+}
+
+# Runs generation jobs concurrently. Each job is a hashtable with a Name, an OutputDir and an ordered list of Commands;
+# commands within a job run sequentially, jobs run in parallel. Output is only printed for failed jobs.
+function Invoke-ParallelGeneration {
+    param (
+      [Parameter(Mandatory = $true)]
+      [object[]]$Jobs,
+      [int]$ThrottleLimit = 0
+    )
+
+    if ($ThrottleLimit -le 0) {
+        $ThrottleLimit = $env:CSHARP_GENERATION_PARALLELISM ? [int]$env:CSHARP_GENERATION_PARALLELISM : [Environment]::ProcessorCount
+    }
+    $ThrottleLimit = [Math]::Max(1, $ThrottleLimit)
+
+    # Generation deletes every project file under its output directory, so a job whose output directory is
+    # nested inside another job's output directory is merged into that job and runs after it.
+    $mergedJobs = [System.Collections.Generic.List[hashtable]]::new()
+    foreach ($job in $Jobs | Sort-Object { $_.OutputDir ? ([System.IO.Path]::GetFullPath($_.OutputDir)).Length : 0 }) {
+        $root = $job.OutputDir ? [System.IO.Path]::GetFullPath($job.OutputDir).TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar : $null
+        $parent = $root ? ($mergedJobs | Where-Object { $_.Root -and $root.StartsWith($_.Root, [System.StringComparison]::OrdinalIgnoreCase) } | Select-Object -First 1) : $null
+        if ($parent) {
+            $parent.Name = "$($parent.Name), $($job.Name)"
+            $parent.Commands = @($parent.Commands) + @($job.Commands)
+        }
+        else {
+            $mergedJobs.Add(@{ Name = $job.Name; Root = $root; Commands = @($job.Commands) })
+        }
+    }
+    $Jobs = $mergedJobs.ToArray()
+
+    Write-Host "Running $($Jobs.Count) generation job(s) with parallelism $ThrottleLimit" -ForegroundColor Cyan
+    $stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+    $workingDirectory = $repoRoot
+    $useShell = $IsLinux -or $IsMacOS
+
+    $results = $Jobs | ForEach-Object -ThrottleLimit $ThrottleLimit -Parallel {
+        $job = $_
+        $jobStopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+        $output = [System.Text.StringBuilder]::new()
+        $exitCode = 0
+
+        Set-Location $using:workingDirectory
+        foreach ($command in $job.Commands) {
+            [void]$output.AppendLine("> $command")
+            $lines = if ($using:useShell) { sh -c "$command 2>&1" } else { cmd /c "$command 2>&1" }
+            foreach ($line in $lines) {
+                [void]$output.AppendLine("$line")
+            }
+            if ($LASTEXITCODE -ne 0) {
+                $exitCode = $LASTEXITCODE
+                break
+            }
+        }
+
+        @{
+            Name     = $job.Name
+            ExitCode = $exitCode
+            Output   = $output.ToString()
+            Elapsed  = $jobStopwatch.Elapsed
+        }
+    }
+
+    $failed = @()
+    foreach ($result in $results | Sort-Object { $_.Name }) {
+        if ($result.ExitCode -ne 0) {
+            Write-Host "Failed to generate $($result.Name) (exit code $($result.ExitCode))" -ForegroundColor Red
+            Write-Host $result.Output
+            $failed += $result
+        }
+        else {
+            Write-Host "Generated $($result.Name) in $($result.Elapsed.ToString('mm\:ss\.ff'))"
+        }
+    }
+
+    Write-Host "Generation completed in $($stopwatch.Elapsed.ToString('hh\:mm\:ss\.ff'))" -ForegroundColor Cyan
+
+    if ($failed.Count -gt 0) {
+        $global:LASTEXITCODE = 1
+        throw "Generation failed for: $(($failed | ForEach-Object { $_.Name }) -join ', ')"
+    }
+
+    $global:LASTEXITCODE = 0
 }
 
 
@@ -234,3 +373,7 @@ Export-ModuleMember -Function "Refresh-Mgmt-Build"
 Export-ModuleMember -Function "Compare-Paths"
 Export-ModuleMember -Function "Generate-Srv-Driven"
 Export-ModuleMember -Function "Generate-Versioning"
+Export-ModuleMember -Function "Get-SrvDrivenCommands"
+Export-ModuleMember -Function "Get-VersioningCommands"
+Export-ModuleMember -Function "Get-SpecGenerationCommands"
+Export-ModuleMember -Function "Invoke-ParallelGeneration"

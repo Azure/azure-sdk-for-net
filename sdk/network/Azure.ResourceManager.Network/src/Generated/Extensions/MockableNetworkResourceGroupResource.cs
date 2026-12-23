@@ -3643,7 +3643,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AutoApprovedPrivateLinkServiceAsync0CollectionResultOfT(
+            return new PrivateLinkServices.GetAutoApprovedPrivateLinkServicesByResourceGroupPrivateLinkServicesAsyncCollectionResultOfT(
                 PrivateLinkServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3678,7 +3678,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AutoApprovedPrivateLinkService0CollectionResultOfT(
+            return new PrivateLinkServices.GetAutoApprovedPrivateLinkServicesByResourceGroupPrivateLinkServicesCollectionResultOfT(
                 PrivateLinkServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3717,7 +3717,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PublicIPAddressDataAsync2CollectionResultOfT(
+            return new VmssPublicIPAddressesOperationGroup.GetVirtualMachineScaleSetPublicIPAddressesAsyncCollectionResultOfT(
                 VmssPublicIPAddressesOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3756,7 +3756,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PublicIPAddressData2CollectionResultOfT(
+            return new VmssPublicIPAddressesOperationGroup.GetVirtualMachineScaleSetPublicIPAddressesCollectionResultOfT(
                 VmssPublicIPAddressesOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3795,7 +3795,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkInterfaceDataAsync3CollectionResultOfT(
+            return new VirtualMachineScaleSetNetwork.GetVirtualMachineScaleSetNetworkInterfacesAsyncCollectionResultOfT(
                 VirtualMachineScaleSetNetworkRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3834,7 +3834,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkInterfaceData3CollectionResultOfT(
+            return new VirtualMachineScaleSetNetwork.GetVirtualMachineScaleSetNetworkInterfacesCollectionResultOfT(
                 VirtualMachineScaleSetNetworkRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3869,7 +3869,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableDelegationAsyncCollectionResultOfT(
+            return new AvailableResourceGroupDelegations.GetAvailableResourceGroupDelegationsAsyncCollectionResultOfT(
                 AvailableResourceGroupDelegationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3904,7 +3904,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableDelegationCollectionResultOfT(
+            return new AvailableResourceGroupDelegations.GetAvailableResourceGroupDelegationsCollectionResultOfT(
                 AvailableResourceGroupDelegationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3939,7 +3939,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableServiceAliasAsync0CollectionResultOfT(
+            return new AvailableServiceAliases.GetAvailableServiceAliasesByResourceGroupAsyncCollectionResultOfT(
                 AvailableServiceAliasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3974,7 +3974,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableServiceAlias0CollectionResultOfT(
+            return new AvailableServiceAliases.GetAvailableServiceAliasesByResourceGroupCollectionResultOfT(
                 AvailableServiceAliasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4009,7 +4009,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailablePrivateEndpointTypeAsync0CollectionResultOfT(
+            return new AvailablePrivateEndpointTypes.GetAvailablePrivateEndpointTypesByResourceGroupAsyncCollectionResultOfT(
                 AvailablePrivateEndpointTypesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4044,7 +4044,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailablePrivateEndpointType0CollectionResultOfT(
+            return new AvailablePrivateEndpointTypes.GetAvailablePrivateEndpointTypesByResourceGroupCollectionResultOfT(
                 AvailablePrivateEndpointTypesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

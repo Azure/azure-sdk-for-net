@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AssignedConnectionData, AssignedConnectionResource>(new AssignedConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AssignedConnectionData, AssignedConnectionResource>(new GoldenGateDeployments.GetAssignedConnectionsByParentAsyncCollectionResultOfT(
                 _goldenGateDeploymentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AssignedConnectionData, AssignedConnectionResource>(new AssignedConnectionDataCollectionResultOfT(
+            return new PageableWrapper<AssignedConnectionData, AssignedConnectionResource>(new GoldenGateDeployments.GetAssignedConnectionsByParentCollectionResultOfT(
                 _goldenGateDeploymentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

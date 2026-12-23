@@ -683,7 +683,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseOperationDataAsyncCollectionResultOfT(
+            return new DatabaseOperations.GetDatabaseOperationsAsyncCollectionResultOfT(
                 _databaseOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -722,7 +722,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseOperationDataCollectionResultOfT(
+            return new DatabaseOperations.GetDatabaseOperationsCollectionResultOfT(
                 _databaseOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -761,7 +761,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseUsageAsyncCollectionResultOfT(
+            return new DatabaseUsages.GetDatabaseUsagesAsyncCollectionResultOfT(
                 _databaseUsagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -800,7 +800,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseUsageCollectionResultOfT(
+            return new DatabaseUsages.GetDatabaseUsagesCollectionResultOfT(
                 _databaseUsagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1877,7 +1877,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new SqlSynapseLinkWorkspaceAsyncCollectionResultOfT(
+            return new SynapseLinkWorkspaces.GetSynapseLinkWorkspacesAsyncCollectionResultOfT(
                 _synapseLinkWorkspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1916,7 +1916,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new SqlSynapseLinkWorkspaceCollectionResultOfT(
+            return new SynapseLinkWorkspaces.GetSynapseLinkWorkspacesCollectionResultOfT(
                 _synapseLinkWorkspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2177,7 +2177,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new ImportExportExtensionsOperationResultAsyncCollectionResultOfT(
+            return new DatabaseExtensions.GetDatabaseExtensionsAsyncCollectionResultOfT(
                 _databaseExtensionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2216,7 +2216,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new ImportExportExtensionsOperationResultCollectionResultOfT(
+            return new DatabaseExtensions.GetDatabaseExtensionsCollectionResultOfT(
                 _databaseExtensionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

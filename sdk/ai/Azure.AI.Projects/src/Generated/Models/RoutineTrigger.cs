@@ -35,6 +35,6 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> The trigger type. </summary>
-        internal RoutineTriggerKind Type { get; set; }
+        public RoutineTriggerKind Type { get; internal set; }
     }
 }
