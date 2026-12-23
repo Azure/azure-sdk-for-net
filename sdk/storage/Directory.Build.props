@@ -20,7 +20,6 @@
       $(NoWarn);
       AZC0100;
       CA1307;
-      CS1591;
       SA1402;
       SA1649;
     </NoWarn>

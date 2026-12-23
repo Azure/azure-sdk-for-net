@@ -1,8 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>
-    <!--Ignore XML doc comments on test types and members-->
-    <NoWarn>$(NoWarn);CS1591</NoWarn>
     <!-- Experimental surface consumed by tests. AAIP002 and OPENAI001/OPENAICUA001 mark surface that is
          experimental because of the underlying OpenAI dependency (not because we are changing it), so they
          are suppressed project-wide here just like the OpenAI ids. Our own intentional AAIP001 surface is
