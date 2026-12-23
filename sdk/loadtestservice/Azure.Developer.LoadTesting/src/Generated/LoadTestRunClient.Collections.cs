@@ -841,7 +841,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTestRun result = (PagedTestRun)response;
+                    PagedLoadTestRun result = (PagedLoadTestRun)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -950,7 +950,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTestRun result = (PagedTestRun)response;
+                    PagedLoadTestRun result = (PagedLoadTestRun)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -1060,7 +1060,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTestRun result = (PagedTestRun)response;
+                    PagedLoadTestRun result = (PagedLoadTestRun)response;
                     nextPage = result.NextLink;
                     yield return Page<LoadTestRun>.FromValues((IReadOnlyList<LoadTestRun>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -1164,7 +1164,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         yield break;
                     }
-                    PagedTestRun result = (PagedTestRun)response;
+                    PagedLoadTestRun result = (PagedLoadTestRun)response;
                     nextPage = result.NextLink;
                     yield return Page<LoadTestRun>.FromValues((IReadOnlyList<LoadTestRun>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

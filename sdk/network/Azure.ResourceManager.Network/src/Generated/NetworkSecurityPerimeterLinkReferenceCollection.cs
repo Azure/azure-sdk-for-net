@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkSecurityPerimeterLinkReferenceData, NetworkSecurityPerimeterLinkReferenceResource>(new NetworkSecurityPerimeterLinkReferenceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkSecurityPerimeterLinkReferenceData, NetworkSecurityPerimeterLinkReferenceResource>(new NetworkSecurityPerimeterLinkReferences.GetAllAsyncCollectionResultOfT(
                 _networkSecurityPerimeterLinkReferencesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkSecurityPerimeterLinkReferenceData, NetworkSecurityPerimeterLinkReferenceResource>(new NetworkSecurityPerimeterLinkReferenceDataCollectionResultOfT(
+            return new PageableWrapper<NetworkSecurityPerimeterLinkReferenceData, NetworkSecurityPerimeterLinkReferenceResource>(new NetworkSecurityPerimeterLinkReferences.GetAllCollectionResultOfT(
                 _networkSecurityPerimeterLinkReferencesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

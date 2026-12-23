@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MongoClusterFirewallRuleData, MongoClusterFirewallRuleResource>(new MongoClusterFirewallRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MongoClusterFirewallRuleData, MongoClusterFirewallRuleResource>(new FirewallRules.GetByMongoClusterAsyncCollectionResultOfT(
                 _firewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MongoClusterFirewallRuleData, MongoClusterFirewallRuleResource>(new MongoClusterFirewallRuleDataCollectionResultOfT(
+            return new PageableWrapper<MongoClusterFirewallRuleData, MongoClusterFirewallRuleResource>(new FirewallRules.GetByMongoClusterCollectionResultOfT(
                 _firewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -83,7 +83,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     reply = "No inline file data found in the input.";
                 }
 
-                foreach (var evt in stream.OutputItemMessage(reply))
+                foreach (var evt in stream.EmitOutputItemMessage(reply))
                     yield return evt;
 
                 yield return stream.EmitCompleted();
@@ -125,7 +125,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     reply = "No file URL found in the input.";
                 }
 
-                foreach (var evt in stream.OutputItemMessage(reply))
+                foreach (var evt in stream.EmitOutputItemMessage(reply))
                     yield return evt;
 
                 yield return stream.EmitCompleted();
@@ -167,7 +167,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     reply = "No file ID found in the input.";
                 }
 
-                foreach (var evt in stream.OutputItemMessage(reply))
+                foreach (var evt in stream.EmitOutputItemMessage(reply))
                     yield return evt;
 
                 yield return stream.EmitCompleted();

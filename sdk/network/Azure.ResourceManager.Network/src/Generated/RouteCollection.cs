@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RouteData, RouteResource>(new RouteDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RouteData, RouteResource>(new Routes.GetAllAsyncCollectionResultOfT(
                 _routesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RouteData, RouteResource>(new RouteDataCollectionResultOfT(
+            return new PageableWrapper<RouteData, RouteResource>(new Routes.GetAllCollectionResultOfT(
                 _routesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

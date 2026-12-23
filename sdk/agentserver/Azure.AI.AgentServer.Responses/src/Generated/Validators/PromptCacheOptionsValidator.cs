@@ -56,8 +56,8 @@ internal static partial class PromptCacheOptionsValidator
         {
             if (ttlProp.ValueKind != JsonValueKind.String)
                 errors.Add(new ValidationError("$.ttl", $"Expected string, got {ttlProp.ValueKind}"));
-            else if (ttlProp.GetString() is not ("30m"))
-                errors.Add(new ValidationError("$.ttl", $"Value '{ttlProp.GetString()}' is not valid. Allowed: 30m"));
+            else if (ttlProp.GetString() is not ("30m" or "12h"))
+                errors.Add(new ValidationError("$.ttl", $"Value '{ttlProp.GetString()}' is not valid. Allowed: 30m, 12h"));
         }
 
         ValidateCustom(element, errors);

@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.CloudHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthModelData, HealthModelResource>(new HealthModelDataAsync0CollectionResultOfT(HealthModelsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCloudHealthSubscriptionResource.GetHealthModels"), data => new HealthModelResource(Client, data));
+            return new AsyncPageableWrapper<HealthModelData, HealthModelResource>(new HealthModels.GetBySubscriptionAsyncCollectionResultOfT(HealthModelsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCloudHealthSubscriptionResource.GetHealthModels"), data => new HealthModelResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.CloudHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthModelData, HealthModelResource>(new HealthModelData0CollectionResultOfT(HealthModelsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCloudHealthSubscriptionResource.GetHealthModels"), data => new HealthModelResource(Client, data));
+            return new PageableWrapper<HealthModelData, HealthModelResource>(new HealthModels.GetBySubscriptionCollectionResultOfT(HealthModelsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCloudHealthSubscriptionResource.GetHealthModels"), data => new HealthModelResource(Client, data));
         }
     }
 }

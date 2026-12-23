@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AddressPrefixSetData, AddressPrefixSetResource>(new AddressPrefixSetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AddressPrefixSetData, AddressPrefixSetResource>(new AddressPrefixSets.GetAllAsyncCollectionResultOfT(
                 _addressPrefixSetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AddressPrefixSetData, AddressPrefixSetResource>(new AddressPrefixSetDataCollectionResultOfT(
+            return new PageableWrapper<AddressPrefixSetData, AddressPrefixSetResource>(new AddressPrefixSets.GetAllCollectionResultOfT(
                 _addressPrefixSetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

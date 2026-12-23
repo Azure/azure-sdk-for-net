@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
@@ -78,13 +79,8 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("desiredLocations"u8);
                 writer.WriteStartArray();
-                foreach (string item in DesiredLocations)
+                foreach (AzureLocation item in DesiredLocations)
                 {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
                     writer.WriteStringValue(item);
                 }
                 writer.WriteEndArray();
@@ -161,7 +157,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
-            IList<string> desiredLocations = default;
+            IList<AzureLocation> desiredLocations = default;
             DateTimeOffset? recommendationRequestedOn = default;
             IList<CapacityRecommendationSize> desiredSizes = default;
             bool? isSplitByAvailabilityZone = default;
@@ -175,17 +171,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<AzureLocation> array = new List<AzureLocation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
+                        array.Add(new AzureLocation(item.GetString()));
                     }
                     desiredLocations = array;
                     continue;
@@ -242,7 +231,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
             }
             return new CapacityRecommendationDetails(
-                desiredLocations ?? new ChangeTrackingList<string>(),
+                desiredLocations ?? new ChangeTrackingList<AzureLocation>(),
                 recommendationRequestedOn,
                 desiredSizes ?? new ChangeTrackingList<CapacityRecommendationSize>(),
                 isSplitByAvailabilityZone,

@@ -55,7 +55,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedPool result = (PagedPool)response;
+                    PagedDevBoxPool result = (PagedDevBoxPool)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -132,7 +132,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedPool result = (PagedPool)response;
+                    PagedDevBoxPool result = (PagedDevBoxPool)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -210,7 +210,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedPool result = (PagedPool)response;
+                    PagedDevBoxPool result = (PagedDevBoxPool)response;
                     nextPage = result.NextLink;
                     yield return Page<DevBoxPool>.FromValues((IReadOnlyList<DevBoxPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -282,7 +282,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedPool result = (PagedPool)response;
+                    PagedDevBoxPool result = (PagedDevBoxPool)response;
                     nextPage = result.NextLink;
                     yield return Page<DevBoxPool>.FromValues((IReadOnlyList<DevBoxPool>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -358,7 +358,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedSchedule result = (PagedSchedule)response;
+                    PagedDevBoxSchedule result = (PagedDevBoxSchedule)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -438,7 +438,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedSchedule result = (PagedSchedule)response;
+                    PagedDevBoxSchedule result = (PagedDevBoxSchedule)response;
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -519,7 +519,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedSchedule result = (PagedSchedule)response;
+                    PagedDevBoxSchedule result = (PagedDevBoxSchedule)response;
                     nextPage = result.NextLink;
                     yield return Page<DevBoxSchedule>.FromValues((IReadOnlyList<DevBoxSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -594,7 +594,7 @@ namespace Azure.Developer.DevCenter
                     {
                         yield break;
                     }
-                    PagedSchedule result = (PagedSchedule)response;
+                    PagedDevBoxSchedule result = (PagedDevBoxSchedule)response;
                     nextPage = result.NextLink;
                     yield return Page<DevBoxSchedule>.FromValues((IReadOnlyList<DevBoxSchedule>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

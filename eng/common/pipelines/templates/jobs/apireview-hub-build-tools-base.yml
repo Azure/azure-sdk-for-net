@@ -20,7 +20,8 @@ jobs:
     displayName: Build API review tools
     pool:
       name: ${{ parameters.poolName }}
-      demands: ImageOverride -equals ${{ parameters.imageOverride }}
+      image: ${{ parameters.imageOverride }}
+      os: linux
     variables:
       - template: /eng/pipelines/templates/variables/globals.yml
       - name: ToolsSourceDirectory
@@ -79,9 +80,13 @@ jobs:
       # Language templates publish every file needed by artifact generation to the bin directory.
       - ${{ parameters.stepList }}
 
-      - publish: $(BinOutputDirectory)
-        artifact: bin
+      # Publish inline so failures are included in the callbacks below.
+      - task: 1ES.PublishPipelineArtifact@1
         displayName: Publish built tools
+        inputs:
+          targetPath: $(BinOutputDirectory)
+          artifactName: bin
+          sbomEnabled: false
 
       - template: /eng/common/pipelines/templates/steps/apireview-hub-failure-callback.yml
         parameters:

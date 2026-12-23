@@ -82,8 +82,6 @@ When you need to add services, configure middleware, or compose multiple protoco
 - [Tier 2 builder](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/agentserver/Azure.AI.AgentServer.Invocations/samples/Sample6_Tier2HostingBuilder.md)
 - [Tier 3 self-hosting](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/agentserver/Azure.AI.AgentServer.Invocations/samples/Sample7_Tier3SelfHosting.md)
 
-`InvocationsServerOptions` can be configured via the `AddInvocationsServer(options => { ... })` delegate on any tier. See the [Tier 3 self-hosting](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/agentserver/Azure.AI.AgentServer.Invocations/samples/Sample7_Tier3SelfHosting.md) sample for a complete example.
-
 ### Handler lifetime
 
 Handlers registered via `AddInvocations<THandler>()` or `InvocationsServer.Run<THandler>()` are resolved per request by default (scoped lifetime). Instance fields on your `InvocationHandler` subclass will not persist across requests. Store long-lived state in separate services or storage keyed by `InvocationContext.SessionId` or `InvocationContext.InvocationId`, or register a singleton handler explicitly if you require a single shared instance.
@@ -180,7 +178,7 @@ CE-declaring agent version. Local library tests do not establish deployment read
 
 Caller interruptions use `user.barge_in`, `VoiceUserBargeInEvent`, and `OnUserBargeInAsync`. Voice Live senders must use the same event contract. Generic raw WebSocket handlers and application-owned cancellation/history are unchanged.
 
-The typed Voice relay is experimental and may change or be removed. To use any of its APIs, suppress the `AAAS001` warning:
+The typed Voice relay is experimental and may change or be removed. Its `AAAS001` diagnostic is a compile-time error unless suppressed:
 
 ```C#
 #pragma warning disable AAAS001
@@ -195,7 +193,7 @@ public class VoiceEchoHandler : VoiceHandler
         CancellationToken cancellationToken) => start.ProtocolVersion == "1.0"
             ? session.SendAsync(new VoiceSessionReadyMessage(), cancellationToken)
             : session.SendAsync(
-                new VoiceSessionRejectedMessage("protocol_mismatch", retriable: false),
+                new VoiceSessionRejectedMessage("protocol_mismatch", isRetriable: false),
                 cancellationToken);
 
     protected override async Task OnUserMessageAsync(

@@ -24,7 +24,7 @@ namespace Samples
         [global::Azure.Core.ForwardsClientCallsAttribute]
         public virtual string Get(global::System.DateTimeOffset ifModifiedSince, string ifMatch = default, global::System.Threading.CancellationToken cancellationToken = default)
         {
-            return Get(new global::Azure.RequestConditions
+            return this.Get(new global::Azure.RequestConditions
             {
                 IfModifiedSince = ifModifiedSince,
                 IfMatch = (ifMatch != null) ? new global::Azure.ETag(ifMatch) : ((global::Azure.ETag?)null)

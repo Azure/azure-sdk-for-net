@@ -166,7 +166,7 @@ public class ResponseContext
     /// <summary>
     /// Gets whether this handler invocation is a recovery re-invocation of a previously
     /// interrupted background response (only possible when
-    /// <see cref="ResponsesServerOptions.ResilientBackground"/> is enabled). When
+    /// <see cref="ResponsesServerOptions.IsResilientBackgroundEnabled"/> is enabled). When
     /// <see langword="true"/>, <see cref="PersistedResponse"/> carries the last durable
     /// snapshot from the prior lifetime and request-scoped inputs are restored from the
     /// persisted recovery payload. When <see langword="false"/> (the default), this is a
@@ -193,7 +193,7 @@ public class ResponseContext
     /// <summary>
     /// Gets whether the current invocation is draining steering input (additional input that
     /// arrived mid-turn for the same conversation) rather than starting a fresh turn. Only
-    /// meaningful when <see cref="ResponsesServerOptions.SteerableConversations"/> is enabled.
+    /// meaningful when <see cref="ResponsesServerOptions.IsSteeringEnabled"/> is enabled.
     /// </summary>
     public virtual bool IsSteeredTurn => false;
 

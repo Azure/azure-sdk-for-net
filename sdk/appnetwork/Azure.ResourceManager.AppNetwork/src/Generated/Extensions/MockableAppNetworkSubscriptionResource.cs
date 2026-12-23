@@ -39,11 +39,11 @@ namespace Azure.ResourceManager.AppNetwork.Mocking
 
         private ClientDiagnostics AppLinksClientDiagnostics => _appLinksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppNetwork.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AppLinks AppLinksRestClient => _appLinksRestClient ??= new AppLinks(AppLinksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AppLink/appLinks", out string apiVersion) ? apiVersion : "2026-08-01-preview");
+        private AppLinks AppLinksRestClient => _appLinksRestClient ??= new AppLinks(AppLinksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AppLink/appLinks", out string apiVersion) ? apiVersion : "2026-11-01");
 
         private ClientDiagnostics AvailableVersionsClientDiagnostics => _availableVersionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppNetwork.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AvailableVersions AvailableVersionsRestClient => _availableVersionsRestClient ??= new AvailableVersions(AvailableVersionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-01-preview");
+        private AvailableVersions AvailableVersionsRestClient => _availableVersionsRestClient ??= new AvailableVersions(AvailableVersionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-01");
 
         /// <summary>
         /// List Azure Kubernetes Application Network resources by subscription.
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.AppNetwork.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.AppNetwork.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppLinkData, AppLinkResource>(new AppLinkDataAsync0CollectionResultOfT(AppLinksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppNetworkSubscriptionResource.GetAppLinks"), data => new AppLinkResource(Client, data));
+            return new AsyncPageableWrapper<AppLinkData, AppLinkResource>(new AppLinks.GetBySubscriptionAsyncCollectionResultOfT(AppLinksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppNetworkSubscriptionResource.GetAppLinks"), data => new AppLinkResource(Client, data));
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.AppNetwork.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.AppNetwork.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppLinkData, AppLinkResource>(new AppLinkData0CollectionResultOfT(AppLinksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppNetworkSubscriptionResource.GetAppLinks"), data => new AppLinkResource(Client, data));
+            return new PageableWrapper<AppLinkData, AppLinkResource>(new AppLinks.GetBySubscriptionCollectionResultOfT(AppLinksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppNetworkSubscriptionResource.GetAppLinks"), data => new AppLinkResource(Client, data));
         }
 
         /// <summary>
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.AppNetwork.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.AppNetwork.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppLinkAvailableVersionAsyncCollectionResultOfT(
+            return new AvailableVersions.GetAppLinkAvailableVersionsByLocationAsyncCollectionResultOfT(
                 AvailableVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.AppNetwork.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.AppNetwork.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppLinkAvailableVersionCollectionResultOfT(
+            return new AvailableVersions.GetAppLinkAvailableVersionsByLocationCollectionResultOfT(
                 AvailableVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,

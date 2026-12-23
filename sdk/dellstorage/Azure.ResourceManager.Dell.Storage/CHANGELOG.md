@@ -1,6 +1,6 @@
 # Release History
 
-## 1.1.0-beta.1 (Unreleased)
+## 1.1.0-beta.2 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,15 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.1.0-beta.1 (2026-12-16)
+
+### Features Added
+
+- Updated the default service API version for `Dell.Storage` to `2026-03-01-preview`.
+- Added `DellFileSystemResource.GetLatestLinkedSaas` and `DellFileSystemResource.GetLatestLinkedSaasAsync` operations along with the `DellFileSystemLatestLinkedSaasResult` model (`SaasResourceId` and `IsHiddenSaas`).
+- Added a parameterless constructor and the `SaasResourceId` (`ResourceIdentifier`) property to `DellFileSystemMarketplaceDetails`, making `PlanId`, `OfferId`, and `PlanName` optional while preserving the existing constructor overload.
+- Added `ArmDellStorageModelFactory.DellFileSystemLatestLinkedSaasResult` and updated `ArmDellStorageModelFactory.DellFileSystemMarketplaceDetails` to support `saasResourceId`.
 
 ## 1.0.1 (2026-06-03)
 

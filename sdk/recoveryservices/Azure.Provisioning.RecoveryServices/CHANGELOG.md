@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Updated the default API version to `2026-11-01` and added `2026-07-01` and `2026-11-01` `ResourceVersions` constants.
+- Added `RecoveryServicesVaultProperties.RegionOfChoiceStatus`.
+
 ### Breaking Changes
 
 ### Bugs Fixed

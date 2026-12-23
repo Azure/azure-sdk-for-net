@@ -524,10 +524,10 @@ namespace Azure.Generator.Management.Utilities
                 arguments[i] = value;
             }
 
-            var invocation = new InvokeMethodExpression(
-                currentSignature.Modifiers.HasFlag(MethodSignatureModifiers.Static) ? Static(enclosingType.Type) : null,
-                currentSignature.Name,
-                arguments);
+            var invocationTarget = currentSignature.Modifiers.HasFlag(MethodSignatureModifiers.Static)
+                ? Static(enclosingType.Type)
+                : This;
+            var invocation = invocationTarget.Invoke(currentSignature.Name, arguments);
             MethodBodyStatement body = previousSignature.ReturnType is null ? invocation.Terminate() : Return(invocation);
 
             var hasEditorBrowsable = previousSignature.Attributes.Any(attribute =>
