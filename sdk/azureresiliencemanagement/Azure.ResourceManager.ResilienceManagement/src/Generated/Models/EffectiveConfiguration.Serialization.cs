@@ -121,13 +121,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 return null;
             }
-            WorkloadConfig workloadConfig = default;
+            WorkloadConfiguration workloadConfig = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("workloadConfig"u8))
                 {
-                    workloadConfig = WorkloadConfig.DeserializeWorkloadConfig(prop.Value, options);
+                    workloadConfig = WorkloadConfiguration.DeserializeWorkloadConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
+using Azure.ResourceManager.Models;
 using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
@@ -13,13 +14,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     // Workaround for https://github.com/Azure/typespec-azure/issues/6491
     // and https://github.com/microsoft/typespec/issues/12905:
     // suppress the generated factory overloads that expose a redundant string workloadType parameter and
-    // provide clean overloads that bind each subtype's fixed WorkloadType discriminator, matching VmRecoveryConfig
-    // and FileShareRecoveryConfig.
+    // provide clean overloads that bind each subtype's fixed WorkloadType discriminator, matching VmRecoveryConfiguration
+    // and FileShareRecoveryConfiguration.
     // Remove the database suppressions and factories after a generator upgrade binds each leaf's fixed discriminator.
-    [CodeGenSuppress(nameof(SqlDatabaseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string), typeof(bool?))]
-    [CodeGenSuppress(nameof(SapHanaInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
-    [CodeGenSuppress(nameof(SapAseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
-    [CodeGenSuppress(nameof(OracleInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
+    [CodeGenSuppress(nameof(SqlDatabaseInAzureVmRecoveryConfiguration), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string), typeof(bool?))]
+    [CodeGenSuppress(nameof(SapHanaInAzureVmRecoveryConfiguration), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
+    [CodeGenSuppress(nameof(SapAseInAzureVmRecoveryConfiguration), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
+    [CodeGenSuppress(nameof(OracleInAzureVmRecoveryConfiguration), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
     // Keep the GA optional factories unambiguous until https://github.com/Azure/azure-sdk-for-net/issues/65616 is fixed.
     [CodeGenSuppress(nameof(ResilienceManagementGoalsInfo), typeof(ResourceIdentifier), typeof(UnifiedResilienceItemGoalRequirement), typeof(UnifiedResilienceItemGoalRequirement))]
     [CodeGenSuppress(nameof(UnifiedResilienceItemProperties), typeof(ResilienceManagementProvisioningState?), typeof(ResilienceManagementGoalsInfo), typeof(UnifiedResilienceItemResiliencyPosture), typeof(UnifiedResilienceItemBillingInfo), typeof(DateTimeOffset))]
@@ -31,6 +32,44 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     [CodeGenSuppress(nameof(ZonalDrillResourceProperties), typeof(ResourceIdentifier), typeof(ResourceType), typeof(IEnumerable<string>), typeof(IEnumerable<string>), typeof(DrillResourceInclusionState?), typeof(ResourceInclusionState?), typeof(RecoveryPlanExclusionReason?), typeof(ResourceProtectionSolutionType?), typeof(DrillResourceReadinessState?), typeof(DrillResourceFaultState?), typeof(FaultProperties), typeof(DrillResourceForceInclusionState?), typeof(DrillResourceAttentionReason), typeof(string), typeof(ResilienceManagementErrorDetail), typeof(ResilienceManagementErrorDetail), typeof(ResilienceManagementProvisioningState?), typeof(FaultEligibility?), typeof(FaultIneligibleReason?), typeof(IEnumerable<string>), typeof(IEnumerable<string>), typeof(DrillResourceHighAvailabilityStatus?), typeof(ResourceIdentifier))]
     public static partial class ArmResilienceManagementModelFactory
     {
+        // Preserve undefined optional collections until https://github.com/Azure/azure-sdk-for-net/issues/65838 is fixed.
+        /// <summary> A target resource required by a recovery workload. </summary>
+        /// <param name="armResourceType"> The full Azure resource type of the target. </param>
+        /// <param name="provisioningMode"> How the target resource is provisioned. </param>
+        /// <param name="resourceId"> The Azure resource identifier of the existing target. </param>
+        /// <param name="dependsOn"> The target resources that this target depends on. </param>
+        /// <returns> A new <see cref="Models.TargetResourceSpecification"/> instance for mocking. </returns>
+        public static TargetResourceSpecification TargetResourceSpecification(ResourceType armResourceType = default, TargetProvisioningMode? provisioningMode = default, ResourceIdentifier resourceId = default, IEnumerable<string> dependsOn = default)
+        {
+            return new TargetResourceSpecification(armResourceType, provisioningMode, resourceId, dependsOn is null ? new ChangeTrackingList<string>() : dependsOn.ToList(), default);
+        }
+
+        // Preserve omitted zones until https://github.com/Azure/azure-sdk-for-net/issues/65838 is fixed.
+        /// <summary> Recovery configuration for an Azure virtual machine. </summary>
+        /// <param name="recoveryType"> The virtual machine recovery behavior. </param>
+        /// <param name="targetNamePrefix"> The prefix used when naming recovered virtual machines. </param>
+        /// <param name="resourceGroup"> The target resource group. </param>
+        /// <param name="virtualNetwork"> The target virtual network. </param>
+        /// <param name="subnet"> The target subnet. </param>
+        /// <param name="storageAccount"> The target storage account. </param>
+        /// <param name="diskEncryptionSet"> The target disk encryption set. </param>
+        /// <param name="identity"> The managed identities used for restore. </param>
+        /// <param name="zones"> The target availability zones. </param>
+        /// <returns> A new <see cref="Models.VmRecoveryConfiguration"/> instance for mocking. </returns>
+        public static VmRecoveryConfiguration VmRecoveryConfiguration(RecoveryType? recoveryType = default, string targetNamePrefix = default, TargetResourceSpecification resourceGroup = default, TargetResourceSpecification virtualNetwork = default, TargetResourceSpecification subnet = default, TargetResourceSpecification storageAccount = default, TargetResourceSpecification diskEncryptionSet = default, ManagedServiceIdentity identity = default, IEnumerable<string> zones = default)
+        {
+            return new VmRecoveryConfiguration(WorkloadType.AzureVm, default, recoveryType, targetNamePrefix, resourceGroup, virtualNetwork, subnet, storageAccount, diskEncryptionSet, identity, zones is null ? new ChangeTrackingList<string>() : zones.ToList());
+        }
+
+        // Preserve omitted associations until https://github.com/Azure/azure-sdk-for-net/issues/65838 is fixed.
+        /// <summary> Cyber resiliency properties for a recovery orchestration group. </summary>
+        /// <param name="recoveryConfigProfileAssociations"> Recovery configuration profiles associated by workload type. </param>
+        /// <returns> A new <see cref="Models.CyberResiliencyGroupProperties"/> instance for mocking. </returns>
+        public static CyberResiliencyGroupProperties CyberResiliencyGroupProperties(IEnumerable<RecoveryConfigurationProfileAssociation> recoveryConfigProfileAssociations = default)
+        {
+            return new CyberResiliencyGroupProperties(ResiliencyType.CyberResiliency, default, recoveryConfigProfileAssociations is null ? new ChangeTrackingList<RecoveryConfigurationProfileAssociation>() : recoveryConfigProfileAssociations.ToList());
+        }
+
         // Preserve GA positional calls and defaults; the generated regional parameters otherwise shift serviceLevelResources.
         /// <summary> Properties of a goal assignment. </summary>
         /// <param name="isZonalResiliencyRequired"> Whether zonal resiliency is required. </param>
@@ -447,8 +486,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
         /// <param name="instanceName"> The target database instance name. </param>
         /// <param name="isNonRecoverable"> Indicates whether the database is left in the NORECOVERY state after restore. </param>
-        /// <returns> A new <see cref="Models.SqlDatabaseInAzureVmRecoveryConfig"/> instance for mocking. </returns>
-        public static SqlDatabaseInAzureVmRecoveryConfig SqlDatabaseInAzureVmRecoveryConfig(
+        /// <returns> A new <see cref="Models.SqlDatabaseInAzureVmRecoveryConfiguration"/> instance for mocking. </returns>
+        public static SqlDatabaseInAzureVmRecoveryConfiguration SqlDatabaseInAzureVmRecoveryConfiguration(
             RecoveryType? recoveryType = default,
             string targetNamePrefix = default,
             string targetDirectoryForFileRestore = default,
@@ -458,7 +497,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             string instanceName = default,
             bool? isNonRecoverable = default)
         {
-            return new SqlDatabaseInAzureVmRecoveryConfig(
+            return new SqlDatabaseInAzureVmRecoveryConfiguration(
                 WorkloadType.SqlDatabaseInAzureVm,
                 default,
                 recoveryType,
@@ -479,8 +518,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
         /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
         /// <param name="instanceName"> The target database instance name. </param>
-        /// <returns> A new <see cref="Models.SapHanaInAzureVmRecoveryConfig"/> instance for mocking. </returns>
-        public static SapHanaInAzureVmRecoveryConfig SapHanaInAzureVmRecoveryConfig(
+        /// <returns> A new <see cref="Models.SapHanaInAzureVmRecoveryConfiguration"/> instance for mocking. </returns>
+        public static SapHanaInAzureVmRecoveryConfiguration SapHanaInAzureVmRecoveryConfiguration(
             RecoveryType? recoveryType = default,
             string targetNamePrefix = default,
             string targetDirectoryForFileRestore = default,
@@ -489,7 +528,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             DatabaseOverwriteOption? overwriteOption = default,
             string instanceName = default)
         {
-            return new SapHanaInAzureVmRecoveryConfig(
+            return new SapHanaInAzureVmRecoveryConfiguration(
                 WorkloadType.SapHanaInAzureVm,
                 default,
                 recoveryType,
@@ -509,8 +548,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
         /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
         /// <param name="instanceName"> The target database instance name. </param>
-        /// <returns> A new <see cref="Models.SapAseInAzureVmRecoveryConfig"/> instance for mocking. </returns>
-        public static SapAseInAzureVmRecoveryConfig SapAseInAzureVmRecoveryConfig(
+        /// <returns> A new <see cref="Models.SapAseInAzureVmRecoveryConfiguration"/> instance for mocking. </returns>
+        public static SapAseInAzureVmRecoveryConfiguration SapAseInAzureVmRecoveryConfiguration(
             RecoveryType? recoveryType = default,
             string targetNamePrefix = default,
             string targetDirectoryForFileRestore = default,
@@ -519,7 +558,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             DatabaseOverwriteOption? overwriteOption = default,
             string instanceName = default)
         {
-            return new SapAseInAzureVmRecoveryConfig(
+            return new SapAseInAzureVmRecoveryConfiguration(
                 WorkloadType.SapAseInAzureVm,
                 default,
                 recoveryType,
@@ -539,8 +578,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
         /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
         /// <param name="instanceName"> The target database instance name. </param>
-        /// <returns> A new <see cref="Models.OracleInAzureVmRecoveryConfig"/> instance for mocking. </returns>
-        public static OracleInAzureVmRecoveryConfig OracleInAzureVmRecoveryConfig(
+        /// <returns> A new <see cref="Models.OracleInAzureVmRecoveryConfiguration"/> instance for mocking. </returns>
+        public static OracleInAzureVmRecoveryConfiguration OracleInAzureVmRecoveryConfiguration(
             RecoveryType? recoveryType = default,
             string targetNamePrefix = default,
             string targetDirectoryForFileRestore = default,
@@ -549,7 +588,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             DatabaseOverwriteOption? overwriteOption = default,
             string instanceName = default)
         {
-            return new OracleInAzureVmRecoveryConfig(
+            return new OracleInAzureVmRecoveryConfiguration(
                 WorkloadType.OracleInAzureVm,
                 default,
                 recoveryType,

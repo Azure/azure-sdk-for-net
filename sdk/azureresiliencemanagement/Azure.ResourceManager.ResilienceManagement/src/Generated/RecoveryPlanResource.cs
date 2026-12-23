@@ -2106,11 +2106,11 @@ namespace Azure.ResourceManager.ResilienceManagement
             }
         }
 
-        /// <summary> Gets a collection of RecoveryConfigProfiles in the <see cref="RecoveryPlanResource"/>. </summary>
-        /// <returns> An object representing collection of RecoveryConfigProfiles and their operations over a RecoveryConfigProfileResource. </returns>
-        public virtual RecoveryConfigProfileCollection GetRecoveryConfigProfiles()
+        /// <summary> Gets a collection of RecoveryConfigurationProfiles in the <see cref="RecoveryPlanResource"/>. </summary>
+        /// <returns> An object representing collection of RecoveryConfigurationProfiles and their operations over a RecoveryConfigurationProfileResource. </returns>
+        public virtual RecoveryConfigurationProfileCollection GetRecoveryConfigurationProfiles()
         {
-            return GetCachedClient(client => new RecoveryConfigProfileCollection(client, Id));
+            return GetCachedClient(client => new RecoveryConfigurationProfileCollection(client, Id));
         }
 
         /// <summary> Gets a recovery configuration profile. </summary>
@@ -2119,11 +2119,11 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<RecoveryConfigProfileResource>> GetRecoveryConfigProfileAsync(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
 
-            return await GetRecoveryConfigProfiles().GetAsync(recoveryConfigProfileName, cancellationToken).ConfigureAwait(false);
+            return await GetRecoveryConfigurationProfiles().GetAsync(recoveryConfigProfileName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a recovery configuration profile. </summary>
@@ -2132,11 +2132,11 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<RecoveryConfigProfileResource> GetRecoveryConfigProfile(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public virtual Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
 
-            return GetRecoveryConfigProfiles().Get(recoveryConfigProfileName, cancellationToken);
+            return GetRecoveryConfigurationProfiles().Get(recoveryConfigProfileName, cancellationToken);
         }
 
         /// <summary> Gets a collection of RecoveryMembers in the <see cref="RecoveryPlanResource"/>. </summary>

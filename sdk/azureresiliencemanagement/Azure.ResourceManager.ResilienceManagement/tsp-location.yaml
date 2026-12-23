@@ -1,5 +1,5 @@
 directory: specification/azureresiliencemanagement/resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement
-commit: 497b1fd45b8c37ff85090e0d7212f43ee2130d74
+commit: b2ae376648c28519664ae111ce9b85b387e7bc88
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

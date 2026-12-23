@@ -80,9 +80,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 throw new FormatException($"The model {nameof(RegionalObjectives)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("targetRecoveryPointObjective"u8);
-            writer.WriteStringValue(TargetRecoveryPointObjective.ToString());
+            SerializePointObjective(writer, options);
             writer.WritePropertyName("targetRecoveryTimeObjective"u8);
-            writer.WriteStringValue(TargetRecoveryTimeObjective.ToString());
+            SerializeTimeObjective(writer, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -132,12 +132,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 if (prop.NameEquals("targetRecoveryPointObjective"u8))
                 {
-                    targetRecoveryPointObjective = new IsoDuration(prop.Value.GetString());
+                    DeserializeObjective(prop, ref targetRecoveryPointObjective);
                     continue;
                 }
                 if (prop.NameEquals("targetRecoveryTimeObjective"u8))
                 {
-                    targetRecoveryTimeObjective = new IsoDuration(prop.Value.GetString());
+                    DeserializeObjective(prop, ref targetRecoveryTimeObjective);
                     continue;
                 }
                 if (options.Format != "W")

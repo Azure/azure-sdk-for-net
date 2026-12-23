@@ -262,23 +262,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return new InfrastructureResiliencyGroupProperties(ResiliencyType.InfrastructureResiliency, default);
         }
 
-        /// <summary> Cyber resiliency properties for a recovery orchestration group. </summary>
-        /// <param name="recoveryConfigProfileAssociations"> Recovery configuration profiles associated by workload type. </param>
-        /// <returns> A new <see cref="Models.CyberResiliencyGroupProperties"/> instance for mocking. </returns>
-        public static CyberResiliencyGroupProperties CyberResiliencyGroupProperties(IEnumerable<RecoveryConfigProfileAssociation> recoveryConfigProfileAssociations = default)
-        {
-            recoveryConfigProfileAssociations ??= new ChangeTrackingList<RecoveryConfigProfileAssociation>();
-
-            return new CyberResiliencyGroupProperties(ResiliencyType.CyberResiliency, default, (recoveryConfigProfileAssociations ?? new ChangeTrackingList<RecoveryConfigProfileAssociation>()).ToList());
-        }
-
         /// <summary> Associates a workload type with a plan-scoped recovery configuration profile. </summary>
         /// <param name="workloadType"> The workload type configured by the profile. </param>
         /// <param name="recoveryConfigProfileId"> The Azure resource identifier of the plan-scoped recovery configuration profile. </param>
-        /// <returns> A new <see cref="Models.RecoveryConfigProfileAssociation"/> instance for mocking. </returns>
-        public static RecoveryConfigProfileAssociation RecoveryConfigProfileAssociation(WorkloadType workloadType = default, ResourceIdentifier recoveryConfigProfileId = default)
+        /// <returns> A new <see cref="Models.RecoveryConfigurationProfileAssociation"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfileAssociation RecoveryConfigurationProfileAssociation(WorkloadType workloadType = default, ResourceIdentifier recoveryConfigProfileId = default)
         {
-            return new RecoveryConfigProfileAssociation(workloadType, recoveryConfigProfileId, default);
+            return new RecoveryConfigurationProfileAssociation(workloadType, recoveryConfigProfileId, default);
         }
 
         /// <summary>
@@ -346,10 +336,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="ResilienceManagement.RecoveryConfigProfileData"/> instance for mocking. </returns>
-        public static RecoveryConfigProfileData RecoveryConfigProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecoveryConfigProfileProperties properties = default)
+        /// <returns> A new <see cref="ResilienceManagement.RecoveryConfigurationProfileData"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfileData RecoveryConfigurationProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecoveryConfigurationProfileProperties properties = default)
         {
-            return new RecoveryConfigProfileData(
+            return new RecoveryConfigurationProfileData(
                 id,
                 name,
                 resourceType,
@@ -366,12 +356,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="isAttentionRequired"> Indicates whether the profile requires user attention. </param>
         /// <param name="attentionReasons"> Structured reasons that the profile requires attention. </param>
         /// <param name="effectiveWorkloadConfig"> The effective workload configuration. </param>
-        /// <returns> A new <see cref="Models.RecoveryConfigProfileProperties"/> instance for mocking. </returns>
-        public static RecoveryConfigProfileProperties RecoveryConfigProfileProperties(WorkloadType workloadType = default, TargetScope targetScope = default, WorkloadConfig workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default, ResilienceManagementProvisioningState? provisioningState = default, bool? isAttentionRequired = default, IEnumerable<string> attentionReasons = default, WorkloadConfig effectiveWorkloadConfig = default)
+        /// <returns> A new <see cref="Models.RecoveryConfigurationProfileProperties"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfileProperties RecoveryConfigurationProfileProperties(WorkloadType workloadType = default, TargetScope targetScope = default, WorkloadConfiguration workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default, ResilienceManagementProvisioningState? provisioningState = default, bool? isAttentionRequired = default, IEnumerable<string> attentionReasons = default, WorkloadConfiguration effectiveWorkloadConfig = default)
         {
             attentionReasons ??= new ChangeTrackingList<string>();
 
-            return new RecoveryConfigProfileProperties(
+            return new RecoveryConfigurationProfileProperties(
                 workloadType,
                 targetScope,
                 workloadConfig,
@@ -394,55 +384,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary>
         /// Workload-specific recovery configuration.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DatabaseRecoveryConfig"/>, <see cref="Models.FileShareRecoveryConfig"/>, and <see cref="Models.VmRecoveryConfig"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DatabaseRecoveryConfiguration"/>, <see cref="Models.FileShareRecoveryConfiguration"/>, and <see cref="Models.VmRecoveryConfiguration"/>.
         /// </summary>
         /// <param name="workloadType"> The workload type represented by this configuration. </param>
-        /// <returns> A new <see cref="Models.WorkloadConfig"/> instance for mocking. </returns>
-        public static WorkloadConfig WorkloadConfig(string workloadType = default)
+        /// <returns> A new <see cref="Models.WorkloadConfiguration"/> instance for mocking. </returns>
+        public static WorkloadConfiguration WorkloadConfiguration(string workloadType = default)
         {
-            return new UnknownWorkloadConfig(workloadType is null ? default : new WorkloadType(workloadType), default);
-        }
-
-        /// <summary> Recovery configuration for an Azure virtual machine. </summary>
-        /// <param name="recoveryType"> The virtual machine recovery behavior. Defaults to creating a new virtual machine. </param>
-        /// <param name="targetNamePrefix"> The prefix used when naming recovered virtual machines. </param>
-        /// <param name="resourceGroup"> The target resource group. </param>
-        /// <param name="virtualNetwork"> The target virtual network. </param>
-        /// <param name="subnet"> The target subnet. </param>
-        /// <param name="storageAccount"> The target storage account. </param>
-        /// <param name="diskEncryptionSet"> The target disk encryption set. </param>
-        /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
-        /// <param name="zones"> The target availability zones. </param>
-        /// <returns> A new <see cref="Models.VmRecoveryConfig"/> instance for mocking. </returns>
-        public static VmRecoveryConfig VmRecoveryConfig(RecoveryType? recoveryType = default, string targetNamePrefix = default, TargetResourceSpecification resourceGroup = default, TargetResourceSpecification virtualNetwork = default, TargetResourceSpecification subnet = default, TargetResourceSpecification storageAccount = default, TargetResourceSpecification diskEncryptionSet = default, ManagedServiceIdentity identity = default, IEnumerable<string> zones = default)
-        {
-            zones ??= new ChangeTrackingList<string>();
-
-            return new VmRecoveryConfig(
-                WorkloadType.AzureVm,
-                default,
-                recoveryType,
-                targetNamePrefix,
-                resourceGroup,
-                virtualNetwork,
-                subnet,
-                storageAccount,
-                diskEncryptionSet,
-                identity,
-                (zones ?? new ChangeTrackingList<string>()).ToList());
-        }
-
-        /// <summary> A target resource required by a recovery workload. </summary>
-        /// <param name="armResourceType"> The full Azure resource type of the target. Supported types include Microsoft.Resources/resourceGroups, Microsoft.Compute/virtualMachines, Microsoft.Network/virtualNetworks, Microsoft.Network/virtualNetworks/subnets, Microsoft.Storage/storageAccounts, Microsoft.Compute/diskEncryptionSets, Microsoft.KeyVault/vaults, and Microsoft.Network/networkSecurityGroups. The service validates supported target resource types. </param>
-        /// <param name="provisioningMode"> How the target resource is provisioned. </param>
-        /// <param name="resourceId"> The Azure resource identifier of the existing target. Required when provisioningMode is Existing. </param>
-        /// <param name="dependsOn"> The target resources that this target depends on. </param>
-        /// <returns> A new <see cref="Models.TargetResourceSpecification"/> instance for mocking. </returns>
-        public static TargetResourceSpecification TargetResourceSpecification(ResourceType armResourceType = default, TargetProvisioningMode? provisioningMode = default, ResourceIdentifier resourceId = default, IEnumerable<string> dependsOn = default)
-        {
-            dependsOn ??= new ChangeTrackingList<string>();
-
-            return new TargetResourceSpecification(armResourceType, provisioningMode, resourceId, (dependsOn ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new UnknownWorkloadConfiguration(workloadType is null ? default : new WorkloadType(workloadType), default);
         }
 
         /// <summary> Recovery configuration for an Azure Files workload. </summary>
@@ -451,10 +399,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetFolderPath"> The destination folder path in the target file share. </param>
         /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
         /// <param name="copyOption"> The behavior when a copied file already exists. </param>
-        /// <returns> A new <see cref="Models.FileShareRecoveryConfig"/> instance for mocking. </returns>
-        public static FileShareRecoveryConfig FileShareRecoveryConfig(string targetNamePrefix = default, TargetResourceSpecification storageAccount = default, string targetFolderPath = default, ManagedServiceIdentity identity = default, FileShareRecoveryCopyOption? copyOption = default)
+        /// <returns> A new <see cref="Models.FileShareRecoveryConfiguration"/> instance for mocking. </returns>
+        public static FileShareRecoveryConfiguration FileShareRecoveryConfiguration(string targetNamePrefix = default, TargetResourceSpecification storageAccount = default, string targetFolderPath = default, ManagedServiceIdentity identity = default, FileShareRecoveryCopyOption? copyOption = default)
         {
-            return new FileShareRecoveryConfig(
+            return new FileShareRecoveryConfiguration(
                 WorkloadType.AzureFileShare,
                 default,
                 targetNamePrefix,
@@ -488,20 +436,20 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> The request body for updating a recovery configuration profile. </summary>
         /// <param name="properties"> The resource-specific properties. </param>
-        /// <returns> A new <see cref="Models.RecoveryConfigProfilePatch"/> instance for mocking. </returns>
-        public static RecoveryConfigProfilePatch RecoveryConfigProfilePatch(RecoveryConfigProfileUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.RecoveryConfigurationProfilePatch"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfilePatch RecoveryConfigurationProfilePatch(RecoveryConfigurationProfileUpdateProperties properties = default)
         {
-            return new RecoveryConfigProfilePatch(properties, default);
+            return new RecoveryConfigurationProfilePatch(properties, default);
         }
 
         /// <summary> The writable recovery configuration profile properties that can be updated. </summary>
         /// <param name="targetScope"> The subscription and location targeted by this profile. </param>
         /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
         /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
-        /// <returns> A new <see cref="Models.RecoveryConfigProfileUpdateProperties"/> instance for mocking. </returns>
-        public static RecoveryConfigProfileUpdateProperties RecoveryConfigProfileUpdateProperties(TargetScope targetScope = default, WorkloadConfig workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default)
+        /// <returns> A new <see cref="Models.RecoveryConfigurationProfileUpdateProperties"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfileUpdateProperties RecoveryConfigurationProfileUpdateProperties(TargetScope targetScope = default, WorkloadConfiguration workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default)
         {
-            return new RecoveryConfigProfileUpdateProperties(targetScope, workloadConfig, recoveryPointPolicy, default);
+            return new RecoveryConfigurationProfileUpdateProperties(targetScope, workloadConfig, recoveryPointPolicy, default);
         }
 
         /// <param name="bodyError"> The error object. </param>

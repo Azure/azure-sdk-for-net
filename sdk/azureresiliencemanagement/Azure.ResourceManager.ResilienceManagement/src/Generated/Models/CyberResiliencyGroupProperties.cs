@@ -17,19 +17,19 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Initializes a new instance of <see cref="CyberResiliencyGroupProperties"/>. </summary>
         public CyberResiliencyGroupProperties() : base(ResiliencyType.CyberResiliency)
         {
-            RecoveryConfigProfileAssociations = new ChangeTrackingList<RecoveryConfigProfileAssociation>();
+            RecoveryConfigProfileAssociations = new ChangeTrackingList<RecoveryConfigurationProfileAssociation>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CyberResiliencyGroupProperties"/>. </summary>
         /// <param name="resiliencyType"> The resiliency type represented by these properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="recoveryConfigProfileAssociations"> Recovery configuration profiles associated by workload type. </param>
-        internal CyberResiliencyGroupProperties(ResiliencyType resiliencyType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<RecoveryConfigProfileAssociation> recoveryConfigProfileAssociations) : base(resiliencyType, additionalBinaryDataProperties)
+        internal CyberResiliencyGroupProperties(ResiliencyType resiliencyType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<RecoveryConfigurationProfileAssociation> recoveryConfigProfileAssociations) : base(resiliencyType, additionalBinaryDataProperties)
         {
             RecoveryConfigProfileAssociations = recoveryConfigProfileAssociations;
         }
 
         /// <summary> Recovery configuration profiles associated by workload type. </summary>
-        public IList<RecoveryConfigProfileAssociation> RecoveryConfigProfileAssociations { get; }
+        public IList<RecoveryConfigurationProfileAssociation> RecoveryConfigProfileAssociations { get; }
     }
 }

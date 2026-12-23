@@ -8,9 +8,9 @@ namespace Azure.ResourceManager.ResilienceManagement
 {
     // Workaround for https://github.com/Azure/typespec-azure/issues/6491
     // and https://github.com/microsoft/typespec/issues/12905.
-    // Register the custom UnknownDatabaseRecoveryConfig proxy with the ModelReaderWriter AOT context.
+    // Register the custom UnknownDatabaseRecoveryConfiguration proxy with the ModelReaderWriter AOT context.
     // Remove with the custom proxy after a generator upgrade emits its replacement and context registration.
-    [ModelReaderWriterBuildable(typeof(UnknownDatabaseRecoveryConfig))]
+    [ModelReaderWriterBuildable(typeof(UnknownDatabaseRecoveryConfiguration))]
     public partial class AzureResourceManagerResilienceManagementContext
     {
     }

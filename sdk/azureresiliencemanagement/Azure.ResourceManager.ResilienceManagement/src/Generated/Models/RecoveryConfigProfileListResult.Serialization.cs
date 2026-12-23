@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (RecoveryConfigProfileData item in Value)
+            foreach (RecoveryConfigurationProfileData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 return null;
             }
-            IList<RecoveryConfigProfileData> value = default;
+            IList<RecoveryConfigurationProfileData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<RecoveryConfigProfileData> array = new List<RecoveryConfigProfileData>();
+                    List<RecoveryConfigurationProfileData> array = new List<RecoveryConfigurationProfileData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RecoveryConfigProfileData.DeserializeRecoveryConfigProfileData(item, options));
+                        array.Add(RecoveryConfigurationProfileData.DeserializeRecoveryConfigurationProfileData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecoveryConfigProfileListResult(value ?? new ChangeTrackingList<RecoveryConfigProfileData>(), nextLink, additionalBinaryDataProperties);
+            return new RecoveryConfigProfileListResult(value ?? new ChangeTrackingList<RecoveryConfigurationProfileData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
