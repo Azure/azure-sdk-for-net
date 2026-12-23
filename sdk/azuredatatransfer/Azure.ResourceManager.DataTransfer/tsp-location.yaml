@@ -1,5 +1,5 @@
 directory: specification/azuredatatransfer/resource-manager/Microsoft.AzureDataTransfer/AzureDataTransfer
-commit: 91847a575a29c2854dbe927cc135e5a9e5c008ce
+commit: 853be74bd6ade275650f50060c2c7c2cd2322fc8
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 

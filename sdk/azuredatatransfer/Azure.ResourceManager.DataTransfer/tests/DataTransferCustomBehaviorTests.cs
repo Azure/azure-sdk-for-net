@@ -238,11 +238,13 @@ namespace Azure.ResourceManager.DataTransfer.Tests
             Assert.That(filteredItems, Has.Count.EqualTo(1));
         }
 
-        [Test]
-        public async Task PipelineUpdateAndTagHelpersReturnTypedResource()
+        [TestCase(200)]
+        [TestCase(202)]
+        public async Task PipelineUpdateAndTagHelpersReturnTypedResource(int patchStatus)
         {
             ResourceIdentifier pipelineId = DataTransferPipelineResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, PipelineName);
             string currentTagsJson = "{\"existing\":\"1\"}";
+            int resourceGets = 0;
 
             MockTransport transport = new MockTransport(request =>
             {
@@ -258,6 +260,7 @@ namespace Azure.ResourceManager.DataTransfer.Tests
 
                 if (request.Method == RequestMethod.Get && request.Uri.Path.EndsWith($"/pipelines/{PipelineName}", StringComparison.OrdinalIgnoreCase))
                 {
+                    resourceGets++;
                     return CreateJsonResponse(200, $"{{\"id\":\"{pipelineId}\",\"name\":\"{PipelineName}\",\"type\":\"Microsoft.AzureDataTransfer/pipelines\",\"location\":\"eastus\",\"tags\":{currentTagsJson}}}");
                 }
 
@@ -271,7 +274,13 @@ namespace Azure.ResourceManager.DataTransfer.Tests
                             currentTagsJson = tagsElement.GetRawText();
                         }
                     }
-                    return CreateJsonResponse(200, $"{{\"id\":\"{pipelineId}\",\"name\":\"{PipelineName}\",\"type\":\"Microsoft.AzureDataTransfer/pipelines\",\"location\":\"eastus\",\"tags\":{currentTagsJson}}}");
+                    MockResponse response = CreateJsonResponse(patchStatus, $"{{\"id\":\"{pipelineId}\",\"name\":\"{PipelineName}\",\"type\":\"Microsoft.AzureDataTransfer/pipelines\",\"location\":\"eastus\",\"tags\":{currentTagsJson}}}");
+                    if (patchStatus == 202)
+                    {
+                        response.AddHeader("Location", request.Uri.ToString());
+                        response.AddHeader("Retry-After", "0");
+                    }
+                    return response;
                 }
 
                 throw new InvalidOperationException($"Unexpected request: {request.Method} {request.Uri}");
@@ -286,6 +295,7 @@ namespace Azure.ResourceManager.DataTransfer.Tests
             });
             Assert.That(updateOp.HasValue, Is.True);
             Assert.That(updateOp.Value.Data.Tags["updated"], Is.EqualTo("yes"));
+            Assert.That(resourceGets, Is.EqualTo(patchStatus == 202 ? 1 : 0));
 
             Response<DataTransferPipelineResource> added = await pipeline.AddTagAsync("added", "2");
             Assert.That(added.Value.Data.Tags["updated"], Is.EqualTo("yes"));
@@ -299,11 +309,13 @@ namespace Azure.ResourceManager.DataTransfer.Tests
             Assert.That(removed.Value.Data.Tags, Is.Empty);
         }
 
-        [Test]
-        public async Task ConnectionUpdateAndTagHelpersReturnTypedResource()
+        [TestCase(200)]
+        [TestCase(202)]
+        public async Task ConnectionUpdateAndTagHelpersReturnTypedResource(int patchStatus)
         {
             ResourceIdentifier connectionId = DataTransferConnectionResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, ConnectionName);
             string currentTagsJson = "{\"env\":\"dev\"}";
+            int resourceGets = 0;
 
             MockTransport transport = new MockTransport(request =>
             {
@@ -319,6 +331,7 @@ namespace Azure.ResourceManager.DataTransfer.Tests
 
                 if (request.Method == RequestMethod.Get && request.Uri.Path.EndsWith($"/connections/{ConnectionName}", StringComparison.OrdinalIgnoreCase))
                 {
+                    resourceGets++;
                     return CreateJsonResponse(200, $"{{\"id\":\"{connectionId}\",\"name\":\"{ConnectionName}\",\"type\":\"Microsoft.AzureDataTransfer/connections\",\"location\":\"eastus\",\"tags\":{currentTagsJson}}}");
                 }
 
@@ -332,7 +345,13 @@ namespace Azure.ResourceManager.DataTransfer.Tests
                             currentTagsJson = tagsElement.GetRawText();
                         }
                     }
-                    return CreateJsonResponse(200, $"{{\"id\":\"{connectionId}\",\"name\":\"{ConnectionName}\",\"type\":\"Microsoft.AzureDataTransfer/connections\",\"location\":\"eastus\",\"tags\":{currentTagsJson}}}");
+                    MockResponse response = CreateJsonResponse(patchStatus, $"{{\"id\":\"{connectionId}\",\"name\":\"{ConnectionName}\",\"type\":\"Microsoft.AzureDataTransfer/connections\",\"location\":\"eastus\",\"tags\":{currentTagsJson}}}");
+                    if (patchStatus == 202)
+                    {
+                        response.AddHeader("Location", request.Uri.ToString());
+                        response.AddHeader("Retry-After", "0");
+                    }
+                    return response;
                 }
 
                 throw new InvalidOperationException($"Unexpected request: {request.Method} {request.Uri}");
@@ -347,6 +366,7 @@ namespace Azure.ResourceManager.DataTransfer.Tests
             });
             Assert.That(updateOp.HasValue, Is.True);
             Assert.That(updateOp.Value.Data.Tags["env"], Is.EqualTo("prod"));
+            Assert.That(resourceGets, Is.EqualTo(patchStatus == 202 ? 1 : 0));
 
             Response<DataTransferConnectionResource> added = connection.AddTag("owner", "team");
             Assert.That(added.Value.Data.Tags["owner"], Is.EqualTo("team"));
@@ -355,11 +375,13 @@ namespace Azure.ResourceManager.DataTransfer.Tests
             Assert.That(removed.Value.Data.Tags.ContainsKey("owner"), Is.False);
         }
 
-        [Test]
-        public async Task FlowUpdateAndTagHelpersReturnTypedResource()
+        [TestCase(200)]
+        [TestCase(202)]
+        public async Task FlowUpdateAndTagHelpersReturnTypedResource(int patchStatus)
         {
             ResourceIdentifier flowId = DataTransferFlowResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, ConnectionName, FlowName);
             string currentTagsJson = "{\"stage\":\"alpha\"}";
+            int resourceGets = 0;
 
             MockTransport transport = new MockTransport(request =>
             {
@@ -375,6 +397,7 @@ namespace Azure.ResourceManager.DataTransfer.Tests
 
                 if (request.Method == RequestMethod.Get && request.Uri.Path.EndsWith($"/connections/{ConnectionName}/flows/{FlowName}", StringComparison.OrdinalIgnoreCase))
                 {
+                    resourceGets++;
                     return CreateJsonResponse(200, $"{{\"id\":\"{flowId}\",\"name\":\"{FlowName}\",\"type\":\"Microsoft.AzureDataTransfer/connections/flows\",\"location\":\"eastus\",\"tags\":{currentTagsJson}}}");
                 }
 
@@ -388,7 +411,13 @@ namespace Azure.ResourceManager.DataTransfer.Tests
                             currentTagsJson = tagsElement.GetRawText();
                         }
                     }
-                    return CreateJsonResponse(200, $"{{\"id\":\"{flowId}\",\"name\":\"{FlowName}\",\"type\":\"Microsoft.AzureDataTransfer/connections/flows\",\"location\":\"eastus\",\"tags\":{currentTagsJson}}}");
+                    MockResponse response = CreateJsonResponse(patchStatus, $"{{\"id\":\"{flowId}\",\"name\":\"{FlowName}\",\"type\":\"Microsoft.AzureDataTransfer/connections/flows\",\"location\":\"eastus\",\"tags\":{currentTagsJson}}}");
+                    if (patchStatus == 202)
+                    {
+                        response.AddHeader("Location", request.Uri.ToString());
+                        response.AddHeader("Retry-After", "0");
+                    }
+                    return response;
                 }
 
                 throw new InvalidOperationException($"Unexpected request: {request.Method} {request.Uri}");
@@ -403,6 +432,7 @@ namespace Azure.ResourceManager.DataTransfer.Tests
             });
             Assert.That(updateOp.HasValue, Is.True);
             Assert.That(updateOp.Value.Data.Tags["stage"], Is.EqualTo("beta"));
+            Assert.That(resourceGets, Is.EqualTo(patchStatus == 202 ? 1 : 0));
 
             Response<DataTransferFlowResource> setResult = await flow.SetTagsAsync(new Dictionary<string, string> { ["k"] = "v" });
             Assert.That(setResult.Value.Data.Tags, Has.Count.EqualTo(1));
