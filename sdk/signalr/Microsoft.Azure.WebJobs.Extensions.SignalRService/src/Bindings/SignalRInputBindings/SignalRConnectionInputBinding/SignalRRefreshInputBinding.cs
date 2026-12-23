@@ -3,12 +3,10 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Azure.SignalR.Common;
+using Microsoft.Azure.SignalR.Management;
 using Microsoft.Azure.WebJobs.Host.Bindings;
 using Microsoft.Extensions.Configuration;
 
@@ -16,11 +14,8 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
 {
     internal class SignalRRefreshInputBinding : BindingBase<SignalRRefreshAttribute>
     {
-        private const string UserMismatchMessage = "The refreshed token resolves to a different user (ConnectionUserMismatch).";
-        private const string ConnectionNotFoundMessage = "The target connection was not found, is disconnected, or uses an unsupported negotiate version.";
         private const string HttpRequestName = "$request";
         private const string ConnectionTokenHeaderName = "X-SignalR-Connection-Token";
-        private const string SignalRUserIdClaimType = "asrs.s.uid";
         private readonly IServiceManagerStore _managerStore;
         private readonly Type _userType;
 
@@ -64,23 +59,19 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 return CreateValueProvider(SignalRRefreshStatus.Unauthorized);
             }
             var azureSignalRClient = await Utils.GetAzureSignalRClientAsync(attrResolved.ConnectionStringSetting, attrResolved.HubName, _managerStore).ConfigureAwait(false);
-            var claims = azureSignalRClient.GetCustomClaims(attrResolved.IdToken, attrResolved.ClaimTypeList).ToList();
-            if (!string.IsNullOrWhiteSpace(attrResolved.UserId))
-            {
-                claims.Insert(0, new Claim(SignalRUserIdClaimType, attrResolved.UserId));
-            }
+            var claims = azureSignalRClient.GetCustomClaims(attrResolved.IdToken, attrResolved.ClaimTypeList);
 
             try
             {
                 var info = await azureSignalRClient.RefreshConnectionInfoAsync(
-                    connectionToken, authenticationExpiresOn, claims, attrResolved.TokenLifetimeSeconds, cancellationToken).ConfigureAwait(false);
+                    connectionToken, attrResolved.UserId, authenticationExpiresOn, claims, attrResolved.TokenLifetimeSeconds, cancellationToken).ConfigureAwait(false);
                 return CreateValueProvider(SignalRRefreshStatus.Succeeded, info);
             }
-            catch (AzureSignalRException ex) when (_userType == typeof(SignalRRefreshResult) && ex.Message == UserMismatchMessage)
+            catch (AzureSignalRConnectionUserMismatchException) when (_userType == typeof(SignalRRefreshResult))
             {
                 return CreateValueProvider(SignalRRefreshStatus.Forbidden);
             }
-            catch (AzureSignalRException ex) when (_userType == typeof(SignalRRefreshResult) && ex.Message == ConnectionNotFoundMessage)
+            catch (AzureSignalRConnectionNotFoundException) when (_userType == typeof(SignalRRefreshResult))
             {
                 return CreateValueProvider(SignalRRefreshStatus.ConnectionNotFound);
             }

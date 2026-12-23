@@ -115,6 +115,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         /// </summary>
         public async Task<SignalRConnectionInfo> RefreshConnectionInfoAsync(
             string connectionToken,
+            string userId,
             DateTimeOffset? authenticationExpiresOn,
             IList<Claim> claims,
             int tokenLifetimeSeconds,
@@ -132,6 +133,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 connectionToken,
                 new RefreshConnectionAuthenticationOptions
                 {
+                    UserId = string.IsNullOrWhiteSpace(userId) ? null : userId,
                     AuthenticationExpiresOn = authenticationExpiresOn,
                     Claims = claims == null ? null : BuildJwtClaims(claims, AzureSignalRUserPrefix).ToList(),
                     TokenLifetime = TimeSpan.FromSeconds(lifetimeSeconds),

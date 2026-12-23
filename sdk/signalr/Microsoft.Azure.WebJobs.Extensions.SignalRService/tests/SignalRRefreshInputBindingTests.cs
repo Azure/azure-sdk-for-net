@@ -29,8 +29,6 @@ namespace SignalRServiceExtension.Tests
         private const string HeaderName = "X-SignalR-Connection-Token";
         private const string ConnectionToken = "connection-token";
         private const string ConnectionSetting = Constants.AzureSignalRConnectionStringName;
-        private const string UserMismatchMessage = "The refreshed token resolves to a different user (ConnectionUserMismatch).";
-        private const string ConnectionNotFoundMessage = "The target connection was not found, is disconnected, or uses an unsupported negotiate version.";
 
         [Theory]
         [InlineData(false)]
@@ -88,13 +86,13 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Theory]
-        [InlineData(UserMismatchMessage, SignalRRefreshStatus.Forbidden)]
-        [InlineData(ConnectionNotFoundMessage, SignalRRefreshStatus.ConnectionNotFound)]
-        public async Task BindAsync_ResultParameter_MapsKnownServiceRejection(string message, SignalRRefreshStatus expected)
+        [InlineData(SignalRRefreshStatus.Forbidden)]
+        [InlineData(SignalRRefreshStatus.ConnectionNotFound)]
+        public async Task BindAsync_ResultParameter_MapsKnownServiceRejection(SignalRRefreshStatus expected)
         {
             var (binding, service) = CreateBinding(useResultParameter: true);
             service.Setup(c => c.RefreshConnectionAuthenticationAsync(ConnectionToken, It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
-                .ThrowsAsync(new AzureSignalRException(message));
+                .ThrowsAsync(CreateServiceRejection(expected));
 
             var provider = await binding.BuildForTestAsync(
                 new SignalRRefreshAttribute { HubName = HubName, IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)) },
@@ -129,8 +127,10 @@ namespace SignalRServiceExtension.Tests
             service.VerifyNoOtherCalls();
         }
 
-        [Fact]
-        public async Task BindAsync_ExplicitUserIdIsForwardedForSameUserCheck()
+        [Theory]
+        [InlineData("configured-user", "configured-user")]
+        [InlineData(" ", null)]
+        public async Task BindAsync_ExplicitUserIdIsForwardedForSameUserCheck(string userId, string expectedUserId)
         {
             var (binding, service) = CreateBinding();
             RefreshConnectionAuthenticationOptions captured = null;
@@ -141,14 +141,13 @@ namespace SignalRServiceExtension.Tests
             var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
             {
                 HubName = HubName,
-                UserId = "configured-user",
+                UserId = userId,
                 IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)),
             }, CreateRequest());
 
             Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
-            var claim = Assert.Single(captured.Claims);
-            Assert.Equal("asrs.s.uid", claim.Type);
-            Assert.Equal("configured-user", claim.Value);
+            Assert.Equal(expectedUserId, captured.UserId);
+            Assert.Empty(captured.Claims);
         }
 
         [Theory]
@@ -210,17 +209,34 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Theory]
-        [InlineData(UserMismatchMessage)]
-        [InlineData(ConnectionNotFoundMessage)]
-        [InlineData("The service timed out.")]
-        public async Task BindAsync_ManagementSdkFailure_PropagatesOriginalException(string message)
+        [InlineData(SignalRRefreshStatus.Forbidden)]
+        [InlineData(SignalRRefreshStatus.ConnectionNotFound)]
+        public async Task BindAsync_ConnectionInfoParameter_PropagatesKnownServiceRejection(SignalRRefreshStatus status)
         {
-            var (binding, service) = CreateBinding();
-            var failure = new AzureSignalRException(message);
+            await AssertServiceFailurePropagatesAsync(false, CreateServiceRejection(status));
+        }
+
+        [Fact]
+        public async Task BindAsync_ResultParameter_PropagatesUnrecognizedServiceFailure()
+        {
+            await AssertServiceFailurePropagatesAsync(true,
+                new AzureSignalRException("The refreshed token resolves to a different user (ConnectionUserMismatch)."));
+        }
+
+        private static AzureSignalRException CreateServiceRejection(SignalRRefreshStatus status) => status switch
+        {
+            SignalRRefreshStatus.Forbidden => new AzureSignalRConnectionUserMismatchException("Service rejected the refresh."),
+            SignalRRefreshStatus.ConnectionNotFound => new AzureSignalRConnectionNotFoundException("Service rejected the refresh."),
+            _ => throw new ArgumentOutOfRangeException(nameof(status)),
+        };
+
+        private async Task AssertServiceFailurePropagatesAsync(bool useResultParameter, AzureSignalRException failure)
+        {
+            var (binding, service) = CreateBinding(useResultParameter: useResultParameter);
             service.Setup(c => c.RefreshConnectionAuthenticationAsync(ConnectionToken, It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
                 .ThrowsAsync(failure);
 
-            var thrown = await Assert.ThrowsAsync<AzureSignalRException>(() => binding.BuildForTestAsync(
+            var thrown = await Assert.ThrowsAnyAsync<AzureSignalRException>(() => binding.BuildForTestAsync(
                 new SignalRRefreshAttribute { HubName = HubName, IdToken = CreateToken(DateTimeOffset.UtcNow.AddHours(1)) },
                 CreateRequest()));
 

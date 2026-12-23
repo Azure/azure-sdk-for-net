@@ -13,6 +13,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     {
         Task<SignalRConnectionInfo> RefreshConnectionInfoAsync(
             string connectionToken,
+            string userId,
             DateTimeOffset? authenticationExpiresOn,
             IList<Claim> claims,
             int tokenLifetimeSeconds,
