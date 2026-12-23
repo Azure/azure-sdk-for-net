@@ -1,5 +1,12 @@
 # Release History
 
+## 1.4.0-beta.3 (Unreleased)
+
+### Breaking Changes
+
+- Renamed `ProxyAgentSettings.Enabled` to `IsEnabled`.
+- Renamed `ProxyAgentHostEndpointSettings.InVMAccessControlProfileReferenceId` to `InVmAccessControlProfileReferenceId` and changed its type from `string` to `ResourceIdentifier`.
+
 ## 1.4.0-beta.2 (2026-12-16)
 
 ### Features Added

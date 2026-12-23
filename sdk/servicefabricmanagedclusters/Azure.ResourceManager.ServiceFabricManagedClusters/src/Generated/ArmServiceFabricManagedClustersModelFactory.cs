@@ -1343,16 +1343,16 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         }
 
         /// <summary> Specifies ProxyAgent settings for the virtual machine or virtual machine scale set. </summary>
-        /// <param name="enabled"> Specifies whether ProxyAgent feature should be enabled on the virtual machine or virtual machine scale set. </param>
+        /// <param name="isEnabled"> Specifies whether ProxyAgent feature should be enabled on the virtual machine or virtual machine scale set. </param>
         /// <param name="keyIncarnationId"> Increasing the value of this property allows users to reset the key used for securing communication channel between guest and host. </param>
         /// <param name="wireServer"> Specifies the Wire Server endpoint settings while creating the virtual machine or virtual machine scale set. </param>
         /// <param name="imds"> Specifies the IMDS endpoint settings while creating the virtual machine or virtual machine scale set. </param>
         /// <param name="shouldAddProxyAgentExtension"> Specify whether to implicitly install the ProxyAgent Extension. This option is currently applicable only for Linux Os. </param>
         /// <returns> A new <see cref="Models.ProxyAgentSettings"/> instance for mocking. </returns>
-        public static ProxyAgentSettings ProxyAgentSettings(bool? enabled = default, int? keyIncarnationId = default, ProxyAgentHostEndpointSettings wireServer = default, ProxyAgentHostEndpointSettings imds = default, bool? shouldAddProxyAgentExtension = default)
+        public static ProxyAgentSettings ProxyAgentSettings(bool? isEnabled = default, int? keyIncarnationId = default, ProxyAgentHostEndpointSettings wireServer = default, ProxyAgentHostEndpointSettings imds = default, bool? shouldAddProxyAgentExtension = default)
         {
             return new ProxyAgentSettings(
-                enabled,
+                isEnabled,
                 keyIncarnationId,
                 wireServer,
                 imds,
@@ -1362,11 +1362,11 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <summary> Specifies particular host endpoint settings. </summary>
         /// <param name="mode"> Specifies the execution mode. In Audit mode, the system acts as if it is enforcing the access control policy, including emitting access denial entries in the logs but it does not actually deny any requests to host endpoints. In Enforce mode, the system will enforce the access control and it is the recommended mode of operation. </param>
-        /// <param name="inVMAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
+        /// <param name="inVmAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
         /// <returns> A new <see cref="Models.ProxyAgentHostEndpointSettings"/> instance for mocking. </returns>
-        public static ProxyAgentHostEndpointSettings ProxyAgentHostEndpointSettings(string mode = default, string inVMAccessControlProfileReferenceId = default)
+        public static ProxyAgentHostEndpointSettings ProxyAgentHostEndpointSettings(string mode = default, ResourceIdentifier inVmAccessControlProfileReferenceId = default)
         {
-            return new ProxyAgentHostEndpointSettings(mode, inVMAccessControlProfileReferenceId, default);
+            return new ProxyAgentHostEndpointSettings(mode, inVmAccessControlProfileReferenceId, default);
         }
 
         /// <summary> Specifies the sku profile for Instance Mix scenarios on a node type. </summary>
