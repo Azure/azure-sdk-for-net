@@ -24,7 +24,7 @@ public class PostgreSqlTestEnvironment : TestEnvironment
     public string PostgreSqlHost => GetRecordedVariable("HOST");
     public string PostgreSqlDatabase => GetRecordedVariable("DATABASE");
     public string PostgreSqlPort => GetRecordedVariable("PORT");
-    public string ConnectionString => $"Host={PostgreSqlHost};Port={PostgreSqlPort};Database={PostgreSqlDatabase};SSL Mode=Require";
+    public string ConnectionString => $"Host={PostgreSqlHost};Port={PostgreSqlPort};Database={PostgreSqlDatabase};SSL Mode=VerifyFull";
 
     public static string CreateBase64UrlString(string input)
     {

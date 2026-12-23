@@ -21,7 +21,7 @@ namespace Microsoft.Azure.PostgreSQL.Auth.Tests.Samples
 
 #if SNIPPET
             var credential = new DefaultAzureCredential();
-            var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require";
+            var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull";
 #else
             var credential = new TestTokenCredential(PostgreSqlTestEnvironment.CreateValidJwtToken(PostgreSqlTestEnvironment.EntraUser));
             var connectionString = "Host=localhost;Database=testdb";
@@ -42,7 +42,7 @@ namespace Microsoft.Azure.PostgreSQL.Auth.Tests.Samples
 
 #if SNIPPET
             var credential = new DefaultAzureCredential();
-            var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require";
+            var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull";
 #else
             var credential = new TestTokenCredential(PostgreSqlTestEnvironment.CreateValidJwtToken(PostgreSqlTestEnvironment.EntraUser));
             var connectionString = "Host=localhost;Database=testdb";
@@ -63,7 +63,7 @@ namespace Microsoft.Azure.PostgreSQL.Auth.Tests.Samples
         {
 #if SNIPPET
             var credential = new DefaultAzureCredential();
-            var builder = new NpgsqlDataSourceBuilder("Host=myserver.postgres.database.azure.com;Database=mydb;SSL Mode=Require");
+            var builder = new NpgsqlDataSourceBuilder("Host=myserver.postgres.database.azure.com;Database=mydb;SSL Mode=VerifyFull");
             await builder.UseEntraAuthenticationAsync(credential);
             await using var dataSource = builder.Build();
 
@@ -84,7 +84,7 @@ namespace Microsoft.Azure.PostgreSQL.Auth.Tests.Samples
 
 #if SNIPPET
             var credential = new DefaultAzureCredential();
-            var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;Username=my-db-role;SSL Mode=Require";
+            var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;Username=my-db-role;SSL Mode=VerifyFull";
 #else
             var credential = new TestTokenCredential(PostgreSqlTestEnvironment.CreateValidJwtToken(PostgreSqlTestEnvironment.EntraUser));
             var connectionString = "Host=localhost;Database=testdb;Username=my-db-role";
