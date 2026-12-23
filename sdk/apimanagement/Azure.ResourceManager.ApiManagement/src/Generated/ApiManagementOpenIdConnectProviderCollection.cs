@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementOpenIdConnectProviderData, ApiManagementOpenIdConnectProviderResource>(new ApiManagementOpenIdConnectProviderDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementOpenIdConnectProviderData, ApiManagementOpenIdConnectProviderResource>(new OpenIdConnectProvider.GetByServiceAsyncCollectionResultOfT(
                 _openIdConnectProviderRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementOpenIdConnectProviderData, ApiManagementOpenIdConnectProviderResource>(new ApiManagementOpenIdConnectProviderDataCollectionResultOfT(
+            return new PageableWrapper<ApiManagementOpenIdConnectProviderData, ApiManagementOpenIdConnectProviderResource>(new OpenIdConnectProvider.GetByServiceCollectionResultOfT(
                 _openIdConnectProviderRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

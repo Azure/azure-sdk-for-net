@@ -196,6 +196,35 @@ namespace Azure.Messaging.WebPubSub.Client.Tests.Protocols
             Assert.AreEqual(serializedPayload, Encoding.UTF8.GetString(protocol.GetMessageBytes(message).ToArray()));
         }
 
+        [TestCase("\"str\"")]
+        [TestCase("123")]
+        [TestCase("[1,{\"a\":null}]")]
+        public void SerializeJsonPrimitiveDataTest(string data)
+        {
+            var protocol = new WebPubSubJsonProtocol();
+            var message = new SendToGroupMessage("group", BinaryData.FromString(data), WebPubSubDataType.Json, 1, false);
+            Assert.AreEqual($"{{\"type\":\"sendToGroup\",\"group\":\"group\",\"ackId\":1,\"noEcho\":false,\"dataType\":\"Json\",\"data\":{data}}}", Encoding.UTF8.GetString(protocol.GetMessageBytes(message).ToArray()));
+        }
+
+        [TestCase("1,\"group\":\"other\"")]
+        [TestCase("{\"m\":1},\"type\":\"joinGroup\",\"group\":\"other\"")]
+        [TestCase("{\"m\":1},\"event\":\"renamed\"")]
+        [TestCase("")]
+        public void SerializeInvalidJsonDataThrowsTest(string data)
+        {
+            var protocol = new WebPubSubJsonReliableProtocol();
+            var content = BinaryData.FromString(data);
+            static void AssertInvalid(TestDelegate serialize)
+            {
+                var ex = Assert.Catch(serialize);
+                Assert.That(ex, Is.InstanceOf<JsonException>().Or.InstanceOf<ArgumentException>());
+            }
+
+            AssertInvalid(() => protocol.GetMessageBytes(new SendToGroupMessage("group", content, WebPubSubDataType.Json, 1, false)));
+            AssertInvalid(() => protocol.GetMessageBytes(new SendEventMessage("event", content, WebPubSubDataType.Json, 1)));
+            AssertInvalid(() => protocol.GetMessageBytes(new InvokeMessage("inv", "event", content, WebPubSubDataType.Json)));
+        }
+
         [Test]
         public void ProtocolPropertyTest()
         {

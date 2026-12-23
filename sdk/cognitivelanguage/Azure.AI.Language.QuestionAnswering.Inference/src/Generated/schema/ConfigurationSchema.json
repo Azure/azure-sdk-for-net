@@ -37,6 +37,13 @@
         {
           "type": "object",
           "properties": {
+            "Version": {
+              "type": "string",
+              "enum": [
+                "2023-04-01",
+                "2025-05-15-preview"
+              ]
+            },
             "DefaultLanguage": {
               "type": "string"
             },

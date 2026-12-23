@@ -49,12 +49,12 @@ internal sealed class FileResponsesProvider : ResponsesProvider
             new Lazy<FileResponseStore>(() => new FileResponseStore(Path.Combine(_root, key.DirectoryName)))).Value;
     }
 
-    public override Task CreateResponseAsync(CreateResponsePersistRequest request, PlatformContext context, CancellationToken cancellationToken = default)
+    public override Task CreateResponseAsync(ResponseCreationContent content, PlatformContext context, CancellationToken cancellationToken = default)
     {
         var store = GetStore(context, cancellationToken);
         lock (store)
         {
-            return store.CreateResponseAsync(request, context, cancellationToken);
+            return store.CreateResponseAsync(content, context, cancellationToken);
         }
     }
 
@@ -158,11 +158,11 @@ internal sealed class FileResponseStore : ResponsesProvider
 
     /// <inheritdoc/>
     public override Task CreateResponseAsync(
-        CreateResponsePersistRequest request,
+        ResponseCreationContent content,
         PlatformContext context,
         CancellationToken cancellationToken = default)
     {
-        var response = request.Response;
+        var response = content.Response;
 
         var record = new ResponseRecord { Envelope = response };
         if (!_records.TryAdd(response.Id, record))
@@ -175,7 +175,7 @@ internal sealed class FileResponseStore : ResponsesProvider
             record.UserIdKey = context.UserIdKey;
         }
 
-        foreach (var item in request.InputItems)
+        foreach (var item in content.InputItems)
         {
             var id = GetItemId(item);
             if (id is not null)
@@ -186,7 +186,7 @@ internal sealed class FileResponseStore : ResponsesProvider
             }
         }
 
-        record.HistoryItemIds.AddRange(request.HistoryItemIds);
+        record.HistoryItemIds.AddRange(content.HistoryItemIds);
 
         StoreOutputItems(record, response);
         AddToConversation(response);

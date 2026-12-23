@@ -1,4 +1,4 @@
 directory: specification/attestation/resource-manager/Microsoft.Attestation/Attestation
-commit: b2d340c177d7799062de05a81431a4a792292530
+commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"

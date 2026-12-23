@@ -824,7 +824,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApplicationGatewayData, ApplicationGatewayResource>(new ApplicationGatewayDataAsync0CollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetApplicationGateways"), data => new ApplicationGatewayResource(Client, data));
+            return new AsyncPageableWrapper<ApplicationGatewayData, ApplicationGatewayResource>(new ApplicationGateways.ListAllAsyncCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetApplicationGateways"), data => new ApplicationGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -852,7 +852,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApplicationGatewayData, ApplicationGatewayResource>(new ApplicationGatewayData0CollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetApplicationGateways"), data => new ApplicationGatewayResource(Client, data));
+            return new PageableWrapper<ApplicationGatewayData, ApplicationGatewayResource>(new ApplicationGateways.ListAllCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetApplicationGateways"), data => new ApplicationGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -880,7 +880,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApplicationSecurityGroupData, ApplicationSecurityGroupResource>(new ApplicationSecurityGroupDataAsync0CollectionResultOfT(ApplicationSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetApplicationSecurityGroups"), data => new ApplicationSecurityGroupResource(Client, data));
+            return new AsyncPageableWrapper<ApplicationSecurityGroupData, ApplicationSecurityGroupResource>(new ApplicationSecurityGroups.ListAllAsyncCollectionResultOfT(ApplicationSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetApplicationSecurityGroups"), data => new ApplicationSecurityGroupResource(Client, data));
         }
 
         /// <summary>
@@ -908,7 +908,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApplicationSecurityGroupData, ApplicationSecurityGroupResource>(new ApplicationSecurityGroupData0CollectionResultOfT(ApplicationSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetApplicationSecurityGroups"), data => new ApplicationSecurityGroupResource(Client, data));
+            return new PageableWrapper<ApplicationSecurityGroupData, ApplicationSecurityGroupResource>(new ApplicationSecurityGroups.ListAllCollectionResultOfT(ApplicationSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetApplicationSecurityGroups"), data => new ApplicationSecurityGroupResource(Client, data));
         }
 
         /// <summary>
@@ -936,7 +936,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IdentityIntegrationAuthenticationPolicyData, IdentityIntegrationAuthenticationPolicyResource>(new IdentityIntegrationAuthenticationPolicyDataAsync0CollectionResultOfT(AuthenticationPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIdentityIntegrationAuthenticationPolicies"), data => new IdentityIntegrationAuthenticationPolicyResource(Client, data));
+            return new AsyncPageableWrapper<IdentityIntegrationAuthenticationPolicyData, IdentityIntegrationAuthenticationPolicyResource>(new AuthenticationPolicies.ListAllAsyncCollectionResultOfT(AuthenticationPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIdentityIntegrationAuthenticationPolicies"), data => new IdentityIntegrationAuthenticationPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -964,7 +964,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IdentityIntegrationAuthenticationPolicyData, IdentityIntegrationAuthenticationPolicyResource>(new IdentityIntegrationAuthenticationPolicyData0CollectionResultOfT(AuthenticationPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIdentityIntegrationAuthenticationPolicies"), data => new IdentityIntegrationAuthenticationPolicyResource(Client, data));
+            return new PageableWrapper<IdentityIntegrationAuthenticationPolicyData, IdentityIntegrationAuthenticationPolicyResource>(new AuthenticationPolicies.ListAllCollectionResultOfT(AuthenticationPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIdentityIntegrationAuthenticationPolicies"), data => new IdentityIntegrationAuthenticationPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -992,7 +992,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AzureFirewallData, AzureFirewallResource>(new AzureFirewallDataAsync0CollectionResultOfT(AzureFirewallsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAzureFirewalls"), data => new AzureFirewallResource(Client, data));
+            return new AsyncPageableWrapper<AzureFirewallData, AzureFirewallResource>(new AzureFirewalls.ListAllAsyncCollectionResultOfT(AzureFirewallsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAzureFirewalls"), data => new AzureFirewallResource(Client, data));
         }
 
         /// <summary>
@@ -1020,7 +1020,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AzureFirewallData, AzureFirewallResource>(new AzureFirewallData0CollectionResultOfT(AzureFirewallsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAzureFirewalls"), data => new AzureFirewallResource(Client, data));
+            return new PageableWrapper<AzureFirewallData, AzureFirewallResource>(new AzureFirewalls.ListAllCollectionResultOfT(AzureFirewallsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAzureFirewalls"), data => new AzureFirewallResource(Client, data));
         }
 
         /// <summary>
@@ -1048,7 +1048,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BastionHostData, BastionHostResource>(new BastionHostDataAsync0CollectionResultOfT(BastionHostsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetBastionHosts"), data => new BastionHostResource(Client, data));
+            return new AsyncPageableWrapper<BastionHostData, BastionHostResource>(new BastionHosts.GetAllAsyncCollectionResultOfT(BastionHostsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetBastionHosts"), data => new BastionHostResource(Client, data));
         }
 
         /// <summary>
@@ -1076,7 +1076,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BastionHostData, BastionHostResource>(new BastionHostData0CollectionResultOfT(BastionHostsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetBastionHosts"), data => new BastionHostResource(Client, data));
+            return new PageableWrapper<BastionHostData, BastionHostResource>(new BastionHosts.GetAllCollectionResultOfT(BastionHostsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetBastionHosts"), data => new BastionHostResource(Client, data));
         }
 
         /// <summary>
@@ -1104,7 +1104,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkInterfaceData, NetworkInterfaceResource>(new NetworkInterfaceDataAsync0CollectionResultOfT(NetworkInterfacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkInterfaces"), data => new NetworkInterfaceResource(Client, data));
+            return new AsyncPageableWrapper<NetworkInterfaceData, NetworkInterfaceResource>(new NetworkInterfaces.ListAllAsyncCollectionResultOfT(NetworkInterfacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkInterfaces"), data => new NetworkInterfaceResource(Client, data));
         }
 
         /// <summary>
@@ -1132,7 +1132,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkInterfaceData, NetworkInterfaceResource>(new NetworkInterfaceData0CollectionResultOfT(NetworkInterfacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkInterfaces"), data => new NetworkInterfaceResource(Client, data));
+            return new PageableWrapper<NetworkInterfaceData, NetworkInterfaceResource>(new NetworkInterfaces.ListAllCollectionResultOfT(NetworkInterfacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkInterfaces"), data => new NetworkInterfaceResource(Client, data));
         }
 
         /// <summary>
@@ -1160,7 +1160,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PublicIPAddressData, PublicIPAddressResource>(new PublicIPAddressDataAsync0CollectionResultOfT(PublicIPAddressesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPublicIPAddresses"), data => new PublicIPAddressResource(Client, data));
+            return new AsyncPageableWrapper<PublicIPAddressData, PublicIPAddressResource>(new PublicIPAddresses.ListAllAsyncCollectionResultOfT(PublicIPAddressesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPublicIPAddresses"), data => new PublicIPAddressResource(Client, data));
         }
 
         /// <summary>
@@ -1188,7 +1188,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PublicIPAddressData, PublicIPAddressResource>(new PublicIPAddressData0CollectionResultOfT(PublicIPAddressesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPublicIPAddresses"), data => new PublicIPAddressResource(Client, data));
+            return new PageableWrapper<PublicIPAddressData, PublicIPAddressResource>(new PublicIPAddresses.ListAllCollectionResultOfT(PublicIPAddressesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPublicIPAddresses"), data => new PublicIPAddressResource(Client, data));
         }
 
         /// <summary>
@@ -1216,7 +1216,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DdosCustomPolicyData, DdosCustomPolicyResource>(new DdosCustomPolicyDataAsync0CollectionResultOfT(DdosCustomPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDdosCustomPolicies"), data => new DdosCustomPolicyResource(Client, data));
+            return new AsyncPageableWrapper<DdosCustomPolicyData, DdosCustomPolicyResource>(new DdosCustomPolicies.ListAllAsyncCollectionResultOfT(DdosCustomPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDdosCustomPolicies"), data => new DdosCustomPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1244,7 +1244,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DdosCustomPolicyData, DdosCustomPolicyResource>(new DdosCustomPolicyData0CollectionResultOfT(DdosCustomPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDdosCustomPolicies"), data => new DdosCustomPolicyResource(Client, data));
+            return new PageableWrapper<DdosCustomPolicyData, DdosCustomPolicyResource>(new DdosCustomPolicies.ListAllCollectionResultOfT(DdosCustomPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDdosCustomPolicies"), data => new DdosCustomPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1272,7 +1272,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DdosProtectionPlanData, DdosProtectionPlanResource>(new DdosProtectionPlanDataAsync0CollectionResultOfT(DdosProtectionPlansRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDdosProtectionPlans"), data => new DdosProtectionPlanResource(Client, data));
+            return new AsyncPageableWrapper<DdosProtectionPlanData, DdosProtectionPlanResource>(new DdosProtectionPlans.GetAllAsyncCollectionResultOfT(DdosProtectionPlansRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDdosProtectionPlans"), data => new DdosProtectionPlanResource(Client, data));
         }
 
         /// <summary>
@@ -1300,7 +1300,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DdosProtectionPlanData, DdosProtectionPlanResource>(new DdosProtectionPlanData0CollectionResultOfT(DdosProtectionPlansRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDdosProtectionPlans"), data => new DdosProtectionPlanResource(Client, data));
+            return new PageableWrapper<DdosProtectionPlanData, DdosProtectionPlanResource>(new DdosProtectionPlans.GetAllCollectionResultOfT(DdosProtectionPlansRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDdosProtectionPlans"), data => new DdosProtectionPlanResource(Client, data));
         }
 
         /// <summary>
@@ -1328,7 +1328,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRouteCircuitData, ExpressRouteCircuitResource>(new ExpressRouteCircuitDataAsync0CollectionResultOfT(ExpressRouteCircuitsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteCircuits"), data => new ExpressRouteCircuitResource(Client, data));
+            return new AsyncPageableWrapper<ExpressRouteCircuitData, ExpressRouteCircuitResource>(new ExpressRouteCircuits.ListAllAsyncCollectionResultOfT(ExpressRouteCircuitsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteCircuits"), data => new ExpressRouteCircuitResource(Client, data));
         }
 
         /// <summary>
@@ -1356,7 +1356,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRouteCircuitData, ExpressRouteCircuitResource>(new ExpressRouteCircuitData0CollectionResultOfT(ExpressRouteCircuitsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteCircuits"), data => new ExpressRouteCircuitResource(Client, data));
+            return new PageableWrapper<ExpressRouteCircuitData, ExpressRouteCircuitResource>(new ExpressRouteCircuits.ListAllCollectionResultOfT(ExpressRouteCircuitsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteCircuits"), data => new ExpressRouteCircuitResource(Client, data));
         }
 
         /// <summary>
@@ -1385,7 +1385,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRouteCrossConnectionData, ExpressRouteCrossConnectionResource>(new ExpressRouteCrossConnectionDataAsync0CollectionResultOfT(ExpressRouteCrossConnectionsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableNetworkSubscriptionResource.GetExpressRouteCrossConnections"), data => new ExpressRouteCrossConnectionResource(Client, data));
+            return new AsyncPageableWrapper<ExpressRouteCrossConnectionData, ExpressRouteCrossConnectionResource>(new ExpressRouteCrossConnections.GetAllAsyncCollectionResultOfT(ExpressRouteCrossConnectionsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableNetworkSubscriptionResource.GetExpressRouteCrossConnections"), data => new ExpressRouteCrossConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -1414,7 +1414,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRouteCrossConnectionData, ExpressRouteCrossConnectionResource>(new ExpressRouteCrossConnectionData0CollectionResultOfT(ExpressRouteCrossConnectionsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableNetworkSubscriptionResource.GetExpressRouteCrossConnections"), data => new ExpressRouteCrossConnectionResource(Client, data));
+            return new PageableWrapper<ExpressRouteCrossConnectionData, ExpressRouteCrossConnectionResource>(new ExpressRouteCrossConnections.GetAllCollectionResultOfT(ExpressRouteCrossConnectionsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableNetworkSubscriptionResource.GetExpressRouteCrossConnections"), data => new ExpressRouteCrossConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -1442,7 +1442,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRoutePortData, ExpressRoutePortResource>(new ExpressRoutePortDataAsync0CollectionResultOfT(ExpressRoutePortsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRoutePorts"), data => new ExpressRoutePortResource(Client, data));
+            return new AsyncPageableWrapper<ExpressRoutePortData, ExpressRoutePortResource>(new ExpressRoutePorts.GetAllAsyncCollectionResultOfT(ExpressRoutePortsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRoutePorts"), data => new ExpressRoutePortResource(Client, data));
         }
 
         /// <summary>
@@ -1470,7 +1470,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRoutePortData, ExpressRoutePortResource>(new ExpressRoutePortData0CollectionResultOfT(ExpressRoutePortsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRoutePorts"), data => new ExpressRoutePortResource(Client, data));
+            return new PageableWrapper<ExpressRoutePortData, ExpressRoutePortResource>(new ExpressRoutePorts.GetAllCollectionResultOfT(ExpressRoutePortsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRoutePorts"), data => new ExpressRoutePortResource(Client, data));
         }
 
         /// <summary>
@@ -1498,7 +1498,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRouteLagData, ExpressRouteLagResource>(new ExpressRouteLagDataAsync0CollectionResultOfT(ExpressRouteLagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteLags"), data => new ExpressRouteLagResource(Client, data));
+            return new AsyncPageableWrapper<ExpressRouteLagData, ExpressRouteLagResource>(new ExpressRouteLags.GetAllAsyncCollectionResultOfT(ExpressRouteLagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteLags"), data => new ExpressRouteLagResource(Client, data));
         }
 
         /// <summary>
@@ -1526,7 +1526,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRouteLagData, ExpressRouteLagResource>(new ExpressRouteLagData0CollectionResultOfT(ExpressRouteLagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteLags"), data => new ExpressRouteLagResource(Client, data));
+            return new PageableWrapper<ExpressRouteLagData, ExpressRouteLagResource>(new ExpressRouteLags.GetAllCollectionResultOfT(ExpressRouteLagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteLags"), data => new ExpressRouteLagResource(Client, data));
         }
 
         /// <summary>
@@ -1554,7 +1554,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FirewallPolicyData, FirewallPolicyResource>(new FirewallPolicyDataAsync0CollectionResultOfT(FirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetFirewallPolicies"), data => new FirewallPolicyResource(Client, data));
+            return new AsyncPageableWrapper<FirewallPolicyData, FirewallPolicyResource>(new FirewallPolicies.ListAllAsyncCollectionResultOfT(FirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetFirewallPolicies"), data => new FirewallPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1582,7 +1582,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FirewallPolicyData, FirewallPolicyResource>(new FirewallPolicyData0CollectionResultOfT(FirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetFirewallPolicies"), data => new FirewallPolicyResource(Client, data));
+            return new PageableWrapper<FirewallPolicyData, FirewallPolicyResource>(new FirewallPolicies.ListAllCollectionResultOfT(FirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetFirewallPolicies"), data => new FirewallPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -1612,7 +1612,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkManagerData, NetworkManagerResource>(new NetworkManagerDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkManagerData, NetworkManagerResource>(new NetworkManagers.GetBySubscriptionAsyncCollectionResultOfT(
                 NetworkManagersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -1648,7 +1648,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkManagerData, NetworkManagerResource>(new NetworkManagerData0CollectionResultOfT(
+            return new PageableWrapper<NetworkManagerData, NetworkManagerResource>(new NetworkManagers.GetBySubscriptionCollectionResultOfT(
                 NetworkManagersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -1682,7 +1682,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IPAllocationData, IPAllocationResource>(new IPAllocationDataAsync0CollectionResultOfT(IPAllocationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIPAllocations"), data => new IPAllocationResource(Client, data));
+            return new AsyncPageableWrapper<IPAllocationData, IPAllocationResource>(new IPAllocations.GetAllAsyncCollectionResultOfT(IPAllocationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIPAllocations"), data => new IPAllocationResource(Client, data));
         }
 
         /// <summary>
@@ -1710,7 +1710,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IPAllocationData, IPAllocationResource>(new IPAllocationData0CollectionResultOfT(IPAllocationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIPAllocations"), data => new IPAllocationResource(Client, data));
+            return new PageableWrapper<IPAllocationData, IPAllocationResource>(new IPAllocations.GetAllCollectionResultOfT(IPAllocationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIPAllocations"), data => new IPAllocationResource(Client, data));
         }
 
         /// <summary>
@@ -1738,7 +1738,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IPGroupData, IPGroupResource>(new IPGroupDataAsync0CollectionResultOfT(IPGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIPGroups"), data => new IPGroupResource(Client, data));
+            return new AsyncPageableWrapper<IPGroupData, IPGroupResource>(new IPGroups.GetAllAsyncCollectionResultOfT(IPGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIPGroups"), data => new IPGroupResource(Client, data));
         }
 
         /// <summary>
@@ -1766,7 +1766,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IPGroupData, IPGroupResource>(new IPGroupData0CollectionResultOfT(IPGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIPGroups"), data => new IPGroupResource(Client, data));
+            return new PageableWrapper<IPGroupData, IPGroupResource>(new IPGroups.GetAllCollectionResultOfT(IPGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetIPGroups"), data => new IPGroupResource(Client, data));
         }
 
         /// <summary>
@@ -1794,7 +1794,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LoadBalancerData, LoadBalancerResource>(new LoadBalancerDataAsync1CollectionResultOfT(LoadBalancersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetLoadBalancers"), data => new LoadBalancerResource(Client, data));
+            return new AsyncPageableWrapper<LoadBalancerData, LoadBalancerResource>(new LoadBalancers.ListAllAsyncCollectionResultOfT(LoadBalancersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetLoadBalancers"), data => new LoadBalancerResource(Client, data));
         }
 
         /// <summary>
@@ -1822,7 +1822,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LoadBalancerData, LoadBalancerResource>(new LoadBalancerData1CollectionResultOfT(LoadBalancersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetLoadBalancers"), data => new LoadBalancerResource(Client, data));
+            return new PageableWrapper<LoadBalancerData, LoadBalancerResource>(new LoadBalancers.ListAllCollectionResultOfT(LoadBalancersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetLoadBalancers"), data => new LoadBalancerResource(Client, data));
         }
 
         /// <summary>
@@ -1850,7 +1850,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NatGatewayData, NatGatewayResource>(new NatGatewayDataAsync0CollectionResultOfT(NatGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNatGateways"), data => new NatGatewayResource(Client, data));
+            return new AsyncPageableWrapper<NatGatewayData, NatGatewayResource>(new NatGateways.ListAllAsyncCollectionResultOfT(NatGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNatGateways"), data => new NatGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -1878,7 +1878,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NatGatewayData, NatGatewayResource>(new NatGatewayData0CollectionResultOfT(NatGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNatGateways"), data => new NatGatewayResource(Client, data));
+            return new PageableWrapper<NatGatewayData, NatGatewayResource>(new NatGateways.ListAllCollectionResultOfT(NatGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNatGateways"), data => new NatGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -1906,7 +1906,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkProfileData, NetworkProfileResource>(new NetworkProfileDataAsync0CollectionResultOfT(NetworkProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkProfiles"), data => new NetworkProfileResource(Client, data));
+            return new AsyncPageableWrapper<NetworkProfileData, NetworkProfileResource>(new NetworkProfiles.ListAllAsyncCollectionResultOfT(NetworkProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkProfiles"), data => new NetworkProfileResource(Client, data));
         }
 
         /// <summary>
@@ -1934,7 +1934,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkProfileData, NetworkProfileResource>(new NetworkProfileData0CollectionResultOfT(NetworkProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkProfiles"), data => new NetworkProfileResource(Client, data));
+            return new PageableWrapper<NetworkProfileData, NetworkProfileResource>(new NetworkProfiles.ListAllCollectionResultOfT(NetworkProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkProfiles"), data => new NetworkProfileResource(Client, data));
         }
 
         /// <summary>
@@ -1962,7 +1962,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkSecurityGroupData, NetworkSecurityGroupResource>(new NetworkSecurityGroupDataAsync0CollectionResultOfT(NetworkSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkSecurityGroups"), data => new NetworkSecurityGroupResource(Client, data));
+            return new AsyncPageableWrapper<NetworkSecurityGroupData, NetworkSecurityGroupResource>(new NetworkSecurityGroups.ListAllAsyncCollectionResultOfT(NetworkSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkSecurityGroups"), data => new NetworkSecurityGroupResource(Client, data));
         }
 
         /// <summary>
@@ -1990,7 +1990,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkSecurityGroupData, NetworkSecurityGroupResource>(new NetworkSecurityGroupData0CollectionResultOfT(NetworkSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkSecurityGroups"), data => new NetworkSecurityGroupResource(Client, data));
+            return new PageableWrapper<NetworkSecurityGroupData, NetworkSecurityGroupResource>(new NetworkSecurityGroups.ListAllCollectionResultOfT(NetworkSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkSecurityGroups"), data => new NetworkSecurityGroupResource(Client, data));
         }
 
         /// <summary>
@@ -2020,7 +2020,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkSecurityPerimeterData, NetworkSecurityPerimeterResource>(new NetworkSecurityPerimeterDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkSecurityPerimeterData, NetworkSecurityPerimeterResource>(new NetworkSecurityPerimeters.GetBySubscriptionAsyncCollectionResultOfT(
                 NetworkSecurityPerimetersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -2056,7 +2056,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkSecurityPerimeterData, NetworkSecurityPerimeterResource>(new NetworkSecurityPerimeterData0CollectionResultOfT(
+            return new PageableWrapper<NetworkSecurityPerimeterData, NetworkSecurityPerimeterResource>(new NetworkSecurityPerimeters.GetBySubscriptionCollectionResultOfT(
                 NetworkSecurityPerimetersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 top,
@@ -2090,7 +2090,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkVirtualApplianceData, NetworkVirtualApplianceResource>(new NetworkVirtualApplianceDataAsync0CollectionResultOfT(NetworkVirtualAppliancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkVirtualAppliances"), data => new NetworkVirtualApplianceResource(Client, data));
+            return new AsyncPageableWrapper<NetworkVirtualApplianceData, NetworkVirtualApplianceResource>(new NetworkVirtualAppliances.GetAllAsyncCollectionResultOfT(NetworkVirtualAppliancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkVirtualAppliances"), data => new NetworkVirtualApplianceResource(Client, data));
         }
 
         /// <summary>
@@ -2118,7 +2118,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkVirtualApplianceData, NetworkVirtualApplianceResource>(new NetworkVirtualApplianceData0CollectionResultOfT(NetworkVirtualAppliancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkVirtualAppliances"), data => new NetworkVirtualApplianceResource(Client, data));
+            return new PageableWrapper<NetworkVirtualApplianceData, NetworkVirtualApplianceResource>(new NetworkVirtualAppliances.GetAllCollectionResultOfT(NetworkVirtualAppliancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkVirtualAppliances"), data => new NetworkVirtualApplianceResource(Client, data));
         }
 
         /// <summary>
@@ -2146,7 +2146,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkWatcherData, NetworkWatcherResource>(new NetworkWatcherDataAsync0CollectionResultOfT(NetworkWatchersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkWatchers"), data => new NetworkWatcherResource(Client, data));
+            return new AsyncPageableWrapper<NetworkWatcherData, NetworkWatcherResource>(new NetworkWatchers.ListAllAsyncCollectionResultOfT(NetworkWatchersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkWatchers"), data => new NetworkWatcherResource(Client, data));
         }
 
         /// <summary>
@@ -2174,7 +2174,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkWatcherData, NetworkWatcherResource>(new NetworkWatcherData0CollectionResultOfT(NetworkWatchersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkWatchers"), data => new NetworkWatcherResource(Client, data));
+            return new PageableWrapper<NetworkWatcherData, NetworkWatcherResource>(new NetworkWatchers.ListAllCollectionResultOfT(NetworkWatchersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetNetworkWatchers"), data => new NetworkWatcherResource(Client, data));
         }
 
         /// <summary>
@@ -2202,7 +2202,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PrivateEndpointData, PrivateEndpointResource>(new PrivateEndpointDataAsync0CollectionResultOfT(PrivateEndpointsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPrivateEndpoints"), data => new PrivateEndpointResource(Client, data));
+            return new AsyncPageableWrapper<PrivateEndpointData, PrivateEndpointResource>(new PrivateEndpoints.GetBySubscriptionAsyncCollectionResultOfT(PrivateEndpointsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPrivateEndpoints"), data => new PrivateEndpointResource(Client, data));
         }
 
         /// <summary>
@@ -2230,7 +2230,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PrivateEndpointData, PrivateEndpointResource>(new PrivateEndpointData0CollectionResultOfT(PrivateEndpointsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPrivateEndpoints"), data => new PrivateEndpointResource(Client, data));
+            return new PageableWrapper<PrivateEndpointData, PrivateEndpointResource>(new PrivateEndpoints.GetBySubscriptionCollectionResultOfT(PrivateEndpointsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPrivateEndpoints"), data => new PrivateEndpointResource(Client, data));
         }
 
         /// <summary>
@@ -2258,7 +2258,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PrivateLinkServiceData, PrivateLinkServiceResource>(new PrivateLinkServiceDataAsync0CollectionResultOfT(PrivateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPrivateLinkServices"), data => new PrivateLinkServiceResource(Client, data));
+            return new AsyncPageableWrapper<PrivateLinkServiceData, PrivateLinkServiceResource>(new PrivateLinkServices.GetBySubscriptionAsyncCollectionResultOfT(PrivateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPrivateLinkServices"), data => new PrivateLinkServiceResource(Client, data));
         }
 
         /// <summary>
@@ -2286,7 +2286,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PrivateLinkServiceData, PrivateLinkServiceResource>(new PrivateLinkServiceData0CollectionResultOfT(PrivateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPrivateLinkServices"), data => new PrivateLinkServiceResource(Client, data));
+            return new PageableWrapper<PrivateLinkServiceData, PrivateLinkServiceResource>(new PrivateLinkServices.GetBySubscriptionCollectionResultOfT(PrivateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPrivateLinkServices"), data => new PrivateLinkServiceResource(Client, data));
         }
 
         /// <summary>
@@ -2314,7 +2314,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PublicIPPrefixData, PublicIPPrefixResource>(new PublicIPPrefixDataAsync0CollectionResultOfT(PublicIPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPublicIPPrefixes"), data => new PublicIPPrefixResource(Client, data));
+            return new AsyncPageableWrapper<PublicIPPrefixData, PublicIPPrefixResource>(new PublicIPPrefixes.ListAllAsyncCollectionResultOfT(PublicIPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPublicIPPrefixes"), data => new PublicIPPrefixResource(Client, data));
         }
 
         /// <summary>
@@ -2342,7 +2342,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PublicIPPrefixData, PublicIPPrefixResource>(new PublicIPPrefixData0CollectionResultOfT(PublicIPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPublicIPPrefixes"), data => new PublicIPPrefixResource(Client, data));
+            return new PageableWrapper<PublicIPPrefixData, PublicIPPrefixResource>(new PublicIPPrefixes.ListAllCollectionResultOfT(PublicIPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetPublicIPPrefixes"), data => new PublicIPPrefixResource(Client, data));
         }
 
         /// <summary>
@@ -2370,7 +2370,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RouteFilterData, RouteFilterResource>(new RouteFilterDataAsync0CollectionResultOfT(RouteFiltersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetRouteFilters"), data => new RouteFilterResource(Client, data));
+            return new AsyncPageableWrapper<RouteFilterData, RouteFilterResource>(new RouteFilters.GetAllAsyncCollectionResultOfT(RouteFiltersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetRouteFilters"), data => new RouteFilterResource(Client, data));
         }
 
         /// <summary>
@@ -2398,7 +2398,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RouteFilterData, RouteFilterResource>(new RouteFilterData0CollectionResultOfT(RouteFiltersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetRouteFilters"), data => new RouteFilterResource(Client, data));
+            return new PageableWrapper<RouteFilterData, RouteFilterResource>(new RouteFilters.GetAllCollectionResultOfT(RouteFiltersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetRouteFilters"), data => new RouteFilterResource(Client, data));
         }
 
         /// <summary>
@@ -2426,7 +2426,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RouteTableData, RouteTableResource>(new RouteTableDataAsync0CollectionResultOfT(RouteTablesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetRouteTables"), data => new RouteTableResource(Client, data));
+            return new AsyncPageableWrapper<RouteTableData, RouteTableResource>(new RouteTables.ListAllAsyncCollectionResultOfT(RouteTablesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetRouteTables"), data => new RouteTableResource(Client, data));
         }
 
         /// <summary>
@@ -2454,7 +2454,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RouteTableData, RouteTableResource>(new RouteTableData0CollectionResultOfT(RouteTablesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetRouteTables"), data => new RouteTableResource(Client, data));
+            return new PageableWrapper<RouteTableData, RouteTableResource>(new RouteTables.ListAllCollectionResultOfT(RouteTablesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetRouteTables"), data => new RouteTableResource(Client, data));
         }
 
         /// <summary>
@@ -2482,7 +2482,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityPartnerProviderData, SecurityPartnerProviderResource>(new SecurityPartnerProviderDataAsync0CollectionResultOfT(SecurityPartnerProvidersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetSecurityPartnerProviders"), data => new SecurityPartnerProviderResource(Client, data));
+            return new AsyncPageableWrapper<SecurityPartnerProviderData, SecurityPartnerProviderResource>(new SecurityPartnerProviders.GetAllAsyncCollectionResultOfT(SecurityPartnerProvidersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetSecurityPartnerProviders"), data => new SecurityPartnerProviderResource(Client, data));
         }
 
         /// <summary>
@@ -2510,7 +2510,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityPartnerProviderData, SecurityPartnerProviderResource>(new SecurityPartnerProviderData0CollectionResultOfT(SecurityPartnerProvidersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetSecurityPartnerProviders"), data => new SecurityPartnerProviderResource(Client, data));
+            return new PageableWrapper<SecurityPartnerProviderData, SecurityPartnerProviderResource>(new SecurityPartnerProviders.GetAllCollectionResultOfT(SecurityPartnerProvidersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetSecurityPartnerProviders"), data => new SecurityPartnerProviderResource(Client, data));
         }
 
         /// <summary>
@@ -2538,7 +2538,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceEndpointPolicyData, ServiceEndpointPolicyResource>(new ServiceEndpointPolicyDataAsync0CollectionResultOfT(ServiceEndpointPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetServiceEndpointPolicies"), data => new ServiceEndpointPolicyResource(Client, data));
+            return new AsyncPageableWrapper<ServiceEndpointPolicyData, ServiceEndpointPolicyResource>(new ServiceEndpointPolicies.GetAllAsyncCollectionResultOfT(ServiceEndpointPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetServiceEndpointPolicies"), data => new ServiceEndpointPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -2566,7 +2566,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceEndpointPolicyData, ServiceEndpointPolicyResource>(new ServiceEndpointPolicyData0CollectionResultOfT(ServiceEndpointPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetServiceEndpointPolicies"), data => new ServiceEndpointPolicyResource(Client, data));
+            return new PageableWrapper<ServiceEndpointPolicyData, ServiceEndpointPolicyResource>(new ServiceEndpointPolicies.GetAllCollectionResultOfT(ServiceEndpointPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetServiceEndpointPolicies"), data => new ServiceEndpointPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -2594,7 +2594,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualNetworkData, VirtualNetworkResource>(new VirtualNetworkDataAsync0CollectionResultOfT(VirtualNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworks"), data => new VirtualNetworkResource(Client, data));
+            return new AsyncPageableWrapper<VirtualNetworkData, VirtualNetworkResource>(new VirtualNetworks.ListAllAsyncCollectionResultOfT(VirtualNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworks"), data => new VirtualNetworkResource(Client, data));
         }
 
         /// <summary>
@@ -2622,7 +2622,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualNetworkData, VirtualNetworkResource>(new VirtualNetworkData0CollectionResultOfT(VirtualNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworks"), data => new VirtualNetworkResource(Client, data));
+            return new PageableWrapper<VirtualNetworkData, VirtualNetworkResource>(new VirtualNetworks.ListAllCollectionResultOfT(VirtualNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworks"), data => new VirtualNetworkResource(Client, data));
         }
 
         /// <summary>
@@ -2650,7 +2650,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualNetworkTapData, VirtualNetworkTapResource>(new VirtualNetworkTapDataAsync0CollectionResultOfT(VirtualNetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworkTaps"), data => new VirtualNetworkTapResource(Client, data));
+            return new AsyncPageableWrapper<VirtualNetworkTapData, VirtualNetworkTapResource>(new VirtualNetworkTaps.GetAllAsyncCollectionResultOfT(VirtualNetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworkTaps"), data => new VirtualNetworkTapResource(Client, data));
         }
 
         /// <summary>
@@ -2678,7 +2678,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualNetworkTapData, VirtualNetworkTapResource>(new VirtualNetworkTapData0CollectionResultOfT(VirtualNetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworkTaps"), data => new VirtualNetworkTapResource(Client, data));
+            return new PageableWrapper<VirtualNetworkTapData, VirtualNetworkTapResource>(new VirtualNetworkTaps.GetAllCollectionResultOfT(VirtualNetworkTapsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworkTaps"), data => new VirtualNetworkTapResource(Client, data));
         }
 
         /// <summary>
@@ -2706,7 +2706,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualRouterData, VirtualRouterResource>(new VirtualRouterDataAsync0CollectionResultOfT(VirtualRoutersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualRouters"), data => new VirtualRouterResource(Client, data));
+            return new AsyncPageableWrapper<VirtualRouterData, VirtualRouterResource>(new VirtualRouters.GetAllAsyncCollectionResultOfT(VirtualRoutersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualRouters"), data => new VirtualRouterResource(Client, data));
         }
 
         /// <summary>
@@ -2734,7 +2734,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualRouterData, VirtualRouterResource>(new VirtualRouterData0CollectionResultOfT(VirtualRoutersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualRouters"), data => new VirtualRouterResource(Client, data));
+            return new PageableWrapper<VirtualRouterData, VirtualRouterResource>(new VirtualRouters.GetAllCollectionResultOfT(VirtualRoutersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualRouters"), data => new VirtualRouterResource(Client, data));
         }
 
         /// <summary>
@@ -2762,7 +2762,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualWanData, VirtualWanResource>(new VirtualWanDataAsync0CollectionResultOfT(VirtualWansRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualWans"), data => new VirtualWanResource(Client, data));
+            return new AsyncPageableWrapper<VirtualWanData, VirtualWanResource>(new VirtualWans.GetAllAsyncCollectionResultOfT(VirtualWansRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualWans"), data => new VirtualWanResource(Client, data));
         }
 
         /// <summary>
@@ -2790,7 +2790,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualWanData, VirtualWanResource>(new VirtualWanData0CollectionResultOfT(VirtualWansRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualWans"), data => new VirtualWanResource(Client, data));
+            return new PageableWrapper<VirtualWanData, VirtualWanResource>(new VirtualWans.GetAllCollectionResultOfT(VirtualWansRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualWans"), data => new VirtualWanResource(Client, data));
         }
 
         /// <summary>
@@ -2818,7 +2818,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VpnSiteData, VpnSiteResource>(new VpnSiteDataAsync0CollectionResultOfT(VpnSitesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnSites"), data => new VpnSiteResource(Client, data));
+            return new AsyncPageableWrapper<VpnSiteData, VpnSiteResource>(new VpnSites.GetAllAsyncCollectionResultOfT(VpnSitesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnSites"), data => new VpnSiteResource(Client, data));
         }
 
         /// <summary>
@@ -2846,7 +2846,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VpnSiteData, VpnSiteResource>(new VpnSiteData0CollectionResultOfT(VpnSitesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnSites"), data => new VpnSiteResource(Client, data));
+            return new PageableWrapper<VpnSiteData, VpnSiteResource>(new VpnSites.GetAllCollectionResultOfT(VpnSitesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnSites"), data => new VpnSiteResource(Client, data));
         }
 
         /// <summary>
@@ -2874,7 +2874,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VpnServerConfigurationData, VpnServerConfigurationResource>(new VpnServerConfigurationDataAsync0CollectionResultOfT(VpnServerConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnServerConfigurations"), data => new VpnServerConfigurationResource(Client, data));
+            return new AsyncPageableWrapper<VpnServerConfigurationData, VpnServerConfigurationResource>(new VpnServerConfigurations.GetAllAsyncCollectionResultOfT(VpnServerConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnServerConfigurations"), data => new VpnServerConfigurationResource(Client, data));
         }
 
         /// <summary>
@@ -2902,7 +2902,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VpnServerConfigurationData, VpnServerConfigurationResource>(new VpnServerConfigurationData0CollectionResultOfT(VpnServerConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnServerConfigurations"), data => new VpnServerConfigurationResource(Client, data));
+            return new PageableWrapper<VpnServerConfigurationData, VpnServerConfigurationResource>(new VpnServerConfigurations.GetAllCollectionResultOfT(VpnServerConfigurationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnServerConfigurations"), data => new VpnServerConfigurationResource(Client, data));
         }
 
         /// <summary>
@@ -2930,7 +2930,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualHubData, VirtualHubResource>(new VirtualHubDataAsync0CollectionResultOfT(VirtualHubsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualHubs"), data => new VirtualHubResource(Client, data));
+            return new AsyncPageableWrapper<VirtualHubData, VirtualHubResource>(new VirtualHubs.GetAllAsyncCollectionResultOfT(VirtualHubsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualHubs"), data => new VirtualHubResource(Client, data));
         }
 
         /// <summary>
@@ -2958,7 +2958,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualHubData, VirtualHubResource>(new VirtualHubData0CollectionResultOfT(VirtualHubsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualHubs"), data => new VirtualHubResource(Client, data));
+            return new PageableWrapper<VirtualHubData, VirtualHubResource>(new VirtualHubs.GetAllCollectionResultOfT(VirtualHubsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualHubs"), data => new VirtualHubResource(Client, data));
         }
 
         /// <summary>
@@ -2986,7 +2986,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VpnGatewayData, VpnGatewayResource>(new VpnGatewayDataAsync0CollectionResultOfT(VpnGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnGateways"), data => new VpnGatewayResource(Client, data));
+            return new AsyncPageableWrapper<VpnGatewayData, VpnGatewayResource>(new VpnGateways.GetAllAsyncCollectionResultOfT(VpnGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnGateways"), data => new VpnGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -3014,7 +3014,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VpnGatewayData, VpnGatewayResource>(new VpnGatewayData0CollectionResultOfT(VpnGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnGateways"), data => new VpnGatewayResource(Client, data));
+            return new PageableWrapper<VpnGatewayData, VpnGatewayResource>(new VpnGateways.GetAllCollectionResultOfT(VpnGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVpnGateways"), data => new VpnGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -3042,7 +3042,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRouteGatewayData, ExpressRouteGatewayResource>(new ExpressRouteGatewayDataAsync0CollectionResultOfT(ExpressRouteGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteGateways"), data => new ExpressRouteGatewayResource(Client, data));
+            return new AsyncPageableWrapper<ExpressRouteGatewayData, ExpressRouteGatewayResource>(new ExpressRouteGateways.GetBySubscriptionAsyncCollectionResultOfT(ExpressRouteGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteGateways"), data => new ExpressRouteGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -3070,7 +3070,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRouteGatewayData, ExpressRouteGatewayResource>(new ExpressRouteGatewayData0CollectionResultOfT(ExpressRouteGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteGateways"), data => new ExpressRouteGatewayResource(Client, data));
+            return new PageableWrapper<ExpressRouteGatewayData, ExpressRouteGatewayResource>(new ExpressRouteGateways.GetBySubscriptionCollectionResultOfT(ExpressRouteGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteGateways"), data => new ExpressRouteGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -3098,7 +3098,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WebApplicationFirewallPolicyData, WebApplicationFirewallPolicyResource>(new WebApplicationFirewallPolicyDataAsync0CollectionResultOfT(WebApplicationFirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetWebApplicationFirewallPolicies"), data => new WebApplicationFirewallPolicyResource(Client, data));
+            return new AsyncPageableWrapper<WebApplicationFirewallPolicyData, WebApplicationFirewallPolicyResource>(new WebApplicationFirewallPolicies.ListAllAsyncCollectionResultOfT(WebApplicationFirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetWebApplicationFirewallPolicies"), data => new WebApplicationFirewallPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -3126,7 +3126,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WebApplicationFirewallPolicyData, WebApplicationFirewallPolicyResource>(new WebApplicationFirewallPolicyData0CollectionResultOfT(WebApplicationFirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetWebApplicationFirewallPolicies"), data => new WebApplicationFirewallPolicyResource(Client, data));
+            return new PageableWrapper<WebApplicationFirewallPolicyData, WebApplicationFirewallPolicyResource>(new WebApplicationFirewallPolicies.ListAllCollectionResultOfT(WebApplicationFirewallPoliciesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetWebApplicationFirewallPolicies"), data => new WebApplicationFirewallPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -3154,7 +3154,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualNetworkApplianceData, VirtualNetworkApplianceResource>(new VirtualNetworkApplianceDataAsync0CollectionResultOfT(VirtualNetworkAppliancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworkAppliances"), data => new VirtualNetworkApplianceResource(Client, data));
+            return new AsyncPageableWrapper<VirtualNetworkApplianceData, VirtualNetworkApplianceResource>(new VirtualNetworkAppliances.ListAllAsyncCollectionResultOfT(VirtualNetworkAppliancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworkAppliances"), data => new VirtualNetworkApplianceResource(Client, data));
         }
 
         /// <summary>
@@ -3182,7 +3182,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualNetworkApplianceData, VirtualNetworkApplianceResource>(new VirtualNetworkApplianceData0CollectionResultOfT(VirtualNetworkAppliancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworkAppliances"), data => new VirtualNetworkApplianceResource(Client, data));
+            return new PageableWrapper<VirtualNetworkApplianceData, VirtualNetworkApplianceResource>(new VirtualNetworkAppliances.ListAllCollectionResultOfT(VirtualNetworkAppliancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetVirtualNetworkAppliances"), data => new VirtualNetworkApplianceResource(Client, data));
         }
 
         /// <summary>
@@ -3210,7 +3210,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceGatewayData, ServiceGatewayResource>(new ServiceGatewayDataAsync0CollectionResultOfT(ServiceGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetServiceGateways"), data => new ServiceGatewayResource(Client, data));
+            return new AsyncPageableWrapper<ServiceGatewayData, ServiceGatewayResource>(new ServiceGateways.ListAllAsyncCollectionResultOfT(ServiceGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetServiceGateways"), data => new ServiceGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -3238,7 +3238,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceGatewayData, ServiceGatewayResource>(new ServiceGatewayData0CollectionResultOfT(ServiceGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetServiceGateways"), data => new ServiceGatewayResource(Client, data));
+            return new PageableWrapper<ServiceGatewayData, ServiceGatewayResource>(new ServiceGateways.ListAllCollectionResultOfT(ServiceGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetServiceGateways"), data => new ServiceGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -3266,7 +3266,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<InterconnectGroupData, InterconnectGroupResource>(new InterconnectGroupDataAsync0CollectionResultOfT(InterconnectGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetInterconnectGroups"), data => new InterconnectGroupResource(Client, data));
+            return new AsyncPageableWrapper<InterconnectGroupData, InterconnectGroupResource>(new InterconnectGroups.ListAllAsyncCollectionResultOfT(InterconnectGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetInterconnectGroups"), data => new InterconnectGroupResource(Client, data));
         }
 
         /// <summary>
@@ -3294,7 +3294,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<InterconnectGroupData, InterconnectGroupResource>(new InterconnectGroupData0CollectionResultOfT(InterconnectGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetInterconnectGroups"), data => new InterconnectGroupResource(Client, data));
+            return new PageableWrapper<InterconnectGroupData, InterconnectGroupResource>(new InterconnectGroups.ListAllCollectionResultOfT(InterconnectGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetInterconnectGroups"), data => new InterconnectGroupResource(Client, data));
         }
 
         /// <summary>
@@ -3322,7 +3322,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FirstPartyServiceTagData, FirstPartyServiceTagResource>(new FirstPartyServiceTagDataAsync0CollectionResultOfT(FirstPartyServiceTagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetFirstPartyServiceTags"), data => new FirstPartyServiceTagResource(Client, data));
+            return new AsyncPageableWrapper<FirstPartyServiceTagData, FirstPartyServiceTagResource>(new FirstPartyServiceTags.ListAllAsyncCollectionResultOfT(FirstPartyServiceTagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetFirstPartyServiceTags"), data => new FirstPartyServiceTagResource(Client, data));
         }
 
         /// <summary>
@@ -3350,7 +3350,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FirstPartyServiceTagData, FirstPartyServiceTagResource>(new FirstPartyServiceTagData0CollectionResultOfT(FirstPartyServiceTagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetFirstPartyServiceTags"), data => new FirstPartyServiceTagResource(Client, data));
+            return new PageableWrapper<FirstPartyServiceTagData, FirstPartyServiceTagResource>(new FirstPartyServiceTags.ListAllCollectionResultOfT(FirstPartyServiceTagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetFirstPartyServiceTags"), data => new FirstPartyServiceTagResource(Client, data));
         }
 
         /// <summary>
@@ -3378,7 +3378,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CustomIPPrefixData, CustomIPPrefixResource>(new CustomIPPrefixDataAsync0CollectionResultOfT(CustomIPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetCustomIPPrefixes"), data => new CustomIPPrefixResource(Client, data));
+            return new AsyncPageableWrapper<CustomIPPrefixData, CustomIPPrefixResource>(new CustomIPPrefixes.ListAllAsyncCollectionResultOfT(CustomIPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetCustomIPPrefixes"), data => new CustomIPPrefixResource(Client, data));
         }
 
         /// <summary>
@@ -3406,7 +3406,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CustomIPPrefixData, CustomIPPrefixResource>(new CustomIPPrefixData0CollectionResultOfT(CustomIPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetCustomIPPrefixes"), data => new CustomIPPrefixResource(Client, data));
+            return new PageableWrapper<CustomIPPrefixData, CustomIPPrefixResource>(new CustomIPPrefixes.ListAllCollectionResultOfT(CustomIPPrefixesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetCustomIPPrefixes"), data => new CustomIPPrefixResource(Client, data));
         }
 
         /// <summary>
@@ -3434,7 +3434,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DscpConfigurationData, DscpConfigurationResource>(new DscpConfigurationDataAsync0CollectionResultOfT(DscpConfigurationRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDscpConfigurations"), data => new DscpConfigurationResource(Client, data));
+            return new AsyncPageableWrapper<DscpConfigurationData, DscpConfigurationResource>(new DscpConfiguration.ListAllAsyncCollectionResultOfT(DscpConfigurationRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDscpConfigurations"), data => new DscpConfigurationResource(Client, data));
         }
 
         /// <summary>
@@ -3462,7 +3462,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DscpConfigurationData, DscpConfigurationResource>(new DscpConfigurationData0CollectionResultOfT(DscpConfigurationRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDscpConfigurations"), data => new DscpConfigurationResource(Client, data));
+            return new PageableWrapper<DscpConfigurationData, DscpConfigurationResource>(new DscpConfiguration.ListAllCollectionResultOfT(DscpConfigurationRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetDscpConfigurations"), data => new DscpConfigurationResource(Client, data));
         }
 
         /// <summary>
@@ -3490,7 +3490,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<P2SVpnGatewayData, P2SVpnGatewayResource>(new P2SVpnGatewayDataAsync0CollectionResultOfT(P2sVpnGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetP2SVpnGateways"), data => new P2SVpnGatewayResource(Client, data));
+            return new AsyncPageableWrapper<P2SVpnGatewayData, P2SVpnGatewayResource>(new P2sVpnGateways.GetAllAsyncCollectionResultOfT(P2sVpnGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetP2SVpnGateways"), data => new P2SVpnGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -3518,7 +3518,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<P2SVpnGatewayData, P2SVpnGatewayResource>(new P2SVpnGatewayData0CollectionResultOfT(P2sVpnGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetP2SVpnGateways"), data => new P2SVpnGatewayResource(Client, data));
+            return new PageableWrapper<P2SVpnGatewayData, P2SVpnGatewayResource>(new P2sVpnGateways.GetAllCollectionResultOfT(P2sVpnGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetP2SVpnGateways"), data => new P2SVpnGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -3546,7 +3546,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MockableNetworkSubscriptionResourceGetAvailableServerVariablesApplicationGatewaysAsyncCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableServerVariablesApplicationGateways");
+            return new ApplicationGateways.GetAvailableServerVariablesApplicationGatewaysAsyncCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableServerVariablesApplicationGateways");
         }
 
         /// <summary>
@@ -3574,7 +3574,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MockableNetworkSubscriptionResourceGetAvailableServerVariablesApplicationGatewaysCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableServerVariablesApplicationGateways");
+            return new ApplicationGateways.GetAvailableServerVariablesApplicationGatewaysCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableServerVariablesApplicationGateways");
         }
 
         /// <summary>
@@ -3602,7 +3602,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MockableNetworkSubscriptionResourceGetAvailableRequestHeadersApplicationGatewaysAsyncCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableRequestHeadersApplicationGateways");
+            return new ApplicationGateways.GetAvailableRequestHeadersApplicationGatewaysAsyncCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableRequestHeadersApplicationGateways");
         }
 
         /// <summary>
@@ -3630,7 +3630,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MockableNetworkSubscriptionResourceGetAvailableRequestHeadersApplicationGatewaysCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableRequestHeadersApplicationGateways");
+            return new ApplicationGateways.GetAvailableRequestHeadersApplicationGatewaysCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableRequestHeadersApplicationGateways");
         }
 
         /// <summary>
@@ -3658,7 +3658,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MockableNetworkSubscriptionResourceGetAvailableResponseHeadersApplicationGatewaysAsyncCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableResponseHeadersApplicationGateways");
+            return new ApplicationGateways.GetAvailableResponseHeadersApplicationGatewaysAsyncCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableResponseHeadersApplicationGateways");
         }
 
         /// <summary>
@@ -3686,7 +3686,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MockableNetworkSubscriptionResourceGetAvailableResponseHeadersApplicationGatewaysCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableResponseHeadersApplicationGateways");
+            return new ApplicationGateways.GetAvailableResponseHeadersApplicationGatewaysCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAvailableResponseHeadersApplicationGateways");
         }
 
         /// <summary>
@@ -3714,7 +3714,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationGatewayFirewallRuleSetAsyncCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAppGatewayAvailableWafRuleSets");
+            return new ApplicationGateways.GetAppGatewayAvailableWafRuleSetsAsyncCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAppGatewayAvailableWafRuleSets");
         }
 
         /// <summary>
@@ -3742,7 +3742,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationGatewayFirewallRuleSetCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAppGatewayAvailableWafRuleSets");
+            return new ApplicationGateways.GetAppGatewayAvailableWafRuleSetsCollectionResultOfT(ApplicationGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAppGatewayAvailableWafRuleSets");
         }
 
         /// <summary>
@@ -3983,7 +3983,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AutoApprovedPrivateLinkServiceAsyncCollectionResultOfT(PrivateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAutoApprovedPrivateLinkServicesPrivateLinkServices");
+            return new PrivateLinkServices.GetAutoApprovedPrivateLinkServicesPrivateLinkServicesAsyncCollectionResultOfT(PrivateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAutoApprovedPrivateLinkServicesPrivateLinkServices");
         }
 
         /// <summary>
@@ -4012,7 +4012,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AutoApprovedPrivateLinkServiceCollectionResultOfT(PrivateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAutoApprovedPrivateLinkServicesPrivateLinkServices");
+            return new PrivateLinkServices.GetAutoApprovedPrivateLinkServicesPrivateLinkServicesCollectionResultOfT(PrivateLinkServicesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAutoApprovedPrivateLinkServicesPrivateLinkServices");
         }
 
         /// <summary>
@@ -4141,7 +4141,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableDelegationAsync0CollectionResultOfT(AvailableDelegationsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableDelegations");
+            return new AvailableDelegations.GetAvailableDelegationsAsyncCollectionResultOfT(AvailableDelegationsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableDelegations");
         }
 
         /// <summary>
@@ -4170,7 +4170,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableDelegation0CollectionResultOfT(AvailableDelegationsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableDelegations");
+            return new AvailableDelegations.GetAvailableDelegationsCollectionResultOfT(AvailableDelegationsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableDelegations");
         }
 
         /// <summary>
@@ -4199,7 +4199,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableServiceAliasAsyncCollectionResultOfT(AvailableServiceAliasesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableServiceAliases");
+            return new AvailableServiceAliases.GetAvailableServiceAliasesAsyncCollectionResultOfT(AvailableServiceAliasesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableServiceAliases");
         }
 
         /// <summary>
@@ -4228,7 +4228,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableServiceAliasCollectionResultOfT(AvailableServiceAliasesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableServiceAliases");
+            return new AvailableServiceAliases.GetAvailableServiceAliasesCollectionResultOfT(AvailableServiceAliasesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableServiceAliases");
         }
 
         /// <summary>
@@ -4256,7 +4256,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AzureFirewallFqdnTagAsyncCollectionResultOfT(AzureFirewallFqdnTagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAzureFirewallFqdnTags");
+            return new AzureFirewallFqdnTags.GetAzureFirewallFqdnTagsAsyncCollectionResultOfT(AzureFirewallFqdnTagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAzureFirewallFqdnTags");
         }
 
         /// <summary>
@@ -4284,7 +4284,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AzureFirewallFqdnTagCollectionResultOfT(AzureFirewallFqdnTagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAzureFirewallFqdnTags");
+            return new AzureFirewallFqdnTags.GetAzureFirewallFqdnTagsCollectionResultOfT(AzureFirewallFqdnTagsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetAzureFirewallFqdnTags");
         }
 
         /// <summary>
@@ -4313,7 +4313,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EndpointServiceResultAsyncCollectionResultOfT(AvailableEndpointServicesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableEndpointServices");
+            return new AvailableEndpointServices.GetAvailableEndpointServicesAsyncCollectionResultOfT(AvailableEndpointServicesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableEndpointServices");
         }
 
         /// <summary>
@@ -4342,7 +4342,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EndpointServiceResultCollectionResultOfT(AvailableEndpointServicesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableEndpointServices");
+            return new AvailableEndpointServices.GetAvailableEndpointServicesCollectionResultOfT(AvailableEndpointServicesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailableEndpointServices");
         }
 
         /// <summary>
@@ -4370,7 +4370,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ExpressRouteServiceProviderAsyncCollectionResultOfT(ExpressRouteServiceProvidersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteServiceProviders");
+            return new ExpressRouteServiceProviders.GetExpressRouteServiceProvidersAsyncCollectionResultOfT(ExpressRouteServiceProvidersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteServiceProviders");
         }
 
         /// <summary>
@@ -4398,7 +4398,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ExpressRouteServiceProviderCollectionResultOfT(ExpressRouteServiceProvidersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteServiceProviders");
+            return new ExpressRouteServiceProviders.GetExpressRouteServiceProvidersCollectionResultOfT(ExpressRouteServiceProvidersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetExpressRouteServiceProviders");
         }
 
         /// <summary>
@@ -4427,7 +4427,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkSecurityPerimeterAssociableResourceTypeAsyncCollectionResultOfT(NetworkSecurityPerimeterAssociableResourceTypesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetNetworkSecurityPerimeterAssociableResourceTypes");
+            return new NetworkSecurityPerimeterAssociableResourceTypes.GetNetworkSecurityPerimeterAssociableResourceTypesAsyncCollectionResultOfT(NetworkSecurityPerimeterAssociableResourceTypesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetNetworkSecurityPerimeterAssociableResourceTypes");
         }
 
         /// <summary>
@@ -4456,7 +4456,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkSecurityPerimeterAssociableResourceTypeCollectionResultOfT(NetworkSecurityPerimeterAssociableResourceTypesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetNetworkSecurityPerimeterAssociableResourceTypes");
+            return new NetworkSecurityPerimeterAssociableResourceTypes.GetNetworkSecurityPerimeterAssociableResourceTypesCollectionResultOfT(NetworkSecurityPerimeterAssociableResourceTypesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetNetworkSecurityPerimeterAssociableResourceTypes");
         }
 
         /// <summary>
@@ -4485,7 +4485,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkSecurityPerimeterServiceTagsAsyncCollectionResultOfT(NetworkSecurityPerimeterServiceTagsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetNetworkSecurityPerimeterServiceTags");
+            return new NetworkSecurityPerimeterServiceTags.GetNetworkSecurityPerimeterServiceTagsAsyncCollectionResultOfT(NetworkSecurityPerimeterServiceTagsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetNetworkSecurityPerimeterServiceTags");
         }
 
         /// <summary>
@@ -4514,7 +4514,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkSecurityPerimeterServiceTagsCollectionResultOfT(NetworkSecurityPerimeterServiceTagsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetNetworkSecurityPerimeterServiceTags");
+            return new NetworkSecurityPerimeterServiceTags.GetNetworkSecurityPerimeterServiceTagsCollectionResultOfT(NetworkSecurityPerimeterServiceTagsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetNetworkSecurityPerimeterServiceTags");
         }
 
         /// <summary>
@@ -4543,7 +4543,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailablePrivateEndpointTypeAsyncCollectionResultOfT(AvailablePrivateEndpointTypesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailablePrivateEndpointTypes");
+            return new AvailablePrivateEndpointTypes.GetAvailablePrivateEndpointTypesAsyncCollectionResultOfT(AvailablePrivateEndpointTypesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailablePrivateEndpointTypes");
         }
 
         /// <summary>
@@ -4572,7 +4572,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailablePrivateEndpointTypeCollectionResultOfT(AvailablePrivateEndpointTypesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailablePrivateEndpointTypes");
+            return new AvailablePrivateEndpointTypes.GetAvailablePrivateEndpointTypesCollectionResultOfT(AvailablePrivateEndpointTypesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetAvailablePrivateEndpointTypes");
         }
 
         /// <summary>
@@ -4600,7 +4600,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BgpServiceCommunityAsyncCollectionResultOfT(BgpServiceCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetBgpServiceCommunities");
+            return new BgpServiceCommunities.GetBgpServiceCommunitiesAsyncCollectionResultOfT(BgpServiceCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetBgpServiceCommunities");
         }
 
         /// <summary>
@@ -4628,7 +4628,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BgpServiceCommunityCollectionResultOfT(BgpServiceCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetBgpServiceCommunities");
+            return new BgpServiceCommunities.GetBgpServiceCommunitiesCollectionResultOfT(BgpServiceCommunitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetworkSubscriptionResource.GetBgpServiceCommunities");
         }
 
         /// <summary>
@@ -4749,7 +4749,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceTagInformationAsyncCollectionResultOfT(
+            return new ServiceTagInformation.GetAllServiceTagInformationAsyncCollectionResultOfT(
                 ServiceTagInformationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,
@@ -4787,7 +4787,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceTagInformationCollectionResultOfT(
+            return new ServiceTagInformation.GetAllServiceTagInformationCollectionResultOfT(
                 ServiceTagInformationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 location,
@@ -4823,7 +4823,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkUsageAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetUsages");
+            return new Usages.GetUsagesAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetUsages");
         }
 
         /// <summary>
@@ -4852,7 +4852,7 @@ namespace Azure.ResourceManager.Network.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkUsageCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetUsages");
+            return new Usages.GetUsagesCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableNetworkSubscriptionResource.GetUsages");
         }
     }
 }

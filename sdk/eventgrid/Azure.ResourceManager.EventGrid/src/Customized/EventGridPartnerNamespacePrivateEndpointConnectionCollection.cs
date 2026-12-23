@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.EventGrid
         private AsyncPageable<EventGridPrivateEndpointConnectionData> GetAllDataAsync(string filter, int? top, CancellationToken cancellationToken)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PrivateEndpointConnectionsGetByResourceAsyncCollectionResultOfT(
+            return new PrivateEndpointConnections.GetByResourceAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.EventGrid
         private Pageable<EventGridPrivateEndpointConnectionData> GetAllData(string filter, int? top, CancellationToken cancellationToken)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PrivateEndpointConnectionsGetByResourceCollectionResultOfT(
+            return new PrivateEndpointConnections.GetByResourceCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

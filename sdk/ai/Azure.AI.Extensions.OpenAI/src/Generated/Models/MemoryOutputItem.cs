@@ -60,6 +60,6 @@ namespace Azure.AI.Extensions.OpenAI
         public string Content { get; set; }
 
         /// <summary> The kind of the memory item. </summary>
-        internal MemoryItemKind Kind { get; set; }
+        public MemoryItemKind Kind { get; internal set; }
     }
 }

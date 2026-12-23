@@ -24,14 +24,14 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         /// <summary> Initializes a new instance of <see cref="ContainerServiceFleetMemberPatch"/>. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerServiceFleetMemberPatch(FleetMemberUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerServiceFleetMemberPatch(ContainerServiceFleetMemberUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal FleetMemberUpdateProperties Properties { get; set; }
+        internal ContainerServiceFleetMemberUpdateProperties Properties { get; set; }
 
         /// <summary> The group this member belongs to for multi-cluster update management. </summary>
         public string Group
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new FleetMemberUpdateProperties();
+                    Properties = new ContainerServiceFleetMemberUpdateProperties();
                 }
                 Properties.Group = value;
             }
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new FleetMemberUpdateProperties();
+                    Properties = new ContainerServiceFleetMemberUpdateProperties();
                 }
                 return Properties.Labels;
             }
