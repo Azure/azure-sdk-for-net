@@ -8,6 +8,9 @@
 - Added recovery plan restore and restore-validation actions, with resource and group selection and request-only recovery point policy overrides.
 - Added recovery point queries with shared policies for selected recovery resources.
 - Exposed the zonal and regional resiliency requirement models on unified resilience goals.
+- Added nested child errors through `ResilienceManagementJobErrorInfo.AdditionalErrorDetails`.
+- Added `AzureBackupRecoveryServices` and `AzureBackupDataProtection` values to `ResourceProtectionSolutionType`.
+- Added `ResourceInclusionDisabledReason.NotRecoverableInTargetLocations` for resources that cannot be recovered in the target locations.
 
 ## 1.0.0 (2026-10-13)
 
