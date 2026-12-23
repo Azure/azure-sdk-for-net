@@ -136,9 +136,9 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 return null;
             }
-            AzureTarget? targetName = default;
-            MigrateWorkloadType? targetType = default;
-            MigrationPlatform? platform = default;
+            WebAppAssessmentAzureTarget? targetName = default;
+            WebAppAssessmentWorkloadType? targetType = default;
+            WebAppAssessmentMigrationPlatform? platform = default;
             int? count = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    targetName = new AzureTarget(prop.Value.GetString());
+                    targetName = new WebAppAssessmentAzureTarget(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("targetType"u8))
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    targetType = new MigrateWorkloadType(prop.Value.GetString());
+                    targetType = new WebAppAssessmentWorkloadType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("platform"u8))
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    platform = new MigrationPlatform(prop.Value.GetString());
+                    platform = new WebAppAssessmentMigrationPlatform(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("count"u8))

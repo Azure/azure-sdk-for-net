@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
 {
@@ -28,7 +29,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="details"> Gets or sets the details of the assessment. </param>
         /// <param name="fallbackMachineAssessmentArmId"> Gets or sets the machine assessment ARM ID for VM fallback. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebAppAssessmentV3Properties(ProvisioningState? provisioningState, Scope scope, WebAppAssessmentSettings settings, AssessmentDetails details, string fallbackMachineAssessmentArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebAppAssessmentV3Properties(ProvisioningState? provisioningState, WebAppAssessmentScope scope, WebAppAssessmentSettings settings, WebAppAssessmentDetails details, ResourceIdentifier fallbackMachineAssessmentArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Scope = scope;
@@ -42,15 +43,15 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Gets or sets the scope of assessment. </summary>
-        public Scope Scope { get; set; }
+        public WebAppAssessmentScope Scope { get; set; }
 
         /// <summary> Gets or sets the settings for the assessment. </summary>
         public WebAppAssessmentSettings Settings { get; set; }
 
         /// <summary> Gets or sets the details of the assessment. </summary>
-        public AssessmentDetails Details { get; set; }
+        public WebAppAssessmentDetails Details { get; set; }
 
         /// <summary> Gets or sets the machine assessment ARM ID for VM fallback. </summary>
-        public string FallbackMachineAssessmentArmId { get; set; }
+        public ResourceIdentifier FallbackMachineAssessmentArmId { get; set; }
     }
 }

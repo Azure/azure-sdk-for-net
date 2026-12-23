@@ -98,32 +98,5 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Mocking
 
             return GetWebAppAssessmentV3s(projectName).Get(assessmentName, cancellationToken);
         }
-
-        /// <summary>
-        /// Get a WepAppGraphAssessmentOptions
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/webAppAssessmentOptions/default. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> WebAppGraphAssessmentOptionsOperations_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2024-03-03-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="WepAppGraphAssessmentOptionsResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <returns> Returns a <see cref="WepAppGraphAssessmentOptionsResource"/> object. </returns>
-        public virtual WepAppGraphAssessmentOptionsResource GetWepAppGraphAssessmentOptions()
-        {
-            return new WepAppGraphAssessmentOptionsResource(Client, Id.AppendProviderResource("Microsoft.Migrate", "assessmentProjects", "default"));
-        }
     }
 }

@@ -17,22 +17,22 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppSvcContainerSettings"/>. </summary>
-        /// <param name="isolationRequired"> Gets or sets the isolation required. </param>
-        public AppSvcContainerSettings(bool isolationRequired)
+        /// <param name="containerIsolationRequired"> Gets or sets the isolation required. </param>
+        public AppSvcContainerSettings(bool containerIsolationRequired)
         {
-            IsolationRequired = isolationRequired;
+            ContainerIsolationRequired = containerIsolationRequired;
         }
 
         /// <summary> Initializes a new instance of <see cref="AppSvcContainerSettings"/>. </summary>
-        /// <param name="isolationRequired"> Gets or sets the isolation required. </param>
+        /// <param name="containerIsolationRequired"> Gets or sets the isolation required. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppSvcContainerSettings(bool isolationRequired, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AppSvcContainerSettings(bool containerIsolationRequired, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsolationRequired = isolationRequired;
+            ContainerIsolationRequired = containerIsolationRequired;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets or sets the isolation required. </summary>
-        public bool IsolationRequired { get; set; }
+        public bool ContainerIsolationRequired { get; set; }
     }
 }

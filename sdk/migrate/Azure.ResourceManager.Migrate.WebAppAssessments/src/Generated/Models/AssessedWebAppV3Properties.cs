@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="createdTimestamp"> Timestamp of the assessment creation. </param>
         /// <param name="updatedTimestamp"> Timestamp of the assessment last updated. </param>
         /// <param name="webAppType"> Type of assessed webapp. </param>
-        internal AssessedWebAppV3Properties(string createdTimestamp, string updatedTimestamp, WebServerType webAppType)
+        internal AssessedWebAppV3Properties(string createdTimestamp, string updatedTimestamp, WebAppAssessmentWebServerType webAppType)
         {
             Linkages = new ChangeTrackingList<Linkages>();
             Recommendations = new ChangeTrackingList<RecommendationsMigrationIssuesMigrationSuitabilitySkus>();
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="updatedTimestamp"> Timestamp of the assessment last updated. </param>
         /// <param name="webAppType"> Type of assessed webapp. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AssessedWebAppV3Properties(MigrateWorkloadType? workloadType, IReadOnlyList<Linkages> linkages, IReadOnlyList<RecommendationsMigrationIssuesMigrationSuitabilitySkus> recommendations, string createdTimestamp, string updatedTimestamp, WebServerType webAppType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AssessedWebAppV3Properties(WebAppAssessmentWorkloadType? workloadType, IReadOnlyList<Linkages> linkages, IReadOnlyList<RecommendationsMigrationIssuesMigrationSuitabilitySkus> recommendations, string createdTimestamp, string updatedTimestamp, WebAppAssessmentWebServerType webAppType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkloadType = workloadType;
             Linkages = linkages;
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> The workload type. </summary>
-        public MigrateWorkloadType? WorkloadType { get; }
+        public WebAppAssessmentWorkloadType? WorkloadType { get; }
 
         /// <summary> The linkages list. </summary>
         public IReadOnlyList<Linkages> Linkages { get; }
@@ -65,6 +65,6 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         public string UpdatedTimestamp { get; }
 
         /// <summary> Type of assessed webapp. </summary>
-        public WebServerType WebAppType { get; }
+        public WebAppAssessmentWebServerType WebAppType { get; }
     }
 }

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
 {
@@ -17,14 +18,14 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="WebAppAssessmentSettings"/>. </summary>
-        /// <param name="isolationRequired"> Gets or sets the isolation required. </param>
-        /// <param name="isolationRequired0"> Gets or sets the isolation required. </param>
+        /// <param name="nativeIsolationRequired"> Gets or sets the isolation required. </param>
+        /// <param name="containerIsolationRequired"> Gets or sets the isolation required. </param>
         /// <param name="azureSecurityOfferingType"> Azure security offering type. </param>
-        public WebAppAssessmentSettings(bool isolationRequired, bool isolationRequired0, AzureSecurityOfferingType azureSecurityOfferingType)
+        public WebAppAssessmentSettings(bool nativeIsolationRequired, bool containerIsolationRequired, AzureSecurityOfferingType azureSecurityOfferingType)
         {
 
-            AppSvcNativeSettings = new AppSvcNativeSettings(isolationRequired);
-            AppSvcContainerSettings = new AppSvcContainerSettings(isolationRequired0);
+            AppSvcNativeSettings = new AppSvcNativeSettings(nativeIsolationRequired);
+            AppSvcContainerSettings = new AppSvcContainerSettings(containerIsolationRequired);
             AzureSecurityOfferingType = azureSecurityOfferingType;
         }
 
@@ -45,7 +46,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="appSvcContainerSettings"> App Service container settings. </param>
         /// <param name="azureSecurityOfferingType"> Azure security offering type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebAppAssessmentSettings(string azureLocation, AzureCurrency? currency, float? scalingFactor, float? discountPercentage, AssessmentSizingCriterion? sizingCriterion, PerformanceData performanceData, SavingsSettings savingsSettings, BillingSettings billingSettings, EnvironmentType? environmentType, AppSvcNativeSettings appSvcNativeSettings, AppSvcContainerSettings appSvcContainerSettings, AzureSecurityOfferingType azureSecurityOfferingType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebAppAssessmentSettings(AzureLocation? azureLocation, WebAppAssessmentCurrency? currency, float? scalingFactor, float? discountPercentage, AssessmentSizingCriterion? sizingCriterion, WebAppAssessmentPerformanceSettings performanceData, SavingsSettings savingsSettings, BillingSettings billingSettings, EnvironmentType? environmentType, AppSvcNativeSettings appSvcNativeSettings, AppSvcContainerSettings appSvcContainerSettings, AzureSecurityOfferingType azureSecurityOfferingType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AzureLocation = azureLocation;
             Currency = currency;
@@ -63,10 +64,10 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> Azure Location or Azure region where to which the machines will be migrated. </summary>
-        public string AzureLocation { get; set; }
+        public AzureLocation? AzureLocation { get; set; }
 
         /// <summary> Currency in which prices should be reported. </summary>
-        public AzureCurrency? Currency { get; set; }
+        public WebAppAssessmentCurrency? Currency { get; set; }
 
         /// <summary>
         /// Percentage of buffer that user wants on performance metrics when recommending
@@ -81,7 +82,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         public AssessmentSizingCriterion? SizingCriterion { get; set; }
 
         /// <summary> Gets or sets the performance data. </summary>
-        public PerformanceData PerformanceData { get; set; }
+        public WebAppAssessmentPerformanceSettings PerformanceData { get; set; }
 
         /// <summary> Gets or sets the savings settings. </summary>
         public SavingsSettings SavingsSettings { get; set; }
@@ -102,11 +103,11 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         public AzureSecurityOfferingType AzureSecurityOfferingType { get; set; }
 
         /// <summary> Gets or sets the isolation required. </summary>
-        public bool IsolationRequired
+        public bool NativeIsolationRequired
         {
             get
             {
-                return AppSvcNativeSettings is null ? default : AppSvcNativeSettings.IsolationRequired;
+                return AppSvcNativeSettings is null ? default : AppSvcNativeSettings.NativeIsolationRequired;
             }
             set
             {
@@ -115,11 +116,11 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> Gets or sets the isolation required. </summary>
-        public bool IsolationRequired
+        public bool ContainerIsolationRequired
         {
             get
             {
-                return AppSvcContainerSettings is null ? default : AppSvcContainerSettings.IsolationRequired;
+                return AppSvcContainerSettings is null ? default : AppSvcContainerSettings.ContainerIsolationRequired;
             }
             set
             {

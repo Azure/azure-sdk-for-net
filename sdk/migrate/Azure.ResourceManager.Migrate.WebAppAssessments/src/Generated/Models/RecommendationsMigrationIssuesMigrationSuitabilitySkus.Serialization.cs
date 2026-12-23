@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 writer.WritePropertyName("migrationIssues"u8);
                 writer.WriteStartArray();
-                foreach (MigrationIssues item in MigrationIssues)
+                foreach (WebAppAssessmentMigrationIssues item in MigrationIssues)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -186,15 +186,15 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 return null;
             }
-            Configuration configuration = default;
+            WebAppAssessmentConfiguration configuration = default;
             RecommendedFor recommendedFor = default;
-            MigrationPlatform? migrationPlatform = default;
+            WebAppAssessmentMigrationPlatform? migrationPlatform = default;
             float? confidenceScore = default;
             MigrationSuitability migrationSuitability = default;
             SecuritySuitability securitySuitability = default;
             IReadOnlyList<CostDetailsCommon> totalCost = default;
             IReadOnlyList<SavingsDetailsCommon> totalSavings = default;
-            IReadOnlyList<MigrationIssues> migrationIssues = default;
+            IReadOnlyList<WebAppAssessmentMigrationIssues> migrationIssues = default;
             IReadOnlyList<SkusMigrationSuitability> skus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    configuration = Configuration.DeserializeConfiguration(prop.Value, options);
+                    configuration = WebAppAssessmentConfiguration.DeserializeWebAppAssessmentConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("recommendedFor"u8))
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    migrationPlatform = new MigrationPlatform(prop.Value.GetString());
+                    migrationPlatform = new WebAppAssessmentMigrationPlatform(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("confidenceScore"u8))
@@ -287,10 +287,10 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    List<MigrationIssues> array = new List<MigrationIssues>();
+                    List<WebAppAssessmentMigrationIssues> array = new List<WebAppAssessmentMigrationIssues>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Models.MigrationIssues.DeserializeMigrationIssues(item, options));
+                        array.Add(WebAppAssessmentMigrationIssues.DeserializeWebAppAssessmentMigrationIssues(item, options));
                     }
                     migrationIssues = array;
                     continue;
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 securitySuitability,
                 totalCost ?? new ChangeTrackingList<CostDetailsCommon>(),
                 totalSavings ?? new ChangeTrackingList<SavingsDetailsCommon>(),
-                migrationIssues ?? new ChangeTrackingList<MigrationIssues>(),
+                migrationIssues ?? new ChangeTrackingList<WebAppAssessmentMigrationIssues>(),
                 skus ?? new ChangeTrackingList<SkusMigrationSuitability>(),
                 additionalBinaryDataProperties);
         }

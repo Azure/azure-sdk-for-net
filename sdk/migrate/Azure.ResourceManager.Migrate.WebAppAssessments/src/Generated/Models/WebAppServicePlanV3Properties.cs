@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="updatedOn"> Timestamp when the web app service plan was last updated. </param>
         /// <param name="costComponents"> Cost components of the web app service plan. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebAppServicePlanV3Properties(WebAppTargetType webAppTargetType, WebServerType webAppType, string webAppServicePlanName, int numberOfWebApps, double monthlyCost, double storage, int scaleOutInstances, int cores, double ram, string webAppSkuName, string webAppSkuSize, DateTimeOffset createdOn, DateTimeOffset updatedOn, IReadOnlyList<CostComponent> costComponents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebAppServicePlanV3Properties(WebAppTargetType webAppTargetType, WebAppAssessmentWebServerType webAppType, string webAppServicePlanName, int numberOfWebApps, double monthlyCost, double storage, int scaleOutInstances, int cores, double ram, string webAppSkuName, string webAppSkuSize, DateTimeOffset createdOn, DateTimeOffset updatedOn, IReadOnlyList<CostComponent> costComponents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WebAppTargetType = webAppTargetType;
             WebAppType = webAppType;
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         public WebAppTargetType WebAppTargetType { get; }
 
         /// <summary> Type of webapp. </summary>
-        public WebServerType WebAppType { get; }
+        public WebAppAssessmentWebServerType WebAppType { get; }
 
         /// <summary> Webapp service plan name. </summary>
         public string WebAppServicePlanName { get; }

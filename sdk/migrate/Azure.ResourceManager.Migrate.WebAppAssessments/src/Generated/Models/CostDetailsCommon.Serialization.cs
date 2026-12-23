@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 return null;
             }
-            SavingsOptions? savingOptions = default;
+            WebAppAssessmentSavingsOption? savingOptions = default;
             IReadOnlyList<NameValuePairCostType> costDetail = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    savingOptions = new SavingsOptions(prop.Value.GetString());
+                    savingOptions = new WebAppAssessmentSavingsOption(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("costDetail"u8))

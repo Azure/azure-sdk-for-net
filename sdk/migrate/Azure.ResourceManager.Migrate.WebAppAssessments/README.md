@@ -50,6 +50,16 @@ Code samples for using the management library for .NET can be found in the follo
 -   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).
 -   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.
 
+## Testing
+
+The test project includes offline operation and serialization tests. Recorded
+service lifecycle tests and live-test pipeline provisioning are tracked in
+[issue #65859](https://github.com/Azure/azure-sdk-for-net/issues/65859).
+A time-boxed testing exception was requested on December 23, 2026, expiring
+January 22, 2027, or before GA, whichever comes first. The request is not an
+approved exception; a service-backed test subscription and assessment project
+are still required to record and verify those tests.
+
 ## Next steps
 
 For more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).

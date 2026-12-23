@@ -59,19 +59,19 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Mocking
             return new AssessedWebAppV3Resource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="WepAppGraphAssessmentOptionsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="WebAppGraphAssessmentOptionsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
-        /// <returns> Returns a <see cref="WepAppGraphAssessmentOptionsResource"/> object. </returns>
-        public virtual WepAppGraphAssessmentOptionsResource GetWepAppGraphAssessmentOptionsResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="WebAppGraphAssessmentOptionsResource"/> object. </returns>
+        public virtual WebAppGraphAssessmentOptionsResource GetWebAppGraphAssessmentOptionsResource(ResourceIdentifier id)
         {
             Argument.AssertNotNull(id, nameof(id));
 
-            if (id.ResourceType == WepAppGraphAssessmentOptionsResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            if (id.ResourceType == WebAppGraphAssessmentOptionsResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
             }
-            return new WepAppGraphAssessmentOptionsResource(Client, id);
+            return new WebAppGraphAssessmentOptionsResource(Client, id);
         }
     }
 }

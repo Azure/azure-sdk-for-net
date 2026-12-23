@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="platform"> The migration platform. </param>
         /// <param name="count"> The count of a type of source. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SourceDetails(AssessmentSource? sourceName, MigrateWorkloadType? sourceType, MigrationPlatform? platform, int? count, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SourceDetails(WebAppAssessmentSource? sourceName, WebAppAssessmentWorkloadType? sourceType, WebAppAssessmentMigrationPlatform? platform, int? count, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SourceName = sourceName;
             SourceType = sourceType;
@@ -37,13 +37,13 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> The source name. </summary>
-        public AssessmentSource? SourceName { get; }
+        public WebAppAssessmentSource? SourceName { get; }
 
         /// <summary> The source type. </summary>
-        public MigrateWorkloadType? SourceType { get; }
+        public WebAppAssessmentWorkloadType? SourceType { get; }
 
         /// <summary> The migration platform. </summary>
-        public MigrationPlatform? Platform { get; }
+        public WebAppAssessmentMigrationPlatform? Platform { get; }
 
         /// <summary> The count of a type of source. </summary>
         public int? Count { get; }

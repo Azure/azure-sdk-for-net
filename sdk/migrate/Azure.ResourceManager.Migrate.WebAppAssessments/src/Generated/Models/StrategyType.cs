@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
     {
         private readonly string _value;
         /// <summary> PaaSPreferred - Strategy type. </summary>
-        private const string PaaSPreferredValue = "PaaSPreferred";
+        private const string PaasPreferredValue = "PaaSPreferred";
         /// <summary> CostOptimized - Strategy type. </summary>
         private const string CostOptimizedValue = "CostOptimized";
         /// <summary> EffortOptimized - Strategy type. </summary>
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> PaaSPreferred - Strategy type. </summary>
-        public static StrategyType PaaSPreferred { get; } = new StrategyType(PaaSPreferredValue);
+        public static StrategyType PaasPreferred { get; } = new StrategyType(PaasPreferredValue);
 
         /// <summary> CostOptimized - Strategy type. </summary>
         public static StrategyType CostOptimized { get; } = new StrategyType(CostOptimizedValue);

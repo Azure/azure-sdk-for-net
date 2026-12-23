@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="savingsDetails"> The savings details. </param>
         /// <param name="confidenceScore"> The confidence score. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TargetSourcePair(AssessmentSource? sourceRef, AzureTarget? targetRef, int? sourceCount, int? targetCount, MigrationDetails migrationDetails, IReadOnlyList<ManagementDetails> managementDetails, IReadOnlyList<CostDetailsCommon> costDetails, IReadOnlyList<SavingsDetailsCommon> savingsDetails, double? confidenceScore, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TargetSourcePair(WebAppAssessmentSource? sourceRef, WebAppAssessmentAzureTarget? targetRef, int? sourceCount, int? targetCount, WebAppAssessmentMigrationDetails migrationDetails, IReadOnlyList<ManagementDetails> managementDetails, IReadOnlyList<CostDetailsCommon> costDetails, IReadOnlyList<SavingsDetailsCommon> savingsDetails, double? confidenceScore, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SourceRef = sourceRef;
             TargetRef = targetRef;
@@ -51,10 +51,10 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> The source name. </summary>
-        public AssessmentSource? SourceRef { get; }
+        public WebAppAssessmentSource? SourceRef { get; }
 
         /// <summary> The target name. </summary>
-        public AzureTarget? TargetRef { get; }
+        public WebAppAssessmentAzureTarget? TargetRef { get; }
 
         /// <summary> The count of a type of source. </summary>
         public int? SourceCount { get; }
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         public int? TargetCount { get; }
 
         /// <summary> The migration details. </summary>
-        public MigrationDetails MigrationDetails { get; }
+        public WebAppAssessmentMigrationDetails MigrationDetails { get; }
 
         /// <summary> The management details. </summary>
         public IReadOnlyList<ManagementDetails> ManagementDetails { get; }

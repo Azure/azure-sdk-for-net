@@ -104,21 +104,21 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="WepAppGraphAssessmentOptionsResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="WebAppGraphAssessmentOptionsResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWebAppAssessmentsArmClient.GetWepAppGraphAssessmentOptionsResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWebAppAssessmentsArmClient.GetWebAppGraphAssessmentOptionsResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="WepAppGraphAssessmentOptionsResource"/> object. </returns>
-        public static WepAppGraphAssessmentOptionsResource GetWepAppGraphAssessmentOptionsResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="WebAppGraphAssessmentOptionsResource"/> object. </returns>
+        public static WebAppGraphAssessmentOptionsResource GetWebAppGraphAssessmentOptionsResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableMigrateWebAppAssessmentsArmClient(client).GetWepAppGraphAssessmentOptionsResource(id);
+            return GetMockableMigrateWebAppAssessmentsArmClient(client).GetWebAppGraphAssessmentOptionsResource(id);
         }
 
         /// <summary>
@@ -177,23 +177,6 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
             return GetMockableMigrateWebAppAssessmentsResourceGroupResource(resourceGroupResource).GetWebAppAssessmentV3(projectName, assessmentName, cancellationToken);
-        }
-
-        /// <summary>
-        /// Gets an object representing a <see cref="WepAppGraphAssessmentOptionsResource"/> along with the instance operations that can be performed on it in the <see cref="ResourceGroupResource"/>.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWebAppAssessmentsResourceGroupResource.GetWepAppGraphAssessmentOptions()"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> Returns a <see cref="WepAppGraphAssessmentOptionsResource"/> object. </returns>
-        public static WepAppGraphAssessmentOptionsResource GetWepAppGraphAssessmentOptions(this ResourceGroupResource resourceGroupResource)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return GetMockableMigrateWebAppAssessmentsResourceGroupResource(resourceGroupResource).GetWepAppGraphAssessmentOptions();
         }
     }
 }

@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <summary> NO - Azure Security Offering Type. </summary>
         private const string NOValue = "NO";
         /// <summary> MDC - Azure Security Offering Type. </summary>
-        private const string MDCValue = "MDC";
+        private const string MdcValue = "MDC";
 
         /// <summary> Initializes a new instance of <see cref="AzureSecurityOfferingType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         public static AzureSecurityOfferingType NO { get; } = new AzureSecurityOfferingType(NOValue);
 
         /// <summary> MDC - Azure Security Offering Type. </summary>
-        public static AzureSecurityOfferingType MDC { get; } = new AzureSecurityOfferingType(MDCValue);
+        public static AzureSecurityOfferingType Mdc { get; } = new AzureSecurityOfferingType(MdcValue);
 
         /// <summary> Determines if two <see cref="AzureSecurityOfferingType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

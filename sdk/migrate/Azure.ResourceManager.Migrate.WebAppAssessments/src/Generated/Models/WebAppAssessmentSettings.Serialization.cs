@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.WebAppAssessments;
 
 namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
@@ -82,7 +83,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             if (Optional.IsDefined(AzureLocation))
             {
                 writer.WritePropertyName("azureLocation"u8);
-                writer.WriteStringValue(AzureLocation);
+                writer.WriteStringValue(AzureLocation.Value);
             }
             if (Optional.IsDefined(Currency))
             {
@@ -172,12 +173,12 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 return null;
             }
-            string azureLocation = default;
-            AzureCurrency? currency = default;
+            AzureLocation? azureLocation = default;
+            WebAppAssessmentCurrency? currency = default;
             float? scalingFactor = default;
             float? discountPercentage = default;
             AssessmentSizingCriterion? sizingCriterion = default;
-            PerformanceData performanceData = default;
+            WebAppAssessmentPerformanceSettings performanceData = default;
             SavingsSettings savingsSettings = default;
             BillingSettings billingSettings = default;
             EnvironmentType? environmentType = default;
@@ -189,7 +190,11 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 if (prop.NameEquals("azureLocation"u8))
                 {
-                    azureLocation = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    azureLocation = new AzureLocation(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("currency"u8))
@@ -198,7 +203,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    currency = new AzureCurrency(prop.Value.GetString());
+                    currency = new WebAppAssessmentCurrency(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("scalingFactor"u8))
@@ -234,7 +239,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    performanceData = PerformanceData.DeserializePerformanceData(prop.Value, options);
+                    performanceData = WebAppAssessmentPerformanceSettings.DeserializeWebAppAssessmentPerformanceSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("savingsSettings"u8))

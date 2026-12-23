@@ -176,11 +176,11 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 return null;
             }
-            AssessmentSource? sourceRef = default;
-            AzureTarget? targetRef = default;
+            WebAppAssessmentSource? sourceRef = default;
+            WebAppAssessmentAzureTarget? targetRef = default;
             int? sourceCount = default;
             int? targetCount = default;
-            MigrationDetails migrationDetails = default;
+            WebAppAssessmentMigrationDetails migrationDetails = default;
             IReadOnlyList<ManagementDetails> managementDetails = default;
             IReadOnlyList<CostDetailsCommon> costDetails = default;
             IReadOnlyList<SavingsDetailsCommon> savingsDetails = default;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    sourceRef = new AssessmentSource(prop.Value.GetString());
+                    sourceRef = new WebAppAssessmentSource(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("targetRef"u8))
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    targetRef = new AzureTarget(prop.Value.GetString());
+                    targetRef = new WebAppAssessmentAzureTarget(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sourceCount"u8))
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    migrationDetails = MigrationDetails.DeserializeMigrationDetails(prop.Value, options);
+                    migrationDetails = WebAppAssessmentMigrationDetails.DeserializeWebAppAssessmentMigrationDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("managementDetails"u8))

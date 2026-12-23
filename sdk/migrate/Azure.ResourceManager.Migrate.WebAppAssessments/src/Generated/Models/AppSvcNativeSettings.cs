@@ -17,22 +17,22 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppSvcNativeSettings"/>. </summary>
-        /// <param name="isolationRequired"> Gets or sets the isolation required. </param>
-        public AppSvcNativeSettings(bool isolationRequired)
+        /// <param name="nativeIsolationRequired"> Gets or sets the isolation required. </param>
+        public AppSvcNativeSettings(bool nativeIsolationRequired)
         {
-            IsolationRequired = isolationRequired;
+            NativeIsolationRequired = nativeIsolationRequired;
         }
 
         /// <summary> Initializes a new instance of <see cref="AppSvcNativeSettings"/>. </summary>
-        /// <param name="isolationRequired"> Gets or sets the isolation required. </param>
+        /// <param name="nativeIsolationRequired"> Gets or sets the isolation required. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppSvcNativeSettings(bool isolationRequired, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AppSvcNativeSettings(bool nativeIsolationRequired, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsolationRequired = isolationRequired;
+            NativeIsolationRequired = nativeIsolationRequired;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets or sets the isolation required. </summary>
-        public bool IsolationRequired { get; set; }
+        public bool NativeIsolationRequired { get; set; }
     }
 }

@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<DownloadUri>> DownloadUriAsync(WaitUntil waitUntil, DownloadUrlContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<DownloadUri>> DownloadUriAsync(WaitUntil waitUntil, DownloadUriContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _webAppAssessmentV3OperationsRestClient.CreateDownloadUrlRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DownloadUrlContent.ToRequestContent(content), context);
+                HttpMessage message = _webAppAssessmentV3OperationsRestClient.CreateDownloadUrlRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DownloadUriContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 WebAppAssessmentsArmOperation<DownloadUri> operation = new WebAppAssessmentsArmOperation<DownloadUri>(
                     new DownloadUriOperationSource(),
@@ -375,7 +375,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<DownloadUri> DownloadUri(WaitUntil waitUntil, DownloadUrlContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<DownloadUri> DownloadUri(WaitUntil waitUntil, DownloadUriContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -387,7 +387,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _webAppAssessmentV3OperationsRestClient.CreateDownloadUrlRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DownloadUrlContent.ToRequestContent(content), context);
+                HttpMessage message = _webAppAssessmentV3OperationsRestClient.CreateDownloadUrlRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DownloadUriContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 WebAppAssessmentsArmOperation<DownloadUri> operation = new WebAppAssessmentsArmOperation<DownloadUri>(
                     new DownloadUriOperationSource(),

@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <summary> Enterprise agreement. </summary>
         private const string EAValue = "EA";
         /// <summary> Microsoft customer agreement. </summary>
-        private const string MCAValue = "MCA";
+        private const string McaValue = "MCA";
 
         /// <summary> Initializes a new instance of <see cref="LicensingProgram"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         public static LicensingProgram EA { get; } = new LicensingProgram(EAValue);
 
         /// <summary> Microsoft customer agreement. </summary>
-        public static LicensingProgram MCA { get; } = new LicensingProgram(MCAValue);
+        public static LicensingProgram Mca { get; } = new LicensingProgram(McaValue);
 
         /// <summary> Determines if two <see cref="LicensingProgram"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

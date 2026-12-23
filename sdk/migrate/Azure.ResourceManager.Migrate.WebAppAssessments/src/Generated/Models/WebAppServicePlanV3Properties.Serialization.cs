@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 return null;
             }
             WebAppTargetType webAppTargetType = default;
-            WebServerType webAppType = default;
+            WebAppAssessmentWebServerType webAppType = default;
             string webAppServicePlanName = default;
             int numberOfWebApps = default;
             double monthlyCost = default;
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 }
                 if (prop.NameEquals("webAppType"u8))
                 {
-                    webAppType = new WebServerType(prop.Value.GetString());
+                    webAppType = new WebAppAssessmentWebServerType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("webAppServicePlanName"u8))

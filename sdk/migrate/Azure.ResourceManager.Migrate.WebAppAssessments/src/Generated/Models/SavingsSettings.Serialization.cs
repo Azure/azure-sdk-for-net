@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 return null;
             }
-            SavingsOptions? savingsOptions = default;
-            AzureOffer? azureOfferCode = default;
+            WebAppAssessmentSavingsOption? savingsOptions = default;
+            WebAppAssessmentAzureOffer? azureOfferCode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    savingsOptions = new SavingsOptions(prop.Value.GetString());
+                    savingsOptions = new WebAppAssessmentSavingsOption(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("azureOfferCode"u8))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    azureOfferCode = new AzureOffer(prop.Value.GetString());
+                    azureOfferCode = new WebAppAssessmentAzureOffer(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

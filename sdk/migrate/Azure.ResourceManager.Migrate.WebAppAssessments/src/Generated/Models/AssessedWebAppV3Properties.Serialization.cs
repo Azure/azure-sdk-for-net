@@ -152,12 +152,12 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 return null;
             }
-            MigrateWorkloadType? workloadType = default;
+            WebAppAssessmentWorkloadType? workloadType = default;
             IReadOnlyList<Linkages> linkages = default;
             IReadOnlyList<RecommendationsMigrationIssuesMigrationSuitabilitySkus> recommendations = default;
             string createdTimestamp = default;
             string updatedTimestamp = default;
-            WebServerType webAppType = default;
+            WebAppAssessmentWebServerType webAppType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    workloadType = new MigrateWorkloadType(prop.Value.GetString());
+                    workloadType = new WebAppAssessmentWorkloadType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("linkages"u8))
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 }
                 if (prop.NameEquals("webAppType"u8))
                 {
-                    webAppType = new WebServerType(prop.Value.GetString());
+                    webAppType = new WebAppAssessmentWebServerType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="assessmentReportUri"> Hyperlink to download report. </param>
         /// <param name="expiresOn"> Expiry date of download url. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DownloadUri(string assessmentReportUri, DateTimeOffset expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DownloadUri(Uri assessmentReportUri, DateTimeOffset expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AssessmentReportUri = assessmentReportUri;
             ExpiresOn = expiresOn;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> Hyperlink to download report. </summary>
-        public string AssessmentReportUri { get; }
+        public Uri AssessmentReportUri { get; }
 
         /// <summary> Expiry date of download url. </summary>
         public DateTimeOffset ExpiresOn { get; }

@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="details"> Gets or sets the details of the assessment. </param>
         /// <param name="fallbackMachineAssessmentArmId"> Gets or sets the machine assessment ARM ID for VM fallback. </param>
         /// <returns> A new <see cref="Models.WebAppAssessmentV3Properties"/> instance for mocking. </returns>
-        public static WebAppAssessmentV3Properties WebAppAssessmentV3Properties(ProvisioningState? provisioningState = default, Scope scope = default, WebAppAssessmentSettings settings = default, AssessmentDetails details = default, string fallbackMachineAssessmentArmId = default)
+        public static WebAppAssessmentV3Properties WebAppAssessmentV3Properties(ProvisioningState? provisioningState = default, WebAppAssessmentScope scope = default, WebAppAssessmentSettings settings = default, WebAppAssessmentDetails details = default, ResourceIdentifier fallbackMachineAssessmentArmId = default)
         {
             return new WebAppAssessmentV3Properties(
                 provisioningState,
@@ -57,10 +57,10 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="scopeType"> The scope type. </param>
         /// <param name="serverGroupId"> The server group arm id. </param>
         /// <param name="azureResourceGraphQuery"> The ARG query. </param>
-        /// <returns> A new <see cref="Models.Scope"/> instance for mocking. </returns>
-        public static Scope Scope(ScopeType? scopeType = default, string serverGroupId = default, string azureResourceGraphQuery = default)
+        /// <returns> A new <see cref="Models.WebAppAssessmentScope"/> instance for mocking. </returns>
+        public static WebAppAssessmentScope WebAppAssessmentScope(ScopeType? scopeType = default, ResourceIdentifier serverGroupId = default, string azureResourceGraphQuery = default)
         {
-            return new Scope(scopeType, serverGroupId, azureResourceGraphQuery, default);
+            return new WebAppAssessmentScope(scopeType, serverGroupId, azureResourceGraphQuery, default);
         }
 
         /// <param name="azureLocation"> Azure Location or Azure region where to which the machines will be migrated. </param>
@@ -75,10 +75,11 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="savingsSettings"> Gets or sets the savings settings. </param>
         /// <param name="billingSettings"> Gets or sets the billing settings. </param>
         /// <param name="environmentType"> Gets or sets user configurable setting to display the environment type. </param>
-        /// <param name="isolationRequired"> Gets or sets the isolation required. </param>
+        /// <param name="nativeIsolationRequired"> Gets or sets the isolation required. </param>
+        /// <param name="containerIsolationRequired"> Gets or sets the isolation required. </param>
         /// <param name="azureSecurityOfferingType"> Azure security offering type. </param>
         /// <returns> A new <see cref="Models.WebAppAssessmentSettings"/> instance for mocking. </returns>
-        public static WebAppAssessmentSettings WebAppAssessmentSettings(string azureLocation = default, AzureCurrency? currency = default, float? scalingFactor = default, float? discountPercentage = default, AssessmentSizingCriterion? sizingCriterion = default, PerformanceData performanceData = default, SavingsSettings savingsSettings = default, BillingSettings billingSettings = default, EnvironmentType? environmentType = default, bool isolationRequired = default, AzureSecurityOfferingType azureSecurityOfferingType = default)
+        public static WebAppAssessmentSettings WebAppAssessmentSettings(AzureLocation? azureLocation = default, WebAppAssessmentCurrency? currency = default, float? scalingFactor = default, float? discountPercentage = default, AssessmentSizingCriterion? sizingCriterion = default, WebAppAssessmentPerformanceSettings performanceData = default, SavingsSettings savingsSettings = default, BillingSettings billingSettings = default, EnvironmentType? environmentType = default, bool nativeIsolationRequired = default, bool containerIsolationRequired = default, AzureSecurityOfferingType azureSecurityOfferingType = default)
         {
             return new WebAppAssessmentSettings(
                 azureLocation,
@@ -90,8 +91,8 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 savingsSettings,
                 billingSettings,
                 environmentType,
-                new AppSvcNativeSettings(isolationRequired, default),
-                new AppSvcContainerSettings(isolationRequired, default),
+                new AppSvcNativeSettings(nativeIsolationRequired, default),
+                new AppSvcContainerSettings(containerIsolationRequired, default),
                 azureSecurityOfferingType,
                 default);
         }
@@ -107,17 +108,17 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// </param>
         /// <param name="perfDataStartsOn"> Gets or sets the start time to consider performance data for assessment. </param>
         /// <param name="perfDataEndsOn"> Gets or sets the end time to consider performance data for assessment. </param>
-        /// <returns> A new <see cref="Models.PerformanceData"/> instance for mocking. </returns>
-        public static PerformanceData PerformanceData(Percentile? percentile = default, TimeRange? timeRange = default, DateTimeOffset? perfDataStartsOn = default, DateTimeOffset? perfDataEndsOn = default)
+        /// <returns> A new <see cref="Models.WebAppAssessmentPerformanceSettings"/> instance for mocking. </returns>
+        public static WebAppAssessmentPerformanceSettings WebAppAssessmentPerformanceSettings(Percentile? percentile = default, TimeRange? timeRange = default, DateTimeOffset? perfDataStartsOn = default, DateTimeOffset? perfDataEndsOn = default)
         {
-            return new PerformanceData(percentile, timeRange, perfDataStartsOn, perfDataEndsOn, default);
+            return new WebAppAssessmentPerformanceSettings(percentile, timeRange, perfDataStartsOn, perfDataEndsOn, default);
         }
 
         /// <summary> Savings settings class. </summary>
         /// <param name="savingsOptions"> Gets or sets the savings options. </param>
         /// <param name="azureOfferCode"> Gets or sets the Azure offer code. </param>
         /// <returns> A new <see cref="Models.SavingsSettings"/> instance for mocking. </returns>
-        public static SavingsSettings SavingsSettings(SavingsOptions? savingsOptions = default, AzureOffer? azureOfferCode = default)
+        public static SavingsSettings SavingsSettings(WebAppAssessmentSavingsOption? savingsOptions = default, WebAppAssessmentAzureOffer? azureOfferCode = default)
         {
             return new SavingsSettings(savingsOptions, azureOfferCode, default);
         }
@@ -137,10 +138,10 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="createdOn"> Date and Time when assessment was created. </param>
         /// <param name="updatedOn"> Date and Time when assessment was last updated. </param>
         /// <param name="status"> Whether assessment is in valid state and all machines have been assessed. </param>
-        /// <returns> A new <see cref="Models.AssessmentDetails"/> instance for mocking. </returns>
-        public static AssessmentDetails AssessmentDetails(float? confidenceRatingInPercentage = default, DateTimeOffset? pricesOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, AssessmentStatus? status = default)
+        /// <returns> A new <see cref="Models.WebAppAssessmentDetails"/> instance for mocking. </returns>
+        public static WebAppAssessmentDetails WebAppAssessmentDetails(float? confidenceRatingInPercentage = default, DateTimeOffset? pricesOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, WebAppAssessmentStatus? status = default)
         {
-            return new AssessmentDetails(
+            return new WebAppAssessmentDetails(
                 confidenceRatingInPercentage,
                 pricesOn,
                 createdOn,
@@ -149,18 +150,18 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 default);
         }
 
-        /// <summary> The DownloadUrlContent. </summary>
-        /// <returns> A new <see cref="Models.DownloadUrlContent"/> instance for mocking. </returns>
-        public static DownloadUrlContent DownloadUrlContent()
+        /// <summary> The DownloadUriContent. </summary>
+        /// <returns> A new <see cref="Models.DownloadUriContent"/> instance for mocking. </returns>
+        public static DownloadUriContent DownloadUriContent()
         {
-            return new DownloadUrlContent(default);
+            return new DownloadUriContent(default);
         }
 
         /// <summary> Data model of Download URL for assessment report. </summary>
         /// <param name="assessmentReportUri"> Hyperlink to download report. </param>
         /// <param name="expiresOn"> Expiry date of download url. </param>
         /// <returns> A new <see cref="Models.DownloadUri"/> instance for mocking. </returns>
-        public static DownloadUri DownloadUri(string assessmentReportUri = default, DateTimeOffset expiresOn = default)
+        public static DownloadUri DownloadUri(Uri assessmentReportUri = default, DateTimeOffset expiresOn = default)
         {
             return new DownloadUri(assessmentReportUri, expiresOn, default);
         }
@@ -219,7 +220,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="platform"> The migration platform. </param>
         /// <param name="count"> The count of a type of source. </param>
         /// <returns> A new <see cref="Models.SourceDetails"/> instance for mocking. </returns>
-        public static SourceDetails SourceDetails(AssessmentSource? sourceName = default, MigrateWorkloadType? sourceType = default, MigrationPlatform? platform = default, int? count = default)
+        public static SourceDetails SourceDetails(WebAppAssessmentSource? sourceName = default, WebAppAssessmentWorkloadType? sourceType = default, WebAppAssessmentMigrationPlatform? platform = default, int? count = default)
         {
             return new SourceDetails(sourceName, sourceType, platform, count, default);
         }
@@ -230,7 +231,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="platform"> The migration platform. </param>
         /// <param name="count"> The count of a type of source. </param>
         /// <returns> A new <see cref="Models.TargetDetails"/> instance for mocking. </returns>
-        public static TargetDetails TargetDetails(AzureTarget? targetName = default, MigrateWorkloadType? targetType = default, MigrationPlatform? platform = default, int? count = default)
+        public static TargetDetails TargetDetails(WebAppAssessmentAzureTarget? targetName = default, WebAppAssessmentWorkloadType? targetType = default, WebAppAssessmentMigrationPlatform? platform = default, int? count = default)
         {
             return new TargetDetails(targetName, targetType, platform, count, default);
         }
@@ -246,7 +247,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="savingsDetails"> The savings details. </param>
         /// <param name="confidenceScore"> The confidence score. </param>
         /// <returns> A new <see cref="Models.TargetSourcePair"/> instance for mocking. </returns>
-        public static TargetSourcePair TargetSourcePair(AssessmentSource? sourceRef = default, AzureTarget? targetRef = default, int? sourceCount = default, int? targetCount = default, MigrationDetails migrationDetails = default, IEnumerable<ManagementDetails> managementDetails = default, IEnumerable<CostDetailsCommon> costDetails = default, IEnumerable<SavingsDetailsCommon> savingsDetails = default, double? confidenceScore = default)
+        public static TargetSourcePair TargetSourcePair(WebAppAssessmentSource? sourceRef = default, WebAppAssessmentAzureTarget? targetRef = default, int? sourceCount = default, int? targetCount = default, WebAppAssessmentMigrationDetails migrationDetails = default, IEnumerable<ManagementDetails> managementDetails = default, IEnumerable<CostDetailsCommon> costDetails = default, IEnumerable<SavingsDetailsCommon> savingsDetails = default, double? confidenceScore = default)
         {
             managementDetails ??= new ChangeTrackingList<ManagementDetails>();
             costDetails ??= new ChangeTrackingList<CostDetailsCommon>();
@@ -268,12 +269,12 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <summary> Migration details. </summary>
         /// <param name="readinessSummary"> The readiness summary. </param>
         /// <param name="migrationType"> The migration type. </param>
-        /// <returns> A new <see cref="Models.MigrationDetails"/> instance for mocking. </returns>
-        public static MigrationDetails MigrationDetails(IEnumerable<NameValuePairCloudSuitabilityCommon> readinessSummary = default, MigrationType? migrationType = default)
+        /// <returns> A new <see cref="Models.WebAppAssessmentMigrationDetails"/> instance for mocking. </returns>
+        public static WebAppAssessmentMigrationDetails WebAppAssessmentMigrationDetails(IEnumerable<NameValuePairCloudSuitabilityCommon> readinessSummary = default, WebAppAssessmentMigrationType? migrationType = default)
         {
             readinessSummary ??= new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>();
 
-            return new MigrationDetails((readinessSummary ?? new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>()).ToList(), migrationType, default);
+            return new WebAppAssessmentMigrationDetails((readinessSummary ?? new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>()).ToList(), migrationType, default);
         }
 
         /// <summary> The generic name value pair. </summary>
@@ -289,7 +290,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="name"> The management summary name. </param>
         /// <param name="readinessSummary"> The management suitability summary. </param>
         /// <returns> A new <see cref="Models.ManagementDetails"/> instance for mocking. </returns>
-        public static ManagementDetails ManagementDetails(AzureManagementOfferingType? name = default, IEnumerable<NameValuePairCloudSuitabilityCommon> readinessSummary = default)
+        public static ManagementDetails ManagementDetails(WebAppAssessmentManagementOfferingType? name = default, IEnumerable<NameValuePairCloudSuitabilityCommon> readinessSummary = default)
         {
             readinessSummary ??= new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>();
 
@@ -300,7 +301,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="savingOptions"> The savings options. </param>
         /// <param name="costDetail"> The sku cost details per azure offer type. </param>
         /// <returns> A new <see cref="Models.CostDetailsCommon"/> instance for mocking. </returns>
-        public static CostDetailsCommon CostDetailsCommon(SavingsOptions? savingOptions = default, IEnumerable<NameValuePairCostType> costDetail = default)
+        public static CostDetailsCommon CostDetailsCommon(WebAppAssessmentSavingsOption? savingOptions = default, IEnumerable<NameValuePairCostType> costDetail = default)
         {
             costDetail ??= new ChangeTrackingList<NameValuePairCostType>();
 
@@ -320,7 +321,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="savingOptions"> The savings options. </param>
         /// <param name="savingsDetail"> The sku cost details per azure offer type. </param>
         /// <returns> A new <see cref="Models.SavingsDetailsCommon"/> instance for mocking. </returns>
-        public static SavingsDetailsCommon SavingsDetailsCommon(SavingsOptions? savingOptions = default, IEnumerable<NameValuePairSavingsType> savingsDetail = default)
+        public static SavingsDetailsCommon SavingsDetailsCommon(WebAppAssessmentSavingsOption? savingOptions = default, IEnumerable<NameValuePairSavingsType> savingsDetail = default)
         {
             savingsDetail ??= new ChangeTrackingList<NameValuePairSavingsType>();
 
@@ -380,7 +381,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="updatedOn"> Timestamp when the web app service plan was last updated. </param>
         /// <param name="costComponents"> Cost components of the web app service plan. </param>
         /// <returns> A new <see cref="Models.WebAppServicePlanV3Properties"/> instance for mocking. </returns>
-        public static WebAppServicePlanV3Properties WebAppServicePlanV3Properties(WebAppTargetType webAppTargetType = default, WebServerType webAppType = default, string webAppServicePlanName = default, int numberOfWebApps = default, double monthlyCost = default, double storage = default, int scaleOutInstances = default, int cores = default, double ram = default, string webAppSkuName = default, string webAppSkuSize = default, DateTimeOffset createdOn = default, DateTimeOffset updatedOn = default, IEnumerable<CostComponent> costComponents = default)
+        public static WebAppServicePlanV3Properties WebAppServicePlanV3Properties(WebAppTargetType webAppTargetType = default, WebAppAssessmentWebServerType webAppType = default, string webAppServicePlanName = default, int numberOfWebApps = default, double monthlyCost = default, double storage = default, int scaleOutInstances = default, int cores = default, double ram = default, string webAppSkuName = default, string webAppSkuSize = default, DateTimeOffset createdOn = default, DateTimeOffset updatedOn = default, IEnumerable<CostComponent> costComponents = default)
         {
             costComponents ??= new ChangeTrackingList<CostComponent>();
 
@@ -438,7 +439,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="updatedTimestamp"> Timestamp of the assessment last updated. </param>
         /// <param name="webAppType"> Type of assessed webapp. </param>
         /// <returns> A new <see cref="Models.AssessedWebAppV3Properties"/> instance for mocking. </returns>
-        public static AssessedWebAppV3Properties AssessedWebAppV3Properties(MigrateWorkloadType? workloadType = default, IEnumerable<Linkages> linkages = default, IEnumerable<RecommendationsMigrationIssuesMigrationSuitabilitySkus> recommendations = default, string createdTimestamp = default, string updatedTimestamp = default, WebServerType webAppType = default)
+        public static AssessedWebAppV3Properties AssessedWebAppV3Properties(WebAppAssessmentWorkloadType? workloadType = default, IEnumerable<Linkages> linkages = default, IEnumerable<RecommendationsMigrationIssuesMigrationSuitabilitySkus> recommendations = default, string createdTimestamp = default, string updatedTimestamp = default, WebAppAssessmentWebServerType webAppType = default)
         {
             linkages ??= new ChangeTrackingList<Linkages>();
             recommendations ??= new ChangeTrackingList<RecommendationsMigrationIssuesMigrationSuitabilitySkus>();
@@ -459,7 +460,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="kind"> The linkage kind. </param>
         /// <param name="armId"> The arm id. </param>
         /// <returns> A new <see cref="Models.Linkages"/> instance for mocking. </returns>
-        public static Linkages Linkages(string workloadName = default, LinkageType? linkageType = default, LinkageKind? kind = default, string armId = default)
+        public static Linkages Linkages(string workloadName = default, LinkageType? linkageType = default, LinkageKind? kind = default, ResourceIdentifier armId = default)
         {
             return new Linkages(workloadName, linkageType, kind, armId, default);
         }
@@ -475,11 +476,11 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="migrationIssues"> The migration issues list. </param>
         /// <param name="skus"> The Skus list. </param>
         /// <returns> A new <see cref="Models.RecommendationsMigrationIssuesMigrationSuitabilitySkus"/> instance for mocking. </returns>
-        public static RecommendationsMigrationIssuesMigrationSuitabilitySkus RecommendationsMigrationIssuesMigrationSuitabilitySkus(Configuration configuration = default, IEnumerable<StrategyType> recommendedForStrategies = default, MigrationPlatform? migrationPlatform = default, float? confidenceScore = default, CloudSuitabilityCommon? migrationSuitabilityReadiness = default, CloudSuitabilityCommon? securitySuitabilityReadiness = default, IEnumerable<CostDetailsCommon> totalCost = default, IEnumerable<SavingsDetailsCommon> totalSavings = default, IEnumerable<MigrationIssues> migrationIssues = default, IEnumerable<SkusMigrationSuitability> skus = default)
+        public static RecommendationsMigrationIssuesMigrationSuitabilitySkus RecommendationsMigrationIssuesMigrationSuitabilitySkus(WebAppAssessmentConfiguration configuration = default, IEnumerable<StrategyType> recommendedForStrategies = default, WebAppAssessmentMigrationPlatform? migrationPlatform = default, float? confidenceScore = default, CloudSuitabilityCommon? migrationSuitabilityReadiness = default, CloudSuitabilityCommon? securitySuitabilityReadiness = default, IEnumerable<CostDetailsCommon> totalCost = default, IEnumerable<SavingsDetailsCommon> totalSavings = default, IEnumerable<WebAppAssessmentMigrationIssues> migrationIssues = default, IEnumerable<SkusMigrationSuitability> skus = default)
         {
             totalCost ??= new ChangeTrackingList<CostDetailsCommon>();
             totalSavings ??= new ChangeTrackingList<SavingsDetailsCommon>();
-            migrationIssues ??= new ChangeTrackingList<MigrationIssues>();
+            migrationIssues ??= new ChangeTrackingList<WebAppAssessmentMigrationIssues>();
             skus ??= new ChangeTrackingList<SkusMigrationSuitability>();
 
             return new RecommendationsMigrationIssuesMigrationSuitabilitySkus(
@@ -491,7 +492,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 securitySuitabilityReadiness is null ? default : new SecuritySuitability(securitySuitabilityReadiness, default),
                 (totalCost ?? new ChangeTrackingList<CostDetailsCommon>()).ToList(),
                 (totalSavings ?? new ChangeTrackingList<SavingsDetailsCommon>()).ToList(),
-                (migrationIssues ?? new ChangeTrackingList<MigrationIssues>()).ToList(),
+                (migrationIssues ?? new ChangeTrackingList<WebAppAssessmentMigrationIssues>()).ToList(),
                 (skus ?? new ChangeTrackingList<SkusMigrationSuitability>()).ToList(),
                 default);
         }
@@ -499,10 +500,10 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <summary> Configuration details. </summary>
         /// <param name="azureTarget"> The azure target. </param>
         /// <param name="sizingCriterion"> The azure target. </param>
-        /// <returns> A new <see cref="Models.Configuration"/> instance for mocking. </returns>
-        public static Configuration Configuration(AzureTarget? azureTarget = default, AssessmentSizingCriterion? sizingCriterion = default)
+        /// <returns> A new <see cref="Models.WebAppAssessmentConfiguration"/> instance for mocking. </returns>
+        public static WebAppAssessmentConfiguration WebAppAssessmentConfiguration(WebAppAssessmentAzureTarget? azureTarget = default, AssessmentSizingCriterion? sizingCriterion = default)
         {
-            return new Configuration(azureTarget, sizingCriterion, default);
+            return new WebAppAssessmentConfiguration(azureTarget, sizingCriterion, default);
         }
 
         /// <summary> Migration issues. </summary>
@@ -512,13 +513,13 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="possibleCause"> The possible causes. </param>
         /// <param name="recommendedActions"> The recommended action. </param>
         /// <param name="moreInformation"> The more information list. </param>
-        /// <returns> A new <see cref="Models.MigrationIssues"/> instance for mocking. </returns>
-        public static MigrationIssues MigrationIssues(string issueCode = default, MigrationIssuesCategory? issueCategory = default, string issueDescription = default, string possibleCause = default, IEnumerable<string> recommendedActions = default, IEnumerable<MoreInformation> moreInformation = default)
+        /// <returns> A new <see cref="Models.WebAppAssessmentMigrationIssues"/> instance for mocking. </returns>
+        public static WebAppAssessmentMigrationIssues WebAppAssessmentMigrationIssues(string issueCode = default, WebAppAssessmentMigrationIssuesCategory? issueCategory = default, string issueDescription = default, string possibleCause = default, IEnumerable<string> recommendedActions = default, IEnumerable<MoreInformation> moreInformation = default)
         {
             recommendedActions ??= new ChangeTrackingList<string>();
             moreInformation ??= new ChangeTrackingList<MoreInformation>();
 
-            return new MigrationIssues(
+            return new WebAppAssessmentMigrationIssues(
                 issueCode,
                 issueCategory,
                 issueDescription,
@@ -532,7 +533,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="title"> The title of the information. </param>
         /// <param name="uri"> The URL of the information. </param>
         /// <returns> A new <see cref="Models.MoreInformation"/> instance for mocking. </returns>
-        public static MoreInformation MoreInformation(string title = default, string uri = default)
+        public static MoreInformation MoreInformation(string title = default, Uri uri = default)
         {
             return new MoreInformation(title, uri, default);
         }
@@ -604,16 +605,16 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="wepAppGraphAssessmentOptionsEdges"> Gets or sets the edges. </param>
-        /// <returns> A new <see cref="WebAppAssessments.WepAppGraphAssessmentOptionsData"/> instance for mocking. </returns>
-        public static WepAppGraphAssessmentOptionsData WepAppGraphAssessmentOptionsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, WepAppAssessmentOptionsOutboundEdgeGroup> wepAppGraphAssessmentOptionsEdges = default)
+        /// <param name="webAppGraphAssessmentOptionsEdges"> Gets or sets the edges. </param>
+        /// <returns> A new <see cref="WebAppAssessments.WebAppGraphAssessmentOptionsData"/> instance for mocking. </returns>
+        public static WebAppGraphAssessmentOptionsData WebAppGraphAssessmentOptionsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, WebAppAssessmentOptionsOutboundEdgeGroup> webAppGraphAssessmentOptionsEdges = default)
         {
-            return new WepAppGraphAssessmentOptionsData(
+            return new WebAppGraphAssessmentOptionsData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                wepAppGraphAssessmentOptionsEdges is null ? default : new WepAppGraphAssessmentOptionsProperties(wepAppGraphAssessmentOptionsEdges ?? new ChangeTrackingDictionary<string, WepAppAssessmentOptionsOutboundEdgeGroup>(), default),
+                webAppGraphAssessmentOptionsEdges is null ? default : new WebAppGraphAssessmentOptionsProperties(webAppGraphAssessmentOptionsEdges ?? new ChangeTrackingDictionary<string, WebAppAssessmentOptionsOutboundEdgeGroup>(), default),
                 default);
         }
 
@@ -623,19 +624,19 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="savingsOptions"> Gets or sets the Assessment Savings Options. </param>
         /// <param name="licensingProgram"> Gets or sets the Licensing Program. </param>
         /// <param name="webAppTier"> Gets or sets the Azure WepApp Tier. </param>
-        /// <returns> A new <see cref="Models.WepAppAssessmentOptionsOutboundEdgeGroup"/> instance for mocking. </returns>
-        public static WepAppAssessmentOptionsOutboundEdgeGroup WepAppAssessmentOptionsOutboundEdgeGroup(IEnumerable<AzureLocation> targetLocations = default, IEnumerable<AzureCurrency> currencies = default, IEnumerable<SavingsOptions> savingsOptions = default, IEnumerable<LicensingProgram> licensingProgram = default, IEnumerable<AzureWebAppTier> webAppTier = default)
+        /// <returns> A new <see cref="Models.WebAppAssessmentOptionsOutboundEdgeGroup"/> instance for mocking. </returns>
+        public static WebAppAssessmentOptionsOutboundEdgeGroup WebAppAssessmentOptionsOutboundEdgeGroup(IEnumerable<AzureLocation> targetLocations = default, IEnumerable<WebAppAssessmentCurrency> currencies = default, IEnumerable<WebAppAssessmentSavingsOption> savingsOptions = default, IEnumerable<LicensingProgram> licensingProgram = default, IEnumerable<AzureWebAppTier> webAppTier = default)
         {
             targetLocations ??= new ChangeTrackingList<AzureLocation>();
-            currencies ??= new ChangeTrackingList<AzureCurrency>();
-            savingsOptions ??= new ChangeTrackingList<SavingsOptions>();
+            currencies ??= new ChangeTrackingList<WebAppAssessmentCurrency>();
+            savingsOptions ??= new ChangeTrackingList<WebAppAssessmentSavingsOption>();
             licensingProgram ??= new ChangeTrackingList<LicensingProgram>();
             webAppTier ??= new ChangeTrackingList<AzureWebAppTier>();
 
-            return new WepAppAssessmentOptionsOutboundEdgeGroup(
+            return new WebAppAssessmentOptionsOutboundEdgeGroup(
                 (targetLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
-                (currencies ?? new ChangeTrackingList<AzureCurrency>()).ToList(),
-                (savingsOptions ?? new ChangeTrackingList<SavingsOptions>()).ToList(),
+                (currencies ?? new ChangeTrackingList<WebAppAssessmentCurrency>()).ToList(),
+                (savingsOptions ?? new ChangeTrackingList<WebAppAssessmentSavingsOption>()).ToList(),
                 (licensingProgram ?? new ChangeTrackingList<LicensingProgram>()).ToList(),
                 (webAppTier ?? new ChangeTrackingList<AzureWebAppTier>()).ToList(),
                 default);

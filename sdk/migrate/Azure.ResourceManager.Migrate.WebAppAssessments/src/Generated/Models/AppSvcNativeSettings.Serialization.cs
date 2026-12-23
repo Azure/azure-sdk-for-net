@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 throw new FormatException($"The model {nameof(AppSvcNativeSettings)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("isolationRequired"u8);
-            writer.WriteBooleanValue(IsolationRequired);
+            writer.WriteBooleanValue(NativeIsolationRequired);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -123,13 +123,13 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             {
                 return null;
             }
-            bool isolationRequired = default;
+            bool nativeIsolationRequired = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("isolationRequired"u8))
                 {
-                    isolationRequired = prop.Value.GetBoolean();
+                    nativeIsolationRequired = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AppSvcNativeSettings(isolationRequired, additionalBinaryDataProperties);
+            return new AppSvcNativeSettings(nativeIsolationRequired, additionalBinaryDataProperties);
         }
     }
 }

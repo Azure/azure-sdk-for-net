@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="name"> The management summary name. </param>
         /// <param name="readinessSummary"> The management suitability summary. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagementDetails(AzureManagementOfferingType? name, IReadOnlyList<NameValuePairCloudSuitabilityCommon> readinessSummary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagementDetails(WebAppAssessmentManagementOfferingType? name, IReadOnlyList<NameValuePairCloudSuitabilityCommon> readinessSummary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             ReadinessSummary = readinessSummary;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> The management summary name. </summary>
-        public AzureManagementOfferingType? Name { get; }
+        public WebAppAssessmentManagementOfferingType? Name { get; }
 
         /// <summary> The management suitability summary. </summary>
         public IReadOnlyList<NameValuePairCloudSuitabilityCommon> ReadinessSummary { get; }

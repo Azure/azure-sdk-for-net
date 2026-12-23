@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="savingOptions"> The savings options. </param>
         /// <param name="costDetail"> The sku cost details per azure offer type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CostDetailsCommon(SavingsOptions? savingOptions, IReadOnlyList<NameValuePairCostType> costDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CostDetailsCommon(WebAppAssessmentSavingsOption? savingOptions, IReadOnlyList<NameValuePairCostType> costDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SavingOptions = savingOptions;
             CostDetail = costDetail;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> The savings options. </summary>
-        public SavingsOptions? SavingOptions { get; }
+        public WebAppAssessmentSavingsOption? SavingOptions { get; }
 
         /// <summary> The sku cost details per azure offer type. </summary>
         public IReadOnlyList<NameValuePairCostType> CostDetail { get; }

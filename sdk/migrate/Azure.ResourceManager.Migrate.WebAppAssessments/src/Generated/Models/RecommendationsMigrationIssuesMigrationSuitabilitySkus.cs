@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         {
             TotalCost = new ChangeTrackingList<CostDetailsCommon>();
             TotalSavings = new ChangeTrackingList<SavingsDetailsCommon>();
-            MigrationIssues = new ChangeTrackingList<MigrationIssues>();
+            MigrationIssues = new ChangeTrackingList<WebAppAssessmentMigrationIssues>();
             Skus = new ChangeTrackingList<SkusMigrationSuitability>();
         }
 
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         /// <param name="migrationIssues"> The migration issues list. </param>
         /// <param name="skus"> The Skus list. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecommendationsMigrationIssuesMigrationSuitabilitySkus(Configuration configuration, RecommendedFor recommendedFor, MigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<CostDetailsCommon> totalCost, IReadOnlyList<SavingsDetailsCommon> totalSavings, IReadOnlyList<MigrationIssues> migrationIssues, IReadOnlyList<SkusMigrationSuitability> skus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecommendationsMigrationIssuesMigrationSuitabilitySkus(WebAppAssessmentConfiguration configuration, RecommendedFor recommendedFor, WebAppAssessmentMigrationPlatform? migrationPlatform, float? confidenceScore, MigrationSuitability migrationSuitability, SecuritySuitability securitySuitability, IReadOnlyList<CostDetailsCommon> totalCost, IReadOnlyList<SavingsDetailsCommon> totalSavings, IReadOnlyList<WebAppAssessmentMigrationIssues> migrationIssues, IReadOnlyList<SkusMigrationSuitability> skus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Configuration = configuration;
             RecommendedFor = recommendedFor;
@@ -54,13 +54,13 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         }
 
         /// <summary> The configuration data. </summary>
-        public Configuration Configuration { get; }
+        public WebAppAssessmentConfiguration Configuration { get; }
 
         /// <summary> The recommended details. </summary>
         internal RecommendedFor RecommendedFor { get; }
 
         /// <summary> The migration Platform. </summary>
-        public MigrationPlatform? MigrationPlatform { get; }
+        public WebAppAssessmentMigrationPlatform? MigrationPlatform { get; }
 
         /// <summary> The confidence score. </summary>
         public float? ConfidenceScore { get; }
@@ -78,19 +78,10 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
         public IReadOnlyList<SavingsDetailsCommon> TotalSavings { get; }
 
         /// <summary> The migration issues list. </summary>
-        public IReadOnlyList<MigrationIssues> MigrationIssues { get; }
+        public IReadOnlyList<WebAppAssessmentMigrationIssues> MigrationIssues { get; }
 
         /// <summary> The Skus list. </summary>
         public IReadOnlyList<SkusMigrationSuitability> Skus { get; }
-
-        /// <summary> The list of strategy type. </summary>
-        public IReadOnlyList<StrategyType> RecommendedForStrategies
-        {
-            get
-            {
-                return RecommendedFor is null ? default : RecommendedFor.Strategies;
-            }
-        }
 
         /// <summary> The migration suitability. </summary>
         public CloudSuitabilityCommon? MigrationSuitabilityReadiness

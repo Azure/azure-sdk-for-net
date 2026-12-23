@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.WebAppAssessments;
 
 namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
@@ -139,7 +140,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
             string workloadName = default;
             LinkageType? linkageType = default;
             LinkageKind? kind = default;
-            string armId = default;
+            ResourceIdentifier armId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -168,7 +169,11 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 }
                 if (prop.NameEquals("armId"u8))
                 {
-                    armId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    armId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.WebAppAssessments;
 
 namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
@@ -142,10 +143,10 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                 return null;
             }
             ProvisioningState? provisioningState = default;
-            Scope scope = default;
+            WebAppAssessmentScope scope = default;
             WebAppAssessmentSettings settings = default;
-            AssessmentDetails details = default;
-            string fallbackMachineAssessmentArmId = default;
+            WebAppAssessmentDetails details = default;
+            ResourceIdentifier fallbackMachineAssessmentArmId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -164,7 +165,7 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    scope = Scope.DeserializeScope(prop.Value, options);
+                    scope = WebAppAssessmentScope.DeserializeWebAppAssessmentScope(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("settings"u8))
@@ -182,12 +183,16 @@ namespace Azure.ResourceManager.Migrate.WebAppAssessments.Models
                     {
                         continue;
                     }
-                    details = AssessmentDetails.DeserializeAssessmentDetails(prop.Value, options);
+                    details = WebAppAssessmentDetails.DeserializeWebAppAssessmentDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fallbackMachineAssessmentArmId"u8))
                 {
-                    fallbackMachineAssessmentArmId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    fallbackMachineAssessmentArmId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
