@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.HardwareSecurityModules
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CloudHsmClusterPrivateEndpointConnectionData, CloudHsmClusterPrivateEndpointConnectionResource>(new CloudHsmClusterPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CloudHsmClusterPrivateEndpointConnectionData, CloudHsmClusterPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByCloudHsmClusterAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.HardwareSecurityModules
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CloudHsmClusterPrivateEndpointConnectionData, CloudHsmClusterPrivateEndpointConnectionResource>(new CloudHsmClusterPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<CloudHsmClusterPrivateEndpointConnectionData, CloudHsmClusterPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByCloudHsmClusterCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

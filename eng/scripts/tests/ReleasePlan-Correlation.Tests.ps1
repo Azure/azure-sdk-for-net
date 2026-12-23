@@ -173,6 +173,16 @@ Describe 'Manual release-plan ID forwarding' -Tag 'UnitTest' {
         }
     }
 
+    It 'uses an unfiltered shallow checkout for release changelog verification' {
+        $tagJob = @(Find-PipelineNode $script:release 'job' 'TagRepository')
+        $tagJob.Count | Should -Be 1
+        $checkout = @(Find-PipelineNode $tagJob[0].steps 'checkout' 'self')
+        $checkout.Count | Should -Be 1
+        $checkout[0].fetchDepth | Should -Be 1
+        $checkout[0].fetchTags | Should -BeExactly '${{ eq(parameters.TestPipeline, true) }}'
+        ($checkout[0].Keys | Sort-Object) -join '|' | Should -BeExactly 'checkout|fetchDepth|fetchTags'
+    }
+
     It 'keeps signed publication, release gates and manual versus auto-release environments' {
         $safeCondition = 'and(succeeded(), ne(variables[''SetDevVersion''], ''true''), ne(variables[''Skip.Release''], ''true''), ne(variables[''Build.Repository.Name''], ''Azure/azure-sdk-for-net-pr''))'
         $internalAuto = '${{ if and(eq(variables[''Build.Reason''], ''IndividualCI''), eq(variables[''Build.SourceBranch''], ''refs/heads/main''), eq(variables[''System.TeamProject''], ''internal'')) }}'

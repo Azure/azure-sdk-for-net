@@ -1,20 +1,24 @@
 # Release History
 
-## 1.4.0-beta.2 (Unreleased)
-
-### Features Added
-
-- Upgraded to API version `2026-09-01-preview`.
-- Added node-type SKU profile and data disk caching, IOPS, throughput, and write accelerator properties, plus `ReimageAllDisks` operations.
+## 1.4.0-beta.3 (Unreleased)
 
 ### Breaking Changes
 
-- Renamed beta-only types `HostEndpointSettings` to `ProxyAgentHostEndpointSettings`, `FaultSimulationContentWrapper` to `StartFaultSimulationContent`, and `SfmcOperationStatus` to `ServiceFabricManagedClusterOperationStatus`.
-- Renamed `ProxyAgentSettings.Enabled` to `IsEnabled`, and renamed and retyped `InVMAccessControlProfileReferenceId` to `InVmAccessControlProfileReferenceId` (`ResourceIdentifier`).
+- Renamed `ProxyAgentSettings.Enabled` to `IsEnabled`.
+- Renamed `ProxyAgentHostEndpointSettings.InVMAccessControlProfileReferenceId` to `InVmAccessControlProfileReferenceId` and changed its type from `string` to `ResourceIdentifier`.
 
-### Bugs Fixed
+## 1.4.0-beta.2 (2026-12-16)
 
-### Other Changes
+### Features Added
+- Upgraded to API version `2026-09-01-preview`.
+- Added Instance Mix support through `ServiceFabricManagedNodeTypeSkuProfile`, ranked VM sizes, and allocation strategies.
+- Added configurable caching, write acceleration, IOPS, and throughput for primary and additional data disks.
+- Added `ReimageAllDisks` for single-node recovery, including the OS disk and all data disks.
+- Disk throughput properties use `MBps` casing to indicate megabytes per second, consistent with the Compute SDK.
+
+### Breaking Changes
+- Expanded the `NodeTypeVmssDataDisk` and `ServiceFabricManagedNodeTypeData` model factory methods with Instance Mix and data disk configuration parameters. Callers using positional arguments must update for the new parameter order; named arguments and object initializers are recommended.
+- Renamed `HostEndpointSettings` to `ProxyAgentHostEndpointSettings`, `SfmcOperationStatus` to `ServiceFabricManagedClusterOperationStatus`, and `FaultSimulationContentWrapper` to `StartFaultSimulationContent` to provide descriptive, contextual names.
 
 ## 1.4.0-beta.1 (2026-09-03)
 

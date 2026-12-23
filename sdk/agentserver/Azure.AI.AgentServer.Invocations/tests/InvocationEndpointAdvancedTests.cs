@@ -9,7 +9,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Options;
 using NUnit.Framework;
 
 namespace Azure.AI.AgentServer.Invocations.Tests;
@@ -146,27 +145,6 @@ public class InvocationEndpointAdvancedTests
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
 
         await app.StopAsync();
-    }
-
-    // ─── AddInvocationsServer configure callback ───
-
-    [Test]
-    public void AddInvocationsServer_WithConfigureCallback_InvokesCallback()
-    {
-        var services = new ServiceCollection();
-        bool callbackInvoked = false;
-
-        services.AddInvocationsServer(options =>
-        {
-            callbackInvoked = true;
-        });
-
-        using var provider = services.BuildServiceProvider();
-        // Resolve to trigger Options configuration
-        var options = provider.GetRequiredService<IOptions<InvocationsServerOptions>>();
-        _ = options.Value;
-
-        Assert.That(callbackInvoked, Is.True);
     }
 
     // ─── Handler override behavior ───

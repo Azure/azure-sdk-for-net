@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.IotHub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IotHubDescriptionData, IotHubDescriptionResource>(new IotHubDescriptionDataAsync0CollectionResultOfT(IotHubResourceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotHubSubscriptionResource.GetIotHubDescriptions"), data => new IotHubDescriptionResource(Client, data));
+            return new AsyncPageableWrapper<IotHubDescriptionData, IotHubDescriptionResource>(new IotHubResource.GetBySubscriptionAsyncCollectionResultOfT(IotHubResourceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotHubSubscriptionResource.GetIotHubDescriptions"), data => new IotHubDescriptionResource(Client, data));
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.IotHub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IotHubDescriptionData, IotHubDescriptionResource>(new IotHubResourceGetBySubscriptionCollectionResultOfT(IotHubResourceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotHubSubscriptionResource.GetIotHubDescriptions"), data => new IotHubDescriptionResource(Client, data));
+            return new PageableWrapper<IotHubDescriptionData, IotHubDescriptionResource>(new IotHubResource.GetBySubscriptionCollectionResultOfT(IotHubResourceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotHubSubscriptionResource.GetIotHubDescriptions"), data => new IotHubDescriptionResource(Client, data));
         }
 
         /// <summary>
@@ -229,7 +229,7 @@ namespace Azure.ResourceManager.IotHub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new IotHubUserSubscriptionQuotaAsyncCollectionResultOfT(ResourceProviderCommonRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotHubSubscriptionResource.GetIotHubUserSubscriptionQuota");
+            return new ResourceProviderCommon.GetIotHubUserSubscriptionQuotaAsyncCollectionResultOfT(ResourceProviderCommonRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotHubSubscriptionResource.GetIotHubUserSubscriptionQuota");
         }
 
         /// <summary>
@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.IotHub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new IotHubUserSubscriptionQuotaCollectionResultOfT(ResourceProviderCommonRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotHubSubscriptionResource.GetIotHubUserSubscriptionQuota");
+            return new ResourceProviderCommon.GetIotHubUserSubscriptionQuotaCollectionResultOfT(ResourceProviderCommonRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotHubSubscriptionResource.GetIotHubUserSubscriptionQuota");
         }
     }
 }

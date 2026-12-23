@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ImpactReporting
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ImpactInsightData, ImpactInsightResource>(new ImpactInsightDataAsyncCollectionResultOfT(_insightsRestClient, Id.SubscriptionId, Id.Name, context, "ImpactInsightCollection.GetAll"), data => new ImpactInsightResource(Client, data));
+            return new AsyncPageableWrapper<ImpactInsightData, ImpactInsightResource>(new Insights.GetBySubscriptionAsyncCollectionResultOfT(_insightsRestClient, Id.SubscriptionId, Id.Name, context, "ImpactInsightCollection.GetAll"), data => new ImpactInsightResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.ImpactReporting
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ImpactInsightData, ImpactInsightResource>(new ImpactInsightDataCollectionResultOfT(_insightsRestClient, Id.SubscriptionId, Id.Name, context, "ImpactInsightCollection.GetAll"), data => new ImpactInsightResource(Client, data));
+            return new PageableWrapper<ImpactInsightData, ImpactInsightResource>(new Insights.GetBySubscriptionCollectionResultOfT(_insightsRestClient, Id.SubscriptionId, Id.Name, context, "ImpactInsightCollection.GetAll"), data => new ImpactInsightResource(Client, data));
         }
 
         /// <summary>

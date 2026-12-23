@@ -735,7 +735,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new FaultSimulationAsyncCollectionResultOfT(
+            return new ManagedClusters.ListFaultSimulationAsyncCollectionResultOfT(
                 _managedClustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -773,7 +773,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new FaultSimulationCollectionResultOfT(
+            return new ManagedClusters.ListFaultSimulationCollectionResultOfT(
                 _managedClustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

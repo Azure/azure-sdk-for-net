@@ -17,8 +17,8 @@ internal sealed class ResponsesResilientTaskOptions : IHostedService
     public void Initialize(ResponsesServerOptions options)
     {
         Argument.AssertNotNull(options, nameof(options));
-        _steerable = options.SteerableConversations;
-        _enabled = options.ResilientBackground || options.SteerableConversations;
+        _steerable = options.IsSteeringEnabled;
+        _enabled = options.IsResilientBackgroundEnabled || options.IsSteeringEnabled;
     }
 
     public bool IsSteerable()

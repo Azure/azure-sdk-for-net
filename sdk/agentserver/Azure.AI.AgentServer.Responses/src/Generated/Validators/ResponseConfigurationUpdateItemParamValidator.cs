@@ -49,6 +49,17 @@ internal static partial class ResponseConfigurationUpdateItemParamValidator
             }
         }
 
+        // Optional: text
+        if (element.TryGetProperty("text", out var textProp))
+        {
+            var textResult = ResponseConfigurationUpdateItemParamTextValidator.Validate(textProp);
+            if (!textResult.IsValid)
+            {
+                foreach (var e in textResult.Errors)
+                    errors.Add(new ValidationError("$.text" + e.Path.Substring(1), e.Message));
+            }
+        }
+
         // Required: type
         if (!element.TryGetProperty("type", out var typeValProp))
             errors.Add(new ValidationError("$.type", "Required property 'type' is missing"));

@@ -299,7 +299,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutoUpgradeProfileData, AutoUpgradeProfileResource>(new AutoUpgradeProfileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AutoUpgradeProfileData, AutoUpgradeProfileResource>(new AutoUpgradeProfiles.GetByFleetAsyncCollectionResultOfT(
                 _autoUpgradeProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutoUpgradeProfileData, AutoUpgradeProfileResource>(new AutoUpgradeProfileDataCollectionResultOfT(
+            return new PageableWrapper<AutoUpgradeProfileData, AutoUpgradeProfileResource>(new AutoUpgradeProfiles.GetByFleetCollectionResultOfT(
                 _autoUpgradeProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

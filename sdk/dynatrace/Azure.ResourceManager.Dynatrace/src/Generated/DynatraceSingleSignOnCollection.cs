@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DynatraceSingleSignOnData, DynatraceSingleSignOnResource>(new DynatraceSingleSignOnDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DynatraceSingleSignOnData, DynatraceSingleSignOnResource>(new SingleSignOn.GetAllAsyncCollectionResultOfT(
                 _singleSignOnRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DynatraceSingleSignOnData, DynatraceSingleSignOnResource>(new DynatraceSingleSignOnDataCollectionResultOfT(
+            return new PageableWrapper<DynatraceSingleSignOnData, DynatraceSingleSignOnResource>(new SingleSignOn.GetAllCollectionResultOfT(
                 _singleSignOnRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

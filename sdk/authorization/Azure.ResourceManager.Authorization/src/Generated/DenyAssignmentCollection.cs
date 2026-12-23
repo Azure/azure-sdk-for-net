@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignmentDataAsync0CollectionResultOfT(_denyAssignmentsRestClient, Id.ToString(), filter, context, "DenyAssignmentCollection.GetAll"), data => new DenyAssignmentResource(Client, data));
+            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForScopeAsyncCollectionResultOfT(_denyAssignmentsRestClient, Id.ToString(), filter, context, "DenyAssignmentCollection.GetAll"), data => new DenyAssignmentResource(Client, data));
         }
 
         /// <summary>
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignmentData0CollectionResultOfT(_denyAssignmentsRestClient, Id.ToString(), filter, context, "DenyAssignmentCollection.GetAll"), data => new DenyAssignmentResource(Client, data));
+            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForScopeCollectionResultOfT(_denyAssignmentsRestClient, Id.ToString(), filter, context, "DenyAssignmentCollection.GetAll"), data => new DenyAssignmentResource(Client, data));
         }
 
         /// <summary>

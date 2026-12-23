@@ -299,7 +299,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceFleetUpdateRunData, ContainerServiceFleetUpdateRunResource>(new ContainerServiceFleetUpdateRunDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerServiceFleetUpdateRunData, ContainerServiceFleetUpdateRunResource>(new UpdateRuns.GetByFleetAsyncCollectionResultOfT(
                 _updateRunsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceFleetUpdateRunData, ContainerServiceFleetUpdateRunResource>(new ContainerServiceFleetUpdateRunDataCollectionResultOfT(
+            return new PageableWrapper<ContainerServiceFleetUpdateRunData, ContainerServiceFleetUpdateRunResource>(new UpdateRuns.GetByFleetCollectionResultOfT(
                 _updateRunsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
