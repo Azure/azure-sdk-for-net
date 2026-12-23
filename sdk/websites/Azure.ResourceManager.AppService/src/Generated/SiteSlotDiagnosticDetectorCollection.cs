@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DetectorDefinitionResourceData, SiteSlotDiagnosticDetectorResource>(new DetectorDefinitionResourceDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<DetectorDefinitionResourceData, SiteSlotDiagnosticDetectorResource>(new DetectorDefinitionResourceOperationGroup.GetSiteDetectorsSlotAsyncCollectionResultOfT(
                 _detectorDefinitionResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DetectorDefinitionResourceData, SiteSlotDiagnosticDetectorResource>(new DetectorDefinitionResourceData0CollectionResultOfT(
+            return new PageableWrapper<DetectorDefinitionResourceData, SiteSlotDiagnosticDetectorResource>(new DetectorDefinitionResourceOperationGroup.GetSiteDetectorsSlotCollectionResultOfT(
                 _detectorDefinitionResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

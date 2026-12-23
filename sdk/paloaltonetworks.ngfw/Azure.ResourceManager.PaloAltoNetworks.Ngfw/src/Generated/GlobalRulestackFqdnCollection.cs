@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GlobalRulestackFqdnData, GlobalRulestackFqdnResource>(new GlobalRulestackFqdnDataAsyncCollectionResultOfT(_fqdnListGlobalRulestackRestClient, Id.Name, context, "GlobalRulestackFqdnCollection.GetAll"), data => new GlobalRulestackFqdnResource(Client, data));
+            return new AsyncPageableWrapper<GlobalRulestackFqdnData, GlobalRulestackFqdnResource>(new FqdnListGlobalRulestack.GetAllAsyncCollectionResultOfT(_fqdnListGlobalRulestackRestClient, Id.Name, context, "GlobalRulestackFqdnCollection.GetAll"), data => new GlobalRulestackFqdnResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GlobalRulestackFqdnData, GlobalRulestackFqdnResource>(new GlobalRulestackFqdnDataCollectionResultOfT(_fqdnListGlobalRulestackRestClient, Id.Name, context, "GlobalRulestackFqdnCollection.GetAll"), data => new GlobalRulestackFqdnResource(Client, data));
+            return new PageableWrapper<GlobalRulestackFqdnData, GlobalRulestackFqdnResource>(new FqdnListGlobalRulestack.GetAllCollectionResultOfT(_fqdnListGlobalRulestackRestClient, Id.Name, context, "GlobalRulestackFqdnCollection.GetAll"), data => new GlobalRulestackFqdnResource(Client, data));
         }
 
         /// <summary>

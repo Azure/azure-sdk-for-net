@@ -299,7 +299,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FleetUpdateStrategyData, FleetUpdateStrategyResource>(new FleetUpdateStrategyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FleetUpdateStrategyData, FleetUpdateStrategyResource>(new FleetUpdateStrategies.GetByFleetAsyncCollectionResultOfT(
                 _fleetUpdateStrategiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FleetUpdateStrategyData, FleetUpdateStrategyResource>(new FleetUpdateStrategyDataCollectionResultOfT(
+            return new PageableWrapper<FleetUpdateStrategyData, FleetUpdateStrategyResource>(new FleetUpdateStrategies.GetByFleetCollectionResultOfT(
                 _fleetUpdateStrategiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Dell.Storage;
 
 namespace Azure.ResourceManager.Dell.Storage.Models
@@ -16,11 +17,6 @@ namespace Azure.ResourceManager.Dell.Storage.Models
     /// <summary> MarketplaceDetails of Dell FileSystem resource. </summary>
     public partial class DellFileSystemMarketplaceDetails : IJsonModel<DellFileSystemMarketplaceDetails>
     {
-        /// <summary> Initializes a new instance of <see cref="DellFileSystemMarketplaceDetails"/> for deserialization. </summary>
-        internal DellFileSystemMarketplaceDetails()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DellFileSystemMarketplaceDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -84,10 +80,16 @@ namespace Azure.ResourceManager.Dell.Storage.Models
                 writer.WritePropertyName("marketplaceSubscriptionId"u8);
                 writer.WriteStringValue(MarketplaceSubscriptionId);
             }
-            writer.WritePropertyName("planId"u8);
-            writer.WriteStringValue(PlanId);
-            writer.WritePropertyName("offerId"u8);
-            writer.WriteStringValue(OfferId);
+            if (Optional.IsDefined(PlanId))
+            {
+                writer.WritePropertyName("planId"u8);
+                writer.WriteStringValue(PlanId);
+            }
+            if (Optional.IsDefined(OfferId))
+            {
+                writer.WritePropertyName("offerId"u8);
+                writer.WriteStringValue(OfferId);
+            }
             if (Optional.IsDefined(PublisherId))
             {
                 writer.WritePropertyName("publisherId"u8);
@@ -98,8 +100,11 @@ namespace Azure.ResourceManager.Dell.Storage.Models
                 writer.WritePropertyName("privateOfferId"u8);
                 writer.WriteStringValue(PrivateOfferId);
             }
-            writer.WritePropertyName("planName"u8);
-            writer.WriteStringValue(PlanName);
+            if (Optional.IsDefined(PlanName))
+            {
+                writer.WritePropertyName("planName"u8);
+                writer.WriteStringValue(PlanName);
+            }
             if (options.Format != "W" && Optional.IsDefined(MarketplaceSubscriptionStatus))
             {
                 writer.WritePropertyName("marketplaceSubscriptionStatus"u8);
@@ -114,6 +119,11 @@ namespace Azure.ResourceManager.Dell.Storage.Models
             {
                 writer.WritePropertyName("termUnit"u8);
                 writer.WriteStringValue(TermUnit);
+            }
+            if (Optional.IsDefined(SaasResourceId))
+            {
+                writer.WritePropertyName("saasResourceId"u8);
+                writer.WriteStringValue(SaasResourceId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -166,6 +176,7 @@ namespace Azure.ResourceManager.Dell.Storage.Models
             DellFileSystemMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default;
             string endDate = default;
             string termUnit = default;
+            ResourceIdentifier saasResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -218,6 +229,15 @@ namespace Azure.ResourceManager.Dell.Storage.Models
                     termUnit = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("saasResourceId"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    saasResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -233,6 +253,7 @@ namespace Azure.ResourceManager.Dell.Storage.Models
                 marketplaceSubscriptionStatus,
                 endDate,
                 termUnit,
+                saasResourceId,
                 additionalBinaryDataProperties);
         }
     }

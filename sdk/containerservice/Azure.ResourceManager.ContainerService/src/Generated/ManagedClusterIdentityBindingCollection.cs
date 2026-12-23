@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedClusterIdentityBindingData, ManagedClusterIdentityBindingResource>(new ManagedClusterIdentityBindingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedClusterIdentityBindingData, ManagedClusterIdentityBindingResource>(new IdentityBindings.GetByManagedClusterAsyncCollectionResultOfT(
                 _identityBindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedClusterIdentityBindingData, ManagedClusterIdentityBindingResource>(new ManagedClusterIdentityBindingDataCollectionResultOfT(
+            return new PageableWrapper<ManagedClusterIdentityBindingData, ManagedClusterIdentityBindingResource>(new IdentityBindings.GetByManagedClusterCollectionResultOfT(
                 _identityBindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

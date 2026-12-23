@@ -438,7 +438,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlVmData, SqlVmResource>(new SqlVmDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<SqlVmData, SqlVmResource>(new SqlVirtualMachines.GetSqlVmsBySqlVmGroupAsyncCollectionResultOfT(
                 _sqlVirtualMachinesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -476,7 +476,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlVmData, SqlVmResource>(new SqlVmData1CollectionResultOfT(
+            return new PageableWrapper<SqlVmData, SqlVmResource>(new SqlVirtualMachines.GetSqlVmsBySqlVmGroupCollectionResultOfT(
                 _sqlVirtualMachinesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

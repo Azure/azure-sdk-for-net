@@ -445,7 +445,7 @@ namespace Azure.ResourceManager.PrivateDns
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivateDnsRecordDataAsyncCollectionResultOfT(
+            return new RecordSets.GetRecordsAsyncCollectionResultOfT(
                 _recordSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -487,7 +487,7 @@ namespace Azure.ResourceManager.PrivateDns
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivateDnsRecordDataCollectionResultOfT(
+            return new RecordSets.GetRecordsCollectionResultOfT(
                 _recordSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -530,7 +530,7 @@ namespace Azure.ResourceManager.PrivateDns
             {
                 CancellationToken = cancellationToken
             };
-            return new RecordSetsGetByTypeAsyncCollectionResultOfT(
+            return new RecordSets.GetByTypeAsyncCollectionResultOfT(
                 _recordSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -574,7 +574,7 @@ namespace Azure.ResourceManager.PrivateDns
             {
                 CancellationToken = cancellationToken
             };
-            return new RecordSetsGetByTypeCollectionResultOfT(
+            return new RecordSets.GetByTypeCollectionResultOfT(
                 _recordSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

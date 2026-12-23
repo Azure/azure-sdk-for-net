@@ -61,7 +61,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Converts a string to a <see cref="SessionAffinitySource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SessionAffinitySource?(string value) => value == null ? null : new SessionAffinitySource(value);
+        public static implicit operator SessionAffinitySource?(string value) => value == null ? (SessionAffinitySource?)null : new SessionAffinitySource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

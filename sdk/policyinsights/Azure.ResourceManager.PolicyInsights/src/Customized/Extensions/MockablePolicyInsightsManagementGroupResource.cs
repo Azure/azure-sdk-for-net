@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual AsyncPageable<PolicyEvent> GetPolicyEventQueryResultsAsync(PolicyEventType policyEventType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyEventsGetQueryResultsForManagementGroupAsyncCollectionResultOfT(
+            return new PolicyEvents.GetQueryResultsForManagementGroupAsyncCollectionResultOfT(
                 PolicyEventsRestClient, policyEventType.ToString(), Id.Name,
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
                 policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual Pageable<PolicyEvent> GetPolicyEventQueryResults(PolicyEventType policyEventType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyEventsGetQueryResultsForManagementGroupCollectionResultOfT(
+            return new PolicyEvents.GetQueryResultsForManagementGroupCollectionResultOfT(
                 PolicyEventsRestClient, policyEventType.ToString(), Id.Name,
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
                 policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual AsyncPageable<PolicyState> GetPolicyStateQueryResultsAsync(PolicyStateType policyStateType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyStatesGetQueryResultsForManagementGroupAsyncCollectionResultOfT(
+            return new PolicyStates.GetQueryResultsForManagementGroupAsyncCollectionResultOfT(
                 PolicyStatesRestClient, policyStateType.ToString(), Id.Name,
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
                 policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual Pageable<PolicyState> GetPolicyStateQueryResults(PolicyStateType policyStateType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyStatesGetQueryResultsForManagementGroupCollectionResultOfT(
+            return new PolicyStates.GetQueryResultsForManagementGroupCollectionResultOfT(
                 PolicyStatesRestClient, policyStateType.ToString(), Id.Name,
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
                 policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyStatesSummarizeForManagementGroupAsyncCollectionResultOfT(
+            return new PolicyStates.SummarizeForManagementGroupAsyncCollectionResultOfT(
                 PolicyStatesRestClient,
                 policyStateSummaryType.ToString(),
                 Id.Name,
@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyStatesSummarizeForManagementGroupCollectionResultOfT(
+            return new PolicyStates.SummarizeForManagementGroupCollectionResultOfT(
                 PolicyStatesRestClient,
                 policyStateSummaryType.ToString(),
                 Id.Name,
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual AsyncPageable<PolicyTrackedResourceRecord> GetPolicyTrackedResourceQueryResultsAsync(PolicyTrackedResourceType policyTrackedResourceType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyTrackedResourcesGetQueryResultsForManagementGroupAsyncCollectionResultOfT(
+            return new PolicyTrackedResources.GetQueryResultsForManagementGroupAsyncCollectionResultOfT(
                 PolicyTrackedResourcesRestClient, Id.Name, policyTrackedResourceType.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.Filter,
                 context, "MockablePolicyInsightsManagementGroupResource.GetPolicyTrackedResourceQueryResults");
@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual Pageable<PolicyTrackedResourceRecord> GetPolicyTrackedResourceQueryResults(PolicyTrackedResourceType policyTrackedResourceType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyTrackedResourcesGetQueryResultsForManagementGroupCollectionResultOfT(
+            return new PolicyTrackedResources.GetQueryResultsForManagementGroupCollectionResultOfT(
                 PolicyTrackedResourcesRestClient, Id.Name, policyTrackedResourceType.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.Filter,
                 context, "MockablePolicyInsightsManagementGroupResource.GetPolicyTrackedResourceQueryResults");

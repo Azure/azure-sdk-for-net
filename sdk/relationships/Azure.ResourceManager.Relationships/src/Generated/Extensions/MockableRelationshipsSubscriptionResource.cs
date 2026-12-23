@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Relationships.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainsRelationshipAsyncCollectionResultOfT(ContainsRelationshipsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableRelationshipsSubscriptionResource.GetBySubscriptionContainsRelationships");
+            return new ContainsRelationships.GetBySubscriptionContainsRelationshipsAsyncCollectionResultOfT(ContainsRelationshipsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableRelationshipsSubscriptionResource.GetBySubscriptionContainsRelationships");
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.Relationships.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainsRelationshipCollectionResultOfT(ContainsRelationshipsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableRelationshipsSubscriptionResource.GetBySubscriptionContainsRelationships");
+            return new ContainsRelationships.GetBySubscriptionContainsRelationshipsCollectionResultOfT(ContainsRelationshipsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableRelationshipsSubscriptionResource.GetBySubscriptionContainsRelationships");
         }
     }
 }

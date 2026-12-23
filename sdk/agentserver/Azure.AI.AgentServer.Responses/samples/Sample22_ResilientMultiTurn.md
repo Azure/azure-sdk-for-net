@@ -9,7 +9,7 @@ turn A is executing when turn B arrives, turn B waits (it does not cancel A).
 
 Key concepts:
 
-- `ResilientBackground = true`, `SteerableConversations = false`.
+- `IsResilientBackgroundEnabled = true`, `IsSteeringEnabled = false`.
 - Conversation history via `context.GetHistoryAsync()` (framework-managed).
 - Durable per-turn state via an explicit `FoundryStateStore` (turn counter and
   recovery idempotency marker).
@@ -17,6 +17,12 @@ Key concepts:
   produces the same output.
 
 ## Handler
+
+`FoundryStateStore` is experimental and may change or be removed. Its `AAAS004` diagnostic is a compile-time error unless suppressed:
+
+```C#
+#pragma warning disable AAAS004
+```
 
 ```C# Snippet:Responses_Sample22_ResilientMultiTurnHandler
 // Sample 22 — serial multi-turn (no steering). Durable per-conversation state is
@@ -119,7 +125,7 @@ public class ResilientMultiTurnHandler : ResponseHandler
 ## Start the server
 
 A `conversation` id routes the serial turns through the multi-turn task while
-`SteerableConversations = false` keeps them serialized by the conversation lock
+`IsSteeringEnabled = false` keeps them serialized by the conversation lock
 (a new turn waits for the in-progress one rather than superseding it).
 
 ```C# Snippet:Responses_Sample22_StartServer
@@ -128,8 +134,8 @@ A `conversation` id routes the serial turns through the multi-turn task while
 AgentHost.CreateBuilder()
     .AddResponses<ResilientMultiTurnHandler>(o =>
     {
-        o.ResilientBackground = true;
-        o.SteerableConversations = false;
+        o.IsResilientBackgroundEnabled = true;
+        o.IsSteeringEnabled = false;
     })
     .Build()
     .Run();

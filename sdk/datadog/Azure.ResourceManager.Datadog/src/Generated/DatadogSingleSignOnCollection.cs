@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatadogSingleSignOnData, DatadogSingleSignOnResource>(new DatadogSingleSignOnDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DatadogSingleSignOnData, DatadogSingleSignOnResource>(new SingleSignOnConfigurations.GetAllAsyncCollectionResultOfT(
                 _singleSignOnConfigurationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.Datadog
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatadogSingleSignOnData, DatadogSingleSignOnResource>(new DatadogSingleSignOnDataCollectionResultOfT(
+            return new PageableWrapper<DatadogSingleSignOnData, DatadogSingleSignOnResource>(new SingleSignOnConfigurations.GetAllCollectionResultOfT(
                 _singleSignOnConfigurationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

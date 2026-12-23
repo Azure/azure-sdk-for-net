@@ -535,7 +535,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new DevCenterSkuDetailsAsyncCollectionResultOfT(
+            return new Skus.GetByProjectAsyncCollectionResultOfT(
                 _skusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -573,7 +573,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new DevCenterSkuDetailsCollectionResultOfT(
+            return new Skus.GetByProjectCollectionResultOfT(
                 _skusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

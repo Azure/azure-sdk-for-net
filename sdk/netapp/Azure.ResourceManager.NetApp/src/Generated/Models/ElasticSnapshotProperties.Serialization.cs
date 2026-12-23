@@ -13,7 +13,6 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> Elastic Snapshot properties. </summary>
     internal partial class ElasticSnapshotProperties : IJsonModel<ElasticSnapshotProperties>
     {
         /// <param name="data"> The data to parse. </param>

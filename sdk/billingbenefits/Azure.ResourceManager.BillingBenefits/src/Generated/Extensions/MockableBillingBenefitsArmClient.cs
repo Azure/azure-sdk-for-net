@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiscountData, DiscountResource>(new DiscountDataAsync1CollectionResultOfT(DiscountsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetDiscountByScope"), data => new DiscountResource(Client, data));
+            return new AsyncPageableWrapper<DiscountData, DiscountResource>(new Discounts.GetDiscountByScopeAsyncCollectionResultOfT(DiscountsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetDiscountByScope"), data => new DiscountResource(Client, data));
         }
 
         /// <summary>
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiscountData, DiscountResource>(new DiscountData1CollectionResultOfT(DiscountsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetDiscountByScope"), data => new DiscountResource(Client, data));
+            return new PageableWrapper<DiscountData, DiscountResource>(new Discounts.GetDiscountByScopeCollectionResultOfT(DiscountsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetDiscountByScope"), data => new DiscountResource(Client, data));
         }
 
         /// <summary>
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContributorData, ContributorResource>(new ContributorDataAsync0CollectionResultOfT(ContributorsRestClient, scope.Parent.Name, scope.Name, context, "MockableBillingBenefitsArmClient.GetFromApplicableMacc"), data => new ContributorResource(Client, data));
+            return new AsyncPageableWrapper<ContributorData, ContributorResource>(new Contributors.GetFromApplicableMaccAsyncCollectionResultOfT(ContributorsRestClient, scope.Parent.Name, scope.Name, context, "MockableBillingBenefitsArmClient.GetFromApplicableMacc"), data => new ContributorResource(Client, data));
         }
 
         /// <summary>
@@ -307,7 +307,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContributorData, ContributorResource>(new ContributorData0CollectionResultOfT(ContributorsRestClient, scope.Parent.Name, scope.Name, context, "MockableBillingBenefitsArmClient.GetFromApplicableMacc"), data => new ContributorResource(Client, data));
+            return new PageableWrapper<ContributorData, ContributorResource>(new Contributors.GetFromApplicableMaccCollectionResultOfT(ContributorsRestClient, scope.Parent.Name, scope.Name, context, "MockableBillingBenefitsArmClient.GetFromApplicableMacc"), data => new ContributorResource(Client, data));
         }
 
         /// <summary>
@@ -339,7 +339,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CreditData, CreditResource>(new CreditDataAsync1CollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicableCredits"), data => new CreditResource(Client, data));
+            return new AsyncPageableWrapper<CreditData, CreditResource>(new Credits.GetApplicableCreditsAsyncCollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicableCredits"), data => new CreditResource(Client, data));
         }
 
         /// <summary>
@@ -371,7 +371,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CreditData, CreditResource>(new CreditData1CollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicableCredits"), data => new CreditResource(Client, data));
+            return new PageableWrapper<CreditData, CreditResource>(new Credits.GetApplicableCreditsCollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicableCredits"), data => new CreditResource(Client, data));
         }
 
         /// <summary>
@@ -403,7 +403,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCreditDataAsync1CollectionResultOfT(ConditionalCreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetConditionalCreditByScope"), data => new ConditionalCreditResource(Client, data));
+            return new AsyncPageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.GetConditionalCreditByScopeAsyncCollectionResultOfT(ConditionalCreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetConditionalCreditByScope"), data => new ConditionalCreditResource(Client, data));
         }
 
         /// <summary>
@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCreditData1CollectionResultOfT(ConditionalCreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetConditionalCreditByScope"), data => new ConditionalCreditResource(Client, data));
+            return new PageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.GetConditionalCreditByScopeCollectionResultOfT(ConditionalCreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetConditionalCreditByScope"), data => new ConditionalCreditResource(Client, data));
         }
 
         /// <summary>
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConditionalCreditContributorData, ConditionalCreditContributorResource>(new ConditionalCreditContributorDataAsync0CollectionResultOfT(ConditionalCreditContributorsRestClient, scope.Parent.Name, scope.Name, context, "MockableBillingBenefitsArmClient.GetFromApplicableConditionalCredit"), data => new ConditionalCreditContributorResource(Client, data));
+            return new AsyncPageableWrapper<ConditionalCreditContributorData, ConditionalCreditContributorResource>(new ConditionalCreditContributors.GetFromApplicableConditionalCreditAsyncCollectionResultOfT(ConditionalCreditContributorsRestClient, scope.Parent.Name, scope.Name, context, "MockableBillingBenefitsArmClient.GetFromApplicableConditionalCredit"), data => new ConditionalCreditContributorResource(Client, data));
         }
 
         /// <summary>
@@ -499,7 +499,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConditionalCreditContributorData, ConditionalCreditContributorResource>(new ConditionalCreditContributorData0CollectionResultOfT(ConditionalCreditContributorsRestClient, scope.Parent.Name, scope.Name, context, "MockableBillingBenefitsArmClient.GetFromApplicableConditionalCredit"), data => new ConditionalCreditContributorResource(Client, data));
+            return new PageableWrapper<ConditionalCreditContributorData, ConditionalCreditContributorResource>(new ConditionalCreditContributors.GetFromApplicableConditionalCreditCollectionResultOfT(ConditionalCreditContributorsRestClient, scope.Parent.Name, scope.Name, context, "MockableBillingBenefitsArmClient.GetFromApplicableConditionalCredit"), data => new ConditionalCreditContributorResource(Client, data));
         }
 
         /// <summary>
@@ -531,7 +531,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicableMaccAsyncCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetApplicableMaccs");
+            return new ApplicableMaccs.GetApplicableMaccsAsyncCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetApplicableMaccs");
         }
 
         /// <summary>
@@ -563,7 +563,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicableMaccCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetApplicableMaccs");
+            return new ApplicableMaccs.GetApplicableMaccsCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetApplicableMaccs");
         }
     }
 }

@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Samples
             // invoke the operation
             EdgeDynamicSchemaVersionData data = new EdgeDynamicSchemaVersionData
             {
-                Properties = new EdgeSchemaVersionProperties("muezi"),
+                Properties = EdgeSchemaVersionProperties.FromValueData(BinaryData.FromObjectAsJson("muezi")),
             };
             EdgeDynamicSchemaVersionResource result = await edgeDynamicSchemaVersion.UpdateAsync(data);
 
