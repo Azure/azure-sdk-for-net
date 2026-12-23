@@ -18,7 +18,7 @@ namespace Azure.AI.AgentServer.Responses
     /// silently produce incomplete objects or throw.
     /// </para>
     /// </summary>
-    public static class WireFormatExtensions
+    internal static class WireFormatExtensions
     {
         /// <summary>
         /// Serializes <paramref name="model"/> to its JSON wire format, returning
@@ -46,7 +46,7 @@ namespace Azure.AI.AgentServer.Responses
     /// <see cref="WireFormatExtensions.Translate{T}"/>.
     /// Call <see cref="To{T}"/> to deserialize as the target model type.
     /// </summary>
-    public readonly struct WireFormatData
+    internal readonly struct WireFormatData
     {
         private readonly BinaryData _data;
         internal WireFormatData(BinaryData data) => _data = data;

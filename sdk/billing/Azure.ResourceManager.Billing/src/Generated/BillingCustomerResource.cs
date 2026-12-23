@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingSubscriptionDataAsync2CollectionResultOfT(
+            return new BillingSubscriptions.GetByCustomerAtBillingAccountAsyncCollectionResultOfT(
                 _billingSubscriptionsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingSubscriptionData2CollectionResultOfT(
+            return new BillingSubscriptions.GetByCustomerAtBillingAccountCollectionResultOfT(
                 _billingSubscriptionsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -339,7 +339,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingProductData, BillingProductResource>(new BillingProductDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<BillingProductData, BillingProductResource>(new Products.GetByCustomerAsyncCollectionResultOfT(
                 _productsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -388,7 +388,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingProductData, BillingProductResource>(new BillingProductData1CollectionResultOfT(
+            return new PageableWrapper<BillingProductData, BillingProductResource>(new Products.GetByCustomerCollectionResultOfT(
                 _productsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -431,7 +431,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermissionAsync4CollectionResultOfT(_customerOperationGroupRestClient, Id.Parent.Name, Id.Name, context, "BillingCustomerResource.GetBillingPermissionsByCustomerAtBillingAccount");
+            return new CustomerOperationGroup.GetBillingPermissionsByCustomerAtBillingAccountAsyncCollectionResultOfT(_customerOperationGroupRestClient, Id.Parent.Name, Id.Name, context, "BillingCustomerResource.GetBillingPermissionsByCustomerAtBillingAccount");
         }
 
         /// <summary>
@@ -463,7 +463,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermission4CollectionResultOfT(_customerOperationGroupRestClient, Id.Parent.Name, Id.Name, context, "BillingCustomerResource.GetBillingPermissionsByCustomerAtBillingAccount");
+            return new CustomerOperationGroup.GetBillingPermissionsByCustomerAtBillingAccountCollectionResultOfT(_customerOperationGroupRestClient, Id.Parent.Name, Id.Name, context, "BillingCustomerResource.GetBillingPermissionsByCustomerAtBillingAccount");
         }
 
         /// <summary> Gets an object representing a <see cref="BillingCustomerPolicyResource"/> along with the instance operations that can be performed on it in the <see cref="BillingCustomerResource"/>. </summary>

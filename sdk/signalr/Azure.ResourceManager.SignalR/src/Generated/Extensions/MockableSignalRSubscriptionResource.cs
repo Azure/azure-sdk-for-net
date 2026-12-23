@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.SignalR.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SignalRData, SignalRResource>(new SignalRDataAsync0CollectionResultOfT(SignalRResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSignalRSubscriptionResource.GetSignalRs"), data => new SignalRResource(Client, data));
+            return new AsyncPageableWrapper<SignalRData, SignalRResource>(new SignalRResources.GetBySubscriptionAsyncCollectionResultOfT(SignalRResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSignalRSubscriptionResource.GetSignalRs"), data => new SignalRResource(Client, data));
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.SignalR.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SignalRData, SignalRResource>(new SignalRData0CollectionResultOfT(SignalRResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSignalRSubscriptionResource.GetSignalRs"), data => new SignalRResource(Client, data));
+            return new PageableWrapper<SignalRData, SignalRResource>(new SignalRResources.GetBySubscriptionCollectionResultOfT(SignalRResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSignalRSubscriptionResource.GetSignalRs"), data => new SignalRResource(Client, data));
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.SignalR.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRUsageAsyncCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableSignalRSubscriptionResource.GetUsages");
+            return new UsagesOperationGroup.GetUsagesAsyncCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableSignalRSubscriptionResource.GetUsages");
         }
 
         /// <summary>
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.SignalR.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRUsageCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableSignalRSubscriptionResource.GetUsages");
+            return new UsagesOperationGroup.GetUsagesCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableSignalRSubscriptionResource.GetUsages");
         }
     }
 }

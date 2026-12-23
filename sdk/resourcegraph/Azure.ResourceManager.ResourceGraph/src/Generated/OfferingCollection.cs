@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OfferingData, OfferingResource>(new OfferingDataAsyncCollectionResultOfT(_offeringsRestClient, Guid.Parse(Id.SubscriptionId), context, "OfferingCollection.GetAll"), data => new OfferingResource(Client, data));
+            return new AsyncPageableWrapper<OfferingData, OfferingResource>(new Offerings.GetBySubscriptionAsyncCollectionResultOfT(_offeringsRestClient, Guid.Parse(Id.SubscriptionId), context, "OfferingCollection.GetAll"), data => new OfferingResource(Client, data));
         }
 
         /// <summary>
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OfferingData, OfferingResource>(new OfferingDataCollectionResultOfT(_offeringsRestClient, Guid.Parse(Id.SubscriptionId), context, "OfferingCollection.GetAll"), data => new OfferingResource(Client, data));
+            return new PageableWrapper<OfferingData, OfferingResource>(new Offerings.GetBySubscriptionCollectionResultOfT(_offeringsRestClient, Guid.Parse(Id.SubscriptionId), context, "OfferingCollection.GetAll"), data => new OfferingResource(Client, data));
         }
 
         /// <summary>

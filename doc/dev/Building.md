@@ -62,4 +62,21 @@ If you're working on engineering system changes for the .NET repo within one of 
 
       Same as above: common pipelines get included and passed various objects here too.
 
+### Sparse checkouts
+
+Jobs that do not need all SDK sources use `sparseCheckoutPatterns` together with a partial fetch:
+
+* Engineering-script CI (`eng/scripts/ci.yml`) includes root files, `eng`, and `.config`, plus `.github` for workflow tests, the emitter version dashboard script for the management approval check, and `sdk/template/ci.yml` for release-plan tests.
+* Emitter regeneration initialization (`eng/pipelines/templates/archetype-typespec-emitter.yml`) includes root files, `eng`, `.config`, all `sdk/**/tsp-location.yaml` files, and caller-supplied `SparseCheckoutPaths` when `OnlyGenerateTypespec` is true. This preserves package discovery without downloading unrelated SDK sources. Other regeneration initialization runs and the generation workers retain the full tree.
+
+Release tagging (`eng/pipelines/templates/stages/archetype-net-release.yml`) uses a full working tree at fetch depth 1 because changelog verification evaluates service projects that can import files from other services. Only test pipelines fetch tags for version selection.
+
+Non-cone patterns are ordered: `/* !/*/` selects only root files, but adding another `/*` later includes every subtree again. Do not narrow jobs that validate repository-wide paths or discover packages without preserving their complete input set.
+
+The emitter checkout regression test applies the YAML patterns to a Git fixture and compares the TypeSpec package matrix with a full checkout:
+
+```powershell
+Invoke-Pester eng/scripts/tests/TypeSpec-Emitter-PullRequest.Tests.ps1
+```
+
 Any changes to the _eng_ directory outside of the _common_ subdirectory are owned by the Azure SDK for .NET team, but you should still coordinate with the central Engineering Systems team to discuss how your changes will work, go over any problems they might think of, and determine whether the changes should actually be common. Any changes within the _eng/common_ subdirectory should be discussed with the central EngSys team and should be made in the <https://github.com/Azure/azure-sdk-tools/tree/main/eng/common> directory. See [here](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/common_engsys.md) for more information.

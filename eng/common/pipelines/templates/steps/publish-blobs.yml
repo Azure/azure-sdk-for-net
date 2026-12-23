@@ -3,7 +3,7 @@ parameters:
   TargetLanguage: ''
   BlobName: '' # To be removed once all usages are removed in the languages
   BlobAccountName: 'https://azuresdkdocs.blob.core.windows.net'
-  ScriptPath: 'eng/common/scripts/copy-docs-to-blobstorage.ps1'
+  ScriptPath: 'eng/common/docgeneration/copy-docs-to-blobstorage.ps1'
   ArtifactLocation: ''
   RepoId: $(Build.Repository.Name)
 

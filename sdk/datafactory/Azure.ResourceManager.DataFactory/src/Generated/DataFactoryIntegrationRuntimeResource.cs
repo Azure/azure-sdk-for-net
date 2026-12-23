@@ -1480,7 +1480,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new SsisObjectMetadataAsyncCollectionResultOfT(
+            return new IntegrationRuntimeResources.GetAllIntegrationRuntimeObjectMetadataAsyncCollectionResultOfT(
                 _integrationRuntimeResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1521,7 +1521,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new SsisObjectMetadataCollectionResultOfT(
+            return new IntegrationRuntimeResources.GetAllIntegrationRuntimeObjectMetadataCollectionResultOfT(
                 _integrationRuntimeResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1657,7 +1657,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new IntegrationRuntimeOutboundNetworkDependenciesCategoryEndpointAsyncCollectionResultOfT(
+            return new IntegrationRuntimeResources.GetOutboundNetworkDependenciesAsyncCollectionResultOfT(
                 _integrationRuntimeResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1696,7 +1696,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new IntegrationRuntimeOutboundNetworkDependenciesCategoryEndpointCollectionResultOfT(
+            return new IntegrationRuntimeResources.GetOutboundNetworkDependenciesCollectionResultOfT(
                 _integrationRuntimeResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

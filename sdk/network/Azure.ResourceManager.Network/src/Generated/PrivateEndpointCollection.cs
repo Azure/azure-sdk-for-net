@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PrivateEndpointData, PrivateEndpointResource>(new PrivateEndpointDataAsyncCollectionResultOfT(_privateEndpointsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PrivateEndpointCollection.GetAll"), data => new PrivateEndpointResource(Client, data));
+            return new AsyncPageableWrapper<PrivateEndpointData, PrivateEndpointResource>(new PrivateEndpoints.GetAllAsyncCollectionResultOfT(_privateEndpointsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PrivateEndpointCollection.GetAll"), data => new PrivateEndpointResource(Client, data));
         }
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PrivateEndpointData, PrivateEndpointResource>(new PrivateEndpointDataCollectionResultOfT(_privateEndpointsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PrivateEndpointCollection.GetAll"), data => new PrivateEndpointResource(Client, data));
+            return new PageableWrapper<PrivateEndpointData, PrivateEndpointResource>(new PrivateEndpoints.GetAllCollectionResultOfT(_privateEndpointsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PrivateEndpointCollection.GetAll"), data => new PrivateEndpointResource(Client, data));
         }
 
         /// <summary>

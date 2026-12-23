@@ -306,7 +306,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SearchServiceData, SearchServiceResource>(new SearchServiceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SearchServiceData, SearchServiceResource>(new Services.GetByResourceGroupAsyncCollectionResultOfT(
                 _servicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -341,7 +341,7 @@ namespace Azure.ResourceManager.Search
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SearchServiceData, SearchServiceResource>(new SearchServiceDataCollectionResultOfT(
+            return new PageableWrapper<SearchServiceData, SearchServiceResource>(new Services.GetByResourceGroupCollectionResultOfT(
                 _servicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

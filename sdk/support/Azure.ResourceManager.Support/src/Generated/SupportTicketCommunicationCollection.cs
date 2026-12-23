@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Support
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SupportTicketCommunicationData, SupportTicketCommunicationResource>(new SupportTicketCommunicationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SupportTicketCommunicationData, SupportTicketCommunicationResource>(new SupportTicketCommunication.GetAllAsyncCollectionResultOfT(
                 _supportTicketCommunicationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Name,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.Support
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SupportTicketCommunicationData, SupportTicketCommunicationResource>(new SupportTicketCommunicationDataCollectionResultOfT(
+            return new PageableWrapper<SupportTicketCommunicationData, SupportTicketCommunicationResource>(new SupportTicketCommunication.GetAllCollectionResultOfT(
                 _supportTicketCommunicationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Name,

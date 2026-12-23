@@ -15,7 +15,7 @@ namespace Azure.AI.AgentServer.Responses;
 /// <para>
 /// Response data (envelopes, input items, output items, history, and conversation
 /// membership) is retained indefinitely. Only event stream replay buffers are
-/// evicted after <see cref="EventStreamTtl"/>.
+/// evicted after <see cref="EventStreamTimeToLive"/>.
 /// </para>
 /// </remarks>
 public class InMemoryProviderOptions
@@ -25,5 +25,5 @@ public class InMemoryProviderOptions
     /// After this duration, SSE replay is no longer available for completed responses.
     /// Default: 10 minutes.
     /// </summary>
-    public TimeSpan EventStreamTtl { get; set; } = TimeSpan.FromMinutes(10);
+    public TimeSpan EventStreamTimeToLive { get; set; } = TimeSpan.FromMinutes(10);
 }
