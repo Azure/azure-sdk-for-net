@@ -45,6 +45,7 @@ extends:
                         $config.Run.Exit = $true
                         Invoke-Pester -Configuration $config
                       displayName: Run sample plan Pester tests
+                      workingDirectory: $(Build.SourcesDirectory)/sdk/ai/Azure.AI.Projects/tests/Samples/ci
               - pwsh: |
                   & ./sdk/ai/Azure.AI.Projects/tests/Samples/ci/New-SampleTestPlan.ps1 `
                     -SelectionKind $env:SAMPLE_SELECTION_KIND -Selection $env:SAMPLE_SELECTION `
