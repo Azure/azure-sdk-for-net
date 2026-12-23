@@ -33,7 +33,7 @@ public class BuilderLifecycleValidationTests
     public void OutputItemFunctionCallBuilder_EmitDone_SetsArguments()
     {
         var stream = CreateTestStream();
-        var builder = stream.AddOutputItemFunctionCall("get_weather", "call_123");
+        var builder = stream.AddOutputItemFunctionCall("call_123", "get_weather");
         builder.EmitAdded();
         builder.EmitArgumentsDone("""{"location": "Seattle"}""");
 
@@ -66,7 +66,7 @@ public class BuilderLifecycleValidationTests
     public void OutputItemBuilder_EmitAdded_ThenDone_ValidLifecycle()
     {
         var stream = CreateTestStream();
-        var builder = stream.AddOutputItemFunctionCall("test", "call_1");
+        var builder = stream.AddOutputItemFunctionCall("call_1", "test");
         builder.EmitAdded();
         builder.EmitArgumentsDone("{}");
         var evt = builder.EmitDone();
@@ -77,7 +77,7 @@ public class BuilderLifecycleValidationTests
     public void OutputItemBuilder_DoubleEmitAdded_Throws()
     {
         var stream = CreateTestStream();
-        var builder = stream.AddOutputItemFunctionCall("test", "call_1");
+        var builder = stream.AddOutputItemFunctionCall("call_1", "test");
         builder.EmitAdded();
 
         Assert.Throws<InvalidOperationException>(() => builder.EmitAdded());
@@ -87,7 +87,7 @@ public class BuilderLifecycleValidationTests
     public void OutputItemBuilder_EmitDone_BeforeAdded_Throws()
     {
         var stream = CreateTestStream();
-        var builder = stream.AddOutputItemFunctionCall("test", "call_1");
+        var builder = stream.AddOutputItemFunctionCall("call_1", "test");
         builder.EmitArgumentsDone("{}");
 
         Assert.Throws<InvalidOperationException>(() => builder.EmitDone());
@@ -97,7 +97,7 @@ public class BuilderLifecycleValidationTests
     public void OutputItemBuilder_EmitAfterDone_Throws()
     {
         var stream = CreateTestStream();
-        var builder = stream.AddOutputItemFunctionCall("test", "call_1");
+        var builder = stream.AddOutputItemFunctionCall("call_1", "test");
         builder.EmitAdded();
         builder.EmitArgumentsDone("{}");
         builder.EmitDone();

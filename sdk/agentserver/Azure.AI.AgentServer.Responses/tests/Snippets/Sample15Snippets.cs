@@ -59,7 +59,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 };
 
                 // Emit a message with the annotations attached to the text content.
-                foreach (var evt in stream.OutputItemMessage(
+                foreach (var evt in stream.EmitOutputItemMessage(
                     "Here are your files and sources.",
                     annotations))
                 {

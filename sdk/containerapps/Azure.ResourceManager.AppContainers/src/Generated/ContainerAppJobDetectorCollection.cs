@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerAppDiagnosticData, ContainerAppJobDetectorResource>(new ContainerAppDiagnosticDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerAppDiagnosticData, ContainerAppJobDetectorResource>(new ContainerAppJobs.GetDetectorsAsyncCollectionResultOfT(
                 _containerAppJobsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerAppDiagnosticData, ContainerAppJobDetectorResource>(new ContainerAppDiagnosticData1CollectionResultOfT(
+            return new PageableWrapper<ContainerAppDiagnosticData, ContainerAppJobDetectorResource>(new ContainerAppJobs.GetDetectorsCollectionResultOfT(
                 _containerAppJobsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

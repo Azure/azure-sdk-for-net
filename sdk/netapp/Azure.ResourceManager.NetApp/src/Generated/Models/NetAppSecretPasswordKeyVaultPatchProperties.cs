@@ -5,10 +5,32 @@
 
 #nullable disable
 
+using System;
+using System.Collections.Generic;
+
 namespace Azure.ResourceManager.NetApp.Models
 {
     /// <summary> Properties of key vault to get the secrets for password. </summary>
     public partial class NetAppSecretPasswordKeyVaultPatchProperties
     {
+        /// <summary> Keeps track of any properties unknown to the library. </summary>
+        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
+        /// <summary> Initializes a new instance of <see cref="NetAppSecretPasswordKeyVaultPatchProperties"/>. </summary>
+        /// <param name="keyVaultUri"> The Uri of KeyVault. </param>
+        /// <param name="secretName"> The name of KeyVault password secret. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal NetAppSecretPasswordKeyVaultPatchProperties(Uri keyVaultUri, string secretName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        {
+            KeyVaultUri = keyVaultUri;
+            SecretName = secretName;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
+        /// <summary> The Uri of KeyVault. </summary>
+        public Uri KeyVaultUri { get; set; }
+
+        /// <summary> The name of KeyVault password secret. </summary>
+        public string SecretName { get; set; }
     }
 }

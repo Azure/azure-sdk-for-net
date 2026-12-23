@@ -18,7 +18,7 @@ public class StorageErrorMapperTests
 
         Assert.That(ex!.Message, Is.EqualTo("Response with id 'caresp_abc123' not found."));
         Assert.That(ex.Code, Is.EqualTo("invalid_request_error"));
-        Assert.That(ex.Param, Is.EqualTo("response_id"));
+        Assert.That(ex.ParamName, Is.EqualTo("response_id"));
     }
 
     [Test]
@@ -57,7 +57,7 @@ public class StorageErrorMapperTests
 
         Assert.That(ex!.Message, Is.EqualTo("Not found."));
         Assert.That(ex.Code, Is.EqualTo("invalid_request_error"));
-        Assert.That(ex.Param, Is.Null);
+        Assert.That(ex.ParamName, Is.Null);
     }
 
     [Test]
@@ -70,7 +70,7 @@ public class StorageErrorMapperTests
 
         Assert.That(ex!.Message, Is.EqualTo("Not found."));
         Assert.That(ex.Code, Is.EqualTo("invalid_request_error"));
-        Assert.That(ex.Param, Is.Null);
+        Assert.That(ex.ParamName, Is.Null);
     }
 
     [Test]
@@ -112,7 +112,7 @@ public class StorageErrorMapperTests
 
         Assert.That(ex!.Message, Is.EqualTo("Foundry storage request failed with HTTP 404."));
         Assert.That(ex.Code, Is.Null);
-        Assert.That(ex.Param, Is.Null);
+        Assert.That(ex.ParamName, Is.Null);
     }
 
     [Test]

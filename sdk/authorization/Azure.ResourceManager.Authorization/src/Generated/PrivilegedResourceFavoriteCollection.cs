@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PrivilegedResourceFavoriteData, PrivilegedResourceFavoriteResource>(new PrivilegedResourceFavoriteDataAsyncCollectionResultOfT(_privilegedResourceFavoritesRestClient, context, "PrivilegedResourceFavoriteCollection.GetAll"), data => new PrivilegedResourceFavoriteResource(Client, data));
+            return new AsyncPageableWrapper<PrivilegedResourceFavoriteData, PrivilegedResourceFavoriteResource>(new PrivilegedResourceFavorites.GetAllAsyncCollectionResultOfT(_privilegedResourceFavoritesRestClient, context, "PrivilegedResourceFavoriteCollection.GetAll"), data => new PrivilegedResourceFavoriteResource(Client, data));
         }
 
         /// <summary>
@@ -354,7 +354,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PrivilegedResourceFavoriteData, PrivilegedResourceFavoriteResource>(new PrivilegedResourceFavoriteDataCollectionResultOfT(_privilegedResourceFavoritesRestClient, context, "PrivilegedResourceFavoriteCollection.GetAll"), data => new PrivilegedResourceFavoriteResource(Client, data));
+            return new PageableWrapper<PrivilegedResourceFavoriteData, PrivilegedResourceFavoriteResource>(new PrivilegedResourceFavorites.GetAllCollectionResultOfT(_privilegedResourceFavoritesRestClient, context, "PrivilegedResourceFavoriteCollection.GetAll"), data => new PrivilegedResourceFavoriteResource(Client, data));
         }
 
         /// <summary>

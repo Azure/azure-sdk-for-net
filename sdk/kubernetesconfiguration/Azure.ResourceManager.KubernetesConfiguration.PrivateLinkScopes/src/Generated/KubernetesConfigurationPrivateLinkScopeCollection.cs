@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.PrivateLinkScopes
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KubernetesConfigurationPrivateLinkScopeData, KubernetesConfigurationPrivateLinkScopeResource>(new KubernetesConfigurationPrivateLinkScopeDataAsyncCollectionResultOfT(_privateLinkScopesOperationsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "KubernetesConfigurationPrivateLinkScopeCollection.GetAll"), data => new KubernetesConfigurationPrivateLinkScopeResource(Client, data));
+            return new AsyncPageableWrapper<KubernetesConfigurationPrivateLinkScopeData, KubernetesConfigurationPrivateLinkScopeResource>(new PrivateLinkScopesOperations.GetByResourceGroupAsyncCollectionResultOfT(_privateLinkScopesOperationsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "KubernetesConfigurationPrivateLinkScopeCollection.GetAll"), data => new KubernetesConfigurationPrivateLinkScopeResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.PrivateLinkScopes
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KubernetesConfigurationPrivateLinkScopeData, KubernetesConfigurationPrivateLinkScopeResource>(new KubernetesConfigurationPrivateLinkScopeDataCollectionResultOfT(_privateLinkScopesOperationsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "KubernetesConfigurationPrivateLinkScopeCollection.GetAll"), data => new KubernetesConfigurationPrivateLinkScopeResource(Client, data));
+            return new PageableWrapper<KubernetesConfigurationPrivateLinkScopeData, KubernetesConfigurationPrivateLinkScopeResource>(new PrivateLinkScopesOperations.GetByResourceGroupCollectionResultOfT(_privateLinkScopesOperationsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "KubernetesConfigurationPrivateLinkScopeCollection.GetAll"), data => new KubernetesConfigurationPrivateLinkScopeResource(Client, data));
         }
 
         /// <summary>

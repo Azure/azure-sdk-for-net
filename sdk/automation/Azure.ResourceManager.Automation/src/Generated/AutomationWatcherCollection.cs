@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutomationWatcherData, AutomationWatcherResource>(new AutomationWatcherDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AutomationWatcherData, AutomationWatcherResource>(new Watcher.GetByAutomationAccountAsyncCollectionResultOfT(
                 _watcherRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutomationWatcherData, AutomationWatcherResource>(new AutomationWatcherDataCollectionResultOfT(
+            return new PageableWrapper<AutomationWatcherData, AutomationWatcherResource>(new Watcher.GetByAutomationAccountCollectionResultOfT(
                 _watcherRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
