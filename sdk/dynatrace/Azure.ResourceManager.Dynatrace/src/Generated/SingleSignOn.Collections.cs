@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    DynatraceSingleSignOnResourceListResult result = DynatraceSingleSignOnResourceListResult.FromResponse(response);
+                    DynatraceSingleSignOnListResult result = DynatraceSingleSignOnListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DynatraceSingleSignOnData>.FromValues((IReadOnlyList<DynatraceSingleSignOnData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Dynatrace
                     {
                         yield break;
                     }
-                    DynatraceSingleSignOnResourceListResult result = DynatraceSingleSignOnResourceListResult.FromResponse(response);
+                    DynatraceSingleSignOnListResult result = DynatraceSingleSignOnListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<DynatraceSingleSignOnData>.FromValues((IReadOnlyList<DynatraceSingleSignOnData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

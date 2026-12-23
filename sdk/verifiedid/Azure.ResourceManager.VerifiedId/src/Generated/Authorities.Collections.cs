@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.VerifiedId
                     {
                         yield break;
                     }
-                    AuthorityListResult result = AuthorityListResult.FromResponse(response);
+                    VerifiedIdAuthorityListResult result = VerifiedIdAuthorityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VerifiedIdAuthorityData>.FromValues((IReadOnlyList<VerifiedIdAuthorityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.VerifiedId
                     {
                         yield break;
                     }
-                    AuthorityListResult result = AuthorityListResult.FromResponse(response);
+                    VerifiedIdAuthorityListResult result = VerifiedIdAuthorityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VerifiedIdAuthorityData>.FromValues((IReadOnlyList<VerifiedIdAuthorityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.VerifiedId
                     {
                         yield break;
                     }
-                    AuthorityListResult result = AuthorityListResult.FromResponse(response);
+                    VerifiedIdAuthorityListResult result = VerifiedIdAuthorityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VerifiedIdAuthorityData>.FromValues((IReadOnlyList<VerifiedIdAuthorityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.VerifiedId
                     {
                         yield break;
                     }
-                    AuthorityListResult result = AuthorityListResult.FromResponse(response);
+                    VerifiedIdAuthorityListResult result = VerifiedIdAuthorityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<VerifiedIdAuthorityData>.FromValues((IReadOnlyList<VerifiedIdAuthorityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

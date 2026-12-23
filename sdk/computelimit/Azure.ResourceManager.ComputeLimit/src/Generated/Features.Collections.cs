@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ComputeLimit
                     {
                         yield break;
                     }
-                    FeatureListResult result = FeatureListResult.FromResponse(response);
+                    ComputeLimitFeatureListResult result = ComputeLimitFeatureListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeLimitFeatureData>.FromValues((IReadOnlyList<ComputeLimitFeatureData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ComputeLimit
                     {
                         yield break;
                     }
-                    FeatureListResult result = FeatureListResult.FromResponse(response);
+                    ComputeLimitFeatureListResult result = ComputeLimitFeatureListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ComputeLimitFeatureData>.FromValues((IReadOnlyList<ComputeLimitFeatureData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ServiceNetworking
                     {
                         yield break;
                     }
-                    AssociationListResult result = AssociationListResult.FromResponse(response);
+                    TrafficControllerAssociationListResult result = TrafficControllerAssociationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<TrafficControllerAssociationData>.FromValues((IReadOnlyList<TrafficControllerAssociationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ServiceNetworking
                     {
                         yield break;
                     }
-                    AssociationListResult result = AssociationListResult.FromResponse(response);
+                    TrafficControllerAssociationListResult result = TrafficControllerAssociationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<TrafficControllerAssociationData>.FromValues((IReadOnlyList<TrafficControllerAssociationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

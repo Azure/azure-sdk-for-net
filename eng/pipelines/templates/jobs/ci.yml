@@ -178,6 +178,9 @@ jobs:
         - checkout: self
           fetchFilter: tree:0
           fetchTags: false
+          # Changed-file checks run only on PRs.
+          ${{ if ne(variables['Build.Reason'], 'PullRequest') }}:
+            fetchDepth: 1
 
         - task: UsePythonVersion@0
           displayName: "Use Python 3.11"

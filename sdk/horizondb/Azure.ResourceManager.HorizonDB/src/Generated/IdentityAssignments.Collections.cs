@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    IdentityAssignmentListResult result = IdentityAssignmentListResult.FromResponse(response);
+                    ChangeDataCaptureIdentityAssignmentListResult result = ChangeDataCaptureIdentityAssignmentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ChangeDataCaptureIdentityAssignmentData>.FromValues((IReadOnlyList<ChangeDataCaptureIdentityAssignmentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.HorizonDB
                     {
                         yield break;
                     }
-                    IdentityAssignmentListResult result = IdentityAssignmentListResult.FromResponse(response);
+                    ChangeDataCaptureIdentityAssignmentListResult result = ChangeDataCaptureIdentityAssignmentListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ChangeDataCaptureIdentityAssignmentData>.FromValues((IReadOnlyList<ChangeDataCaptureIdentityAssignmentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

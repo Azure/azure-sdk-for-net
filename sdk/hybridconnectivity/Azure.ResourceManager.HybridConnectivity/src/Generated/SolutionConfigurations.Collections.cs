@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.HybridConnectivity
                     {
                         yield break;
                     }
-                    SolutionConfigurationListResult result = SolutionConfigurationListResult.FromResponse(response);
+                    PublicCloudConnectorSolutionConfigurationListResult result = PublicCloudConnectorSolutionConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PublicCloudConnectorSolutionConfigurationData>.FromValues((IReadOnlyList<PublicCloudConnectorSolutionConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.HybridConnectivity
                     {
                         yield break;
                     }
-                    SolutionConfigurationListResult result = SolutionConfigurationListResult.FromResponse(response);
+                    PublicCloudConnectorSolutionConfigurationListResult result = PublicCloudConnectorSolutionConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PublicCloudConnectorSolutionConfigurationData>.FromValues((IReadOnlyList<PublicCloudConnectorSolutionConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

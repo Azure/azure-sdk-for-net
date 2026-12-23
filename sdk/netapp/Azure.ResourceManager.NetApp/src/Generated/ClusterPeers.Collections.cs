@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ClusterPeerListResult result = ClusterPeerListResult.FromResponse(response);
+                    NetAppClusterPeerListResult result = NetAppClusterPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppClusterPeerData>.FromValues((IReadOnlyList<NetAppClusterPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         yield break;
                     }
-                    ClusterPeerListResult result = ClusterPeerListResult.FromResponse(response);
+                    NetAppClusterPeerListResult result = NetAppClusterPeerListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NetAppClusterPeerData>.FromValues((IReadOnlyList<NetAppClusterPeerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

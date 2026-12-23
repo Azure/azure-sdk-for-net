@@ -9,4 +9,5 @@ overrides:
       - gshut
       - kbps
       - mbps
+      - mlag
       - sctp

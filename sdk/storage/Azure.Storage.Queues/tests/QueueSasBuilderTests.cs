@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Net;
 using System.Security.Cryptography;
@@ -358,6 +359,152 @@ namespace Azure.Storage.Queues.Test
             Assert.IsFalse(ex.Message.Contains("se="));
             Assert.IsFalse(ex.Message.Contains("sig="));
         }
+
+        #region Newline validation
+        private static readonly DateTimeOffset s_newLineTestExpiresOn = new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero);
+
+        private static StorageSharedKeyCredential GetNewLineTestSharedKeyCredential(string accountName = "account")
+            => new StorageSharedKeyCredential(accountName, Convert.ToBase64String(new byte[32]));
+
+        private static UserDelegationKey GetNewLineTestUserDelegationKey()
+            => new UserDelegationKey
+            {
+                SignedObjectId = "oid",
+                SignedTenantId = "tid",
+                SignedStartsOn = new DateTimeOffset(2026, 01, 01, 00, 00, 00, TimeSpan.Zero),
+                SignedExpiresOn = new DateTimeOffset(2026, 01, 02, 00, 00, 00, TimeSpan.Zero),
+                SignedService = "q",
+                SignedVersion = "2026-04-06",
+                SignedDelegatedUserTenantId = "dtid",
+                Value = Convert.ToBase64String(new byte[32])
+            };
+
+        private static QueueSasBuilder GetNewLineTestSasBuilder()
+            => new QueueSasBuilder(QueueSasPermissions.Read, s_newLineTestExpiresOn)
+            {
+                QueueName = "queue"
+            };
+
+        private static TestCaseData NewLineCase(string fieldName, Action<QueueSasBuilder> setField, string displayName = default)
+            => new TestCaseData(setField, fieldName).SetArgDisplayNames(displayName ?? fieldName);
+
+        private static IEnumerable<TestCaseData> CommonSignedFieldNewLineCases()
+        {
+            yield return NewLineCase(nameof(QueueSasBuilder.Permissions), b => b.SetPermissions("r\nw"));
+            yield return NewLineCase(nameof(QueueSasBuilder.Permissions), b => b.SetPermissions("r\r\nw"), "Permissions_CRLF");
+            yield return NewLineCase(nameof(QueueSasBuilder.QueueName), b => b.QueueName = "queue\nname");
+        }
+
+        private static IEnumerable<TestCaseData> SharedKeySignedFieldNewLineCases()
+        {
+            foreach (TestCaseData testCase in CommonSignedFieldNewLineCases())
+            {
+                yield return testCase;
+            }
+            yield return NewLineCase(nameof(QueueSasBuilder.Identifier), b => b.Identifier = "policy\nid");
+        }
+
+        private static IEnumerable<TestCaseData> UserDelegationSignedFieldNewLineCases()
+        {
+            foreach (TestCaseData testCase in CommonSignedFieldNewLineCases())
+            {
+                yield return testCase;
+            }
+            yield return NewLineCase(nameof(QueueSasBuilder.DelegatedUserObjectId), b => b.DelegatedUserObjectId = "user\nid");
+        }
+
+        private static IEnumerable<TestCaseData> UserDelegationKeyNewLineCases()
+        {
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedObjectId = "oid\n"), "UserDelegationKey.SignedObjectId");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedTenantId = "tid\n"), "UserDelegationKey.SignedTenantId");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedService = "q\n"), "UserDelegationKey.SignedService");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedVersion = "2026-04-06\n"), "UserDelegationKey.SignedVersion");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedDelegatedUserTenantId = "dtid\n"), "UserDelegationKey.SignedDelegatedUserTenantId");
+        }
+
+        [TestCaseSource(nameof(SharedKeySignedFieldNewLineCases))]
+        public void ToSasQueryParameters_SharedKey_NewLineInSignedFieldThrows(Action<QueueSasBuilder> setField, string expectedFieldName)
+        {
+            QueueSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            setField(sasBuilder);
+
+            TestHelper.AssertSasNewLineException(
+                () => sasBuilder.ToSasQueryParameters(GetNewLineTestSharedKeyCredential()),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_NewLineInAccountNameThrows()
+        {
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(GetNewLineTestSharedKeyCredential("account\nname")),
+                "StorageSharedKeyCredential.AccountName");
+        }
+
+        [TestCaseSource(nameof(UserDelegationSignedFieldNewLineCases))]
+        public void ToSasQueryParameters_UserDelegation_NewLineInSignedFieldThrows(Action<QueueSasBuilder> setField, string expectedFieldName)
+        {
+            QueueSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            setField(sasBuilder);
+
+            TestHelper.AssertSasNewLineException(
+                () => sasBuilder.ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account"),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_UserDelegation_NewLineInAccountNameThrows()
+        {
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account\nname"),
+                "accountName");
+        }
+
+        [TestCaseSource(nameof(UserDelegationKeyNewLineCases))]
+        public void ToSasQueryParameters_UserDelegation_NewLineInUserDelegationKeyThrows(Action<UserDelegationKey> setField, string expectedFieldName)
+        {
+            UserDelegationKey userDelegationKey = GetNewLineTestUserDelegationKey();
+            setField(userDelegationKey);
+
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(userDelegationKey, "account"),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_UserDelegation_NewLineInUnsignedIdentifierIsIgnored()
+        {
+            // Identifier is not part of the user delegation string-to-sign.
+            QueueSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.Identifier = "policy\nid";
+
+            Assert.DoesNotThrow(() => sasBuilder.ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account"));
+        }
+
+        [Test]
+        public void GenerateSasUri_Queue_SharedKey_NewLineThrows()
+        {
+            QueueClient queueClient = new QueueClient(new Uri("https://account.queue.core.windows.net/queue"), GetNewLineTestSharedKeyCredential());
+            QueueSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.Identifier = "policy\nid";
+
+            TestHelper.AssertSasNewLineException(
+                () => queueClient.GenerateSasUri(sasBuilder),
+                nameof(QueueSasBuilder.Identifier));
+        }
+
+        [Test]
+        public void GenerateUserDelegationSasUri_Queue_NewLineThrows()
+        {
+            QueueClient queueClient = new QueueClient(new Uri("https://account.queue.core.windows.net/queue"));
+            QueueSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.DelegatedUserObjectId = "user\nid";
+
+            TestHelper.AssertSasNewLineException(
+                () => queueClient.GenerateUserDelegationSasUri(sasBuilder, GetNewLineTestUserDelegationKey()),
+                nameof(QueueSasBuilder.DelegatedUserObjectId));
+        }
+        #endregion
 
         private QueueSasBuilder BuildQueueSasBuilder(TestConstants constants, string queueName)
         {

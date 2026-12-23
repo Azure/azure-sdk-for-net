@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.ServiceBus
                     {
                         yield break;
                     }
-                    SBSubscriptionListResult result = SBSubscriptionListResult.FromResponse(response);
+                    ServiceBusSubscriptionListResult result = ServiceBusSubscriptionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceBusSubscriptionData>.FromValues((IReadOnlyList<ServiceBusSubscriptionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ServiceBus
                     {
                         yield break;
                     }
-                    SBSubscriptionListResult result = SBSubscriptionListResult.FromResponse(response);
+                    ServiceBusSubscriptionListResult result = ServiceBusSubscriptionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<ServiceBusSubscriptionData>.FromValues((IReadOnlyList<ServiceBusSubscriptionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

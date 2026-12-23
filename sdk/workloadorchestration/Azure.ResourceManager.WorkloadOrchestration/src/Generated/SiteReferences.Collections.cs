@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    SiteReferenceListResult result = SiteReferenceListResult.FromResponse(response);
+                    EdgeSiteReferenceListResult result = EdgeSiteReferenceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSiteReferenceData>.FromValues((IReadOnlyList<EdgeSiteReferenceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                     {
                         yield break;
                     }
-                    SiteReferenceListResult result = SiteReferenceListResult.FromResponse(response);
+                    EdgeSiteReferenceListResult result = EdgeSiteReferenceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<EdgeSiteReferenceData>.FromValues((IReadOnlyList<EdgeSiteReferenceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

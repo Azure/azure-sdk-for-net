@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    VirtualNetworkRuleListResult result = VirtualNetworkRuleListResult.FromResponse(response);
+                    SqlServerVirtualNetworkRuleListResult result = SqlServerVirtualNetworkRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerVirtualNetworkRuleData>.FromValues((IReadOnlyList<SqlServerVirtualNetworkRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    VirtualNetworkRuleListResult result = VirtualNetworkRuleListResult.FromResponse(response);
+                    SqlServerVirtualNetworkRuleListResult result = SqlServerVirtualNetworkRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerVirtualNetworkRuleData>.FromValues((IReadOnlyList<SqlServerVirtualNetworkRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

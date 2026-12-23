@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.HybridConnectivity
                     {
                         yield break;
                     }
-                    InventoryResourceListResult result = InventoryResourceListResult.FromResponse(response);
+                    PublicCloudInventoryListResult result = PublicCloudInventoryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PublicCloudInventoryData>.FromValues((IReadOnlyList<PublicCloudInventoryData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.HybridConnectivity
                     {
                         yield break;
                     }
-                    InventoryResourceListResult result = InventoryResourceListResult.FromResponse(response);
+                    PublicCloudInventoryListResult result = PublicCloudInventoryListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<PublicCloudInventoryData>.FromValues((IReadOnlyList<PublicCloudInventoryData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

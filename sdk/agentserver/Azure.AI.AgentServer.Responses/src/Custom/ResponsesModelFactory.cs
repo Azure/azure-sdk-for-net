@@ -20,20 +20,20 @@ namespace Azure.AI.AgentServer.Responses.Models;
 [Experimental("OPENAI001")]
 public static class ResponsesModelFactory
 {
-    /// <summary>Creates a <see cref="ResponseObject"/> instance for mocking.</summary>
+    /// <summary>Creates a <see cref="OpenAI.Responses.ResponseResult"/> instance for mocking.</summary>
     /// <param name="id">The unique response identifier.</param>
     /// <param name="model">The model name (e.g. "gpt-4o").</param>
     /// <param name="status">The response status.</param>
     /// <param name="createdAt">The creation timestamp.</param>
     /// <param name="error">The error, if any.</param>
     /// <param name="output">The output items.</param>
-    /// <returns>A new <see cref="ResponseObject"/> instance.</returns>
-    public static ResponseObject ResponseObject(
+    /// <returns>A new <see cref="OpenAI.Responses.ResponseResult"/> instance.</returns>
+    public static OpenAI.Responses.ResponseResult ResponseResult(
         string id = default!,
         string model = default!,
         ResponseStatus? status = default,
         DateTimeOffset createdAt = default,
-        ResponseErrorInfo error = default!,
+        OpenAI.Responses.ResponseError error = default!,
         IEnumerable<OutputItem> output = default!)
     {
         return AgentServerResponsesModelFactory.ResponseObject(
@@ -45,29 +45,16 @@ public static class ResponsesModelFactory
             output: output);
     }
 
-    /// <summary>Creates a <see cref="ResponseErrorInfo"/> instance for mocking.</summary>
+    /// <summary>Creates a <see cref="OpenAI.Responses.ResponseError"/> instance for mocking.</summary>
     /// <param name="code">The error code.</param>
     /// <param name="message">The error message.</param>
-    /// <returns>A new <see cref="ResponseErrorInfo"/> instance.</returns>
-    public static ResponseErrorInfo ResponseErrorInfo(
+    /// <returns>A new <see cref="OpenAI.Responses.ResponseError"/> instance.</returns>
+    public static OpenAI.Responses.ResponseError ResponseError(
         ResponseErrorCode code = default,
         string message = default!)
     {
         return AgentServerResponsesModelFactory.ResponseErrorInfo(
             code: code,
             message: message);
-    }
-
-    /// <summary>Creates a <see cref="ResponseCreatedEvent"/> instance for mocking.</summary>
-    /// <param name="response">The response object.</param>
-    /// <param name="sequenceNumber">The SSE sequence number.</param>
-    /// <returns>A new <see cref="ResponseCreatedEvent"/> instance.</returns>
-    public static ResponseCreatedEvent ResponseCreatedEvent(
-        ResponseObject response = default!,
-        long sequenceNumber = default)
-    {
-        return AgentServerResponsesModelFactory.ResponseCreatedEvent(
-            response: response,
-            sequenceNumber: sequenceNumber);
     }
 }

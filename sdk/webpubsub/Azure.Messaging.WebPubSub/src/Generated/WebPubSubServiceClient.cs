@@ -1732,6 +1732,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateCloseConnectionRequest(string connectionId, string reason, RequestContext context)
         {
+            ValidatePathParameter(connectionId, nameof(connectionId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier204);
             var request = message.Request;
             request.Method = RequestMethod.Delete;
@@ -1753,6 +1754,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateConnectionExistsImplRequest(string connectionId, RequestContext context)
         {
+            ValidatePathParameter(connectionId, nameof(connectionId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier200404);
             var request = message.Request;
             request.Method = RequestMethod.Head;
@@ -1769,6 +1771,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateSendToConnectionRequest(string connectionId, RequestContent content, ContentType contentType, RequestContext context)
         {
+            ValidatePathParameter(connectionId, nameof(connectionId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier202);
             var request = message.Request;
             request.Method = RequestMethod.Post;
@@ -1789,6 +1792,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateRemoveConnectionFromAllGroupsRequest(string connectionId, RequestContext context)
         {
+            ValidatePathParameter(connectionId, nameof(connectionId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier204);
             var request = message.Request;
             request.Method = RequestMethod.Delete;
@@ -1807,6 +1811,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateGroupExistsImplRequest(string group, RequestContext context)
         {
+            ValidatePathParameter(group, nameof(group));
             var message = _pipeline.CreateMessage(context, ResponseClassifier200404);
             var request = message.Request;
             request.Method = RequestMethod.Head;
@@ -1823,6 +1828,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateCloseGroupConnectionsRequest(string group, IEnumerable<string> excluded, string reason, RequestContext context)
         {
+            ValidatePathParameter(group, nameof(group));
             var message = _pipeline.CreateMessage(context, ResponseClassifier204);
             var request = message.Request;
             request.Method = RequestMethod.Post;
@@ -1852,6 +1858,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateSendToGroupRequest(string group, RequestContent content, ContentType contentType, IEnumerable<string> excluded, string filter, RequestContext context)
         {
+            ValidatePathParameter(group, nameof(group));
             var message = _pipeline.CreateMessage(context, ResponseClassifier202);
             var request = message.Request;
             request.Method = RequestMethod.Post;
@@ -1883,6 +1890,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateGetConnectionsInGroupsRequest(string group, int? maxpagesize, int? maxCount, string continuationToken, RequestContext context)
         {
+            ValidatePathParameter(group, nameof(group));
             var message = _pipeline.CreateMessage(context, ResponseClassifier200);
             var request = message.Request;
             request.Method = RequestMethod.Get;
@@ -1913,6 +1921,8 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateRemoveConnectionFromGroupRequest(string group, string connectionId, RequestContext context)
         {
+            ValidatePathParameter(group, nameof(group));
+            ValidatePathParameter(connectionId, nameof(connectionId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier204);
             var request = message.Request;
             request.Method = RequestMethod.Delete;
@@ -1932,6 +1942,8 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateAddConnectionToGroupRequest(string group, string connectionId, RequestContext context)
         {
+            ValidatePathParameter(group, nameof(group));
+            ValidatePathParameter(connectionId, nameof(connectionId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier200);
             var request = message.Request;
             request.Method = RequestMethod.Put;
@@ -1951,6 +1963,8 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateRevokePermissionRequest(string permission, string connectionId, string targetName, RequestContext context)
         {
+            ValidatePathParameter(permission, nameof(permission));
+            ValidatePathParameter(connectionId, nameof(connectionId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier204);
             var request = message.Request;
             request.Method = RequestMethod.Delete;
@@ -1974,6 +1988,8 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateCheckPermissionRequest(string permission, string connectionId, string targetName, RequestContext context)
         {
+            ValidatePathParameter(permission, nameof(permission));
+            ValidatePathParameter(connectionId, nameof(connectionId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier200404);
             var request = message.Request;
             request.Method = RequestMethod.Head;
@@ -1996,6 +2012,8 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateGrantPermissionRequest(string permission, string connectionId, string targetName, RequestContext context)
         {
+            ValidatePathParameter(permission, nameof(permission));
+            ValidatePathParameter(connectionId, nameof(connectionId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier200);
             var request = message.Request;
             request.Method = RequestMethod.Put;
@@ -2019,6 +2037,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateUserExistsImplRequest(string userId, RequestContext context)
         {
+            ValidatePathParameter(userId, nameof(userId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier200404);
             var request = message.Request;
             request.Method = RequestMethod.Head;
@@ -2035,6 +2054,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateCloseUserConnectionsRequest(string userId, IEnumerable<string> excluded, string reason, RequestContext context)
         {
+            ValidatePathParameter(userId, nameof(userId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier204);
             var request = message.Request;
             request.Method = RequestMethod.Post;
@@ -2064,6 +2084,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateSendToUserRequest(string userId, RequestContent content, ContentType contentType, string filter, RequestContext context)
         {
+            ValidatePathParameter(userId, nameof(userId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier202);
             var request = message.Request;
             request.Method = RequestMethod.Post;
@@ -2088,6 +2109,7 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateRemoveUserFromAllGroupsRequest(string userId, RequestContext context)
         {
+            ValidatePathParameter(userId, nameof(userId));
             var message = _pipeline.CreateMessage(context, ResponseClassifier204);
             var request = message.Request;
             request.Method = RequestMethod.Delete;
@@ -2106,6 +2128,8 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateRemoveUserFromGroupRequest(string userId, string group, RequestContext context)
         {
+            ValidatePathParameter(userId, nameof(userId));
+            ValidatePathParameter(group, nameof(group));
             var message = _pipeline.CreateMessage(context, ResponseClassifier204);
             var request = message.Request;
             request.Method = RequestMethod.Delete;
@@ -2125,6 +2149,8 @@ namespace Azure.Messaging.WebPubSub
 
         internal HttpMessage CreateAddUserToGroupRequest(string userId, string group, RequestContext context)
         {
+            ValidatePathParameter(userId, nameof(userId));
+            ValidatePathParameter(group, nameof(group));
             var message = _pipeline.CreateMessage(context, ResponseClassifier200);
             var request = message.Request;
             request.Method = RequestMethod.Put;
