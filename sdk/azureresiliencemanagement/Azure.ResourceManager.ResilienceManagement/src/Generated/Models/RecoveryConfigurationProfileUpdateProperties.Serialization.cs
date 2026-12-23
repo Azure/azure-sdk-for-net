@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 writer.WritePropertyName("targetScope"u8);
                 writer.WriteObjectValue(TargetScope, options);
             }
-            if (Optional.IsDefined(WorkloadConfig))
+            if (Optional.IsDefined(WorkloadConfiguration))
             {
                 writer.WritePropertyName("workloadConfig"u8);
-                writer.WriteObjectValue(WorkloadConfig, options);
+                writer.WriteObjectValue(WorkloadConfiguration, options);
             }
             if (Optional.IsDefined(RecoveryPointPolicy))
             {
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 return null;
             }
             TargetScope targetScope = default;
-            WorkloadConfiguration workloadConfig = default;
+            WorkloadConfiguration workloadConfiguration = default;
             RecoveryPointPolicy recoveryPointPolicy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    workloadConfig = WorkloadConfiguration.DeserializeWorkloadConfiguration(prop.Value, options);
+                    workloadConfiguration = WorkloadConfiguration.DeserializeWorkloadConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("recoveryPointPolicy"u8))
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecoveryConfigurationProfileUpdateProperties(targetScope, workloadConfig, recoveryPointPolicy, additionalBinaryDataProperties);
+            return new RecoveryConfigurationProfileUpdateProperties(targetScope, workloadConfiguration, recoveryPointPolicy, additionalBinaryDataProperties);
         }
     }
 }

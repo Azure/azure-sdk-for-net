@@ -2114,29 +2114,29 @@ namespace Azure.ResourceManager.ResilienceManagement
         }
 
         /// <summary> Gets a recovery configuration profile. </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
-            return await GetRecoveryConfigurationProfiles().GetAsync(recoveryConfigProfileName, cancellationToken).ConfigureAwait(false);
+            return await GetRecoveryConfigurationProfiles().GetAsync(recoveryConfigurationProfileName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a recovery configuration profile. </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public virtual Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
-            return GetRecoveryConfigurationProfiles().Get(recoveryConfigProfileName, cancellationToken);
+            return GetRecoveryConfigurationProfiles().Get(recoveryConfigurationProfileName, cancellationToken);
         }
 
         /// <summary> Gets a collection of RecoveryMembers in the <see cref="RecoveryPlanResource"/>. </summary>

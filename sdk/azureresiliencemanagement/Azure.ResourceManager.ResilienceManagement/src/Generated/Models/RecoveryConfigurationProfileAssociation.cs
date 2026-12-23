@@ -20,24 +20,24 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="RecoveryConfigurationProfileAssociation"/>. </summary>
         /// <param name="workloadType"> The workload type configured by the profile. </param>
-        /// <param name="recoveryConfigProfileId"> The Azure resource identifier of the plan-scoped recovery configuration profile. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileId"/> is null. </exception>
-        public RecoveryConfigurationProfileAssociation(WorkloadType workloadType, ResourceIdentifier recoveryConfigProfileId)
+        /// <param name="recoveryConfigurationProfileId"> The Azure resource identifier of the plan-scoped recovery configuration profile. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileId"/> is null. </exception>
+        public RecoveryConfigurationProfileAssociation(WorkloadType workloadType, ResourceIdentifier recoveryConfigurationProfileId)
         {
-            Argument.AssertNotNull(recoveryConfigProfileId, nameof(recoveryConfigProfileId));
+            Argument.AssertNotNull(recoveryConfigurationProfileId, nameof(recoveryConfigurationProfileId));
 
             WorkloadType = workloadType;
-            RecoveryConfigProfileId = recoveryConfigProfileId;
+            RecoveryConfigurationProfileId = recoveryConfigurationProfileId;
         }
 
         /// <summary> Initializes a new instance of <see cref="RecoveryConfigurationProfileAssociation"/>. </summary>
         /// <param name="workloadType"> The workload type configured by the profile. </param>
-        /// <param name="recoveryConfigProfileId"> The Azure resource identifier of the plan-scoped recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileId"> The Azure resource identifier of the plan-scoped recovery configuration profile. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryConfigurationProfileAssociation(WorkloadType workloadType, ResourceIdentifier recoveryConfigProfileId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryConfigurationProfileAssociation(WorkloadType workloadType, ResourceIdentifier recoveryConfigurationProfileId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkloadType = workloadType;
-            RecoveryConfigProfileId = recoveryConfigProfileId;
+            RecoveryConfigurationProfileId = recoveryConfigurationProfileId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -45,6 +45,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public WorkloadType WorkloadType { get; set; }
 
         /// <summary> The Azure resource identifier of the plan-scoped recovery configuration profile. </summary>
-        public ResourceIdentifier RecoveryConfigProfileId { get; set; }
+        public ResourceIdentifier RecoveryConfigurationProfileId { get; set; }
     }
 }

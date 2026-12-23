@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             writer.WritePropertyName("targetScope"u8);
             writer.WriteObjectValue(TargetScope, options);
             writer.WritePropertyName("workloadConfig"u8);
-            writer.WriteObjectValue(WorkloadConfig, options);
+            writer.WriteObjectValue(WorkloadConfiguration, options);
             if (Optional.IsDefined(RecoveryPointPolicy))
             {
                 writer.WritePropertyName("recoveryPointPolicy"u8);
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             WorkloadType workloadType = default;
             TargetScope targetScope = default;
-            WorkloadConfiguration workloadConfig = default;
+            WorkloadConfiguration workloadConfiguration = default;
             RecoveryPointPolicy recoveryPointPolicy = default;
             ResilienceManagementProvisioningState? provisioningState = default;
             bool? isAttentionRequired = default;
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("workloadConfig"u8))
                 {
-                    workloadConfig = WorkloadConfiguration.DeserializeWorkloadConfiguration(prop.Value, options);
+                    workloadConfiguration = WorkloadConfiguration.DeserializeWorkloadConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("recoveryPointPolicy"u8))
@@ -256,7 +256,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return new RecoveryConfigurationProfileProperties(
                 workloadType,
                 targetScope,
-                workloadConfig,
+                workloadConfiguration,
                 recoveryPointPolicy,
                 provisioningState,
                 isAttentionRequired,

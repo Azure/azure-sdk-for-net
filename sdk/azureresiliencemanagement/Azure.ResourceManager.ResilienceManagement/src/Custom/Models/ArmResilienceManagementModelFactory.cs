@@ -63,11 +63,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         // Preserve omitted associations until https://github.com/Azure/azure-sdk-for-net/issues/65838 is fixed.
         /// <summary> Cyber resiliency properties for a recovery orchestration group. </summary>
-        /// <param name="recoveryConfigProfileAssociations"> Recovery configuration profiles associated by workload type. </param>
+        /// <param name="recoveryConfigurationProfileAssociations"> Recovery configuration profiles associated by workload type. </param>
         /// <returns> A new <see cref="Models.CyberResiliencyGroupProperties"/> instance for mocking. </returns>
-        public static CyberResiliencyGroupProperties CyberResiliencyGroupProperties(IEnumerable<RecoveryConfigurationProfileAssociation> recoveryConfigProfileAssociations = default)
+        public static CyberResiliencyGroupProperties CyberResiliencyGroupProperties(IEnumerable<RecoveryConfigurationProfileAssociation> recoveryConfigurationProfileAssociations = default)
         {
-            return new CyberResiliencyGroupProperties(ResiliencyType.CyberResiliency, default, recoveryConfigProfileAssociations is null ? new ChangeTrackingList<RecoveryConfigurationProfileAssociation>() : recoveryConfigProfileAssociations.ToList());
+            return new CyberResiliencyGroupProperties(ResiliencyType.CyberResiliency, default, recoveryConfigurationProfileAssociations is null ? new ChangeTrackingList<RecoveryConfigurationProfileAssociation>() : recoveryConfigurationProfileAssociations.ToList());
         }
 
         // Preserve GA positional calls and defaults; the generated regional parameters otherwise shift serviceLevelResources.

@@ -72,14 +72,14 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="data"> Resource create parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> or <paramref name="data"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<RecoveryConfigurationProfileResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string recoveryConfigProfileName, RecoveryConfigurationProfileData data, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> or <paramref name="data"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<ArmOperation<RecoveryConfigurationProfileResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string recoveryConfigurationProfileName, RecoveryConfigurationProfileData data, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
             Argument.AssertNotNull(data, nameof(data));
 
             using DiagnosticScope scope = _recoveryConfigurationProfilesClientDiagnostics.CreateScope("RecoveryConfigurationProfileCollection.CreateOrUpdate");
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateCreateOrUpdateRequest(Id.Parent.Name, Id.Name, recoveryConfigProfileName, RecoveryConfigurationProfileData.ToRequestContent(data), context);
+                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateCreateOrUpdateRequest(Id.Parent.Name, Id.Name, recoveryConfigurationProfileName, RecoveryConfigurationProfileData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ResilienceManagementArmOperation<RecoveryConfigurationProfileResource> operation = new ResilienceManagementArmOperation<RecoveryConfigurationProfileResource>(
                     new RecoveryConfigurationProfileResourceOperationSource(Client),
@@ -130,14 +130,14 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="data"> Resource create parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> or <paramref name="data"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<RecoveryConfigurationProfileResource> CreateOrUpdate(WaitUntil waitUntil, string recoveryConfigProfileName, RecoveryConfigurationProfileData data, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> or <paramref name="data"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual ArmOperation<RecoveryConfigurationProfileResource> CreateOrUpdate(WaitUntil waitUntil, string recoveryConfigurationProfileName, RecoveryConfigurationProfileData data, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
             Argument.AssertNotNull(data, nameof(data));
 
             using DiagnosticScope scope = _recoveryConfigurationProfilesClientDiagnostics.CreateScope("RecoveryConfigurationProfileCollection.CreateOrUpdate");
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateCreateOrUpdateRequest(Id.Parent.Name, Id.Name, recoveryConfigProfileName, RecoveryConfigurationProfileData.ToRequestContent(data), context);
+                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateCreateOrUpdateRequest(Id.Parent.Name, Id.Name, recoveryConfigurationProfileName, RecoveryConfigurationProfileData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ResilienceManagementArmOperation<RecoveryConfigurationProfileResource> operation = new ResilienceManagementArmOperation<RecoveryConfigurationProfileResource>(
                     new RecoveryConfigurationProfileResourceOperationSource(Client),
@@ -187,13 +187,13 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetAsync(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetAsync(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
             using DiagnosticScope scope = _recoveryConfigurationProfilesClientDiagnostics.CreateScope("RecoveryConfigurationProfileCollection.Get");
             scope.Start();
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigProfileName, context);
+                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigurationProfileName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<RecoveryConfigurationProfileData> response = Response.FromValue(RecoveryConfigurationProfileData.FromResponse(result), result);
                 if (response.Value == null)
@@ -236,13 +236,13 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<RecoveryConfigurationProfileResource> Get(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<RecoveryConfigurationProfileResource> Get(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
             using DiagnosticScope scope = _recoveryConfigurationProfilesClientDiagnostics.CreateScope("RecoveryConfigurationProfileCollection.Get");
             scope.Start();
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigProfileName, context);
+                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigurationProfileName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<RecoveryConfigurationProfileData> response = Response.FromValue(RecoveryConfigurationProfileData.FromResponse(result), result);
                 if (response.Value == null)
@@ -341,13 +341,13 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<bool>> ExistsAsync(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<bool>> ExistsAsync(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
             using DiagnosticScope scope = _recoveryConfigurationProfilesClientDiagnostics.CreateScope("RecoveryConfigurationProfileCollection.Exists");
             scope.Start();
@@ -357,7 +357,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigProfileName, context);
+                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigurationProfileName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<RecoveryConfigurationProfileData> response = default;
@@ -398,13 +398,13 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<bool> Exists(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<bool> Exists(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
             using DiagnosticScope scope = _recoveryConfigurationProfilesClientDiagnostics.CreateScope("RecoveryConfigurationProfileCollection.Exists");
             scope.Start();
@@ -414,7 +414,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigProfileName, context);
+                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigurationProfileName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<RecoveryConfigurationProfileData> response = default;
@@ -455,13 +455,13 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<RecoveryConfigurationProfileResource>> GetIfExistsAsync(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<NullableResponse<RecoveryConfigurationProfileResource>> GetIfExistsAsync(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
             using DiagnosticScope scope = _recoveryConfigurationProfilesClientDiagnostics.CreateScope("RecoveryConfigurationProfileCollection.GetIfExists");
             scope.Start();
@@ -471,7 +471,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigProfileName, context);
+                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigurationProfileName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<RecoveryConfigurationProfileData> response = default;
@@ -516,13 +516,13 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<RecoveryConfigurationProfileResource> GetIfExists(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual NullableResponse<RecoveryConfigurationProfileResource> GetIfExists(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
             using DiagnosticScope scope = _recoveryConfigurationProfilesClientDiagnostics.CreateScope("RecoveryConfigurationProfileCollection.GetIfExists");
             scope.Start();
@@ -532,7 +532,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigProfileName, context);
+                HttpMessage message = _recoveryConfigurationProfilesRestClient.CreateGetRequest(Id.Parent.Name, Id.Name, recoveryConfigurationProfileName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<RecoveryConfigurationProfileData> response = default;

@@ -317,15 +317,15 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(this ArmClient client, ResourceIdentifier scope, string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public static Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(this ArmClient client, ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableResilienceManagementArmClient(client).GetRecoveryConfigurationProfile(scope, recoveryConfigProfileName, cancellationToken);
+            return GetMockableResilienceManagementArmClient(client).GetRecoveryConfigurationProfile(scope, recoveryConfigurationProfileName, cancellationToken);
         }
 
         /// <summary>
@@ -337,15 +337,15 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(this ArmClient client, ResourceIdentifier scope, string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public static async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(this ArmClient client, ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableResilienceManagementArmClient(client).GetRecoveryConfigurationProfileAsync(scope, recoveryConfigProfileName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableResilienceManagementArmClient(client).GetRecoveryConfigurationProfileAsync(scope, recoveryConfigurationProfileName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>

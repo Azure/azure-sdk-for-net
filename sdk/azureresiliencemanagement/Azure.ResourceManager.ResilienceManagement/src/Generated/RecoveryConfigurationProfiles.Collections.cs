@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    RecoveryConfigProfileListResult result = RecoveryConfigProfileListResult.FromResponse(response);
+                    RecoveryConfigurationProfileListResult result = RecoveryConfigurationProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RecoveryConfigurationProfileData>.FromValues((IReadOnlyList<RecoveryConfigurationProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ResilienceManagement
                     {
                         yield break;
                     }
-                    RecoveryConfigProfileListResult result = RecoveryConfigProfileListResult.FromResponse(response);
+                    RecoveryConfigurationProfileListResult result = RecoveryConfigurationProfileListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<RecoveryConfigurationProfileData>.FromValues((IReadOnlyList<RecoveryConfigurationProfileData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

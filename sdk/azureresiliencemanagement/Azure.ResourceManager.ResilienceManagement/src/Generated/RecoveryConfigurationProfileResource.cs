@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <summary> Generate the resource identifier for this resource. </summary>
         /// <param name="serviceGroupName"> The serviceGroupName. </param>
         /// <param name="recoveryPlanName"> The recoveryPlanName. </param>
-        /// <param name="recoveryConfigProfileName"> The recoveryConfigProfileName. </param>
-        public static ResourceIdentifier CreateResourceIdentifier(string serviceGroupName, string recoveryPlanName, string recoveryConfigProfileName)
+        /// <param name="recoveryConfigurationProfileName"> The recoveryConfigurationProfileName. </param>
+        public static ResourceIdentifier CreateResourceIdentifier(string serviceGroupName, string recoveryPlanName, string recoveryConfigurationProfileName)
         {
-            string resourceId = $"/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryConfigProfiles/{recoveryConfigProfileName}";
+            string resourceId = $"/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryConfigProfiles/{recoveryConfigurationProfileName}";
             return new ResourceIdentifier(resourceId);
         }
 

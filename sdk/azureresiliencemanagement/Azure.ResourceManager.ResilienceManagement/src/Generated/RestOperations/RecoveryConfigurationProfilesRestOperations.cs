@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetRequest(string serviceGroupName, string recoveryPlanName, string recoveryConfigProfileName, RequestContext context)
+        internal HttpMessage CreateGetRequest(string serviceGroupName, string recoveryPlanName, string recoveryConfigurationProfileName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             uri.AppendPath("/providers/Microsoft.AzureResilienceManagement/recoveryPlans/", false);
             uri.AppendPath(recoveryPlanName, true);
             uri.AppendPath("/recoveryConfigProfiles/", false);
-            uri.AppendPath(recoveryConfigProfileName, true);
+            uri.AppendPath(recoveryConfigurationProfileName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             return message;
         }
 
-        internal HttpMessage CreateCreateOrUpdateRequest(string serviceGroupName, string recoveryPlanName, string recoveryConfigProfileName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCreateOrUpdateRequest(string serviceGroupName, string recoveryPlanName, string recoveryConfigurationProfileName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             uri.AppendPath("/providers/Microsoft.AzureResilienceManagement/recoveryPlans/", false);
             uri.AppendPath(recoveryPlanName, true);
             uri.AppendPath("/recoveryConfigProfiles/", false);
-            uri.AppendPath(recoveryConfigProfileName, true);
+            uri.AppendPath(recoveryConfigurationProfileName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             return message;
         }
 
-        internal HttpMessage CreateUpdateRequest(string serviceGroupName, string recoveryPlanName, string recoveryConfigProfileName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUpdateRequest(string serviceGroupName, string recoveryPlanName, string recoveryConfigurationProfileName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             uri.AppendPath("/providers/Microsoft.AzureResilienceManagement/recoveryPlans/", false);
             uri.AppendPath(recoveryPlanName, true);
             uri.AppendPath("/recoveryConfigProfiles/", false);
-            uri.AppendPath(recoveryConfigProfileName, true);
+            uri.AppendPath(recoveryConfigurationProfileName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             return message;
         }
 
-        internal HttpMessage CreateDeleteRequest(string serviceGroupName, string recoveryPlanName, string recoveryConfigProfileName, RequestContext context)
+        internal HttpMessage CreateDeleteRequest(string serviceGroupName, string recoveryPlanName, string recoveryConfigurationProfileName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             uri.AppendPath("/providers/Microsoft.AzureResilienceManagement/recoveryPlans/", false);
             uri.AppendPath(recoveryPlanName, true);
             uri.AppendPath("/recoveryConfigProfiles/", false);
-            uri.AppendPath(recoveryConfigProfileName, true);
+            uri.AppendPath(recoveryConfigurationProfileName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);

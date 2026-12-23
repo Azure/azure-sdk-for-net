@@ -402,7 +402,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.Throws<ArgumentNullException>(() => new RecoveryConfigurationProfileProperties(targetScope, null));
             var data = new RecoveryConfigurationProfileData
             {
-                Properties = new RecoveryConfigurationProfileProperties(targetScope, workload)
+                Properties = new RecoveryConfigurationProfileProperties(targetScope: targetScope, workloadConfiguration: workload)
                 {
                     RecoveryPointPolicy = new RecoveryPointPolicy(RecoveryPointPolicyType.Latest, new[] { RecoveryPointBackupType.Snapshot })
                 }
@@ -439,8 +439,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
 
             Assert.That(roundTrip.WorkloadType, Is.EqualTo(default(WorkloadType)));
             Assert.That(roundTrip.TargetScope.Location, Is.EqualTo(AzureLocation.WestUS));
-            Assert.That(roundTrip.WorkloadConfig, Is.TypeOf<FileShareRecoveryConfiguration>());
-            Assert.That(((FileShareRecoveryConfiguration)roundTrip.WorkloadConfig).TargetNamePrefix, Is.EqualTo("recovered-"));
+            Assert.That(roundTrip.WorkloadConfiguration, Is.TypeOf<FileShareRecoveryConfiguration>());
+            Assert.That(((FileShareRecoveryConfiguration)roundTrip.WorkloadConfiguration).TargetNamePrefix, Is.EqualTo("recovered-"));
 
             var serviceProfile = ModelReaderWriter.Read<RecoveryConfigurationProfileProperties>(
                 BinaryData.FromString("{\"workloadType\":\"FutureWorkload\"}"), options, AzureResourceManagerResilienceManagementContext.Default);
@@ -459,7 +459,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
                 dependsOn: explicitlyEmpty ? Array.Empty<string>() : null);
             var vm = ArmResilienceManagementModelFactory.VmRecoveryConfiguration(zones: explicitlyEmpty ? Array.Empty<string>() : null);
             var group = ArmResilienceManagementModelFactory.CyberResiliencyGroupProperties(
-                recoveryConfigProfileAssociations: explicitlyEmpty ? Array.Empty<RecoveryConfigurationProfileAssociation>() : null);
+                recoveryConfigurationProfileAssociations: explicitlyEmpty ? Array.Empty<RecoveryConfigurationProfileAssociation>() : null);
             using JsonDocument targetJson = JsonDocument.Parse(ModelReaderWriter.Write(target, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
             using JsonDocument vmJson = JsonDocument.Parse(ModelReaderWriter.Write(vm, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
             using JsonDocument groupJson = JsonDocument.Parse(ModelReaderWriter.Write(group, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
@@ -475,7 +475,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
 
             target.DependsOn.Add("network");
             vm.Zones.Add("1");
-            group.RecoveryConfigProfileAssociations.Add(new RecoveryConfigurationProfileAssociation(
+            group.RecoveryConfigurationProfileAssociations.Add(new RecoveryConfigurationProfileAssociation(
                 WorkloadType.AzureVm,
                 RecoveryConfigurationProfileResource.CreateResourceIdentifier("group", "plan", "profile")));
             using JsonDocument updatedTarget = JsonDocument.Parse(ModelReaderWriter.Write(target, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
@@ -541,11 +541,42 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(serialized.ToString(), Is.EqualTo(payload));
         }
 
+        [Test]
+        public void RecoveryConfigurationMembersKeepServiceWireNames()
+        {
+            var workload = new FileShareRecoveryConfiguration(new TargetResourceSpecification(new ResourceType("Microsoft.Storage/storageAccounts")));
+            var patch = ArmResilienceManagementModelFactory.RecoveryConfigurationProfileUpdateProperties(workloadConfiguration: workload);
+            using JsonDocument patchJson = JsonDocument.Parse(ModelReaderWriter.Write(patch, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+            Assert.That(patch.WorkloadConfiguration, Is.SameAs(workload));
+            Assert.That(patchJson.RootElement.GetProperty("workloadConfig").GetProperty("workloadType").GetString(), Is.EqualTo("AzureFileShare"));
+            Assert.That(patchJson.RootElement.TryGetProperty("workloadConfiguration", out _), Is.False);
+
+            var profile = ModelReaderWriter.Read<RecoveryConfigurationProfileProperties>(
+                BinaryData.FromString("{\"workloadConfig\":{\"workloadType\":\"AzureFileShare\"},\"effectiveConfiguration\":{\"workloadConfig\":{\"workloadType\":\"AzureVm\"}}}"),
+                WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(profile.WorkloadConfiguration, Is.TypeOf<FileShareRecoveryConfiguration>());
+            Assert.That(profile.EffectiveWorkloadConfiguration, Is.TypeOf<VmRecoveryConfiguration>());
+
+            var id = RecoveryConfigurationProfileResource.CreateResourceIdentifier(
+                serviceGroupName: "group", recoveryPlanName: "plan", recoveryConfigurationProfileName: "profile");
+            var association = ArmResilienceManagementModelFactory.RecoveryConfigurationProfileAssociation(
+                workloadType: WorkloadType.AzureFileShare, recoveryConfigurationProfileId: id);
+            var resource = ArmResilienceManagementModelFactory.CyberResiliencyResourceProperties(recoveryConfigurationProfileId: id);
+            Assert.That(association.RecoveryConfigurationProfileId, Is.EqualTo(id));
+            Assert.That(resource.RecoveryConfigurationProfileId, Is.EqualTo(id));
+            using JsonDocument associationJson = JsonDocument.Parse(ModelReaderWriter.Write(association, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+            using JsonDocument resourceJson = JsonDocument.Parse(ModelReaderWriter.Write(resource, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+            Assert.That(associationJson.RootElement.GetProperty("recoveryConfigProfileId").GetString(), Is.EqualTo(id.ToString()));
+            Assert.That(resourceJson.RootElement.GetProperty("recoveryConfigProfileId").GetString(), Is.EqualTo(id.ToString()));
+            Assert.That(associationJson.RootElement.TryGetProperty("recoveryConfigurationProfileId", out _), Is.False);
+            Assert.That(resourceJson.RootElement.TryGetProperty("recoveryConfigurationProfileId", out _), Is.False);
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public async Task RecoveryProfileUpdateSendsOnlySpecifiedFields(bool async)
         {
-            var id = RecoveryConfigurationProfileResource.CreateResourceIdentifier("group", "plan", "profile");
+            var id = RecoveryConfigurationProfileResource.CreateResourceIdentifier("group", "plan", recoveryConfigurationProfileName: "profile");
             string requestBody = null;
             var transport = new MockTransport(request =>
             {
@@ -574,6 +605,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             }
 
             Assert.That(transport.SingleRequest.Method, Is.EqualTo(RequestMethod.Patch));
+            Assert.That(transport.SingleRequest.Uri.ToUri().AbsolutePath, Is.EqualTo(id.ToString()));
             Assert.That(requestBody, Is.EqualTo("{\"properties\":{\"recoveryPointPolicy\":{\"type\":\"Latest\",\"backupType\":[\"Snapshot\"]}}}"));
         }
 
@@ -680,7 +712,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             var profile = new RecoveryConfigurationProfileProperties(new TargetScope(Guid.Empty, AzureLocation.EastUS), dbConfig);
             BinaryData profileBytes = ModelReaderWriter.Write(profile, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
             var profileRoundTrip = ModelReaderWriter.Read<RecoveryConfigurationProfileProperties>(profileBytes, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
-            Assert.That(profileRoundTrip.WorkloadConfig, Is.TypeOf(expectedType));
+            Assert.That(profileRoundTrip.WorkloadConfiguration, Is.TypeOf(expectedType));
         }
 
         [Test]

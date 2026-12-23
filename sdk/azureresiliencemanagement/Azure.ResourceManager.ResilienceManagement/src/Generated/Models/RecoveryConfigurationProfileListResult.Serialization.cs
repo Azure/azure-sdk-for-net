@@ -15,63 +15,63 @@ using Azure.ResourceManager.ResilienceManagement;
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary> The response of a RecoveryConfigProfile list operation. </summary>
-    internal partial class RecoveryConfigProfileListResult : IJsonModel<RecoveryConfigProfileListResult>
+    internal partial class RecoveryConfigurationProfileListResult : IJsonModel<RecoveryConfigurationProfileListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="RecoveryConfigProfileListResult"/> for deserialization. </summary>
-        internal RecoveryConfigProfileListResult()
+        /// <summary> Initializes a new instance of <see cref="RecoveryConfigurationProfileListResult"/> for deserialization. </summary>
+        internal RecoveryConfigurationProfileListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual RecoveryConfigProfileListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual RecoveryConfigurationProfileListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RecoveryConfigProfileListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecoveryConfigurationProfileListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRecoveryConfigProfileListResult(document.RootElement, options);
+                        return DeserializeRecoveryConfigurationProfileListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(RecoveryConfigProfileListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RecoveryConfigurationProfileListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RecoveryConfigProfileListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecoveryConfigurationProfileListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerResilienceManagementContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(RecoveryConfigProfileListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RecoveryConfigurationProfileListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RecoveryConfigProfileListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RecoveryConfigurationProfileListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RecoveryConfigProfileListResult IPersistableModel<RecoveryConfigProfileListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RecoveryConfigurationProfileListResult IPersistableModel<RecoveryConfigurationProfileListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<RecoveryConfigProfileListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<RecoveryConfigurationProfileListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RecoveryConfigProfileListResult"/> from. </param>
-        internal static RecoveryConfigProfileListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RecoveryConfigurationProfileListResult"/> from. </param>
+        internal static RecoveryConfigurationProfileListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeRecoveryConfigProfileListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeRecoveryConfigurationProfileListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<RecoveryConfigProfileListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<RecoveryConfigurationProfileListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RecoveryConfigProfileListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecoveryConfigurationProfileListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(RecoveryConfigProfileListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(RecoveryConfigurationProfileListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
@@ -118,24 +118,24 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RecoveryConfigProfileListResult IJsonModel<RecoveryConfigProfileListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RecoveryConfigurationProfileListResult IJsonModel<RecoveryConfigurationProfileListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual RecoveryConfigProfileListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual RecoveryConfigurationProfileListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RecoveryConfigProfileListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecoveryConfigurationProfileListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(RecoveryConfigProfileListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(RecoveryConfigurationProfileListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRecoveryConfigProfileListResult(document.RootElement, options);
+            return DeserializeRecoveryConfigurationProfileListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static RecoveryConfigProfileListResult DeserializeRecoveryConfigProfileListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static RecoveryConfigurationProfileListResult DeserializeRecoveryConfigurationProfileListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecoveryConfigProfileListResult(value ?? new ChangeTrackingList<RecoveryConfigurationProfileData>(), nextLink, additionalBinaryDataProperties);
+            return new RecoveryConfigurationProfileListResult(value ?? new ChangeTrackingList<RecoveryConfigurationProfileData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

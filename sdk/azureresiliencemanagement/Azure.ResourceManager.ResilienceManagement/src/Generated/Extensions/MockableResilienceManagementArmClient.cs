@@ -180,30 +180,30 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
 
         /// <summary> Gets a recovery configuration profile. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(ResourceIdentifier scope, string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public virtual Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
-            return GetRecoveryConfigurationProfiles(scope).Get(recoveryConfigProfileName, cancellationToken);
+            return GetRecoveryConfigurationProfiles(scope).Get(recoveryConfigurationProfileName, cancellationToken);
         }
 
         /// <summary> Gets a recovery configuration profile. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(ResourceIdentifier scope, string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
-            return await GetRecoveryConfigurationProfiles(scope).GetAsync(recoveryConfigProfileName, cancellationToken).ConfigureAwait(false);
+            return await GetRecoveryConfigurationProfiles(scope).GetAsync(recoveryConfigurationProfileName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="RecoveryMembersResource"/> along with the instance operations that can be performed on it but with no data. </summary>

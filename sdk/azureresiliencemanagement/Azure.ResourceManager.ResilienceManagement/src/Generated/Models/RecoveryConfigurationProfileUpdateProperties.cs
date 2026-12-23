@@ -23,13 +23,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="RecoveryConfigurationProfileUpdateProperties"/>. </summary>
         /// <param name="targetScope"> The subscription and location targeted by this profile. </param>
-        /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
+        /// <param name="workloadConfiguration"> The workload-specific recovery configuration. </param>
         /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryConfigurationProfileUpdateProperties(TargetScope targetScope, WorkloadConfiguration workloadConfig, RecoveryPointPolicy recoveryPointPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryConfigurationProfileUpdateProperties(TargetScope targetScope, WorkloadConfiguration workloadConfiguration, RecoveryPointPolicy recoveryPointPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TargetScope = targetScope;
-            WorkloadConfig = workloadConfig;
+            WorkloadConfiguration = workloadConfiguration;
             RecoveryPointPolicy = recoveryPointPolicy;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public TargetScope TargetScope { get; set; }
 
         /// <summary> The workload-specific recovery configuration. </summary>
-        public WorkloadConfiguration WorkloadConfig { get; set; }
+        public WorkloadConfiguration WorkloadConfiguration { get; set; }
 
         /// <summary> Default recovery point selection. </summary>
         public RecoveryPointPolicy RecoveryPointPolicy { get; set; }

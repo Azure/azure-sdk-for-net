@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             writer.WritePropertyName("workloadType"u8);
             writer.WriteStringValue(WorkloadType.ToString());
             writer.WritePropertyName("recoveryConfigProfileId"u8);
-            writer.WriteStringValue(RecoveryConfigProfileId);
+            writer.WriteStringValue(RecoveryConfigurationProfileId);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 return null;
             }
             WorkloadType workloadType = default;
-            ResourceIdentifier recoveryConfigProfileId = default;
+            ResourceIdentifier recoveryConfigurationProfileId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("recoveryConfigProfileId"u8))
                 {
-                    recoveryConfigProfileId = new ResourceIdentifier(prop.Value.GetString());
+                    recoveryConfigurationProfileId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecoveryConfigurationProfileAssociation(workloadType, recoveryConfigProfileId, additionalBinaryDataProperties);
+            return new RecoveryConfigurationProfileAssociation(workloadType, recoveryConfigurationProfileId, additionalBinaryDataProperties);
         }
     }
 }

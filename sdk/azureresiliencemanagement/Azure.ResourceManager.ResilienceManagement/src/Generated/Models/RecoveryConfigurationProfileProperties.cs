@@ -19,33 +19,33 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="RecoveryConfigurationProfileProperties"/>. </summary>
         /// <param name="targetScope"> The subscription and location targeted by this profile. </param>
-        /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="targetScope"/> or <paramref name="workloadConfig"/> is null. </exception>
-        public RecoveryConfigurationProfileProperties(TargetScope targetScope, WorkloadConfiguration workloadConfig)
+        /// <param name="workloadConfiguration"> The workload-specific recovery configuration. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="targetScope"/> or <paramref name="workloadConfiguration"/> is null. </exception>
+        public RecoveryConfigurationProfileProperties(TargetScope targetScope, WorkloadConfiguration workloadConfiguration)
         {
             Argument.AssertNotNull(targetScope, nameof(targetScope));
-            Argument.AssertNotNull(workloadConfig, nameof(workloadConfig));
+            Argument.AssertNotNull(workloadConfiguration, nameof(workloadConfiguration));
 
             TargetScope = targetScope;
-            WorkloadConfig = workloadConfig;
+            WorkloadConfiguration = workloadConfiguration;
             AttentionReasons = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="RecoveryConfigurationProfileProperties"/>. </summary>
         /// <param name="workloadType"> The workload type configured by this profile. This response-only value is populated by the service from workloadConfig.workloadType. </param>
         /// <param name="targetScope"> The subscription and location targeted by this profile. </param>
-        /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
+        /// <param name="workloadConfiguration"> The workload-specific recovery configuration. </param>
         /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
         /// <param name="provisioningState"> The provisioning state of the recovery configuration profile. </param>
         /// <param name="isAttentionRequired"> Indicates whether the profile requires user attention. </param>
         /// <param name="attentionReasons"> Structured reasons that the profile requires attention. </param>
         /// <param name="effectiveConfiguration"> The effective profile configuration resolved at read time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryConfigurationProfileProperties(WorkloadType workloadType, TargetScope targetScope, WorkloadConfiguration workloadConfig, RecoveryPointPolicy recoveryPointPolicy, ResilienceManagementProvisioningState? provisioningState, bool? isAttentionRequired, IReadOnlyList<string> attentionReasons, EffectiveConfiguration effectiveConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryConfigurationProfileProperties(WorkloadType workloadType, TargetScope targetScope, WorkloadConfiguration workloadConfiguration, RecoveryPointPolicy recoveryPointPolicy, ResilienceManagementProvisioningState? provisioningState, bool? isAttentionRequired, IReadOnlyList<string> attentionReasons, EffectiveConfiguration effectiveConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkloadType = workloadType;
             TargetScope = targetScope;
-            WorkloadConfig = workloadConfig;
+            WorkloadConfiguration = workloadConfiguration;
             RecoveryPointPolicy = recoveryPointPolicy;
             ProvisioningState = provisioningState;
             IsAttentionRequired = isAttentionRequired;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public TargetScope TargetScope { get; set; }
 
         /// <summary> The workload-specific recovery configuration. </summary>
-        public WorkloadConfiguration WorkloadConfig { get; set; }
+        public WorkloadConfiguration WorkloadConfiguration { get; set; }
 
         /// <summary> Default recovery point selection. </summary>
         public RecoveryPointPolicy RecoveryPointPolicy { get; set; }
@@ -79,11 +79,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         internal EffectiveConfiguration EffectiveConfiguration { get; }
 
         /// <summary> The effective workload configuration. </summary>
-        public WorkloadConfiguration EffectiveWorkloadConfig
+        public WorkloadConfiguration EffectiveWorkloadConfiguration
         {
             get
             {
-                return EffectiveConfiguration is null ? default : EffectiveConfiguration.WorkloadConfig;
+                return EffectiveConfiguration is null ? default : EffectiveConfiguration.WorkloadConfiguration;
             }
         }
     }

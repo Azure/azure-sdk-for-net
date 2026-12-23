@@ -264,11 +264,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Associates a workload type with a plan-scoped recovery configuration profile. </summary>
         /// <param name="workloadType"> The workload type configured by the profile. </param>
-        /// <param name="recoveryConfigProfileId"> The Azure resource identifier of the plan-scoped recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileId"> The Azure resource identifier of the plan-scoped recovery configuration profile. </param>
         /// <returns> A new <see cref="Models.RecoveryConfigurationProfileAssociation"/> instance for mocking. </returns>
-        public static RecoveryConfigurationProfileAssociation RecoveryConfigurationProfileAssociation(WorkloadType workloadType = default, ResourceIdentifier recoveryConfigProfileId = default)
+        public static RecoveryConfigurationProfileAssociation RecoveryConfigurationProfileAssociation(WorkloadType workloadType = default, ResourceIdentifier recoveryConfigurationProfileId = default)
         {
-            return new RecoveryConfigurationProfileAssociation(workloadType, recoveryConfigProfileId, default);
+            return new RecoveryConfigurationProfileAssociation(workloadType, recoveryConfigurationProfileId, default);
         }
 
         /// <summary>
@@ -350,26 +350,26 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <param name="workloadType"> The workload type configured by this profile. This response-only value is populated by the service from workloadConfig.workloadType. </param>
         /// <param name="targetScope"> The subscription and location targeted by this profile. </param>
-        /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
+        /// <param name="workloadConfiguration"> The workload-specific recovery configuration. </param>
         /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
         /// <param name="provisioningState"> The provisioning state of the recovery configuration profile. </param>
         /// <param name="isAttentionRequired"> Indicates whether the profile requires user attention. </param>
         /// <param name="attentionReasons"> Structured reasons that the profile requires attention. </param>
-        /// <param name="effectiveWorkloadConfig"> The effective workload configuration. </param>
+        /// <param name="effectiveWorkloadConfiguration"> The effective workload configuration. </param>
         /// <returns> A new <see cref="Models.RecoveryConfigurationProfileProperties"/> instance for mocking. </returns>
-        public static RecoveryConfigurationProfileProperties RecoveryConfigurationProfileProperties(WorkloadType workloadType = default, TargetScope targetScope = default, WorkloadConfiguration workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default, ResilienceManagementProvisioningState? provisioningState = default, bool? isAttentionRequired = default, IEnumerable<string> attentionReasons = default, WorkloadConfiguration effectiveWorkloadConfig = default)
+        public static RecoveryConfigurationProfileProperties RecoveryConfigurationProfileProperties(WorkloadType workloadType = default, TargetScope targetScope = default, WorkloadConfiguration workloadConfiguration = default, RecoveryPointPolicy recoveryPointPolicy = default, ResilienceManagementProvisioningState? provisioningState = default, bool? isAttentionRequired = default, IEnumerable<string> attentionReasons = default, WorkloadConfiguration effectiveWorkloadConfiguration = default)
         {
             attentionReasons ??= new ChangeTrackingList<string>();
 
             return new RecoveryConfigurationProfileProperties(
                 workloadType,
                 targetScope,
-                workloadConfig,
+                workloadConfiguration,
                 recoveryPointPolicy,
                 provisioningState,
                 isAttentionRequired,
                 (attentionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                effectiveWorkloadConfig is null ? default : new EffectiveConfiguration(effectiveWorkloadConfig, default),
+                effectiveWorkloadConfiguration is null ? default : new EffectiveConfiguration(effectiveWorkloadConfiguration, default),
                 default);
         }
 
@@ -444,12 +444,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> The writable recovery configuration profile properties that can be updated. </summary>
         /// <param name="targetScope"> The subscription and location targeted by this profile. </param>
-        /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
+        /// <param name="workloadConfiguration"> The workload-specific recovery configuration. </param>
         /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
         /// <returns> A new <see cref="Models.RecoveryConfigurationProfileUpdateProperties"/> instance for mocking. </returns>
-        public static RecoveryConfigurationProfileUpdateProperties RecoveryConfigurationProfileUpdateProperties(TargetScope targetScope = default, WorkloadConfiguration workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default)
+        public static RecoveryConfigurationProfileUpdateProperties RecoveryConfigurationProfileUpdateProperties(TargetScope targetScope = default, WorkloadConfiguration workloadConfiguration = default, RecoveryPointPolicy recoveryPointPolicy = default)
         {
-            return new RecoveryConfigurationProfileUpdateProperties(targetScope, workloadConfig, recoveryPointPolicy, default);
+            return new RecoveryConfigurationProfileUpdateProperties(targetScope, workloadConfiguration, recoveryPointPolicy, default);
         }
 
         /// <param name="bodyError"> The error object. </param>
@@ -616,10 +616,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="workloadType"> The workload type of the Azure resource linked to the recovery resource. </param>
         /// <param name="protectedItemDetails"> The backup protection details for the protected items associated with this resource. </param>
         /// <param name="membershipThroughServiceGroupMembers"> The service group member identifiers through which this resource was discovered. </param>
-        /// <param name="recoveryConfigProfileId"> The Azure resource identifier of the per-resource recovery configuration profile override. </param>
+        /// <param name="recoveryConfigurationProfileId"> The Azure resource identifier of the per-resource recovery configuration profile override. </param>
         /// <param name="inclusionEligibility"> The resource's eligibility for inclusion for the configured targets. </param>
         /// <returns> A new <see cref="Models.CyberResiliencyResourceProperties"/> instance for mocking. </returns>
-        public static CyberResiliencyResourceProperties CyberResiliencyResourceProperties(WorkloadType? workloadType = default, IEnumerable<ProtectedItemDetails> protectedItemDetails = default, IEnumerable<ResourceIdentifier> membershipThroughServiceGroupMembers = default, ResourceIdentifier recoveryConfigProfileId = default, RecoveryResourceInclusionEligibility? inclusionEligibility = default)
+        public static CyberResiliencyResourceProperties CyberResiliencyResourceProperties(WorkloadType? workloadType = default, IEnumerable<ProtectedItemDetails> protectedItemDetails = default, IEnumerable<ResourceIdentifier> membershipThroughServiceGroupMembers = default, ResourceIdentifier recoveryConfigurationProfileId = default, RecoveryResourceInclusionEligibility? inclusionEligibility = default)
         {
             protectedItemDetails ??= new ChangeTrackingList<ProtectedItemDetails>();
             membershipThroughServiceGroupMembers ??= new ChangeTrackingList<ResourceIdentifier>();
@@ -630,7 +630,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 workloadType,
                 (protectedItemDetails ?? new ChangeTrackingList<ProtectedItemDetails>()).ToList(),
                 (membershipThroughServiceGroupMembers ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                recoveryConfigProfileId,
+                recoveryConfigurationProfileId,
                 inclusionEligibility);
         }
 
