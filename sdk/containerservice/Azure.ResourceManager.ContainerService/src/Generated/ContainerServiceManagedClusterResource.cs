@@ -1148,7 +1148,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceOutboundEnvironmentEndpointAsyncCollectionResultOfT(
+            return new ManagedClusters.GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _managedClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1186,7 +1186,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServiceOutboundEnvironmentEndpointCollectionResultOfT(
+            return new ManagedClusters.GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _managedClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1328,7 +1328,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServicePrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new ManagedClusters.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _managedClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1366,7 +1366,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerServicePrivateLinkResourceDataCollectionResultOfT(
+            return new ManagedClusters.GetPrivateLinkResourcesCollectionResultOfT(
                 _managedClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

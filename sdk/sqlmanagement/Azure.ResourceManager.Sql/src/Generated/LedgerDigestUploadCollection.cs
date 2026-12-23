@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LedgerDigestUploadData, LedgerDigestUploadResource>(new LedgerDigestUploadDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LedgerDigestUploadData, LedgerDigestUploadResource>(new LedgerDigestUploads.GetByDatabaseAsyncCollectionResultOfT(
                 _ledgerDigestUploadsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LedgerDigestUploadData, LedgerDigestUploadResource>(new LedgerDigestUploadDataCollectionResultOfT(
+            return new PageableWrapper<LedgerDigestUploadData, LedgerDigestUploadResource>(new LedgerDigestUploads.GetByDatabaseCollectionResultOfT(
                 _ledgerDigestUploadsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

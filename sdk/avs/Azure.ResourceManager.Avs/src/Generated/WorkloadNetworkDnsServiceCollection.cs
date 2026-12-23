@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkloadNetworkDnsServiceData, WorkloadNetworkDnsServiceResource>(new WorkloadNetworkDnsServiceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WorkloadNetworkDnsServiceData, WorkloadNetworkDnsServiceResource>(new WorkloadNetworks.GetDnsServicesAsyncCollectionResultOfT(
                 _workloadNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkloadNetworkDnsServiceData, WorkloadNetworkDnsServiceResource>(new WorkloadNetworkDnsServiceDataCollectionResultOfT(
+            return new PageableWrapper<WorkloadNetworkDnsServiceData, WorkloadNetworkDnsServiceResource>(new WorkloadNetworks.GetDnsServicesCollectionResultOfT(
                 _workloadNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

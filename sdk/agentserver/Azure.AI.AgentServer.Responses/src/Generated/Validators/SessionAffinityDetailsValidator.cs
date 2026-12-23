@@ -38,20 +38,20 @@ internal static partial class SessionAffinityDetailsValidator
                 errors.Add(new ValidationError("$.decision", $"Expected string, got {decisionProp.ValueKind}"));
         }
 
-        // Required: mode
-        if (!element.TryGetProperty("mode", out var modeProp))
-            errors.Add(new ValidationError("$.mode", "Required property 'mode' is missing"));
-        else
-        {
-            if (modeProp.ValueKind != JsonValueKind.String)
-                errors.Add(new ValidationError("$.mode", $"Expected string, got {modeProp.ValueKind}"));
-        }
-
         // Optional: source
         if (element.TryGetProperty("source", out var sourceProp))
         {
             if (sourceProp.ValueKind != JsonValueKind.String)
                 errors.Add(new ValidationError("$.source", $"Expected string, got {sourceProp.ValueKind}"));
+        }
+
+        // Required: strategy
+        if (!element.TryGetProperty("strategy", out var strategyProp))
+            errors.Add(new ValidationError("$.strategy", "Required property 'strategy' is missing"));
+        else
+        {
+            if (strategyProp.ValueKind != JsonValueKind.String)
+                errors.Add(new ValidationError("$.strategy", $"Expected string, got {strategyProp.ValueKind}"));
         }
 
         ValidateCustom(element, errors);

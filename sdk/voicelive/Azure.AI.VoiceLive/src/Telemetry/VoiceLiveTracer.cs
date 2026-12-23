@@ -4,6 +4,9 @@
 using System;
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
+using System.IO;
+using System.Linq;
+using System.Text;
 using System.Text.Json;
 using System.Threading;
 using Keys = Azure.AI.VoiceLive.Telemetry.VoiceLiveTelemetryAttributeKeys;
@@ -350,16 +353,18 @@ namespace Azure.AI.VoiceLive.Telemetry
                     if (session.TryGetProperty("max_response_output_tokens", out var maxTokens) && maxTokens.ValueKind == JsonValueKind.Number)
                         connectActivity.SetTag(Keys.GenAiRequestMaxOutputTokens, maxTokens.GetInt32());
 
-                    // Attributes are always set when present; only the span event is content-recording gated.
-                    if (session.TryGetProperty("instructions", out var instructions) && instructions.ValueKind == JsonValueKind.String)
+                    if (_enableContentRecording)
                     {
-                        string instructionsText = instructions.GetString();
-                        connectActivity.SetTag(Keys.GenAiSystemMessage, instructionsText);
-                        EmitSystemInstructionsEvent(instructionsText);
-                    }
+                        if (session.TryGetProperty("instructions", out var instructions) && instructions.ValueKind == JsonValueKind.String)
+                        {
+                            string instructionsText = instructions.GetString();
+                            connectActivity.SetTag(Keys.GenAiSystemMessage, instructionsText);
+                            EmitSystemInstructionsEvent(instructionsText);
+                        }
 
-                    if (session.TryGetProperty("tools", out var tools) && tools.ValueKind != JsonValueKind.Null)
-                        connectActivity.SetTag(Keys.GenAiRequestTools, tools.GetRawText());
+                        if (session.TryGetProperty("tools", out var tools) && tools.ValueKind == JsonValueKind.Array)
+                            connectActivity.SetTag(Keys.GenAiRequestTools, WriteTraceJson(writer => WriteTraceTools(writer, tools)));
+                    }
 
                     if (session.TryGetProperty("input_audio_format", out var inputFmt) && inputFmt.ValueKind == JsonValueKind.String)
                         connectActivity.SetTag(Keys.GenAiVoiceInputAudioFormat, inputFmt.GetString());
@@ -422,17 +427,14 @@ namespace Azure.AI.VoiceLive.Telemetry
                 { Keys.GenAiSystem, Keys.GenAiSystemValue },
                 { Keys.GenAiVoiceEventType, eventType }
             };
-            if (_enableContentRecording && !string.IsNullOrEmpty(jsonContent))
-                tags.Add(Keys.GenAiEventContent, jsonContent);
+
+            AddFilteredContent(activity, tags, jsonContent);
             activity.AddEvent(new ActivityEvent("gen_ai.input.messages", tags: tags));
         }
 
         /// <summary>
-        /// Adds a gen_ai.output.messages event to the recv activity.
-        /// Always emits gen_ai.system and gen_ai.voice.event_type.
-        /// When <paramref name="forceContent"/> is non-null, includes it unconditionally (structured
-        /// content from done events is always useful regardless of the content recording flag).
-        /// Otherwise falls back to raw <paramref name="jsonContent"/> gated by the content recording flag.
+        /// Adds a gen_ai.output.messages event to the recv activity, with filtered message content
+        /// only when content recording is enabled.
         /// </summary>
         public void AddRecvContentEvent(Activity activity, string eventType, string jsonContent, string forceContent = null)
         {
@@ -444,13 +446,108 @@ namespace Azure.AI.VoiceLive.Telemetry
                 { Keys.GenAiSystem, Keys.GenAiSystemValue },
                 { Keys.GenAiVoiceEventType, eventType }
             };
-            if (_enableContentRecording)
-            {
-                string content = forceContent ?? jsonContent;
-                if (!string.IsNullOrEmpty(content))
-                    tags.Add(Keys.GenAiEventContent, content);
-            }
+            AddFilteredContent(activity, tags, forceContent ?? jsonContent);
             activity.AddEvent(new ActivityEvent("gen_ai.output.messages", tags: tags));
+        }
+
+        private void AddFilteredContent(Activity activity, ActivityTagsCollection tags, string jsonContent)
+        {
+            if (!_enableContentRecording || string.IsNullOrEmpty(jsonContent))
+                return;
+
+            try
+            {
+                using JsonDocument document = JsonDocument.Parse(jsonContent);
+                JsonElement root = document.RootElement;
+                if (root.ValueKind == JsonValueKind.Object)
+                {
+                    tags.Add(Keys.GenAiEventContent, root.EnumerateObject().Any(HasTools)
+                        ? WriteTraceJson(writer => WriteTraceMessage(writer, root))
+                        : jsonContent);
+                    return;
+                }
+            }
+            catch (JsonException)
+            {
+                // An unparseable payload must never be used as a fallback.
+            }
+            activity.AddEvent(new ActivityEvent("azure.voicelive.telemetry.payload_omitted"));
+        }
+
+        private static bool HasTools(JsonProperty property) =>
+            (property.NameEquals("session"u8) || property.NameEquals("response"u8)) &&
+            property.Value.ValueKind == JsonValueKind.Object && property.Value.TryGetProperty("tools"u8, out _);
+
+        private static void WriteTraceMessage(Utf8JsonWriter writer, JsonElement root)
+        {
+            writer.WriteStartObject();
+            foreach (JsonProperty property in root.EnumerateObject())
+            {
+                if (!HasTools(property))
+                {
+                    property.WriteTo(writer);
+                    continue;
+                }
+
+                writer.WriteStartObject(property.Name);
+                foreach (JsonProperty field in property.Value.EnumerateObject())
+                {
+                    if (!field.NameEquals("tools"u8))
+                    {
+                        field.WriteTo(writer);
+                    }
+                    else if (field.Value.ValueKind == JsonValueKind.Array)
+                    {
+                        writer.WritePropertyName("tools"u8);
+                        WriteTraceTools(writer, field.Value);
+                    }
+                }
+                writer.WriteEndObject();
+            }
+            writer.WriteEndObject();
+        }
+
+        private static void WriteTraceTools(Utf8JsonWriter writer, JsonElement tools)
+        {
+            writer.WriteStartArray();
+            foreach (JsonElement tool in tools.EnumerateArray())
+            {
+                if (tool.ValueKind != JsonValueKind.Object ||
+                    !tool.TryGetProperty("type"u8, out JsonElement type) || type.ValueKind != JsonValueKind.String)
+                {
+                    continue;
+                }
+
+                string toolType = type.GetString();
+                writer.WriteStartObject();
+                writer.WriteString("type"u8, toolType);
+                if (string.Equals(toolType, "mcp", StringComparison.OrdinalIgnoreCase))
+                {
+                    // Do not copy arbitrary MCP fields: even the server URL can carry secrets.
+                    if (tool.TryGetProperty("server_label"u8, out JsonElement label) && label.ValueKind == JsonValueKind.String)
+                        writer.WriteString("server_label"u8, label.GetString());
+                }
+                else if (type.ValueEquals("function"u8))
+                {
+                    foreach (JsonProperty property in tool.EnumerateObject())
+                    {
+                        if (property.Name is "name" or "description" or "parameters")
+                            property.WriteTo(writer);
+                    }
+                }
+                writer.WriteEndObject();
+            }
+            writer.WriteEndArray();
+        }
+
+        private static string WriteTraceJson(Action<Utf8JsonWriter> write)
+        {
+            using var buffer = new MemoryStream();
+            using (var writer = new Utf8JsonWriter(buffer))
+            {
+                write(writer);
+            }
+            return Encoding.UTF8.GetString(buffer.GetBuffer(), 0, (int)buffer.Length);
         }
 
         /// <summary>

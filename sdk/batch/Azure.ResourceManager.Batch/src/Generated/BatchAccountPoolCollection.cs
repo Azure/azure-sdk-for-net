@@ -306,7 +306,7 @@ namespace Azure.ResourceManager.Batch
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BatchAccountPoolData, BatchAccountPoolResource>(new BatchAccountPoolDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BatchAccountPoolData, BatchAccountPoolResource>(new Pool.GetByBatchAccountAsyncCollectionResultOfT(
                 _poolRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -359,7 +359,7 @@ namespace Azure.ResourceManager.Batch
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BatchAccountPoolData, BatchAccountPoolResource>(new BatchAccountPoolDataCollectionResultOfT(
+            return new PageableWrapper<BatchAccountPoolData, BatchAccountPoolResource>(new Pool.GetByBatchAccountCollectionResultOfT(
                 _poolRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

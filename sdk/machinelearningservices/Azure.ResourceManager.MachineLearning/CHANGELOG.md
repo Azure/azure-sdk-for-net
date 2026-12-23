@@ -1,6 +1,6 @@
 # Release History
 
-## 1.4.0-beta.1 (Unreleased)
+## 1.5.0-beta.1 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,16 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.4.0 (2026-12-10)
+
+### Features Added
+
+- Upgraded API version from `2026-07-01` to `2026-09-01`.
+
+### Other Changes
+
+- Upgraded dependent `Azure.Core` to `1.65.0`.
 
 ## 1.3.0 (2026-09-04)
 

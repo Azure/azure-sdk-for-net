@@ -156,9 +156,41 @@ try {
         if (-not (Test-Path $EntrypointTsp)) {
             throw "Entrypoint client.tsp not found at $EntrypointTsp. Check tsp-client sync and tsp-location.yaml."
         }
+        # The C# emitter resolves @alternateType external types (OpenAI.*) from the packages
+        # referenced by <emitter-output-dir>/src/<package>.csproj. Write a restored stub there;
+        # Step 6 removes it with the rest of tsp-output/src (except Custom/).
+        $stubProjectDir = Join-Path $TspOut "src"
+        New-Item -ItemType Directory -Force -Path $stubProjectDir | Out-Null
+        $stubProject = Join-Path $stubProjectDir "Azure.AI.AgentServer.Responses.csproj"
+        Set-Content -Path $stubProject -Value @"
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenAI" />
+    <PackageReference Include="Azure.AI.Extensions.OpenAI" />
+  </ItemGroup>
+</Project>
+"@
+        dotnet restore $stubProject
+        if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed for $stubProject" }
+
         Push-Location $TempTypeSpecDir
         try {
-            npx tsp compile $EntrypointTsp --config $TypespecProjectDir --output-dir "$TspOut"
+            # The spec's tspconfig.yaml only enables @typespec/openapi3 (so the specs repo does not
+            # generate a C# SDK for this project), so enable the C# emitter here.
+            $compileArgs = @(
+                $EntrypointTsp,
+                "--config", $TypespecProjectDir,
+                "--output-dir", $TspOut,
+                "--emit", "@typespec/openapi3",
+                "--emit", "@typespec/http-client-csharp",
+                "--option", "@typespec/http-client-csharp.emitter-output-dir=$TspOut",
+                "--option", "@typespec/http-client-csharp.package-name=Azure.AI.AgentServer.Responses",
+                "--option", "@typespec/http-client-csharp.api-version=virtual-public-preview"
+            )
+            npx tsp compile @compileArgs
             if ($LASTEXITCODE -ne 0) { throw "tsp compile failed" }
         } finally {
             Pop-Location

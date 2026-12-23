@@ -10,34 +10,26 @@ using OpenAI.Realtime;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary>
-    /// Output audio configuration for a voice agent.
-    /// Provider-specific fields are selected by `voice_type`:
-    /// <list type="bullet"><item><description>`openai`: `voice` and `speed`.</description></item><item><description>`azure-standard`: `voice`, `voice_locale`, `speed`, `voice_temperature`, `custom_lexicon_url`,</description></item></list>
-    ///   `custom_text_normalization_url`, `prefer_locales`, `style`, `pitch`, and `volume`.
-    /// <list type="bullet"><item><description>`azure-custom`: all `azure-standard` fields except `style`, plus `custom_voice_endpoint_id`.</description></item><item><description>`azure-personal`: all `azure-standard` fields except `style`, plus `personal_voice_model`.</description></item><item><description>`avatar-voice-sync`: all `azure-standard` fields except `voice` and `style`, plus `personal_voice_model`; the voice name is derived from the avatar.</description></item><item><description>`azure-realtime-native`: `voice` and `speed`.</description></item></list>
-    /// `format` and `output_audio_timestamp_types` apply to every voice type.
+    /// Output audio configuration for a voice agent. Extends the voice configuration with the session-level `format` and
+    /// `output_audio_timestamp_types` settings, which apply to every voice type.
     /// </summary>
-    [Experimental("AAIP001")]
-    public partial class VoiceAgentAudioOutputConfiguration
+    public partial class VoiceAgentAudioOutputConfiguration : VoiceAgentVoiceConfiguration
     {
-        /// <summary> Keeps track of any properties unknown to the library. </summary>
-        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
         /// <summary> Initializes a new instance of <see cref="VoiceAgentAudioOutputConfiguration"/>. </summary>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         public VoiceAgentAudioOutputConfiguration()
         {
-            PreferLocales = new ChangeTrackingList<string>();
             OutputAudioTimestampTypes = new ChangeTrackingList<VoiceAgentAudioTimestampType>();
         }
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="VoiceAgentAudioOutputConfiguration"/>. </summary>
-        /// <param name="format"> The output audio format. Applies to every `voice_type` and defaults to 24 kHz PCM. </param>
         /// <param name="voice"> The voice name or identifier. Applies to `openai`, `azure-standard`, `azure-custom`, `azure-personal`, and `azure-realtime-native`. It does not apply to `avatar-voice-sync`, which derives the voice name from the avatar. </param>
         /// <param name="voiceType"> The voice implementation. </param>
         /// <param name="voiceLocale"> The enforced BCP-47 output locale. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="speed"> The numeric output speed multiplier. Applies to all known `voice_type` values and defaults to 1. </param>
         /// <param name="voiceTemperature"> The voice variation temperature. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
-        /// <param name="customLexiconUri"> The URL of a custom pronunciation lexicon. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
+        /// <param name="customLexiconUri"> The URL of a custom pronunciation lexicon (PLS). Use an HTTPS URL or a base64 data URL, for example `data:application/pls+xml;base64,&lt;base64-encoded PLS&gt;`. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="customTextNormalizationUri"> The URL of a custom text-normalization configuration. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="preferLocales"> Preferred BCP-47 locales for multilingual synthesis. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="style"> The voice speaking style. Applies only when `voice_type` is `azure-standard`. </param>
@@ -45,69 +37,19 @@ namespace Azure.AI.Projects.Agents
         /// <param name="volume"> The voice volume adjustment. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="customVoiceEndpointId"> The Azure custom-voice deployment endpoint identifier. Applies only when `voice_type` is `azure-custom`. </param>
         /// <param name="personalVoiceModel"> The Azure personal or avatar voice model. Applies only when `voice_type` is `azure-personal` or `avatar-voice-sync`. </param>
-        /// <param name="outputAudioTimestampTypes"> Timestamp kinds to include with output audio. Applies to every `voice_type`. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VoiceAgentAudioOutputConfiguration(RealtimeAudioFormat format, string voice, VoiceType? voiceType, string voiceLocale, float? speed, float? voiceTemperature, Uri customLexiconUri, Uri customTextNormalizationUri, IList<string> preferLocales, string style, string pitch, string volume, string customVoiceEndpointId, string personalVoiceModel, IList<VoiceAgentAudioTimestampType> outputAudioTimestampTypes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        /// <param name="format"> The output audio format. Applies to every `voice_type` and defaults to 24 kHz PCM. </param>
+        /// <param name="outputAudioTimestampTypes"> Timestamp kinds to include with output audio. Applies to every `voice_type`. </param>
+        [Experimental("AAIP002")]
+        internal VoiceAgentAudioOutputConfiguration(string voice, VoiceType? voiceType, string voiceLocale, float? speed, float? voiceTemperature, Uri customLexiconUri, Uri customTextNormalizationUri, IList<string> preferLocales, string style, string pitch, string volume, string customVoiceEndpointId, string personalVoiceModel, IDictionary<string, BinaryData> additionalBinaryDataProperties, RealtimeAudioFormat format, IList<VoiceAgentAudioTimestampType> outputAudioTimestampTypes) : base(voice, voiceType, voiceLocale, speed, voiceTemperature, customLexiconUri, customTextNormalizationUri, preferLocales, style, pitch, volume, customVoiceEndpointId, personalVoiceModel, additionalBinaryDataProperties)
         {
             Format = format;
-            Voice = voice;
-            VoiceType = voiceType;
-            VoiceLocale = voiceLocale;
-            Speed = speed;
-            VoiceTemperature = voiceTemperature;
-            CustomLexiconUri = customLexiconUri;
-            CustomTextNormalizationUri = customTextNormalizationUri;
-            PreferLocales = preferLocales;
-            Style = style;
-            Pitch = pitch;
-            Volume = volume;
-            CustomVoiceEndpointId = customVoiceEndpointId;
-            PersonalVoiceModel = personalVoiceModel;
             OutputAudioTimestampTypes = outputAudioTimestampTypes;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The output audio format. Applies to every `voice_type` and defaults to 24 kHz PCM. </summary>
+        [Experimental("AAIP002")]
         public RealtimeAudioFormat Format { get; set; }
-
-        /// <summary> The voice name or identifier. Applies to `openai`, `azure-standard`, `azure-custom`, `azure-personal`, and `azure-realtime-native`. It does not apply to `avatar-voice-sync`, which derives the voice name from the avatar. </summary>
-        public string Voice { get; set; }
-
-        /// <summary> The voice implementation. </summary>
-        public VoiceType? VoiceType { get; set; }
-
-        /// <summary> The enforced BCP-47 output locale. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
-        public string VoiceLocale { get; set; }
-
-        /// <summary> The numeric output speed multiplier. Applies to all known `voice_type` values and defaults to 1. </summary>
-        public float? Speed { get; set; }
-
-        /// <summary> The voice variation temperature. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
-        public float? VoiceTemperature { get; set; }
-
-        /// <summary> The URL of a custom pronunciation lexicon. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
-        public Uri CustomLexiconUri { get; set; }
-
-        /// <summary> The URL of a custom text-normalization configuration. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
-        public Uri CustomTextNormalizationUri { get; set; }
-
-        /// <summary> Preferred BCP-47 locales for multilingual synthesis. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
-        public IList<string> PreferLocales { get; }
-
-        /// <summary> The voice speaking style. Applies only when `voice_type` is `azure-standard`. </summary>
-        public string Style { get; set; }
-
-        /// <summary> The voice pitch adjustment. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
-        public string Pitch { get; set; }
-
-        /// <summary> The voice volume adjustment. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
-        public string Volume { get; set; }
-
-        /// <summary> The Azure custom-voice deployment endpoint identifier. Applies only when `voice_type` is `azure-custom`. </summary>
-        public string CustomVoiceEndpointId { get; set; }
-
-        /// <summary> The Azure personal or avatar voice model. Applies only when `voice_type` is `azure-personal` or `avatar-voice-sync`. </summary>
-        public string PersonalVoiceModel { get; set; }
 
         /// <summary> Timestamp kinds to include with output audio. Applies to every `voice_type`. </summary>
         public IList<VoiceAgentAudioTimestampType> OutputAudioTimestampTypes { get; }

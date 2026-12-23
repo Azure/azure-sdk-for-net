@@ -22,7 +22,7 @@ public class OutputItemMcpCallBuilder : OutputItemBuilder<OutputItemMcpToolCall>
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemMcpCallBuilder"/>.
     /// </summary>
-    internal OutputItemMcpCallBuilder(ResponseEventStream stream, long outputIndex, string itemId, string serverLabel, string name)
+    internal OutputItemMcpCallBuilder(ResponseEventStream stream, int outputIndex, string itemId, string serverLabel, string name)
         : base(stream, outputIndex, itemId)
     {
         _serverLabel = serverLabel;
@@ -62,7 +62,7 @@ public class OutputItemMcpCallBuilder : OutputItemBuilder<OutputItemMcpToolCall>
     /// <returns>A <see cref="ResponseMCPCallInProgressEvent"/>.</returns>
     public virtual ResponseMCPCallInProgressEvent EmitInProgress()
     {
-        return new ResponseMCPCallInProgressEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseMCPCallInProgressEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
@@ -72,7 +72,7 @@ public class OutputItemMcpCallBuilder : OutputItemBuilder<OutputItemMcpToolCall>
     /// <returns>A <see cref="ResponseMCPCallArgumentsDeltaEvent"/> with the delta.</returns>
     public virtual ResponseMCPCallArgumentsDeltaEvent EmitArgumentsDelta(string delta)
     {
-        return new ResponseMCPCallArgumentsDeltaEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId, Delta = BinaryData.FromString(delta) };
+        return new ResponseMCPCallArgumentsDeltaEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId, Delta = BinaryData.FromString(delta) };
     }
 
     /// <summary>
@@ -83,7 +83,7 @@ public class OutputItemMcpCallBuilder : OutputItemBuilder<OutputItemMcpToolCall>
     public virtual ResponseMCPCallArgumentsDoneEvent EmitArgumentsDone(string arguments)
     {
         _finalArguments = arguments;
-        return new ResponseMCPCallArgumentsDoneEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId, ToolArguments = BinaryData.FromString(arguments) };
+        return new ResponseMCPCallArgumentsDoneEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId, ToolArguments = BinaryData.FromString(arguments) };
     }
 
     // ── Sub-Item Convenience Generators (S-053/S-054/S-055) ────
@@ -94,7 +94,7 @@ public class OutputItemMcpCallBuilder : OutputItemBuilder<OutputItemMcpToolCall>
     /// </summary>
     /// <param name="arguments">The complete arguments JSON string.</param>
     /// <returns>An enumerable of events: <c>mcp_call_arguments.delta</c> → <c>mcp_call_arguments.done</c>.</returns>
-    public virtual IEnumerable<ResponseStreamEvent> Arguments(string arguments)
+    public virtual IEnumerable<ResponseStreamEvent> EmitArguments(string arguments)
     {
         yield return EmitArgumentsDelta(arguments);
         yield return EmitArgumentsDone(arguments);
@@ -108,7 +108,7 @@ public class OutputItemMcpCallBuilder : OutputItemBuilder<OutputItemMcpToolCall>
     /// <param name="chunks">An async enumerable of argument text chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: N × <c>mcp_call_arguments.delta</c> → <c>mcp_call_arguments.done</c>.</returns>
-    public virtual async IAsyncEnumerable<ResponseStreamEvent> Arguments(
+    public virtual async IAsyncEnumerable<ResponseStreamEvent> EmitArguments(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
@@ -130,7 +130,7 @@ public class OutputItemMcpCallBuilder : OutputItemBuilder<OutputItemMcpToolCall>
     public virtual ResponseMCPCallCompletedEvent EmitCompleted()
     {
         _terminalStatus = McpToolCallStatus.Completed;
-        return new ResponseMCPCallCompletedEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex) };
+        return new ResponseMCPCallCompletedEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex };
     }
 
     /// <summary>
@@ -141,7 +141,7 @@ public class OutputItemMcpCallBuilder : OutputItemBuilder<OutputItemMcpToolCall>
     public virtual ResponseMCPCallFailedEvent EmitFailed()
     {
         _terminalStatus = McpToolCallStatus.Failed;
-        return new ResponseMCPCallFailedEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex) };
+        return new ResponseMCPCallFailedEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex };
     }
 
     /// <summary>

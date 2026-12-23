@@ -8,8 +8,8 @@ try
     {
         CancellationToken = cancellationToken
     };
-    global::Azure.Core.HttpMessage message = _testClientRestClient.CreateGetRequest(global::System.Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, testName, context);
-    await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
+    global::Azure.Core.HttpMessage message = _testClientRestClient.CreateGetRequest(global::System.Guid.Parse(this.Id.SubscriptionId), this.Id.ResourceGroupName, testName, context);
+    await this.Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
     global::Azure.Response result = message.Response;
     global::Azure.Response<global::Samples.ResponseTypeData> response = default;
     switch (result.Status)
@@ -27,7 +27,7 @@ try
     {
         return new global::Azure.NoValueResponse<global::Samples.ResponseTypeResource>(response.GetRawResponse());
     }
-    return global::Azure.Response.FromValue(new global::Samples.ResponseTypeResource(Client, response.Value), response.GetRawResponse());
+    return global::Azure.Response.FromValue(new global::Samples.ResponseTypeResource(this.Client, response.Value), response.GetRawResponse());
 }
 catch (global::System.Exception e)
 {

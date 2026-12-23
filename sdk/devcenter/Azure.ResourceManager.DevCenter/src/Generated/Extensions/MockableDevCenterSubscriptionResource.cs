@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterData, DevCenterResource>(new DevCenterDataAsync0CollectionResultOfT(DevCentersRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenters"), data => new DevCenterResource(Client, data));
+            return new AsyncPageableWrapper<DevCenterData, DevCenterResource>(new DevCenters.GetBySubscriptionAsyncCollectionResultOfT(DevCentersRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenters"), data => new DevCenterResource(Client, data));
         }
 
         /// <summary>
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterData, DevCenterResource>(new DevCenterData0CollectionResultOfT(DevCentersRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenters"), data => new DevCenterResource(Client, data));
+            return new PageableWrapper<DevCenterData, DevCenterResource>(new DevCenters.GetBySubscriptionCollectionResultOfT(DevCentersRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenters"), data => new DevCenterResource(Client, data));
         }
 
         /// <summary>
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterProjectData, DevCenterProjectResource>(new DevCenterProjectDataAsync0CollectionResultOfT(ProjectsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterProjects"), data => new DevCenterProjectResource(Client, data));
+            return new AsyncPageableWrapper<DevCenterProjectData, DevCenterProjectResource>(new Projects.GetBySubscriptionAsyncCollectionResultOfT(ProjectsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterProjects"), data => new DevCenterProjectResource(Client, data));
         }
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterProjectData, DevCenterProjectResource>(new DevCenterProjectData0CollectionResultOfT(ProjectsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterProjects"), data => new DevCenterProjectResource(Client, data));
+            return new PageableWrapper<DevCenterProjectData, DevCenterProjectResource>(new Projects.GetBySubscriptionCollectionResultOfT(ProjectsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterProjects"), data => new DevCenterProjectResource(Client, data));
         }
 
         /// <summary>
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterNetworkConnectionData, DevCenterNetworkConnectionResource>(new DevCenterNetworkConnectionDataAsync0CollectionResultOfT(NetworkConnectionsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterNetworkConnections"), data => new DevCenterNetworkConnectionResource(Client, data));
+            return new AsyncPageableWrapper<DevCenterNetworkConnectionData, DevCenterNetworkConnectionResource>(new NetworkConnections.GetBySubscriptionAsyncCollectionResultOfT(NetworkConnectionsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterNetworkConnections"), data => new DevCenterNetworkConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterNetworkConnectionData, DevCenterNetworkConnectionResource>(new DevCenterNetworkConnectionData0CollectionResultOfT(NetworkConnectionsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterNetworkConnections"), data => new DevCenterNetworkConnectionResource(Client, data));
+            return new PageableWrapper<DevCenterNetworkConnectionData, DevCenterNetworkConnectionResource>(new NetworkConnections.GetBySubscriptionCollectionResultOfT(NetworkConnectionsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterNetworkConnections"), data => new DevCenterNetworkConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DevCenterSkuDetailsAsync0CollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterSkusBySubscription");
+            return new Skus.GetDevCenterSkusBySubscriptionAsyncCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterSkusBySubscription");
         }
 
         /// <summary>
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DevCenterSkuDetails0CollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterSkusBySubscription");
+            return new Skus.GetDevCenterSkusBySubscriptionCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterSkusBySubscription");
         }
 
         /// <summary>
@@ -440,7 +440,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DevCenterUsageAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevCenterSubscriptionResource.GetDevCenterUsagesByLocation");
+            return new Usages.GetDevCenterUsagesByLocationAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevCenterSubscriptionResource.GetDevCenterUsagesByLocation");
         }
 
         /// <summary>
@@ -469,7 +469,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DevCenterUsageCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevCenterSubscriptionResource.GetDevCenterUsagesByLocation");
+            return new Usages.GetDevCenterUsagesByLocationCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevCenterSubscriptionResource.GetDevCenterUsagesByLocation");
         }
 
         /// <summary>

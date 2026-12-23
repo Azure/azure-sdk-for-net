@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleDBSystemShapeData, OracleDBSystemShapeResource>(new OracleDBSystemShapeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OracleDBSystemShapeData, OracleDBSystemShapeResource>(new DBSystemShapes.GetByLocationAsyncCollectionResultOfT(
                 _dbSystemShapesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,
@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleDBSystemShapeData, OracleDBSystemShapeResource>(new OracleDBSystemShapeDataCollectionResultOfT(
+            return new PageableWrapper<OracleDBSystemShapeData, OracleDBSystemShapeResource>(new DBSystemShapes.GetByLocationCollectionResultOfT(
                 _dbSystemShapesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,

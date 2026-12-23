@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The authentication type. </summary>
-        internal TelemetryEndpointAuthenticationKind Type { get; set; }
+        public TelemetryEndpointAuthenticationKind Type { get; internal set; }
     }
 }

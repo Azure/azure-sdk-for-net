@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorMetricDefinitionAsyncCollectionResultOfT(MetricDefinitionsRestClient, scope.ToString(), metricnamespace, context, "MockableMonitorArmClient.GetMonitorMetricDefinitions");
+            return new MetricDefinitions.GetMonitorMetricDefinitionsAsyncCollectionResultOfT(MetricDefinitionsRestClient, scope.ToString(), metricnamespace, context, "MockableMonitorArmClient.GetMonitorMetricDefinitions");
         }
 
         /// <summary>
@@ -402,7 +402,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorMetricDefinitionCollectionResultOfT(MetricDefinitionsRestClient, scope.ToString(), metricnamespace, context, "MockableMonitorArmClient.GetMonitorMetricDefinitions");
+            return new MetricDefinitions.GetMonitorMetricDefinitionsCollectionResultOfT(MetricDefinitionsRestClient, scope.ToString(), metricnamespace, context, "MockableMonitorArmClient.GetMonitorMetricDefinitions");
         }
 
         /// <summary>
@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorMetricNamespaceAsyncCollectionResultOfT(MetricNamespacesRestClient, scope.ToString(), startTime, context, "MockableMonitorArmClient.GetMonitorMetricNamespaces");
+            return new MetricNamespaces.GetMonitorMetricNamespacesAsyncCollectionResultOfT(MetricNamespacesRestClient, scope.ToString(), startTime, context, "MockableMonitorArmClient.GetMonitorMetricNamespaces");
         }
 
         /// <summary>
@@ -468,7 +468,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorMetricNamespaceCollectionResultOfT(MetricNamespacesRestClient, scope.ToString(), startTime, context, "MockableMonitorArmClient.GetMonitorMetricNamespaces");
+            return new MetricNamespaces.GetMonitorMetricNamespacesCollectionResultOfT(MetricNamespacesRestClient, scope.ToString(), startTime, context, "MockableMonitorArmClient.GetMonitorMetricNamespaces");
         }
 
         /// <summary>
@@ -656,7 +656,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorSingleMetricBaselineAsyncCollectionResultOfT(
+            return new Baselines.GetMonitorMetricBaselinesAsyncCollectionResultOfT(
                 BaselinesRestClient,
                 scope.ToString(),
                 metricnames,
@@ -708,7 +708,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorSingleMetricBaselineCollectionResultOfT(
+            return new Baselines.GetMonitorMetricBaselinesCollectionResultOfT(
                 BaselinesRestClient,
                 scope.ToString(),
                 metricnames,

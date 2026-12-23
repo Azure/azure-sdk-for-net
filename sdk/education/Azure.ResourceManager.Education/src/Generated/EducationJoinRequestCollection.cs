@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.Education
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EducationJoinContentData, EducationJoinRequestResource>(new EducationJoinContentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EducationJoinContentData, EducationJoinRequestResource>(new JoinRequests.GetAllAsyncCollectionResultOfT(
                 _joinRequestsRestClient,
                 Id.Parent.Parent.Parent.Name,
                 Id.Parent.Parent.Name,
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.Education
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EducationJoinContentData, EducationJoinRequestResource>(new EducationJoinContentDataCollectionResultOfT(
+            return new PageableWrapper<EducationJoinContentData, EducationJoinRequestResource>(new JoinRequests.GetAllCollectionResultOfT(
                 _joinRequestsRestClient,
                 Id.Parent.Parent.Parent.Name,
                 Id.Parent.Parent.Name,

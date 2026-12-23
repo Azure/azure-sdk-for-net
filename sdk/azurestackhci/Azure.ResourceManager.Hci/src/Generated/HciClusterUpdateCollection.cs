@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciClusterUpdateData, HciClusterUpdateResource>(new HciClusterUpdateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HciClusterUpdateData, HciClusterUpdateResource>(new Updates.GetAllAsyncCollectionResultOfT(
                 _updatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciClusterUpdateData, HciClusterUpdateResource>(new HciClusterUpdateDataCollectionResultOfT(
+            return new PageableWrapper<HciClusterUpdateData, HciClusterUpdateResource>(new Updates.GetAllCollectionResultOfT(
                 _updatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
