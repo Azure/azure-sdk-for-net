@@ -16,5 +16,7 @@ extends:
     ServiceDirectory: migrate
     LimitForPullRequest: true
     Artifacts:
+    - name: Azure.ResourceManager.Migrate.WebAppCompoundAssessments
+      safeName: AzureResourceManagerMigrateWebAppCompoundAssessments
     - name: Azure.ResourceManager.Migrate.ContainerAppsAssessments
       safeName: AzureResourceManagerMigrateContainerAppsAssessments
