@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KoreAIArtemisWorkspaceData, KoreAIArtemisWorkspaceResource>(new KoreAIArtemisWorkspaceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<KoreAIArtemisWorkspaceData, KoreAIArtemisWorkspaceResource>(new Workspaces.GetByOrganizationAsyncCollectionResultOfT(
                 _workspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KoreAIArtemisWorkspaceData, KoreAIArtemisWorkspaceResource>(new KoreAIArtemisWorkspaceDataCollectionResultOfT(
+            return new PageableWrapper<KoreAIArtemisWorkspaceData, KoreAIArtemisWorkspaceResource>(new Workspaces.GetByOrganizationCollectionResultOfT(
                 _workspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -165,7 +165,7 @@ internal class ApiVersionOverrideTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(code, Does.Contain("resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null"));
+            Assert.That(code, Does.Contain("resourceType => this.TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null"));
             Assert.That(code.Split("TryGetApiVersion(").Length - 1, Is.EqualTo(1),
                 "Only the request-time resolver should query the resource API version.");
             Assert.That(code, Does.Not.Contain("\"2023-01-01\""));

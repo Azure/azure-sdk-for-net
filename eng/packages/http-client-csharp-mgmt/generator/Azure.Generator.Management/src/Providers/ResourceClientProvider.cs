@@ -409,7 +409,7 @@ namespace Azure.Generator.Management.Providers
 
             var bodyStatements = new MethodBodyStatement[]
             {
-                new MemberExpression(null, "HasData").Assign(Literal(true)).Terminate(),
+                This.Property("HasData").Assign(Literal(true)).Terminate(),
                 _dataField.Assign(dataParameter).Terminate(),
             };
 
@@ -783,7 +783,7 @@ namespace Azure.Generator.Management.Providers
                                 collectionSignature.GenericArguments);
 
                             var getBodyStatement = Return(
-                                new InvokeMethodExpression(null, signature.Name, signature.Parameters.Select(p => p.AsArgument()).ToArray())
+                                thisResource.Invoke(signature.Name, signature.Parameters.Select(p => p.AsArgument()).ToArray())
                                     .Invoke(collectionSignature.Name, collectionSignature.Parameters.Select(p => p.AsArgument()).ToArray(), null, isAsync));
 
                             methods.Add(new MethodProvider(getSignature, getBodyStatement, this));

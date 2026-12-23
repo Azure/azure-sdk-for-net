@@ -1,6 +1,9 @@
 <Project>
   <ItemGroup>
     <PackageVersion Include="OpenAI" Version="2.15.0" />
+    <PackageVersion Include="Azure.AI.Extensions.OpenAI" Version="3.0.0" />
+    <!-- Depend on the released Core package so a prerelease Core version on main does not block 1.0.x releases. -->
+    <PackageVersion Include="Azure.AI.AgentServer.Core" Version="1.0.0" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(IsTestProject)' == 'true'">

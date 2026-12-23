@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Avs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvsPrivateCloudData, AvsPrivateCloudResource>(new AvsPrivateCloudDataAsync0CollectionResultOfT(PrivateCloudsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAvsSubscriptionResource.GetAvsPrivateClouds"), data => new AvsPrivateCloudResource(Client, data));
+            return new AsyncPageableWrapper<AvsPrivateCloudData, AvsPrivateCloudResource>(new PrivateClouds.GetInSubscriptionAsyncCollectionResultOfT(PrivateCloudsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAvsSubscriptionResource.GetAvsPrivateClouds"), data => new AvsPrivateCloudResource(Client, data));
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.Avs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvsPrivateCloudData, AvsPrivateCloudResource>(new AvsPrivateCloudData0CollectionResultOfT(PrivateCloudsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAvsSubscriptionResource.GetAvsPrivateClouds"), data => new AvsPrivateCloudResource(Client, data));
+            return new PageableWrapper<AvsPrivateCloudData, AvsPrivateCloudResource>(new PrivateClouds.GetInSubscriptionCollectionResultOfT(PrivateCloudsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAvsSubscriptionResource.GetAvsPrivateClouds"), data => new AvsPrivateCloudResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Avs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvsResourceSkuAsyncCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAvsSubscriptionResource.GetAvsSkus");
+            return new Skus.GetAvsSkusAsyncCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAvsSubscriptionResource.GetAvsSkus");
         }
 
         /// <summary>
@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.Avs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvsResourceSkuCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAvsSubscriptionResource.GetAvsSkus");
+            return new Skus.GetAvsSkusCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAvsSubscriptionResource.GetAvsSkus");
         }
     }
 }

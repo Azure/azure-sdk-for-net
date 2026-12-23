@@ -47,7 +47,7 @@ public class ResponsesServerHostExtensionsTests
         {
             ["ResponsesServer:DefaultModel"] = "gpt-4o",
             ["ResponsesServer:DefaultFetchHistoryCount"] = "42",
-            ["ResponsesServer:SteerableConversations"] = "true",
+            ["ResponsesServer:IsSteeringEnabled"] = "true",
         });
 
         builder.AddResponsesServer("ResponsesServer");
@@ -59,7 +59,7 @@ public class ResponsesServerHostExtensionsTests
         {
             Assert.That(options.DefaultModel, Is.EqualTo("gpt-4o"));
             Assert.That(options.DefaultFetchHistoryCount, Is.EqualTo(42));
-            Assert.That(options.SteerableConversations, Is.True);
+            Assert.That(options.IsSteeringEnabled, Is.True);
         });
     }
 
@@ -134,7 +134,7 @@ public class ResponsesServerHostExtensionsTests
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["Sec:Endpoint"] = "https://proj.example.com/api/projects/p",
-                ["Sec:ResilientBackground"] = "true",
+                ["Sec:IsResilientBackgroundEnabled"] = "true",
                 ["Sec:DefaultFetchHistoryCount"] = "7",
             })
             .Build();
@@ -145,7 +145,7 @@ public class ResponsesServerHostExtensionsTests
         Assert.Multiple(() =>
         {
             Assert.That(settings.Endpoint, Is.EqualTo(new Uri("https://proj.example.com/api/projects/p")));
-            Assert.That(settings.ResilientBackground, Is.True);
+            Assert.That(settings.IsResilientBackgroundEnabled, Is.True);
             Assert.That(settings.DefaultFetchHistoryCount, Is.EqualTo(7));
         });
     }
@@ -170,8 +170,8 @@ public class ResponsesServerHostExtensionsTests
     [TestCase("DefaultFetchHistoryCount", "zero")]
     [TestCase("DefaultFetchHistoryCount", "0")]
     [TestCase("DefaultFetchHistoryCount", "-2")]
-    [TestCase("ResilientBackground", "sometimes")]
-    [TestCase("SteerableConversations", "sometimes")]
+    [TestCase("IsResilientBackgroundEnabled", "sometimes")]
+    [TestCase("IsSteeringEnabled", "sometimes")]
     public void Settings_BindCore_RejectsMalformedValues(string key, string value)
     {
         var config = new ConfigurationBuilder()

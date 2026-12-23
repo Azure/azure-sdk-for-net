@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerLicenseData, SqlServerLicenseResource>(new SqlServerLicenseDataAsyncCollectionResultOfT(_sqlServerLicensesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlServerLicenseCollection.GetAll"), data => new SqlServerLicenseResource(Client, data));
+            return new AsyncPageableWrapper<SqlServerLicenseData, SqlServerLicenseResource>(new SqlServerLicenses.GetByResourceGroupAsyncCollectionResultOfT(_sqlServerLicensesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlServerLicenseCollection.GetAll"), data => new SqlServerLicenseResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerLicenseData, SqlServerLicenseResource>(new SqlServerLicenseDataCollectionResultOfT(_sqlServerLicensesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlServerLicenseCollection.GetAll"), data => new SqlServerLicenseResource(Client, data));
+            return new PageableWrapper<SqlServerLicenseData, SqlServerLicenseResource>(new SqlServerLicenses.GetByResourceGroupCollectionResultOfT(_sqlServerLicensesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlServerLicenseCollection.GetAll"), data => new SqlServerLicenseResource(Client, data));
         }
 
         /// <summary>

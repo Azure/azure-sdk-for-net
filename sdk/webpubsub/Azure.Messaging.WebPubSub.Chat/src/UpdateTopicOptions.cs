@@ -12,7 +12,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         public string Title { get; set; }
 
         /// <summary> Gets or sets the topic state. Null leaves the state unchanged. </summary>
-        public ChatTopicState? State { get; set; }
+        public WebPubSubChatTopicState? State { get; set; }
 
         internal RequestContent ToRequestContent()
         {

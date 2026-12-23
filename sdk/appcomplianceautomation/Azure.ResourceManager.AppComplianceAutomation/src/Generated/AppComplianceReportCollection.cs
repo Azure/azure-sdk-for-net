@@ -301,7 +301,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppComplianceReportData, AppComplianceReportResource>(new AppComplianceReportDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppComplianceReportData, AppComplianceReportResource>(new Report.GetAllAsyncCollectionResultOfT(
                 _reportRestClient,
                 skipToken,
                 maxCount,
@@ -346,7 +346,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppComplianceReportData, AppComplianceReportResource>(new AppComplianceReportDataCollectionResultOfT(
+            return new PageableWrapper<AppComplianceReportData, AppComplianceReportResource>(new Report.GetAllCollectionResultOfT(
                 _reportRestClient,
                 skipToken,
                 maxCount,

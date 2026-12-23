@@ -2430,7 +2430,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualNetworkGatewayConnectionListEntityAsyncCollectionResultOfT(
+            return new VirtualNetworkGateways.GetConnectionsAsyncCollectionResultOfT(
                 _virtualNetworkGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2468,7 +2468,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualNetworkGatewayConnectionListEntityCollectionResultOfT(
+            return new VirtualNetworkGateways.GetConnectionsCollectionResultOfT(
                 _virtualNetworkGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2506,7 +2506,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new RadiusAuthServerAsyncCollectionResultOfT(
+            return new VirtualNetworkGateways.GetRadiusSecretsAsyncCollectionResultOfT(
                 _virtualNetworkGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2544,7 +2544,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new RadiusAuthServerCollectionResultOfT(
+            return new VirtualNetworkGateways.GetRadiusSecretsCollectionResultOfT(
                 _virtualNetworkGatewaysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

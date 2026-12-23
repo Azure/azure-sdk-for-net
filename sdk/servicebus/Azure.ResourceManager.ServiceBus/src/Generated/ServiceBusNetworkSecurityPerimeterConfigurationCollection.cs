@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceBusNetworkSecurityPerimeterConfigurationData, ServiceBusNetworkSecurityPerimeterConfigurationResource>(new ServiceBusNetworkSecurityPerimeterConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ServiceBusNetworkSecurityPerimeterConfigurationData, ServiceBusNetworkSecurityPerimeterConfigurationResource>(new NetworkSecurityPerimeterConfiguration.GetAllAsyncCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.ServiceBus
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceBusNetworkSecurityPerimeterConfigurationData, ServiceBusNetworkSecurityPerimeterConfigurationResource>(new ServiceBusNetworkSecurityPerimeterConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<ServiceBusNetworkSecurityPerimeterConfigurationData, ServiceBusNetworkSecurityPerimeterConfigurationResource>(new NetworkSecurityPerimeterConfiguration.GetAllCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

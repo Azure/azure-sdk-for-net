@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MetricConfigurationData, MetricConfigurationResource>(new MetricConfigurationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<MetricConfigurationData, MetricConfigurationResource>(new MetricConfigurations.GetByMetricsContainerAsyncCollectionResultOfT(
                 _metricConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.Monitor.Workspaces
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MetricConfigurationData, MetricConfigurationResource>(new MetricConfigurationData0CollectionResultOfT(
+            return new PageableWrapper<MetricConfigurationData, MetricConfigurationResource>(new MetricConfigurations.GetByMetricsContainerCollectionResultOfT(
                 _metricConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

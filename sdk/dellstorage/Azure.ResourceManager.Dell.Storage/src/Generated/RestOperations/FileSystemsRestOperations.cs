@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.Dell.Storage
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Dell.Storage/filesystems/", false);
             uri.AppendPath(filesystemName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-03-21", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-03-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Dell.Storage
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Dell.Storage/filesystems/", false);
             uri.AppendPath(filesystemName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-03-21", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-03-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.Dell.Storage
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Dell.Storage/filesystems/", false);
             uri.AppendPath(filesystemName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-03-21", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-03-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.Dell.Storage
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Dell.Storage/filesystems/", false);
             uri.AppendPath(filesystemName, true);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-03-21", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-03-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.Dell.Storage
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Dell.Storage/filesystems", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-03-21", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-03-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.Dell.Storage
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _apiVersion ?? "2025-03-21");
+            uri.UpdateQuery("api-version", _apiVersion ?? "2026-03-01-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.Dell.Storage
             uri.AppendPath("/subscriptions/", false);
             uri.AppendPath(subscriptionId.ToString(), true);
             uri.AppendPath("/providers/Dell.Storage/filesystems", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-03-21", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-03-01-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -195,11 +195,32 @@ namespace Azure.ResourceManager.Dell.Storage
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _apiVersion ?? "2025-03-21");
+            uri.UpdateQuery("api-version", _apiVersion ?? "2026-03-01-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
+            _userAgent.Apply(message);
+            request.Headers.SetValue("Accept", "application/json");
+            return message;
+        }
+
+        internal HttpMessage CreateGetLatestLinkedSaasRequest(Guid subscriptionId, string resourceGroupName, string filesystemName, RequestContext context)
+        {
+            RawRequestUriBuilder uri = new RawRequestUriBuilder();
+            uri.Reset(_endpoint);
+            uri.AppendPath("/subscriptions/", false);
+            uri.AppendPath(subscriptionId.ToString(), true);
+            uri.AppendPath("/resourceGroups/", false);
+            uri.AppendPath(resourceGroupName, true);
+            uri.AppendPath("/providers/Dell.Storage/filesystems/", false);
+            uri.AppendPath(filesystemName, true);
+            uri.AppendPath("/latestLinkedSaaS", false);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-03-01-preview", true);
+            HttpMessage message = Pipeline.CreateMessage();
+            Request request = message.Request;
+            request.Uri = uri;
+            request.Method = RequestMethod.Post;
             _userAgent.Apply(message);
             request.Headers.SetValue("Accept", "application/json");
             return message;

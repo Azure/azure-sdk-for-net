@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OnlineExperimentationWorkspaceData, OnlineExperimentationWorkspaceResource>(new OnlineExperimentationWorkspaceDataAsyncCollectionResultOfT(_onlineExperimentationWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "OnlineExperimentationWorkspaceCollection.GetAll"), data => new OnlineExperimentationWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<OnlineExperimentationWorkspaceData, OnlineExperimentationWorkspaceResource>(new OnlineExperimentationWorkspaces.GetByResourceGroupAsyncCollectionResultOfT(_onlineExperimentationWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "OnlineExperimentationWorkspaceCollection.GetAll"), data => new OnlineExperimentationWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OnlineExperimentationWorkspaceData, OnlineExperimentationWorkspaceResource>(new OnlineExperimentationWorkspaceDataCollectionResultOfT(_onlineExperimentationWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "OnlineExperimentationWorkspaceCollection.GetAll"), data => new OnlineExperimentationWorkspaceResource(Client, data));
+            return new PageableWrapper<OnlineExperimentationWorkspaceData, OnlineExperimentationWorkspaceResource>(new OnlineExperimentationWorkspaces.GetByResourceGroupCollectionResultOfT(_onlineExperimentationWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "OnlineExperimentationWorkspaceCollection.GetAll"), data => new OnlineExperimentationWorkspaceResource(Client, data));
         }
 
         /// <summary>

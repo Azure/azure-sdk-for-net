@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RoutingIntentData, RoutingIntentResource>(new RoutingIntentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RoutingIntentData, RoutingIntentResource>(new RoutingIntent.GetAllAsyncCollectionResultOfT(
                 _routingIntentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RoutingIntentData, RoutingIntentResource>(new RoutingIntentDataCollectionResultOfT(
+            return new PageableWrapper<RoutingIntentData, RoutingIntentResource>(new RoutingIntent.GetAllCollectionResultOfT(
                 _routingIntentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
