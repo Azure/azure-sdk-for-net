@@ -81,9 +81,15 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
                 return successResult;
             }
 
-            var container = registration.BlobServiceClient.GetBlobContainerClient(message.ContainerName);
             string blobName = message.BlobName;
+            if (string.IsNullOrEmpty(message.ContainerName) || string.IsNullOrEmpty(blobName) ||
+                registration.Path.CreateBindingData(new BlobPath(message.ContainerName, blobName)) == null)
+            {
+                Logger.BlobPathMismatch(_logger, functionId, value.MessageId);
+                return successResult;
+            }
 
+            var container = registration.BlobServiceClient.GetBlobContainerClient(message.ContainerName);
             BlobBaseClient blob;
             BlobProperties blobProperties;
 

@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Blob triggers now skip dispatch for blob references that do not match the configured trigger path.
+
 ### Other Changes
 
 ## 5.3.10 (2026-10-09)
