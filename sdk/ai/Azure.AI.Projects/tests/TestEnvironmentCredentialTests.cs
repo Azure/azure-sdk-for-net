@@ -64,6 +64,7 @@ namespace Azure.AI.Projects.Tests
         [TestCase("AZURESUBSCRIPTION_CLIENT_ID")]
         [TestCase("AZURESUBSCRIPTION_SERVICE_CONNECTION_ID")]
         [TestCase("SYSTEM_ACCESSTOKEN")]
+        [TestCase("SYSTEM_OIDCREQUESTURI")]
         public void MissingPipelineMetadataDoesNotFallBackToAnotherIdentity(string name)
         {
             SetPipelineVariables();

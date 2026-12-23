@@ -38,6 +38,7 @@ namespace Azure.AI.Tests.Shared
                 }
 
                 // DefaultAzureCredential can select the agent's managed identity instead of the service connection.
+                GetRequiredPipelineVariable("SYSTEM_OIDCREQUESTURI");
                 return new AzurePipelinesCredential(
                     pipelineTenantId,
                     GetRequiredPipelineVariable("AZURESUBSCRIPTION_CLIENT_ID"),

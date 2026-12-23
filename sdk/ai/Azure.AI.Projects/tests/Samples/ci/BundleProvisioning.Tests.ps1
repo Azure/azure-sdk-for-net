@@ -2,32 +2,36 @@
 # Licensed under the MIT License.
 #Requires -Version 7.2
 
-. (Join-Path $PSScriptRoot 'shared/SampleCiHelpers.ps1')
+BeforeAll {
+    . (Join-Path $PSScriptRoot 'shared/SampleCiHelpers.ps1')
+}
 
 Describe 'Standard Foundry pipeline bindings' {
     It 'uses checked-in provisioning, with no external fetch or integration secrets' {
         $pipeline = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../../../tests.yml') -Raw
-        $pipeline | Should Match 'group: Foundry SDK Env Vars and Secrets'
-        $pipeline | Should Match 'Invoke-BundleProvisioning\.ps1'
-        $pipeline | Should Not Match 'Get-SharedSampleResources|FOUNDRY_SDK_TEST_RESOURCES_URL|MCP_GITHUB_PAT|PROJ_CONN_OPEN_API_KEY'
-        $pipeline | Should Match '(?m)^      MODEL_PUBLISHER: OpenAI\r?$'
-        $pipeline | Should Match 'condition: always\(\)'
-        $pipeline | Should Match 'Remove-SampleResources\.ps1'
+        $pipeline | Should -Match 'group: Foundry SDK Env Vars and Secrets'
+        $pipeline | Should -Match 'Invoke-BundleProvisioning\.ps1'
+        $pipeline | Should -Not -Match 'Get-SharedSampleResources|FOUNDRY_SDK_TEST_RESOURCES_URL|MCP_GITHUB_PAT|PROJ_CONN_OPEN_API_KEY'
+        $pipeline | Should -Match '(?m)^      MODEL_PUBLISHER: OpenAI\r?$'
+        $pipeline | Should -Match 'condition: always\(\)'
+        $pipeline | Should -Match 'Remove-SampleResources\.ps1'
     }
 
     It 'accepts only the six Standard Foundry environment bindings' {
         $expected = 'AZURE_RESOURCE_GROUP', 'AZURE_SUBSCRIPTION_ID', 'AZURE_TENANT_ID',
             'FOUNDRY_AGENT_NAME', 'FOUNDRY_MODEL_NAME', 'FOUNDRY_PROJECT_ENDPOINT'
         $names = @(Get-SampleEnvironmentNames)
-        ($names -join ',') | Should BeExactly ($expected -join ',')
+        ($names -join ',') | Should -BeExactly ($expected -join ',')
         $environment = @{}
         foreach ($name in $expected) { $environment[$name] = 'test-value' }
         Assert-SampleEnvironment -Environment $environment -Names $names
         $environment.Remove('FOUNDRY_MODEL_NAME')
-        { Assert-SampleEnvironment -Environment $environment -Names $names } | Should Throw 'non-secret environment'
+        { Assert-SampleEnvironment -Environment $environment -Names $names } |
+            Should -Throw -ExpectedMessage '*non-secret environment*'
         $environment.FOUNDRY_MODEL_NAME = 'gpt-4.1'
         $environment.ACCESS_TOKEN = 'unit-test-placeholder'
-        { Assert-SampleEnvironment -Environment $environment -Names $names } | Should Throw 'non-secret environment'
+        { Assert-SampleEnvironment -Environment $environment -Names $names } |
+            Should -Throw -ExpectedMessage '*non-secret environment*'
     }
 }
 
@@ -44,9 +48,9 @@ Describe 'Standard Foundry worker orchestration' {
         & {
             function az { throw 'Unconfirmed provisioning must not contact Azure.' }
             { & (Join-Path $PSScriptRoot 'Invoke-BundleProvisioning.ps1') @script:arguments } |
-                Should Throw '-ConfirmProvisioning'
+                Should -Throw -ExpectedMessage '*-ConfirmProvisioning*'
         }
-        Test-Path -LiteralPath $script:outputDirectory | Should Be $false
+        Test-Path -LiteralPath $script:outputDirectory | Should -Be $false
     }
 
     It 'rejects existing output before adopting a previous attempt' {
@@ -54,8 +58,8 @@ Describe 'Standard Foundry worker orchestration' {
         $path = Join-Path $script:outputDirectory 'deployment-state.json'
         Set-Content -LiteralPath $path -Value 'previous-attempt'
         { & (Join-Path $PSScriptRoot 'Invoke-BundleProvisioning.ps1') @script:arguments -ConfirmProvisioning } |
-            Should Throw 'earlier attempt'
-        (Get-Content -LiteralPath $path -Raw).Trim() | Should BeExactly 'previous-attempt'
+            Should -Throw -ExpectedMessage '*earlier attempt*'
+        (Get-Content -LiteralPath $path -Raw).Trim() | Should -BeExactly 'previous-attempt'
     }
 
     It 'resolves a plan before deployment and publishes only a ready environment: <Status>' -TestCases @(
@@ -94,7 +98,7 @@ if (-not $ConfirmProvisioning -or $plan.identityResolution -cne 'Resolved') { th
             }
         } else {
             { & (Join-Path $fixture 'Invoke-BundleProvisioning.ps1') @script:arguments -ConfirmProvisioning } |
-                Should Throw 'not ready'
+                Should -Throw -ExpectedMessage '*not ready*'
             Assert-MockCalled Write-Host -Times 0 -Exactly -Scope It -ParameterFilter {
                 $Object -match '^##vso\[task.setvariable'
             }

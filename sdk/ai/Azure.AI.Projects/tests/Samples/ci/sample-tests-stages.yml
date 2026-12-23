@@ -30,6 +30,21 @@ extends:
               os: linux
             steps:
               - template: /eng/pipelines/templates/steps/install-dotnet.yml
+              - template: /eng/common/pipelines/templates/steps/run-pester-tests.yml
+                parameters:
+                  TargetDirectory: sdk/ai/Azure.AI.Projects/tests/Samples/ci
+                  CustomTestSteps:
+                    - pwsh: |
+                        $config = New-PesterConfiguration
+                        $config.CodeCoverage.Enabled = $true
+                        $config.TestResult.Enabled = $true
+                        $config.TestResult.OutputPath = 'testResults.xml'
+                        $config.TestResult.OutputFormat = 'NUnitXml'
+                        $config.Run.Path = @('SampleTestPlan.Tests.ps1', 'BundleProvisioning.Tests.ps1')
+                        $config.Run.PassThru = $true
+                        $config.Run.Exit = $true
+                        Invoke-Pester -Configuration $config
+                      displayName: Run sample plan Pester tests
               - pwsh: |
                   & ./sdk/ai/Azure.AI.Projects/tests/Samples/ci/New-SampleTestPlan.ps1 `
                     -SelectionKind $env:SAMPLE_SELECTION_KIND -Selection $env:SAMPLE_SELECTION `
