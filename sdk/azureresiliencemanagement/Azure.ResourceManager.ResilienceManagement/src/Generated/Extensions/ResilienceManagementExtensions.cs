@@ -273,6 +273,82 @@ namespace Azure.ResourceManager.ResilienceManagement
         }
 
         /// <summary>
+        /// Gets an object representing a <see cref="RecoveryConfigurationProfileResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResilienceManagementArmClient.GetRecoveryConfigurationProfileResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="RecoveryConfigurationProfileResource"/> object. </returns>
+        public static RecoveryConfigurationProfileResource GetRecoveryConfigurationProfileResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableResilienceManagementArmClient(client).GetRecoveryConfigurationProfileResource(id);
+        }
+
+        /// <summary>
+        /// Gets a collection of <see cref="RecoveryConfigurationProfileCollection"/> objects within the specified scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResilienceManagementArmClient.GetRecoveryConfigurationProfiles(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a collection of <see cref="RecoveryConfigurationProfileResource"/> objects. </returns>
+        public static RecoveryConfigurationProfileCollection GetRecoveryConfigurationProfiles(this ArmClient client, ResourceIdentifier scope)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableResilienceManagementArmClient(client).GetRecoveryConfigurationProfiles(scope);
+        }
+
+        /// <summary>
+        /// Gets a recovery configuration profile.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResilienceManagementArmClient.GetRecoveryConfigurationProfile(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(this ArmClient client, ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableResilienceManagementArmClient(client).GetRecoveryConfigurationProfile(scope, recoveryConfigurationProfileName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets a recovery configuration profile.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResilienceManagementArmClient.GetRecoveryConfigurationProfileAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(this ArmClient client, ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return await GetMockableResilienceManagementArmClient(client).GetRecoveryConfigurationProfileAsync(scope, recoveryConfigurationProfileName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
         /// Gets an object representing a <see cref="RecoveryMembersResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
