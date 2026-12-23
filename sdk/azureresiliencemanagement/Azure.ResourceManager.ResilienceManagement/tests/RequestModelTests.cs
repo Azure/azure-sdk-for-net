@@ -606,6 +606,39 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             }
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MissingAssociationProfileIdsRoundTripThroughPersistence(bool useDefaultWorkload)
+        {
+            var association = useDefaultWorkload
+                ? ArmResilienceManagementModelFactory.RecoveryConfigurationProfileAssociation()
+                : ArmResilienceManagementModelFactory.RecoveryConfigurationProfileAssociation(workloadType: WorkloadType.AzureVm);
+            var options = new ModelReaderWriterOptions("J");
+            BinaryData serialized = ModelReaderWriter.Write(association, options, AzureResourceManagerResilienceManagementContext.Default);
+            using JsonDocument json = JsonDocument.Parse(serialized);
+            Assert.That(json.RootElement.GetProperty("recoveryConfigProfileId").ValueKind, Is.EqualTo(JsonValueKind.Null));
+            var roundTrip = ModelReaderWriter.Read<RecoveryConfigurationProfileAssociation>(
+                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
+
+            Assert.That(roundTrip.RecoveryConfigurationProfileId, Is.Null);
+            Assert.That(roundTrip.WorkloadType, Is.EqualTo(association.WorkloadType));
+            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
+                Is.EqualTo(serialized.ToString()));
+            var profileId = RecoveryConfigurationProfileResource.CreateResourceIdentifier("group", "plan", "profile");
+            foreach (var model in new[] { association, roundTrip })
+            {
+                model.WorkloadType = WorkloadType.AzureVm;
+                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
+                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+                Assert.That(error.Message, Does.Contain(nameof(RecoveryConfigurationProfileAssociation.RecoveryConfigurationProfileId)));
+
+                model.RecoveryConfigurationProfileId = profileId;
+                using JsonDocument wireJson = JsonDocument.Parse(ModelReaderWriter.Write(
+                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+                Assert.That(wireJson.RootElement.GetProperty("recoveryConfigProfileId").GetString(), Is.EqualTo(profileId.ToString()));
+            }
+        }
+
         [TestCase("J", "Latest", "AzureVm")]
         [TestCase("W", "Latest", "AzureVm")]
         [TestCase("J", "FuturePolicy", "FutureWorkload")]

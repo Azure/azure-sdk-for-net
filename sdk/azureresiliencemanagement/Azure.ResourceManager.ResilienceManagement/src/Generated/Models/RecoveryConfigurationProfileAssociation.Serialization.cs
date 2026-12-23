@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             writer.WritePropertyName("workloadType"u8);
             SerializeWorkloadType(writer, options);
             writer.WritePropertyName("recoveryConfigProfileId"u8);
-            writer.WriteStringValue(RecoveryConfigurationProfileId);
+            SerializeRecoveryConfigurationProfileId(writer, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("recoveryConfigProfileId"u8))
                 {
-                    recoveryConfigurationProfileId = new ResourceIdentifier(prop.Value.GetString());
+                    DeserializeRecoveryConfigurationProfileId(prop, ref recoveryConfigurationProfileId);
                     continue;
                 }
                 if (options.Format != "W")
