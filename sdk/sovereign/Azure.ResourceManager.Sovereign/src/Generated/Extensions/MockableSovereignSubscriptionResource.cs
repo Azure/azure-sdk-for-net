@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Sovereign.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SovereignViewData, SovereignViewResource>(new SovereignViewDataAsync0CollectionResultOfT(SovereignViewOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSovereignSubscriptionResource.GetSovereignViews"), data => new SovereignViewResource(Client, data));
+            return new AsyncPageableWrapper<SovereignViewData, SovereignViewResource>(new SovereignViewOperations.GetBySubscriptionAsyncCollectionResultOfT(SovereignViewOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSovereignSubscriptionResource.GetSovereignViews"), data => new SovereignViewResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.Sovereign.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SovereignViewData, SovereignViewResource>(new SovereignViewData0CollectionResultOfT(SovereignViewOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSovereignSubscriptionResource.GetSovereignViews"), data => new SovereignViewResource(Client, data));
+            return new PageableWrapper<SovereignViewData, SovereignViewResource>(new SovereignViewOperations.GetBySubscriptionCollectionResultOfT(SovereignViewOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableSovereignSubscriptionResource.GetSovereignViews"), data => new SovereignViewResource(Client, data));
         }
 
         /// <summary>

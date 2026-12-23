@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityInsightsPackageData, SecurityInsightsPackageResource>(new SecurityInsightsPackageDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SecurityInsightsPackageData, SecurityInsightsPackageResource>(new ContentPackages.GetAllAsyncCollectionResultOfT(
                 _contentPackagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -346,7 +346,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityInsightsPackageData, SecurityInsightsPackageResource>(new SecurityInsightsPackageDataCollectionResultOfT(
+            return new PageableWrapper<SecurityInsightsPackageData, SecurityInsightsPackageResource>(new ContentPackages.GetAllCollectionResultOfT(
                 _contentPackagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

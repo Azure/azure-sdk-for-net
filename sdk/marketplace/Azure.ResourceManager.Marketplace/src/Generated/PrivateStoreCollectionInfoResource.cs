@@ -518,7 +518,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new CollectionOffersByContextAsyncCollectionResultOfT(
+            return new PrivateStoreCollectionOffer.GetPrivateStoreCollectionOffersByContextsAsyncCollectionResultOfT(
                 _privateStoreCollectionOfferRestClient,
                 Guid.Parse(Id.Parent.Name),
                 Guid.Parse(Id.Name),
@@ -557,7 +557,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new CollectionOffersByContextCollectionResultOfT(
+            return new PrivateStoreCollectionOffer.GetPrivateStoreCollectionOffersByContextsCollectionResultOfT(
                 _privateStoreCollectionOfferRestClient,
                 Guid.Parse(Id.Parent.Name),
                 Guid.Parse(Id.Name),
@@ -595,7 +595,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new MarketplaceRuleAsync0CollectionResultOfT(_marketplaceClientRestClient, Guid.Parse(Id.Parent.Name), Guid.Parse(Id.Name), context, "PrivateStoreCollectionInfoResource.QueryRules");
+            return new MarketplaceClient.QueryRulesAsyncCollectionResultOfT(_marketplaceClientRestClient, Guid.Parse(Id.Parent.Name), Guid.Parse(Id.Name), context, "PrivateStoreCollectionInfoResource.QueryRules");
         }
 
         /// <summary>
@@ -627,7 +627,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new MarketplaceRule0CollectionResultOfT(_marketplaceClientRestClient, Guid.Parse(Id.Parent.Name), Guid.Parse(Id.Name), context, "PrivateStoreCollectionInfoResource.QueryRules");
+            return new MarketplaceClient.QueryRulesCollectionResultOfT(_marketplaceClientRestClient, Guid.Parse(Id.Parent.Name), Guid.Parse(Id.Name), context, "PrivateStoreCollectionInfoResource.QueryRules");
         }
 
         /// <summary>

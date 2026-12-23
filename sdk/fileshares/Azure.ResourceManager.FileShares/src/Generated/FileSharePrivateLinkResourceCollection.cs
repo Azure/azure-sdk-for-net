@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.FileShares
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FileSharePrivateLinkResourceData, FileSharePrivateLinkResource>(new FileSharePrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FileSharePrivateLinkResourceData, FileSharePrivateLinkResource>(new PrivateLinkResources.GetAllAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.FileShares
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FileSharePrivateLinkResourceData, FileSharePrivateLinkResource>(new FileSharePrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<FileSharePrivateLinkResourceData, FileSharePrivateLinkResource>(new PrivateLinkResources.GetAllCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DynatraceTagRuleData, DynatraceTagRuleResource>(new DynatraceTagRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DynatraceTagRuleData, DynatraceTagRuleResource>(new TagRules.GetAllAsyncCollectionResultOfT(
                 _tagRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DynatraceTagRuleData, DynatraceTagRuleResource>(new DynatraceTagRuleDataCollectionResultOfT(
+            return new PageableWrapper<DynatraceTagRuleData, DynatraceTagRuleResource>(new TagRules.GetAllCollectionResultOfT(
                 _tagRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

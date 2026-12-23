@@ -36,6 +36,6 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <summary> The AI model to be used for query planning. </summary>
-        internal KnowledgeBaseModelKind Kind { get; set; }
+        public KnowledgeBaseModelKind Kind { get; internal set; }
     }
 }

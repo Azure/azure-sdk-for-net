@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.ApiCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiCenterMetadataSchemaData, ApiCenterMetadataSchemaResource>(new ApiCenterMetadataSchemaDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiCenterMetadataSchemaData, ApiCenterMetadataSchemaResource>(new MetadataSchemas.GetAllAsyncCollectionResultOfT(
                 _metadataSchemasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.ApiCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiCenterMetadataSchemaData, ApiCenterMetadataSchemaResource>(new ApiCenterMetadataSchemaDataCollectionResultOfT(
+            return new PageableWrapper<ApiCenterMetadataSchemaData, ApiCenterMetadataSchemaResource>(new MetadataSchemas.GetAllCollectionResultOfT(
                 _metadataSchemasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

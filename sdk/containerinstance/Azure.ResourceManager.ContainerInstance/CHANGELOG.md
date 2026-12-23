@@ -10,6 +10,17 @@
 
 ### Other Changes
 
+## 1.4.1 (2026-12-12)
+
+### Bugs Fixed
+
+- Fixed JSON wire serialization of `ContainerInstanceAzureFileVolume.UserAssignedIdentityClientId` to use `"userManagedIdentityClientId"` per the `2026-07-01` API specification while keeping the `UserAssignedIdentityClientId` public property name backward-compatible.
+- Preserved the 1.4.0 optional parameter default values on the `[EditorBrowsable(EditorBrowsableState.Never)]` `ArmContainerInstanceModelFactory` compatibility overloads (`ContainerGroupData`, `ContainerGroupProfileData`, `NGroupData`, and `NGroupPatch`), and fixed the `ContainerGroupData` compatibility overload to forward `containerGroupProvisioningState` to `ProvisioningState`.
+- Fixed `ArmContainerInstanceModelFactory.ContainerGroupData` (including the `[EditorBrowsable(EditorBrowsableState.Never)]` `osType` overload), `ContainerInstanceContainer`, and `InitContainerDefinitionContent` to populate every supplied value; several arguments were previously ignored.
+- Fixed `SetTags` and `SetTagsAsync` on `ContainerGroupResource`, `NGroupResource`, `ContainerGroupProfileResource`, and `ContainerGroupSandboxResource` to replace tags with a single PUT instead of deleting the tag resource first.
+- Fixed subscription-scope `GetContainerGroups`, `GetNGroups`, `GetContainerGroupProfiles`, and `GetContainerGroupSandboxes` operations to honor `ArmClientOptions.SetApiVersion` overrides instead of always sending `2026-07-01`.
+- Fixed async paging to honor cancellation tokens passed via `WithCancellation` and updated `AsPages` to accept relative continuation tokens.
+
 ## 1.4.0 (2026-09-04)
 
 ### Features Added

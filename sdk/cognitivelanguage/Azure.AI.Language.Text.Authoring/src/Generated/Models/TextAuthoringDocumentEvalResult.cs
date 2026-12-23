@@ -42,7 +42,7 @@ namespace Azure.AI.Language.Text.Authoring
         }
 
         /// <summary> Represents the project kind. </summary>
-        internal TextAuthoringProjectKind ProjectKind { get; set; }
+        public TextAuthoringProjectKind ProjectKind { get; internal set; }
 
         /// <summary> Represents the document path. </summary>
         public string Location { get; }

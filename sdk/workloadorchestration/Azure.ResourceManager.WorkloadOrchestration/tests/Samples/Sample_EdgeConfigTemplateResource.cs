@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Samples
             // invoke the operation
             ConfigTemplateVersionWithUpdateType body = new ConfigTemplateVersionWithUpdateType(new EdgeConfigTemplateVersionData
             {
-                Properties = new EdgeConfigTemplateVersionProperties("rgricnhvcbqykc"),
+                Properties = EdgeConfigTemplateVersionProperties.FromConfigurationsData(BinaryData.FromObjectAsJson("rgricnhvcbqykc")),
             })
             {
                 UpdateType = EdgeUpdateType.Major,

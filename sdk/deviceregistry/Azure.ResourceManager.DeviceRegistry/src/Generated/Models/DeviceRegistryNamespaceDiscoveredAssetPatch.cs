@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeviceRegistryNamespaceDiscoveredAssetPatch(IDictionary<string, string> tags, NamespaceDiscoveredAssetUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DeviceRegistryNamespaceDiscoveredAssetPatch(IDictionary<string, string> tags, DeviceRegistryNamespaceDiscoveredAssetUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Properties = properties;
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public NamespaceDiscoveredAssetUpdateProperties Properties { get; set; }
+        public DeviceRegistryNamespaceDiscoveredAssetUpdateProperties Properties { get; set; }
     }
 }

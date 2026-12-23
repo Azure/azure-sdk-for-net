@@ -35,8 +35,11 @@ namespace Azure.Provisioning.ApplicationInsights
         public Azure.Provisioning.BicepValue<string> AppId { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> ApplicationId { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ApplicationInsights.ApplicationInsightsApplicationType> ApplicationType { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.ApplicationInsights.ComponentAzureMonitorWorkspaceIngestionMode> AzureMonitorWorkspaceIngestionMode { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> AzureMonitorWorkspaceResourceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> ConnectionString { get { throw null; } }
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> CreatedOn { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> DataCollectionRuleResourceId { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ApplicationInsights.ComponentFlowType> FlowType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> HockeyAppId { get { throw null; } set { } }
@@ -53,6 +56,9 @@ namespace Azure.Provisioning.ApplicationInsights
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> NamePropertiesName { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.Uri> OtlpLogsEndpoint { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.Uri> OtlpMetricsEndpoint { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.Uri> OtlpTracesEndpoint { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.ApplicationInsights.PrivateLinkScopedResourceReference> PrivateLinkScopedResources { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ApplicationInsights.ApplicationInsightsPublicNetworkAccessType> PublicNetworkAccessForIngestion { get { throw null; } set { } }
@@ -75,6 +81,8 @@ namespace Azure.Provisioning.ApplicationInsights
             public static readonly string V2014_08_01;
             public static readonly string V2015_05_01;
             public static readonly string V2020_02_02;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2025_01_23_PREVIEW;
         }
     }
     public enum ApplicationInsightsPublicNetworkAccessType
@@ -197,6 +205,12 @@ namespace Azure.Provisioning.ApplicationInsights
         {
             public static readonly string V2020_11_20;
         }
+    }
+    public enum ComponentAzureMonitorWorkspaceIngestionMode
+    {
+        NotOptedIn = 0,
+        Enabled = 1,
+        Disabled = 2,
     }
     public enum ComponentFlowType
     {

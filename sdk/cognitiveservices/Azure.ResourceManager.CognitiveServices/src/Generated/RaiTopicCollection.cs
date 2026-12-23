@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RaiTopicData, RaiTopicResource>(new RaiTopicDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RaiTopicData, RaiTopicResource>(new RaiTopics.GetAllAsyncCollectionResultOfT(
                 _raiTopicsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RaiTopicData, RaiTopicResource>(new RaiTopicDataCollectionResultOfT(
+            return new PageableWrapper<RaiTopicData, RaiTopicResource>(new RaiTopics.GetAllCollectionResultOfT(
                 _raiTopicsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

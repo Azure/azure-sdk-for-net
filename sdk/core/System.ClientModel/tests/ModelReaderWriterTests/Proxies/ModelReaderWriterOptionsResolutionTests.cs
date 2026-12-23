@@ -1,0 +1,111 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System.ClientModel.Primitives;
+using System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support;
+using System.IO;
+using System.Text.Json;
+using NUnit.Framework;
+
+namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
+{
+    public class ModelReaderWriterOptionsResolutionTests
+    {
+        [TestCase(false, TestName = "ResolveProxy_ReturnsFirstRegistered")]
+        [TestCase(true, TestName = "ResolveProxy_IJsonModel_ReturnsFirstRegistered")]
+        public void ResolveProxy_ReturnsFirstRegistered(bool json)
+        {
+            var options = new ModelReaderWriterOptions("J");
+            var proxy1 = new TrackingProxy();
+            var proxy2 = new TrackingProxy();
+
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
+
+            var model = new SimpleModel();
+            IPersistableModel<SimpleModel> resolved = json
+                ? options.ResolveProxy<SimpleModel>((IJsonModel<SimpleModel>)model)
+                : options.ResolveProxy<SimpleModel>((IPersistableModel<SimpleModel>)model);
+            Assert.IsNull(options.ProxiedModel, "Resolving must not change the options.");
+
+            Assert.AreEqual("{}", resolved.Write(options).ToString());
+            Assert.IsTrue(proxy1.WriteWasCalled);
+            Assert.IsFalse(proxy2.WriteWasCalled);
+            Assert.AreSame(model, proxy1.CapturedProxiedModelOnWrite);
+            Assert.IsNull(options.ProxiedModel);
+        }
+
+        #region ResolveProxy write path with CanHandle declining
+
+        [TestCase(false, TestName = "ResolveProxy_Write_FirstDeclinesSecondHandles")]
+        [TestCase(true, TestName = "ResolveProxy_IJsonModel_FirstDeclinesSecondHandles")]
+        public void ResolveProxy_Write_FirstDeclinesSecondHandles(bool json)
+        {
+            var options = new ModelReaderWriterOptions("J");
+            var proxy1 = new SelectiveWriteProxy(canWrite: false);
+            var proxy2 = new SelectiveWriteProxy(canWrite: true);
+
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
+
+            var model = new SimpleModel();
+            IPersistableModel<SimpleModel> resolved = json
+                ? options.ResolveProxy<SimpleModel>((IJsonModel<SimpleModel>)model)
+                : options.ResolveProxy<SimpleModel>((IPersistableModel<SimpleModel>)model);
+            resolved.Write(options);
+
+            Assert.IsFalse(proxy1.WriteWasCalled, "ResolveProxy should skip proxy1 (CanHandle=false).");
+            Assert.IsTrue(proxy2.WriteWasCalled, "ResolveProxy should select proxy2.");
+            Assert.AreSame(model, proxy2.CapturedProxiedModelOnWrite);
+        }
+
+        [Test]
+        public void ResolveProxy_Write_AllDecline_ReturnsSelf()
+        {
+            var options = new ModelReaderWriterOptions("J");
+            var proxy1 = new SelectiveWriteProxy(canWrite: false);
+            var proxy2 = new SelectiveWriteProxy(canWrite: false);
+
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
+
+            var model = new SimpleModel();
+            var resolved = options.ResolveProxy<SimpleModel>((IPersistableModel<SimpleModel>)model);
+
+            Assert.AreSame(model, resolved,
+                "ResolveProxy should return the model itself when all proxies decline.");
+        }
+
+        #endregion
+
+        [Test]
+        public void ResolveProxy_NullModel_ThrowsArgumentNullException()
+        {
+            var options = new ModelReaderWriterOptions("J");
+            Assert.Throws<ArgumentNullException>(() => options.ResolveProxy<SimpleModel>((IPersistableModel<SimpleModel>)null!));
+            Assert.Throws<ArgumentNullException>(() => options.ResolveProxy<SimpleModel>((IJsonModel<SimpleModel>)null!));
+        }
+
+        [Test]
+        public void ResolveProxy_JsonModelOfObject_UsesProxyForRuntimeType()
+        {
+            var options = new ModelReaderWriterOptions("J");
+            // Serializers that only know the object contract, such as collection writers, still select the proxy
+            // registered for the model's runtime type.
+            var proxy = new ChainProxy(handleRead: true);
+            options.AddProxy(proxy);
+
+            var model = new SimpleModel();
+            var resolved = options.ResolveProxy((IJsonModel<object>)(object)model);
+
+            using var stream = new MemoryStream();
+            using (var writer = new Utf8JsonWriter(stream))
+            {
+                resolved.Write(writer, options);
+            }
+            Assert.AreEqual("{}", BinaryData.FromBytes(stream.ToArray()).ToString());
+            Assert.IsTrue(proxy.WriteWasCalled);
+            Assert.AreSame(model, proxy.CapturedProxiedModelOnWrite);
+        }
+    }
+}

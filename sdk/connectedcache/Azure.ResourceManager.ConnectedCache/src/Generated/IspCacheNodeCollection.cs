@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ConnectedCache
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IspCacheNodeData, IspCacheNodeResource>(new IspCacheNodeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<IspCacheNodeData, IspCacheNodeResource>(new IspCacheNodesOperations.GetByIspCustomerResourceAsyncCollectionResultOfT(
                 _ispCacheNodesOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ConnectedCache
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IspCacheNodeData, IspCacheNodeResource>(new IspCacheNodeDataCollectionResultOfT(
+            return new PageableWrapper<IspCacheNodeData, IspCacheNodeResource>(new IspCacheNodesOperations.GetByIspCustomerResourceCollectionResultOfT(
                 _ispCacheNodesOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

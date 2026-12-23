@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeMachineData, EdgeMachineResource>(new EdgeMachineDataAsyncCollectionResultOfT(_edgeMachinesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeMachineCollection.GetAll"), data => new EdgeMachineResource(Client, data));
+            return new AsyncPageableWrapper<EdgeMachineData, EdgeMachineResource>(new EdgeMachines.GetByResourceGroupAsyncCollectionResultOfT(_edgeMachinesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeMachineCollection.GetAll"), data => new EdgeMachineResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeMachineData, EdgeMachineResource>(new EdgeMachineDataCollectionResultOfT(_edgeMachinesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeMachineCollection.GetAll"), data => new EdgeMachineResource(Client, data));
+            return new PageableWrapper<EdgeMachineData, EdgeMachineResource>(new EdgeMachines.GetByResourceGroupCollectionResultOfT(_edgeMachinesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EdgeMachineCollection.GetAll"), data => new EdgeMachineResource(Client, data));
         }
 
         /// <summary>

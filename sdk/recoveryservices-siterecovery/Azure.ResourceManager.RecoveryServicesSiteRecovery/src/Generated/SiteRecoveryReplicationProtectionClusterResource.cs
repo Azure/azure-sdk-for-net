@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
             {
                 CancellationToken = cancellationToken
             };
-            return new SiteRecoveryClusterRecoveryPointAsyncCollectionResultOfT(
+            return new ClusterRecoveryPoints.GetByReplicationProtectionClusterAsyncCollectionResultOfT(
                 _clusterRecoveryPointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -366,7 +366,7 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
             {
                 CancellationToken = cancellationToken
             };
-            return new SiteRecoveryClusterRecoveryPointCollectionResultOfT(
+            return new ClusterRecoveryPoints.GetByReplicationProtectionClusterCollectionResultOfT(
                 _clusterRecoveryPointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

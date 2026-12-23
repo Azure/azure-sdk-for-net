@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeMachineVolumeData, EdgeMachineVolumeResource>(new EdgeMachineVolumeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeMachineVolumeData, EdgeMachineVolumeResource>(new EdgeMachineVolumes.GetAllAsyncCollectionResultOfT(
                 _edgeMachineVolumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeMachineVolumeData, EdgeMachineVolumeResource>(new EdgeMachineVolumeDataCollectionResultOfT(
+            return new PageableWrapper<EdgeMachineVolumeData, EdgeMachineVolumeResource>(new EdgeMachineVolumes.GetAllCollectionResultOfT(
                 _edgeMachineVolumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -42,7 +42,7 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <summary> This is the base class of an intent prediction. </summary>
-        internal TargetProjectKind TargetProjectKind { get; set; }
+        public TargetProjectKind TargetProjectKind { get; internal set; }
 
         /// <summary> The API version used to call a target service. </summary>
         public string ApiVersion { get; }

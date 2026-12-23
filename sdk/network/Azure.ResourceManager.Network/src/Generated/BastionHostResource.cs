@@ -650,7 +650,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new BastionSessionStateAsyncCollectionResultOfT(
+            return new BastionHosts.DisconnectActiveSessionsAsyncCollectionResultOfT(
                 _bastionHostsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -693,7 +693,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new BastionSessionStateCollectionResultOfT(
+            return new BastionHosts.DisconnectActiveSessionsCollectionResultOfT(
                 _bastionHostsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -846,7 +846,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new BastionShareableLinkAsyncCollectionResultOfT(
+            return new BastionHosts.GetBastionShareableLinkAsyncCollectionResultOfT(
                 _bastionHostsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -889,7 +889,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new BastionShareableLinkCollectionResultOfT(
+            return new BastionHosts.GetBastionShareableLinkCollectionResultOfT(
                 _bastionHostsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

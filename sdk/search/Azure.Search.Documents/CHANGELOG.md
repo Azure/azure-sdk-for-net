@@ -1,14 +1,15 @@
 # Release History
 
-## 12.2.0-beta.2 (Unreleased)
+## 12.2.0-beta.2 (2026-12-21)
 
 ### Features Added
 
-### Breaking Changes
+- Exposed `KnowledgeBaseModel.Kind` (`KnowledgeBaseModelKind`), `KnowledgeSource.Kind` (`KnowledgeSourceKind`), `KnowledgeSourceVectorizer.Kind` and `VectorSearchVectorizer.Kind` (`VectorSearchVectorizerKind`), `KnowledgeBaseActivityRecord.Type` (`KnowledgeBaseActivityRecordType`), `KnowledgeBaseMessageContent.Type` (`KnowledgeBaseMessageContentType`), `KnowledgeBaseReference.Type` (`KnowledgeBaseReferenceType`), and `KnowledgeRetrievalReasoningEffort.Kind` (`KnowledgeRetrievalReasoningEffortKind`).
+- Exposed `McpServerAuthentication.Kind` (`McpServerAuthenticationKind`), `McpServerOutputParsing.Kind` (`McpServerOutputParsingKind`), `SearchIndexKnowledgeSourceBoost.Kind` (`SearchIndexKnowledgeSourceBoostKind`), `VectorSearchAlgorithmConfiguration.Kind` (`VectorSearchAlgorithmKind`), `VectorSearchCompression.Kind` (`VectorSearchCompressionKind`), `VectorQuery.Kind` (`VectorQueryKind`), `VectorQueryTopicGraph.Kind` (`VectorSearchTopicGraphKind`), and `VectorThreshold.Kind` (`VectorThresholdKind`).
 
 ### Bugs Fixed
 
-### Other Changes
+- Fixed `SimpleField`, `SearchableField`, and fields built by `FieldBuilder` serializing `"permissionFilter": null` when no permission filter is set, which caused index create or update requests to fail with HTTP 400 on service versions that don't define `permissionFilter`, such as `2026-04-01`. ([#65632](https://github.com/Azure/azure-sdk-for-net/issues/65632))
 
 ## 12.2.0-beta.1 (2026-11-20)
 

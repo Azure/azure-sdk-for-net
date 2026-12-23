@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceVirtualNetworkData, AppServicePlanVirtualNetworkConnectionResource>(new AppServicePlanVirtualNetworkConnectionCollectionGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppServiceVirtualNetworkData, AppServicePlanVirtualNetworkConnectionResource>(new VnetInfoResources.GetVnetsAsyncCollectionResultOfT(
                 _vnetInfoResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceVirtualNetworkData, AppServicePlanVirtualNetworkConnectionResource>(new AppServicePlanVirtualNetworkConnectionCollectionGetAllCollectionResultOfT(
+            return new PageableWrapper<AppServiceVirtualNetworkData, AppServicePlanVirtualNetworkConnectionResource>(new VnetInfoResources.GetVnetsCollectionResultOfT(
                 _vnetInfoResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
