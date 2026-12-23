@@ -84,6 +84,8 @@ Keep the management generator dependency in `package.json` aligned with
 `eng/centralpackagemanagement/Directory.Generation.Packages.props`. Match the
 remaining npm generator dependencies and TypeSpec versions to the selected
 management generator release, and keep `Azure.Generator` aligned with
-`AzureGeneratorVersion` without a provisioning-specific CPM override. After
-updating the pins, run `npm install` in this directory, then run
+`AzureGeneratorVersion` without a provisioning-specific CPM override. The
+provisioning CPM override pins the exact unbranded generator version required
+by that Azure generator release while the shared generator uses an older
+version. After updating the pins, run `npm install` in this directory, then run
 `eng/scripts/Generate.ps1` to regenerate and build both local fixtures.

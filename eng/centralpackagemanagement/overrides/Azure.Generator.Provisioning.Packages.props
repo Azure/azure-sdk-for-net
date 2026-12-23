@@ -1,0 +1,8 @@
+<Project>
+  <!-- Match the dependencies required by the pinned Azure and management generators. -->
+  <ItemGroup>
+    <PackageVersion Update="Azure.Core" Version="1.65.1" />
+    <PackageVersion Update="Microsoft.TypeSpec.Generator.ClientModel" Version="[1.0.0-alpha.20261214.7]" />
+    <PackageVersion Update="Microsoft.TypeSpec.Generator.Input" Version="[1.0.0-alpha.20261214.7]" />
+  </ItemGroup>
+</Project>
