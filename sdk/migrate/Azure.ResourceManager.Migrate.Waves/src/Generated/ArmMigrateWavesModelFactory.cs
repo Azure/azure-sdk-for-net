@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
         /// <param name="sasUri"> The read-only SAS URI for the exported error CSV. </param>
         /// <param name="expiresOn"> The expiry timestamp (UTC) for the error CSV SAS URI. </param>
         /// <returns> A new <see cref="Models.CreateWavesFromPlanResult"/> instance for mocking. </returns>
-        public static CreateWavesFromPlanResult CreateWavesFromPlanResult(int totalWaves = default, int succeededWaves = default, int failedWaves = default, int skippedWaves = default, string sasUri = default, DateTimeOffset? expiresOn = default)
+        public static CreateWavesFromPlanResult CreateWavesFromPlanResult(int totalWaves = default, int succeededWaves = default, int failedWaves = default, int skippedWaves = default, Uri sasUri = default, DateTimeOffset? expiresOn = default)
         {
             return new CreateWavesFromPlanResult(
                 totalWaves,
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
         /// <param name="sasUri"> The write-targeted SAS URI to which the caller should PUT the CSV payload. </param>
         /// <param name="expiresOn"> The UTC expiration timestamp of the returned SAS URI. </param>
         /// <returns> A new <see cref="Models.WavePlanUploadUriResult"/> instance for mocking. </returns>
-        public static WavePlanUploadUriResult WavePlanUploadUriResult(string sasUri = default, DateTimeOffset expiresOn = default)
+        public static WavePlanUploadUriResult WavePlanUploadUriResult(Uri sasUri = default, DateTimeOffset expiresOn = default)
         {
             return new WavePlanUploadUriResult(sasUri, expiresOn, default);
         }

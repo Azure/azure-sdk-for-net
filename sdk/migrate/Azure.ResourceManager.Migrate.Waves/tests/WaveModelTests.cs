@@ -125,6 +125,48 @@ namespace Azure.ResourceManager.Migrate.Waves.Tests
         }
 
         [Test]
+        public void WavePlanUploadSasUriPreservesEscapedAddress()
+        {
+            const string address = "https://example.test/wave%20plan.csv?sp=w&sig=fake%2Bsignature%3D";
+            var result = ModelReaderWriter.Read<WavePlanUploadUriResult>(
+                BinaryData.FromString("{\"sasUri\":\"" + address + "\",\"expirationTime\":\"2026-12-23T12:00:00Z\"}"),
+                ModelReaderWriterOptions.Json, AzureResourceManagerMigrateWavesContext.Default);
+
+            Assert.That(result.SasUri.AbsoluteUri, Is.EqualTo(address));
+            var factoryResult = ArmMigrateWavesModelFactory.WavePlanUploadUriResult(
+                sasUri: result.SasUri, expiresOn: result.ExpiresOn);
+            using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(factoryResult, ModelReaderWriterOptions.Json,
+                AzureResourceManagerMigrateWavesContext.Default));
+            Assert.That(json.RootElement.GetProperty("sasUri").GetString(), Is.EqualTo(address));
+        }
+
+        [Test]
+        public void CreateWavesErrorReportSasUriPreservesEscapedAddress()
+        {
+            const string address = "https://example.test/error%20report.csv?sp=r&sig=fake%2Bsignature%3D";
+            var result = ModelReaderWriter.Read<CreateWavesFromPlanResult>(
+                BinaryData.FromString("{\"totalWaves\":1,\"succeededWaves\":0,\"failedWaves\":1,\"skippedWaves\":0," +
+                    "\"sasUri\":\"" + address + "\"}"),
+                ModelReaderWriterOptions.Json, AzureResourceManagerMigrateWavesContext.Default);
+
+            Assert.That(result.SasUri.AbsoluteUri, Is.EqualTo(address));
+            var factoryResult = ArmMigrateWavesModelFactory.CreateWavesFromPlanResult(sasUri: result.SasUri);
+            using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(factoryResult, ModelReaderWriterOptions.Json,
+                AzureResourceManagerMigrateWavesContext.Default));
+            Assert.That(json.RootElement.GetProperty("sasUri").GetString(), Is.EqualTo(address));
+        }
+
+        [TestCase("{}")]
+        [TestCase("{\"sasUri\":null}")]
+        public void MissingCreateWavesErrorReportSasUriRemainsNull(string json)
+        {
+            var result = ModelReaderWriter.Read<CreateWavesFromPlanResult>(BinaryData.FromString(json),
+                ModelReaderWriterOptions.Json, AzureResourceManagerMigrateWavesContext.Default);
+
+            Assert.That(result.SasUri, Is.Null);
+        }
+
+        [Test]
         public void TaskSummaryFlattensNestedStatusCountsWithoutChangingWireShape()
         {
             string taskId = ProjectId + "/tasks/task";

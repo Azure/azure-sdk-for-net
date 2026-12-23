@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
             if (options.Format != "W")
             {
                 writer.WritePropertyName("sasUri"u8);
-                writer.WriteStringValue(SasUri);
+                writer.WriteStringValue(SasUri.AbsoluteUri);
             }
             if (options.Format != "W")
             {
@@ -134,14 +134,14 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
             {
                 return null;
             }
-            string sasUri = default;
+            Uri sasUri = default;
             DateTimeOffset expiresOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("sasUri"u8))
                 {
-                    sasUri = prop.Value.GetString();
+                    sasUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("expirationTime"u8))

@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
         /// <param name="sasUri"> The write-targeted SAS URI to which the caller should PUT the CSV payload. </param>
         /// <param name="expiresOn"> The UTC expiration timestamp of the returned SAS URI. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WavePlanUploadUriResult(string sasUri, DateTimeOffset expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WavePlanUploadUriResult(Uri sasUri, DateTimeOffset expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SasUri = sasUri;
             ExpiresOn = expiresOn;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
         }
 
         /// <summary> The write-targeted SAS URI to which the caller should PUT the CSV payload. </summary>
-        public string SasUri { get; }
+        public Uri SasUri { get; }
 
         /// <summary> The UTC expiration timestamp of the returned SAS URI. </summary>
         public DateTimeOffset ExpiresOn { get; }

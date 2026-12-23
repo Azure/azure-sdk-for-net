@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
     {
         public static Azure.ResourceManager.Migrate.Waves.Models.ArtifactProperties ArtifactProperties(Azure.Core.ResourceIdentifier artifactId = null, string versionId = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Waves.Models.CreateWavesFromPlanContent CreateWavesFromPlanContent(Azure.Core.ResourceIdentifier assessmentArmId = null, string migrationPath = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Migrate.Waves.Models.WaveSelectionItem> waveSelection = null) { throw null; }
-        public static Azure.ResourceManager.Migrate.Waves.Models.CreateWavesFromPlanResult CreateWavesFromPlanResult(int totalWaves = 0, int succeededWaves = 0, int failedWaves = 0, int skippedWaves = 0, string sasUri = null, System.DateTimeOffset? expiresOn = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.ResourceManager.Migrate.Waves.Models.CreateWavesFromPlanResult CreateWavesFromPlanResult(int totalWaves = 0, int succeededWaves = 0, int failedWaves = 0, int skippedWaves = 0, System.Uri sasUri = null, System.DateTimeOffset? expiresOn = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.Migrate.Waves.Models.GenerateWavePlanContent GenerateWavePlanContent(Azure.Core.ResourceIdentifier assessmentArmId = null, string migrationPath = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Waves.Models.GenerateWavePlanResult GenerateWavePlanResult(string wavePlanName = null, Azure.ResourceManager.Migrate.Waves.Models.MigrateWavesProvisioningState provisioningState = default(Azure.ResourceManager.Migrate.Waves.Models.MigrateWavesProvisioningState), Azure.ResourceManager.Migrate.Waves.Models.PlanSource planSource = default(Azure.ResourceManager.Migrate.Waves.Models.PlanSource), Azure.Core.ResourceIdentifier assessmentArmId = null, string migrationPath = null, Azure.ResourceManager.Migrate.Waves.Models.ArtifactProperties artifactProperties = null, Azure.ResourceManager.Migrate.Waves.Models.WavePlanSummary summary = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Waves.Models.GetWavePlansContent GetWavePlansContent(Azure.Core.ResourceIdentifier assessmentArmId = null, string migrationPath = null) { throw null; }
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
         public static Azure.ResourceManager.Migrate.Waves.Models.WavePlanListItem WavePlanListItem(string wavePlanName = null, Azure.Core.ResourceIdentifier assessmentArmId = null, string migrationPath = null, Azure.ResourceManager.Migrate.Waves.Models.MigrateWavesProvisioningState provisioningState = default(Azure.ResourceManager.Migrate.Waves.Models.MigrateWavesProvisioningState), Azure.ResourceManager.Migrate.Waves.Models.PlanSource planSource = default(Azure.ResourceManager.Migrate.Waves.Models.PlanSource), Azure.ResourceManager.Migrate.Waves.Models.ArtifactProperties artifactProperties = null, Azure.ResourceManager.Migrate.Waves.Models.WavePlanSummary summary = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Waves.Models.WavePlanSummary WavePlanSummary(int numberOfWaves = 0, string risk = null, string confidence = null) { throw null; }
         public static Azure.ResourceManager.Migrate.Waves.Models.WavePlanUploadUriContent WavePlanUploadUriContent(Azure.Core.ResourceIdentifier assessmentArmId = null, string migrationPath = null, string sasVersionId = null) { throw null; }
-        public static Azure.ResourceManager.Migrate.Waves.Models.WavePlanUploadUriResult WavePlanUploadUriResult(string sasUri = null, System.DateTimeOffset expiresOn = default(System.DateTimeOffset)) { throw null; }
+        public static Azure.ResourceManager.Migrate.Waves.Models.WavePlanUploadUriResult WavePlanUploadUriResult(System.Uri sasUri = null, System.DateTimeOffset expiresOn = default(System.DateTimeOffset)) { throw null; }
         public static Azure.ResourceManager.Migrate.Waves.Models.WaveSelectionItem WaveSelectionItem(string waveName = null, string waveDisplayName = null) { throw null; }
     }
     public partial class ArtifactProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Migrate.Waves.Models.ArtifactProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Migrate.Waves.Models.ArtifactProperties>
@@ -358,7 +358,7 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
         internal CreateWavesFromPlanResult() { }
         public System.DateTimeOffset? ExpiresOn { get { throw null; } }
         public int FailedWaves { get { throw null; } }
-        public string SasUri { get { throw null; } }
+        public System.Uri SasUri { get { throw null; } }
         public int SkippedWaves { get { throw null; } }
         public int SucceededWaves { get { throw null; } }
         public int TotalWaves { get { throw null; } }
@@ -840,7 +840,7 @@ namespace Azure.ResourceManager.Migrate.Waves.Models
     {
         internal WavePlanUploadUriResult() { }
         public System.DateTimeOffset ExpiresOn { get { throw null; } }
-        public string SasUri { get { throw null; } }
+        public System.Uri SasUri { get { throw null; } }
         protected virtual Azure.ResourceManager.Migrate.Waves.Models.WavePlanUploadUriResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Migrate.Waves.Models.WavePlanUploadUriResult PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
