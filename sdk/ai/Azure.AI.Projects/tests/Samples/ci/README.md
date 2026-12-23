@@ -1,6 +1,6 @@
 # .NET Foundry live sample pipeline
 
-[tests.yml](../../../tests.yml)
+[tests.yml](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/tests.yml)
 provisions a Standard Foundry project for each active sample
 worker, runs the .NET live samples, and cleans up the worker's temporary resource
 group even when provisioning or tests fail. Queueing it authorizes billable
@@ -8,7 +8,7 @@ resources. There is no automatic CI or PR trigger.
 
 ## Resources
 
-[main.bicep](./shared/infra/main.bicep) uses templates checked into the .NET
+[main.bicep](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/tests/Samples/ci/shared/infra/main.bicep) uses templates checked into the .NET
 SDK to create:
 
 - A Foundry account and project.
@@ -148,12 +148,10 @@ The worker publishes `FOUNDRY_PROJECT_ENDPOINT`, `FOUNDRY_MODEL_NAME`,
 read process environment variables rather than bootstrapping resources or
 loading the legacy encrypted test-resource environment file.
 
-The optional `New-SampleDeploymentPlan.ps1` adapter accepts the .NET queue
-manifest emitted by `New-SampleTestPlan.ps1`; it does not scan Python samples.
-`Invoke-SampleProvisioning.ps1` validates .NET assignments and rejects duplicate
-test IDs across queues before shared batch admission. The active pipeline uses
-the discovery matrix and `Invoke-BundleProvisioning.ps1`, so empty queues never
-start provisioning.
+Each worker plans, resolves identities, and provisions only its own bundle
+through `Invoke-BundleProvisioning.ps1`; empty queues never start provisioning.
+There is no batch admission step: workers do not check aggregate quota across
+queues or look for leftover sample resource groups from earlier runs.
 The permanent identity bootstrap is maintained only in
 [foundry-sdk-test-resources](https://dev.azure.com/msdata/Vienna/_git/foundry-sdk-test-resources?path=/shared-identities/infra).
 Neither SDK contains a copy. Administrators provision identities from that
@@ -166,8 +164,10 @@ State is written before the first deployment mutation, including on partial
 failure. Cleanup verifies the exact subscription, pipeline run, queue, RG ID,
 and ownership tags before deletion. Hard cancellation, agent loss, or Azure
 errors can still prevent cleanup. Expiry tags do not automatically delete
-resources; inspect the saved state before manual cleanup and wait for cleanup
-to finish before queueing another run.
+resources; inspect the saved state before manual cleanup. Nothing in the
+pipeline blocks a new run while an earlier run's resources remain, so confirm
+that earlier cleanup finished (no resource groups tagged
+`purpose=azure-ai-projects-sample-ci` remain) before queueing another run.
 Agents test teardown propagates read and deletion authorization failures rather
 than treating HTTP 403 as successful cleanup, including outside this pipeline.
 

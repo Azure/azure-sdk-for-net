@@ -7,9 +7,8 @@
 Validates infrastructure plans and provisions Azure resources for any SDK language.
 
 .DESCRIPTION
-Admission mode resolves shared identities and checks batch capacity
-before provisioning workers start. Provision mode requires -ConfirmProvisioning, creates
-a fresh run-owned resource group, and deploys Standard Foundry with its required
+Requires -ConfirmProvisioning and a plan whose shared identities are already resolved.
+Creates a fresh run-owned resource group and deploys Standard Foundry with its required
 Storage, Cosmos DB, and Search services and one model. Sample selection does not
 change the deployment.
 
@@ -18,54 +17,20 @@ status, non-secret environment bindings, and resource inventories for subsequent
 cleanup steps. This script does not execute samples or delete the deployed resources.
 #>
 
-[CmdletBinding(DefaultParameterSetName = 'Provision')]
+[CmdletBinding()]
 param(
-    [Parameter(Mandatory, ParameterSetName = 'Provision')] [string] $PlanPath,
-    [Parameter(Mandatory, ParameterSetName = 'Provision')] [string] $StatePath,
-    [Parameter(Mandatory, ParameterSetName = 'Provision')] [ValidateSet('q1', 'q2', 'q3', 'q4')] [string] $QueueName,
-    [Parameter(ParameterSetName = 'Provision')] [switch] $ConfirmProvisioning,
-    [Parameter(Mandatory, ParameterSetName = 'Admission')] [string] $BatchPlanDirectory,
-    [Parameter(ParameterSetName = 'Admission')] [string] $ResolvedPlanDirectory
+    [Parameter(Mandatory)] [string] $PlanPath,
+    [Parameter(Mandatory)] [string] $StatePath,
+    [Parameter(Mandatory)] [ValidateSet('q1', 'q2', 'q3', 'q4')] [string] $QueueName,
+    [switch] $ConfirmProvisioning
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'SampleCiHelpers.ps1')
-if ($PSCmdlet.ParameterSetName -eq 'Admission') {
-    $files = @(Get-ChildItem -LiteralPath $BatchPlanDirectory -Filter 'deployment-plan.json' -Recurse -File)
-    if ($files.Count -lt 1 -or $files.Count -gt 4) { throw 'Expected one to four fresh queue plans.' }
-    $plans = @(foreach ($file in $files) {
-        $queue = Split-Path -Leaf (Split-Path -Parent $file.FullName)
-        $item = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json -AsHashtable
-        Assert-SampleRunPlan -Plan $item -QueueName $queue
-        $item
-    })
-    $null = Set-SampleSubscriptionContext -Plan $plans[0]
-    # Resolve each immutable offline name intent before any capacity check/write.
-    # No unresolved artifact is ever used by provisioning workers.
-    $resolvedPlans = @()
-    foreach ($item in $plans) {
-        $resolvedPlans += $(if ($item.ContainsKey('identityResolution') -and $item.identityResolution -ceq 'Pending') {
-            Resolve-SampleIdentitySelection -Plan $item
-        } else { $item })
-    }
-    $plans = $resolvedPlans
-    $null = Get-SampleSharedIdentities -Plan $plans[0]
-    Assert-SampleBatchCapacity -Plans $plans
-    if ($ResolvedPlanDirectory) {
-        # Workers consume these resolved plans, not a second identity lookup that could select different identities.
-        if (Test-Path -LiteralPath $ResolvedPlanDirectory) { throw 'Resolved plan output already exists; refusing to overwrite an earlier admission.' }
-        foreach ($item in $plans) {
-            $directory = Join-Path $ResolvedPlanDirectory $item.queueName
-            $null = New-Item -ItemType Directory -Path $directory -Force
-            $item | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath (Join-Path $directory 'deployment-plan.json') -Encoding utf8
-        }
-    }
-    return
-}
 if (-not $ConfirmProvisioning) { throw 'Provisioning is disabled by default. Use -ConfirmProvisioning only for an explicitly requested live run.' }
 $plan = Get-Content -LiteralPath $PlanPath -Raw | ConvertFrom-Json -AsHashtable
 Assert-SampleRunPlan -Plan $plan -QueueName $QueueName
-if ($plan.ContainsKey('identityResolution') -and $plan.identityResolution -cne 'Resolved') { throw 'Only an admitted, resolved identity plan may provision resources.' }
+if ($plan.ContainsKey('identityResolution') -and $plan.identityResolution -cne 'Resolved') { throw 'Only a resolved identity plan may provision resources.' }
 # A retry must get fresh ownership and state; adopting an earlier attempt could make cleanup target its resources.
 if (Test-Path -LiteralPath $StatePath) { throw 'Deployment state already exists. Do not adopt or overwrite a previous attempt.' }
 $runnerIdentity = Set-SampleSubscriptionContext -Plan $plan
@@ -76,7 +41,7 @@ if ($exists) { throw 'The generated resource group already exists. No existing g
 Assert-SampleRegionAvailability -SubscriptionId $subscription -Location $plan.location
 $identities = Get-SampleSharedIdentities -Plan $plan
 
-# Recheck live availability after batch admission because another deployment may have consumed capacity.
+# Check live availability for this worker; preflight does not reserve capacity across parallel workers.
 $catalog = @(Invoke-SampleAzure -Arguments @('cognitiveservices', 'model', 'list', '--location', $plan.location, '--subscription', $subscription))
 $sampleModel = Resolve-SampleModel -Catalog $catalog -Name $plan.sampleModel.name -Version $plan.sampleModel.version `
     -Sku $plan.sampleModel.sku -Capacity $plan.sampleModel.capacity

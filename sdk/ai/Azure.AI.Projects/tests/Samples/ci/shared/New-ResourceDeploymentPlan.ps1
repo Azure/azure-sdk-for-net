@@ -9,7 +9,7 @@ Creates an offline infrastructure plan usable by any SDK language.
 Requires explicit target subscription and tenant environment variables. Generates fresh
 ownership metadata and discovers non-secret bindings from infra/main.bicep. No test
 manifest, SDK package, Python runtime, Azure login, or service call is required.
-Admission resolves existing shared identities before a worker can deploy this plan.
+The caller resolves existing shared identities before a worker can deploy this plan.
 #>
 [CmdletBinding()]
 param(

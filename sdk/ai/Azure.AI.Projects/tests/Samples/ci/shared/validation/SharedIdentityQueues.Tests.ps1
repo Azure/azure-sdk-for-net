@@ -3,7 +3,6 @@
 #Requires -Version 7.2
 
 . (Join-Path $PSScriptRoot '../SampleCiHelpers.ps1')
-. (Join-Path $PSScriptRoot '..\..\SampleTestPlanHelpers.ps1')
 
 function Invoke-QueueTestEnvironment {
     param([Parameter(Mandatory)] [scriptblock] $Test)
@@ -38,38 +37,16 @@ function Invoke-QueueTestEnvironment {
     }
 }
 
-function New-TestQueueAssignments {
-    param([ValidateRange(1, 4)] [int] $Count = 4)
-
-    $tests = @(
-        @{ package = 'Azure.AI.Projects'; name = 'AgentsBasics'; fullName = 'Azure.AI.Projects.Tests.Samples.Sample_AIAgents(False).AgentsBasics' }
-        @{ package = 'Azure.AI.Extensions.OpenAI'; name = 'AzureFunction'; fullName = 'Azure.AI.Extensions.OpenAI.Tests.Samples.Sample_AzureFunction(False).AzureFunction' }
-        @{ package = 'Azure.AI.Projects'; name = 'EvaluationsExample'; fullName = 'Azure.AI.Projects.Tests.Samples.Evaluation.Sample_Evaluations(False).EvaluationsExample' }
-        @{ package = 'Azure.AI.Projects'; name = 'EvaluationsAIAssistedExample'; fullName = 'Azure.AI.Projects.Tests.Samples.Evaluation.Sample_EvaluationsAIAssisted(False).EvaluationsAIAssistedExample' }
-    )
-    return (New-SampleQueuePlan -Tests $tests[0..($Count - 1)] -Pool unit -Image unit).queues
-}
-
 function New-OfflineQueuePlan {
     param([Parameter(Mandatory)] [string] $OutputDirectory, [string] $QueueName = 'q1',
         [string] $IdentityResourceGroup = 'rg-azsdk-identities-westus3-102826_164519',
-        [string] $NameSuffix = 'westus3-102826_164519', [string] $Location = 'westus3',
-        [hashtable] $Assignment = (New-TestQueueAssignments)[$QueueName])
+        [string] $NameSuffix = 'westus3-102826_164519', [string] $Location = 'westus3')
 
     $null = New-Item -ItemType Directory -Path $OutputDirectory -Force
-    $planScript = Join-Path $PSScriptRoot '..\..\New-SampleDeploymentPlan.ps1'
-    $selectionArguments = @{}
-    if ($Assignment) {
-        $manifest = Join-Path $OutputDirectory 'selected-tests.json'
-        $Assignment | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $manifest -Encoding utf8
-        $selectionArguments.SelectionManifest = $manifest
-    } else {
-        $planScript = Join-Path $PSScriptRoot '..\New-ResourceDeploymentPlan.ps1'
-    }
-    & $planScript @selectionArguments -OutputDirectory $OutputDirectory -QueueName $QueueName `
+    & (Join-Path $PSScriptRoot '..\New-ResourceDeploymentPlan.ps1') -OutputDirectory $OutputDirectory -QueueName $QueueName `
         -DefinitionId $env:SYSTEM_DEFINITIONID -BuildId $env:BUILD_BUILDID -JobAttempt $env:SYSTEM_JOBATTEMPT -IdentityResourceGroup $IdentityResourceGroup
     $plan = Get-Content -LiteralPath (Join-Path $OutputDirectory 'deployment-plan.json') -Raw | ConvertFrom-Json -AsHashtable
-    # Explicit fixture admission only: the live resolver is covered by IdentityResolution.Tests.ps1.
+    # Explicit fixture resolution only: the live resolver is covered by IdentityResolution.Tests.ps1.
     $plan.identityResolution = 'Resolved'; $plan.location = $Location
     $plan.sharedIdentities = Get-QueueTestIdentityIds -ResourceGroup $IdentityResourceGroup -NameSuffix $NameSuffix
     $plan.identityOwner = '0123456789abcdef0123456789abcdef'
@@ -82,13 +59,10 @@ function New-OfflineQueuePlan {
 }
 
 function New-OfflineQueuePlans {
-    param([Parameter(Mandatory)] [string] $OutputDirectory, [ValidateRange(1, 4)] [int] $Count = 4,
-        [switch] $InfrastructureOnly)
+    param([Parameter(Mandatory)] [string] $OutputDirectory, [ValidateRange(1, 4)] [int] $Count = 4)
 
-    $assignments = New-TestQueueAssignments -Count $Count
-    foreach ($queue in $assignments.Keys) {
-        $assignment = if (-not $InfrastructureOnly) { $assignments[$queue] }
-        New-OfflineQueuePlan -OutputDirectory (Join-Path $OutputDirectory $queue) -QueueName $queue -Assignment $assignment
+    foreach ($queue in @(1..$Count | ForEach-Object { "q$_" })) {
+        New-OfflineQueuePlan -OutputDirectory (Join-Path $OutputDirectory $queue) -QueueName $queue
     }
 }
 
@@ -112,7 +86,6 @@ Describe 'Offline queue ownership and deployment plans' {
     It 'creates four unique run-owned groups while binding the same three Standard Foundry identities' {
         Invoke-QueueTestEnvironment {
             $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'plans'))
-            $assignments = New-TestQueueAssignments
             $expectedIdentities = Get-QueueTestIdentityIds
             $plans.Count | Should Be 4
             ($plans.queueName -join ',') | Should Be 'q1,q2,q3,q4'
@@ -125,9 +98,6 @@ Describe 'Offline queue ownership and deployment plans' {
                 $plan.subscriptionId | Should Be $env:AZURE_SUBSCRIPTION_ID
                 $plan.tenantId | Should Be $env:AZURE_TENANT_ID
                 $plan.ContainsKey('provisionMcp') | Should Be $false
-                @($plan.selectedTests).Count | Should Be 1
-                $plan.selectedTests[0].fullName | Should BeExactly $assignments[$plan.queueName].selectedTests[0].fullName
-                $plan.filter | Should BeExactly $assignments[$plan.queueName].filter
                 $plan.sharedIdentities.Count | Should Be 3
                 foreach ($purpose in $expectedIdentities.Keys) {
                     $plan.sharedIdentities[$purpose] | Should Be $expectedIdentities[$purpose]
@@ -181,7 +151,7 @@ Describe 'Offline queue ownership and deployment plans' {
             $plan = New-OfflineQueuePlan -OutputDirectory $directory -QueueName q2
             $planPath = Join-Path $directory 'deployment-plan.json'
             $statePath = Join-Path $TestDrive 'q1-state.json'
-            $provisioningScript = Join-Path $PSScriptRoot '../../Invoke-SampleProvisioning.ps1'
+            $provisioningScript = Join-Path $PSScriptRoot '../Invoke-ResourceProvisioning.ps1'
             { & $provisioningScript -PlanPath $planPath -StatePath $statePath -QueueName q1 -ConfirmProvisioning } |
                 Should Throw 'different test queue'
             $plan.queueName | Should Be 'q2'
@@ -449,192 +419,6 @@ Describe 'Bootstrap-owned shared identity bindings' {
                 ($Arguments -join ' ') -match 'Microsoft.Authorization/roleAssignments'
             }
             $script:queueAzureCalls.Count | Should Be 0
-        }
-    }
-}
-
-Describe 'Aggregate four-queue capacity admission' {
-    BeforeEach {
-        $script:batchCapacityFixture = @{
-            subscriptionId = '11111111-1111-1111-1111-111111111111'
-            account = @{ name = @{ value = 'AccountCount' }; currentValue = 0; limit = 4; unit = 'Count' }
-            search = @{ name = @{ value = 'standard' }; currentValue = 0; limit = 4; unit = 'Count' }
-            model = @{ name = @{ value = 'OpenAI.GlobalStandard.gpt5v' }; currentValue = 0; limit = 40 }
-            leftovers = @()
-            catalog = @(@{ model = @{
-                name = 'gpt-5.2'; format = 'OpenAI'; version = '2025-12-11'; isDefaultVersion = $true
-                skus = @(@{
-                    name = 'GlobalStandard'; usageName = 'OpenAI.GlobalStandard.gpt5v'
-                    capacity = @{ minimum = 1; maximum = 100; step = 1 }
-                })
-            } })
-        }
-        Mock Assert-SampleRegionAvailability { }
-        Mock Invoke-RestMethod { throw 'Capacity unit tests must not contact the network.' }
-        Mock Invoke-SampleAzure {
-            param($Arguments, $Sensitive)
-            $subscription = $script:batchCapacityFixture.subscriptionId
-            $command = $Arguments -join '|'
-            if ($Sensitive -and $command -ceq "group|list|--subscription|$subscription|--query|[?tags.purpose=='azure-ai-projects-sample-ci'].{id:id,name:name}") {
-                return $script:batchCapacityFixture.leftovers
-            }
-            if (-not $Sensitive -and $command -ceq "cognitiveservices|usage|list|--location|westus3|--subscription|$subscription") {
-                return @($script:batchCapacityFixture.account, $script:batchCapacityFixture.model)
-            }
-            if ($Sensitive -and $command -ceq "rest|--method|get|--subscription|$subscription|--url|https://management.azure.com/subscriptions/$subscription/providers/Microsoft.Search/locations/westus3/usages?api-version=2025-05-01") {
-                return @{ value = @($script:batchCapacityFixture.search) }
-            }
-            if (-not $Sensitive -and $command -ceq "cognitiveservices|model|list|--location|westus3|--subscription|$subscription") {
-                return $script:batchCapacityFixture.catalog
-            }
-            throw 'Only the four fixed read-only batch-capacity requests are allowed; no create or IAM write may run.'
-        }
-    }
-
-    It 'admits four queues with exactly four free account and Search slots and forty catalog-key model units' {
-        Invoke-QueueTestEnvironment {
-            $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'capacity-pass'))
-            @(Assert-SampleBatchCapacity -Plans $plans).Count | Should Be 0
-            Assert-MockCalled Invoke-SampleAzure -Times 4 -Exactly -Scope It
-            Assert-MockCalled Assert-SampleRegionAvailability -Times 1 -Exactly -Scope It -ParameterFilter {
-                $SubscriptionId -ceq '11111111-1111-1111-1111-111111111111' -and $Location -ceq 'westus3'
-            }
-            Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It -ParameterFilter { $Arguments -contains 'create' }
-            $script:queueAzureCalls.Count | Should Be 0
-        }
-    }
-
-    It 'checks only two active queues for a two-case selection' {
-        Invoke-QueueTestEnvironment {
-            $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'two-queue-capacity') -Count 2)
-            $script:batchCapacityFixture.account.limit = 2
-            $script:batchCapacityFixture.search.limit = 2
-            $script:batchCapacityFixture.model.limit = 20
-            @(Assert-SampleBatchCapacity -Plans $plans).Count | Should Be 0
-            Assert-MockCalled Invoke-SampleAzure -Times 4 -Exactly -Scope It
-        }
-    }
-
-    It 'admits shared infrastructure plans with no .NET assignment metadata' {
-        Invoke-QueueTestEnvironment {
-            $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'language-neutral-capacity') -InfrastructureOnly)
-            foreach ($plan in $plans) {
-                $plan.Contains('selectedTests') | Should Be $false
-                $plan.Contains('filter') | Should Be $false
-            }
-            @(Assert-SampleBatchCapacity -Plans $plans).Count | Should Be 0
-            Assert-MockCalled Invoke-SampleAzure -Times 4 -Exactly -Scope It
-        }
-    }
-
-    It 'rejects empty or repeated queue selections before contacting Azure: <Mode>' -TestCases @(
-        @{ Mode = 'empty'; ExpectedError = 'at least one selected test' },
-        @{ Mode = 'repeat'; ExpectedError = 'assigned to more than one queue' }
-    ) {
-        param($Mode, $ExpectedError)
-        Invoke-QueueTestEnvironment {
-            $batchDirectory = Join-Path $TestDrive "invalid-shards-$Mode"
-            $resolvedDirectory = Join-Path $TestDrive "resolved-$Mode"
-            $plans = @(New-OfflineQueuePlans -OutputDirectory $batchDirectory)
-            if ($Mode -eq 'empty') { $plans[1].selectedTests = @() }
-            else {
-                $plans[1].selectedTests = $plans[0].selectedTests
-                $plans[1].filter = $plans[0].filter
-            }
-            $plans[1] | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath (Join-Path $batchDirectory 'q2\deployment-plan.json') -Encoding utf8
-            $provisioningScript = Join-Path $PSScriptRoot '..\..\Invoke-SampleProvisioning.ps1'
-            { & $provisioningScript -BatchPlanDirectory $batchDirectory -ResolvedPlanDirectory $resolvedDirectory } |
-                Should Throw $ExpectedError
-            Test-Path -LiteralPath $resolvedDirectory | Should Be $false
-            Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It
-            $script:queueAzureCalls.Count | Should Be 0
-        }
-    }
-
-    It 'rejects insufficient aggregate <Quota> before any create' -TestCases @(
-        @{ Quota = 'account'; Limit = 3; Description = 'batch Foundry account quota'; Calls = 2 },
-        @{ Quota = 'search'; Limit = 3; Description = 'batch Search S1 quota'; Calls = 3 },
-        @{ Quota = 'model'; Limit = 39; Description = 'batch sample-model quota'; Calls = 4 }
-    ) {
-        param($Quota, $Limit, $Description, $Calls)
-        Invoke-QueueTestEnvironment {
-            $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'capacity-fail'))
-            $script:batchCapacityFixture[$Quota].limit = $Limit
-            { Assert-SampleBatchCapacity -Plans $plans } | Should Throw ('Insufficient ' + $Description)
-            Assert-MockCalled Invoke-SampleAzure -Times $Calls -Exactly -Scope It
-            Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It -ParameterFilter { $Arguments -contains 'create' }
-            $script:queueAzureCalls.Count | Should Be 0
-        }
-    }
-
-    It 'blocks admission while a temporary sample resource group from another attempt remains' {
-        Invoke-QueueTestEnvironment {
-            $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'leftover-plans'))
-            $name = 'azsdk-samples-8392-12344-q1-1-abcdef01'
-            $script:batchCapacityFixture.leftovers = @(@{
-                name = $name; id = '/subscriptions/{0}/resourceGroups/{1}' -f $env:AZURE_SUBSCRIPTION_ID, $name
-            })
-            { Assert-SampleBatchCapacity -Plans $plans } | Should Throw 'Temporary sample RGs from another attempt still exist'
-            Assert-MockCalled Invoke-SampleAzure -Times 1 -Exactly -Scope It
-            Assert-MockCalled Assert-SampleRegionAvailability -Times 0 -Exactly -Scope It
-            Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It -ParameterFilter { $Arguments -contains 'create' }
-            $script:queueAzureCalls.Count | Should Be 0
-        }
-    }
-
-    It 'rejects duplicate queues even when the resource group names are distinct' {
-        Invoke-QueueTestEnvironment {
-            $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'duplicate-queues'))
-            $plans[1].queueName = 'q1'
-            { Assert-SampleBatchCapacity -Plans $plans } | Should Throw 'one to four distinct queue plans'
-            Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It
-            Assert-MockCalled Assert-SampleRegionAvailability -Times 0 -Exactly -Scope It
-            $script:queueAzureCalls.Count | Should Be 0
-        }
-    }
-
-    It 'rejects mismatched batch target metadata before capacity requests: <Field>' -TestCases @(
-        @{ Field = 'subscriptionId'; Value = '99999999-9999-9999-9999-999999999999' },
-        @{ Field = 'tenantId'; Value = '99999999-9999-9999-9999-999999999999' },
-        @{ Field = 'location'; Value = 'eastus' }
-    ) {
-        param($Field, $Value)
-        Invoke-QueueTestEnvironment {
-            $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'batch-target'))
-            $plans[3][$Field] = $Value
-            $expectedError = switch ($Field) {
-                'location' { 'one explicit target and pipeline run' }
-                'subscriptionId' { 'Unexpected shared identity binding' }
-                default { 'one explicit target and pipeline run' }
-            }
-            { Assert-SampleBatchCapacity -Plans $plans } | Should Throw $expectedError
-            Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It
-            $script:queueAzureCalls.Count | Should Be 0
-        }
-    }
-
-    It 'rejects mismatched sample-model settings before capacity requests: <Field>' -TestCases @(
-        @{ Field = 'name'; Value = 'gpt-other' },
-        @{ Field = 'version'; Value = '2025-01-01' },
-        @{ Field = 'sku'; Value = 'Standard' },
-        @{ Field = 'capacity'; Value = 11 }
-    ) {
-        param($Field, $Value)
-        Invoke-QueueTestEnvironment {
-            $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'batch-model'))
-            $plans[3].sampleModel[$Field] = $Value
-            { Assert-SampleBatchCapacity -Plans $plans } | Should Throw 'same sample model configuration'
-            Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It
-            $script:queueAzureCalls.Count | Should Be 0
-        }
-    }
-
-    It 'rejects a different valid identity set in one worker before checking batch capacity' {
-        Invoke-QueueTestEnvironment {
-            $plans = @(New-OfflineQueuePlans -OutputDirectory (Join-Path $TestDrive 'mixed-identity-sets'))
-            $plans[1] = New-OfflineQueuePlan -OutputDirectory (Join-Path $TestDrive 'other-set') -QueueName q2 -IdentityResourceGroup 'rg-azsdk-identities-westus3-010126_000000' -NameSuffix 'westus3-010126_000000'
-            { Assert-SampleBatchCapacity -Plans $plans } | Should Throw 'one explicit target and pipeline run'
-            Assert-MockCalled Invoke-SampleAzure -Times 0 -Exactly -Scope It
         }
     }
 }

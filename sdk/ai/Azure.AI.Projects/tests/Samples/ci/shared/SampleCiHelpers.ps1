@@ -332,49 +332,6 @@ function Get-SampleSharedIdentities {
     return $identities
 }
 
-function Assert-SampleBatchCapacity {
-    param([Parameter(Mandatory)] [hashtable[]] $Plans)
-
-    if ($Plans.Count -lt 1 -or $Plans.Count -gt 4 -or @($Plans.queueName | Sort-Object -Unique).Count -ne $Plans.Count -or
-        @($Plans.resourceGroup | Sort-Object -Unique).Count -ne $Plans.Count) {
-        throw 'A test batch must contain one to four distinct queue plans.'
-    }
-    $first = $Plans[0]
-    foreach ($plan in $Plans) {
-        Assert-SampleRunPlan -Plan $plan -QueueName $plan.queueName
-        foreach ($key in @('subscriptionId', 'tenantId', 'definitionId', 'buildId', 'location', 'identityResourceGroup')) {
-            if ($plan[$key] -cne $first[$key]) { throw 'Test queues must share one explicit target and pipeline run.' }
-        }
-        foreach ($purpose in @('project', 'account', 'search')) {
-            if ($plan['sharedIdentities'][$purpose] -cne $first['sharedIdentities'][$purpose]) {
-                throw 'All test queues must use the same shared identity set.'
-            }
-            if ($plan.ContainsKey('identityPrincipalIds') -and
-                $plan.identityPrincipalIds[$purpose] -cne $first.identityPrincipalIds[$purpose]) { throw 'All test queues must use the same verified identity generation.' }
-        }
-        if ($plan.ContainsKey('identityOwner') -and $plan.identityOwner -cne $first.identityOwner) { throw 'All test queues must use the same verified identity generation.' }
-        if (($plan.sampleModel | ConvertTo-Json -Compress) -cne ($first.sampleModel | ConvertTo-Json -Compress)) {
-            # Compare fields, not Hashtable property ordering.
-            foreach ($key in @('name', 'version', 'sku', 'capacity')) {
-                if ($plan.sampleModel[$key] -cne $first.sampleModel[$key]) { throw 'Test queues must use the same sample model configuration.' }
-            }
-        }
-    }
-    $leftovers = @(Invoke-SampleAzure -Arguments @('group', 'list', '--subscription', $first.subscriptionId,
-        '--query', "[?tags.purpose=='azure-ai-projects-sample-ci'].{id:id,name:name}" ) -Sensitive)
-    if ($leftovers.Count -gt 0) { throw 'Temporary sample RGs from another attempt still exist; reconcile cleanup before admitting another batch.' }
-    Assert-SampleRegionAvailability -SubscriptionId $first.subscriptionId -Location $first.location
-    $usages = @(Invoke-SampleAzure -Arguments @('cognitiveservices', 'usage', 'list', '--location', $first.location, '--subscription', $first.subscriptionId))
-    $null = Get-SampleQuotaAvailable -Usages $usages -UsageName 'AccountCount' -Unit 'Count' -RequiredCapacity $Plans.Count -Description 'batch Foundry account quota'
-    $searchUsage = Invoke-SampleAzure -Arguments @('rest', '--method', 'get', '--subscription', $first.subscriptionId, '--url',
-        ('https://management.azure.com/subscriptions/{0}/providers/Microsoft.Search/locations/{1}/usages?api-version=2025-05-01' -f $first.subscriptionId, $first.location)) -Sensitive
-    $null = Get-SampleQuotaAvailable -Usages @($searchUsage['value']) -UsageName 'standard' -Unit 'Count' -RequiredCapacity $Plans.Count -Description 'batch Search S1 quota'
-    $catalog = @(Invoke-SampleAzure -Arguments @('cognitiveservices', 'model', 'list', '--location', $first.location, '--subscription', $first.subscriptionId))
-    $model = Resolve-SampleModel -Catalog $catalog -Name $first.sampleModel.name -Version $first.sampleModel.version -Sku $first.sampleModel.sku -Capacity $first.sampleModel.capacity
-    $null = Get-SampleQuotaAvailable -Usages $usages -UsageName $model.usageName -RequiredCapacity ($Plans.Count * $model.capacity) -Description 'batch sample-model quota'
-    Write-Host ('Admission passed for {0} fresh RGs. No cross-run lock or capacity reservation: wait for all cleanup before another run.' -f $Plans.Count)
-}
-
 function Resolve-SampleModel {
     param(
         [Parameter(Mandatory)] [object[]] $Catalog,

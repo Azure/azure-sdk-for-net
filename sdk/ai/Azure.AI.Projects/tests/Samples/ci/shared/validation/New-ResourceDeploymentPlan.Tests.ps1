@@ -2,7 +2,6 @@
 # Licensed under the MIT License.
 #Requires -Version 7.2
 
-. (Join-Path $PSScriptRoot '..\..\SampleTestPlanHelpers.ps1')
 . (Join-Path $PSScriptRoot '..\SampleCiHelpers.ps1')
 
 Describe 'Offline deployment-plan defaults' {
@@ -14,22 +13,7 @@ Describe 'Offline deployment-plan defaults' {
         $env:AZURE_TENANT_ID = '22222222-2222-2222-2222-222222222222'
         $env:SAMPLE_QUEUE_NAME = 'q1'
         $script:planDirectory = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
-        $manifest = Join-Path $TestDrive 'selected-tests.json'
-        $agents = @{
-            package = 'Azure.AI.Projects'
-            fullName = 'Azure.AI.Projects.Tests.Samples.Sample_AIAgents(False).AgentsBasics'
-            name = 'AgentsBasics'
-        }
-        $function = @{
-            package = 'Azure.AI.Extensions.OpenAI'
-            fullName = 'Azure.AI.Extensions.OpenAI.Tests.Samples.Sample_AzureFunction(False).AzureFunction'
-            name = 'AzureFunction'
-        }
-        $script:agentsAssignment = (New-SampleQueuePlan -Tests $agents -Pool unit -Image unit).queues.q1
-        $script:functionAssignment = (New-SampleQueuePlan -Tests $function -Pool unit -Image unit).queues.q1
-        $script:agentsAssignment | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $manifest -Encoding utf8
         $script:planArguments = @{
-            SelectionManifest = $manifest
             OutputDirectory = $script:planDirectory
             QueueName = 'q1'
             DefinitionId = $(if ($env:SYSTEM_DEFINITIONID) { $env:SYSTEM_DEFINITIONID } else { '8392' })
@@ -37,7 +21,7 @@ Describe 'Offline deployment-plan defaults' {
             JobAttempt = '1'
             IdentityResourceGroup = 'rg-azsdk-identities-westus3-102826_164519'
         }
-        $script:planScript = Join-Path $PSScriptRoot '../../New-SampleDeploymentPlan.ps1'
+        $script:planScript = Join-Path $PSScriptRoot '../New-ResourceDeploymentPlan.ps1'
     }
     AfterEach {
         $env:AZURE_SUBSCRIPTION_ID = $script:originalSubscription
@@ -71,19 +55,14 @@ Describe 'Offline deployment-plan defaults' {
         $plan.sampleModel.version | Should Be 'auto'
     }
 
-    It 'does not add Function resources to the plan when an Azure Function sample is selected' {
-        $script:functionAssignment | ConvertTo-Json -Depth 5 |
-            Set-Content -LiteralPath $script:planArguments.SelectionManifest -Encoding utf8
+    It 'plans only the fixed Standard Foundry bindings without sample metadata' {
         & {
             function az { throw 'Offline planning must not contact Azure.' }
             & $script:planScript @script:planArguments
         }
         $plan = Get-Content -LiteralPath (Join-Path $script:planDirectory 'deployment-plan.json') -Raw | ConvertFrom-Json -AsHashtable
-        @($plan.selectedTests).Count | Should Be 1
-        foreach ($field in @('package', 'fullName', 'name')) {
-            $plan.selectedTests[0][$field] | Should BeExactly $script:functionAssignment.selectedTests[0][$field]
-        }
-        $plan.filter | Should BeExactly $script:functionAssignment.filter
+        $plan.ContainsKey('selectedTests') | Should Be $false
+        $plan.ContainsKey('filter') | Should Be $false
         ($plan.environmentBindings -join ',') | Should BeExactly (
             'AZURE_RESOURCE_GROUP,AZURE_SUBSCRIPTION_ID,AZURE_TENANT_ID,FOUNDRY_AGENT_NAME,FOUNDRY_MODEL_NAME,FOUNDRY_PROJECT_ENDPOINT')
     }
@@ -107,18 +86,6 @@ Describe 'Offline deployment-plan defaults' {
                 ($parent -is [System.Management.Automation.Language.IfStatementAst]) | Should Be $false
             }
         }
-    }
-
-    It 'keeps provisioning bindings identical for Function and non-Function sample selections' {
-        & $script:planScript @script:planArguments
-        $firstPlan = Get-Content -LiteralPath (Join-Path $script:planDirectory 'deployment-plan.json') -Raw | ConvertFrom-Json -AsHashtable
-        $script:functionAssignment | ConvertTo-Json -Depth 5 |
-            Set-Content -LiteralPath $script:planArguments.SelectionManifest -Encoding utf8
-        & $script:planScript @script:planArguments
-        $secondPlan = Get-Content -LiteralPath (Join-Path $script:planDirectory 'deployment-plan.json') -Raw | ConvertFrom-Json -AsHashtable
-        ($secondPlan.environmentBindings -join ',') | Should BeExactly ($firstPlan.environmentBindings -join ',')
-        $secondPlan.filter | Should Not Be $firstPlan.filter
-        $secondPlan.selectedTests[0].fullName | Should Not Be $firstPlan.selectedTests[0].fullName
     }
 
     It 'requires the identity resource group instead of a name pattern' {
@@ -161,18 +128,6 @@ Describe 'Offline deployment-plan defaults' {
         }
         Test-Path -LiteralPath (Join-Path $script:planDirectory 'deployment-plan.json') | Should Be $false
     }
-    It 'keeps the matched sample assignments and excludes non-matching cases' {
-        $candidates = @($script:agentsAssignment.selectedTests + $script:functionAssignment.selectedTests +
-            @{ package = 'Azure.AI.Projects'; fullName = 'Azure.AI.Projects.Tests.Samples.Sample_AIAgents(True).AgentsBasicsAsync'; name = 'AgentsBasicsAsync' })
-        $tree = ConvertTo-SampleSelectionTree -Selection '(Name=AgentsBasics|Name=AzureFunction)'
-        $selected = @($candidates | Where-Object { Test-SampleSelection -Tree $tree -Test $_ })
-        $assignment = (New-SampleQueuePlan -Tests $selected -QueueCount 1 -Pool unit -Image unit).queues.q1
-        $assignment | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $script:planArguments.SelectionManifest -Encoding utf8
-        & $script:planScript @script:planArguments
-        $plan = Get-Content -LiteralPath (Join-Path $script:planDirectory 'deployment-plan.json') -Raw | ConvertFrom-Json -AsHashtable
-        ($plan.selectedTests.name -join ',') | Should BeExactly 'AzureFunction,AgentsBasics'
-        $plan.filter | Should BeExactly $assignment.filter
-    }
 
     It 'derives the saved bindings from the Bicep output and excludes the validation endpoint' {
         & $script:planScript @script:planArguments
@@ -182,30 +137,5 @@ Describe 'Offline deployment-plan defaults' {
             @($plan.environmentBindings) -contains $name | Should Be $true
         }
         @($plan.environmentBindings) -contains 'LLM_VALIDATION_PROJECT_ENDPOINT' | Should Be $false
-    }
-
-    It 'writes no resource plan for an empty queue assignment' {
-        $script:agentsAssignment.selectedTests = @()
-        $script:agentsAssignment | ConvertTo-Json -Depth 5 |
-            Set-Content -LiteralPath $script:planArguments.SelectionManifest -Encoding utf8
-        { & $script:planScript @script:planArguments } | Should Throw 'at least one selected test'
-        Test-Path -LiteralPath (Join-Path $script:planDirectory 'deployment-plan.json') | Should Be $false
-    }
-
-    It 'rejects invalid .NET assignment metadata before writing a plan: <Field>' -TestCases @(
-        @{ Field = 'schemaVersion'; Value = 2; Error = 'schema or queue' },
-        @{ Field = 'queueName'; Value = 'q2'; Error = 'schema or queue' },
-        @{ Field = 'filter'; Value = ''; Error = 'test filter' },
-        @{ Field = 'fullName'; Value = ''; Error = 'unique test IDs' },
-        @{ Field = 'name'; Value = ''; Error = 'package and name metadata' },
-        @{ Field = 'package'; Value = ''; Error = 'package and name metadata' }
-    ) {
-        param($Field, $Value, $Error)
-        if ($script:agentsAssignment.ContainsKey($Field)) { $script:agentsAssignment[$Field] = $Value }
-        else { $script:agentsAssignment.selectedTests[0][$Field] = $Value }
-        $script:agentsAssignment | ConvertTo-Json -Depth 5 |
-            Set-Content -LiteralPath $script:planArguments.SelectionManifest -Encoding utf8
-        { & $script:planScript @script:planArguments } | Should Throw $Error
-        Test-Path -LiteralPath (Join-Path $script:planDirectory 'deployment-plan.json') | Should Be $false
     }
 }
