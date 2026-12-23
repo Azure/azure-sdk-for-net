@@ -26,12 +26,160 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     [CodeGenSuppress(nameof(UnifiedResilienceItemProperties), typeof(ResilienceManagementProvisioningState?), typeof(ResilienceManagementGoalsInfo), typeof(UnifiedResilienceItemResiliencyPosture), typeof(UnifiedResilienceItemBillingInfo), typeof(DateTimeOffset))]
     [CodeGenSuppress(nameof(GoalAssignmentProperties), typeof(bool), typeof(bool?), typeof(RegionalObjectives), typeof(IEnumerable<ServiceLevelTarget>), typeof(ResilienceManagementProvisioningState?), typeof(ResponseError))]
     [CodeGenSuppress(nameof(GoalResourceProperties), typeof(ResourceIdentifier), typeof(GoalResourceResiliencyProperties), typeof(GoalResourceResiliencyProperties), typeof(ResilienceManagementProvisioningState?))]
+    [CodeGenSuppress(nameof(ResilienceManagementJobErrorInfo), typeof(string), typeof(string), typeof(IEnumerable<string>), typeof(IEnumerable<ResilienceManagementJobErrorInfo>))]
+    [CodeGenSuppress(nameof(DrillLastRunProperties), typeof(DateTimeOffset?), typeof(ResilienceManagementJobStatus?), typeof(TimeSpan?), typeof(DrillAttestation?), typeof(TimeSpan?))]
+    [CodeGenSuppress(nameof(RecoveryGroupProperties), typeof(string), typeof(int), typeof(string), typeof(IEnumerable<RecoveryGroupBaseAction>), typeof(IEnumerable<RecoveryGroupBaseAction>), typeof(RecoveryGroupResiliencyProperties))]
+    [CodeGenSuppress(nameof(DrillRunProperties), typeof(ResilienceManagementJobStatus?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(TimeSpan?), typeof(ResilienceManagementJobErrorInfo), typeof(ResourceIdentifier), typeof(string), typeof(IEnumerable<ResilienceManagementJobRetryDetails>), typeof(ResilienceManagementJobExtendedInfo), typeof(IEnumerable<ResilienceManagementJobUserComment>), typeof(RecoveryActionUserConsent?), typeof(ResilienceManagementJobTriggeredBy?), typeof(ResourceIdentifier), typeof(DrillMode?), typeof(DrillAttestation?), typeof(IEnumerable<string>), typeof(IEnumerable<DrillRunStageSupportedVerbs>), typeof(string), typeof(DrillReportSummary), typeof(IsoDuration?))]
+    [CodeGenSuppress(nameof(DrillResourceProperties), typeof(ResourceIdentifier), typeof(ResourceType), typeof(IEnumerable<string>), typeof(IEnumerable<string>), typeof(DrillResourceInclusionState?), typeof(ResourceInclusionState?), typeof(RecoveryPlanExclusionReason?), typeof(ResourceProtectionSolutionType?), typeof(DrillResourceReadinessState?), typeof(DrillResourceFaultState?), typeof(FaultProperties), typeof(DrillResourceForceInclusionState?), typeof(DrillResourceAttentionReason), typeof(string), typeof(ResilienceManagementErrorDetail), typeof(ResilienceManagementErrorDetail), typeof(ResilienceManagementProvisioningState?), typeof(string), typeof(FaultEligibility?), typeof(FaultIneligibleReason?))]
+    [CodeGenSuppress(nameof(RegionalDrillResourceProperties), typeof(ResourceIdentifier), typeof(ResourceType), typeof(IEnumerable<string>), typeof(IEnumerable<string>), typeof(DrillResourceInclusionState?), typeof(ResourceInclusionState?), typeof(RecoveryPlanExclusionReason?), typeof(ResourceProtectionSolutionType?), typeof(DrillResourceReadinessState?), typeof(DrillResourceFaultState?), typeof(FaultProperties), typeof(DrillResourceForceInclusionState?), typeof(DrillResourceAttentionReason), typeof(string), typeof(ResilienceManagementErrorDetail), typeof(ResilienceManagementErrorDetail), typeof(ResilienceManagementProvisioningState?), typeof(FaultEligibility?), typeof(FaultIneligibleReason?), typeof(RegionalResiliencyStatus?), typeof(ReplicationMode?), typeof(ResourceIdentifier))]
     [CodeGenSuppress(nameof(RecoveryPlanProperties), typeof(ResilienceManagementProvisioningState?), typeof(RecoveryPlanType), typeof(RecoveryPlanState?), typeof(string), typeof(RecoveryGroupsSetting), typeof(RecoveryPlanResiliencyProperties), typeof(RecoveryPlanFailoverOperationStatus), typeof(RecoveryPlanOperationStatus), typeof(ResponseError))]
     [CodeGenSuppress(nameof(RecoveryResourceProperties), typeof(string), typeof(ResilienceManagementProvisioningState?), typeof(ResourceIdentifier), typeof(AzureLocation?), typeof(IEnumerable<string>), typeof(ResourceInclusionState?), typeof(IEnumerable<ResourceInclusionDisabledReason>), typeof(bool?), typeof(IEnumerable<string>), typeof(ResourceProtectionStatus?), typeof(IEnumerable<ResourceProtectionSolutionSettings>), typeof(ResourceProtectionSolutionType?), typeof(ResourceBaseProtectionSolutionSetting), typeof(string), typeof(ResilienceManagementAssociatedIdentity), typeof(ResponseError), typeof(RecoveryResourceResiliencyProperties))]
     [CodeGenSuppress(nameof(ResourceProtectionSolutionSettings), typeof(ResourceProtectionSolutionType?), typeof(ReplicationMode?), typeof(ResourceProtectionStatus?), typeof(ResourceIdentifier), typeof(AzureLocation?), typeof(IEnumerable<AzureLocation>), typeof(IEnumerable<string>), typeof(IEnumerable<string>), typeof(ResourceReplicationRole?), typeof(ResourceIdentifier), typeof(IEnumerable<ResourceIdentifier>), typeof(bool), typeof(RecoveryResourceFailoverState?), typeof(TestFailoverState?))]
     [CodeGenSuppress(nameof(ZonalDrillResourceProperties), typeof(ResourceIdentifier), typeof(ResourceType), typeof(IEnumerable<string>), typeof(IEnumerable<string>), typeof(DrillResourceInclusionState?), typeof(ResourceInclusionState?), typeof(RecoveryPlanExclusionReason?), typeof(ResourceProtectionSolutionType?), typeof(DrillResourceReadinessState?), typeof(DrillResourceFaultState?), typeof(FaultProperties), typeof(DrillResourceForceInclusionState?), typeof(DrillResourceAttentionReason), typeof(string), typeof(ResilienceManagementErrorDetail), typeof(ResilienceManagementErrorDetail), typeof(ResilienceManagementProvisioningState?), typeof(FaultEligibility?), typeof(FaultIneligibleReason?), typeof(IEnumerable<string>), typeof(IEnumerable<string>), typeof(DrillResourceHighAvailabilityStatus?), typeof(ResourceIdentifier))]
     public static partial class ArmResilienceManagementModelFactory
     {
+        // Appended generated parameters hide the GA overload and strip its defaults (#65616).
+        // Preserve the visible GA contract; expose the new recovery duration under a distinct name.
+        /// <summary> Properties of the last drill run. </summary>
+        /// <param name="lastRunOn"> Time of the last run. </param>
+        /// <param name="lastRunState"> State of the last run. </param>
+        /// <param name="lastRunDuration"> Duration of the last run. </param>
+        /// <param name="lastRunAttestation"> Attestation of the last run. </param>
+        /// <returns> A new <see cref="Models.DrillLastRunProperties"/> instance for mocking. </returns>
+        public static DrillLastRunProperties DrillLastRunProperties(DateTimeOffset? lastRunOn = default, ResilienceManagementJobStatus? lastRunState = default, TimeSpan? lastRunDuration = default, DrillAttestation? lastRunAttestation = default)
+        {
+            return DrillLastRunPropertiesWithRecoveryTimeActual(lastRunOn, lastRunState, lastRunDuration, lastRunAttestation);
+        }
+
+        // A distinct factory avoids competing optional signatures while keeping the new duration mockable.
+        /// <summary> Properties of the last drill run including actual recovery time. </summary>
+        /// <param name="lastRunOn"> Time of the last run. </param>
+        /// <param name="lastRunState"> State of the last run. </param>
+        /// <param name="lastRunDuration"> Duration of the last run. </param>
+        /// <param name="lastRunAttestation"> Attestation of the last run. </param>
+        /// <param name="lastRunRecoveryTimeActual"> Actual recovery time. </param>
+        /// <returns> A new <see cref="Models.DrillLastRunProperties"/> instance for mocking. </returns>
+        public static DrillLastRunProperties DrillLastRunPropertiesWithRecoveryTimeActual(DateTimeOffset? lastRunOn = default, ResilienceManagementJobStatus? lastRunState = default, TimeSpan? lastRunDuration = default, DrillAttestation? lastRunAttestation = default, TimeSpan? lastRunRecoveryTimeActual = default)
+        {
+            return new DrillLastRunProperties(lastRunOn, lastRunState, lastRunDuration, lastRunAttestation, lastRunRecoveryTimeActual, default);
+        }
+
+        // The generated six-parameter factory hides the five-parameter GA contract and drops its defaults (#65616).
+        /// <summary> Properties of a recovery orchestration group. </summary>
+        /// <param name="groupUniqueId"> Unique group identifier. </param>
+        /// <param name="orderId"> Group order. </param>
+        /// <param name="description"> Group description. </param>
+        /// <param name="preActions"> Actions before recovery. </param>
+        /// <param name="postActions"> Actions after recovery. </param>
+        /// <returns> A new <see cref="Models.RecoveryGroupProperties"/> instance for mocking. </returns>
+        public static RecoveryGroupProperties RecoveryGroupProperties(string groupUniqueId = default, int orderId = default, string description = default, IEnumerable<RecoveryGroupBaseAction> preActions = default, IEnumerable<RecoveryGroupBaseAction> postActions = default)
+        {
+            return RecoveryGroupPropertiesWithResiliency(groupUniqueId, orderId, description, preActions, postActions);
+        }
+
+        // Keep resiliency settings mockable without overloading the GA optional signature.
+        /// <summary> Properties of a recovery orchestration group including resiliency settings. </summary>
+        /// <param name="groupUniqueId"> Unique group identifier. </param>
+        /// <param name="orderId"> Group order. </param>
+        /// <param name="description"> Group description. </param>
+        /// <param name="preActions"> Actions before recovery. </param>
+        /// <param name="postActions"> Actions after recovery. </param>
+        /// <param name="resiliencyGroupProperties"> Resiliency-specific settings. </param>
+        /// <returns> A new <see cref="Models.RecoveryGroupProperties"/> instance for mocking. </returns>
+        public static RecoveryGroupProperties RecoveryGroupPropertiesWithResiliency(string groupUniqueId = default, int orderId = default, string description = default, IEnumerable<RecoveryGroupBaseAction> preActions = default, IEnumerable<RecoveryGroupBaseAction> postActions = default, RecoveryGroupResiliencyProperties resiliencyGroupProperties = default)
+        {
+            return new RecoveryGroupProperties(groupUniqueId, orderId, description,
+                (preActions ?? new ChangeTrackingList<RecoveryGroupBaseAction>()).ToList(),
+                (postActions ?? new ChangeTrackingList<RecoveryGroupBaseAction>()).ToList(), resiliencyGroupProperties, default);
+        }
+
+        // The appended objective otherwise hides the GA overload and strips optional defaults (#65616).
+        /// <summary> Properties of a drill run. </summary>
+        /// <param name="status"> Job status. </param>
+        /// <param name="startsOn"> Start time. </param>
+        /// <param name="endsOn"> End time. </param>
+        /// <param name="duration"> Duration. </param>
+        /// <param name="errorDetails"> Error details. </param>
+        /// <param name="resourceId"> Resource identifier. </param>
+        /// <param name="operation"> Operation name. </param>
+        /// <param name="retryDetails"> Retry details. </param>
+        /// <param name="jobExtendedInfo"> Extended job information. </param>
+        /// <param name="userComments"> User comments. </param>
+        /// <param name="executionConfigurationsUserConsent"> Execution consent. </param>
+        /// <param name="triggeredBy"> Job trigger. </param>
+        /// <param name="drillId"> Parent drill identifier. </param>
+        /// <param name="drillMode"> Drill mode. </param>
+        /// <param name="attestation"> Attestation. </param>
+        /// <param name="notes"> Notes. </param>
+        /// <param name="supportedVerbsForStage"> Supported stage verbs. </param>
+        /// <param name="currentActiveOperationId"> Active operation identifier. </param>
+        /// <param name="report"> Report summary. </param>
+        /// <returns> A new <see cref="Models.DrillRunProperties"/> instance for mocking. </returns>
+        public static DrillRunProperties DrillRunProperties(ResilienceManagementJobStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, TimeSpan? duration = default, ResilienceManagementJobErrorInfo errorDetails = default, ResourceIdentifier resourceId = default, string operation = default, IEnumerable<ResilienceManagementJobRetryDetails> retryDetails = default, ResilienceManagementJobExtendedInfo jobExtendedInfo = default, IEnumerable<ResilienceManagementJobUserComment> userComments = default, RecoveryActionUserConsent? executionConfigurationsUserConsent = default, ResilienceManagementJobTriggeredBy? triggeredBy = default, ResourceIdentifier drillId = default, DrillMode? drillMode = default, DrillAttestation? attestation = default, IEnumerable<string> notes = default, IEnumerable<DrillRunStageSupportedVerbs> supportedVerbsForStage = default, string currentActiveOperationId = default, DrillReportSummary report = default)
+        {
+            return DrillRunPropertiesWithRecoveryTimeObjective(status, startsOn, endsOn, duration, errorDetails, resourceId, operation, retryDetails, jobExtendedInfo, userComments, executionConfigurationsUserConsent, triggeredBy, drillId, drillMode, attestation, notes, supportedVerbsForStage, currentActiveOperationId, report);
+        }
+
+        // A distinct factory exposes the new objective without changing GA argument binding.
+        /// <summary> Properties of a drill run including its recovery time objective. </summary>
+        /// <param name="status"> Job status. </param>
+        /// <param name="startsOn"> Start time. </param>
+        /// <param name="endsOn"> End time. </param>
+        /// <param name="duration"> Duration. </param>
+        /// <param name="errorDetails"> Error details. </param>
+        /// <param name="resourceId"> Resource identifier. </param>
+        /// <param name="operation"> Operation name. </param>
+        /// <param name="retryDetails"> Retry details. </param>
+        /// <param name="jobExtendedInfo"> Extended job information. </param>
+        /// <param name="userComments"> User comments. </param>
+        /// <param name="executionConfigurationsUserConsent"> Execution consent. </param>
+        /// <param name="triggeredBy"> Job trigger. </param>
+        /// <param name="drillId"> Parent drill identifier. </param>
+        /// <param name="drillMode"> Drill mode. </param>
+        /// <param name="attestation"> Attestation. </param>
+        /// <param name="notes"> Notes. </param>
+        /// <param name="supportedVerbsForStage"> Supported stage verbs. </param>
+        /// <param name="currentActiveOperationId"> Active operation identifier. </param>
+        /// <param name="report"> Report summary. </param>
+        /// <param name="recoveryTimeObjective"> Recovery time objective. </param>
+        /// <returns> A new <see cref="Models.DrillRunProperties"/> instance for mocking. </returns>
+        public static DrillRunProperties DrillRunPropertiesWithRecoveryTimeObjective(ResilienceManagementJobStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, TimeSpan? duration = default, ResilienceManagementJobErrorInfo errorDetails = default, ResourceIdentifier resourceId = default, string operation = default, IEnumerable<ResilienceManagementJobRetryDetails> retryDetails = default, ResilienceManagementJobExtendedInfo jobExtendedInfo = default, IEnumerable<ResilienceManagementJobUserComment> userComments = default, RecoveryActionUserConsent? executionConfigurationsUserConsent = default, ResilienceManagementJobTriggeredBy? triggeredBy = default, ResourceIdentifier drillId = default, DrillMode? drillMode = default, DrillAttestation? attestation = default, IEnumerable<string> notes = default, IEnumerable<DrillRunStageSupportedVerbs> supportedVerbsForStage = default, string currentActiveOperationId = default, DrillReportSummary report = default, IsoDuration? recoveryTimeObjective = default)
+        {
+            return new DrillRunProperties(status, startsOn, endsOn, duration, errorDetails, resourceId, operation,
+                (retryDetails ?? new ChangeTrackingList<ResilienceManagementJobRetryDetails>()).ToList(), jobExtendedInfo,
+                (userComments ?? new ChangeTrackingList<ResilienceManagementJobUserComment>()).ToList(), JobType.DrillRun,
+                executionConfigurationsUserConsent is null ? default : new ExecutionConfigurations(executionConfigurationsUserConsent.Value, default),
+                triggeredBy, default, drillId, drillMode, attestation,
+                (notes ?? new ChangeTrackingList<string>()).ToList(),
+                (supportedVerbsForStage ?? new ChangeTrackingList<DrillRunStageSupportedVerbs>()).ToList(), currentActiveOperationId, report, recoveryTimeObjective);
+        }
+
+        // The generator appends child errors and hides the old overload without optional defaults
+        // (https://github.com/Azure/azure-sdk-for-net/issues/65616). Keep GA source calls visible and unambiguous.
+        /// <summary> Error information for a resilience management job. </summary>
+        /// <param name="errorCode"> The error code. </param>
+        /// <param name="errorMessage"> The error message. </param>
+        /// <param name="recommendations"> Recommendations to resolve the error. </param>
+        /// <returns> A new <see cref="Models.ResilienceManagementJobErrorInfo"/> instance for mocking. </returns>
+        public static ResilienceManagementJobErrorInfo ResilienceManagementJobErrorInfo(string errorCode = default, string errorMessage = default, IEnumerable<string> recommendations = default)
+        {
+            return ResilienceManagementJobErrorInfoWithAdditionalErrorDetails(errorCode, errorMessage, recommendations);
+        }
+
+        // A separate factory exposes nested errors without replacing or competing with the GA signature.
+        /// <summary> Error information for a resilience management job including nested errors. </summary>
+        /// <param name="errorCode"> The error code. </param>
+        /// <param name="errorMessage"> The error message. </param>
+        /// <param name="recommendations"> Recommendations to resolve the error. </param>
+        /// <param name="additionalErrorDetails"> Structured child errors. </param>
+        /// <returns> A new <see cref="Models.ResilienceManagementJobErrorInfo"/> instance for mocking. </returns>
+        public static ResilienceManagementJobErrorInfo ResilienceManagementJobErrorInfoWithAdditionalErrorDetails(string errorCode = default, string errorMessage = default, IEnumerable<string> recommendations = default, IEnumerable<ResilienceManagementJobErrorInfo> additionalErrorDetails = default)
+        {
+            return new ResilienceManagementJobErrorInfo(errorCode, errorMessage,
+                (recommendations ?? new ChangeTrackingList<string>()).ToList(),
+                (additionalErrorDetails ?? new ChangeTrackingList<ResilienceManagementJobErrorInfo>()).ToList(), default);
+        }
+
         // Preserve undefined optional collections until https://github.com/Azure/azure-sdk-for-net/issues/65838 is fixed.
         /// <summary> A target resource required by a recovery workload. </summary>
         /// <param name="armResourceType"> The full Azure resource type of the target. </param>
@@ -430,7 +578,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return new UnifiedResilienceItemProperties(provisioningState, goals, resiliencyPosture, billingInfo, lastModifiedOn, default);
         }
 
-        // The generated compatibility overload constructs the abstract base instead of the unknown subtype.
+        // Preserve the visible GA optional signature; the generated expanded overload hides it without defaults (#65616).
         /// <summary> Properties of the Resiliency Drill Resource. </summary>
         /// <param name="resourceId"> ARM Id of the underlying resource. </param>
         /// <param name="resourceType"> Type of the Drill resource. </param>
@@ -451,10 +599,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="drillType"> The discriminator for the Drill Resource object hierarchy. </param>
         /// <returns> A new <see cref="Models.DrillResourceProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DrillResourceProperties DrillResourceProperties(ResourceIdentifier resourceId, ResourceType resourceType, IEnumerable<string> activeLocations, IEnumerable<string> recoveryLocations, DrillResourceInclusionState? inclusionState, ResourceInclusionState? recoveryPlanInclusionState, RecoveryPlanExclusionReason? recoveryPlanExclusionReason, ResourceProtectionSolutionType? resourceProtectionSolutionType, DrillResourceReadinessState? readinessState, DrillResourceFaultState? faultState, FaultProperties faultProperties, DrillResourceForceInclusionState? forceInclusionState, DrillResourceAttentionReason attentionReason, string advisorRecommendationTypeId, ResilienceManagementErrorDetail rbacAssignmentError, ResilienceManagementErrorDetail monitoringRbacAssignmentError, ResilienceManagementProvisioningState? provisioningState, string drillType)
+        public static DrillResourceProperties DrillResourceProperties(ResourceIdentifier resourceId = default, ResourceType resourceType = default, IEnumerable<string> activeLocations = default, IEnumerable<string> recoveryLocations = default, DrillResourceInclusionState? inclusionState = default, ResourceInclusionState? recoveryPlanInclusionState = default, RecoveryPlanExclusionReason? recoveryPlanExclusionReason = default, ResourceProtectionSolutionType? resourceProtectionSolutionType = default, DrillResourceReadinessState? readinessState = default, DrillResourceFaultState? faultState = default, FaultProperties faultProperties = default, DrillResourceForceInclusionState? forceInclusionState = default, DrillResourceAttentionReason attentionReason = default, string advisorRecommendationTypeId = default, ResilienceManagementErrorDetail rbacAssignmentError = default, ResilienceManagementErrorDetail monitoringRbacAssignmentError = default, ResilienceManagementProvisioningState? provisioningState = default, string drillType = default)
         {
-            return DrillResourceProperties(
+            return DrillResourcePropertiesWithFaultEligibility(
                 resourceId,
                 resourceType,
                 activeLocations,
@@ -475,6 +622,100 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 drillType,
                 faultEligibility: default,
                 faultIneligibleReason: default);
+        }
+
+        // Keep fault-eligibility fields available without an overload that competes with GA optional calls.
+        /// <inheritdoc cref="DrillResourceProperties"/>
+        /// <param name="resourceId"> ARM resource identifier. </param>
+        /// <param name="resourceType"> Resource type. </param>
+        /// <param name="activeLocations"> Active locations. </param>
+        /// <param name="recoveryLocations"> Recovery locations. </param>
+        /// <param name="inclusionState"> Drill inclusion state. </param>
+        /// <param name="recoveryPlanInclusionState"> Recovery plan inclusion state. </param>
+        /// <param name="recoveryPlanExclusionReason"> Recovery plan exclusion reason. </param>
+        /// <param name="resourceProtectionSolutionType"> Protection solution. </param>
+        /// <param name="readinessState"> Readiness state. </param>
+        /// <param name="faultState"> Fault state. </param>
+        /// <param name="faultProperties"> Fault properties. </param>
+        /// <param name="forceInclusionState"> Force-inclusion state. </param>
+        /// <param name="attentionReason"> Attention reason. </param>
+        /// <param name="advisorRecommendationTypeId"> Advisor recommendation type. </param>
+        /// <param name="rbacAssignmentError"> Role-assignment error. </param>
+        /// <param name="monitoringRbacAssignmentError"> Monitoring role-assignment error. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="drillType"> Drill discriminator. </param>
+        /// <param name="faultEligibility"> Fault eligibility. </param>
+        /// <param name="faultIneligibleReason"> Ineligibility reason. </param>
+        public static DrillResourceProperties DrillResourcePropertiesWithFaultEligibility(ResourceIdentifier resourceId = default, ResourceType resourceType = default, IEnumerable<string> activeLocations = default, IEnumerable<string> recoveryLocations = default, DrillResourceInclusionState? inclusionState = default, ResourceInclusionState? recoveryPlanInclusionState = default, RecoveryPlanExclusionReason? recoveryPlanExclusionReason = default, ResourceProtectionSolutionType? resourceProtectionSolutionType = default, DrillResourceReadinessState? readinessState = default, DrillResourceFaultState? faultState = default, FaultProperties faultProperties = default, DrillResourceForceInclusionState? forceInclusionState = default, DrillResourceAttentionReason attentionReason = default, string advisorRecommendationTypeId = default, ResilienceManagementErrorDetail rbacAssignmentError = default, ResilienceManagementErrorDetail monitoringRbacAssignmentError = default, ResilienceManagementProvisioningState? provisioningState = default, string drillType = default, FaultEligibility? faultEligibility = default, FaultIneligibleReason? faultIneligibleReason = default)
+        {
+            return new UnknownDrillResourceProperties(resourceId, resourceType,
+                (activeLocations ?? new ChangeTrackingList<string>()).ToList(), (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
+                inclusionState, recoveryPlanInclusionState, recoveryPlanExclusionReason, resourceProtectionSolutionType, readinessState,
+                faultState, faultProperties, forceInclusionState, attentionReason, advisorRecommendationTypeId, rbacAssignmentError,
+                monitoringRbacAssignmentError, provisioningState, drillType is null ? default : new DrillType(drillType),
+                faultEligibility, faultIneligibleReason, default);
+        }
+
+        // The generated regional overload appends fields and hides the GA signature without defaults (#65616).
+        /// <summary> Properties of a regional drill resource. </summary>
+        /// <param name="resourceId"> ARM resource identifier. </param>
+        /// <param name="resourceType"> Resource type. </param>
+        /// <param name="activeLocations"> Active locations. </param>
+        /// <param name="recoveryLocations"> Recovery locations. </param>
+        /// <param name="inclusionState"> Drill inclusion state. </param>
+        /// <param name="recoveryPlanInclusionState"> Recovery plan inclusion state. </param>
+        /// <param name="recoveryPlanExclusionReason"> Recovery plan exclusion reason. </param>
+        /// <param name="resourceProtectionSolutionType"> Protection solution. </param>
+        /// <param name="readinessState"> Readiness state. </param>
+        /// <param name="faultState"> Fault state. </param>
+        /// <param name="faultProperties"> Fault properties. </param>
+        /// <param name="forceInclusionState"> Force-inclusion state. </param>
+        /// <param name="attentionReason"> Attention reason. </param>
+        /// <param name="advisorRecommendationTypeId"> Advisor recommendation type. </param>
+        /// <param name="rbacAssignmentError"> Role-assignment error. </param>
+        /// <param name="monitoringRbacAssignmentError"> Monitoring role-assignment error. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <returns> A new <see cref="Models.RegionalDrillResourceProperties"/> instance for mocking. </returns>
+        public static RegionalDrillResourceProperties RegionalDrillResourceProperties(ResourceIdentifier resourceId = default, ResourceType resourceType = default, IEnumerable<string> activeLocations = default, IEnumerable<string> recoveryLocations = default, DrillResourceInclusionState? inclusionState = default, ResourceInclusionState? recoveryPlanInclusionState = default, RecoveryPlanExclusionReason? recoveryPlanExclusionReason = default, ResourceProtectionSolutionType? resourceProtectionSolutionType = default, DrillResourceReadinessState? readinessState = default, DrillResourceFaultState? faultState = default, FaultProperties faultProperties = default, DrillResourceForceInclusionState? forceInclusionState = default, DrillResourceAttentionReason attentionReason = default, string advisorRecommendationTypeId = default, ResilienceManagementErrorDetail rbacAssignmentError = default, ResilienceManagementErrorDetail monitoringRbacAssignmentError = default, ResilienceManagementProvisioningState? provisioningState = default)
+        {
+            return RegionalDrillResourcePropertiesWithResiliency(resourceId, resourceType, activeLocations, recoveryLocations,
+                inclusionState, recoveryPlanInclusionState, recoveryPlanExclusionReason, resourceProtectionSolutionType, readinessState,
+                faultState, faultProperties, forceInclusionState, attentionReason, advisorRecommendationTypeId, rbacAssignmentError,
+                monitoringRbacAssignmentError, provisioningState);
+        }
+
+        // A distinct factory keeps new regional settings mockable without competing with the GA signature.
+        /// <inheritdoc cref="RegionalDrillResourceProperties"/>
+        /// <param name="resourceId"> ARM resource identifier. </param>
+        /// <param name="resourceType"> Resource type. </param>
+        /// <param name="activeLocations"> Active locations. </param>
+        /// <param name="recoveryLocations"> Recovery locations. </param>
+        /// <param name="inclusionState"> Drill inclusion state. </param>
+        /// <param name="recoveryPlanInclusionState"> Recovery plan inclusion state. </param>
+        /// <param name="recoveryPlanExclusionReason"> Recovery plan exclusion reason. </param>
+        /// <param name="resourceProtectionSolutionType"> Protection solution. </param>
+        /// <param name="readinessState"> Readiness state. </param>
+        /// <param name="faultState"> Fault state. </param>
+        /// <param name="faultProperties"> Fault properties. </param>
+        /// <param name="forceInclusionState"> Force-inclusion state. </param>
+        /// <param name="attentionReason"> Attention reason. </param>
+        /// <param name="advisorRecommendationTypeId"> Advisor recommendation type. </param>
+        /// <param name="rbacAssignmentError"> Role-assignment error. </param>
+        /// <param name="monitoringRbacAssignmentError"> Monitoring role-assignment error. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="faultEligibility"> Fault eligibility. </param>
+        /// <param name="faultIneligibleReason"> Ineligibility reason. </param>
+        /// <param name="regionalResiliencyStatus"> Regional resiliency status. </param>
+        /// <param name="replicationMode"> Replication mode. </param>
+        /// <param name="advisorRegionalRecommendationId"> Advisor recommendation identifier. </param>
+        public static RegionalDrillResourceProperties RegionalDrillResourcePropertiesWithResiliency(ResourceIdentifier resourceId = default, ResourceType resourceType = default, IEnumerable<string> activeLocations = default, IEnumerable<string> recoveryLocations = default, DrillResourceInclusionState? inclusionState = default, ResourceInclusionState? recoveryPlanInclusionState = default, RecoveryPlanExclusionReason? recoveryPlanExclusionReason = default, ResourceProtectionSolutionType? resourceProtectionSolutionType = default, DrillResourceReadinessState? readinessState = default, DrillResourceFaultState? faultState = default, FaultProperties faultProperties = default, DrillResourceForceInclusionState? forceInclusionState = default, DrillResourceAttentionReason attentionReason = default, string advisorRecommendationTypeId = default, ResilienceManagementErrorDetail rbacAssignmentError = default, ResilienceManagementErrorDetail monitoringRbacAssignmentError = default, ResilienceManagementProvisioningState? provisioningState = default, FaultEligibility? faultEligibility = default, FaultIneligibleReason? faultIneligibleReason = default, RegionalResiliencyStatus? regionalResiliencyStatus = default, ReplicationMode? replicationMode = default, ResourceIdentifier advisorRegionalRecommendationId = default)
+        {
+            return new RegionalDrillResourceProperties(resourceId, resourceType,
+                (activeLocations ?? new ChangeTrackingList<string>()).ToList(), (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
+                inclusionState, recoveryPlanInclusionState, recoveryPlanExclusionReason, resourceProtectionSolutionType, readinessState,
+                faultState, faultProperties, forceInclusionState, attentionReason, advisorRecommendationTypeId, rbacAssignmentError,
+                monitoringRbacAssignmentError, provisioningState, DrillType.Regional, faultEligibility, faultIneligibleReason,
+                default, regionalResiliencyStatus, replicationMode, advisorRegionalRecommendationId);
         }
 
         /// <summary> Recovery configuration for a SQL database in an Azure virtual machine. </summary>

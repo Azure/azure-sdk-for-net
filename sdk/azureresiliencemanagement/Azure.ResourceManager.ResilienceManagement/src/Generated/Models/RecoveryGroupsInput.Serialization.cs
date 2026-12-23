@@ -128,14 +128,14 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 return null;
             }
-            string recoveryGroupId = default;
+            Guid recoveryGroupId = default;
             RecoveryPointPolicy recoveryPointPolicy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("recoveryGroupId"u8))
                 {
-                    recoveryGroupId = prop.Value.GetString();
+                    recoveryGroupId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("recoveryPointPolicy"u8))

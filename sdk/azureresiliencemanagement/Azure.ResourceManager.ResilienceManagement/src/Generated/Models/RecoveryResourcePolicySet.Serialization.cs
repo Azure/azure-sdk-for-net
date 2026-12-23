@@ -81,13 +81,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             writer.WritePropertyName("recoveryResourceIds"u8);
             writer.WriteStartArray();
-            foreach (string item in RecoveryResourceIds)
+            foreach (Guid item in RecoveryResourceIds)
             {
-                if (item == null)
-                {
-                    writer.WriteNullValue();
-                    continue;
-                }
                 writer.WriteStringValue(item);
             }
             writer.WriteEndArray();
@@ -138,24 +133,17 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 return null;
             }
-            IList<string> recoveryResourceIds = default;
+            IList<Guid> recoveryResourceIds = default;
             RecoveryPointPolicy recoveryPointPolicy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("recoveryResourceIds"u8))
                 {
-                    List<string> array = new List<string>();
+                    List<Guid> array = new List<Guid>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
+                        array.Add(new Guid(item.GetString()));
                     }
                     recoveryResourceIds = array;
                     continue;
@@ -174,7 +162,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecoveryResourcePolicySet(recoveryResourceIds ?? new ChangeTrackingList<string>(), recoveryPointPolicy, additionalBinaryDataProperties);
+            return new RecoveryResourcePolicySet(recoveryResourceIds ?? new ChangeTrackingList<Guid>(), recoveryPointPolicy, additionalBinaryDataProperties);
         }
     }
 }

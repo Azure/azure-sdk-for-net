@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.ResilienceManagement;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
@@ -19,34 +18,31 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="RecoveryResourcesInput"/>. </summary>
         /// <param name="recoveryResourceId"> The GUID identifying the recovery resource within the selected recovery plan. This is not an Azure resource ID or a backup protected item ID. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryResourceId"/> is null. </exception>
-        public RecoveryResourcesInput(string recoveryResourceId)
+        public RecoveryResourcesInput(Guid recoveryResourceId)
         {
-            Argument.AssertNotNull(recoveryResourceId, nameof(recoveryResourceId));
-
             RecoveryResourceId = recoveryResourceId;
         }
 
         /// <summary> Initializes a new instance of <see cref="RecoveryResourcesInput"/>. </summary>
         /// <param name="recoveryResourceId"> The GUID identifying the recovery resource within the selected recovery plan. This is not an Azure resource ID or a backup protected item ID. </param>
         /// <param name="recoveryPointId"> An optional recovery point name or full recovery point Azure resource ID. The service verifies ownership against the selected resource's backup protected items. Mutually exclusive with pointInTime and not allowed in Exclude filters. </param>
-        /// <param name="pointInTime"> An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the timestamp is recoverable. </param>
+        /// <param name="recoveryPointOn"> An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the timestamp is recoverable. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryResourcesInput(string recoveryResourceId, string recoveryPointId, DateTimeOffset? pointInTime, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryResourcesInput(Guid recoveryResourceId, string recoveryPointId, DateTimeOffset? recoveryPointOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RecoveryResourceId = recoveryResourceId;
             RecoveryPointId = recoveryPointId;
-            PointInTime = pointInTime;
+            RecoveryPointOn = recoveryPointOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The GUID identifying the recovery resource within the selected recovery plan. This is not an Azure resource ID or a backup protected item ID. </summary>
-        public string RecoveryResourceId { get; }
+        public Guid RecoveryResourceId { get; }
 
         /// <summary> An optional recovery point name or full recovery point Azure resource ID. The service verifies ownership against the selected resource's backup protected items. Mutually exclusive with pointInTime and not allowed in Exclude filters. </summary>
         public string RecoveryPointId { get; set; }
 
         /// <summary> An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the timestamp is recoverable. </summary>
-        public DateTimeOffset? PointInTime { get; set; }
+        public DateTimeOffset? RecoveryPointOn { get; set; }
     }
 }

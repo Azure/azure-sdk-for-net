@@ -106,10 +106,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(RecoveryConfigProfileId))
+            if (Optional.IsDefined(RecoveryConfigurationProfileId))
             {
                 writer.WritePropertyName("recoveryConfigProfileId"u8);
-                writer.WriteStringValue(RecoveryConfigProfileId);
+                writer.WriteStringValue(RecoveryConfigurationProfileId);
             }
             if (options.Format != "W" && Optional.IsDefined(InclusionEligibility))
             {
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             WorkloadType? workloadType = default;
             IReadOnlyList<ProtectedItemDetails> protectedItemDetails = default;
             IReadOnlyList<ResourceIdentifier> membershipThroughServiceGroupMembers = default;
-            ResourceIdentifier recoveryConfigProfileId = default;
+            ResourceIdentifier recoveryConfigurationProfileId = default;
             RecoveryResourceInclusionEligibility? inclusionEligibility = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    recoveryConfigProfileId = new ResourceIdentifier(prop.Value.GetString());
+                    recoveryConfigurationProfileId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("inclusionEligibility"u8))
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 workloadType,
                 protectedItemDetails ?? new ChangeTrackingList<ProtectedItemDetails>(),
                 membershipThroughServiceGroupMembers ?? new ChangeTrackingList<ResourceIdentifier>(),
-                recoveryConfigProfileId,
+                recoveryConfigurationProfileId,
                 inclusionEligibility);
         }
     }

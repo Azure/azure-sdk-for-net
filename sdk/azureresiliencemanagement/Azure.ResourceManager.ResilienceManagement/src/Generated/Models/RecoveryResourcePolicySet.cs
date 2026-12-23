@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Initializes a new instance of <see cref="RecoveryResourcePolicySet"/>. </summary>
         /// <param name="recoveryResourceIds"> GUIDs identifying recovery resources within the recovery plan. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="recoveryResourceIds"/> is null. </exception>
-        public RecoveryResourcePolicySet(IEnumerable<string> recoveryResourceIds)
+        public RecoveryResourcePolicySet(IEnumerable<Guid> recoveryResourceIds)
         {
             Argument.AssertNotNull(recoveryResourceIds, nameof(recoveryResourceIds));
 
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="recoveryResourceIds"> GUIDs identifying recovery resources within the recovery plan. </param>
         /// <param name="recoveryPointPolicy"> The recovery point policy override shared by the recovery resources in this set. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryResourcePolicySet(IList<string> recoveryResourceIds, RecoveryPointPolicy recoveryPointPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryResourcePolicySet(IList<Guid> recoveryResourceIds, RecoveryPointPolicy recoveryPointPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RecoveryResourceIds = recoveryResourceIds;
             RecoveryPointPolicy = recoveryPointPolicy;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> GUIDs identifying recovery resources within the recovery plan. </summary>
-        public IList<string> RecoveryResourceIds { get; }
+        public IList<Guid> RecoveryResourceIds { get; }
 
         /// <summary> The recovery point policy override shared by the recovery resources in this set. </summary>
         public RecoveryPointPolicy RecoveryPointPolicy { get; set; }

@@ -4,7 +4,9 @@
 
 ### Features Added
 
-- Added support for API version `2026-11-30-preview`, including cyber recovery configuration profiles and regional resiliency goals.
+- Added support for API version `2026-12-30-preview`, including cyber recovery configuration profiles and regional resiliency goals.
+- Added recovery plan restore and restore-validation actions, with resource and group selection and request-only recovery point policy overrides.
+- Added recovery point queries with shared policies for selected recovery resources.
 - Exposed the zonal and regional resiliency requirement models on unified resilience goals.
 
 ## 1.0.0 (2026-10-13)

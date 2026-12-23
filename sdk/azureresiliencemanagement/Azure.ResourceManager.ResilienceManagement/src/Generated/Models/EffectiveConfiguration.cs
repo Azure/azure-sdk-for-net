@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="EffectiveConfiguration"/>. </summary>
-        /// <param name="workloadConfig"> The effective workload configuration. </param>
+        /// <param name="workloadConfiguration"> The effective workload configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EffectiveConfiguration(WorkloadConfig workloadConfig, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EffectiveConfiguration(WorkloadConfiguration workloadConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            WorkloadConfig = workloadConfig;
+            WorkloadConfiguration = workloadConfiguration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The effective workload configuration. </summary>
-        public WorkloadConfig WorkloadConfig { get; }
+        public WorkloadConfiguration WorkloadConfiguration { get; }
     }
 }

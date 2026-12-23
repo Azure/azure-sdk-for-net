@@ -3,6 +3,8 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
 using System.Text.Json;
 using System.Threading;
@@ -388,6 +390,111 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
                 AzureResourceManagerResilienceManagementContext.Default);
             Assert.That(details.Location, Is.EqualTo(AzureLocation.WestUS));
             Assert.That(details.RecoveryLocations, Is.EqualTo(new[] { AzureLocation.EastUS, new AzureLocation("future-region") }));
+        }
+
+        [Test]
+        public void RecoverySelectorsPreserveGuidAndTimestampWireValues()
+        {
+            var resourceId = Guid.NewGuid();
+            var groupId = Guid.NewGuid();
+            var recoveryPointOn = new DateTimeOffset(2026, 12, 20, 1, 2, 3, TimeSpan.Zero);
+            var resource = new RecoveryResourcesInput(resourceId) { RecoveryPointOn = recoveryPointOn };
+            BinaryData resourceData = ModelReaderWriter.Write(resource, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            using JsonDocument resourceJson = JsonDocument.Parse(resourceData);
+            Assert.That(resourceJson.RootElement.GetProperty("recoveryResourceId").GetGuid(), Is.EqualTo(resourceId));
+            Assert.That(resourceJson.RootElement.GetProperty("pointInTime").GetDateTimeOffset(), Is.EqualTo(recoveryPointOn));
+            var resourceRoundTrip = ModelReaderWriter.Read<RecoveryResourcesInput>(
+                resourceData, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(resourceRoundTrip.RecoveryResourceId, Is.EqualTo(resourceId));
+            Assert.That(resourceRoundTrip.RecoveryPointOn, Is.EqualTo(recoveryPointOn));
+
+            var group = new RecoveryGroupsInput(groupId);
+            BinaryData groupData = ModelReaderWriter.Write(group, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            using JsonDocument groupJson = JsonDocument.Parse(groupData);
+            Assert.That(groupJson.RootElement.GetProperty("recoveryGroupId").GetGuid(), Is.EqualTo(groupId));
+            var groupRoundTrip = ModelReaderWriter.Read<RecoveryGroupsInput>(
+                groupData, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(groupRoundTrip.RecoveryGroupId, Is.EqualTo(groupId));
+
+            var policySet = new RecoveryResourcePolicySet(new[] { resourceId });
+            BinaryData policyData = ModelReaderWriter.Write(policySet, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            using JsonDocument policyJson = JsonDocument.Parse(policyData);
+            Assert.That(policyJson.RootElement.GetProperty("recoveryResourceIds")[0].GetGuid(), Is.EqualTo(resourceId));
+            var policyRoundTrip = ModelReaderWriter.Read<RecoveryResourcePolicySet>(
+                policyData, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(policyRoundTrip.RecoveryResourceIds, Is.EqualTo(new[] { resourceId }));
+        }
+
+        [Test]
+        public void JobErrorFactoryPreservesGaArgumentsAndSupportsNestedErrors()
+        {
+            Func<string, string, IEnumerable<string>, ResilienceManagementJobErrorInfo> factory =
+                ArmResilienceManagementModelFactory.ResilienceManagementJobErrorInfo;
+            var positional = factory("code", "message", new[] { "retry" });
+            Assert.That(positional.ErrorCode, Is.EqualTo("code"));
+            Assert.That(positional.ErrorMessage, Is.EqualTo("message"));
+            Assert.That(positional.Recommendations, Is.EqualTo(new[] { "retry" }));
+            Assert.That(ArmResilienceManagementModelFactory.ResilienceManagementJobErrorInfo("code").ErrorCode, Is.EqualTo("code"));
+            Assert.That(ArmResilienceManagementModelFactory.ResilienceManagementJobErrorInfo(errorMessage: "message").ErrorMessage, Is.EqualTo("message"));
+            Assert.That(ArmResilienceManagementModelFactory.ResilienceManagementJobErrorInfo().AdditionalErrorDetails, Is.Empty);
+
+            var parent = ArmResilienceManagementModelFactory.ResilienceManagementJobErrorInfoWithAdditionalErrorDetails(
+                additionalErrorDetails: new[] { positional });
+            BinaryData data = ModelReaderWriter.Write(parent, new ModelReaderWriterOptions("J"), AzureResourceManagerResilienceManagementContext.Default);
+            var roundTrip = ModelReaderWriter.Read<ResilienceManagementJobErrorInfo>(
+                data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(roundTrip.AdditionalErrorDetails, Has.Count.EqualTo(1));
+            Assert.That(roundTrip.AdditionalErrorDetails[0].ErrorCode, Is.EqualTo("code"));
+            Assert.That(roundTrip.AdditionalErrorDetails[0].Recommendations, Is.EqualTo(new[] { "retry" }));
+        }
+
+        [TestCase("DrillLastRunProperties", 4)]
+        [TestCase("DrillResourceProperties", 18)]
+        [TestCase("DrillRunProperties", 19)]
+        [TestCase("RecoveryGroupProperties", 5)]
+        [TestCase("RegionalDrillResourceProperties", 17)]
+        [TestCase("ResilienceManagementJobErrorInfo", 3)]
+        public void GaFactoryOverloadsRemainVisibleWithOptionalArguments(string name, int parameterCount)
+        {
+            var method = Array.Find(typeof(ArmResilienceManagementModelFactory).GetMethods(),
+                candidate => candidate.Name == name && candidate.GetParameters().Length == parameterCount);
+            Assert.That(method, Is.Not.Null);
+            Assert.That(Array.TrueForAll(method.GetParameters(), parameter => parameter.IsOptional), Is.True);
+            var visibility = (EditorBrowsableAttribute)Attribute.GetCustomAttribute(method, typeof(EditorBrowsableAttribute));
+            Assert.That(visibility?.State, Is.Not.EqualTo(EditorBrowsableState.Never));
+        }
+
+        [Test]
+        public void AuditedGaFactoriesKeepArgumentsAndNewSettings()
+        {
+            var duration = TimeSpan.FromMinutes(5);
+            Assert.That(ArmResilienceManagementModelFactory.DrillLastRunProperties(default, default, duration).LastRunDuration, Is.EqualTo(duration));
+            Assert.That(ArmResilienceManagementModelFactory.DrillLastRunProperties(lastRunDuration: duration).LastRunDuration, Is.EqualTo(duration));
+            Assert.That(ArmResilienceManagementModelFactory.DrillLastRunPropertiesWithRecoveryTimeActual(
+                lastRunRecoveryTimeActual: duration).LastRunRecoveryTimeActual, Is.EqualTo(duration));
+
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryGroupProperties("group", 2).OrderId, Is.EqualTo(2));
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryGroupProperties(orderId: 2).OrderId, Is.EqualTo(2));
+            var resiliency = ArmResilienceManagementModelFactory.CyberResiliencyGroupProperties();
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryGroupPropertiesWithResiliency(
+                resiliencyGroupProperties: resiliency).ResiliencyGroupProperties, Is.SameAs(resiliency));
+
+            Assert.That(ArmResilienceManagementModelFactory.DrillRunProperties(ResilienceManagementJobStatus.Completed).Status, Is.EqualTo(ResilienceManagementJobStatus.Completed));
+            Assert.That(ArmResilienceManagementModelFactory.DrillRunProperties(operation: "validate").Operation, Is.EqualTo("validate"));
+            var objective = new IsoDuration("PT5M");
+            Assert.That(ArmResilienceManagementModelFactory.DrillRunPropertiesWithRecoveryTimeObjective(
+                recoveryTimeObjective: objective).RecoveryTimeObjective, Is.EqualTo(objective));
+
+            var resourceId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test/providers/Microsoft.Compute/virtualMachines/test");
+            Assert.That(ArmResilienceManagementModelFactory.DrillResourceProperties(resourceId).ResourceId, Is.EqualTo(resourceId));
+            Assert.That(ArmResilienceManagementModelFactory.DrillResourceProperties(resourceId: resourceId).ResourceId, Is.EqualTo(resourceId));
+            Assert.That(ArmResilienceManagementModelFactory.RegionalDrillResourceProperties(resourceId).ResourceId, Is.EqualTo(resourceId));
+            Assert.That(ArmResilienceManagementModelFactory.RegionalDrillResourceProperties(resourceId: resourceId).ResourceId, Is.EqualTo(resourceId));
+            var eligibility = new FaultEligibility("future-eligibility");
+            Assert.That(ArmResilienceManagementModelFactory.DrillResourcePropertiesWithFaultEligibility(
+                faultEligibility: eligibility).FaultEligibility, Is.EqualTo(eligibility));
+            Assert.That(ArmResilienceManagementModelFactory.RegionalDrillResourcePropertiesWithResiliency(
+                faultEligibility: eligibility).FaultEligibility, Is.EqualTo(eligibility));
         }
 
         [Test]

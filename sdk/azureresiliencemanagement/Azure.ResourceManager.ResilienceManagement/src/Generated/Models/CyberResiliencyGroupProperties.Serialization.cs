@@ -75,11 +75,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 throw new FormatException($"The model {nameof(CyberResiliencyGroupProperties)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsCollectionDefined(RecoveryConfigProfileAssociations))
+            if (Optional.IsCollectionDefined(RecoveryConfigurationProfileAssociations))
             {
                 writer.WritePropertyName("recoveryConfigProfileAssociations"u8);
                 writer.WriteStartArray();
-                foreach (RecoveryConfigProfileAssociation item in RecoveryConfigProfileAssociations)
+                foreach (RecoveryConfigurationProfileAssociation item in RecoveryConfigurationProfileAssociations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             ResiliencyType resiliencyType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            IList<RecoveryConfigProfileAssociation> recoveryConfigProfileAssociations = default;
+            IList<RecoveryConfigurationProfileAssociation> recoveryConfigurationProfileAssociations = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("resiliencyType"u8))
@@ -128,12 +128,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    List<RecoveryConfigProfileAssociation> array = new List<RecoveryConfigProfileAssociation>();
+                    List<RecoveryConfigurationProfileAssociation> array = new List<RecoveryConfigurationProfileAssociation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RecoveryConfigProfileAssociation.DeserializeRecoveryConfigProfileAssociation(item, options));
+                        array.Add(RecoveryConfigurationProfileAssociation.DeserializeRecoveryConfigurationProfileAssociation(item, options));
                     }
-                    recoveryConfigProfileAssociations = array;
+                    recoveryConfigurationProfileAssociations = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CyberResiliencyGroupProperties(resiliencyType, additionalBinaryDataProperties, recoveryConfigProfileAssociations ?? new ChangeTrackingList<RecoveryConfigProfileAssociation>());
+            return new CyberResiliencyGroupProperties(resiliencyType, additionalBinaryDataProperties, recoveryConfigurationProfileAssociations ?? new ChangeTrackingList<RecoveryConfigurationProfileAssociation>());
         }
     }
 }
