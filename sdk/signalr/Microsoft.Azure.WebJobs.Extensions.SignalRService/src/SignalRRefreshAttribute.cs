@@ -13,12 +13,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     [Binding]
     public class SignalRRefreshAttribute : NegotiationBaseAttribute
     {
-        /// <summary>Initializes a new instance of the <see cref="SignalRRefreshAttribute"/> class.</summary>
-        public SignalRRefreshAttribute()
-        {
-            AuthenticationExpiresOnClaimType = "exp";
-        }
-
         /// <summary>
         /// Gets or sets the connection token of the live client connection to refresh.
         /// When omitted, the binding reads the X-SignalR-Connection-Token request header.

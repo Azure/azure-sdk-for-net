@@ -112,13 +112,13 @@ public static SignalRConnectionInfo Negotiate(
 
 Set `EnableAuthenticationRefresh = true` on the negotiate binding for the same hub. Negotiate and refresh both decode `IdToken` without validating it again. Supply only an ID token that your function app or trusted upstream authentication layer has already validated; don't bind an untrusted client token directly to `IdToken`.
 
-The client sends its connection token in `X-SignalR-Connection-Token` by default. This token identifies the connection, not the user. `UserId` is forwarded for SignalR's same-user check; when it is omitted, include `sub` in `ClaimTypeList` to use the ID token subject, matching negotiate behavior. `AuthenticationExpiresOnClaimType` selects a Unix-seconds claim from `IdToken` and caps it at that token's `exp`. It defaults to `exp` for refresh. `ClaimTypeList` selects application claims from the same ID token; an empty list replaces the existing application claims with none.
+The client sends its connection token in `X-SignalR-Connection-Token` by default. This token identifies the connection, not the user. `UserId` is forwarded for SignalR's same-user check; when it is omitted, include `sub` in `ClaimTypeList` to use the ID token subject, matching negotiate behavior. `ClaimTypeList` selects application claims from the same ID token; an empty list replaces the existing application claims with none.
 
 Bind to `SignalRRefreshResult` when the function needs to choose the HTTP response. `MissingConnectionToken` and `Unauthorized` report local input failures; `Forbidden` reports a user mismatch; and `ConnectionNotFound` reports a missing, disconnected, or unsupported connection. On success, `ConnectionInfo` contains the refreshed token. These known statuses are reported only for the result binding; binding directly to `SignalRConnectionInfo` preserves the existing `null`/exception behavior. Unknown Management SDK failures always fail the binding as 5xx.
 
 The function should normally map `MissingConnectionToken` to 400, `Unauthorized` to 401, `Forbidden` to 403, and `ConnectionNotFound` to 404.
 
-For negotiate, `EnableAuthenticationRefresh = true` defaults the deadline to `IdToken`'s `exp`. Set `AuthenticationExpiresOnClaimType` to another Unix-seconds claim when the application uses a shorter deadline.
+On negotiate, `EnableAuthenticationRefresh = true` returns `tokenLifetimeSeconds`. `AuthenticationExpiresOnClaimType` defaults to `null`. Negotiate does not derive an application authentication deadline from the token by default, and refresh leaves the existing deadline unchanged. To set the initial deadline from the ID token and update it on refresh, set `AuthenticationExpiresOnClaimType = "exp"` on both bindings. You can also select another Unix-seconds claim in a validated `IdToken`; the resulting deadline is capped at the token's `exp`.
 
 On success, return `accessToken` and `tokenLifetimeSeconds` from the binding result. Refresh renews the existing connection, so the response does not need a new URL:
 

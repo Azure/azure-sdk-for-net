@@ -103,21 +103,20 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Fact]
-        public async Task BuildAsync_RefreshEnabled_DefaultsDeadlineToIdTokenExpiration()
+        public async Task BuildAsync_RefreshEnabled_ReturnsTokenLifetimeWithoutIdTokenOrDeadline()
         {
-            var expiration = DateTimeOffset.UtcNow.AddHours(1);
             var (binding, capturedOptions) = CreateBinding(null, useValidator: false, refreshNegotiationResult: CreateNegotiationResult());
             var attribute = new SignalRConnectionInfoAttribute
             {
                 HubName = HubName,
                 EnableAuthenticationRefresh = true,
-                IdToken = new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(expires: expiration.UtcDateTime)),
             };
 
             var provider = await binding.InvokeBuildAsync(attribute, CreateBindingData());
 
-            Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
-            Assert.Equal(DateTimeOffset.FromUnixTimeSeconds(expiration.ToUnixTimeSeconds()), capturedOptions.Value.AuthenticationExpiresOn);
+            var info = Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
+            Assert.Equal(111, info.TokenLifetimeSeconds);
+            Assert.Null(capturedOptions.Value.AuthenticationExpiresOn);
         }
 
         [Fact]

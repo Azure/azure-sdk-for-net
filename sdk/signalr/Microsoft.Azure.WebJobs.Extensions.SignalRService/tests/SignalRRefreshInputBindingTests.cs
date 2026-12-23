@@ -68,6 +68,38 @@ namespace SignalRServiceExtension.Tests
             Assert.Equal(new[] { ("sub", "verified-user"), ("display", "verified-claim") }, captured.Claims.Select(c => (c.Type, c.Value)));
         }
 
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task BindAsync_ForwardsClaimsAndOnlyUsesExpirationWhenConfigured(bool useExpiration)
+        {
+            var expiration = DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds());
+            DateTimeOffset? expectedDeadline = useExpiration ? expiration : null;
+            var (binding, service) = CreateBinding();
+            service.Setup(c => c.RefreshConnectionAuthenticationAsync(
+                    ConnectionToken,
+                    It.Is<RefreshConnectionAuthenticationOptions>(options =>
+                        options.AuthenticationExpiresOn == expectedDeadline &&
+                        options.Claims.Any(claim => claim.Type == "display" && claim.Value == "updated")),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(CreateResult());
+
+            var attribute = new SignalRRefreshAttribute
+            {
+                HubName = HubName,
+                UserId = "configured-user",
+                IdToken = CreateToken(expiration, new Claim("display", "updated")),
+                ClaimTypeList = new[] { "display" },
+            };
+            if (useExpiration)
+            {
+                attribute.AuthenticationExpiresOnClaimType = "exp";
+            }
+
+            var provider = await binding.BuildForTestAsync(attribute, CreateRequest());
+            Assert.Equal("refreshed-token", Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync()).AccessToken);
+        }
+
         [Fact]
         public async Task BindAsync_ResultParameter_ReturnsSucceeded()
         {
@@ -119,6 +151,7 @@ namespace SignalRServiceExtension.Tests
             {
                 HubName = HubName,
                 IdToken = missingConnectionToken ? CreateToken(DateTimeOffset.UtcNow.AddHours(1)) : null,
+                AuthenticationExpiresOnClaimType = "exp",
             }, request);
 
             var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());

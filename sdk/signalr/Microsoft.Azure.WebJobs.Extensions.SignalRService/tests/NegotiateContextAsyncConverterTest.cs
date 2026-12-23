@@ -62,8 +62,10 @@ namespace SignalRServiceExtension.Tests
             return configuration;
         }
 
-        [Fact]
-        public async Task ConvertAsync_RefreshEnabled_ForwardsOptionsToEachEndpoint()
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task ConvertAsync_RefreshEnabled_ForwardsOptionsToEachEndpoint(bool configureDeadline)
         {
             var result = (NegotiationResult)Activator.CreateInstance(typeof(NegotiationResult),
                 BindingFlags.Instance | BindingFlags.NonPublic, binder: null,
@@ -76,7 +78,7 @@ namespace SignalRServiceExtension.Tests
             var expiresOn = new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero);
             subHub.Setup(c => c.NegotiateWithTokenLifetimeAsync(It.Is<NegotiationOptions>(options =>
                 options.TokenLifetime == TimeSpan.FromSeconds(300) &&
-                options.AuthenticationExpiresOn == expiresOn &&
+                options.AuthenticationExpiresOn == (configureDeadline ? expiresOn : (DateTimeOffset?)null) &&
                 options.CloseOnAuthenticationExpiration), It.IsAny<CancellationToken>())).ReturnsAsync(result);
             var store = Mock.Of<IServiceManagerStore>(s =>
                 s.GetOrAddByConnectionStringKey(It.IsAny<string>()).GetAsync(HubName) == new ValueTask<IServiceHubContext>(hub.Object));
@@ -87,10 +89,10 @@ namespace SignalRServiceExtension.Tests
                 HubName = HubName,
                 EnableAuthenticationRefresh = true,
                 TokenLifetimeSeconds = 300,
-                IdToken = new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
+                IdToken = configureDeadline ? new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
                     claims: new[] { new Claim("deadline", expiresOn.ToUnixTimeSeconds().ToString()) },
-                    expires: expiresOn.AddHours(1).UtcDateTime)),
-                AuthenticationExpiresOnClaimType = "deadline",
+                    expires: expiresOn.AddHours(1).UtcDateTime)) : null,
+                AuthenticationExpiresOnClaimType = configureDeadline ? "deadline" : null,
                 CloseOnAuthenticationExpiration = true,
             }, CancellationToken.None);
 
