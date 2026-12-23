@@ -671,7 +671,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="categoryType"> Specifies the category type for item details. </param>
         /// <param name="pageSize"> Number of items to return in one request, max value is 5000. </param>
         /// <param name="skipToken"> Pagination token for fetching the next page of data. Optional. </param>
-        /// <param name="orderBy"> The column name to order the results by. See supported values in BillingAccountOrderByColumnEnum. </param>
+        /// <param name="orderBy"> The column name to order the results by. Select a supported billing account column. </param>
         /// <param name="sortDirection"> Sort direction. </param>
         /// <returns> A new <see cref="Models.BillingAccountItemDetailsReportQueryFilter"/> instance for mocking. </returns>
         public static BillingAccountItemDetailsReportQueryFilter BillingAccountItemDetailsReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<ResourceType> resourceTypeList = default, IEnumerable<AzureLocation> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default, BillingAccountCarbonEmissionCategoryType categoryType = default, int pageSize = default, string skipToken = default, BillingAccountCarbonEmissionQueryOrderByColumn? orderBy = default, CarbonEmissionQuerySortDirection? sortDirection = default)

@@ -1,5 +1,5 @@
 directory: specification/carbon/resource-manager/Microsoft.Carbon/Carbon
-commit: 43ae8871edac824a6bd4e06222046550fb0d3308
+commit: d23a7bff2ab081a970877f7d24e3da6d0a6284bc
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
