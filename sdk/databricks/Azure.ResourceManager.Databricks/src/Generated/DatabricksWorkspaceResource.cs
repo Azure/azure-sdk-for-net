@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.Databricks
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabricksWorkspaceResourceGetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
+            return new OutboundNetworkDependenciesEndpoints.GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _outboundNetworkDependenciesEndpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.Databricks
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabricksWorkspaceResourceGetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
+            return new OutboundNetworkDependenciesEndpoints.GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _outboundNetworkDependenciesEndpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

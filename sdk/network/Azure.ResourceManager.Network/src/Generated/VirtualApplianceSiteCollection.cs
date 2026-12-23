@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualApplianceSiteData, VirtualApplianceSiteResource>(new VirtualApplianceSiteDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualApplianceSiteData, VirtualApplianceSiteResource>(new VirtualApplianceSites.GetAllAsyncCollectionResultOfT(
                 _virtualApplianceSitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualApplianceSiteData, VirtualApplianceSiteResource>(new VirtualApplianceSiteDataCollectionResultOfT(
+            return new PageableWrapper<VirtualApplianceSiteData, VirtualApplianceSiteResource>(new VirtualApplianceSites.GetAllCollectionResultOfT(
                 _virtualApplianceSitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

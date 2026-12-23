@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
 
         private ClientDiagnostics BackupInstancesExtensionRoutingOperationGroupClientDiagnostics => _backupInstancesExtensionRoutingOperationGroupClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private BackupInstancesExtensionRoutingOperationGroup BackupInstancesExtensionRoutingOperationGroupRestClient => _backupInstancesExtensionRoutingOperationGroupRestClient ??= new BackupInstancesExtensionRoutingOperationGroup(BackupInstancesExtensionRoutingOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
+        private BackupInstancesExtensionRoutingOperationGroup BackupInstancesExtensionRoutingOperationGroupRestClient => _backupInstancesExtensionRoutingOperationGroupRestClient ??= new BackupInstancesExtensionRoutingOperationGroup(BackupInstancesExtensionRoutingOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-31-preview");
 
         /// <summary> Gets an object representing a <see cref="DataProtectionBackupVaultResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
@@ -109,36 +109,36 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             return new ResourceGuardProxyBaseResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets a list of backup instances associated with a tracked resource
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /{resourceId}/providers/Microsoft.DataProtection/backupInstances. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> BackupInstancesExtensionRoutingOperationGroup_List. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-07-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="DataProtectionBackupInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DataProtectionBackupInstanceResource> GetDataProtectionBackupInstancesAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        /// <summary> Gets an object representing a <see cref="CrossTenantVaultMappingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="CrossTenantVaultMappingResource"/> object. </returns>
+        public virtual CrossTenantVaultMappingResource GetCrossTenantVaultMappingResource(ResourceIdentifier id)
         {
-            Argument.AssertNotNull(scope, nameof(scope));
+            return new CrossTenantVaultMappingResource(Client, id);
+        }
 
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new AsyncPageableWrapper<DataProtectionBackupInstanceData, DataProtectionBackupInstanceResource>(new DataProtectionBackupInstanceDataAsync0CollectionResultOfT(BackupInstancesExtensionRoutingOperationGroupRestClient, scope, context, "MockableDataProtectionBackupArmClient.GetDataProtectionBackupInstances"), data => new DataProtectionBackupInstanceResource(Client, data));
+        /// <summary> Gets an object representing a <see cref="CrossTenantBackupInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="CrossTenantBackupInstanceResource"/> object. </returns>
+        public virtual CrossTenantBackupInstanceResource GetCrossTenantBackupInstanceResource(ResourceIdentifier id)
+        {
+            return new CrossTenantBackupInstanceResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="CrossTenantBackupRecoveryPointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="CrossTenantBackupRecoveryPointResource"/> object. </returns>
+        public virtual CrossTenantBackupRecoveryPointResource GetCrossTenantBackupRecoveryPointResource(ResourceIdentifier id)
+        {
+            return new CrossTenantBackupRecoveryPointResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="CrossTenantBackupJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="CrossTenantBackupJobResource"/> object. </returns>
+        public virtual CrossTenantBackupJobResource GetCrossTenantBackupJobResource(ResourceIdentifier id)
+        {
+            return new CrossTenantBackupJobResource(Client, id);
         }
 
         /// <summary>
@@ -154,7 +154,39 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-07-01. </description>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="DataProtectionBackupInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<DataProtectionBackupInstanceResource> GetDataProtectionBackupInstancesAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<DataProtectionBackupInstanceData, DataProtectionBackupInstanceResource>(new BackupInstancesExtensionRoutingOperationGroup.GetDataProtectionBackupInstancesAsyncCollectionResultOfT(BackupInstancesExtensionRoutingOperationGroupRestClient, scope, context, "MockableDataProtectionBackupArmClient.GetDataProtectionBackupInstances"), data => new DataProtectionBackupInstanceResource(Client, data));
+        }
+
+        /// <summary>
+        /// Gets a list of backup instances associated with a tracked resource
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{resourceId}/providers/Microsoft.DataProtection/backupInstances. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> BackupInstancesExtensionRoutingOperationGroup_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -170,7 +202,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataProtectionBackupInstanceData, DataProtectionBackupInstanceResource>(new DataProtectionBackupInstanceData0CollectionResultOfT(BackupInstancesExtensionRoutingOperationGroupRestClient, scope, context, "MockableDataProtectionBackupArmClient.GetDataProtectionBackupInstances"), data => new DataProtectionBackupInstanceResource(Client, data));
+            return new PageableWrapper<DataProtectionBackupInstanceData, DataProtectionBackupInstanceResource>(new BackupInstancesExtensionRoutingOperationGroup.GetDataProtectionBackupInstancesCollectionResultOfT(BackupInstancesExtensionRoutingOperationGroupRestClient, scope, context, "MockableDataProtectionBackupArmClient.GetDataProtectionBackupInstances"), data => new DataProtectionBackupInstanceResource(Client, data));
         }
     }
 }

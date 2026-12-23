@@ -634,7 +634,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseMigrationAsyncCollectionResultOfT(
+            return new SqlMigrationServices.GetMigrationsAsyncCollectionResultOfT(
                 _sqlMigrationServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -672,7 +672,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new DatabaseMigrationCollectionResultOfT(
+            return new SqlMigrationServices.GetMigrationsCollectionResultOfT(
                 _sqlMigrationServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LocationBasedBulkCreateCustomData, LocationBasedBulkCreateCustomResource>(new LocationBasedBulkCreateCustomDataAsync0CollectionResultOfT(BulkCreateCustomRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreateCustoms"), data => new LocationBasedBulkCreateCustomResource(Client, data));
+            return new AsyncPageableWrapper<LocationBasedBulkCreateCustomData, LocationBasedBulkCreateCustomResource>(new BulkCreateCustom.GetBySubscriptionAsyncCollectionResultOfT(BulkCreateCustomRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreateCustoms"), data => new LocationBasedBulkCreateCustomResource(Client, data));
         }
 
         /// <summary>
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LocationBasedBulkCreateCustomData, LocationBasedBulkCreateCustomResource>(new LocationBasedBulkCreateCustomData0CollectionResultOfT(BulkCreateCustomRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreateCustoms"), data => new LocationBasedBulkCreateCustomResource(Client, data));
+            return new PageableWrapper<LocationBasedBulkCreateCustomData, LocationBasedBulkCreateCustomResource>(new BulkCreateCustom.GetBySubscriptionCollectionResultOfT(BulkCreateCustomRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreateCustoms"), data => new LocationBasedBulkCreateCustomResource(Client, data));
         }
 
         /// <summary>
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new LocationBasedBulkCreateDataAsync0CollectionResultOfT(BulkCreateRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreates"), data => new LocationBasedBulkCreateResource(Client, data));
+            return new AsyncPageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new BulkCreate.GetBySubscriptionAsyncCollectionResultOfT(BulkCreateRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreates"), data => new LocationBasedBulkCreateResource(Client, data));
         }
 
         /// <summary>
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new LocationBasedBulkCreateData0CollectionResultOfT(BulkCreateRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreates"), data => new LocationBasedBulkCreateResource(Client, data));
+            return new PageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new BulkCreate.GetBySubscriptionCollectionResultOfT(BulkCreateRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedBulkCreates"), data => new LocationBasedBulkCreateResource(Client, data));
         }
 
         /// <summary>
@@ -195,12 +195,8 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <param name="location"> The location name. </param>
         /// <param name="asyncOperationId"> The async operation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="asyncOperationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="asyncOperationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<OperationStatusResult>> GetAsyncOperationStatusAsync(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
+        internal virtual async Task<Response<OperationStatusResult>> GetAsyncOperationStatusAsync(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(asyncOperationId, nameof(asyncOperationId));
-
             using DiagnosticScope scope = BulkCreateCustomClientDiagnostics.CreateScope("MockableComputeBulkActionsSubscriptionResource.GetAsyncOperationStatus");
             scope.Start();
             try
@@ -245,12 +241,8 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <param name="location"> The location name. </param>
         /// <param name="asyncOperationId"> The async operation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="asyncOperationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="asyncOperationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<OperationStatusResult> GetAsyncOperationStatus(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
+        internal virtual Response<OperationStatusResult> GetAsyncOperationStatus(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(asyncOperationId, nameof(asyncOperationId));
-
             using DiagnosticScope scope = BulkCreateCustomClientDiagnostics.CreateScope("MockableComputeBulkActionsSubscriptionResource.GetAsyncOperationStatus");
             scope.Start();
             try
@@ -295,12 +287,8 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <param name="location"> The location name. </param>
         /// <param name="asyncOperationId"> The async operation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="asyncOperationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="asyncOperationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<OperationStatusResult>> GetBulkCreateAsyncOperationStatusAsync(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
+        internal virtual async Task<Response<OperationStatusResult>> GetBulkCreateAsyncOperationStatusAsync(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(asyncOperationId, nameof(asyncOperationId));
-
             using DiagnosticScope scope = BulkCreateClientDiagnostics.CreateScope("MockableComputeBulkActionsSubscriptionResource.GetBulkCreateAsyncOperationStatus");
             scope.Start();
             try
@@ -345,12 +333,8 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <param name="location"> The location name. </param>
         /// <param name="asyncOperationId"> The async operation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="asyncOperationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="asyncOperationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<OperationStatusResult> GetBulkCreateAsyncOperationStatus(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
+        internal virtual Response<OperationStatusResult> GetBulkCreateAsyncOperationStatus(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(asyncOperationId, nameof(asyncOperationId));
-
             using DiagnosticScope scope = BulkCreateClientDiagnostics.CreateScope("MockableComputeBulkActionsSubscriptionResource.GetBulkCreateAsyncOperationStatus");
             scope.Start();
             try

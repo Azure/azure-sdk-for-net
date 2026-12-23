@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatabaseFleetData, DatabaseFleetResource>(new DatabaseFleetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DatabaseFleetData, DatabaseFleetResource>(new Fleets.GetByResourceGroupAsyncCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatabaseFleetData, DatabaseFleetResource>(new DatabaseFleetDataCollectionResultOfT(
+            return new PageableWrapper<DatabaseFleetData, DatabaseFleetResource>(new Fleets.GetByResourceGroupCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

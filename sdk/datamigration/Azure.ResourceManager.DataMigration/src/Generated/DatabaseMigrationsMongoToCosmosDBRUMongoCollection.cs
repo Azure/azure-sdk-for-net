@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatabaseMigrationCosmosDBMongoData, DatabaseMigrationsMongoToCosmosDBRUMongoResource>(new DatabaseMigrationCosmosDBMongoDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<DatabaseMigrationCosmosDBMongoData, DatabaseMigrationsMongoToCosmosDBRUMongoResource>(new DatabaseMigrationsMongoToCosmosDBRUMongo.GetForScopeAsyncCollectionResultOfT(
                 _databaseMigrationsMongoToCosmosDBRUMongoRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatabaseMigrationCosmosDBMongoData, DatabaseMigrationsMongoToCosmosDBRUMongoResource>(new DatabaseMigrationCosmosDBMongoData0CollectionResultOfT(
+            return new PageableWrapper<DatabaseMigrationCosmosDBMongoData, DatabaseMigrationsMongoToCosmosDBRUMongoResource>(new DatabaseMigrationsMongoToCosmosDBRUMongo.GetForScopeCollectionResultOfT(
                 _databaseMigrationsMongoToCosmosDBRUMongoRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

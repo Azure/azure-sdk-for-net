@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RemotePrivateEndpointConnectionARMResourceData, StaticSitePrivateEndpointConnectionResource>(new RemotePrivateEndpointConnectionARMResourceDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<RemotePrivateEndpointConnectionARMResourceData, StaticSitePrivateEndpointConnectionResource>(new StaticSites.GetPrivateEndpointConnectionListAsyncCollectionResultOfT(
                 _staticSitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RemotePrivateEndpointConnectionARMResourceData, StaticSitePrivateEndpointConnectionResource>(new RemotePrivateEndpointConnectionARMResourceData0CollectionResultOfT(
+            return new PageableWrapper<RemotePrivateEndpointConnectionARMResourceData, StaticSitePrivateEndpointConnectionResource>(new StaticSites.GetPrivateEndpointConnectionListCollectionResultOfT(
                 _staticSitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new DeviceGroupsGetByProductAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new DeviceGroups.GetByProductAsyncCollectionResultOfT(
                 _deviceGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new DeviceGroupsGetByProductCollectionResultOfT(
+            return new PageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new DeviceGroups.GetByProductCollectionResultOfT(
                 _deviceGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

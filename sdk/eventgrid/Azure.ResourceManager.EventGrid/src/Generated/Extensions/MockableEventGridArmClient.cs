@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             Pipeline,
             Diagnostics.ApplicationId,
             Endpoint,
-            "2025-07-15-preview",
+            "2026-06-15-preview",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
         private ClientDiagnostics TopicsClientDiagnostics => _topicsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             Pipeline,
             Diagnostics.ApplicationId,
             Endpoint,
-            "2025-07-15-preview",
+            "2026-06-15-preview",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
         /// <summary> Gets an object representing a <see cref="CaCertificateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -384,7 +384,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -399,7 +399,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventSubscriptionsGetByResourceAsyncCollectionResultOfT(
+            return new EventSubscriptions.GetByResourceAsyncCollectionResultOfT(
                 EventSubscriptionsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -425,7 +425,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -440,7 +440,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventSubscriptionsGetByResourceCollectionResultOfT(
+            return new EventSubscriptions.GetByResourceCollectionResultOfT(
                 EventSubscriptionsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -466,7 +466,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -482,7 +482,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventTypeUnderTopicAsyncCollectionResultOfT(
+            return new Topics.GetEventTypesAsyncCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -506,7 +506,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -522,7 +522,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventTypeUnderTopicCollectionResultOfT(
+            return new Topics.GetEventTypesCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
