@@ -8,28 +8,12 @@ trigger:
     - release/*
   paths:
     include:
-    - sdk/managedops
-    - sdk/managedops/ci.yml
     - sdk/managedops/Azure.ResourceManager.ManagedOps
-
-pr:
-  branches:
-    include:
-    - main
-    - feature/*
-    - hotfix/*
-    - release/*
-  paths:
-    include:
-    - sdk/managedops
-    - sdk/managedops/ci.yml
-    - sdk/managedops/Azure.ResourceManager.ManagedOps
-
 extends:
   template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
   parameters:
     ServiceDirectory: managedops
-    ArtifactName: packages
+    LimitForPullRequest: true
     Artifacts:
     - name: Azure.ResourceManager.ManagedOps
       safeName: AzureResourceManagerManagedOps
