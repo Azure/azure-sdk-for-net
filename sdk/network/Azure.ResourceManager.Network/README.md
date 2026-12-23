@@ -1,5 +1,7 @@
 # Microsoft Azure Networking management client library for .NET
 
+<!-- Temporary readiness-flow fixture for Azure/azure-sdk-tools#17677. Do not merge. -->
+
 The networking services in Microsoft Azure provide a variety of networking capabilities that can be used together or separately. Key capabilities are:
 
 - Connectivity services: Connect Azure resources and on-premises resources using any or a combination of these networking services in Azure - Virtual Network (VNet), Virtual WAN, ExpressRoute, VPN Gateway, Virtual network NAT Gateway, Azure DNS, Peering service, and Azure Bastion.
