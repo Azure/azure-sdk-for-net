@@ -557,6 +557,91 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(scopeRoundTrip.SubscriptionId, Is.EqualTo(scope.SubscriptionId));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DefaultRecoveryPointPolicyTypesRoundTripThroughPersistence(bool useFactory)
+        {
+            var policy = useFactory
+                ? ArmResilienceManagementModelFactory.RecoveryPointPolicy()
+                : new RecoveryPointPolicy(default, new[] { RecoveryPointBackupType.Snapshot });
+            var options = new ModelReaderWriterOptions("J");
+            BinaryData serialized = ModelReaderWriter.Write(policy, options, AzureResourceManagerResilienceManagementContext.Default);
+            var roundTrip = ModelReaderWriter.Read<RecoveryPointPolicy>(
+                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
+
+            Assert.That(roundTrip.Type, Is.EqualTo(default(RecoveryPointPolicyType)));
+            Assert.That(roundTrip.BackupTypes, Is.EqualTo(policy.BackupTypes));
+            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
+                Is.EqualTo(serialized.ToString()));
+            foreach (var model in new[] { policy, roundTrip })
+            {
+                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
+                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+                Assert.That(error.Message, Does.Contain(nameof(RecoveryPointPolicy.Type)));
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DefaultAssociationWorkloadTypesRoundTripThroughPersistence(bool useFactory)
+        {
+            var profileId = RecoveryConfigurationProfileResource.CreateResourceIdentifier("group", "plan", "profile");
+            var association = useFactory
+                ? ArmResilienceManagementModelFactory.RecoveryConfigurationProfileAssociation(recoveryConfigurationProfileId: profileId)
+                : new RecoveryConfigurationProfileAssociation(default, profileId);
+            var options = new ModelReaderWriterOptions("J");
+            BinaryData serialized = ModelReaderWriter.Write(association, options, AzureResourceManagerResilienceManagementContext.Default);
+            var roundTrip = ModelReaderWriter.Read<RecoveryConfigurationProfileAssociation>(
+                serialized, options, AzureResourceManagerResilienceManagementContext.Default);
+
+            Assert.That(roundTrip.WorkloadType, Is.EqualTo(default(WorkloadType)));
+            Assert.That(roundTrip.RecoveryConfigurationProfileId, Is.EqualTo(profileId));
+            Assert.That(ModelReaderWriter.Write(roundTrip, options, AzureResourceManagerResilienceManagementContext.Default).ToString(),
+                Is.EqualTo(serialized.ToString()));
+            foreach (var model in new[] { association, roundTrip })
+            {
+                var error = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(
+                    model, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+                Assert.That(error.Message, Does.Contain(nameof(RecoveryConfigurationProfileAssociation.WorkloadType)));
+            }
+        }
+
+        [TestCase("J", "Latest", "AzureVm")]
+        [TestCase("W", "Latest", "AzureVm")]
+        [TestCase("J", "FuturePolicy", "FutureWorkload")]
+        [TestCase("W", "FuturePolicy", "FutureWorkload")]
+        public void PolicyAndAssociationPreserveSpecifiedTypes(string format, string policyType, string workloadType)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            var profileId = RecoveryConfigurationProfileResource.CreateResourceIdentifier("group", "plan", "profile");
+            foreach (bool useFactory in new[] { false, true })
+            {
+                var policy = useFactory
+                    ? ArmResilienceManagementModelFactory.RecoveryPointPolicy(
+                        type: new RecoveryPointPolicyType(policyType), backupTypes: new[] { RecoveryPointBackupType.Snapshot })
+                    : new RecoveryPointPolicy(new RecoveryPointPolicyType(policyType), new[] { RecoveryPointBackupType.Snapshot });
+                var association = useFactory
+                    ? ArmResilienceManagementModelFactory.RecoveryConfigurationProfileAssociation(new WorkloadType(workloadType), profileId)
+                    : new RecoveryConfigurationProfileAssociation(new WorkloadType(workloadType), profileId);
+                BinaryData policyData = ModelReaderWriter.Write(policy, options, AzureResourceManagerResilienceManagementContext.Default);
+                BinaryData associationData = ModelReaderWriter.Write(association, options, AzureResourceManagerResilienceManagementContext.Default);
+                using JsonDocument policyJson = JsonDocument.Parse(policyData);
+                using JsonDocument associationJson = JsonDocument.Parse(associationData);
+                Assert.That(policyJson.RootElement.GetProperty("type").GetString(), Is.EqualTo(policyType));
+                Assert.That(associationJson.RootElement.GetProperty("workloadType").GetString(), Is.EqualTo(workloadType));
+                Assert.That(associationJson.RootElement.GetProperty("recoveryConfigProfileId").GetString(), Is.EqualTo(profileId.ToString()));
+
+                var policyRoundTrip = ModelReaderWriter.Read<RecoveryPointPolicy>(
+                    policyData, options, AzureResourceManagerResilienceManagementContext.Default);
+                var associationRoundTrip = ModelReaderWriter.Read<RecoveryConfigurationProfileAssociation>(
+                    associationData, options, AzureResourceManagerResilienceManagementContext.Default);
+                Assert.That(policyRoundTrip.Type.ToString(), Is.EqualTo(policyType));
+                Assert.That(policyRoundTrip.BackupTypes, Is.EqualTo(policy.BackupTypes));
+                Assert.That(associationRoundTrip.WorkloadType.ToString(), Is.EqualTo(workloadType));
+                Assert.That(associationRoundTrip.RecoveryConfigurationProfileId, Is.EqualTo(profileId));
+            }
+        }
+
         [Test]
         public void DefaultRegionalObjectivesRoundTripThroughPersistence()
         {

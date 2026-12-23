@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 throw new FormatException($"The model {nameof(RecoveryPointPolicy)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("type"u8);
-            writer.WriteStringValue(Type.ToString());
+            SerializeType(writer, options);
             if (Optional.IsDefined(StartsOn))
             {
                 writer.WritePropertyName("startTime"u8);
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new RecoveryPointPolicyType(prop.Value.GetString());
+                    DeserializeType(prop, ref @type);
                     continue;
                 }
                 if (prop.NameEquals("startTime"u8))
