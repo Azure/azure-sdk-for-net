@@ -72,6 +72,34 @@ BeforeAll {
     }
 }
 
+Describe 'Pin a full-history PR checkout' -Tag 'UnitTest' {
+    It 'uses the queued commit without dropping the target branch' {
+        $repo = (New-Item -ItemType Directory -Path (Join-Path $TestDrive 'pin-pr')).FullName
+        $identity = @('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false')
+        Invoke-TestGit $repo @('init', '-q', '-b', 'main') | Out-Null
+        Invoke-TestGit $repo ($identity + @('commit', '-q', '--allow-empty', '-m', 'Target')) | Out-Null
+        $target = Invoke-TestGit $repo @('rev-parse', 'HEAD')
+        Invoke-TestGit $repo @('update-ref', 'refs/remotes/origin/main', $target) | Out-Null
+        Invoke-TestGit $repo ($identity + @('commit', '-q', '--allow-empty', '-m', 'Queued PR merge')) | Out-Null
+        $queued = Invoke-TestGit $repo @('rev-parse', 'HEAD')
+        Invoke-TestGit $repo ($identity + @('commit', '-q', '--allow-empty', '-m', 'Newer PR merge')) | Out-Null
+
+        $template = Get-Content (Join-Path $PSScriptRoot '..' '..' 'pipelines' 'templates' 'steps' 'pin-pr-checkout.yml') -Raw | ConvertFrom-Yaml
+        $sourceVersion = $env:BUILD_SOURCEVERSION
+        Push-Location $repo
+        try {
+            $env:BUILD_SOURCEVERSION = $queued
+            & ([scriptblock]::Create($template.steps[0].pwsh)) 2>&1 | Out-Null
+        } finally {
+            $env:BUILD_SOURCEVERSION = $sourceVersion
+            Pop-Location
+        }
+
+        Invoke-TestGit $repo @('rev-parse', 'HEAD') | Should -BeExactly $queued
+        Invoke-TestGit $repo @('merge-base', 'HEAD', 'origin/main') | Should -BeExactly $target
+    }
+}
+
 Describe 'Prepare regeneration history' -Tag 'UnitTest' {
     It 'is opt-in and runs before both management regeneration pushes' {
         $template = Get-Content (Join-Path $PSScriptRoot '..' '..' 'pipelines' 'templates' 'archetype-typespec-emitter.yml') -Raw | ConvertFrom-Yaml

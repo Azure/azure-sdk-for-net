@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
             {
                 return null;
             }
-            FleetMemberUpdateProperties properties = default;
+            ContainerServiceFleetMemberUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
                     {
                         continue;
                     }
-                    properties = FleetMemberUpdateProperties.DeserializeFleetMemberUpdateProperties(prop.Value, options);
+                    properties = ContainerServiceFleetMemberUpdateProperties.DeserializeContainerServiceFleetMemberUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

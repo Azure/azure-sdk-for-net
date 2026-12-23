@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkPrivateEndpointConnectionData, NetworkPrivateEndpointConnectionResource>(new NetworkPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkPrivateEndpointConnectionData, NetworkPrivateEndpointConnectionResource>(new PrivateLinkServices.GetPrivateEndpointConnectionsAsyncCollectionResultOfT(
                 _privateLinkServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkPrivateEndpointConnectionData, NetworkPrivateEndpointConnectionResource>(new NetworkPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<NetworkPrivateEndpointConnectionData, NetworkPrivateEndpointConnectionResource>(new PrivateLinkServices.GetPrivateEndpointConnectionsCollectionResultOfT(
                 _privateLinkServicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -265,7 +265,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CloudServiceSwapData, CloudServiceSwapResource>(new CloudServiceSwapDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CloudServiceSwapData, CloudServiceSwapResource>(new VipSwap.GetAllAsyncCollectionResultOfT(
                 _vipSwapRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -299,7 +299,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CloudServiceSwapData, CloudServiceSwapResource>(new CloudServiceSwapDataCollectionResultOfT(
+            return new PageableWrapper<CloudServiceSwapData, CloudServiceSwapResource>(new VipSwap.GetAllCollectionResultOfT(
                 _vipSwapRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

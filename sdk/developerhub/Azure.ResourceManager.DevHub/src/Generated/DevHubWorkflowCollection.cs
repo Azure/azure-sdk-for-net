@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.DevHub
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevHubWorkflowData, DevHubWorkflowResource>(new DevHubWorkflowDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DevHubWorkflowData, DevHubWorkflowResource>(new Workflow.GetByResourceGroupAsyncCollectionResultOfT(
                 _workflowRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.DevHub
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevHubWorkflowData, DevHubWorkflowResource>(new DevHubWorkflowDataCollectionResultOfT(
+            return new PageableWrapper<DevHubWorkflowData, DevHubWorkflowResource>(new Workflow.GetByResourceGroupCollectionResultOfT(
                 _workflowRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

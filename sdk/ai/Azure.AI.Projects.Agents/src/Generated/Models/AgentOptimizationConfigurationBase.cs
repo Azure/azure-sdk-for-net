@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Base model for type-specific optimization configuration.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentOptimizationConfiguration"/> and <see cref="PromptOptimizationConfiguration"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentOptimizationConfiguration"/>, <see cref="PromptOptimizationConfiguration"/>, and <see cref="SkillOptimizationConfiguration"/>.
     /// </summary>
     public abstract partial class AgentOptimizationConfigurationBase
     {
@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Optimization type discriminator. </summary>
-        internal AgentOptimizationConfigurationType Type { get; set; }
+        public AgentOptimizationConfigurationType Type { get; internal set; }
     }
 }

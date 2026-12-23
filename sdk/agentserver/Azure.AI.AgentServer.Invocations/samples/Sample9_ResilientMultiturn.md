@@ -23,6 +23,12 @@ Each turn runs this producer. It persists the turn count in durable `Metadata` a
 running, observes `ctx.PendingInputCount` so a newly-arrived (steering) message can wrap up
 the in-flight turn early:
 
+`FoundryStateStore` is experimental and may change or be removed. Its `AAAS004` diagnostic is a compile-time error unless suppressed:
+
+```C#
+#pragma warning disable AAAS004
+```
+
 ```C# Snippet:ResilientMultiturn_ProducerTask
 /// <summary>
 /// The durable, steerable conversation task — one execution per turn.

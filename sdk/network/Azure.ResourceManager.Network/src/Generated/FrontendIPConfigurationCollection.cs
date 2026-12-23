@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FrontendIPConfigurationData, FrontendIPConfigurationResource>(new FrontendIPConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FrontendIPConfigurationData, FrontendIPConfigurationResource>(new LoadBalancerFrontendIPConfigurations.GetAllAsyncCollectionResultOfT(
                 _loadBalancerFrontendIPConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FrontendIPConfigurationData, FrontendIPConfigurationResource>(new FrontendIPConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<FrontendIPConfigurationData, FrontendIPConfigurationResource>(new LoadBalancerFrontendIPConfigurations.GetAllCollectionResultOfT(
                 _loadBalancerFrontendIPConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

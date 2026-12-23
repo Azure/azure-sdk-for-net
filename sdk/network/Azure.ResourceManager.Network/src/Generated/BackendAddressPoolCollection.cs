@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BackendAddressPoolData, BackendAddressPoolResource>(new BackendAddressPoolDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BackendAddressPoolData, BackendAddressPoolResource>(new LoadBalancerBackendAddressPools.GetAllAsyncCollectionResultOfT(
                 _loadBalancerBackendAddressPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BackendAddressPoolData, BackendAddressPoolResource>(new BackendAddressPoolDataCollectionResultOfT(
+            return new PageableWrapper<BackendAddressPoolData, BackendAddressPoolResource>(new LoadBalancerBackendAddressPools.GetAllCollectionResultOfT(
                 _loadBalancerBackendAddressPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

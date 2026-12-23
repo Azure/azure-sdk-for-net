@@ -15,8 +15,8 @@ namespace Azure.AI.AgentServer.Responses;
 public class RefusalContentBuilder
 {
     private readonly ResponseEventStream _stream;
-    private readonly long _outputIndex;
-    private readonly long _contentIndex;
+    private readonly int _outputIndex;
+    private readonly int _contentIndex;
     private readonly string _itemId;
     private string? _finalRefusal;
     private bool _refusalDone;
@@ -25,7 +25,7 @@ public class RefusalContentBuilder
     /// <summary>
     /// Initializes a new instance of <see cref="RefusalContentBuilder"/>.
     /// </summary>
-    internal RefusalContentBuilder(ResponseEventStream stream, long outputIndex, long contentIndex, string itemId)
+    internal RefusalContentBuilder(ResponseEventStream stream, int outputIndex, int contentIndex, string itemId)
     {
         _stream = stream;
         _outputIndex = outputIndex;
@@ -46,7 +46,7 @@ public class RefusalContentBuilder
     public string? FinalRefusal => _finalRefusal;
 
     /// <summary>The content index assigned to this refusal content part.</summary>
-    public long ContentIndex => _contentIndex;
+    public int ContentIndex => _contentIndex;
 
     /// <summary>Whether this builder has completed its full lifecycle (<see cref="EmitDone"/> called).</summary>
     internal bool IsDone => _lifecycleState == BuilderLifecycleState.Done;
@@ -62,7 +62,7 @@ public class RefusalContentBuilder
         _lifecycleState = BuilderLifecycleState.Added;
 
         var part = ResponseContentPart.CreateRefusalPart(string.Empty);
-        return new ResponseContentPartAddedEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex), ContentIndex = (int)(_contentIndex), Part = part };
+        return new ResponseContentPartAddedEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, ContentIndex = _contentIndex, Part = part };
     }
 
     /// <summary>
@@ -77,7 +77,7 @@ public class RefusalContentBuilder
         if (_refusalDone)
             throw new InvalidOperationException("Cannot emit deltas after EmitRefusalDone has been called.");
 
-        return new ResponseRefusalDeltaEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex), ContentIndex = (int)(_contentIndex), Delta = text };
+        return new ResponseRefusalDeltaEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, ContentIndex = _contentIndex, Delta = text };
     }
 
     /// <summary>
@@ -95,7 +95,7 @@ public class RefusalContentBuilder
 
         _refusalDone = true;
         _finalRefusal = finalRefusal;
-        return new ResponseRefusalDoneEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex), ContentIndex = (int)(_contentIndex), Refusal = finalRefusal };
+        return new ResponseRefusalDoneEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, ContentIndex = _contentIndex, Refusal = finalRefusal };
     }
 
     /// <summary>
@@ -112,6 +112,6 @@ public class RefusalContentBuilder
         _lifecycleState = BuilderLifecycleState.Done;
 
         var part = ResponseContentPart.CreateRefusalPart(_finalRefusal ?? string.Empty);
-        return new ResponseContentPartDoneEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), ItemId = _itemId, OutputIndex = (int)(_outputIndex), ContentIndex = (int)(_contentIndex), Part = part };
+        return new ResponseContentPartDoneEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, ContentIndex = _contentIndex, Part = part };
     }
 }

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MongoDBAtlasClusterData, MongoDBAtlasClusterResource>(new MongoDBAtlasClusterDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MongoDBAtlasClusterData, MongoDBAtlasClusterResource>(new Clusters.GetAllAsyncCollectionResultOfT(
                 _clustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MongoDBAtlasClusterData, MongoDBAtlasClusterResource>(new MongoDBAtlasClusterDataCollectionResultOfT(
+            return new PageableWrapper<MongoDBAtlasClusterData, MongoDBAtlasClusterResource>(new Clusters.GetAllCollectionResultOfT(
                 _clustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

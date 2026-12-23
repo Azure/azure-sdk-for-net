@@ -36,6 +36,6 @@ namespace Azure.Communication.Messages
         }
 
         /// <summary> The type discriminator describing a template bindings type. </summary>
-        internal MessageTemplateBindingsKind Kind { get; set; }
+        public MessageTemplateBindingsKind Kind { get; internal set; }
     }
 }

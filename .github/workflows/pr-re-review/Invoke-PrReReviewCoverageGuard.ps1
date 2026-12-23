@@ -17,7 +17,7 @@ Write-Host (Assert-PrReReviewOutput -AgentOutput $output)
 Write-Host (Assert-PrReReviewReadCoverage -AgentOutput $output -MarkersPath "$env:REVIEW_INPUT_MARKERS" -SessionLogPath "$env:AGENT_SESSION_LOG")
 
 # Thread actions may be present even when the agent reports incomplete work.
-$publicationTypes = @('create_pull_request_review_comment', 'reply_to_pull_request_review_comment', 'resolve_pull_request_review_thread', 'submit_pull_request_review')
+$publicationTypes = @('create_pull_request_review_comment', 'reply_to_pull_request_review_comment', 'submit_pull_request_review')
 if (@($output.items | Where-Object { $publicationTypes -ccontains $_.type }).Count -gt 0) {
     foreach ($name in 'GITHUB_REPOSITORY', 'PR_NUMBER', 'PR_HEAD_SHA', 'PR_BASE_SHA', 'GH_TOKEN') {
         if (![Environment]::GetEnvironmentVariable($name)) { throw "Missing $name for publication state verification." }

@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChaosScenarioData, ChaosScenarioResource>(new ChaosScenarioDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ChaosScenarioData, ChaosScenarioResource>(new Scenarios.GetAllAsyncCollectionResultOfT(
                 _scenariosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChaosScenarioData, ChaosScenarioResource>(new ChaosScenarioDataCollectionResultOfT(
+            return new PageableWrapper<ChaosScenarioData, ChaosScenarioResource>(new Scenarios.GetAllCollectionResultOfT(
                 _scenariosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

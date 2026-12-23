@@ -647,7 +647,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LoadBalancerData, LoadBalancerResource>(new LoadBalancerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LoadBalancerData, LoadBalancerResource>(new NetworkInterfaceLoadBalancers.GetNetworkInterfaceLoadBalancersAsyncCollectionResultOfT(
                 _networkInterfaceLoadBalancersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -685,7 +685,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LoadBalancerData, LoadBalancerResource>(new LoadBalancerDataCollectionResultOfT(
+            return new PageableWrapper<LoadBalancerData, LoadBalancerResource>(new NetworkInterfaceLoadBalancers.GetNetworkInterfaceLoadBalancersCollectionResultOfT(
                 _networkInterfaceLoadBalancersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

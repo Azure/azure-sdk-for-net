@@ -975,7 +975,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitRecommendationModelAsyncCollectionResultOfT(
+            return new BenefitRecommendations.GetBenefitRecommendationsAsyncCollectionResultOfT(
                 BenefitRecommendationsRestClient,
                 scope.ToString(),
                 filter,
@@ -1017,7 +1017,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitRecommendationModelCollectionResultOfT(
+            return new BenefitRecommendations.GetBenefitRecommendationsCollectionResultOfT(
                 BenefitRecommendationsRestClient,
                 scope.ToString(),
                 filter,
@@ -1058,7 +1058,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryAsyncCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingAccountIdAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 grainParameter?.ToString(),
@@ -1098,7 +1098,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingAccountIdCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 grainParameter?.ToString(),
@@ -1138,7 +1138,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryAsync0CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingProfileIdAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1179,7 +1179,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummary0CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingProfileIdCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1220,7 +1220,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryAsync1CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanOrderAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 filter,
@@ -1260,7 +1260,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummary1CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanOrderCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 filter,
@@ -1300,7 +1300,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryAsync2CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanIdAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1341,7 +1341,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummary2CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanIdCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -2284,7 +2284,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CostManagementDimensionAsyncCollectionResultOfT(
+            return new Dimensions.GetDimensionsAsyncCollectionResultOfT(
                 DimensionsRestClient,
                 scope.ToString(),
                 filter,
@@ -2328,7 +2328,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CostManagementDimensionCollectionResultOfT(
+            return new Dimensions.GetDimensionsCollectionResultOfT(
                 DimensionsRestClient,
                 scope.ToString(),
                 filter,
