@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
 
         /// <summary> Initializes a new instance of <see cref="HealthModelUpdateProperties"/>. </summary>
         /// <param name="publicNetworkAccess"> Controls public-network access to the data plane only; never gates control-plane operations. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. Omitting this property leaves the stored value unchanged. </param>
-        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane. An absent, null, or empty list allows all public IPs; the list is ignored when `publicNetworkAccess` is `Disabled`. PATCH replaces the list wholesale rather than merging: omitting it or sending null preserves the stored list, an empty array clears it. </param>
+        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. Omitting the property preserves the stored list. A supplied array replaces the stored list; an empty array clears it and allows all public IPs. Supplied values must be non-null. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal HealthModelUpdateProperties(HealthModelPublicNetworkAccess? publicNetworkAccess, IList<string> dataPlaneIPAllowList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <summary> Controls public-network access to the data plane only; never gates control-plane operations. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. Omitting this property leaves the stored value unchanged. </summary>
         public HealthModelPublicNetworkAccess? PublicNetworkAccess { get; set; }
 
-        /// <summary> IP addresses or CIDR ranges allowed to reach the data plane. An absent, null, or empty list allows all public IPs; the list is ignored when `publicNetworkAccess` is `Disabled`. PATCH replaces the list wholesale rather than merging: omitting it or sending null preserves the stored list, an empty array clears it. </summary>
+        /// <summary> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. Omitting the property preserves the stored list. A supplied array replaces the stored list; an empty array clears it and allows all public IPs. Supplied values must be non-null. </summary>
         public IList<string> DataPlaneIPAllowList { get; }
     }
 }

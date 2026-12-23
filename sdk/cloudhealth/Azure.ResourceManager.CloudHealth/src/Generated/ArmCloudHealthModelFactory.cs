@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="dataPlaneUri"> The data plane endpoint URL for interacting with the health model's data. </param>
         /// <param name="publicNetworkAccess"> Controls public-network access to the data plane only; never gates control-plane operations. Defaults to `Enabled`. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. </param>
-        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane. An absent, null, or empty list allows all public IPs; the list is ignored when `publicNetworkAccess` is `Disabled`. On PUT an omitted list becomes empty. </param>
+        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. An empty array allows all public IPs. On PUT an omitted list defaults to empty. Supplied values must be non-null. </param>
         /// <returns> A new <see cref="Models.HealthModelProperties"/> instance for mocking. </returns>
         public static HealthModelProperties HealthModelProperties(HealthModelProvisioningState? provisioningState = default, Uri dataPlaneUri = default, HealthModelPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<string> dataPlaneIPAllowList = default)
         {
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
 
         /// <summary> The updatable properties of the HealthModel. </summary>
         /// <param name="publicNetworkAccess"> Controls public-network access to the data plane only; never gates control-plane operations. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. Omitting this property leaves the stored value unchanged. </param>
-        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane. An absent, null, or empty list allows all public IPs; the list is ignored when `publicNetworkAccess` is `Disabled`. PATCH replaces the list wholesale rather than merging: omitting it or sending null preserves the stored list, an empty array clears it. </param>
+        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. Omitting the property preserves the stored list. A supplied array replaces the stored list; an empty array clears it and allows all public IPs. Supplied values must be non-null. </param>
         /// <returns> A new <see cref="Models.HealthModelUpdateProperties"/> instance for mocking. </returns>
         public static HealthModelUpdateProperties HealthModelUpdateProperties(HealthModelPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<string> dataPlaneIPAllowList = default)
         {

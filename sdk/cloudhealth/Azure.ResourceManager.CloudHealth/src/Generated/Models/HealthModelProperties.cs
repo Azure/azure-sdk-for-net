@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="dataPlaneUri"> The data plane endpoint URL for interacting with the health model's data. </param>
         /// <param name="publicNetworkAccess"> Controls public-network access to the data plane only; never gates control-plane operations. Defaults to `Enabled`. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. </param>
-        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane. An absent, null, or empty list allows all public IPs; the list is ignored when `publicNetworkAccess` is `Disabled`. On PUT an omitted list becomes empty. </param>
+        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. An empty array allows all public IPs. On PUT an omitted list defaults to empty. Supplied values must be non-null. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal HealthModelProperties(HealthModelProvisioningState? provisioningState, Uri dataPlaneUri, HealthModelPublicNetworkAccess? publicNetworkAccess, IList<string> dataPlaneIPAllowList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <summary> Controls public-network access to the data plane only; never gates control-plane operations. Defaults to `Enabled`. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. </summary>
         public HealthModelPublicNetworkAccess? PublicNetworkAccess { get; set; }
 
-        /// <summary> IP addresses or CIDR ranges allowed to reach the data plane. An absent, null, or empty list allows all public IPs; the list is ignored when `publicNetworkAccess` is `Disabled`. On PUT an omitted list becomes empty. </summary>
+        /// <summary> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. An empty array allows all public IPs. On PUT an omitted list defaults to empty. Supplied values must be non-null. </summary>
         public IList<string> DataPlaneIPAllowList { get; }
     }
 }
