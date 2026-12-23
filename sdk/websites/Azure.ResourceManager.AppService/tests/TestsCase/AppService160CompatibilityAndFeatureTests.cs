@@ -1087,6 +1087,58 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
         }
 
         [Test]
+        public void SiteContainerData_OmitsUndefinedImage([Values("J", "W")] string format)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            SiteContainerData[] containers =
+            {
+                new SiteContainerData { TargetPort = "80" },
+                new SiteContainerData { IsMain = null },
+                ArmAppServiceModelFactory.SiteContainerData(targetPort: "80"),
+                new SiteContainerData { Image = "x", TargetPort = "80" }
+            };
+            containers[3].Image = null;
+
+            foreach (SiteContainerData container in containers)
+            {
+                BinaryData json = ModelReaderWriter.Write(container, options, AzureResourceManagerAppServiceContext.Default);
+                using (JsonDocument doc = JsonDocument.Parse(json))
+                {
+                    JsonElement properties = doc.RootElement.GetProperty("properties");
+                    Assert.IsFalse(properties.TryGetProperty("image", out _));
+                    if (container.TargetPort != null)
+                    {
+                        Assert.AreEqual("80", properties.GetProperty("targetPort").GetString());
+                    }
+                }
+                SiteContainerData roundTripped = ModelReaderWriter.Read<SiteContainerData>(json, options, AzureResourceManagerAppServiceContext.Default);
+                Assert.IsNull(roundTripped.Image);
+                Assert.AreEqual(container.TargetPort, roundTripped.TargetPort);
+            }
+        }
+
+        [Test]
+        public void SiteContainerData_ReadsExplicitNullIsMain([Values("J", "W")] string format)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            SiteContainerData container = ModelReaderWriter.Read<SiteContainerData>(
+                BinaryData.FromString("{\"properties\":{\"image\":\"x\",\"isMain\":null}}"),
+                options, AzureResourceManagerAppServiceContext.Default);
+
+            Assert.IsNull(container.IsMain);
+            Assert.AreEqual("x", container.Image);
+            BinaryData json = ModelReaderWriter.Write(container, options, AzureResourceManagerAppServiceContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(json))
+            {
+                JsonElement properties = doc.RootElement.GetProperty("properties");
+                Assert.AreEqual("x", properties.GetProperty("image").GetString());
+                Assert.IsFalse(properties.TryGetProperty("isMain", out _));
+            }
+            SiteContainerData roundTripped = ModelReaderWriter.Read<SiteContainerData>(json, options, AzureResourceManagerAppServiceContext.Default);
+            Assert.IsNull(roundTripped.IsMain);
+        }
+
+        [Test]
         public void FunctionAppScaleAndConcurrency_ExposesSingleConcurrencyPropertyAndAlignedModelFactory()
         {
             Assert.IsNull(typeof(FunctionAppScaleAndConcurrency).GetProperty("TriggersConcurrentHttpPerInstanceConcurrency"));

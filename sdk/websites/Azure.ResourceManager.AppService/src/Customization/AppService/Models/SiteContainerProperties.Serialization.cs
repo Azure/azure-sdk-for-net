@@ -8,10 +8,20 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.AppService.Models
 {
-    // Preserve GA omission semantics even though the current TypeSpec model requires isMain.
+    // Preserve GA omission and null semantics even though the current TypeSpec model requires image and isMain.
     [CodeGenSuppress("JsonModelWriteCore", typeof(Utf8JsonWriter), typeof(ModelReaderWriterOptions))]
+    [CodeGenSerialization(nameof(IsMain), DeserializationValueHook = nameof(DeserializeIsMain))]
     internal partial class SiteContainerProperties
     {
+        // GA readers treated an explicit JSON null as an unspecified IsMain value.
+        private static void DeserializeIsMain(JsonProperty property, ref bool? isMain)
+        {
+            if (property.Value.ValueKind != JsonValueKind.Null)
+            {
+                isMain = property.Value.GetBoolean();
+            }
+        }
+
         // A value-only serialization hook cannot omit the property name when IsMain is null.
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
@@ -20,8 +30,11 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 throw new FormatException($"The model {nameof(SiteContainerProperties)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("image"u8);
-            writer.WriteStringValue(Image);
+            if (Optional.IsDefined(Image))
+            {
+                writer.WritePropertyName("image"u8);
+                writer.WriteStringValue(Image);
+            }
             if (Optional.IsDefined(TargetPort))
             {
                 writer.WritePropertyName("targetPort"u8);

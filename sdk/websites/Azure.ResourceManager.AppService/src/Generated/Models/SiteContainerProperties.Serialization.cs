@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.AppService.Models
                 }
                 if (prop.NameEquals("isMain"u8))
                 {
-                    isMain = prop.Value.GetBoolean();
+                    DeserializeIsMain(prop, ref isMain);
                     continue;
                 }
                 if (prop.NameEquals("startUpCommand"u8))
