@@ -13,13 +13,13 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
-using Azure.ResourceManager.Migrate._Waves.Models;
+using Azure.ResourceManager.Migrate.Waves.Models;
 
-namespace Azure.ResourceManager.Migrate._Waves
+namespace Azure.ResourceManager.Migrate.Waves
 {
     internal partial class Tasks
     {
-        internal partial class GetByParentCollectionResultOfT : Pageable<TaskData>
+        internal partial class GetByParentCollectionResultOfT : Pageable<MigrateTaskData>
         {
             private readonly Tasks _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Migrate._Waves
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<TaskData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<MigrateTaskData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.Migrate._Waves
                     {
                         yield break;
                     }
-                    TaskListResult result = TaskListResult.FromResponse(response);
+                    MigrateTaskListResult result = MigrateTaskListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<TaskData>.FromValues((IReadOnlyList<TaskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<MigrateTaskData>.FromValues((IReadOnlyList<MigrateTaskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Migrate._Waves
             }
         }
 
-        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<TaskData>
+        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<MigrateTaskData>
         {
             private readonly Tasks _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.Migrate._Waves
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<TaskData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<MigrateTaskData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Migrate._Waves
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TaskData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<MigrateTaskData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.Migrate._Waves
                     {
                         yield break;
                     }
-                    TaskListResult result = TaskListResult.FromResponse(response);
+                    MigrateTaskListResult result = MigrateTaskListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<TaskData>.FromValues((IReadOnlyList<TaskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<MigrateTaskData>.FromValues((IReadOnlyList<MigrateTaskData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

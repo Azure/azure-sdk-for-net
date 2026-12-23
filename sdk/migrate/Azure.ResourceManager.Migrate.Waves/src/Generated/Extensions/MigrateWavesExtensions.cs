@@ -11,13 +11,13 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.Migrate._Waves.Mocking;
-using Azure.ResourceManager.Migrate._Waves.Models;
+using Azure.ResourceManager.Migrate.Waves.Mocking;
+using Azure.ResourceManager.Migrate.Waves.Models;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.Migrate._Waves
+namespace Azure.ResourceManager.Migrate.Waves
 {
-    /// <summary> A class to add extension methods to Azure.ResourceManager.Migrate._Waves. </summary>
+    /// <summary> A class to add extension methods to Azure.ResourceManager.Migrate.Waves. </summary>
     public static partial class MigrateWavesExtensions
     {
         /// <param name="client"></param>
@@ -33,21 +33,21 @@ namespace Azure.ResourceManager.Migrate._Waves
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="WaveResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="MigrateWaveResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesArmClient.GetWaveResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesArmClient.GetMigrateWaveResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="WaveResource"/> object. </returns>
-        public static WaveResource GetWaveResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="MigrateWaveResource"/> object. </returns>
+        public static MigrateWaveResource GetMigrateWaveResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableMigrateWavesArmClient(client).GetWaveResource(id);
+            return GetMockableMigrateWavesArmClient(client).GetMigrateWaveResource(id);
         }
 
         /// <summary>
@@ -87,82 +87,46 @@ namespace Azure.ResourceManager.Migrate._Waves
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="TaskResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="MigrateTaskResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesArmClient.GetTaskResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesArmClient.GetMigrateTaskResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="TaskResource"/> object. </returns>
-        public static TaskResource GetTaskResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="MigrateTaskResource"/> object. </returns>
+        public static MigrateTaskResource GetMigrateTaskResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableMigrateWavesArmClient(client).GetTaskResource(id);
+            return GetMockableMigrateWavesArmClient(client).GetMigrateTaskResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="RunbookResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets a collection of MigrateWaves in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesArmClient.GetRunbookResource(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="RunbookResource"/> object. </returns>
-        public static RunbookResource GetRunbookResource(this ArmClient client, ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableMigrateWavesArmClient(client).GetRunbookResource(id);
-        }
-
-        /// <summary>
-        /// Gets an object representing a <see cref="RunbookExecutionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesArmClient.GetRunbookExecutionResource(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="RunbookExecutionResource"/> object. </returns>
-        public static RunbookExecutionResource GetRunbookExecutionResource(this ArmClient client, ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableMigrateWavesArmClient(client).GetRunbookExecutionResource(id);
-        }
-
-        /// <summary>
-        /// Gets a collection of Waves in the <see cref="ResourceGroupResource"/>
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetWaves(string)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetMigrateWaves(string)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <param name="projectName"> The projectName for the resource. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of Waves and their operations over a WaveResource. </returns>
-        public static WaveCollection GetWaves(this ResourceGroupResource resourceGroupResource, string projectName)
+        /// <returns> An object representing collection of MigrateWaves and their operations over a MigrateWaveResource. </returns>
+        public static MigrateWaveCollection GetMigrateWaves(this ResourceGroupResource resourceGroupResource, string projectName)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetWaves(projectName);
+            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetMigrateWaves(projectName);
         }
 
         /// <summary>
         /// Get a Wave
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetWaveAsync(string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetMigrateWaveAsync(string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -171,18 +135,18 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<WaveResource>> GetWaveAsync(this ResourceGroupResource resourceGroupResource, string projectName, string waveName, CancellationToken cancellationToken = default)
+        public static async Task<Response<MigrateWaveResource>> GetMigrateWaveAsync(this ResourceGroupResource resourceGroupResource, string projectName, string waveName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetWaveAsync(projectName, waveName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetMigrateWaveAsync(projectName, waveName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a Wave
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetWave(string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetMigrateWave(string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -191,11 +155,11 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<WaveResource> GetWave(this ResourceGroupResource resourceGroupResource, string projectName, string waveName, CancellationToken cancellationToken = default)
+        public static Response<MigrateWaveResource> GetMigrateWave(this ResourceGroupResource resourceGroupResource, string projectName, string waveName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetWave(projectName, waveName, cancellationToken);
+            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetMigrateWave(projectName, waveName, cancellationToken);
         }
 
         /// <summary>
@@ -315,28 +279,28 @@ namespace Azure.ResourceManager.Migrate._Waves
         }
 
         /// <summary>
-        /// Gets a collection of Tasks in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of MigrateTasks in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetTasks(string)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetMigrateTasks(string)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <param name="projectName"> The projectName for the resource. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of Tasks and their operations over a TaskResource. </returns>
-        public static TaskCollection GetTasks(this ResourceGroupResource resourceGroupResource, string projectName)
+        /// <returns> An object representing collection of MigrateTasks and their operations over a MigrateTaskResource. </returns>
+        public static MigrateTaskCollection GetMigrateTasks(this ResourceGroupResource resourceGroupResource, string projectName)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetTasks(projectName);
+            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetMigrateTasks(projectName);
         }
 
         /// <summary>
         /// Get a Task
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetTaskAsync(string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetMigrateTaskAsync(string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -345,18 +309,18 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<TaskResource>> GetTaskAsync(this ResourceGroupResource resourceGroupResource, string projectName, string taskName, CancellationToken cancellationToken = default)
+        public static async Task<Response<MigrateTaskResource>> GetMigrateTaskAsync(this ResourceGroupResource resourceGroupResource, string projectName, string taskName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetTaskAsync(projectName, taskName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetMigrateTaskAsync(projectName, taskName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a Task
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetTask(string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetMigrateTask(string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -365,69 +329,11 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<TaskResource> GetTask(this ResourceGroupResource resourceGroupResource, string projectName, string taskName, CancellationToken cancellationToken = default)
+        public static Response<MigrateTaskResource> GetMigrateTask(this ResourceGroupResource resourceGroupResource, string projectName, string taskName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetTask(projectName, taskName, cancellationToken);
-        }
-
-        /// <summary>
-        /// Gets a collection of Runbooks in the <see cref="ResourceGroupResource"/>
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetRunbooks(string)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <param name="projectName"> The projectName for the resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of Runbooks and their operations over a RunbookResource. </returns>
-        public static RunbookCollection GetRunbooks(this ResourceGroupResource resourceGroupResource, string projectName)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetRunbooks(projectName);
-        }
-
-        /// <summary>
-        /// Gets a runbook.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetRunbookAsync(string, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <param name="projectName"> The projectName for the resource. </param>
-        /// <param name="runbookName"> Runbook ARM name. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static async Task<Response<RunbookResource>> GetRunbookAsync(this ResourceGroupResource resourceGroupResource, string projectName, string runbookName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetRunbookAsync(projectName, runbookName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Gets a runbook.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetRunbook(string, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <param name="projectName"> The projectName for the resource. </param>
-        /// <param name="runbookName"> Runbook ARM name. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static Response<RunbookResource> GetRunbook(this ResourceGroupResource resourceGroupResource, string projectName, string runbookName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetRunbook(projectName, runbookName, cancellationToken);
+            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetMigrateTask(projectName, taskName, cancellationToken);
         }
 
         /// <summary>
@@ -474,7 +380,7 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// Refresh execution status for migration entities and groups within a migrate project. This operation triggers status updates from partner migration services.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.RefreshEntitiesAsync(WaitUntil, string, RefreshEntitiesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.RefreshMigrationEntitiesAsync(WaitUntil, string, RefreshEntitiesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -483,18 +389,18 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        public static async Task<ArmOperation<RefreshEntitiesResult>> RefreshEntitiesAsync(this ResourceGroupResource resourceGroupResource, WaitUntil waitUntil, string projectName, RefreshEntitiesContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<RefreshEntitiesResult>> RefreshMigrationEntitiesAsync(this ResourceGroupResource resourceGroupResource, WaitUntil waitUntil, string projectName, RefreshEntitiesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).RefreshEntitiesAsync(waitUntil, projectName, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).RefreshMigrationEntitiesAsync(waitUntil, projectName, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Refresh execution status for migration entities and groups within a migrate project. This operation triggers status updates from partner migration services.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.RefreshEntities(WaitUntil, string, RefreshEntitiesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.RefreshMigrationEntities(WaitUntil, string, RefreshEntitiesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -503,11 +409,11 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        public static ArmOperation<RefreshEntitiesResult> RefreshEntities(this ResourceGroupResource resourceGroupResource, WaitUntil waitUntil, string projectName, RefreshEntitiesContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<RefreshEntitiesResult> RefreshMigrationEntities(this ResourceGroupResource resourceGroupResource, WaitUntil waitUntil, string projectName, RefreshEntitiesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).RefreshEntities(waitUntil, projectName, content, cancellationToken);
+            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).RefreshMigrationEntities(waitUntil, projectName, content, cancellationToken);
         }
 
         /// <summary>
@@ -592,7 +498,7 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// Mint a write-only SAS URI for customer CSV uploads, later consumed by importWavePlan.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.FetchSasUriAsync(string, FetchSasUriContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GenerateWavePlanUploadUriAsync(string, WavePlanUploadUriContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -600,18 +506,18 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        public static async Task<Response<FetchSasUriResult>> FetchSasUriAsync(this ResourceGroupResource resourceGroupResource, string projectName, FetchSasUriContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<WavePlanUploadUriResult>> GenerateWavePlanUploadUriAsync(this ResourceGroupResource resourceGroupResource, string projectName, WavePlanUploadUriContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).FetchSasUriAsync(projectName, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GenerateWavePlanUploadUriAsync(projectName, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Mint a write-only SAS URI for customer CSV uploads, later consumed by importWavePlan.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.FetchSasUri(string, FetchSasUriContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GenerateWavePlanUploadUri(string, WavePlanUploadUriContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -619,11 +525,11 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        public static Response<FetchSasUriResult> FetchSasUri(this ResourceGroupResource resourceGroupResource, string projectName, FetchSasUriContent content, CancellationToken cancellationToken = default)
+        public static Response<WavePlanUploadUriResult> GenerateWavePlanUploadUri(this ResourceGroupResource resourceGroupResource, string projectName, WavePlanUploadUriContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).FetchSasUri(projectName, content, cancellationToken);
+            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GenerateWavePlanUploadUri(projectName, content, cancellationToken);
         }
 
         /// <summary>
@@ -670,7 +576,7 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// Retrieves task summary across all tasks in the project.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetSummaryAsync(string, TaskSummaryContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetMigrateTaskSummaryAsync(string, MigrateTaskSummaryContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -678,18 +584,18 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        public static async Task<Response<TaskSummaryResult>> GetSummaryAsync(this ResourceGroupResource resourceGroupResource, string projectName, TaskSummaryContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<MigrateTaskSummaryResult>> GetMigrateTaskSummaryAsync(this ResourceGroupResource resourceGroupResource, string projectName, MigrateTaskSummaryContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetSummaryAsync(projectName, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetMigrateTaskSummaryAsync(projectName, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Retrieves task summary across all tasks in the project.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetSummary(string, TaskSummaryContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateWavesResourceGroupResource.GetMigrateTaskSummary(string, MigrateTaskSummaryContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -697,11 +603,11 @@ namespace Azure.ResourceManager.Migrate._Waves
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        public static Response<TaskSummaryResult> GetSummary(this ResourceGroupResource resourceGroupResource, string projectName, TaskSummaryContent content, CancellationToken cancellationToken = default)
+        public static Response<MigrateTaskSummaryResult> GetMigrateTaskSummary(this ResourceGroupResource resourceGroupResource, string projectName, MigrateTaskSummaryContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetSummary(projectName, content, cancellationToken);
+            return GetMockableMigrateWavesResourceGroupResource(resourceGroupResource).GetMigrateTaskSummary(projectName, content, cancellationToken);
         }
     }
 }

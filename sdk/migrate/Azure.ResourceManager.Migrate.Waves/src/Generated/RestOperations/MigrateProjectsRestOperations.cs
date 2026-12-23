@@ -10,7 +10,7 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 
-namespace Azure.ResourceManager.Migrate._Waves
+namespace Azure.ResourceManager.Migrate.Waves
 {
     internal partial class MigrateProjects
     {
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.Migrate._Waves
             return message;
         }
 
-        internal HttpMessage CreateRefreshEntitiesRequest(Guid subscriptionId, string resourceGroupName, string projectName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateRefreshMigrationEntitiesRequest(Guid subscriptionId, string resourceGroupName, string projectName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.Migrate._Waves
             return message;
         }
 
-        internal HttpMessage CreateFetchSasUriRequest(Guid subscriptionId, string resourceGroupName, string projectName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGenerateWavePlanUploadUriRequest(Guid subscriptionId, string resourceGroupName, string projectName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

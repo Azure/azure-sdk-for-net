@@ -13,7 +13,7 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 
-namespace Azure.ResourceManager.Migrate._Waves
+namespace Azure.ResourceManager.Migrate.Waves
 {
     internal partial class WavesArmOperation : ArmOperation
     {

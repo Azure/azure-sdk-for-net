@@ -10,16 +10,16 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Represents a Server Migration Specific properties base model. </summary>
-    public partial class ServerMigrationSpecificProperties : MigrationSpecificPropertiesBase, IJsonModel<ServerMigrationSpecificProperties>
+    public partial class ServerMigrationSpecificProperties : MigrationSpecificProperties, IJsonModel<ServerMigrationSpecificProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override MigrationSpecificPropertiesBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override MigrationSpecificProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ServerMigrationSpecificProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrate_WavesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateWavesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(ServerMigrationSpecificProperties)} does not support writing '{options.Format}' format.");
             }
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override MigrationSpecificPropertiesBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override MigrationSpecificProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ServerMigrationSpecificProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

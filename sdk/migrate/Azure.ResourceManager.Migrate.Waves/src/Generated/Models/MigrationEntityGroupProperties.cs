@@ -8,9 +8,9 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Migration Entity Group Properties class. </summary>
     public partial class MigrationEntityGroupProperties
@@ -39,10 +39,10 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="associatedAssessmentId"> Associated Assessment Id. </param>
         /// <param name="associatedWaveIds"> associated Wave Id. </param>
         /// <param name="executionStatus"> Migration Entity Group Status. </param>
-        /// <param name="executionStartsOn"> Execution Start Date. </param>
+        /// <param name="executionStartedOn"> Execution Start Date. </param>
         /// <param name="migrationPath"> Migration path. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationEntityGroupProperties(ProvisioningState? provisioningState, string applicationId, string applicationDisplayName, ResourceIdentifier associatedAssessmentId, IList<ResourceIdentifier> associatedWaveIds, string executionStatus, DateTimeOffset? executionStartsOn, string migrationPath, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrationEntityGroupProperties(MigrateWavesProvisioningState? provisioningState, string applicationId, string applicationDisplayName, ResourceIdentifier associatedAssessmentId, IList<ResourceIdentifier> associatedWaveIds, string executionStatus, DateTimeOffset? executionStartedOn, string migrationPath, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ApplicationId = applicationId;
@@ -50,13 +50,13 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             AssociatedAssessmentId = associatedAssessmentId;
             AssociatedWaveIds = associatedWaveIds;
             ExecutionStatus = executionStatus;
-            ExecutionStartsOn = executionStartsOn;
+            ExecutionStartedOn = executionStartedOn;
             MigrationPath = migrationPath;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The status of the last operation. </summary>
-        public ProvisioningState? ProvisioningState { get; }
+        public MigrateWavesProvisioningState? ProvisioningState { get; }
 
         /// <summary> Application id . </summary>
         public string ApplicationId { get; set; }
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         public string ExecutionStatus { get; }
 
         /// <summary> Execution Start Date. </summary>
-        public DateTimeOffset? ExecutionStartsOn { get; }
+        public DateTimeOffset? ExecutionStartedOn { get; }
 
         /// <summary> Migration path. </summary>
         public string MigrationPath { get; set; }

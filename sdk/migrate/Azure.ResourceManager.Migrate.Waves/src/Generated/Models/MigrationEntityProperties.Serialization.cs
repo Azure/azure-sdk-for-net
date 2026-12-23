@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Migration Entity Properties class. </summary>
     public partial class MigrationEntityProperties : IJsonModel<MigrationEntityProperties>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrate_WavesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateWavesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(MigrationEntityProperties)} does not support writing '{options.Format}' format.");
             }
@@ -124,10 +124,10 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(ExecutionStartsOn))
+            if (options.Format != "W" && Optional.IsDefined(ExecutionStartedOn))
             {
                 writer.WritePropertyName("executionStartDate"u8);
-                writer.WriteStringValue(ExecutionStartsOn.Value, "O");
+                writer.WriteStringValue(ExecutionStartedOn.Value, "O");
             }
             if (Optional.IsDefined(Target))
             {
@@ -139,12 +139,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 writer.WritePropertyName("migrationStrategy"u8);
                 writer.WriteStringValue(MigrationStrategy.Value.ToString());
             }
-            if (Optional.IsDefined(ExecutionStage))
+            if (options.Format != "W" && Optional.IsDefined(ExecutionStage))
             {
                 writer.WritePropertyName("executionStage"u8);
                 writer.WriteStringValue(ExecutionStage);
             }
-            if (Optional.IsDefined(ExecutionStatus))
+            if (options.Format != "W" && Optional.IsDefined(ExecutionStatus))
             {
                 writer.WritePropertyName("executionStatus"u8);
                 writer.WriteStringValue(ExecutionStatus);
@@ -173,11 +173,6 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             {
                 writer.WritePropertyName("assessedEntityArmId"u8);
                 writer.WriteStringValue(AssessedEntityArmId);
-            }
-            if (Optional.IsDefined(ToolReportedMigrationStatus))
-            {
-                writer.WritePropertyName("toolReportedMigrationStatus"u8);
-                writer.WriteStringValue(ToolReportedMigrationStatus);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -221,25 +216,24 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             {
                 return null;
             }
-            ProvisioningState? provisioningState = default;
-            string partnerResourceArmId = default;
-            string targetAzureResourceArmId = default;
+            MigrateWavesProvisioningState? provisioningState = default;
+            ResourceIdentifier partnerResourceArmId = default;
+            ResourceIdentifier targetAzureResourceArmId = default;
             string associatedInventoryResourceId = default;
             string inventoryDisplayName = default;
             ResourceIdentifier associatedAssessmentId = default;
             ResourceIdentifier associatedWaveId = default;
             IList<ResourceIdentifier> associatedMigrationEntityGroupIds = default;
-            DateTimeOffset? executionStartsOn = default;
+            DateTimeOffset? executionStartedOn = default;
             string target = default;
-            Strategy? migrationStrategy = default;
+            MigrationStrategy? migrationStrategy = default;
             string executionStage = default;
             string executionStatus = default;
             string executionReadiness = default;
-            MigrationSpecificPropertiesBase migrationSpecificProperties = default;
+            MigrationSpecificProperties migrationSpecificProperties = default;
             string migrationTool = default;
             string migrationPath = default;
-            string assessedEntityArmId = default;
-            string toolReportedMigrationStatus = default;
+            ResourceIdentifier assessedEntityArmId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -249,17 +243,25 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                     {
                         continue;
                     }
-                    provisioningState = new ProvisioningState(prop.Value.GetString());
+                    provisioningState = new MigrateWavesProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("partnerResourceArmId"u8))
                 {
-                    partnerResourceArmId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    partnerResourceArmId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("targetAzureResourceArmId"u8))
                 {
-                    targetAzureResourceArmId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    targetAzureResourceArmId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("associatedInventoryResourceId"u8))
@@ -317,7 +319,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                     {
                         continue;
                     }
-                    executionStartsOn = prop.Value.GetDateTimeOffset("O");
+                    executionStartedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("target"u8))
@@ -331,7 +333,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                     {
                         continue;
                     }
-                    migrationStrategy = new Strategy(prop.Value.GetString());
+                    migrationStrategy = new MigrationStrategy(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("executionStage"u8))
@@ -355,7 +357,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                     {
                         continue;
                     }
-                    migrationSpecificProperties = MigrationSpecificPropertiesBase.DeserializeMigrationSpecificPropertiesBase(prop.Value, options);
+                    migrationSpecificProperties = MigrationSpecificProperties.DeserializeMigrationSpecificProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("migrationTool"u8))
@@ -370,12 +372,11 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 }
                 if (prop.NameEquals("assessedEntityArmId"u8))
                 {
-                    assessedEntityArmId = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("toolReportedMigrationStatus"u8))
-                {
-                    toolReportedMigrationStatus = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    assessedEntityArmId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -392,7 +393,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 associatedAssessmentId,
                 associatedWaveId,
                 associatedMigrationEntityGroupIds ?? new ChangeTrackingList<ResourceIdentifier>(),
-                executionStartsOn,
+                executionStartedOn,
                 target,
                 migrationStrategy,
                 executionStage,
@@ -402,7 +403,6 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 migrationTool,
                 migrationPath,
                 assessedEntityArmId,
-                toolReportedMigrationStatus,
                 additionalBinaryDataProperties);
         }
     }

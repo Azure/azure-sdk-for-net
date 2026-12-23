@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Response for the create waves from plan operation. </summary>
     public partial class CreateWavesFromPlanResult : IJsonModel<CreateWavesFromPlanResult>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrate_WavesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateWavesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(CreateWavesFromPlanResult)} does not support writing '{options.Format}' format.");
             }
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             if (options.Format != "W" && Optional.IsDefined(SasUri))
             {
                 writer.WritePropertyName("sasUri"u8);
-                writer.WriteStringValue(SasUri.AbsoluteUri);
+                writer.WriteStringValue(SasUri);
             }
             if (options.Format != "W" && Optional.IsDefined(ExpiresOn))
             {
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             int succeededWaves = default;
             int failedWaves = default;
             int skippedWaves = default;
-            Uri sasUri = default;
+            string sasUri = default;
             DateTimeOffset? expiresOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -185,11 +185,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 }
                 if (prop.NameEquals("sasUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sasUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    sasUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("expirationTime"u8))

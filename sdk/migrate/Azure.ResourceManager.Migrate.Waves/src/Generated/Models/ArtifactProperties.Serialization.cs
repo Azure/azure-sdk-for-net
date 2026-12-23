@@ -9,9 +9,10 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.Core;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Artifact Store identity for a wave plan run. Consumers use the artifact ARM id and version id to reference or share the committed artifact and resolve time-bound download access. </summary>
     public partial class ArtifactProperties : IJsonModel<ArtifactProperties>
@@ -40,7 +41,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrate_WavesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateWavesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(ArtifactProperties)} does not support writing '{options.Format}' format.");
             }
@@ -126,14 +127,14 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             {
                 return null;
             }
-            string artifactId = default;
+            ResourceIdentifier artifactId = default;
             string versionId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("artifactId"u8))
                 {
-                    artifactId = prop.Value.GetString();
+                    artifactId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("versionId"u8))

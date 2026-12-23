@@ -10,9 +10,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
-using Azure.ResourceManager.Migrate._Waves.Models;
+using Azure.ResourceManager.Migrate.Waves.Models;
 
-namespace Azure.ResourceManager.Migrate._Waves
+namespace Azure.ResourceManager.Migrate.Waves
 {
     /// <summary></summary>
     internal partial class GenerateWavePlanResultOperationSource : IOperationSource<GenerateWavePlanResult>

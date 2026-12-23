@@ -1,6 +1,6 @@
-# Azure.ResourceManager.Migrate.Waves management client library for .NET
+# Azure Migrate Waves management client library for .NET
 
-This library supports managing Microsoft Azure resources.
+This library supports managing Azure Migrate migration waves, wave plans, migration entities and groups, and project tasks.
 
 This library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:
 

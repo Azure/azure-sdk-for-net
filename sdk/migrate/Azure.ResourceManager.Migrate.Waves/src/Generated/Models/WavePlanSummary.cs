@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Plan-level summary surfaced on the generateWavePlan and getWavePlans responses. </summary>
     public partial class WavePlanSummary

@@ -7,9 +7,9 @@
 
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Mocking
+namespace Azure.ResourceManager.Migrate.Waves.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableMigrateWavesArmClient : ArmResource
@@ -26,12 +26,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="WaveResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="MigrateWaveResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="WaveResource"/> object. </returns>
-        public virtual WaveResource GetWaveResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="MigrateWaveResource"/> object. </returns>
+        public virtual MigrateWaveResource GetMigrateWaveResource(ResourceIdentifier id)
         {
-            return new WaveResource(Client, id);
+            return new MigrateWaveResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="MigrationEntityResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -50,28 +50,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
             return new MigrationEntityGroupResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="TaskResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="MigrateTaskResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="TaskResource"/> object. </returns>
-        public virtual TaskResource GetTaskResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="MigrateTaskResource"/> object. </returns>
+        public virtual MigrateTaskResource GetMigrateTaskResource(ResourceIdentifier id)
         {
-            return new TaskResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="RunbookResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="RunbookResource"/> object. </returns>
-        public virtual RunbookResource GetRunbookResource(ResourceIdentifier id)
-        {
-            return new RunbookResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="RunbookExecutionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="RunbookExecutionResource"/> object. </returns>
-        public virtual RunbookExecutionResource GetRunbookExecutionResource(ResourceIdentifier id)
-        {
-            return new RunbookExecutionResource(Client, id);
+            return new MigrateTaskResource(Client, id);
         }
     }
 }

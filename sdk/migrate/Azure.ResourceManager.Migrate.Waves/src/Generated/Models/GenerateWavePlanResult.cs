@@ -7,8 +7,9 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Data model of Download URL for wave recommendation report. </summary>
     public partial class GenerateWavePlanResult
@@ -30,7 +31,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="artifactProperties"> The Artifact Store identity (artifactId, versionId) this run's files are committed under, used to resolve time-bound download access. </param>
         /// <param name="summary"> The plan-level summary (number of waves, risk, confidence). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GenerateWavePlanResult(string wavePlanName, ProvisioningState provisioningState, PlanSource planSource, string assessmentArmId, string migrationPath, ArtifactProperties artifactProperties, WavePlanSummary summary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GenerateWavePlanResult(string wavePlanName, MigrateWavesProvisioningState provisioningState, PlanSource planSource, ResourceIdentifier assessmentArmId, string migrationPath, ArtifactProperties artifactProperties, WavePlanSummary summary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WavePlanName = wavePlanName;
             ProvisioningState = provisioningState;
@@ -46,13 +47,13 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         public string WavePlanName { get; }
 
         /// <summary> The provisioning state of the persisted wave-plan row. </summary>
-        public ProvisioningState ProvisioningState { get; }
+        public MigrateWavesProvisioningState ProvisioningState { get; }
 
         /// <summary> The plan source (SystemGenerated for all generated runs). </summary>
         public PlanSource PlanSource { get; }
 
         /// <summary> The assessment ARM ID this plan was generated for. </summary>
-        public string AssessmentArmId { get; }
+        public ResourceIdentifier AssessmentArmId { get; }
 
         /// <summary> The canonical migration-path string this plan was generated for. </summary>
         public string MigrationPath { get; }

@@ -12,10 +12,10 @@ using System.Text;
 using System.Text.Json;
 using Azure;
 using Azure.Core;
-using Azure.ResourceManager.Migrate._Waves.Models;
+using Azure.ResourceManager.Migrate.Waves.Models;
 using Azure.ResourceManager.Models;
 
-namespace Azure.ResourceManager.Migrate._Waves
+namespace Azure.ResourceManager.Migrate.Waves
 {
     /// <summary> Migration Entity resource. </summary>
     public partial class MigrationEntityData : ResourceData, IJsonModel<MigrationEntityData>
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Migrate._Waves
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrate_WavesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateWavesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(MigrationEntityData)} does not support writing '{options.Format}' format.");
             }
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.Migrate._Waves
             if (options.Format != "W" && Optional.IsDefined(ETag))
             {
                 writer.WritePropertyName("eTag"u8);
-                writer.WriteStringValue(ETag);
+                writer.WriteStringValue(ETag.Value.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.Migrate._Waves
             ResourceType resourceType = default;
             SystemData systemData = default;
             MigrationEntityProperties properties = default;
-            string eTag = default;
+            ETag? eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.Migrate._Waves
                     {
                         continue;
                     }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerMigrate_WavesContext.Default);
+                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerMigrateWavesContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))
@@ -200,7 +200,11 @@ namespace Azure.ResourceManager.Migrate._Waves
                 }
                 if (prop.NameEquals("eTag"u8))
                 {
-                    eTag = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    eTag = new ETag(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

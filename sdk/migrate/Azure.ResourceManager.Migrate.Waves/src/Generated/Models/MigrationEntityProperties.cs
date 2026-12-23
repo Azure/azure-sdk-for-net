@@ -8,9 +8,9 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Migration Entity Properties class. </summary>
     public partial class MigrationEntityProperties
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="associatedAssessmentId"> Associated Assessment Id. </param>
         /// <param name="associatedWaveId"> associated Wave Id. </param>
         /// <param name="associatedMigrationEntityGroupIds"> associated Migration Entity Group Id. </param>
-        /// <param name="executionStartsOn"> Execution start date for Migration Entity. </param>
+        /// <param name="executionStartedOn"> Execution start date for Migration Entity. </param>
         /// <param name="target"> Target of the Migration Entity. </param>
         /// <param name="migrationStrategy"> Strategy of Migration Entity. </param>
         /// <param name="executionStage"> Execution Stage of Migration Entity. </param>
@@ -50,10 +50,9 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="migrationSpecificProperties"> Migration specific properties for the entity. </param>
         /// <param name="migrationTool"> Migration Tool of the Migration Entity. </param>
         /// <param name="migrationPath"> Migration path. </param>
-        /// <param name="assessedEntityArmId"> Assessed Entity Azure resource Id. </param>
-        /// <param name="toolReportedMigrationStatus"> Migration status reported by the migration tool. </param>
+        /// <param name="assessedEntityArmId"> Assessed Entity ARM Id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationEntityProperties(ProvisioningState? provisioningState, string partnerResourceArmId, string targetAzureResourceArmId, string associatedInventoryResourceId, string inventoryDisplayName, ResourceIdentifier associatedAssessmentId, ResourceIdentifier associatedWaveId, IList<ResourceIdentifier> associatedMigrationEntityGroupIds, DateTimeOffset? executionStartsOn, string target, Strategy? migrationStrategy, string executionStage, string executionStatus, string executionReadiness, MigrationSpecificPropertiesBase migrationSpecificProperties, string migrationTool, string migrationPath, string assessedEntityArmId, string toolReportedMigrationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrationEntityProperties(MigrateWavesProvisioningState? provisioningState, ResourceIdentifier partnerResourceArmId, ResourceIdentifier targetAzureResourceArmId, string associatedInventoryResourceId, string inventoryDisplayName, ResourceIdentifier associatedAssessmentId, ResourceIdentifier associatedWaveId, IList<ResourceIdentifier> associatedMigrationEntityGroupIds, DateTimeOffset? executionStartedOn, string target, MigrationStrategy? migrationStrategy, string executionStage, string executionStatus, string executionReadiness, MigrationSpecificProperties migrationSpecificProperties, string migrationTool, string migrationPath, ResourceIdentifier assessedEntityArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             PartnerResourceArmId = partnerResourceArmId;
@@ -63,7 +62,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             AssociatedAssessmentId = associatedAssessmentId;
             AssociatedWaveId = associatedWaveId;
             AssociatedMigrationEntityGroupIds = associatedMigrationEntityGroupIds;
-            ExecutionStartsOn = executionStartsOn;
+            ExecutionStartedOn = executionStartedOn;
             Target = target;
             MigrationStrategy = migrationStrategy;
             ExecutionStage = executionStage;
@@ -73,18 +72,17 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             MigrationTool = migrationTool;
             MigrationPath = migrationPath;
             AssessedEntityArmId = assessedEntityArmId;
-            ToolReportedMigrationStatus = toolReportedMigrationStatus;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The status of the last operation. </summary>
-        public ProvisioningState? ProvisioningState { get; }
+        public MigrateWavesProvisioningState? ProvisioningState { get; }
 
         /// <summary> ARM Resource Identifier for the partner resource. </summary>
-        public string PartnerResourceArmId { get; set; }
+        public ResourceIdentifier PartnerResourceArmId { get; set; }
 
         /// <summary> target Azure Resource ARM Id. </summary>
-        public string TargetAzureResourceArmId { get; set; }
+        public ResourceIdentifier TargetAzureResourceArmId { get; set; }
 
         /// <summary> inventory resource id . </summary>
         public string AssociatedInventoryResourceId { get; set; }
@@ -102,25 +100,25 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         public IList<ResourceIdentifier> AssociatedMigrationEntityGroupIds { get; }
 
         /// <summary> Execution start date for Migration Entity. </summary>
-        public DateTimeOffset? ExecutionStartsOn { get; }
+        public DateTimeOffset? ExecutionStartedOn { get; }
 
         /// <summary> Target of the Migration Entity. </summary>
         public string Target { get; set; }
 
         /// <summary> Strategy of Migration Entity. </summary>
-        public Strategy? MigrationStrategy { get; }
+        public MigrationStrategy? MigrationStrategy { get; }
 
         /// <summary> Execution Stage of Migration Entity. </summary>
-        public string ExecutionStage { get; set; }
+        public string ExecutionStage { get; }
 
         /// <summary> Execution Status of Migration Entity. </summary>
-        public string ExecutionStatus { get; set; }
+        public string ExecutionStatus { get; }
 
         /// <summary> Execution Readiness of Migration Entity. </summary>
         public string ExecutionReadiness { get; }
 
         /// <summary> Migration specific properties for the entity. </summary>
-        public MigrationSpecificPropertiesBase MigrationSpecificProperties { get; set; }
+        public MigrationSpecificProperties MigrationSpecificProperties { get; set; }
 
         /// <summary> Migration Tool of the Migration Entity. </summary>
         public string MigrationTool { get; set; }
@@ -128,10 +126,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <summary> Migration path. </summary>
         public string MigrationPath { get; set; }
 
-        /// <summary> Assessed Entity Azure resource Id. </summary>
-        public string AssessedEntityArmId { get; set; }
-
-        /// <summary> Migration status reported by the migration tool. </summary>
-        public string ToolReportedMigrationStatus { get; set; }
+        /// <summary> Assessed Entity ARM Id. </summary>
+        public ResourceIdentifier AssessedEntityArmId { get; set; }
     }
 }

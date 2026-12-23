@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Response for the create waves from plan operation. </summary>
     public partial class CreateWavesFromPlanResult
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="sasUri"> The read-only SAS URI for the exported error CSV. </param>
         /// <param name="expiresOn"> The expiry timestamp (UTC) for the error CSV SAS URI. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreateWavesFromPlanResult(int totalWaves, int succeededWaves, int failedWaves, int skippedWaves, Uri sasUri, DateTimeOffset? expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CreateWavesFromPlanResult(int totalWaves, int succeededWaves, int failedWaves, int skippedWaves, string sasUri, DateTimeOffset? expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TotalWaves = totalWaves;
             SucceededWaves = succeededWaves;
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         public int SkippedWaves { get; }
 
         /// <summary> The read-only SAS URI for the exported error CSV. </summary>
-        public Uri SasUri { get; }
+        public string SasUri { get; }
 
         /// <summary> The expiry timestamp (UTC) for the error CSV SAS URI. </summary>
         public DateTimeOffset? ExpiresOn { get; }

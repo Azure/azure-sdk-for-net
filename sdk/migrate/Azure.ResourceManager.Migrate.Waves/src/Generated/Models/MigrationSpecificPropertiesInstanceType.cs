@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Migration Specific Properties Instance Types. </summary>
     internal readonly partial struct MigrationSpecificPropertiesInstanceType : IEquatable<MigrationSpecificPropertiesInstanceType>

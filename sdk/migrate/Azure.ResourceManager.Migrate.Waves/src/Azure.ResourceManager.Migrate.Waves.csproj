@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>The Azure.ResourceManager.Migrate.Waves client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.</Description>
-    <AssemblyTitle>SDK Code Generation Azure.ResourceManager.Migrate.Waves</AssemblyTitle>
+    <Description>Azure Migrate Waves management client library for managing migration waves, wave plans, migration entities and groups, and project tasks.</Description>
+    <AssemblyTitle>Azure Migrate Waves management client library</AssemblyTitle>
     <Version>1.0.0-beta.1</Version>
-    <PackageTags>Azure.ResourceManager.Migrate._Waves</PackageTags>
+    <PackageTags>Azure.ResourceManager.Migrate.Waves</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 

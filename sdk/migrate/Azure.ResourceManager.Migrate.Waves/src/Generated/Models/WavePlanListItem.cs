@@ -7,8 +7,9 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> A single wave-plan entry in the getWavePlans response. </summary>
     public partial class WavePlanListItem
@@ -30,7 +31,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="artifactProperties"> The Artifact Store identity (artifactId, versionId) this plan's files are committed under, used to resolve time-bound download access. </param>
         /// <param name="summary"> The plan-level summary (number of waves, risk, confidence). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WavePlanListItem(string wavePlanName, string assessmentArmId, string migrationPath, ProvisioningState provisioningState, PlanSource planSource, ArtifactProperties artifactProperties, WavePlanSummary summary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WavePlanListItem(string wavePlanName, ResourceIdentifier assessmentArmId, string migrationPath, MigrateWavesProvisioningState provisioningState, PlanSource planSource, ArtifactProperties artifactProperties, WavePlanSummary summary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WavePlanName = wavePlanName;
             AssessmentArmId = assessmentArmId;
@@ -46,13 +47,13 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         public string WavePlanName { get; }
 
         /// <summary> The assessment ARM identifier the plan belongs to. </summary>
-        public string AssessmentArmId { get; }
+        public ResourceIdentifier AssessmentArmId { get; }
 
         /// <summary> The migration path the plan was generated for. </summary>
         public string MigrationPath { get; }
 
         /// <summary> The provisioning state of the plan. </summary>
-        public ProvisioningState ProvisioningState { get; }
+        public MigrateWavesProvisioningState ProvisioningState { get; }
 
         /// <summary> The source of the plan. </summary>
         public PlanSource PlanSource { get; }

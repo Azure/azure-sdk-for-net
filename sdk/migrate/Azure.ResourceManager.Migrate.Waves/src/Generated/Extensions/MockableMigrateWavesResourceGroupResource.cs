@@ -12,11 +12,11 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.Migrate._Waves;
-using Azure.ResourceManager.Migrate._Waves.Models;
+using Azure.ResourceManager.Migrate.Waves;
+using Azure.ResourceManager.Migrate.Waves.Models;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.Migrate._Waves.Mocking
+namespace Azure.ResourceManager.Migrate.Waves.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="ResourceGroupResource"/>. </summary>
     public partial class MockableMigrateWavesResourceGroupResource : ArmResource
@@ -38,20 +38,20 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         {
         }
 
-        private ClientDiagnostics MigrateProjectsClientDiagnostics => _migrateProjectsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Migrate._Waves.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics MigrateProjectsClientDiagnostics => _migrateProjectsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Migrate.Waves.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private MigrateProjects MigrateProjectsRestClient => _migrateProjectsRestClient ??= new MigrateProjects(MigrateProjectsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-01-preview");
+        private MigrateProjects MigrateProjectsRestClient => _migrateProjectsRestClient ??= new MigrateProjects(MigrateProjectsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-06-01-preview");
 
-        private ClientDiagnostics TasksClientDiagnostics => _tasksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Migrate._Waves.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics TasksClientDiagnostics => _tasksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Migrate.Waves.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Tasks TasksRestClient => _tasksRestClient ??= new Tasks(TasksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-01-preview");
+        private Tasks TasksRestClient => _tasksRestClient ??= new Tasks(TasksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-06-01-preview");
 
-        /// <summary> Gets a collection of Waves in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <summary> Gets a collection of MigrateWaves in the <see cref="ResourceGroupResource"/>. </summary>
         /// <param name="projectName"> The projectName for the resource. </param>
-        /// <returns> An object representing collection of Waves and their operations over a WaveResource. </returns>
-        public virtual WaveCollection GetWaves(string projectName)
+        /// <returns> An object representing collection of MigrateWaves and their operations over a MigrateWaveResource. </returns>
+        public virtual MigrateWaveCollection GetMigrateWaves(string projectName)
         {
-            return new WaveCollection(Client, Id, projectName);
+            return new MigrateWaveCollection(Client, Id, projectName);
         }
 
         /// <summary>
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -77,11 +77,11 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="waveName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="waveName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<WaveResource>> GetWaveAsync(string projectName, string waveName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MigrateWaveResource>> GetMigrateWaveAsync(string projectName, string waveName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(waveName, nameof(waveName));
 
-            return await GetWaves(projectName).GetAsync(waveName, cancellationToken).ConfigureAwait(false);
+            return await GetMigrateWaves(projectName).GetAsync(waveName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -107,11 +107,11 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="waveName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="waveName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<WaveResource> GetWave(string projectName, string waveName, CancellationToken cancellationToken = default)
+        public virtual Response<MigrateWaveResource> GetMigrateWave(string projectName, string waveName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(waveName, nameof(waveName));
 
-            return GetWaves(projectName).Get(waveName, cancellationToken);
+            return GetMigrateWaves(projectName).Get(waveName, cancellationToken);
         }
 
         /// <summary> Gets a collection of MigrationEntities in the <see cref="ResourceGroupResource"/>. </summary>
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -250,12 +250,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
             return GetMigrationEntityGroups(projectName).Get(migrationEntityGroupName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of Tasks in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <summary> Gets a collection of MigrateTasks in the <see cref="ResourceGroupResource"/>. </summary>
         /// <param name="projectName"> The projectName for the resource. </param>
-        /// <returns> An object representing collection of Tasks and their operations over a TaskResource. </returns>
-        public virtual TaskCollection GetTasks(string projectName)
+        /// <returns> An object representing collection of MigrateTasks and their operations over a MigrateTaskResource. </returns>
+        public virtual MigrateTaskCollection GetMigrateTasks(string projectName)
         {
-            return new TaskCollection(Client, Id, projectName);
+            return new MigrateTaskCollection(Client, Id, projectName);
         }
 
         /// <summary>
@@ -271,7 +271,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -281,11 +281,11 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="taskName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="taskName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<TaskResource>> GetTaskAsync(string projectName, string taskName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MigrateTaskResource>> GetMigrateTaskAsync(string projectName, string taskName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            return await GetTasks(projectName).GetAsync(taskName, cancellationToken).ConfigureAwait(false);
+            return await GetMigrateTasks(projectName).GetAsync(taskName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -301,7 +301,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -311,79 +311,11 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="taskName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="taskName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<TaskResource> GetTask(string projectName, string taskName, CancellationToken cancellationToken = default)
+        public virtual Response<MigrateTaskResource> GetMigrateTask(string projectName, string taskName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            return GetTasks(projectName).Get(taskName, cancellationToken);
-        }
-
-        /// <summary> Gets a collection of Runbooks in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <param name="projectName"> The projectName for the resource. </param>
-        /// <returns> An object representing collection of Runbooks and their operations over a RunbookResource. </returns>
-        public virtual RunbookCollection GetRunbooks(string projectName)
-        {
-            return new RunbookCollection(Client, Id, projectName);
-        }
-
-        /// <summary>
-        /// Gets a runbook.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/migrateProjects/{projectName}/runbooks/{runbookName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> Runbooks_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="projectName"> The projectName for the resource. </param>
-        /// <param name="runbookName"> Runbook ARM name. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="runbookName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="runbookName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<RunbookResource>> GetRunbookAsync(string projectName, string runbookName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(runbookName, nameof(runbookName));
-
-            return await GetRunbooks(projectName).GetAsync(runbookName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Gets a runbook.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/migrateProjects/{projectName}/runbooks/{runbookName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> Runbooks_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="projectName"> The projectName for the resource. </param>
-        /// <param name="runbookName"> Runbook ARM name. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="runbookName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="runbookName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<RunbookResource> GetRunbook(string projectName, string runbookName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(runbookName, nameof(runbookName));
-
-            return GetRunbooks(projectName).Get(runbookName, cancellationToken);
+            return GetMigrateTasks(projectName).Get(taskName, cancellationToken);
         }
 
         /// <summary>
@@ -399,7 +331,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -457,7 +389,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -515,7 +447,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -525,12 +457,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<RefreshEntitiesResult>> RefreshEntitiesAsync(WaitUntil waitUntil, string projectName, RefreshEntitiesContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<RefreshEntitiesResult>> RefreshMigrationEntitiesAsync(WaitUntil waitUntil, string projectName, RefreshEntitiesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = MigrateProjectsClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.RefreshEntities");
+            using DiagnosticScope scope = MigrateProjectsClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.RefreshMigrationEntities");
             scope.Start();
             try
             {
@@ -538,7 +470,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = MigrateProjectsRestClient.CreateRefreshEntitiesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, RefreshEntitiesContent.ToRequestContent(content), context);
+                HttpMessage message = MigrateProjectsRestClient.CreateRefreshMigrationEntitiesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, RefreshEntitiesContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 WavesArmOperation<RefreshEntitiesResult> operation = new WavesArmOperation<RefreshEntitiesResult>(
                     new RefreshEntitiesResultOperationSource(),
@@ -573,7 +505,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -583,12 +515,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<RefreshEntitiesResult> RefreshEntities(WaitUntil waitUntil, string projectName, RefreshEntitiesContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<RefreshEntitiesResult> RefreshMigrationEntities(WaitUntil waitUntil, string projectName, RefreshEntitiesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = MigrateProjectsClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.RefreshEntities");
+            using DiagnosticScope scope = MigrateProjectsClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.RefreshMigrationEntities");
             scope.Start();
             try
             {
@@ -596,7 +528,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = MigrateProjectsRestClient.CreateRefreshEntitiesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, RefreshEntitiesContent.ToRequestContent(content), context);
+                HttpMessage message = MigrateProjectsRestClient.CreateRefreshMigrationEntitiesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, RefreshEntitiesContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 WavesArmOperation<RefreshEntitiesResult> operation = new WavesArmOperation<RefreshEntitiesResult>(
                     new RefreshEntitiesResultOperationSource(),
@@ -631,7 +563,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -689,7 +621,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -747,7 +679,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -798,7 +730,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -849,7 +781,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -858,12 +790,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<FetchSasUriResult>> FetchSasUriAsync(string projectName, FetchSasUriContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<WavePlanUploadUriResult>> GenerateWavePlanUploadUriAsync(string projectName, WavePlanUploadUriContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = MigrateProjectsClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.FetchSasUri");
+            using DiagnosticScope scope = MigrateProjectsClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.GenerateWavePlanUploadUri");
             scope.Start();
             try
             {
@@ -871,9 +803,9 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = MigrateProjectsRestClient.CreateFetchSasUriRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, FetchSasUriContent.ToRequestContent(content), context);
+                HttpMessage message = MigrateProjectsRestClient.CreateGenerateWavePlanUploadUriRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, WavePlanUploadUriContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<FetchSasUriResult> response = Response.FromValue(FetchSasUriResult.FromResponse(result), result);
+                Response<WavePlanUploadUriResult> response = Response.FromValue(WavePlanUploadUriResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -900,7 +832,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -909,12 +841,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<FetchSasUriResult> FetchSasUri(string projectName, FetchSasUriContent content, CancellationToken cancellationToken = default)
+        public virtual Response<WavePlanUploadUriResult> GenerateWavePlanUploadUri(string projectName, WavePlanUploadUriContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = MigrateProjectsClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.FetchSasUri");
+            using DiagnosticScope scope = MigrateProjectsClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.GenerateWavePlanUploadUri");
             scope.Start();
             try
             {
@@ -922,9 +854,9 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = MigrateProjectsRestClient.CreateFetchSasUriRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, FetchSasUriContent.ToRequestContent(content), context);
+                HttpMessage message = MigrateProjectsRestClient.CreateGenerateWavePlanUploadUriRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, WavePlanUploadUriContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<FetchSasUriResult> response = Response.FromValue(FetchSasUriResult.FromResponse(result), result);
+                Response<WavePlanUploadUriResult> response = Response.FromValue(WavePlanUploadUriResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -951,7 +883,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1009,7 +941,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1067,7 +999,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1076,12 +1008,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<TaskSummaryResult>> GetSummaryAsync(string projectName, TaskSummaryContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MigrateTaskSummaryResult>> GetMigrateTaskSummaryAsync(string projectName, MigrateTaskSummaryContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = TasksClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.GetSummary");
+            using DiagnosticScope scope = TasksClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.GetMigrateTaskSummary");
             scope.Start();
             try
             {
@@ -1089,9 +1021,9 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = TasksRestClient.CreateGetSummaryRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, TaskSummaryContent.ToRequestContent(content), context);
+                HttpMessage message = TasksRestClient.CreateGetMigrateTaskSummaryRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, MigrateTaskSummaryContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<TaskSummaryResult> response = Response.FromValue(TaskSummaryResult.FromResponse(result), result);
+                Response<MigrateTaskSummaryResult> response = Response.FromValue(MigrateTaskSummaryResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -1118,7 +1050,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-06-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1127,12 +1059,12 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<TaskSummaryResult> GetSummary(string projectName, TaskSummaryContent content, CancellationToken cancellationToken = default)
+        public virtual Response<MigrateTaskSummaryResult> GetMigrateTaskSummary(string projectName, MigrateTaskSummaryContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = TasksClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.GetSummary");
+            using DiagnosticScope scope = TasksClientDiagnostics.CreateScope("MockableMigrateWavesResourceGroupResource.GetMigrateTaskSummary");
             scope.Start();
             try
             {
@@ -1140,9 +1072,9 @@ namespace Azure.ResourceManager.Migrate._Waves.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = TasksRestClient.CreateGetSummaryRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, TaskSummaryContent.ToRequestContent(content), context);
+                HttpMessage message = TasksRestClient.CreateGetMigrateTaskSummaryRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, projectName, MigrateTaskSummaryContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<TaskSummaryResult> response = Response.FromValue(TaskSummaryResult.FromResponse(result), result);
+                Response<MigrateTaskSummaryResult> response = Response.FromValue(MigrateTaskSummaryResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

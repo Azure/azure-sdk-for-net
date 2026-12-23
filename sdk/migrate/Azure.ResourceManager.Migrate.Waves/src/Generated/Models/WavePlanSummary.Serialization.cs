@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Plan-level summary surfaced on the generateWavePlan and getWavePlans responses. </summary>
     public partial class WavePlanSummary : IJsonModel<WavePlanSummary>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrate_WavesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateWavesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(WavePlanSummary)} does not support writing '{options.Format}' format.");
             }

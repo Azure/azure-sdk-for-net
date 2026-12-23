@@ -7,8 +7,9 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Artifact Store identity for a wave plan run. Consumers use the artifact ARM id and version id to reference or share the committed artifact and resolve time-bound download access. </summary>
     public partial class ArtifactProperties
@@ -25,7 +26,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="artifactId"> The ARM id of the Artifact Store artifact the run's files are committed under. </param>
         /// <param name="versionId"> The Artifact Store version id for the run's committed files. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArtifactProperties(string artifactId, string versionId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ArtifactProperties(ResourceIdentifier artifactId, string versionId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ArtifactId = artifactId;
             VersionId = versionId;
@@ -33,7 +34,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         }
 
         /// <summary> The ARM id of the Artifact Store artifact the run's files are committed under. </summary>
-        public string ArtifactId { get; }
+        public ResourceIdentifier ArtifactId { get; }
 
         /// <summary> The Artifact Store version id for the run's committed files. </summary>
         public string VersionId { get; }

@@ -7,9 +7,10 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.Core;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Request body for the importWavePlan action. </summary>
     public partial class ImportWavePlanContent
@@ -21,7 +22,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="assessmentArmId"> The assessment ARM ID to scope the import to. </param>
         /// <param name="migrationPath"> The migration path identifying the existing wave plan being amended. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="assessmentArmId"/> or <paramref name="migrationPath"/> is null. </exception>
-        public ImportWavePlanContent(string assessmentArmId, string migrationPath)
+        public ImportWavePlanContent(ResourceIdentifier assessmentArmId, string migrationPath)
         {
             Argument.AssertNotNull(assessmentArmId, nameof(assessmentArmId));
             Argument.AssertNotNull(migrationPath, nameof(migrationPath));
@@ -35,7 +36,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="migrationPath"> The migration path identifying the existing wave plan being amended. </param>
         /// <param name="sasVersionId"> An optional caller-supplied SAS version ID. Must match the value passed to fetchSASUri when the CSV was staged. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImportWavePlanContent(string assessmentArmId, string migrationPath, string sasVersionId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImportWavePlanContent(ResourceIdentifier assessmentArmId, string migrationPath, string sasVersionId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AssessmentArmId = assessmentArmId;
             MigrationPath = migrationPath;
@@ -44,7 +45,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         }
 
         /// <summary> The assessment ARM ID to scope the import to. </summary>
-        public string AssessmentArmId { get; }
+        public ResourceIdentifier AssessmentArmId { get; }
 
         /// <summary> The migration path identifying the existing wave plan being amended. </summary>
         public string MigrationPath { get; }

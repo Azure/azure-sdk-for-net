@@ -7,9 +7,10 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.Core;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Request body for creating waves from a wave plan. </summary>
     public partial class CreateWavesFromPlanContent
@@ -21,7 +22,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="assessmentArmId"> The assessment ARM ID to capture migration preference, saving and scope. </param>
         /// <param name="migrationPath"> The migration path preference. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="assessmentArmId"/> or <paramref name="migrationPath"/> is null. </exception>
-        public CreateWavesFromPlanContent(string assessmentArmId, string migrationPath)
+        public CreateWavesFromPlanContent(ResourceIdentifier assessmentArmId, string migrationPath)
         {
             Argument.AssertNotNull(assessmentArmId, nameof(assessmentArmId));
             Argument.AssertNotNull(migrationPath, nameof(migrationPath));
@@ -36,7 +37,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="migrationPath"> The migration path preference. </param>
         /// <param name="waveSelection"> The wave selection list. If null or empty, all waves from the wave plan will be included. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreateWavesFromPlanContent(string assessmentArmId, string migrationPath, IList<WaveSelectionItem> waveSelection, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CreateWavesFromPlanContent(ResourceIdentifier assessmentArmId, string migrationPath, IList<WaveSelectionItem> waveSelection, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AssessmentArmId = assessmentArmId;
             MigrationPath = migrationPath;
@@ -45,7 +46,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         }
 
         /// <summary> The assessment ARM ID to capture migration preference, saving and scope. </summary>
-        public string AssessmentArmId { get; }
+        public ResourceIdentifier AssessmentArmId { get; }
 
         /// <summary> The migration path preference. </summary>
         public string MigrationPath { get; }

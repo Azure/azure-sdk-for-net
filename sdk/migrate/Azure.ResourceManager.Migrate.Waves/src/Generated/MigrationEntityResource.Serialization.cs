@@ -9,7 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.Migrate._Waves
+namespace Azure.ResourceManager.Migrate.Waves
 {
     /// <summary></summary>
     public partial class MigrationEntityResource : IJsonModel<MigrationEntityData>
@@ -27,11 +27,11 @@ namespace Azure.ResourceManager.Migrate._Waves
         MigrationEntityData IJsonModel<MigrationEntityData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MigrationEntityData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<MigrationEntityData>(Data, options, AzureResourceManagerMigrate_WavesContext.Default);
+        BinaryData IPersistableModel<MigrationEntityData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<MigrationEntityData>(Data, options, AzureResourceManagerMigrateWavesContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MigrationEntityData IPersistableModel<MigrationEntityData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<MigrationEntityData>(data, options, AzureResourceManagerMigrate_WavesContext.Default);
+        MigrationEntityData IPersistableModel<MigrationEntityData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<MigrationEntityData>(data, options, AzureResourceManagerMigrateWavesContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<MigrationEntityData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);

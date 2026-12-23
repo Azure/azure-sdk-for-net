@@ -7,9 +7,10 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.Core;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Request body for the getWavePlans listing action. </summary>
     public partial class GetWavePlansContent
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <summary> Initializes a new instance of <see cref="GetWavePlansContent"/>. </summary>
         /// <param name="assessmentArmId"> The assessment ARM ID to scope the listing to. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="assessmentArmId"/> is null. </exception>
-        public GetWavePlansContent(string assessmentArmId)
+        public GetWavePlansContent(ResourceIdentifier assessmentArmId)
         {
             Argument.AssertNotNull(assessmentArmId, nameof(assessmentArmId));
 
@@ -31,7 +32,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="assessmentArmId"> The assessment ARM ID to scope the listing to. </param>
         /// <param name="migrationPath"> The optional migration path filter. When omitted, plans across all migration paths are returned. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GetWavePlansContent(string assessmentArmId, string migrationPath, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GetWavePlansContent(ResourceIdentifier assessmentArmId, string migrationPath, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AssessmentArmId = assessmentArmId;
             MigrationPath = migrationPath;
@@ -39,7 +40,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         }
 
         /// <summary> The assessment ARM ID to scope the listing to. </summary>
-        public string AssessmentArmId { get; }
+        public ResourceIdentifier AssessmentArmId { get; }
 
         /// <summary> The optional migration path filter. When omitted, plans across all migration paths are returned. </summary>
         public string MigrationPath { get; set; }

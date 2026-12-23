@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.ResourceManager.Migrate._Waves
+namespace Azure.ResourceManager.Migrate.Waves
 {
     internal partial class ErrorResult<T> : Response<T>
     {

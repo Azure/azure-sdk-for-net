@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Request body for the getWavePlans listing action. </summary>
     public partial class GetWavePlansContent : IJsonModel<GetWavePlansContent>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrate_WavesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateWavesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(GetWavePlansContent)} does not support writing '{options.Format}' format.");
             }
@@ -139,14 +139,14 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             {
                 return null;
             }
-            string assessmentArmId = default;
+            ResourceIdentifier assessmentArmId = default;
             string migrationPath = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("assessmentArmId"u8))
                 {
-                    assessmentArmId = prop.Value.GetString();
+                    assessmentArmId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("migrationPath"u8))

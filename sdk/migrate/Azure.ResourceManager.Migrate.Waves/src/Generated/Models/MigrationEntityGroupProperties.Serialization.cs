@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Migration Entity Group Properties class. </summary>
     public partial class MigrationEntityGroupProperties : IJsonModel<MigrationEntityGroupProperties>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrate_WavesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateWavesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(MigrationEntityGroupProperties)} does not support writing '{options.Format}' format.");
             }
@@ -114,10 +114,10 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 writer.WritePropertyName("executionStatus"u8);
                 writer.WriteStringValue(ExecutionStatus);
             }
-            if (options.Format != "W" && Optional.IsDefined(ExecutionStartsOn))
+            if (options.Format != "W" && Optional.IsDefined(ExecutionStartedOn))
             {
                 writer.WritePropertyName("executionStartDate"u8);
-                writer.WriteStringValue(ExecutionStartsOn.Value, "O");
+                writer.WriteStringValue(ExecutionStartedOn.Value, "O");
             }
             if (Optional.IsDefined(MigrationPath))
             {
@@ -166,13 +166,13 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             {
                 return null;
             }
-            ProvisioningState? provisioningState = default;
+            MigrateWavesProvisioningState? provisioningState = default;
             string applicationId = default;
             string applicationDisplayName = default;
             ResourceIdentifier associatedAssessmentId = default;
             IList<ResourceIdentifier> associatedWaveIds = default;
             string executionStatus = default;
-            DateTimeOffset? executionStartsOn = default;
+            DateTimeOffset? executionStartedOn = default;
             string migrationPath = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                     {
                         continue;
                     }
-                    provisioningState = new ProvisioningState(prop.Value.GetString());
+                    provisioningState = new MigrateWavesProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("applicationId"u8))
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                     {
                         continue;
                     }
-                    executionStartsOn = prop.Value.GetDateTimeOffset("O");
+                    executionStartedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("migrationPath"u8))
@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 associatedAssessmentId,
                 associatedWaveIds ?? new ChangeTrackingList<ResourceIdentifier>(),
                 executionStatus,
-                executionStartsOn,
+                executionStartedOn,
                 migrationPath,
                 additionalBinaryDataProperties);
         }

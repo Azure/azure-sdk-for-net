@@ -9,7 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.Migrate._Waves
+namespace Azure.ResourceManager.Migrate.Waves
 {
     /// <summary></summary>
     public partial class MigrationEntityGroupResource : IJsonModel<MigrationEntityGroupData>
@@ -27,11 +27,11 @@ namespace Azure.ResourceManager.Migrate._Waves
         MigrationEntityGroupData IJsonModel<MigrationEntityGroupData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MigrationEntityGroupData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<MigrationEntityGroupData>(Data, options, AzureResourceManagerMigrate_WavesContext.Default);
+        BinaryData IPersistableModel<MigrationEntityGroupData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<MigrationEntityGroupData>(Data, options, AzureResourceManagerMigrateWavesContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MigrationEntityGroupData IPersistableModel<MigrationEntityGroupData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<MigrationEntityGroupData>(data, options, AzureResourceManagerMigrate_WavesContext.Default);
+        MigrationEntityGroupData IPersistableModel<MigrationEntityGroupData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<MigrationEntityGroupData>(data, options, AzureResourceManagerMigrateWavesContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<MigrationEntityGroupData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);

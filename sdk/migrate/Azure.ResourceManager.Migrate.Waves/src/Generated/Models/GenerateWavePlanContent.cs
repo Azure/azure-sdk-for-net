@@ -7,8 +7,9 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> Data model of Download URL for wave recommendation report. </summary>
     public partial class GenerateWavePlanContent
@@ -25,7 +26,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         /// <param name="assessmentArmId"> ARM Id of the assessment for which the wave plan report is to be generated. </param>
         /// <param name="migrationPath"> Optional. Specify the migration path for which the wave plan report is to be generated. If not specified, the default will be used. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GenerateWavePlanContent(string assessmentArmId, string migrationPath, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GenerateWavePlanContent(ResourceIdentifier assessmentArmId, string migrationPath, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AssessmentArmId = assessmentArmId;
             MigrationPath = migrationPath;
@@ -33,7 +34,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
         }
 
         /// <summary> ARM Id of the assessment for which the wave plan report is to be generated. </summary>
-        public string AssessmentArmId { get; set; }
+        public ResourceIdentifier AssessmentArmId { get; set; }
 
         /// <summary> Optional. Specify the migration path for which the wave plan report is to be generated. If not specified, the default will be used. </summary>
         public string MigrationPath { get; set; }

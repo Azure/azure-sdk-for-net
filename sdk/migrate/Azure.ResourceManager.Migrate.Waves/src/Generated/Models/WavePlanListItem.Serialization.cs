@@ -9,9 +9,10 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Migrate._Waves;
+using Azure.Core;
+using Azure.ResourceManager.Migrate.Waves;
 
-namespace Azure.ResourceManager.Migrate._Waves.Models
+namespace Azure.ResourceManager.Migrate.Waves.Models
 {
     /// <summary> A single wave-plan entry in the getWavePlans response. </summary>
     public partial class WavePlanListItem : IJsonModel<WavePlanListItem>
@@ -40,7 +41,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrate_WavesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMigrateWavesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(WavePlanListItem)} does not support writing '{options.Format}' format.");
             }
@@ -152,9 +153,9 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 return null;
             }
             string wavePlanName = default;
-            string assessmentArmId = default;
+            ResourceIdentifier assessmentArmId = default;
             string migrationPath = default;
-            ProvisioningState provisioningState = default;
+            MigrateWavesProvisioningState provisioningState = default;
             PlanSource planSource = default;
             ArtifactProperties artifactProperties = default;
             WavePlanSummary summary = default;
@@ -168,7 +169,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 }
                 if (prop.NameEquals("assessmentArmId"u8))
                 {
-                    assessmentArmId = prop.Value.GetString();
+                    assessmentArmId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("migrationPath"u8))
@@ -178,7 +179,7 @@ namespace Azure.ResourceManager.Migrate._Waves.Models
                 }
                 if (prop.NameEquals("provisioningState"u8))
                 {
-                    provisioningState = new ProvisioningState(prop.Value.GetString());
+                    provisioningState = new MigrateWavesProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("planSource"u8))
