@@ -5,7 +5,7 @@ This sample builds a study tutor agent that uses `ResponseContext.GetHistoryAsyn
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Implement the handler

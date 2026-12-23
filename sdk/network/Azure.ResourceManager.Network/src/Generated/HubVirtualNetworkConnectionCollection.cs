@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HubVirtualNetworkConnectionData, HubVirtualNetworkConnectionResource>(new HubVirtualNetworkConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HubVirtualNetworkConnectionData, HubVirtualNetworkConnectionResource>(new HubVirtualNetworkConnections.GetHubVirtualNetworkConnectionsAsyncCollectionResultOfT(
                 _hubVirtualNetworkConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HubVirtualNetworkConnectionData, HubVirtualNetworkConnectionResource>(new HubVirtualNetworkConnectionDataCollectionResultOfT(
+            return new PageableWrapper<HubVirtualNetworkConnectionData, HubVirtualNetworkConnectionResource>(new HubVirtualNetworkConnections.GetHubVirtualNetworkConnectionsCollectionResultOfT(
                 _hubVirtualNetworkConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

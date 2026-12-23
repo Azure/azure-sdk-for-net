@@ -958,7 +958,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BackupProtectionIntentData, BackupProtectionIntentResource>(new BackupProtectionIntentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BackupProtectionIntentData, BackupProtectionIntentResource>(new BackupProtectionIntent.GetBackupProtectionIntentsAsyncCollectionResultOfT(
                 BackupProtectionIntentRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1001,7 +1001,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BackupProtectionIntentData, BackupProtectionIntentResource>(new BackupProtectionIntentDataCollectionResultOfT(
+            return new PageableWrapper<BackupProtectionIntentData, BackupProtectionIntentResource>(new BackupProtectionIntent.GetBackupProtectionIntentsCollectionResultOfT(
                 BackupProtectionIntentRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1044,7 +1044,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BackupManagementUsageAsyncCollectionResultOfT(
+            return new BackupUsageSummaries.GetBackupUsageSummariesAsyncCollectionResultOfT(
                 BackupUsageSummariesRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1087,7 +1087,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BackupManagementUsageCollectionResultOfT(
+            return new BackupUsageSummaries.GetBackupUsageSummariesCollectionResultOfT(
                 BackupUsageSummariesRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1220,7 +1220,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BackupProtectedItemData, BackupProtectedItemResource>(new BackupProtectedItemDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BackupProtectedItemData, BackupProtectedItemResource>(new BackupProtectedItems.GetBackupProtectedItemsAsyncCollectionResultOfT(
                 BackupProtectedItemsRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1263,7 +1263,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BackupProtectedItemData, BackupProtectedItemResource>(new BackupProtectedItemDataCollectionResultOfT(
+            return new PageableWrapper<BackupProtectedItemData, BackupProtectedItemResource>(new BackupProtectedItems.GetBackupProtectedItemsCollectionResultOfT(
                 BackupProtectedItemsRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1307,7 +1307,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ProtectableContainerResourceAsyncCollectionResultOfT(
+            return new ProtectableContainers.GetProtectableContainersAsyncCollectionResultOfT(
                 ProtectableContainersRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1351,7 +1351,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ProtectableContainerResourceCollectionResultOfT(
+            return new ProtectableContainers.GetProtectableContainersCollectionResultOfT(
                 ProtectableContainersRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1491,7 +1491,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new WorkloadProtectableItemResourceAsyncCollectionResultOfT(
+            return new BackupProtectableItems.GetBackupProtectableItemsAsyncCollectionResultOfT(
                 BackupProtectableItemsRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1535,7 +1535,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new WorkloadProtectableItemResourceCollectionResultOfT(
+            return new BackupProtectableItems.GetBackupProtectableItemsCollectionResultOfT(
                 BackupProtectableItemsRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1577,7 +1577,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BackupProtectionContainerData, BackupProtectionContainerResource>(new BackupProtectionContainerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BackupProtectionContainerData, BackupProtectionContainerResource>(new BackupProtectionContainers.GetBackupProtectionContainersAsyncCollectionResultOfT(
                 BackupProtectionContainersRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1618,7 +1618,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BackupProtectionContainerData, BackupProtectionContainerResource>(new BackupProtectionContainerDataCollectionResultOfT(
+            return new PageableWrapper<BackupProtectionContainerData, BackupProtectionContainerResource>(new BackupProtectionContainers.GetBackupProtectionContainersCollectionResultOfT(
                 BackupProtectionContainersRestClient,
                 vaultName,
                 Id.ResourceGroupName,
@@ -1659,7 +1659,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BackupProtectionContainerData, BackupProtectionContainerResource>(new BackupProtectionContainerDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<BackupProtectionContainerData, BackupProtectionContainerResource>(new DeletedProtectionContainers.GetSoftDeletedProtectionContainersAsyncCollectionResultOfT(
                 DeletedProtectionContainersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1700,7 +1700,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BackupProtectionContainerData, BackupProtectionContainerResource>(new BackupProtectionContainerData0CollectionResultOfT(
+            return new PageableWrapper<BackupProtectionContainerData, BackupProtectionContainerResource>(new DeletedProtectionContainers.GetSoftDeletedProtectionContainersCollectionResultOfT(
                 DeletedProtectionContainersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

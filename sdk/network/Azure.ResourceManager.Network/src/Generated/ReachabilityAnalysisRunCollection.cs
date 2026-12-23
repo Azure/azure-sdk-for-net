@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ReachabilityAnalysisRunData, ReachabilityAnalysisRunResource>(new ReachabilityAnalysisRunDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ReachabilityAnalysisRunData, ReachabilityAnalysisRunResource>(new ReachabilityAnalysisRuns.GetAllAsyncCollectionResultOfT(
                 _reachabilityAnalysisRunsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ReachabilityAnalysisRunData, ReachabilityAnalysisRunResource>(new ReachabilityAnalysisRunDataCollectionResultOfT(
+            return new PageableWrapper<ReachabilityAnalysisRunData, ReachabilityAnalysisRunResource>(new ReachabilityAnalysisRuns.GetAllCollectionResultOfT(
                 _reachabilityAnalysisRunsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

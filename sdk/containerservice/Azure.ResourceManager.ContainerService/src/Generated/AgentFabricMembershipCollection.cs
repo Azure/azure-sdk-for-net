@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AgentFabricMembershipData, AgentFabricMembershipResource>(new AgentFabricMembershipDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AgentFabricMembershipData, AgentFabricMembershipResource>(new AgentFabricMemberships.GetByManagedClusterAsyncCollectionResultOfT(
                 _agentFabricMembershipsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AgentFabricMembershipData, AgentFabricMembershipResource>(new AgentFabricMembershipDataCollectionResultOfT(
+            return new PageableWrapper<AgentFabricMembershipData, AgentFabricMembershipResource>(new AgentFabricMemberships.GetByManagedClusterCollectionResultOfT(
                 _agentFabricMembershipsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -21,7 +21,6 @@ namespace Azure.ResourceManager.TrafficManager
     [ModelReaderWriterBuildable(typeof(GeographicHierarchyProperties))]
     [ModelReaderWriterBuildable(typeof(HeatMapProperties))]
     [ModelReaderWriterBuildable(typeof(NestedEndpointTrafficManagerEndpointResource))]
-    [ModelReaderWriterBuildable(typeof(ProfileListResult))]
     [ModelReaderWriterBuildable(typeof(ProfileProperties))]
     [ModelReaderWriterBuildable(typeof(TrafficManagerDeleteOperationResult))]
     [ModelReaderWriterBuildable(typeof(TrafficManagerDnsConfig))]

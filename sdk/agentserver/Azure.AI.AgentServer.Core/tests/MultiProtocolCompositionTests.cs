@@ -83,7 +83,7 @@ public class MultiProtocolCompositionTests
 
             builder.AddInvocations<TaskProbeInvocationHandler>();
             builder.AddResponses<TestResponseHandler>(
-                options => options.SteerableConversations = true);
+                options => options.IsSteeringEnabled = true);
 
             var app = builder.Build();
             await app.App.StartAsync();
@@ -131,7 +131,7 @@ public class MultiProtocolCompositionTests
             builder.Services.AddSingleton(observed);
             builder.AddInvocations<TestInvocationHandler>();
             builder.AddResponses<TaskProbeResponseHandler>(
-                options => options.SteerableConversations = responsesEnabled);
+                options => options.IsSteeringEnabled = responsesEnabled);
 
             var app = builder.Build();
             await app.App.StartAsync();
@@ -174,7 +174,7 @@ public class MultiProtocolCompositionTests
                 "unscoped-probe", (ctx, ct) => Task.FromResult(ctx.Input));
             builder.AddInvocations<TestInvocationHandler>();
             builder.AddResponses<TestResponseHandler>(
-                options => options.SteerableConversations = true);
+                options => options.IsSteeringEnabled = true);
 
             var app = builder.Build();
             await app.App.StartAsync();
@@ -263,7 +263,7 @@ public class MultiProtocolCompositionTests
                 });
             builder.AddInvocations<TestInvocationHandler>();
             builder.AddResponses<TestResponseHandler>(
-                options => options.SteerableConversations = true);
+                options => options.IsSteeringEnabled = true);
 
             var app = builder.Build();
             await app.App.StartAsync();
@@ -333,7 +333,7 @@ public class MultiProtocolCompositionTests
                     "response-owned", Handler);
             builder.AddInvocations<TestInvocationHandler>();
             builder.AddResponses<TestResponseHandler>(
-                options => options.SteerableConversations = true);
+                options => options.IsSteeringEnabled = true);
 
             var app = builder.Build();
             await app.App.StartAsync();
@@ -381,7 +381,7 @@ public class MultiProtocolCompositionTests
                 "shared-chain", (ctx, ct) => Task.FromResult(ctx.Input));
             builder.AddInvocations<TestInvocationHandler>();
             builder.AddResponses<TestResponseHandler>(
-                options => options.SteerableConversations = true);
+                options => options.IsSteeringEnabled = true);
 
             var app = builder.Build();
             await app.App.StartAsync();
@@ -438,7 +438,7 @@ public class MultiProtocolCompositionTests
 
             builder.AddInvocations<WebSocketProbeHandler>();
             builder.AddResponses<TestResponseHandler>(
-                options => options.SteerableConversations = true);
+                options => options.IsSteeringEnabled = true);
 
             var app = builder.Build();
             await app.App.StartAsync();
@@ -528,7 +528,7 @@ public class MultiProtocolCompositionTests
                 });
             builder.AddInvocations<LegacyChainInvocationHandler>();
             builder.AddResponses<TestResponseHandler>(
-                options => options.SteerableConversations = true);
+                options => options.IsSteeringEnabled = true);
 
             var app = builder.Build();
             await app.App.StartAsync();

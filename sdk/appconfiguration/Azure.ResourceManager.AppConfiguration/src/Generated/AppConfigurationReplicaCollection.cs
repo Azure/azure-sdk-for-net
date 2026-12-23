@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.AppConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppConfigurationReplicaData, AppConfigurationReplicaResource>(new AppConfigurationReplicaDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppConfigurationReplicaData, AppConfigurationReplicaResource>(new Replicas.GetByConfigurationStoreAsyncCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.AppConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppConfigurationReplicaData, AppConfigurationReplicaResource>(new AppConfigurationReplicaDataCollectionResultOfT(
+            return new PageableWrapper<AppConfigurationReplicaData, AppConfigurationReplicaResource>(new Replicas.GetByConfigurationStoreCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

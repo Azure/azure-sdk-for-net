@@ -42,7 +42,7 @@ public class BuilderAccumulationTests
     public void OutputItemFunctionCallBuilder_EmitDone_AccumulatesItemInResponse()
     {
         var (stream, response) = CreateStream();
-        var fc = stream.AddOutputItemFunctionCall("myFunc", "call_1");
+        var fc = stream.AddOutputItemFunctionCall("call_1", "myFunc");
         fc.EmitAdded();
         fc.EmitArgumentsDone("{\"a\":1}");
 
@@ -66,7 +66,7 @@ public class BuilderAccumulationTests
         text.EmitDone();
         msg.EmitDone();
 
-        var fc = stream.AddOutputItemFunctionCall("fn", "c1");
+        var fc = stream.AddOutputItemFunctionCall("c1", "fn");
         fc.EmitAdded();
         fc.EmitArgumentsDone("{}");
         fc.EmitDone();
@@ -127,7 +127,7 @@ public class BuilderAccumulationTests
     {
         var (stream, response) = CreateStream();
 
-        var fc = stream.AddOutputItemFunctionCall("fn", "c1");
+        var fc = stream.AddOutputItemFunctionCall("c1", "fn");
         fc.EmitAdded();
         fc.EmitArgumentsDone("{}");
         fc.EmitDone();

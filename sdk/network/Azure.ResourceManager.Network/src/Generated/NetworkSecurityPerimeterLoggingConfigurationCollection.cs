@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkSecurityPerimeterLoggingConfigurationData, NetworkSecurityPerimeterLoggingConfigurationResource>(new NetworkSecurityPerimeterLoggingConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkSecurityPerimeterLoggingConfigurationData, NetworkSecurityPerimeterLoggingConfigurationResource>(new NetworkSecurityPerimeterLoggingConfigurations.GetAllAsyncCollectionResultOfT(
                 _networkSecurityPerimeterLoggingConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkSecurityPerimeterLoggingConfigurationData, NetworkSecurityPerimeterLoggingConfigurationResource>(new NetworkSecurityPerimeterLoggingConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<NetworkSecurityPerimeterLoggingConfigurationData, NetworkSecurityPerimeterLoggingConfigurationResource>(new NetworkSecurityPerimeterLoggingConfigurations.GetAllCollectionResultOfT(
                 _networkSecurityPerimeterLoggingConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

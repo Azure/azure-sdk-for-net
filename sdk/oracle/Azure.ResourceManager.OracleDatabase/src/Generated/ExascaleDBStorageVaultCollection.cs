@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExascaleDBStorageVaultData, ExascaleDBStorageVaultResource>(new ExascaleDBStorageVaultDataAsyncCollectionResultOfT(_exascaleDBStorageVaultsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ExascaleDBStorageVaultCollection.GetAll"), data => new ExascaleDBStorageVaultResource(Client, data));
+            return new AsyncPageableWrapper<ExascaleDBStorageVaultData, ExascaleDBStorageVaultResource>(new ExascaleDBStorageVaults.GetByResourceGroupAsyncCollectionResultOfT(_exascaleDBStorageVaultsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ExascaleDBStorageVaultCollection.GetAll"), data => new ExascaleDBStorageVaultResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExascaleDBStorageVaultData, ExascaleDBStorageVaultResource>(new ExascaleDBStorageVaultDataCollectionResultOfT(_exascaleDBStorageVaultsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ExascaleDBStorageVaultCollection.GetAll"), data => new ExascaleDBStorageVaultResource(Client, data));
+            return new PageableWrapper<ExascaleDBStorageVaultData, ExascaleDBStorageVaultResource>(new ExascaleDBStorageVaults.GetByResourceGroupCollectionResultOfT(_exascaleDBStorageVaultsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ExascaleDBStorageVaultCollection.GetAll"), data => new ExascaleDBStorageVaultResource(Client, data));
         }
 
         /// <summary>
