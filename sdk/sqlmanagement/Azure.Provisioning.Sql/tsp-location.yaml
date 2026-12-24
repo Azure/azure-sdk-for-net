@@ -1,4 +1,6 @@
 directory: specification/sql/resource-manager/Microsoft.Sql/SQL
-commit: 43cb1231045e1fd7d74e790f8fa2f17658e4c95f
+commit: e0333a0c217d2c3385261f305a9f9664b680b492
 repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json

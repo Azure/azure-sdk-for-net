@@ -14,6 +14,8 @@ namespace Azure.Provisioning.Sql
     internal partial class ManagedInstanceLongTermRetentionPolicyProperties : ProvisionableConstruct
     {
         private BicepValue<SqlBackupStorageAccessTier> _backupStorageAccessTier;
+        private BicepValue<TimeBasedImmutability> _timeBasedImmutability;
+        private BicepValue<TimeBasedImmutabilityMode> _timeBasedImmutabilityMode;
         private BicepValue<string> _weeklyRetention;
         private BicepValue<string> _monthlyRetention;
         private BicepValue<string> _yearlyRetention;
@@ -36,6 +38,36 @@ namespace Azure.Provisioning.Sql
             {
                 Initialize();
                 _backupStorageAccessTier.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the TimeBasedImmutability. </summary>
+        public BicepValue<TimeBasedImmutability> TimeBasedImmutability
+        {
+            get
+            {
+                Initialize();
+                return _timeBasedImmutability;
+            }
+            set
+            {
+                Initialize();
+                _timeBasedImmutability.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the TimeBasedImmutabilityMode. </summary>
+        public BicepValue<TimeBasedImmutabilityMode> TimeBasedImmutabilityMode
+        {
+            get
+            {
+                Initialize();
+                return _timeBasedImmutabilityMode;
+            }
+            set
+            {
+                Initialize();
+                _timeBasedImmutabilityMode.Assign(value);
             }
         }
 
@@ -104,6 +136,8 @@ namespace Azure.Provisioning.Sql
         {
             base.DefineProvisionableProperties();
             _backupStorageAccessTier = DefineProperty<SqlBackupStorageAccessTier>(nameof(BackupStorageAccessTier), new string[] { "backupStorageAccessTier" });
+            _timeBasedImmutability = DefineProperty<TimeBasedImmutability>(nameof(TimeBasedImmutability), new string[] { "timeBasedImmutability" });
+            _timeBasedImmutabilityMode = DefineProperty<TimeBasedImmutabilityMode>(nameof(TimeBasedImmutabilityMode), new string[] { "timeBasedImmutabilityMode" });
             _weeklyRetention = DefineProperty<string>(nameof(WeeklyRetention), new string[] { "weeklyRetention" });
             _monthlyRetention = DefineProperty<string>(nameof(MonthlyRetention), new string[] { "monthlyRetention" });
             _yearlyRetention = DefineProperty<string>(nameof(YearlyRetention), new string[] { "yearlyRetention" });

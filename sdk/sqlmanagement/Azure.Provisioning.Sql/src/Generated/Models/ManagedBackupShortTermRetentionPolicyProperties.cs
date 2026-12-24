@@ -14,6 +14,8 @@ namespace Azure.Provisioning.Sql
     internal partial class ManagedBackupShortTermRetentionPolicyProperties : ProvisionableConstruct
     {
         private BicepValue<int> _retentionDays;
+        private BicepValue<bool> _shouldLockImmutability;
+        private BicepValue<ImmutabilityStatus> _immutabilityStatus;
 
         /// <summary> Creates a new ManagedBackupShortTermRetentionPolicyProperties. </summary>
         public ManagedBackupShortTermRetentionPolicyProperties()
@@ -35,11 +37,38 @@ namespace Azure.Provisioning.Sql
             }
         }
 
+        /// <summary> Gets or sets the ShouldLockImmutability. </summary>
+        public BicepValue<bool> ShouldLockImmutability
+        {
+            get
+            {
+                Initialize();
+                return _shouldLockImmutability;
+            }
+            set
+            {
+                Initialize();
+                _shouldLockImmutability.Assign(value);
+            }
+        }
+
+        /// <summary> Gets the ImmutabilityStatus. </summary>
+        public BicepValue<ImmutabilityStatus> ImmutabilityStatus
+        {
+            get
+            {
+                Initialize();
+                return _immutabilityStatus;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for ManagedBackupShortTermRetentionPolicyProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _retentionDays = DefineProperty<int>(nameof(RetentionDays), new string[] { "retentionDays" });
+            _shouldLockImmutability = DefineProperty<bool>(nameof(ShouldLockImmutability), new string[] { "lockImmutability" });
+            _immutabilityStatus = DefineProperty<ImmutabilityStatus>(nameof(ImmutabilityStatus), new string[] { "immutabilityStatus" }, isOutput: true);
             DefineAdditionalProperties();
         }
 
