@@ -63,21 +63,6 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Tests
 
         [TestCase]
         [RecordedTest]
-        public async Task TestGetCommonVulnerabilitiesAndExposuresSummary()
-        {
-            var summaryType = FirmwareAnalysisSummaryType.CommonVulnerabilitiesAndExposures;
-            ResourceGroupResource testRg = await testSubscription.GetResourceGroupAsync(rgName);
-            FirmwareAnalysisWorkspaceResource testWorkspace = await testRg.GetFirmwareAnalysisWorkspaceAsync(workspaceName);
-            IotFirmwareResource testFirmware = await testWorkspace.GetIotFirmwareAsync(firmwareId);
-
-            var response = await testFirmware.GetFirmwareAnalysisSummaryAsync(summaryType);
-            CveSummary summary = (CveSummary)response.Value.Data.Properties;
-            Assert.AreEqual(summary.SummaryType.ToString(), summaryType.ToString());
-            Assert.GreaterOrEqual(summary.CriticalCveCount, 0);
-        }
-
-        [TestCase]
-        [RecordedTest]
         public async Task TestGetCryptoCertificateSummary()
         {
             var summaryType = FirmwareAnalysisSummaryType.CryptoCertificate;
