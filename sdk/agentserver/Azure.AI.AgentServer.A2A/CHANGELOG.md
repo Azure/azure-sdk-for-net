@@ -1,6 +1,6 @@
 # Release History
 
-## 1.0.0-beta.1 (Unreleased)
+## 1.0.0-beta.1 (2026-12-18)
 
 ### Features Added
 
@@ -19,7 +19,3 @@
   handlers retain their storage configuration.
 - Added request-scoped Foundry context, server-version identification, and
   semantic tracing for A2A operations and hosted agent invocations.
-
-### Bugs Fixed
-
-### Other Changes
