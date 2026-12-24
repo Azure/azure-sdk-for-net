@@ -2019,33 +2019,5 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         {
             return new UsagePlanEnrollmentProperties(serviceGroupId, provisioningState, errorDetails, default);
         }
-
-        /// <summary> Recovery configuration for a SQL database in an Azure virtual machine. </summary>
-        /// <param name="workloadType"> The workload type represented by this configuration. </param>
-        /// <param name="recoveryType"> The database recovery behavior. Defaults to recovery at an alternate location. </param>
-        /// <param name="targetNamePrefix"> The prefix used when naming recovered databases. </param>
-        /// <param name="targetDirectoryForFileRestore"> The target directory location for restoring a database as files. </param>
-        /// <param name="targetVirtualMachineId"> The Azure resource identifier of the target virtual machine. </param>
-        /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
-        /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
-        /// <param name="instanceName"> The target database instance name. </param>
-        /// <param name="isNonRecoverable"> Indicates whether the database is left in the NORECOVERY state after restore. </param>
-        /// <param name="targetPhysicalPath"> The target physical directory path on the target virtual machine where the restored database data (.mdf), log (.ldf), and secondary data (.ndf) files are placed. </param>
-        /// <returns> A new <see cref="Models.SqlDatabaseInAzureVmRecoveryConfiguration"/> instance for mocking. </returns>
-        public static SqlDatabaseInAzureVmRecoveryConfiguration SqlDatabaseInAzureVmRecoveryConfiguration(string workloadType, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, DatabaseOverwriteOption? overwriteOption, string instanceName, bool? isNonRecoverable, string targetPhysicalPath = default)
-        {
-            return new SqlDatabaseInAzureVmRecoveryConfiguration(
-                workloadType is null ? default : new WorkloadType(workloadType),
-                default,
-                recoveryType,
-                targetNamePrefix,
-                targetDirectoryForFileRestore,
-                targetVirtualMachineId,
-                targetVaultId,
-                overwriteOption,
-                instanceName,
-                isNonRecoverable,
-                targetPhysicalPath);
-        }
     }
 }

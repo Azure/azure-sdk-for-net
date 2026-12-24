@@ -985,6 +985,29 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
         }
 
         [Test]
+        public void SqlDatabaseFactoryPreservesTargetPhysicalPathWithoutExposingDiscriminator()
+        {
+            const string targetPhysicalPath = @"D:\SQL";
+            var config = ArmResilienceManagementModelFactory.SqlDatabaseInAzureVmRecoveryConfiguration(
+                targetPhysicalPath: targetPhysicalPath);
+            Assert.That(config.WorkloadType, Is.EqualTo(WorkloadType.SqlDatabaseInAzureVm));
+            Assert.That(config.TargetPhysicalPath, Is.EqualTo(targetPhysicalPath));
+
+            BinaryData serialized = ModelReaderWriter.Write<WorkloadConfiguration>(config, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            using JsonDocument json = JsonDocument.Parse(serialized);
+            Assert.That(json.RootElement.GetProperty("workloadType").GetString(), Is.EqualTo("SqlDatabaseInAzureVm"));
+            Assert.That(json.RootElement.GetProperty("targetPhysicalPath").GetString(), Is.EqualTo(targetPhysicalPath));
+            var roundTrip = (SqlDatabaseInAzureVmRecoveryConfiguration)ModelReaderWriter.Read<WorkloadConfiguration>(
+                serialized, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(roundTrip.TargetPhysicalPath, Is.EqualTo(targetPhysicalPath));
+
+            var factories = Array.FindAll(typeof(ArmResilienceManagementModelFactory).GetMethods(),
+                method => method.Name == nameof(ArmResilienceManagementModelFactory.SqlDatabaseInAzureVmRecoveryConfiguration));
+            Assert.That(factories, Has.Length.EqualTo(1));
+            Assert.That(Array.Exists(factories[0].GetParameters(), parameter => parameter.Name == "workloadType"), Is.False);
+        }
+
+        [Test]
         public void WorkloadAndDatabaseUnknownDiscriminatorsPreservePayload()
         {
             var options = new ModelReaderWriterOptions("J");

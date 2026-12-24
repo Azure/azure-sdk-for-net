@@ -16,7 +16,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     // provide clean overloads that bind each subtype's fixed WorkloadType discriminator, matching VmRecoveryConfiguration
     // and FileShareRecoveryConfiguration.
     // Remove the database suppressions and factories after a generator upgrade binds each leaf's fixed discriminator.
-    [CodeGenSuppress(nameof(SqlDatabaseInAzureVmRecoveryConfiguration), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string), typeof(bool?))]
+    // The preview service added targetPhysicalPath. Match its complete factory signature;
+    // the old suppression no longer matches and exposes an arbitrary workloadType argument.
+    [CodeGenSuppress(nameof(SqlDatabaseInAzureVmRecoveryConfiguration), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string), typeof(bool?), typeof(string))]
     [CodeGenSuppress(nameof(SapHanaInAzureVmRecoveryConfiguration), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
     [CodeGenSuppress(nameof(SapAseInAzureVmRecoveryConfiguration), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
     [CodeGenSuppress(nameof(OracleInAzureVmRecoveryConfiguration), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
@@ -466,9 +468,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return DrillResourcePropertiesWithFaultEligibility(resourceId, resourceType, activeLocations, recoveryLocations, inclusionState, recoveryPlanInclusionState, recoveryPlanExclusionReason, resourceProtectionSolutionType, readinessState, faultState, faultProperties, forceInclusionState, attentionReason, advisorRecommendationTypeId, rbacAssignmentError, monitoringRbacAssignmentError, provisioningState, drillType);
         }
 
-        // The new service field is required by the generated internal constructor
-        // even though it is optional on the wire. Leave it unset to preserve this
-        // existing factory's behavior without extending the discriminator workaround.
+        // Forward the new optional service field through the existing typed factory;
+        // otherwise callers cannot initialize it here after suppressing the full signature.
         /// <summary> Recovery configuration for a SQL database in an Azure virtual machine. </summary>
         /// <param name="recoveryType"> The database recovery behavior. Defaults to recovery at an alternate location. </param>
         /// <param name="targetNamePrefix"> The prefix used when naming recovered databases. </param>
@@ -478,6 +479,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
         /// <param name="instanceName"> The target database instance name. </param>
         /// <param name="isNonRecoverable"> Indicates whether the database is left in the NORECOVERY state after restore. </param>
+        /// <param name="targetPhysicalPath"> The target physical directory path for the restored database files. </param>
         /// <returns> A new <see cref="Models.SqlDatabaseInAzureVmRecoveryConfiguration"/> instance for mocking. </returns>
         public static SqlDatabaseInAzureVmRecoveryConfiguration SqlDatabaseInAzureVmRecoveryConfiguration(
             RecoveryType? recoveryType = default,
@@ -487,7 +489,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             ResourceIdentifier targetVaultId = default,
             DatabaseOverwriteOption? overwriteOption = default,
             string instanceName = default,
-            bool? isNonRecoverable = default)
+            bool? isNonRecoverable = default,
+            string targetPhysicalPath = default)
         {
             return new SqlDatabaseInAzureVmRecoveryConfiguration(
                 WorkloadType.SqlDatabaseInAzureVm,
@@ -500,7 +503,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 overwriteOption,
                 instanceName,
                 isNonRecoverable,
-                targetPhysicalPath: default);
+                targetPhysicalPath);
         }
 
         /// <summary> Recovery configuration for an SAP HANA workload. </summary>
