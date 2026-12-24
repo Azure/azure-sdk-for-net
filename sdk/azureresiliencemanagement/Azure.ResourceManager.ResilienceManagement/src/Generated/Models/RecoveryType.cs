@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     {
         private readonly string _value;
         /// <summary> Recovery creates a new virtual machine. </summary>
-        private const string CreateNewVmValue = "CreateNewVM";
+        private const string CreateNewVMValue = "CreateNewVM";
         /// <summary> Recovery targets an alternate location. </summary>
         private const string AlternateLocationValue = "AlternateLocation";
         /// <summary> Recovery restores the workload as disks. </summary>
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Recovery creates a new virtual machine. </summary>
-        public static RecoveryType CreateNewVm { get; } = new RecoveryType(CreateNewVmValue);
+        public static RecoveryType CreateNewVM { get; } = new RecoveryType(CreateNewVMValue);
 
         /// <summary> Recovery targets an alternate location. </summary>
         public static RecoveryType AlternateLocation { get; } = new RecoveryType(AlternateLocationValue);

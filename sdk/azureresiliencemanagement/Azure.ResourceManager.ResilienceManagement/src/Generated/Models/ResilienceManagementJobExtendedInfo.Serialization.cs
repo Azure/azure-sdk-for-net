@@ -89,6 +89,16 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 writer.WritePropertyName("dynamicErrorMessage"u8);
                 writer.WriteStringValue(DynamicErrorMessage);
             }
+            if (options.Format != "W" && Optional.IsCollectionDefined(AdditionalDetails))
+            {
+                writer.WritePropertyName("additionalDetails"u8);
+                writer.WriteStartArray();
+                foreach (ResilienceManagementJobAdditionalDetail item in AdditionalDetails)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -133,6 +143,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             IReadOnlyList<ResilienceManagementJobTaskDetail> tasksList = default;
             string dynamicErrorMessage = default;
+            IReadOnlyList<ResilienceManagementJobAdditionalDetail> additionalDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -155,12 +166,26 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     dynamicErrorMessage = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("additionalDetails"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<ResilienceManagementJobAdditionalDetail> array = new List<ResilienceManagementJobAdditionalDetail>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(ResilienceManagementJobAdditionalDetail.DeserializeResilienceManagementJobAdditionalDetail(item, options));
+                    }
+                    additionalDetails = array;
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ResilienceManagementJobExtendedInfo(tasksList ?? new ChangeTrackingList<ResilienceManagementJobTaskDetail>(), dynamicErrorMessage, additionalBinaryDataProperties);
+            return new ResilienceManagementJobExtendedInfo(tasksList ?? new ChangeTrackingList<ResilienceManagementJobTaskDetail>(), dynamicErrorMessage, additionalDetails ?? new ChangeTrackingList<ResilienceManagementJobAdditionalDetail>(), additionalBinaryDataProperties);
         }
     }
 }

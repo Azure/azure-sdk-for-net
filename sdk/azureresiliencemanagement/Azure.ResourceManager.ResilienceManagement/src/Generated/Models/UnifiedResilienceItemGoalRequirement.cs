@@ -17,22 +17,22 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="UnifiedResilienceItemGoalRequirement"/>. </summary>
-        /// <param name="isRequired"> Whether the goal is required for the service group. </param>
-        internal UnifiedResilienceItemGoalRequirement(bool isRequired)
+        /// <param name="isZonalResiliencyRequired"> Whether the goal is required for the service group. </param>
+        internal UnifiedResilienceItemGoalRequirement(bool isZonalResiliencyRequired)
         {
-            IsRequired = isRequired;
+            IsZonalResiliencyRequired = isZonalResiliencyRequired;
         }
 
         /// <summary> Initializes a new instance of <see cref="UnifiedResilienceItemGoalRequirement"/>. </summary>
-        /// <param name="isRequired"> Whether the goal is required for the service group. </param>
+        /// <param name="isZonalResiliencyRequired"> Whether the goal is required for the service group. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnifiedResilienceItemGoalRequirement(bool isRequired, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal UnifiedResilienceItemGoalRequirement(bool isZonalResiliencyRequired, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsRequired = isRequired;
+            IsZonalResiliencyRequired = isZonalResiliencyRequired;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Whether the goal is required for the service group. </summary>
-        public bool IsRequired { get; }
+        public bool IsZonalResiliencyRequired { get; }
     }
 }

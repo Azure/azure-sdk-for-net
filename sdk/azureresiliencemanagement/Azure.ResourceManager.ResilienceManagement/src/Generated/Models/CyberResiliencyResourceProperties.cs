@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="workloadType"> The workload type of the Azure resource linked to the recovery resource. </param>
         /// <param name="protectedItemDetails"> The backup protection details for the protected items associated with this resource. </param>
         /// <param name="membershipThroughServiceGroupMembers"> The service group member identifiers through which this resource was discovered. </param>
-        /// <param name="recoveryConfigurationProfileId"> The Azure resource identifier of the per-resource recovery configuration profile override. </param>
+        /// <param name="recoveryConfigProfileId"> The Azure resource identifier of the per-resource recovery configuration profile override. </param>
         /// <param name="inclusionEligibility"> The resource's eligibility for inclusion for the configured targets. </param>
-        internal CyberResiliencyResourceProperties(ResiliencyType resiliencyType, IDictionary<string, BinaryData> additionalBinaryDataProperties, WorkloadType? workloadType, IReadOnlyList<ProtectedItemDetails> protectedItemDetails, IReadOnlyList<ResourceIdentifier> membershipThroughServiceGroupMembers, ResourceIdentifier recoveryConfigurationProfileId, RecoveryResourceInclusionEligibility? inclusionEligibility) : base(resiliencyType, additionalBinaryDataProperties)
+        internal CyberResiliencyResourceProperties(ResiliencyType resiliencyType, IDictionary<string, BinaryData> additionalBinaryDataProperties, WorkloadType? workloadType, IReadOnlyList<ProtectedItemDetails> protectedItemDetails, IReadOnlyList<ResourceIdentifier> membershipThroughServiceGroupMembers, ResourceIdentifier recoveryConfigProfileId, RecoveryResourceInclusionEligibility? inclusionEligibility) : base(resiliencyType, additionalBinaryDataProperties)
         {
             WorkloadType = workloadType;
             ProtectedItemDetails = protectedItemDetails;
             MembershipThroughServiceGroupMembers = membershipThroughServiceGroupMembers;
-            RecoveryConfigurationProfileId = recoveryConfigurationProfileId;
+            RecoveryConfigProfileId = recoveryConfigProfileId;
             InclusionEligibility = inclusionEligibility;
         }
 
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public IReadOnlyList<ResourceIdentifier> MembershipThroughServiceGroupMembers { get; }
 
         /// <summary> The Azure resource identifier of the per-resource recovery configuration profile override. </summary>
-        public ResourceIdentifier RecoveryConfigurationProfileId { get; set; }
+        public ResourceIdentifier RecoveryConfigProfileId { get; set; }
 
         /// <summary> The resource's eligibility for inclusion for the configured targets. </summary>
         public RecoveryResourceInclusionEligibility? InclusionEligibility { get; }

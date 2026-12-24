@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Initializes a new instance of <see cref="ProtectedItemDetails"/>. </summary>
         internal ProtectedItemDetails()
         {
-            RecoveryLocations = new ChangeTrackingList<AzureLocation>();
+            RecoveryLocations = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ProtectedItemDetails"/>. </summary>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="location"> The location of the protected resource. </param>
         /// <param name="recoveryLocations"> The locations that support recovery of the protected item. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProtectedItemDetails(ResourceIdentifier vaultResourceId, ResourceIdentifier containerResourceId, ResourceIdentifier protectedItemId, ResourceProtectionState? protectionState, AzureLocation? location, IReadOnlyList<AzureLocation> recoveryLocations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProtectedItemDetails(ResourceIdentifier vaultResourceId, ResourceIdentifier containerResourceId, ResourceIdentifier protectedItemId, ResourceProtectionState? protectionState, string location, IReadOnlyList<string> recoveryLocations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VaultResourceId = vaultResourceId;
             ContainerResourceId = containerResourceId;
@@ -56,9 +56,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public ResourceProtectionState? ProtectionState { get; }
 
         /// <summary> The location of the protected resource. </summary>
-        public AzureLocation? Location { get; }
+        public string Location { get; }
 
         /// <summary> The locations that support recovery of the protected item. </summary>
-        public IReadOnlyList<AzureLocation> RecoveryLocations { get; }
+        public IReadOnlyList<string> RecoveryLocations { get; }
     }
 }
