@@ -1369,6 +1369,13 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             return GetEventGridDomains().Get(domainName, cancellationToken);
         }
 
+        /// <summary> Gets a collection of SolutionsApplicationDefinitions in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of SolutionsApplicationDefinitions and their operations over a SolutionsApplicationDefinitionResource. </returns>
+        public virtual SolutionsApplicationDefinitionCollection GetSolutionsApplicationDefinitions()
+        {
+            return GetCachedClient(client => new SolutionsApplicationDefinitionCollection(client, Id));
+        }
+
         /// <summary>
         /// Gets the managed application definition on a disambiguated route.
         /// <list type="bullet">
@@ -1384,16 +1391,47 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <term> Default Api Version. </term>
         /// <description> 2024-05-01. </description>
         /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="applicationDefinitionName"> The name of the managed application definition. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="applicationDefinitionName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="applicationDefinitionName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<SolutionsApplicationDefinitionResource>> GetSolutionsApplicationDefinitionAsync(string applicationDefinitionName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(applicationDefinitionName, nameof(applicationDefinitionName));
+
+            return await GetSolutionsApplicationDefinitions().GetAsync(applicationDefinitionName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets the managed application definition on a disambiguated route.
+        /// <list type="bullet">
         /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="SolutionsApplicationDefinitionResource"/>. </description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/MgmtTypeSpec/applicationDefinitions/{applicationDefinitionName}?disambiguation_dummy. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> SolutionsApplicationDefinitions_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
-        /// <returns> Returns a <see cref="SolutionsApplicationDefinitionResource"/> object. </returns>
-        public virtual SolutionsApplicationDefinitionResource GetSolutionsApplicationDefinition()
+        /// <param name="applicationDefinitionName"> The name of the managed application definition. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="applicationDefinitionName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="applicationDefinitionName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<SolutionsApplicationDefinitionResource> GetSolutionsApplicationDefinition(string applicationDefinitionName, CancellationToken cancellationToken = default)
         {
-            return new SolutionsApplicationDefinitionResource(Client, Id.AppendProviderResource("MgmtTypeSpec", "applicationDefinitions", "{applicationDefinitionName}?disambiguation_dummy"));
+            Argument.AssertNotNullOrEmpty(applicationDefinitionName, nameof(applicationDefinitionName));
+
+            return GetSolutionsApplicationDefinitions().Get(applicationDefinitionName, cancellationToken);
         }
 
         /// <summary> Gets a collection of IPAddresses in the <see cref="ResourceGroupResource"/>. </summary>
