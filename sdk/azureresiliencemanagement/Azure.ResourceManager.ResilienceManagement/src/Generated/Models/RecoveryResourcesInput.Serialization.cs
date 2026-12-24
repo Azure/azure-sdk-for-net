@@ -86,10 +86,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 writer.WritePropertyName("recoveryPointId"u8);
                 writer.WriteStringValue(RecoveryPointId);
             }
-            if (Optional.IsDefined(PointInTime))
+            if (Optional.IsDefined(RecoveryPointOn))
             {
                 writer.WritePropertyName("pointInTime"u8);
-                writer.WriteStringValue(PointInTime.Value, "O");
+                writer.WriteStringValue(RecoveryPointOn.Value, "O");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -133,15 +133,15 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 return null;
             }
-            string recoveryResourceId = default;
+            Guid recoveryResourceId = default;
             string recoveryPointId = default;
-            DateTimeOffset? pointInTime = default;
+            DateTimeOffset? recoveryPointOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("recoveryResourceId"u8))
                 {
-                    recoveryResourceId = prop.Value.GetString();
+                    recoveryResourceId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("recoveryPointId"u8))
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    pointInTime = prop.Value.GetDateTimeOffset("O");
+                    recoveryPointOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecoveryResourcesInput(recoveryResourceId, recoveryPointId, pointInTime, additionalBinaryDataProperties);
+            return new RecoveryResourcesInput(recoveryResourceId, recoveryPointId, recoveryPointOn, additionalBinaryDataProperties);
         }
     }
 }

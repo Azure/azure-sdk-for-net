@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.ResilienceManagement;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
@@ -88,13 +89,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             writer.WriteEndArray();
             writer.WritePropertyName("targetLocations"u8);
             writer.WriteStartArray();
-            foreach (string item in TargetLocations)
+            foreach (AzureLocation item in TargetLocations)
             {
-                if (item == null)
-                {
-                    writer.WriteNullValue();
-                    continue;
-                }
                 writer.WriteStringValue(item);
             }
             writer.WriteEndArray();
@@ -141,7 +137,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 return null;
             }
             IList<Guid> targetSubscriptionIds = default;
-            IList<string> targetLocations = default;
+            IList<AzureLocation> targetLocations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -157,17 +153,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("targetLocations"u8))
                 {
-                    List<string> array = new List<string>();
+                    List<AzureLocation> array = new List<AzureLocation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
+                        array.Add(new AzureLocation(item.GetString()));
                     }
                     targetLocations = array;
                     continue;
@@ -177,7 +166,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TargetEnvironment(targetSubscriptionIds ?? new ChangeTrackingList<Guid>(), targetLocations ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
+            return new TargetEnvironment(targetSubscriptionIds ?? new ChangeTrackingList<Guid>(), targetLocations ?? new ChangeTrackingList<AzureLocation>(), additionalBinaryDataProperties);
         }
     }
 }

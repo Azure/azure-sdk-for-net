@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="RecoveryPointPolicy"/>. </summary>
         /// <param name="type"> The recovery point selection policy type. </param>
-        /// <param name="backupType"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="backupType"/> is null. </exception>
-        public RecoveryPointPolicy(RecoveryPointPolicyType @type, IEnumerable<RecoveryPointBackupType> backupType)
+        /// <param name="backupTypes"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="backupTypes"/> is null. </exception>
+        public RecoveryPointPolicy(RecoveryPointPolicyType @type, IEnumerable<RecoveryPointBackupType> backupTypes)
         {
-            Argument.AssertNotNull(backupType, nameof(backupType));
+            Argument.AssertNotNull(backupTypes, nameof(backupTypes));
 
             Type = @type;
-            BackupType = backupType.ToList();
+            BackupTypes = backupTypes.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="RecoveryPointPolicy"/>. </summary>
@@ -35,16 +35,16 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="startsOn"> The inclusive lower time bound. Required with endTime for Random selection when lookbackDuration is omitted; optional for Latest selection. Mutually exclusive with lookbackDuration. </param>
         /// <param name="endsOn"> The inclusive upper time bound. Required with startTime for Random selection when lookbackDuration is omitted; optional for Latest selection. Mutually exclusive with lookbackDuration. </param>
         /// <param name="lookbackDuration"> A positive, fixed ISO 8601 duration for relative Random selection, such as P10D or PT12H. Only days, hours, minutes, and seconds are supported; calendar-dependent months and years are not supported. Mutually exclusive with startTime and endTime. The service resolves the duration to absolute bounds at execution time without modifying the saved profile. </param>
-        /// <param name="backupType"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </param>
+        /// <param name="backupTypes"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </param>
         /// <param name="recoveryPointHealthStatus"> The health filter for discrete recovery points. Omission means All. Log and point-in-time recovery candidates are not health-filtered. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryPointPolicy(RecoveryPointPolicyType @type, DateTimeOffset? startsOn, DateTimeOffset? endsOn, TimeSpan? lookbackDuration, IList<RecoveryPointBackupType> backupType, RecoveryPointHealthStatus? recoveryPointHealthStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryPointPolicy(RecoveryPointPolicyType @type, DateTimeOffset? startsOn, DateTimeOffset? endsOn, TimeSpan? lookbackDuration, IList<RecoveryPointBackupType> backupTypes, RecoveryPointHealthStatus? recoveryPointHealthStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             StartsOn = startsOn;
             EndsOn = endsOn;
             LookbackDuration = lookbackDuration;
-            BackupType = backupType;
+            BackupTypes = backupTypes;
             RecoveryPointHealthStatus = recoveryPointHealthStatus;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public TimeSpan? LookbackDuration { get; set; }
 
         /// <summary> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </summary>
-        public IList<RecoveryPointBackupType> BackupType { get; }
+        public IList<RecoveryPointBackupType> BackupTypes { get; }
 
         /// <summary> The health filter for discrete recovery points. Omission means All. Log and point-in-time recovery candidates are not health-filtered. </summary>
         public RecoveryPointHealthStatus? RecoveryPointHealthStatus { get; set; }

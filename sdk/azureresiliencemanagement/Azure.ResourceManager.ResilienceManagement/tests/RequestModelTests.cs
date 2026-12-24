@@ -3,6 +3,7 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.ComponentModel;
 using System.IO;
 using System.Text.Json;
 using System.Threading;
@@ -264,6 +265,65 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(drillResource.FaultIneligibleReason, Is.Null);
         }
 
+        [TestCase(nameof(ArmResilienceManagementModelFactory.RecoveryGroupProperties), 5)]
+        [TestCase(nameof(ArmResilienceManagementModelFactory.ResilienceManagementJobErrorInfo), 3)]
+        [TestCase(nameof(ArmResilienceManagementModelFactory.ResilienceManagementJobExtendedInfo), 2)]
+        [TestCase(nameof(ArmResilienceManagementModelFactory.DrillRunProperties), 19)]
+        [TestCase(nameof(ArmResilienceManagementModelFactory.RecoveryJobResourceProperties), 16)]
+        [TestCase(nameof(ArmResilienceManagementModelFactory.DrillLastRunProperties), 4)]
+        [TestCase(nameof(ArmResilienceManagementModelFactory.RegionalDrillResourceProperties), 17)]
+        [TestCase(nameof(ArmResilienceManagementModelFactory.DrillResourceProperties), 18)]
+        public void GaFactoriesRetainOptionalArgumentsAndVisibility(string name, int parameterCount)
+        {
+            var factory = Array.Find(typeof(ArmResilienceManagementModelFactory).GetMethods(),
+                method => method.Name == name && method.GetParameters().Length == parameterCount);
+
+            Assert.That(factory, Is.Not.Null);
+            Assert.That(Array.TrueForAll(factory.GetParameters(), parameter => parameter.IsOptional), Is.True);
+            Assert.That(factory.GetCustomAttributes(typeof(EditorBrowsableAttribute), false), Is.Empty);
+        }
+
+        [Test]
+        public void AdditionalGaFactoriesPreservePartialPositionalAndNamedCalls()
+        {
+            var group = ArmResilienceManagementModelFactory.RecoveryGroupProperties("group", 2);
+            Assert.That(group.GroupUniqueId, Is.EqualTo("group"));
+            Assert.That(group.OrderId, Is.EqualTo(2));
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryGroupProperties(description: "named").Description, Is.EqualTo("named"));
+
+            var error = ArmResilienceManagementModelFactory.ResilienceManagementJobErrorInfo("code");
+            Assert.That(error.ErrorCode, Is.EqualTo("code"));
+            Assert.That(ArmResilienceManagementModelFactory.ResilienceManagementJobErrorInfo(errorMessage: "named").ErrorMessage, Is.EqualTo("named"));
+
+            var info = ArmResilienceManagementModelFactory.ResilienceManagementJobExtendedInfo(null, "details");
+            Assert.That(info.DynamicErrorMessage, Is.EqualTo("details"));
+            Assert.That(ArmResilienceManagementModelFactory.ResilienceManagementJobExtendedInfo(dynamicErrorMessage: "named").DynamicErrorMessage, Is.EqualTo("named"));
+            var additional = ArmResilienceManagementModelFactory.ResilienceManagementJobAdditionalDetail(name: "detail", value: "value");
+            var fullInfo = ArmResilienceManagementModelFactory.ResilienceManagementJobExtendedInfoWithAdditionalDetails(
+                additionalDetails: new[] { additional });
+            Assert.That(fullInfo.AdditionalDetails, Is.EqualTo(new[] { additional }));
+
+            var job = ArmResilienceManagementModelFactory.RecoveryJobResourceProperties(
+                default, default, default, default, default, default, default, default, default, default, "job");
+            Assert.That(job.JobId, Is.EqualTo("job"));
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryJobResourceProperties(jobId: "named").JobId, Is.EqualTo("named"));
+            Assert.That(ArmResilienceManagementModelFactory.RecoveryJobResourcePropertiesWithRecoveryGroup(recoveryGroupId: "group").RecoveryGroupId, Is.EqualTo("group"));
+
+            Assert.That(ArmResilienceManagementModelFactory.DrillRunProperties(ResilienceManagementJobStatus.Completed).Status,
+                Is.EqualTo(ResilienceManagementJobStatus.Completed));
+            Assert.That(ArmResilienceManagementModelFactory.DrillRunProperties(operation: "named").Operation, Is.EqualTo("named"));
+            Assert.That(ArmResilienceManagementModelFactory.DrillLastRunProperties(default, ResilienceManagementJobStatus.Completed).LastRunState,
+                Is.EqualTo(ResilienceManagementJobStatus.Completed));
+            Assert.That(ArmResilienceManagementModelFactory.DrillLastRunProperties(lastRunAttestation: DrillAttestation.AttestedSuccess).LastRunAttestation,
+                Is.EqualTo(DrillAttestation.AttestedSuccess));
+
+            var resourceId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test/providers/Microsoft.Compute/virtualMachines/test");
+            Assert.That(ArmResilienceManagementModelFactory.RegionalDrillResourceProperties(resourceId).ResourceId, Is.EqualTo(resourceId));
+            Assert.That(ArmResilienceManagementModelFactory.RegionalDrillResourceProperties(resourceId: resourceId).ResourceId, Is.EqualTo(resourceId));
+            Assert.That(ArmResilienceManagementModelFactory.DrillResourceProperties(resourceId).ResourceId, Is.EqualTo(resourceId));
+            Assert.That(ArmResilienceManagementModelFactory.DrillResourceProperties(resourceId: resourceId).ResourceId, Is.EqualTo(resourceId));
+        }
+
         [Test]
         public void LegacyFactoriesKeepOptionalAndDefaultLiteralCallsUnambiguous()
         {
@@ -388,6 +448,146 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
                 AzureResourceManagerResilienceManagementContext.Default);
             Assert.That(details.Location, Is.EqualTo(AzureLocation.WestUS));
             Assert.That(details.RecoveryLocations, Is.EqualTo(new[] { AzureLocation.EastUS, new AzureLocation("future-region") }));
+        }
+
+        [TestCase("Include", false)]
+        [TestCase("Include", true)]
+        [TestCase("Exclude", false)]
+        [TestCase("Exclude", true)]
+        public void RestoreFilterSelectorsDistinguishOmittedAndEmptyCollections(string filterType, bool explicitlyEmpty)
+        {
+            var filter = new RestoreResourceFilter(new RestoreFilterType(filterType));
+            if (explicitlyEmpty)
+            {
+                filter.RecoveryResources.Clear();
+                filter.WorkloadTypes.Clear();
+                filter.RecoveryGroups.Clear();
+            }
+            var content = new RecoveryPlanRestoreContent { ResourceFilter = filter };
+
+            BinaryData data = ModelReaderWriter.Write(content, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            using JsonDocument json = JsonDocument.Parse(data);
+            JsonElement filterJson = json.RootElement.GetProperty("resourceFilter");
+            Assert.That(filterJson.GetProperty("filterType").GetString(), Is.EqualTo(filterType));
+            foreach (string selector in new[] { "recoveryResources", "workloadTypes", "recoveryGroups" })
+            {
+                Assert.That(filterJson.TryGetProperty(selector, out JsonElement values), Is.EqualTo(explicitlyEmpty));
+                if (explicitlyEmpty)
+                {
+                    Assert.That(values.GetArrayLength(), Is.Zero);
+                }
+            }
+
+            var roundTrip = ModelReaderWriter.Read<RecoveryPlanRestoreContent>(
+                data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(ModelReaderWriter.Write(roundTrip, WireOptions, AzureResourceManagerResilienceManagementContext.Default).ToString(),
+                Is.EqualTo(data.ToString()));
+        }
+
+        [Test]
+        public void RestoreSelectionsKeepGuidAndTimestampWireValues()
+        {
+            var resourceId = Guid.NewGuid();
+            var groupId = Guid.NewGuid();
+            var recoveryPointOn = new DateTimeOffset(2026, 12, 24, 1, 2, 3, TimeSpan.Zero);
+            var filter = new RestoreResourceFilter(RestoreFilterType.Include);
+            filter.RecoveryResources.Add(new RecoveryResourcesInput(resourceId) { RecoveryPointId = "point-1" });
+            filter.RecoveryResources.Add(ArmResilienceManagementModelFactory.RecoveryResourcesInput(
+                recoveryResourceId: Guid.Empty, recoveryPointOn: recoveryPointOn));
+            filter.RecoveryGroups.Add(new RecoveryGroupsInput(groupId)
+            {
+                RecoveryPointPolicy = new RecoveryPointPolicy(RecoveryPointPolicyType.Latest, new[] { RecoveryPointBackupType.Snapshot })
+            });
+            filter.WorkloadTypes.Add(WorkloadType.AzureVm);
+            var content = new RecoveryPlanRestoreContent { ResourceFilter = filter };
+
+            BinaryData data = ModelReaderWriter.Write(content, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            using JsonDocument json = JsonDocument.Parse(data);
+            JsonElement filterJson = json.RootElement.GetProperty("resourceFilter");
+            JsonElement resources = filterJson.GetProperty("recoveryResources");
+            Assert.That(resources[0].GetProperty("recoveryResourceId").GetString(), Is.EqualTo(resourceId.ToString()));
+            Assert.That(resources[0].GetProperty("recoveryPointId").GetString(), Is.EqualTo("point-1"));
+            Assert.That(resources[0].TryGetProperty("pointInTime", out _), Is.False);
+            Assert.That(resources[1].GetProperty("pointInTime").GetDateTimeOffset(), Is.EqualTo(recoveryPointOn));
+            Assert.That(resources[1].TryGetProperty("recoveryPointId", out _), Is.False);
+            Assert.That(resources[1].TryGetProperty("recoveryPointOn", out _), Is.False);
+            Assert.That(filterJson.GetProperty("workloadTypes")[0].GetString(), Is.EqualTo("AzureVm"));
+            JsonElement group = filterJson.GetProperty("recoveryGroups")[0];
+            Assert.That(group.GetProperty("recoveryGroupId").GetString(), Is.EqualTo(groupId.ToString()));
+            Assert.That(group.GetProperty("recoveryPointPolicy").GetProperty("backupType")[0].GetString(), Is.EqualTo("Snapshot"));
+
+            var roundTrip = ModelReaderWriter.Read<RecoveryPlanRestoreContent>(
+                data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(roundTrip.ResourceFilter.RecoveryResources[0].RecoveryResourceId, Is.EqualTo(resourceId));
+            Assert.That(roundTrip.ResourceFilter.RecoveryResources[1].RecoveryPointOn, Is.EqualTo(recoveryPointOn));
+            Assert.That(roundTrip.ResourceFilter.RecoveryGroups[0].RecoveryGroupId, Is.EqualTo(groupId));
+
+            var fetch = new FetchRecoveryPointsContent();
+            fetch.RecoveryGroups.Add(ArmResilienceManagementModelFactory.RecoveryGroupsInput(recoveryGroupId: groupId));
+            fetch.RecoveryResources.Add(new RecoveryResourcePolicySet(new[] { resourceId }));
+            fetch.RecoveryResources.Add(ArmResilienceManagementModelFactory.RecoveryResourcePolicySet(recoveryResourceIds: new[] { Guid.Empty }));
+            using JsonDocument fetchJson = JsonDocument.Parse(ModelReaderWriter.Write(fetch, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
+            Assert.That(fetchJson.RootElement.GetProperty("recoveryResources")[0].GetProperty("recoveryResourceIds")[0].GetString(), Is.EqualTo(resourceId.ToString()));
+            Assert.That(fetchJson.RootElement.GetProperty("recoveryResources")[1].GetProperty("recoveryResourceIds")[0].GetString(), Is.EqualTo(Guid.Empty.ToString()));
+            Assert.That(fetchJson.RootElement.GetProperty("recoveryGroups")[0].GetProperty("recoveryGroupId").GetString(), Is.EqualTo(groupId.ToString()));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public async Task FetchRecoveryPointsPreservesTypedFinalResult(bool async)
+        {
+            var initial = new MockResponse(202);
+            initial.AddHeader("Azure-AsyncOperation", "https://management.azure.com/operations/test");
+            initial.AddHeader("Location", "https://management.azure.com/results/test");
+            initial.AddHeader("Retry-After", "0");
+            var transport = new MockTransport(initial,
+                new MockResponse(200).SetContent("{\"status\":\"Succeeded\"}"),
+                new MockResponse(200).SetContent("{\"recoveryPoints\":[{\"recoveryResourceId\":\"00000000-0000-0000-0000-000000000000\",\"recoveryPointId\":\"123\",\"recoveryPointTime\":\"2026-12-24T01:02:03Z\"}]}"));
+            var client = new ArmClient(new MockCredential(), Guid.Empty.ToString(), new ArmClientOptions { Transport = transport });
+            RecoveryPlanResource resource = client.GetRecoveryPlanResource(RecoveryPlanResource.CreateResourceIdentifier("group", "plan"));
+
+            ArmOperation<FetchRecoveryPointsResult> operation = async
+                ? await resource.FetchRecoveryPointsAsync(WaitUntil.Completed, Guid.Empty.ToString())
+                : resource.FetchRecoveryPoints(WaitUntil.Completed, Guid.Empty.ToString());
+
+            Assert.That(operation.HasCompleted, Is.True);
+            Assert.That(operation.Value.RecoveryPoints.Count, Is.EqualTo(1));
+            Assert.That(operation.Value.RecoveryPoints[0].RecoveryResourceId, Is.EqualTo(Guid.Empty));
+            Assert.That(operation.Value.RecoveryPoints[0].RecoveryPointId, Is.EqualTo("123"));
+            Assert.That(operation.Value.RecoveryPoints[0].RecoveryPointOn, Is.EqualTo(new DateTimeOffset(2026, 12, 24, 1, 2, 3, TimeSpan.Zero)));
+        }
+
+        [TestCase(false, false)]
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public async Task RestoreActionsPreserveJobAcknowledgements(bool async, bool validate)
+        {
+            var initial = new MockResponse(202);
+            initial.AddHeader("Azure-AsyncOperation", "https://management.azure.com/operations/test");
+            initial.AddHeader("Location", "https://management.azure.com/results/test");
+            initial.AddHeader("Retry-After", "0");
+            var transport = new MockTransport(initial,
+                new MockResponse(200).SetContent("{\"status\":\"Succeeded\"}"),
+                new MockResponse(200).SetContent("{\"jobId\":\"restore-job\"}"));
+            var client = new ArmClient(new MockCredential(), Guid.Empty.ToString(), new ArmClientOptions { Transport = transport });
+            RecoveryPlanResource resource = client.GetRecoveryPlanResource(RecoveryPlanResource.CreateResourceIdentifier("group", "plan"));
+            ArmOperation<RecoveryPlanActionBaseResult> operation;
+            if (validate)
+            {
+                operation = async
+                    ? await resource.ValidateForRestoreAsync(WaitUntil.Completed, Guid.Empty.ToString())
+                    : resource.ValidateForRestore(WaitUntil.Completed, Guid.Empty.ToString());
+            }
+            else
+            {
+                operation = async
+                    ? await resource.RestoreAsync(WaitUntil.Completed, Guid.Empty.ToString())
+                    : resource.Restore(WaitUntil.Completed, Guid.Empty.ToString());
+            }
+
+            Assert.That(operation.HasCompleted, Is.True);
+            Assert.That(operation.Value.JobId, Is.EqualTo("restore-job"));
         }
 
         [Test]

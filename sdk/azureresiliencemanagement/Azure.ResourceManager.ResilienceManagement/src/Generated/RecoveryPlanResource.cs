@@ -785,7 +785,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation> FetchRecoveryPointsAsync(WaitUntil waitUntil, string operationId, FetchRecoveryPointsContent content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<FetchRecoveryPointsResult>> FetchRecoveryPointsAsync(WaitUntil waitUntil, string operationId, FetchRecoveryPointsContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
@@ -799,10 +799,16 @@ namespace Azure.ResourceManager.ResilienceManagement
                 };
                 HttpMessage message = _recoveryPlanActionsRestClient.CreateFetchRecoveryPointsRequest(Id.Parent.Name, Id.Name, operationId, FetchRecoveryPointsContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ResilienceManagementArmOperation operation = new ResilienceManagementArmOperation(_recoveryPlanActionsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ResilienceManagementArmOperation<FetchRecoveryPointsResult> operation = new ResilienceManagementArmOperation<FetchRecoveryPointsResult>(
+                    new FetchRecoveryPointsResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
-                    await operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
+                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
                 }
                 return operation;
             }
@@ -840,7 +846,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation FetchRecoveryPoints(WaitUntil waitUntil, string operationId, FetchRecoveryPointsContent content = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<FetchRecoveryPointsResult> FetchRecoveryPoints(WaitUntil waitUntil, string operationId, FetchRecoveryPointsContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
@@ -854,10 +860,16 @@ namespace Azure.ResourceManager.ResilienceManagement
                 };
                 HttpMessage message = _recoveryPlanActionsRestClient.CreateFetchRecoveryPointsRequest(Id.Parent.Name, Id.Name, operationId, FetchRecoveryPointsContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ResilienceManagementArmOperation operation = new ResilienceManagementArmOperation(_recoveryPlanActionsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ResilienceManagementArmOperation<FetchRecoveryPointsResult> operation = new ResilienceManagementArmOperation<FetchRecoveryPointsResult>(
+                    new FetchRecoveryPointsResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
-                    operation.WaitForCompletionResponse(cancellationToken);
+                    operation.WaitForCompletion(cancellationToken);
                 }
                 return operation;
             }
@@ -1137,7 +1149,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation> RestoreAsync(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<RecoveryPlanActionBaseResult>> RestoreAsync(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
@@ -1151,10 +1163,16 @@ namespace Azure.ResourceManager.ResilienceManagement
                 };
                 HttpMessage message = _recoveryPlanActionsRestClient.CreateRestoreRequest(Id.Parent.Name, Id.Name, operationId, RecoveryPlanRestoreContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ResilienceManagementArmOperation operation = new ResilienceManagementArmOperation(_recoveryPlanActionsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ResilienceManagementArmOperation<RecoveryPlanActionBaseResult> operation = new ResilienceManagementArmOperation<RecoveryPlanActionBaseResult>(
+                    new RecoveryPlanActionBaseResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
-                    await operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
+                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
                 }
                 return operation;
             }
@@ -1192,7 +1210,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation Restore(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<RecoveryPlanActionBaseResult> Restore(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
@@ -1206,10 +1224,16 @@ namespace Azure.ResourceManager.ResilienceManagement
                 };
                 HttpMessage message = _recoveryPlanActionsRestClient.CreateRestoreRequest(Id.Parent.Name, Id.Name, operationId, RecoveryPlanRestoreContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ResilienceManagementArmOperation operation = new ResilienceManagementArmOperation(_recoveryPlanActionsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ResilienceManagementArmOperation<RecoveryPlanActionBaseResult> operation = new ResilienceManagementArmOperation<RecoveryPlanActionBaseResult>(
+                    new RecoveryPlanActionBaseResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
-                    operation.WaitForCompletionResponse(cancellationToken);
+                    operation.WaitForCompletion(cancellationToken);
                 }
                 return operation;
             }
@@ -2109,7 +2133,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation> ValidateForRestoreAsync(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<RecoveryPlanActionBaseResult>> ValidateForRestoreAsync(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
@@ -2123,10 +2147,16 @@ namespace Azure.ResourceManager.ResilienceManagement
                 };
                 HttpMessage message = _recoveryPlanActionsRestClient.CreateValidateForRestoreRequest(Id.Parent.Name, Id.Name, operationId, RecoveryPlanRestoreContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ResilienceManagementArmOperation operation = new ResilienceManagementArmOperation(_recoveryPlanActionsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ResilienceManagementArmOperation<RecoveryPlanActionBaseResult> operation = new ResilienceManagementArmOperation<RecoveryPlanActionBaseResult>(
+                    new RecoveryPlanActionBaseResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
-                    await operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
+                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
                 }
                 return operation;
             }
@@ -2164,7 +2194,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation ValidateForRestore(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<RecoveryPlanActionBaseResult> ValidateForRestore(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
@@ -2178,10 +2208,16 @@ namespace Azure.ResourceManager.ResilienceManagement
                 };
                 HttpMessage message = _recoveryPlanActionsRestClient.CreateValidateForRestoreRequest(Id.Parent.Name, Id.Name, operationId, RecoveryPlanRestoreContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ResilienceManagementArmOperation operation = new ResilienceManagementArmOperation(_recoveryPlanActionsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ResilienceManagementArmOperation<RecoveryPlanActionBaseResult> operation = new ResilienceManagementArmOperation<RecoveryPlanActionBaseResult>(
+                    new RecoveryPlanActionBaseResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
-                    operation.WaitForCompletionResponse(cancellationToken);
+                    operation.WaitForCompletion(cancellationToken);
                 }
                 return operation;
             }
@@ -2436,37 +2472,37 @@ namespace Azure.ResourceManager.ResilienceManagement
             }
         }
 
-        /// <summary> Gets a collection of RecoveryConfigProfiles in the <see cref="RecoveryPlanResource"/>. </summary>
-        /// <returns> An object representing collection of RecoveryConfigProfiles and their operations over a RecoveryConfigProfileResource. </returns>
-        public virtual RecoveryConfigProfileCollection GetRecoveryConfigProfiles()
+        /// <summary> Gets a collection of RecoveryConfigurationProfiles in the <see cref="RecoveryPlanResource"/>. </summary>
+        /// <returns> An object representing collection of RecoveryConfigurationProfiles and their operations over a RecoveryConfigurationProfileResource. </returns>
+        public virtual RecoveryConfigurationProfileCollection GetRecoveryConfigurationProfiles()
         {
-            return GetCachedClient(client => new RecoveryConfigProfileCollection(client, Id));
+            return GetCachedClient(client => new RecoveryConfigurationProfileCollection(client, Id));
         }
 
         /// <summary> Gets a recovery configuration profile. </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<RecoveryConfigProfileResource>> GetRecoveryConfigProfileAsync(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
-            return await GetRecoveryConfigProfiles().GetAsync(recoveryConfigProfileName, cancellationToken).ConfigureAwait(false);
+            return await GetRecoveryConfigurationProfiles().GetAsync(recoveryConfigurationProfileName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a recovery configuration profile. </summary>
-        /// <param name="recoveryConfigProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigProfileName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<RecoveryConfigProfileResource> GetRecoveryConfigProfile(string recoveryConfigProfileName, CancellationToken cancellationToken = default)
+        public virtual Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(recoveryConfigProfileName, nameof(recoveryConfigProfileName));
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
 
-            return GetRecoveryConfigProfiles().Get(recoveryConfigProfileName, cancellationToken);
+            return GetRecoveryConfigurationProfiles().Get(recoveryConfigurationProfileName, cancellationToken);
         }
 
         /// <summary> Gets a collection of RecoveryMembers in the <see cref="RecoveryPlanResource"/>. </summary>

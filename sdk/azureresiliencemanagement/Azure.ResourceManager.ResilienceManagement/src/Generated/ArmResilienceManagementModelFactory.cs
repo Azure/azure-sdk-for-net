@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -165,29 +164,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 default);
         }
 
-        /// <summary> Properties of the recovery orchestration group. </summary>
-        /// <param name="groupUniqueId"> A unique id for the recovery orchestration group, which is a GUID. </param>
-        /// <param name="orderId"> The order ID of the recovery orchestration group. </param>
-        /// <param name="description"> A description of the recovery orchestration group. </param>
-        /// <param name="preActions"> Pre-actions for the recovery orchestration group. </param>
-        /// <param name="postActions"> Post-actions for the recovery orchestration group. </param>
-        /// <param name="resiliencyGroupProperties"> Resiliency-specific properties for the recovery orchestration group. </param>
-        /// <returns> A new <see cref="Models.RecoveryGroupProperties"/> instance for mocking. </returns>
-        public static RecoveryGroupProperties RecoveryGroupProperties(string groupUniqueId = default, int orderId = default, string description = default, IEnumerable<RecoveryGroupBaseAction> preActions = default, IEnumerable<RecoveryGroupBaseAction> postActions = default, RecoveryGroupResiliencyProperties resiliencyGroupProperties = default)
-        {
-            preActions ??= new ChangeTrackingList<RecoveryGroupBaseAction>();
-            postActions ??= new ChangeTrackingList<RecoveryGroupBaseAction>();
-
-            return new RecoveryGroupProperties(
-                groupUniqueId,
-                orderId,
-                description,
-                (preActions ?? new ChangeTrackingList<RecoveryGroupBaseAction>()).ToList(),
-                (postActions ?? new ChangeTrackingList<RecoveryGroupBaseAction>()).ToList(),
-                resiliencyGroupProperties,
-                default);
-        }
-
         /// <summary>
         /// Defines an action for the recovery orchestration group.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.RecoveryGroupCustomRunbookAction"/> and <see cref="Models.RecoveryGroupManualAction"/>.
@@ -262,23 +238,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return new InfrastructureResiliencyGroupProperties(ResiliencyType.InfrastructureResiliency, default);
         }
 
-        /// <summary> Cyber resiliency properties for a recovery orchestration group. </summary>
-        /// <param name="recoveryConfigProfileAssociations"> Recovery configuration profiles associated by workload type. </param>
-        /// <returns> A new <see cref="Models.CyberResiliencyGroupProperties"/> instance for mocking. </returns>
-        public static CyberResiliencyGroupProperties CyberResiliencyGroupProperties(IEnumerable<RecoveryConfigProfileAssociation> recoveryConfigProfileAssociations)
-        {
-            recoveryConfigProfileAssociations ??= new ChangeTrackingList<RecoveryConfigProfileAssociation>();
-
-            return new CyberResiliencyGroupProperties(ResiliencyType.CyberResiliency, default, (recoveryConfigProfileAssociations ?? new ChangeTrackingList<RecoveryConfigProfileAssociation>()).ToList());
-        }
-
         /// <summary> Associates a workload type with a plan-scoped recovery configuration profile. </summary>
         /// <param name="workloadType"> The workload type configured by the profile. </param>
-        /// <param name="recoveryConfigProfileId"> The Azure resource identifier of the plan-scoped recovery configuration profile. </param>
-        /// <returns> A new <see cref="Models.RecoveryConfigProfileAssociation"/> instance for mocking. </returns>
-        public static RecoveryConfigProfileAssociation RecoveryConfigProfileAssociation(WorkloadType workloadType = default, ResourceIdentifier recoveryConfigProfileId = default)
+        /// <param name="recoveryConfigurationProfileId"> The Azure resource identifier of the plan-scoped recovery configuration profile. </param>
+        /// <returns> A new <see cref="Models.RecoveryConfigurationProfileAssociation"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfileAssociation RecoveryConfigurationProfileAssociation(WorkloadType workloadType = default, ResourceIdentifier recoveryConfigurationProfileId = default)
         {
-            return new RecoveryConfigProfileAssociation(workloadType, recoveryConfigProfileId, default);
+            return new RecoveryConfigurationProfileAssociation(workloadType, recoveryConfigurationProfileId, default);
         }
 
         /// <summary>
@@ -312,12 +278,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetSubscriptionIds"> The subscription identifiers available as recovery targets. </param>
         /// <param name="targetLocations"> The Azure locations available as recovery targets. </param>
         /// <returns> A new <see cref="Models.TargetEnvironment"/> instance for mocking. </returns>
-        public static TargetEnvironment TargetEnvironment(IEnumerable<Guid> targetSubscriptionIds = default, IEnumerable<string> targetLocations = default)
+        public static TargetEnvironment TargetEnvironment(IEnumerable<Guid> targetSubscriptionIds = default, IEnumerable<AzureLocation> targetLocations = default)
         {
             targetSubscriptionIds ??= new ChangeTrackingList<Guid>();
-            targetLocations ??= new ChangeTrackingList<string>();
+            targetLocations ??= new ChangeTrackingList<AzureLocation>();
 
-            return new TargetEnvironment((targetSubscriptionIds ?? new ChangeTrackingList<Guid>()).ToList(), (targetLocations ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new TargetEnvironment((targetSubscriptionIds ?? new ChangeTrackingList<Guid>()).ToList(), (targetLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(), default);
         }
 
         /// <summary> Details of the most recent restore readiness check of a cyber recovery plan. </summary>
@@ -365,10 +331,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="ResilienceManagement.RecoveryConfigProfileData"/> instance for mocking. </returns>
-        public static RecoveryConfigProfileData RecoveryConfigProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecoveryConfigProfileProperties properties = default)
+        /// <returns> A new <see cref="ResilienceManagement.RecoveryConfigurationProfileData"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfileData RecoveryConfigurationProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecoveryConfigurationProfileProperties properties = default)
         {
-            return new RecoveryConfigProfileData(
+            return new RecoveryConfigurationProfileData(
                 id,
                 name,
                 resourceType,
@@ -379,26 +345,26 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <param name="workloadType"> The workload type configured by this profile. This response-only value is populated by the service from workloadConfig.workloadType. </param>
         /// <param name="targetScope"> The subscription and location targeted by this profile. </param>
-        /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
+        /// <param name="workloadConfiguration"> The workload-specific recovery configuration. </param>
         /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
         /// <param name="provisioningState"> The provisioning state of the recovery configuration profile. </param>
-        /// <param name="needsAttention"> Indicates whether the profile requires user attention. </param>
+        /// <param name="isAttentionRequired"> Indicates whether the profile requires user attention. </param>
         /// <param name="attentionReasons"> Structured reasons that the profile requires attention. </param>
-        /// <param name="effectiveWorkloadConfig"> The effective workload configuration. </param>
-        /// <returns> A new <see cref="Models.RecoveryConfigProfileProperties"/> instance for mocking. </returns>
-        public static RecoveryConfigProfileProperties RecoveryConfigProfileProperties(WorkloadType? workloadType = default, TargetScope targetScope = default, WorkloadConfig workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default, ResilienceManagementProvisioningState? provisioningState = default, bool? needsAttention = default, IEnumerable<string> attentionReasons = default, WorkloadConfig effectiveWorkloadConfig = default)
+        /// <param name="effectiveWorkloadConfiguration"> The effective workload configuration. </param>
+        /// <returns> A new <see cref="Models.RecoveryConfigurationProfileProperties"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfileProperties RecoveryConfigurationProfileProperties(WorkloadType? workloadType = default, TargetScope targetScope = default, WorkloadConfiguration workloadConfiguration = default, RecoveryPointPolicy recoveryPointPolicy = default, ResilienceManagementProvisioningState? provisioningState = default, bool? isAttentionRequired = default, IEnumerable<string> attentionReasons = default, WorkloadConfiguration effectiveWorkloadConfiguration = default)
         {
             attentionReasons ??= new ChangeTrackingList<string>();
 
-            return new RecoveryConfigProfileProperties(
+            return new RecoveryConfigurationProfileProperties(
                 workloadType,
                 targetScope,
-                workloadConfig,
+                workloadConfiguration,
                 recoveryPointPolicy,
                 provisioningState,
-                needsAttention,
+                isAttentionRequired,
                 (attentionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                effectiveWorkloadConfig is null ? default : new EffectiveConfiguration(effectiveWorkloadConfig, default),
+                effectiveWorkloadConfiguration is null ? default : new EffectiveConfiguration(effectiveWorkloadConfiguration, default),
                 default);
         }
 
@@ -406,62 +372,20 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="subscriptionId"> The target Azure subscription identifier. </param>
         /// <param name="location"> The target Azure location. </param>
         /// <returns> A new <see cref="Models.TargetScope"/> instance for mocking. </returns>
-        public static TargetScope TargetScope(Guid subscriptionId = default, string location = default)
+        public static TargetScope TargetScope(Guid subscriptionId = default, AzureLocation location = default)
         {
             return new TargetScope(subscriptionId, location, default);
         }
 
         /// <summary>
         /// Workload-specific recovery configuration.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.FileShareRecoveryConfig"/> and <see cref="Models.VmRecoveryConfig"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DatabaseRecoveryConfiguration"/>, <see cref="Models.FileShareRecoveryConfiguration"/>, and <see cref="Models.VmRecoveryConfiguration"/>.
         /// </summary>
         /// <param name="workloadType"> The workload type represented by this configuration. </param>
-        /// <returns> A new <see cref="Models.WorkloadConfig"/> instance for mocking. </returns>
-        public static WorkloadConfig WorkloadConfig(string workloadType = default)
+        /// <returns> A new <see cref="Models.WorkloadConfiguration"/> instance for mocking. </returns>
+        public static WorkloadConfiguration WorkloadConfiguration(string workloadType = default)
         {
-            return new UnknownWorkloadConfig(workloadType is null ? default : new WorkloadType(workloadType), default);
-        }
-
-        /// <summary> Recovery configuration for an Azure virtual machine. </summary>
-        /// <param name="recoveryType"> The virtual machine recovery behavior. Defaults to creating a new virtual machine. </param>
-        /// <param name="targetNamePrefix"> The prefix used when naming recovered virtual machines. </param>
-        /// <param name="resourceGroup"> The target resource group. </param>
-        /// <param name="virtualNetwork"> The target virtual network. </param>
-        /// <param name="subnet"> The target subnet. </param>
-        /// <param name="storageAccount"> The target storage account. </param>
-        /// <param name="diskEncryptionSet"> The target disk encryption set. </param>
-        /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
-        /// <param name="zones"> The target availability zones. </param>
-        /// <returns> A new <see cref="Models.VmRecoveryConfig"/> instance for mocking. </returns>
-        public static VmRecoveryConfig VmRecoveryConfig(RecoveryType? recoveryType = default, string targetNamePrefix = default, TargetResourceSpec resourceGroup = default, TargetResourceSpec virtualNetwork = default, TargetResourceSpec subnet = default, TargetResourceSpec storageAccount = default, TargetResourceSpec diskEncryptionSet = default, ManagedServiceIdentity identity = default, IEnumerable<string> zones = default)
-        {
-            zones ??= new ChangeTrackingList<string>();
-
-            return new VmRecoveryConfig(
-                WorkloadType.AzureVm,
-                default,
-                recoveryType,
-                targetNamePrefix,
-                resourceGroup,
-                virtualNetwork,
-                subnet,
-                storageAccount,
-                diskEncryptionSet,
-                identity,
-                (zones ?? new ChangeTrackingList<string>()).ToList());
-        }
-
-        /// <summary> A target resource required by a recovery workload. </summary>
-        /// <param name="armResourceType"> The full Azure resource type of the target. Supported types include Microsoft.Resources/resourceGroups, Microsoft.Compute/virtualMachines, Microsoft.Network/virtualNetworks, Microsoft.Network/virtualNetworks/subnets, Microsoft.Storage/storageAccounts, Microsoft.Compute/diskEncryptionSets, Microsoft.KeyVault/vaults, and Microsoft.Network/networkSecurityGroups. The service validates supported target resource types. </param>
-        /// <param name="provisioningMode"> How the target resource is provisioned. </param>
-        /// <param name="resourceId"> The Azure resource identifier of the existing target. Required when provisioningMode is Existing. </param>
-        /// <param name="dependsOn"> The target resources that this target depends on. </param>
-        /// <returns> A new <see cref="Models.TargetResourceSpec"/> instance for mocking. </returns>
-        public static TargetResourceSpec TargetResourceSpec(ResourceType armResourceType = default, TargetProvisioningMode? provisioningMode = default, ResourceIdentifier resourceId = default, IEnumerable<string> dependsOn = default)
-        {
-            dependsOn ??= new ChangeTrackingList<string>();
-
-            return new TargetResourceSpec(armResourceType, provisioningMode, resourceId, (dependsOn ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new UnknownWorkloadConfiguration(workloadType is null ? default : new WorkloadType(workloadType), default);
         }
 
         /// <summary> Recovery configuration for an Azure Files workload. </summary>
@@ -469,18 +393,18 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="storageAccount"> The target storage account. </param>
         /// <param name="targetFolderPath"> The destination folder path in the target file share. </param>
         /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
-        /// <param name="copyOptions"> The behavior when a copied file already exists. </param>
-        /// <returns> A new <see cref="Models.FileShareRecoveryConfig"/> instance for mocking. </returns>
-        public static FileShareRecoveryConfig FileShareRecoveryConfig(string targetNamePrefix = default, TargetResourceSpec storageAccount = default, string targetFolderPath = default, ManagedServiceIdentity identity = default, CopyOptions? copyOptions = default)
+        /// <param name="copyOption"> The behavior when a copied file already exists. </param>
+        /// <returns> A new <see cref="Models.FileShareRecoveryConfiguration"/> instance for mocking. </returns>
+        public static FileShareRecoveryConfiguration FileShareRecoveryConfiguration(string targetNamePrefix = default, TargetResourceSpecification storageAccount = default, string targetFolderPath = default, ManagedServiceIdentity identity = default, FileShareRecoveryCopyOption? copyOption = default)
         {
-            return new FileShareRecoveryConfig(
+            return new FileShareRecoveryConfiguration(
                 WorkloadType.AzureFileShare,
                 default,
                 targetNamePrefix,
                 storageAccount,
                 targetFolderPath,
                 identity,
-                copyOptions);
+                copyOption);
         }
 
         /// <summary> Default recovery point selection for a recovery configuration profile. </summary>
@@ -488,21 +412,39 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="startsOn"> The inclusive lower time bound. Required with endTime for Random selection when lookbackDuration is omitted; optional for Latest selection. Mutually exclusive with lookbackDuration. </param>
         /// <param name="endsOn"> The inclusive upper time bound. Required with startTime for Random selection when lookbackDuration is omitted; optional for Latest selection. Mutually exclusive with lookbackDuration. </param>
         /// <param name="lookbackDuration"> A positive, fixed ISO 8601 duration for relative Random selection, such as P10D or PT12H. Only days, hours, minutes, and seconds are supported; calendar-dependent months and years are not supported. Mutually exclusive with startTime and endTime. The service resolves the duration to absolute bounds at execution time without modifying the saved profile. </param>
-        /// <param name="backupType"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </param>
+        /// <param name="backupTypes"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </param>
         /// <param name="recoveryPointHealthStatus"> The health filter for discrete recovery points. Omission means All. Log and point-in-time recovery candidates are not health-filtered. </param>
         /// <returns> A new <see cref="Models.RecoveryPointPolicy"/> instance for mocking. </returns>
-        public static RecoveryPointPolicy RecoveryPointPolicy(RecoveryPointPolicyType @type = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, TimeSpan? lookbackDuration = default, IEnumerable<RecoveryPointBackupType> backupType = default, RecoveryPointHealthStatus? recoveryPointHealthStatus = default)
+        public static RecoveryPointPolicy RecoveryPointPolicy(RecoveryPointPolicyType @type = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, TimeSpan? lookbackDuration = default, IEnumerable<RecoveryPointBackupType> backupTypes = default, RecoveryPointHealthStatus? recoveryPointHealthStatus = default)
         {
-            backupType ??= new ChangeTrackingList<RecoveryPointBackupType>();
+            backupTypes ??= new ChangeTrackingList<RecoveryPointBackupType>();
 
             return new RecoveryPointPolicy(
                 @type,
                 startsOn,
                 endsOn,
                 lookbackDuration,
-                (backupType ?? new ChangeTrackingList<RecoveryPointBackupType>()).ToList(),
+                (backupTypes ?? new ChangeTrackingList<RecoveryPointBackupType>()).ToList(),
                 recoveryPointHealthStatus,
                 default);
+        }
+
+        /// <summary> The request body for updating a recovery configuration profile. </summary>
+        /// <param name="properties"> The resource-specific properties. </param>
+        /// <returns> A new <see cref="Models.RecoveryConfigurationProfilePatch"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfilePatch RecoveryConfigurationProfilePatch(RecoveryConfigurationProfileUpdateProperties properties = default)
+        {
+            return new RecoveryConfigurationProfilePatch(properties, default);
+        }
+
+        /// <summary> The writable recovery configuration profile properties that can be updated. </summary>
+        /// <param name="targetScope"> The subscription and location targeted by this profile. </param>
+        /// <param name="workloadConfiguration"> The workload-specific recovery configuration. </param>
+        /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
+        /// <returns> A new <see cref="Models.RecoveryConfigurationProfileUpdateProperties"/> instance for mocking. </returns>
+        public static RecoveryConfigurationProfileUpdateProperties RecoveryConfigurationProfileUpdateProperties(TargetScope targetScope = default, WorkloadConfiguration workloadConfiguration = default, RecoveryPointPolicy recoveryPointPolicy = default)
+        {
+            return new RecoveryConfigurationProfileUpdateProperties(targetScope, workloadConfiguration, recoveryPointPolicy, default);
         }
 
         /// <param name="bodyError"> The error object. </param>
@@ -669,10 +611,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="workloadType"> The workload type of the Azure resource linked to the recovery resource. </param>
         /// <param name="protectedItemDetails"> The backup protection details for the protected items associated with this resource. </param>
         /// <param name="membershipThroughServiceGroupMembers"> The service group member identifiers through which this resource was discovered. </param>
-        /// <param name="recoveryConfigProfileId"> The Azure resource identifier of the per-resource recovery configuration profile override. </param>
+        /// <param name="recoveryConfigurationProfileId"> The Azure resource identifier of the per-resource recovery configuration profile override. </param>
         /// <param name="inclusionEligibility"> The resource's eligibility for inclusion for the configured targets. </param>
         /// <returns> A new <see cref="Models.CyberResiliencyResourceProperties"/> instance for mocking. </returns>
-        public static CyberResiliencyResourceProperties CyberResiliencyResourceProperties(WorkloadType? workloadType = default, IEnumerable<ProtectedItemDetails> protectedItemDetails = default, IEnumerable<ResourceIdentifier> membershipThroughServiceGroupMembers = default, ResourceIdentifier recoveryConfigProfileId = default, RecoveryResourceInclusionEligibility? inclusionEligibility = default)
+        public static CyberResiliencyResourceProperties CyberResiliencyResourceProperties(WorkloadType? workloadType = default, IEnumerable<ProtectedItemDetails> protectedItemDetails = default, IEnumerable<ResourceIdentifier> membershipThroughServiceGroupMembers = default, ResourceIdentifier recoveryConfigurationProfileId = default, RecoveryResourceInclusionEligibility? inclusionEligibility = default)
         {
             protectedItemDetails ??= new ChangeTrackingList<ProtectedItemDetails>();
             membershipThroughServiceGroupMembers ??= new ChangeTrackingList<ResourceIdentifier>();
@@ -683,7 +625,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 workloadType,
                 (protectedItemDetails ?? new ChangeTrackingList<ProtectedItemDetails>()).ToList(),
                 (membershipThroughServiceGroupMembers ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                recoveryConfigProfileId,
+                recoveryConfigurationProfileId,
                 inclusionEligibility);
         }
 
@@ -695,9 +637,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="location"> The location of the protected resource. </param>
         /// <param name="recoveryLocations"> The locations that support recovery of the protected item. </param>
         /// <returns> A new <see cref="Models.ProtectedItemDetails"/> instance for mocking. </returns>
-        public static ProtectedItemDetails ProtectedItemDetails(ResourceIdentifier vaultResourceId = default, ResourceIdentifier containerResourceId = default, ResourceIdentifier protectedItemId = default, ResourceProtectionState? protectionState = default, string location = default, IEnumerable<string> recoveryLocations = default)
+        public static ProtectedItemDetails ProtectedItemDetails(ResourceIdentifier vaultResourceId = default, ResourceIdentifier containerResourceId = default, ResourceIdentifier protectedItemId = default, ResourceProtectionState? protectionState = default, AzureLocation? location = default, IEnumerable<AzureLocation> recoveryLocations = default)
         {
-            recoveryLocations ??= new ChangeTrackingList<string>();
+            recoveryLocations ??= new ChangeTrackingList<AzureLocation>();
 
             return new ProtectedItemDetails(
                 vaultResourceId,
@@ -705,7 +647,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 protectedItemId,
                 protectionState,
                 location,
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
+                (recoveryLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 default);
         }
 
@@ -862,18 +804,18 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Selects a recovery resource within the plan by GUID. The service resolves its backup protected items from the resource catalog. recoveryPointId and pointInTime are alternatives; the service rejects a request containing both for the same resource. Either selection overrides group, operation, and profile policies. When neither is supplied, policy precedence applies. Exclude selectors must omit both. </summary>
         /// <param name="recoveryResourceId"> The GUID identifying the recovery resource within the selected recovery plan. This is not an Azure resource ID or a backup protected item ID. </param>
         /// <param name="recoveryPointId"> An optional recovery point name or full recovery point Azure resource ID. The service verifies ownership against the selected resource's backup protected items. Mutually exclusive with pointInTime and not allowed in Exclude filters. </param>
-        /// <param name="pointInTime"> An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the timestamp is recoverable. </param>
+        /// <param name="recoveryPointOn"> An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the timestamp is recoverable. </param>
         /// <returns> A new <see cref="Models.RecoveryResourcesInput"/> instance for mocking. </returns>
-        public static RecoveryResourcesInput RecoveryResourcesInput(string recoveryResourceId = default, string recoveryPointId = default, DateTimeOffset? pointInTime = default)
+        public static RecoveryResourcesInput RecoveryResourcesInput(Guid recoveryResourceId = default, string recoveryPointId = default, DateTimeOffset? recoveryPointOn = default)
         {
-            return new RecoveryResourcesInput(recoveryResourceId, recoveryPointId, pointInTime, default);
+            return new RecoveryResourcesInput(recoveryResourceId, recoveryPointId, recoveryPointOn, default);
         }
 
         /// <summary> Selects a recovery group in the recovery plan, with an optional request-only recovery point policy override. Used by Restore, ValidateForRestore, and FetchRecoveryPoints. </summary>
         /// <param name="recoveryGroupId"> The GUID identifying the recovery group within the recovery plan. </param>
         /// <param name="recoveryPointPolicy"> A request-only recovery point policy for the selected recovery group. An explicit resource recovery point selection takes precedence; this policy overrides operation and profile defaults. Restore and ValidateForRestore Exclude filters cannot specify a recovery group policy. </param>
         /// <returns> A new <see cref="Models.RecoveryGroupsInput"/> instance for mocking. </returns>
-        public static RecoveryGroupsInput RecoveryGroupsInput(string recoveryGroupId = default, RecoveryPointPolicy recoveryPointPolicy = default)
+        public static RecoveryGroupsInput RecoveryGroupsInput(Guid recoveryGroupId = default, RecoveryPointPolicy recoveryPointPolicy = default)
         {
             return new RecoveryGroupsInput(recoveryGroupId, recoveryPointPolicy, default);
         }
@@ -895,11 +837,43 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="recoveryResourceIds"> GUIDs identifying recovery resources within the recovery plan. </param>
         /// <param name="recoveryPointPolicy"> The recovery point policy override shared by the recovery resources in this set. </param>
         /// <returns> A new <see cref="Models.RecoveryResourcePolicySet"/> instance for mocking. </returns>
-        public static RecoveryResourcePolicySet RecoveryResourcePolicySet(IEnumerable<string> recoveryResourceIds = default, RecoveryPointPolicy recoveryPointPolicy = default)
+        public static RecoveryResourcePolicySet RecoveryResourcePolicySet(IEnumerable<Guid> recoveryResourceIds = default, RecoveryPointPolicy recoveryPointPolicy = default)
         {
-            recoveryResourceIds ??= new ChangeTrackingList<string>();
+            recoveryResourceIds ??= new ChangeTrackingList<Guid>();
 
-            return new RecoveryResourcePolicySet((recoveryResourceIds ?? new ChangeTrackingList<string>()).ToList(), recoveryPointPolicy, default);
+            return new RecoveryResourcePolicySet((recoveryResourceIds ?? new ChangeTrackingList<Guid>()).ToList(), recoveryPointPolicy, default);
+        }
+
+        /// <summary> The result of fetching recovery points for a recovery plan. </summary>
+        /// <param name="recoveryPoints"> Selections that correlate recovery resources with their selected recovery points. </param>
+        /// <returns> A new <see cref="Models.FetchRecoveryPointsResult"/> instance for mocking. </returns>
+        public static FetchRecoveryPointsResult FetchRecoveryPointsResult(IEnumerable<RecoveryPointDetails> recoveryPoints = default)
+        {
+            recoveryPoints ??= new ChangeTrackingList<RecoveryPointDetails>();
+
+            return new FetchRecoveryPointsResult((recoveryPoints ?? new ChangeTrackingList<RecoveryPointDetails>()).ToList(), default);
+        }
+
+        /// <summary> The recovery point selected for a recovery resource. </summary>
+        /// <param name="recoveryResourceId"> The GUID identifying the recovery resource within the recovery plan. </param>
+        /// <param name="recoveryGroupId"> The GUID of the recovery group that contains the recovery resource. </param>
+        /// <param name="recoveryPointId"> The identifier of the selected backup service recovery point. This is a numeric (long) value represented as a string. </param>
+        /// <param name="recoveryPointOn"> The UTC time at which the selected recovery point was created. </param>
+        /// <param name="recoveryPointType"> The consistency of the selected recovery point for virtual machine and Azure Files workloads. </param>
+        /// <param name="backupType"> The backup mechanism of the selected recovery point for database workloads. </param>
+        /// <param name="threatStatus"> The optional threat status reported by the backup service. </param>
+        /// <returns> A new <see cref="Models.RecoveryPointDetails"/> instance for mocking. </returns>
+        public static RecoveryPointDetails RecoveryPointDetails(Guid? recoveryResourceId = default, Guid? recoveryGroupId = default, string recoveryPointId = default, DateTimeOffset? recoveryPointOn = default, RecoveryPointType? recoveryPointType = default, RecoveryPointBackupType? backupType = default, string threatStatus = default)
+        {
+            return new RecoveryPointDetails(
+                recoveryResourceId,
+                recoveryGroupId,
+                recoveryPointId,
+                recoveryPointOn,
+                recoveryPointType,
+                backupType,
+                threatStatus,
+                default);
         }
 
         /// <summary> TestFailoverCleanup post action request. </summary>
@@ -1001,20 +975,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 default);
         }
 
-        /// <summary> Job Error information. </summary>
-        /// <param name="errorCode"> A code representing the error. </param>
-        /// <param name="errorMessage"> A detailed message explaining the error. </param>
-        /// <param name="recommendations"> A list of recommendations to resolve the error. </param>
-        /// <param name="additionalErrorDetails"> Structured child errors that provide additional details about this error. Each child can contain further errors. </param>
-        /// <returns> A new <see cref="Models.ResilienceManagementJobErrorInfo"/> instance for mocking. </returns>
-        public static ResilienceManagementJobErrorInfo ResilienceManagementJobErrorInfo(string errorCode = default, string errorMessage = default, IEnumerable<string> recommendations = default, IEnumerable<ResilienceManagementJobErrorInfo> additionalErrorDetails = default)
-        {
-            recommendations ??= new ChangeTrackingList<string>();
-            additionalErrorDetails ??= new ChangeTrackingList<ResilienceManagementJobErrorInfo>();
-
-            return new ResilienceManagementJobErrorInfo(errorCode, errorMessage, (recommendations ?? new ChangeTrackingList<string>()).ToList(), (additionalErrorDetails ?? new ChangeTrackingList<ResilienceManagementJobErrorInfo>()).ToList(), default);
-        }
-
         /// <summary> Job Retry Details. </summary>
         /// <param name="status"> The current status of the job execution. </param>
         /// <param name="startsOn"> The start time of the job execution. </param>
@@ -1047,19 +1007,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public static ResilienceManagementJobUserComment ResilienceManagementJobUserComment(ResilienceManagementJobCommentType? commentType = default, DateTimeOffset? commentOn = default, string comments = default)
         {
             return new ResilienceManagementJobUserComment(commentType, commentOn, comments, default);
-        }
-
-        /// <summary> Additional information for job. </summary>
-        /// <param name="tasksList"> List of tasks associated with this job. </param>
-        /// <param name="dynamicErrorMessage"> Non localized error message on job execution. </param>
-        /// <param name="additionalDetails"> Additional job details as name-value pairs. The service can add new names without an API version change; clients should ignore unrecognized names. </param>
-        /// <returns> A new <see cref="Models.ResilienceManagementJobExtendedInfo"/> instance for mocking. </returns>
-        public static ResilienceManagementJobExtendedInfo ResilienceManagementJobExtendedInfo(IEnumerable<ResilienceManagementJobTaskDetail> tasksList = default, string dynamicErrorMessage = default, IEnumerable<ResilienceManagementJobAdditionalDetail> additionalDetails = default)
-        {
-            tasksList ??= new ChangeTrackingList<ResilienceManagementJobTaskDetail>();
-            additionalDetails ??= new ChangeTrackingList<ResilienceManagementJobAdditionalDetail>();
-
-            return new ResilienceManagementJobExtendedInfo((tasksList ?? new ChangeTrackingList<ResilienceManagementJobTaskDetail>()).ToList(), dynamicErrorMessage, (additionalDetails ?? new ChangeTrackingList<ResilienceManagementJobAdditionalDetail>()).ToList(), default);
         }
 
         /// <summary> Job task details. </summary>
@@ -1104,59 +1051,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public static ResilienceManagementJobAdditionalDetail ResilienceManagementJobAdditionalDetail(string name = default, string value = default)
         {
             return new ResilienceManagementJobAdditionalDetail(name, value, default);
-        }
-
-        /// <param name="status"> The current status of the job execution. </param>
-        /// <param name="startsOn"> The start time of the job execution. </param>
-        /// <param name="endsOn"> The end time of the job execution. </param>
-        /// <param name="duration"> The time elapsed during the execution of this job. </param>
-        /// <param name="errorDetails"> Details of any errors that occurred during the execution of this job. </param>
-        /// <param name="resourceId"> The resource for which this job was created. This is typically the resource that the job is intended to manage or operate on. </param>
-        /// <param name="operation"> The operation that this job is intended to perform. </param>
-        /// <param name="retryDetails"> Details of any retries that have been attempted for this job. </param>
-        /// <param name="jobExtendedInfo"> Additional information about the job. </param>
-        /// <param name="userComments"> User Comments. </param>
-        /// <param name="executionConfigurationsUserConsent"> User consent for performing recovery action. </param>
-        /// <param name="triggeredBy"> Indicates whether the job was triggered by the system or a user. </param>
-        /// <param name="drillId"> Parent Drill resource. </param>
-        /// <param name="drillMode"> Drill mode. </param>
-        /// <param name="attestation"> Attestation of this Drill Run. </param>
-        /// <param name="notes"> Notes for this Drill. </param>
-        /// <param name="supportedVerbsForStage"> Matrix of Actions supported on Operations. </param>
-        /// <param name="currentActiveOperationId"> The currently active operationID on this Drill Run. There can be only one active. </param>
-        /// <param name="report"> Summary of report generation for this Drill Run. </param>
-        /// <param name="recoveryTimeObjective"> Recovery time objective for the drill run. </param>
-        /// <returns> A new <see cref="Models.DrillRunProperties"/> instance for mocking. </returns>
-        public static DrillRunProperties DrillRunProperties(ResilienceManagementJobStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, TimeSpan? duration = default, ResilienceManagementJobErrorInfo errorDetails = default, ResourceIdentifier resourceId = default, string operation = default, IEnumerable<ResilienceManagementJobRetryDetails> retryDetails = default, ResilienceManagementJobExtendedInfo jobExtendedInfo = default, IEnumerable<ResilienceManagementJobUserComment> userComments = default, RecoveryActionUserConsent? executionConfigurationsUserConsent = default, ResilienceManagementJobTriggeredBy? triggeredBy = default, ResourceIdentifier drillId = default, DrillMode? drillMode = default, DrillAttestation? attestation = default, IEnumerable<string> notes = default, IEnumerable<DrillRunStageSupportedVerbs> supportedVerbsForStage = default, string currentActiveOperationId = default, DrillReportSummary report = default, IsoDuration? recoveryTimeObjective = default)
-        {
-            retryDetails ??= new ChangeTrackingList<ResilienceManagementJobRetryDetails>();
-            userComments ??= new ChangeTrackingList<ResilienceManagementJobUserComment>();
-            notes ??= new ChangeTrackingList<string>();
-            supportedVerbsForStage ??= new ChangeTrackingList<DrillRunStageSupportedVerbs>();
-
-            return new DrillRunProperties(
-                status,
-                startsOn,
-                endsOn,
-                duration,
-                errorDetails,
-                resourceId,
-                operation,
-                (retryDetails ?? new ChangeTrackingList<ResilienceManagementJobRetryDetails>()).ToList(),
-                jobExtendedInfo,
-                (userComments ?? new ChangeTrackingList<ResilienceManagementJobUserComment>()).ToList(),
-                JobType.DrillRun,
-                executionConfigurationsUserConsent is null ? default : new ExecutionConfigurations(executionConfigurationsUserConsent.GetValueOrDefault(), default),
-                triggeredBy,
-                default,
-                drillId,
-                drillMode,
-                attestation,
-                (notes ?? new ChangeTrackingList<string>()).ToList(),
-                (supportedVerbsForStage ?? new ChangeTrackingList<DrillRunStageSupportedVerbs>()).ToList(),
-                currentActiveOperationId,
-                report,
-                recoveryTimeObjective);
         }
 
         /// <summary> Model for supported verbs for stage. </summary>
@@ -1242,52 +1136,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 systemData,
                 properties,
                 default);
-        }
-
-        /// <summary> Properties of a recovery orchestration job resource associated with a recovery orchestration plan. </summary>
-        /// <param name="status"> The current status of the job execution. </param>
-        /// <param name="startsOn"> The start time of the job execution. </param>
-        /// <param name="endsOn"> The end time of the job execution. </param>
-        /// <param name="duration"> The time elapsed during the execution of this job. </param>
-        /// <param name="errorDetails"> Details of any errors that occurred during the execution of this job. </param>
-        /// <param name="resourceId"> The resource for which this job was created. This is typically the resource that the job is intended to manage or operate on. </param>
-        /// <param name="operation"> The operation that this job is intended to perform. </param>
-        /// <param name="retryDetails"> Details of any retries that have been attempted for this job. </param>
-        /// <param name="jobExtendedInfo"> Additional information about the job. </param>
-        /// <param name="userComments"> User Comments. </param>
-        /// <param name="jobId"> Id of the Job under which this job-resource exists. </param>
-        /// <param name="taskId"> Id of the job-task to which this job resource is associated. </param>
-        /// <param name="taskName"> Friendly name of the job-task to which this job resource is associated. </param>
-        /// <param name="provisioningState"> The provisioning state of the recovery job resource. </param>
-        /// <param name="protectionSolutionType"> A setting that indicates the protection solution selected. </param>
-        /// <param name="recoveryGroupActionSettings"> The recovery action settings. </param>
-        /// <param name="recoveryGroupId"> The unique identifier of the recovery orchestration group that contains the resource. </param>
-        /// <returns> A new <see cref="Models.RecoveryJobResourceProperties"/> instance for mocking. </returns>
-        public static RecoveryJobResourceProperties RecoveryJobResourceProperties(ResilienceManagementJobStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, TimeSpan? duration = default, ResilienceManagementJobErrorInfo errorDetails = default, ResourceIdentifier resourceId = default, string operation = default, IEnumerable<ResilienceManagementJobRetryDetails> retryDetails = default, ResilienceManagementJobExtendedInfo jobExtendedInfo = default, IEnumerable<ResilienceManagementJobUserComment> userComments = default, string jobId = default, string taskId = default, string taskName = default, ResilienceManagementProvisioningState? provisioningState = default, ResourceProtectionSolutionType? protectionSolutionType = default, RecoveryGroupActionSettings recoveryGroupActionSettings = default, string recoveryGroupId = default)
-        {
-            retryDetails ??= new ChangeTrackingList<ResilienceManagementJobRetryDetails>();
-            userComments ??= new ChangeTrackingList<ResilienceManagementJobUserComment>();
-
-            return new RecoveryJobResourceProperties(
-                status,
-                startsOn,
-                endsOn,
-                duration,
-                errorDetails,
-                resourceId,
-                operation,
-                (retryDetails ?? new ChangeTrackingList<ResilienceManagementJobRetryDetails>()).ToList(),
-                jobExtendedInfo,
-                (userComments ?? new ChangeTrackingList<ResilienceManagementJobUserComment>()).ToList(),
-                jobId,
-                taskId,
-                taskName,
-                JobResourceType.RecoveryPlan,
-                default,
-                provisioningState,
-                protectionSolutionType,
-                recoveryGroupActionSettings,
-                recoveryGroupId);
         }
 
         /// <summary> Settings for a recovery group action. </summary>
@@ -1617,24 +1465,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return new DrillSystemMetadata(initialConfig, (resourceTypeCategories ?? new ChangeTrackingList<DrillResourceTypeCategory>()).ToList(), default);
         }
 
-        /// <summary> Definition of Last Run properties. </summary>
-        /// <param name="lastRunOn"> Timestamp of the last run of this Drill. </param>
-        /// <param name="lastRunState"> Status of the last run of this Drill. </param>
-        /// <param name="lastRunDuration"> Timespan of the last run of this Drill. </param>
-        /// <param name="lastRunAttestation"> Attestation state of the last run of this Drill. </param>
-        /// <param name="lastRunRecoveryTimeActual"> Actual recovery time of the last run of this Drill. </param>
-        /// <returns> A new <see cref="Models.DrillLastRunProperties"/> instance for mocking. </returns>
-        public static DrillLastRunProperties DrillLastRunProperties(DateTimeOffset? lastRunOn = default, ResilienceManagementJobStatus? lastRunState = default, TimeSpan? lastRunDuration = default, DrillAttestation? lastRunAttestation = default, TimeSpan? lastRunRecoveryTimeActual = default)
-        {
-            return new DrillLastRunProperties(
-                lastRunOn,
-                lastRunState,
-                lastRunDuration,
-                lastRunAttestation,
-                lastRunRecoveryTimeActual,
-                default);
-        }
-
         /// <summary> Drill monitoring properties. </summary>
         /// <param name="identity"> Identity to use for Drill monitoring operations. </param>
         /// <param name="logAnalyticsWorkspaceId"> Full ARM Id of the Log analytics workspace created by Resiliency service where health data is collected. </param>
@@ -1926,69 +1756,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 default);
         }
 
-        /// <summary>
-        /// Properties of the Resiliency Drill Resource
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.RegionalDrillResourceProperties"/> and <see cref="Models.ZonalDrillResourceProperties"/>.
-        /// </summary>
-        /// <param name="resourceId"> ARM Id of the underlying resource. </param>
-        /// <param name="resourceType"> Type of the Drill resource. </param>
-        /// <param name="activeLocations"> Active location and zones of the Azure resource. </param>
-        /// <param name="recoveryLocations"> List of recovery locations and zones of the Azure resource. </param>
-        /// <param name="inclusionState"> Inclusion State of the Drill resource in Drill. </param>
-        /// <param name="recoveryPlanInclusionState"> Inclusion State of the Drill resource in Recovery Plan. </param>
-        /// <param name="recoveryPlanExclusionReason"> Exclusion reason of the Drill resource in Recovery Plan. </param>
-        /// <param name="resourceProtectionSolutionType"> Protection Solution Type of the Drill resource. </param>
-        /// <param name="readinessState"> Readiness State of the Drill resource. </param>
-        /// <param name="faultState"> Fault State of the Drill resource. </param>
-        /// <param name="faultProperties"> Fault Properties. </param>
-        /// <param name="forceInclusionState"> ForceInclusion status for this resource. Has the customer forceIncluded it?. </param>
-        /// <param name="attentionReason"> Attention reason if the Status is 'NeedsAttention'. </param>
-        /// <param name="advisorRecommendationTypeId"> Recommendation Type Id for the recommendation. </param>
-        /// <param name="rbacAssignmentError"> Last RBAC assignment error, if any. </param>
-        /// <param name="monitoringRbacAssignmentError"> Monitoring RBAC assignment error, if any. </param>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="drillType"> The discriminator for the Drill Resource object hierarchy. Matches the parent Drill type. </param>
-        /// <param name="faultEligibility">
-        /// Normal fault eligibility for a drill resource. Currently populated for regional resources only.
-        /// Omitted until evaluated. Eligibility does not indicate inclusion or readiness,
-        /// and force inclusion does not change this value.
-        /// </param>
-        /// <param name="faultIneligibleReason">
-        /// Reason the resource is ineligible under normal fault inclusion policy. Currently populated for regional resources only.
-        /// Contains the single applicable recovery-plan reason when Ineligible.
-        /// Omitted when Eligible, Unknown, or not yet evaluated. Failed or incomplete recovery-plan reads do not establish non-inclusion.
-        /// Binding and permission errors are reported separately in attentionReason and error fields.
-        /// </param>
-        /// <returns> A new <see cref="Models.DrillResourceProperties"/> instance for mocking. </returns>
-        public static DrillResourceProperties DrillResourceProperties(ResourceIdentifier resourceId = default, ResourceType resourceType = default, IEnumerable<string> activeLocations = default, IEnumerable<string> recoveryLocations = default, DrillResourceInclusionState? inclusionState = default, ResourceInclusionState? recoveryPlanInclusionState = default, RecoveryPlanExclusionReason? recoveryPlanExclusionReason = default, ResourceProtectionSolutionType? resourceProtectionSolutionType = default, DrillResourceReadinessState? readinessState = default, DrillResourceFaultState? faultState = default, FaultProperties faultProperties = default, DrillResourceForceInclusionState? forceInclusionState = default, DrillResourceAttentionReason attentionReason = default, string advisorRecommendationTypeId = default, ResilienceManagementErrorDetail rbacAssignmentError = default, ResilienceManagementErrorDetail monitoringRbacAssignmentError = default, ResilienceManagementProvisioningState? provisioningState = default, string drillType = default, FaultEligibility? faultEligibility = default, FaultIneligibleReason? faultIneligibleReason = default)
-        {
-            activeLocations ??= new ChangeTrackingList<string>();
-            recoveryLocations ??= new ChangeTrackingList<string>();
-
-            return new UnknownDrillResourceProperties(
-                resourceId,
-                resourceType,
-                (activeLocations ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
-                inclusionState,
-                recoveryPlanInclusionState,
-                recoveryPlanExclusionReason,
-                resourceProtectionSolutionType,
-                readinessState,
-                faultState,
-                faultProperties,
-                forceInclusionState,
-                attentionReason,
-                advisorRecommendationTypeId,
-                rbacAssignmentError,
-                monitoringRbacAssignmentError,
-                provisioningState,
-                drillType is null ? default : new DrillType(drillType),
-                faultEligibility,
-                faultIneligibleReason,
-                default);
-        }
-
         /// <summary> Reason why the Drill resource is in NeedsAttention state. </summary>
         /// <param name="faultRbacOnTargetResource"> Chaos Resource MSI does not have the desired RBAC on the resource. </param>
         /// <param name="runbookFaultRbacOnTargets"> RBAC required by AutomationAccount for runbook MSI not setup on the target resources. </param>
@@ -2000,82 +1767,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             resourceState ??= new ChangeTrackingList<DrillResourceState>();
 
             return new DrillResourceAttentionReason(faultRbacOnTargetResource, runbookFaultRbacOnTargets, monitoringRbacOnTargets, (resourceState ?? new ChangeTrackingList<DrillResourceState>()).ToList(), default);
-        }
-
-        /// <summary> Properties of a resource in a regional Resiliency Drill. </summary>
-        /// <param name="resourceId"> ARM Id of the underlying resource. </param>
-        /// <param name="resourceType"> Type of the Drill resource. </param>
-        /// <param name="activeLocations"> Active location and zones of the Azure resource. </param>
-        /// <param name="recoveryLocations"> List of recovery locations and zones of the Azure resource. </param>
-        /// <param name="inclusionState"> Inclusion State of the Drill resource in Drill. </param>
-        /// <param name="recoveryPlanInclusionState"> Inclusion State of the Drill resource in Recovery Plan. </param>
-        /// <param name="recoveryPlanExclusionReason"> Exclusion reason of the Drill resource in Recovery Plan. </param>
-        /// <param name="resourceProtectionSolutionType"> Protection Solution Type of the Drill resource. </param>
-        /// <param name="readinessState"> Readiness State of the Drill resource. </param>
-        /// <param name="faultState"> Fault State of the Drill resource. </param>
-        /// <param name="faultProperties"> Fault Properties. </param>
-        /// <param name="forceInclusionState"> ForceInclusion status for this resource. Has the customer forceIncluded it?. </param>
-        /// <param name="attentionReason"> Attention reason if the Status is 'NeedsAttention'. </param>
-        /// <param name="advisorRecommendationTypeId"> Recommendation Type Id for the recommendation. </param>
-        /// <param name="rbacAssignmentError"> Last RBAC assignment error, if any. </param>
-        /// <param name="monitoringRbacAssignmentError"> Monitoring RBAC assignment error, if any. </param>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="faultEligibility">
-        /// Normal fault eligibility for a drill resource. Currently populated for regional resources only.
-        /// Omitted until evaluated. Eligibility does not indicate inclusion or readiness,
-        /// and force inclusion does not change this value.
-        /// </param>
-        /// <param name="faultIneligibleReason">
-        /// Reason the resource is ineligible under normal fault inclusion policy. Currently populated for regional resources only.
-        /// Contains the single applicable recovery-plan reason when Ineligible.
-        /// Omitted when Eligible, Unknown, or not yet evaluated. Failed or incomplete recovery-plan reads do not establish non-inclusion.
-        /// Binding and permission errors are reported separately in attentionReason and error fields.
-        /// </param>
-        /// <param name="regionalResiliencyStatus">
-        /// Regional resiliency status reported by the selected regional protection solution.
-        /// Resilient corresponds to an available true posture value; NotResilient corresponds to an available false value.
-        /// Omitted when the posture is unknown or unavailable; unavailable data is not reported as NotResilient.
-        /// </param>
-        /// <param name="replicationMode">
-        /// Replication mode of the selected regional protection solution.
-        /// Omitted when no applicable mode is available.
-        /// </param>
-        /// <param name="advisorRegionalRecommendationId">
-        /// Azure resource ID of the matching regional Advisor recommendation instance.
-        /// The recommendation type is identified separately by advisorRecommendationTypeId.
-        /// Omitted when no matching recommendation exists.
-        /// </param>
-        /// <returns> A new <see cref="Models.RegionalDrillResourceProperties"/> instance for mocking. </returns>
-        public static RegionalDrillResourceProperties RegionalDrillResourceProperties(ResourceIdentifier resourceId = default, ResourceType resourceType = default, IEnumerable<string> activeLocations = default, IEnumerable<string> recoveryLocations = default, DrillResourceInclusionState? inclusionState = default, ResourceInclusionState? recoveryPlanInclusionState = default, RecoveryPlanExclusionReason? recoveryPlanExclusionReason = default, ResourceProtectionSolutionType? resourceProtectionSolutionType = default, DrillResourceReadinessState? readinessState = default, DrillResourceFaultState? faultState = default, FaultProperties faultProperties = default, DrillResourceForceInclusionState? forceInclusionState = default, DrillResourceAttentionReason attentionReason = default, string advisorRecommendationTypeId = default, ResilienceManagementErrorDetail rbacAssignmentError = default, ResilienceManagementErrorDetail monitoringRbacAssignmentError = default, ResilienceManagementProvisioningState? provisioningState = default, FaultEligibility? faultEligibility = default, FaultIneligibleReason? faultIneligibleReason = default, RegionalResiliencyStatus? regionalResiliencyStatus = default, ReplicationMode? replicationMode = default, ResourceIdentifier advisorRegionalRecommendationId = default)
-        {
-            activeLocations ??= new ChangeTrackingList<string>();
-            recoveryLocations ??= new ChangeTrackingList<string>();
-
-            return new RegionalDrillResourceProperties(
-                resourceId,
-                resourceType,
-                (activeLocations ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
-                inclusionState,
-                recoveryPlanInclusionState,
-                recoveryPlanExclusionReason,
-                resourceProtectionSolutionType,
-                readinessState,
-                faultState,
-                faultProperties,
-                forceInclusionState,
-                attentionReason,
-                advisorRecommendationTypeId,
-                rbacAssignmentError,
-                monitoringRbacAssignmentError,
-                provisioningState,
-                DrillType.Regional,
-                faultEligibility,
-                faultIneligibleReason,
-                default,
-                regionalResiliencyStatus,
-                replicationMode,
-                advisorRegionalRecommendationId);
         }
 
         /// <summary> DrillRun resource. </summary>
@@ -2185,11 +1876,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Definition of a resilience goal requirement copied from the goal assignment. </summary>
-        /// <param name="isZonalResiliencyRequired"> Whether the goal is required for the service group. </param>
+        /// <param name="isRequired"> Whether the goal is required for the service group. </param>
         /// <returns> A new <see cref="Models.UnifiedResilienceItemGoalRequirement"/> instance for mocking. </returns>
-        public static UnifiedResilienceItemGoalRequirement UnifiedResilienceItemGoalRequirement(bool isZonalResiliencyRequired = default)
+        public static UnifiedResilienceItemGoalRequirement UnifiedResilienceItemGoalRequirement(bool isRequired = default)
         {
-            return new UnifiedResilienceItemGoalRequirement(isZonalResiliencyRequired, default);
+            return new UnifiedResilienceItemGoalRequirement(isRequired, default);
         }
 
         /// <summary> Definition of the resiliency posture computed for the unified resilience item. </summary>
@@ -2329,204 +2020,32 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             return new UsagePlanEnrollmentProperties(serviceGroupId, provisioningState, errorDetails, default);
         }
 
-        /// <summary> Properties of the recovery orchestration group. </summary>
-        /// <param name="groupUniqueId"> A unique id for the recovery orchestration group, which is a GUID. </param>
-        /// <param name="orderId"> The order ID of the recovery orchestration group. </param>
-        /// <param name="description"> A description of the recovery orchestration group. </param>
-        /// <param name="preActions"> Pre-actions for the recovery orchestration group. </param>
-        /// <param name="postActions"> Post-actions for the recovery orchestration group. </param>
-        /// <returns> A new <see cref="Models.RecoveryGroupProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static RecoveryGroupProperties RecoveryGroupProperties(string groupUniqueId, int orderId, string description, IEnumerable<RecoveryGroupBaseAction> preActions, IEnumerable<RecoveryGroupBaseAction> postActions)
+        /// <summary> Recovery configuration for a SQL database in an Azure virtual machine. </summary>
+        /// <param name="workloadType"> The workload type represented by this configuration. </param>
+        /// <param name="recoveryType"> The database recovery behavior. Defaults to recovery at an alternate location. </param>
+        /// <param name="targetNamePrefix"> The prefix used when naming recovered databases. </param>
+        /// <param name="targetDirectoryForFileRestore"> The target directory location for restoring a database as files. </param>
+        /// <param name="targetVirtualMachineId"> The Azure resource identifier of the target virtual machine. </param>
+        /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
+        /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
+        /// <param name="instanceName"> The target database instance name. </param>
+        /// <param name="isNonRecoverable"> Indicates whether the database is left in the NORECOVERY state after restore. </param>
+        /// <param name="targetPhysicalPath"> The target physical directory path on the target virtual machine where the restored database data (.mdf), log (.ldf), and secondary data (.ndf) files are placed. </param>
+        /// <returns> A new <see cref="Models.SqlDatabaseInAzureVmRecoveryConfiguration"/> instance for mocking. </returns>
+        public static SqlDatabaseInAzureVmRecoveryConfiguration SqlDatabaseInAzureVmRecoveryConfiguration(string workloadType, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, DatabaseOverwriteOption? overwriteOption, string instanceName, bool? isNonRecoverable, string targetPhysicalPath = default)
         {
-            return new RecoveryGroupProperties(
-                groupUniqueId,
-                orderId,
-                description,
-                (preActions ?? new ChangeTrackingList<RecoveryGroupBaseAction>()).ToList(),
-                (postActions ?? new ChangeTrackingList<RecoveryGroupBaseAction>()).ToList(),
+            return new SqlDatabaseInAzureVmRecoveryConfiguration(
+                workloadType is null ? default : new WorkloadType(workloadType),
                 default,
-                default);
-        }
-
-        /// <summary> Job Error information. </summary>
-        /// <param name="errorCode"> A code representing the error. </param>
-        /// <param name="errorMessage"> A detailed message explaining the error. </param>
-        /// <param name="recommendations"> A list of recommendations to resolve the error. </param>
-        /// <returns> A new <see cref="Models.ResilienceManagementJobErrorInfo"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ResilienceManagementJobErrorInfo ResilienceManagementJobErrorInfo(string errorCode, string errorMessage, IEnumerable<string> recommendations)
-        {
-            return new ResilienceManagementJobErrorInfo(errorCode, errorMessage, (recommendations ?? new ChangeTrackingList<string>()).ToList(), default, default);
-        }
-
-        /// <summary> Additional information for job. </summary>
-        /// <param name="tasksList"> List of tasks associated with this job. </param>
-        /// <param name="dynamicErrorMessage"> Non localized error message on job execution. </param>
-        /// <returns> A new <see cref="Models.ResilienceManagementJobExtendedInfo"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ResilienceManagementJobExtendedInfo ResilienceManagementJobExtendedInfo(IEnumerable<ResilienceManagementJobTaskDetail> tasksList, string dynamicErrorMessage)
-        {
-            return new ResilienceManagementJobExtendedInfo((tasksList ?? new ChangeTrackingList<ResilienceManagementJobTaskDetail>()).ToList(), dynamicErrorMessage, default, default);
-        }
-
-        /// <summary> Properties of the Resiliency DrillRun. </summary>
-        /// <param name="status"> The current status of the job execution. </param>
-        /// <param name="startsOn"> The start time of the job execution. </param>
-        /// <param name="endsOn"> The end time of the job execution. </param>
-        /// <param name="duration"> The time elapsed during the execution of this job. </param>
-        /// <param name="errorDetails"> Details of any errors that occurred during the execution of this job. </param>
-        /// <param name="resourceId"> The resource for which this job was created. This is typically the resource that the job is intended to manage or operate on. </param>
-        /// <param name="operation"> The operation that this job is intended to perform. </param>
-        /// <param name="retryDetails"> Details of any retries that have been attempted for this job. </param>
-        /// <param name="jobExtendedInfo"> Additional information about the job. </param>
-        /// <param name="userComments"> User Comments. </param>
-        /// <param name="executionConfigurationsUserConsent"> User consent for performing recovery action. </param>
-        /// <param name="triggeredBy"> Indicates whether the job was triggered by the system or a user. </param>
-        /// <param name="drillId"> Parent Drill resource. </param>
-        /// <param name="drillMode"> Drill mode. </param>
-        /// <param name="attestation"> Attestation of this Drill Run. </param>
-        /// <param name="notes"> Notes for this Drill. </param>
-        /// <param name="supportedVerbsForStage"> Matrix of Actions supported on Operations. </param>
-        /// <param name="currentActiveOperationId"> The currently active operationID on this Drill Run. There can be only one active. </param>
-        /// <param name="report"> Summary of report generation for this Drill Run. </param>
-        /// <returns> A new <see cref="Models.DrillRunProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DrillRunProperties DrillRunProperties(ResilienceManagementJobStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, TimeSpan? duration, ResilienceManagementJobErrorInfo errorDetails, ResourceIdentifier resourceId, string operation, IEnumerable<ResilienceManagementJobRetryDetails> retryDetails, ResilienceManagementJobExtendedInfo jobExtendedInfo, IEnumerable<ResilienceManagementJobUserComment> userComments, RecoveryActionUserConsent? executionConfigurationsUserConsent, ResilienceManagementJobTriggeredBy? triggeredBy, ResourceIdentifier drillId, DrillMode? drillMode, DrillAttestation? attestation, IEnumerable<string> notes, IEnumerable<DrillRunStageSupportedVerbs> supportedVerbsForStage, string currentActiveOperationId, DrillReportSummary report)
-        {
-            return new DrillRunProperties(
-                status,
-                startsOn,
-                endsOn,
-                duration,
-                errorDetails,
-                resourceId,
-                operation,
-                (retryDetails ?? new ChangeTrackingList<ResilienceManagementJobRetryDetails>()).ToList(),
-                jobExtendedInfo,
-                (userComments ?? new ChangeTrackingList<ResilienceManagementJobUserComment>()).ToList(),
-                JobType.DrillRun,
-                executionConfigurationsUserConsent is null ? default : new ExecutionConfigurations(executionConfigurationsUserConsent.GetValueOrDefault(), default),
-                triggeredBy,
-                default,
-                drillId,
-                drillMode,
-                attestation,
-                (notes ?? new ChangeTrackingList<string>()).ToList(),
-                (supportedVerbsForStage ?? new ChangeTrackingList<DrillRunStageSupportedVerbs>()).ToList(),
-                currentActiveOperationId,
-                report,
-                default);
-        }
-
-        /// <summary> Properties of a recovery orchestration job resource associated with a recovery orchestration plan. </summary>
-        /// <param name="status"> The current status of the job execution. </param>
-        /// <param name="startsOn"> The start time of the job execution. </param>
-        /// <param name="endsOn"> The end time of the job execution. </param>
-        /// <param name="duration"> The time elapsed during the execution of this job. </param>
-        /// <param name="errorDetails"> Details of any errors that occurred during the execution of this job. </param>
-        /// <param name="resourceId"> The resource for which this job was created. This is typically the resource that the job is intended to manage or operate on. </param>
-        /// <param name="operation"> The operation that this job is intended to perform. </param>
-        /// <param name="retryDetails"> Details of any retries that have been attempted for this job. </param>
-        /// <param name="jobExtendedInfo"> Additional information about the job. </param>
-        /// <param name="userComments"> User Comments. </param>
-        /// <param name="jobId"> Id of the Job under which this job-resource exists. </param>
-        /// <param name="taskId"> Id of the job-task to which this job resource is associated. </param>
-        /// <param name="taskName"> Friendly name of the job-task to which this job resource is associated. </param>
-        /// <param name="provisioningState"> The provisioning state of the recovery job resource. </param>
-        /// <param name="protectionSolutionType"> A setting that indicates the protection solution selected. </param>
-        /// <param name="recoveryGroupActionSettings"> The recovery action settings. </param>
-        /// <returns> A new <see cref="Models.RecoveryJobResourceProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static RecoveryJobResourceProperties RecoveryJobResourceProperties(ResilienceManagementJobStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, TimeSpan? duration, ResilienceManagementJobErrorInfo errorDetails, ResourceIdentifier resourceId, string operation, IEnumerable<ResilienceManagementJobRetryDetails> retryDetails, ResilienceManagementJobExtendedInfo jobExtendedInfo, IEnumerable<ResilienceManagementJobUserComment> userComments, string jobId, string taskId, string taskName, ResilienceManagementProvisioningState? provisioningState, ResourceProtectionSolutionType? protectionSolutionType, RecoveryGroupActionSettings recoveryGroupActionSettings)
-        {
-            return new RecoveryJobResourceProperties(
-                status,
-                startsOn,
-                endsOn,
-                duration,
-                errorDetails,
-                resourceId,
-                operation,
-                (retryDetails ?? new ChangeTrackingList<ResilienceManagementJobRetryDetails>()).ToList(),
-                jobExtendedInfo,
-                (userComments ?? new ChangeTrackingList<ResilienceManagementJobUserComment>()).ToList(),
-                jobId,
-                taskId,
-                taskName,
-                JobResourceType.RecoveryPlan,
-                default,
-                provisioningState,
-                protectionSolutionType,
-                recoveryGroupActionSettings,
-                default);
-        }
-
-        /// <summary> Definition of Last Run properties. </summary>
-        /// <param name="lastRunOn"> Timestamp of the last run of this Drill. </param>
-        /// <param name="lastRunState"> Status of the last run of this Drill. </param>
-        /// <param name="lastRunDuration"> Timespan of the last run of this Drill. </param>
-        /// <param name="lastRunAttestation"> Attestation state of the last run of this Drill. </param>
-        /// <returns> A new <see cref="Models.DrillLastRunProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DrillLastRunProperties DrillLastRunProperties(DateTimeOffset? lastRunOn, ResilienceManagementJobStatus? lastRunState, TimeSpan? lastRunDuration, DrillAttestation? lastRunAttestation)
-        {
-            return new DrillLastRunProperties(
-                lastRunOn,
-                lastRunState,
-                lastRunDuration,
-                lastRunAttestation,
-                default,
-                default);
-        }
-
-        /// <summary> Properties of a resource in a regional Resiliency Drill. </summary>
-        /// <param name="resourceId"> ARM Id of the underlying resource. </param>
-        /// <param name="resourceType"> Type of the Drill resource. </param>
-        /// <param name="activeLocations"> Active location and zones of the Azure resource. </param>
-        /// <param name="recoveryLocations"> List of recovery locations and zones of the Azure resource. </param>
-        /// <param name="inclusionState"> Inclusion State of the Drill resource in Drill. </param>
-        /// <param name="recoveryPlanInclusionState"> Inclusion State of the Drill resource in Recovery Plan. </param>
-        /// <param name="recoveryPlanExclusionReason"> Exclusion reason of the Drill resource in Recovery Plan. </param>
-        /// <param name="resourceProtectionSolutionType"> Protection Solution Type of the Drill resource. </param>
-        /// <param name="readinessState"> Readiness State of the Drill resource. </param>
-        /// <param name="faultState"> Fault State of the Drill resource. </param>
-        /// <param name="faultProperties"> Fault Properties. </param>
-        /// <param name="forceInclusionState"> ForceInclusion status for this resource. Has the customer forceIncluded it?. </param>
-        /// <param name="attentionReason"> Attention reason if the Status is 'NeedsAttention'. </param>
-        /// <param name="advisorRecommendationTypeId"> Recommendation Type Id for the recommendation. </param>
-        /// <param name="rbacAssignmentError"> Last RBAC assignment error, if any. </param>
-        /// <param name="monitoringRbacAssignmentError"> Monitoring RBAC assignment error, if any. </param>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <returns> A new <see cref="Models.RegionalDrillResourceProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static RegionalDrillResourceProperties RegionalDrillResourceProperties(ResourceIdentifier resourceId, ResourceType resourceType, IEnumerable<string> activeLocations, IEnumerable<string> recoveryLocations, DrillResourceInclusionState? inclusionState, ResourceInclusionState? recoveryPlanInclusionState, RecoveryPlanExclusionReason? recoveryPlanExclusionReason, ResourceProtectionSolutionType? resourceProtectionSolutionType, DrillResourceReadinessState? readinessState, DrillResourceFaultState? faultState, FaultProperties faultProperties, DrillResourceForceInclusionState? forceInclusionState, DrillResourceAttentionReason attentionReason, string advisorRecommendationTypeId, ResilienceManagementErrorDetail rbacAssignmentError, ResilienceManagementErrorDetail monitoringRbacAssignmentError, ResilienceManagementProvisioningState? provisioningState)
-        {
-            return new RegionalDrillResourceProperties(
-                resourceId,
-                resourceType,
-                (activeLocations ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
-                inclusionState,
-                recoveryPlanInclusionState,
-                recoveryPlanExclusionReason,
-                resourceProtectionSolutionType,
-                readinessState,
-                faultState,
-                faultProperties,
-                forceInclusionState,
-                attentionReason,
-                advisorRecommendationTypeId,
-                rbacAssignmentError,
-                monitoringRbacAssignmentError,
-                provisioningState,
-                DrillType.Regional,
-                default,
-                default,
-                default,
-                default,
-                default,
-                default);
+                recoveryType,
+                targetNamePrefix,
+                targetDirectoryForFileRestore,
+                targetVirtualMachineId,
+                targetVaultId,
+                overwriteOption,
+                instanceName,
+                isNonRecoverable,
+                targetPhysicalPath);
         }
     }
 }

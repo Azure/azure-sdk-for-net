@@ -7,7 +7,7 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.ResilienceManagement;
+using Azure.Core;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
@@ -20,11 +20,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Initializes a new instance of <see cref="TargetScope"/>. </summary>
         /// <param name="subscriptionId"> The target Azure subscription identifier. </param>
         /// <param name="location"> The target Azure location. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="location"/> is null. </exception>
-        public TargetScope(Guid subscriptionId, string location)
+        public TargetScope(Guid subscriptionId, AzureLocation location)
         {
-            Argument.AssertNotNull(location, nameof(location));
-
             SubscriptionId = subscriptionId;
             Location = location;
         }
@@ -33,7 +30,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="subscriptionId"> The target Azure subscription identifier. </param>
         /// <param name="location"> The target Azure location. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TargetScope(Guid subscriptionId, string location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TargetScope(Guid subscriptionId, AzureLocation location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SubscriptionId = subscriptionId;
             Location = location;
@@ -44,6 +41,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public Guid SubscriptionId { get; set; }
 
         /// <summary> The target Azure location. </summary>
-        public string Location { get; set; }
+        public AzureLocation Location { get; set; }
     }
 }

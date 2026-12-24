@@ -83,10 +83,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             writer.WritePropertyName("requireZonalResiliency"u8);
             writer.WriteBooleanValue(IsZonalResiliencyRequired);
-            if (Optional.IsDefined(RequireRegionalResiliency))
+            if (Optional.IsDefined(IsRegionalResiliencyRequired))
             {
                 writer.WritePropertyName("requireRegionalResiliency"u8);
-                writer.WriteBooleanValue(RequireRegionalResiliency.Value);
+                writer.WriteBooleanValue(IsRegionalResiliencyRequired.Value);
             }
             if (Optional.IsDefined(RegionalObjectives))
             {
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 return null;
             }
             bool isZonalResiliencyRequired = default;
-            bool? requireRegionalResiliency = default;
+            bool? isRegionalResiliencyRequired = default;
             RegionalObjectives regionalObjectives = default;
             IList<ServiceLevelTarget> serviceLevelResources = default;
             ResilienceManagementProvisioningState? provisioningState = default;
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    requireRegionalResiliency = prop.Value.GetBoolean();
+                    isRegionalResiliencyRequired = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("regionalObjectives"u8))
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             return new GoalAssignmentProperties(
                 isZonalResiliencyRequired,
-                requireRegionalResiliency,
+                isRegionalResiliencyRequired,
                 regionalObjectives,
                 serviceLevelResources ?? new ChangeTrackingList<ServiceLevelTarget>(),
                 provisioningState,

@@ -1,14 +1,18 @@
 # Release History
 
-## 1.1.0-beta.2 (Unreleased)
+## 1.1.0-beta.2 (2026-12-24)
 
 ### Features Added
 
+- Added support for API version `2026-12-31-preview`, including restore, restore-readiness validation, and recovery-point selection operations with typed long-running operation results.
+- Added restore resource and group selectors with `Guid` identifiers and `RecoveryPointOn` timestamps, request-only recovery point policy overrides, and the latest cyber recovery restore-readiness status.
+- Added full/differential and combined log backup selections, SQL database target physical paths, and additional recovery job details.
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- Replaced the preview `RecoveryPointBackupType.Streaming` and `Log` values with `FullDifferential`, `FullDifferentialAndLog`, and `SnapshotAndLog`.
+- VM recovery resource group, virtual network, subnet, and storage account settings are now optional, removing their required constructor parameters.
+- Model factories accepting newer preview fields use distinct `With...` names to preserve the original GA signatures and optional calls.
 
 ## 1.1.0-beta.1 (2026-12-21)
 

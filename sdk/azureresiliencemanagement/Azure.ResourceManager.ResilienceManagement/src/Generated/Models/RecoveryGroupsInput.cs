@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.ResilienceManagement;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
@@ -19,11 +18,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="RecoveryGroupsInput"/>. </summary>
         /// <param name="recoveryGroupId"> The GUID identifying the recovery group within the recovery plan. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoveryGroupId"/> is null. </exception>
-        public RecoveryGroupsInput(string recoveryGroupId)
+        public RecoveryGroupsInput(Guid recoveryGroupId)
         {
-            Argument.AssertNotNull(recoveryGroupId, nameof(recoveryGroupId));
-
             RecoveryGroupId = recoveryGroupId;
         }
 
@@ -31,7 +27,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="recoveryGroupId"> The GUID identifying the recovery group within the recovery plan. </param>
         /// <param name="recoveryPointPolicy"> A request-only recovery point policy for the selected recovery group. An explicit resource recovery point selection takes precedence; this policy overrides operation and profile defaults. Restore and ValidateForRestore Exclude filters cannot specify a recovery group policy. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryGroupsInput(string recoveryGroupId, RecoveryPointPolicy recoveryPointPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryGroupsInput(Guid recoveryGroupId, RecoveryPointPolicy recoveryPointPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RecoveryGroupId = recoveryGroupId;
             RecoveryPointPolicy = recoveryPointPolicy;
@@ -39,7 +35,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> The GUID identifying the recovery group within the recovery plan. </summary>
-        public string RecoveryGroupId { get; }
+        public Guid RecoveryGroupId { get; }
 
         /// <summary> A request-only recovery point policy for the selected recovery group. An explicit resource recovery point selection takes precedence; this policy overrides operation and profile defaults. Restore and ValidateForRestore Exclude filters cannot specify a recovery group policy. </summary>
         public RecoveryPointPolicy RecoveryPointPolicy { get; set; }
