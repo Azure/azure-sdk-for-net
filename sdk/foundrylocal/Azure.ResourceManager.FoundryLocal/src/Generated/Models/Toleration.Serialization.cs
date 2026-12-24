@@ -90,10 +90,10 @@ namespace Azure.ResourceManager.FoundryLocal.Models
             }
             writer.WritePropertyName("effect"u8);
             writer.WriteStringValue(Effect.ToString());
-            if (Optional.IsDefined(TolerationSeconds))
+            if (Optional.IsDefined(TolerationDuration))
             {
                 writer.WritePropertyName("tolerationSeconds"u8);
-                writer.WriteNumberValue(TolerationSeconds.Value);
+                writer.WriteNumberValue(Convert.ToInt32(Math.Round(TolerationDuration.Value.TotalSeconds)));
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
             TolerationOperator @operator = default;
             string value = default;
             TolerationEffect effect = default;
-            int? tolerationSeconds = default;
+            TimeSpan? tolerationDuration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
                     {
                         continue;
                     }
-                    tolerationSeconds = prop.Value.GetInt32();
+                    tolerationDuration = TimeSpan.FromSeconds(prop.Value.GetInt32());
                     continue;
                 }
                 if (options.Format != "W")
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
                 @operator,
                 value,
                 effect,
-                tolerationSeconds,
+                tolerationDuration,
                 additionalBinaryDataProperties);
         }
     }

@@ -54,5 +54,36 @@ namespace Azure.ResourceManager.FoundryLocal.Tests
             Assert.That(restored.Cpu, Is.EqualTo(resources.Cpu));
             Assert.That(restored.Memory, Is.EqualTo(resources.Memory));
         }
+
+        [TestCase(0)]
+        [TestCase(60)]
+        [TestCase(int.MaxValue)]
+        public void TolerationDurationPreservesIntegerSeconds(int seconds)
+        {
+            var toleration = new Toleration("dedicated", TolerationOperator.Exists, TolerationEffect.NoExecute)
+            {
+                TolerationDuration = TimeSpan.FromSeconds(seconds)
+            };
+
+            BinaryData data = ModelReaderWriter.Write(toleration, ModelReaderWriterOptions.Json, AzureResourceManagerFoundryLocalContext.Default);
+            using JsonDocument document = JsonDocument.Parse(data);
+            Assert.That(document.RootElement.GetProperty("tolerationSeconds").GetInt32(), Is.EqualTo(seconds));
+            Assert.That(document.RootElement.TryGetProperty("tolerationDuration", out _), Is.False);
+
+            var restored = ModelReaderWriter.Read<Toleration>(data, ModelReaderWriterOptions.Json, AzureResourceManagerFoundryLocalContext.Default);
+            Assert.That(restored.TolerationDuration, Is.EqualTo(toleration.TolerationDuration));
+        }
+
+        [Test]
+        public void UnsetTolerationDurationPreservesIndefiniteTolerance()
+        {
+            var toleration = new Toleration("dedicated", TolerationOperator.Exists, TolerationEffect.NoExecute);
+            BinaryData data = ModelReaderWriter.Write(toleration, ModelReaderWriterOptions.Json, AzureResourceManagerFoundryLocalContext.Default);
+            using JsonDocument document = JsonDocument.Parse(data);
+            Assert.That(document.RootElement.TryGetProperty("tolerationSeconds", out _), Is.False);
+
+            var restored = ModelReaderWriter.Read<Toleration>(data, ModelReaderWriterOptions.Json, AzureResourceManagerFoundryLocalContext.Default);
+            Assert.That(restored.TolerationDuration, Is.Null);
+        }
     }
 }

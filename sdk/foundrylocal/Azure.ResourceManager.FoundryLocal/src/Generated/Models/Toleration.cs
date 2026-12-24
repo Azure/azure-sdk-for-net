@@ -36,15 +36,15 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         /// <param name="operator"> `Equal` matches key and value; `Exists` matches the key only. </param>
         /// <param name="value"> Taint value. Required when `operator` is `Equal`. </param>
         /// <param name="effect"> Taint effect to tolerate. </param>
-        /// <param name="tolerationSeconds"> Seconds to tolerate the taint. Valid only for `NoExecute`. </param>
+        /// <param name="tolerationDuration"> Seconds to tolerate the taint. Valid only for `NoExecute`. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal Toleration(string key, TolerationOperator @operator, string value, TolerationEffect effect, int? tolerationSeconds, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Toleration(string key, TolerationOperator @operator, string value, TolerationEffect effect, TimeSpan? tolerationDuration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Key = key;
             Operator = @operator;
             Value = value;
             Effect = effect;
-            TolerationSeconds = tolerationSeconds;
+            TolerationDuration = tolerationDuration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -61,6 +61,6 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         public TolerationEffect Effect { get; set; }
 
         /// <summary> Seconds to tolerate the taint. Valid only for `NoExecute`. </summary>
-        public int? TolerationSeconds { get; set; }
+        public TimeSpan? TolerationDuration { get; set; }
     }
 }

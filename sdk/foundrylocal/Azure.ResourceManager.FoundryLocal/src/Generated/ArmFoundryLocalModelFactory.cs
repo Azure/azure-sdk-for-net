@@ -209,16 +209,16 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         /// <param name="operator"> `Equal` matches key and value; `Exists` matches the key only. </param>
         /// <param name="value"> Taint value. Required when `operator` is `Equal`. </param>
         /// <param name="effect"> Taint effect to tolerate. </param>
-        /// <param name="tolerationSeconds"> Seconds to tolerate the taint. Valid only for `NoExecute`. </param>
+        /// <param name="tolerationDuration"> Seconds to tolerate the taint. Valid only for `NoExecute`. </param>
         /// <returns> A new <see cref="Models.Toleration"/> instance for mocking. </returns>
-        public static Toleration Toleration(string key = default, TolerationOperator @operator = default, string value = default, TolerationEffect effect = default, int? tolerationSeconds = default)
+        public static Toleration Toleration(string key = default, TolerationOperator @operator = default, string value = default, TolerationEffect effect = default, TimeSpan? tolerationDuration = default)
         {
             return new Toleration(
                 key,
                 @operator,
                 value,
                 effect,
-                tolerationSeconds,
+                tolerationDuration,
                 default);
         }
 
