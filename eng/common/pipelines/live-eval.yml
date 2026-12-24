@@ -1,4 +1,4 @@
-# Live-tier eval CI: nightly end-to-end run of the live workflow scenarios against the real
+# Live-tier eval CI: nightly run of live workflow scenarios and customization tool evals against the real
 # azsdk-cli MCP and real Azure DevOps (writes confined to a test area).
 
 # Nightly only — no CI/PR trigger.
@@ -35,18 +35,15 @@ extends:
     TestType: live
     vallyRoot: evals
     evalGlobs:
-      - 'workflows/live/*.eval.yaml'
+      - 'workflows/live/**/*.eval.yaml'
     # Run each shard under AzureCLI@2 so the real MCP's DevOps calls are authenticated.
     UseAzSdkAuthentication: true
     azureSubscription: ${{ variables.EvalAzureSubscription }}
     failOnFailedTests: true
     # Live scenarios are end-to-end, so give each shard more headroom than the report-only tiers.
     shardTimeoutInMinutes: 45
-    # Pass-rate gate for `vally eval`. This tier gates (failOnFailedTests: true), so the threshold
-    # is the real bar the nightly run must clear; raise it here as live coverage stabilizes.
+    # Default gate for live evals; the customization shard sets its own threshold in a separate step.
     threshold: 0.8
-    # This repo needs no repo-specific setup (the live MCP is built by the common BuildMcp job).
-    # A spec/language repo that must start its own bot / server / MCP copies the example hook and
-    # points these at it — see eng/common/pipelines/templates/steps/eval-hook-example.yml.
-    # preEvalTemplate: /eng/pipelines/eval/start-my-bot.yml
-    # postEvalTemplate: /eng/pipelines/eval/stop-my-bot.yml
+    # Use repo-specific setup when configured; otherwise use the shared live preparation.
+    preEvalTemplate: ${{ coalesce(variables.EvalPreTemplate, '/eng/common/pipelines/templates/steps/eval-live-prepare.yml') }}
+    postEvalTemplate: /eng/common/pipelines/templates/steps/eval-live-cleanup.yml
