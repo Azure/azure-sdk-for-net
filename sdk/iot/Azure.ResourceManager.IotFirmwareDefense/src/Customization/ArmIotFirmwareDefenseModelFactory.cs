@@ -2,17 +2,78 @@
 // Licensed under the MIT License.
 
 using System;
-using System.ComponentModel;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.IotFirmwareDefense.Models
 {
     /// <summary> Model factory for models. </summary>
+    // TypeSpec orders the flattened provisioning state before SKU. Keep the
+    // published SKU-before-state factory with optional arguments, rather than
+    // introducing a reordered overload that makes named/default calls ambiguous.
+    [CodeGenSuppress("FirmwareAnalysisWorkspaceData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(FirmwareProvisioningState?), typeof(IotFirmwareDefenseSku))]
     public static partial class ArmIotFirmwareDefenseModelFactory
     {
+        /// <summary> Initializes a new instance of <see cref="IotFirmwareDefense.FirmwareAnalysisWorkspaceData"/>. </summary>
+        /// <param name="id"> The resource identifier. </param>
+        /// <param name="name"> The resource name. </param>
+        /// <param name="resourceType"> The resource type. </param>
+        /// <param name="systemData"> Resource system metadata. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="sku"> Resource SKU. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <returns> A workspace for mocking. </returns>
+        public static FirmwareAnalysisWorkspaceData FirmwareAnalysisWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IotFirmwareDefenseSku sku = default, FirmwareProvisioningState? provisioningState = default) =>
+            new FirmwareAnalysisWorkspaceData(id, name, resourceType, systemData, tags ?? new ChangeTrackingDictionary<string, string>(), location,
+                provisioningState is null ? default : new WorkspaceProperties(provisioningState, default), sku, default);
+
+        // The GA factory's optional parameters and their order are source API.
+        // The new CVE fields make the generated compatibility overload required;
+        // retain the original optional signature and explicitly call the new factory.
+        /// <summary> Initializes a new instance of <see cref="Models.CveResult"/>. </summary>
+        /// <param name="id"> The resource identifier. </param>
+        /// <param name="name"> The resource name. </param>
+        /// <param name="resourceType"> The resource type. </param>
+        /// <param name="systemData"> Resource system metadata. </param>
+        /// <param name="cveId"> ID of the CVE result. </param>
+        /// <param name="componentId"> ID of the affected component. </param>
+        /// <param name="componentName"> Name of the affected component. </param>
+        /// <param name="componentVersion"> Version of the affected component. </param>
+        /// <param name="severity"> Severity of the CVE. </param>
+        /// <param name="cveName"> Name of the CVE. </param>
+        /// <param name="component"> Legacy component details. </param>
+        /// <param name="cvssScore"> Legacy effective CVSS score. </param>
+        /// <param name="cvssV2Score"> Legacy CVSS version 2 score. </param>
+        /// <param name="cvssV3Score"> Legacy CVSS version 3 score. </param>
+        /// <param name="cvssVersion"> Legacy CVSS version. </param>
+        /// <param name="effectiveCvssScore"> Effective CVSS score. </param>
+        /// <param name="effectiveCvssVersion"> Effective CVSS version. </param>
+        /// <param name="cvssScores"> All known CVSS scores. </param>
+        /// <param name="links"> CVE reference links. </param>
+        /// <param name="description"> CVE description. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <returns> A CVE result for mocking. </returns>
+        public static CveResult CveResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string cveId = default, string componentId = default, string componentName = default, string componentVersion = default, string severity = default, string cveName = default, CveComponent component = default, string cvssScore = default, string cvssV2Score = default, string cvssV3Score = default, string cvssVersion = default, float? effectiveCvssScore = default, int? effectiveCvssVersion = default, IEnumerable<CvssScore> cvssScores = default, IEnumerable<CveLink> links = default, string description = default, FirmwareProvisioningState? provisioningState = default) =>
+            CveResult(id, name, resourceType, systemData, cveId, componentId, componentName, componentVersion, severity, cveName, component, cvssScore, cvssV2Score, cvssV3Score, cvssVersion,
+                effectiveCvssScore: effectiveCvssScore,
+                effectiveCvssVersion: effectiveCvssVersion,
+                effectiveVectorString: default,
+                effectiveExploitMaturity: default,
+                cvssScores: cvssScores,
+                links: links,
+                description: description,
+                epss: default,
+                cwes: default,
+                kev: default,
+                fixedInVersions: default,
+                publishedOn: default,
+                provisioningState: provisioningState);
+
         /// <summary> Initializes a new instance of <see cref="Models.BinaryHardeningResult"/>. </summary>
         /// <param name="id"> The id. </param>
         /// <param name="name"> The name. </param>
@@ -38,7 +99,9 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
                 resourceType: resourceType,
                 systemData: systemData,
                 binaryHardeningId: binaryHardeningId,
-                securityHardeningFeatures: new BinaryHardeningFeatures(nxFlag, pieFlag, relroFlag, canaryFlag, strippedFlag, serializedAdditionalRawData: null),
+                // Preserve the GA flag overload; TypeSpec renamed the internal
+                // extension-data parameter without changing these wire values.
+                securityHardeningFeatures: new BinaryHardeningFeatures(nxFlag, pieFlag, relroFlag, canaryFlag, strippedFlag, additionalBinaryDataProperties: null),
                 executableArchitecture: architecture,
                 filePath: filePath,
                 executableClass: @class,
@@ -215,11 +278,14 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CveSummary CveSummary(long? critical = null, long? high = null, long? medium = null, long? low = null, long? unknown = null) =>
             CveSummary(
-                critical: critical,
-                high: high,
-                medium: medium,
-                low: low,
-                unknown: unknown);
+                criticalCveCount: critical,
+                highCveCount: high,
+                mediumCveCount: medium,
+                lowCveCount: low,
+                // Use the current count names; the old names select this same
+                // compatibility overload instead of constructing a summary.
+                unknownCveCount: unknown,
+                provisioningState: default);
 
         /// <summary> Initializes a new instance of <see cref="Models.BinaryHardeningSummary"/>. </summary>
         /// <param name="totalFiles"> Total number of binaries that were analyzed. </param>
