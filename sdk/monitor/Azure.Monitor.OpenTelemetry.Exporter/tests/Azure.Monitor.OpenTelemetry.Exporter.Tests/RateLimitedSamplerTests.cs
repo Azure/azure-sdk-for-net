@@ -227,4 +227,37 @@ public class RateLimitedSamplerTests
         // We would expect all spans to be sampled in.
         Assert.True(sampledin == 50, $"Expected 50 spans to be sampled in, but got {sampledin}.");
     }
+
+    [Fact]
+    public void FirstSpanImmediatelyAfterConstructionIsSampled()
+    {
+        var sampler = new RateLimitedSampler(5);
+        var parentContext = default(ActivityContext);
+        var samplingParams = new SamplingParameters(parentContext, ActivityTraceId.CreateRandom(), "TestActivity", ActivityKind.Internal);
+
+        var result = sampler.ShouldSample(samplingParams);
+
+        Assert.Equal(SamplingDecision.RecordAndSample, result.Decision);
+    }
+
+    [Fact]
+    public void BurstImmediatelyAfterConstructionIsStillRateLimited()
+    {
+        var sampler = new RateLimitedSampler(5);
+        int sampledIn = 0;
+        var parentContext = default(ActivityContext);
+
+        for (int i = 0; i < 100; i++)
+        {
+            var traceId = ActivityTraceId.CreateRandom();
+            var samplingParams = new SamplingParameters(parentContext, traceId, $"TestActivity_{i}", ActivityKind.Internal);
+            var result = sampler.ShouldSample(samplingParams);
+            if (result.Decision == SamplingDecision.RecordAndSample)
+            {
+                sampledIn++;
+            }
+        }
+
+        Assert.True(sampledIn <= 25, $"Expected at most 25 spans to be sampled in, but got {sampledIn}.");
+    }
 }

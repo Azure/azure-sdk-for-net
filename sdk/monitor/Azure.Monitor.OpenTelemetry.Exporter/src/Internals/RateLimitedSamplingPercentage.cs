@@ -40,7 +40,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
 
         private State UpdateState(State oldState, long currentNanoTime)
         {
-            if (currentNanoTime <= oldState.LastNanoTime)
+            if (currentNanoTime <= oldState.LastNanoTime && oldState.EffectiveWindowCount != 0)
             {
                 return new State(
                     oldState.EffectiveWindowCount + 1,
@@ -48,6 +48,17 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
                     oldState.LastNanoTime);
             }
             long nanoTimeDelta = currentNanoTime - oldState.LastNanoTime;
+
+            // On the first decision, the window starts empty, so a trace that starts shortly after
+            // construction would get a probability based only on the sampler's age. Treat the
+            // initial elapsed time as at least the time needed for one trace at the configured
+            // rate (capped at one second, so very low rates are not guaranteed a sample).
+            if (oldState.EffectiveWindowCount == 0 && _targetTracesPerNanosecondLimit > 0)
+            {
+                long initialNanoTimeDelta = (long)Math.Ceiling(Math.Min(1_000_000_000.0, 1.0 / _targetTracesPerNanosecondLimit));
+                nanoTimeDelta = Math.Max(nanoTimeDelta, initialNanoTimeDelta);
+            }
+
             double decayFactor = Math.Exp(-nanoTimeDelta * _inverseAdaptationTimeNanos);
             double currentEffectiveWindowCount = oldState.EffectiveWindowCount * decayFactor + 1;
             double currentEffectiveWindowNanos = oldState.EffectiveWindowNanos * decayFactor + nanoTimeDelta;
