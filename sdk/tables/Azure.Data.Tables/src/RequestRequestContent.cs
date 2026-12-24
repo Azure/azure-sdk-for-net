@@ -112,54 +112,91 @@ namespace Azure.Data.Tables
                 }
             }
 
-            // We serialize header to a StringBuilder so that we can determine the length
-            // following the pattern for HttpContent to try and determine the message length.
-            // The perf overhead is no larger than for the other HttpContent implementations.
-            byte[] header = SerializeHeader();
-            length += header.Length;
+            HeaderWriter writer = default;
+            WriteHeader(ref writer);
+            length += writer.Length;
             return true;
         }
 
+        /// <summary>
+        /// Builds the complete UTF-8 header for a single stream write.
+        /// </summary>
         private byte[] SerializeHeader()
         {
             StringBuilder message = new StringBuilder(DefaultHeaderAllocation);
-
-            SerializeRequestLine(message, _request);
-            SerializeHeaderFields(message, _request.Headers);
-            message.Append(CRLF);
+            var writer = new HeaderWriter(message);
+            WriteHeader(ref writer);
             return Encoding.UTF8.GetBytes(message.ToString());
         }
 
         /// <summary>
-        /// Serializes the HTTP request line.
+        /// Emits the shared HTTP header layout with whole fields separated by ASCII delimiters.
+        /// The delimiters keep UTF-8 surrogate fallback independent between fields.
         /// </summary>
-        /// <param name="message">Where to write the request line.</param>
-        /// <param name="request">The HTTP request.</param>
-        private static void SerializeRequestLine(StringBuilder message, Request request)
+        /// <param name="writer">The per-call counting or building state.</param>
+        private void WriteHeader(ref HeaderWriter writer)
         {
-            Argument.AssertNotNull(message, nameof(message));
-            message.Append(request.Method + SP);
-            message.Append(request.Uri.ToString() + SP);
-            message.Append("HTTP/1.1" + CRLF);
+            writer.Append(_request.Method.ToString());
+            writer.Append(SP);
+            writer.Append(_request.Uri.ToString());
+            writer.Append(SP);
+            writer.Append("HTTP/1.1");
+            writer.Append(CRLF);
 
             // Only insert host header if not already present.
-            if (!request.Headers.TryGetValue("Host", out _))
+            if (!_request.Headers.TryGetValue("Host", out _))
             {
-                message.Append("Host" + ColonSP + request.Uri.Host + CRLF);
+                writer.Append("Host");
+                writer.Append(ColonSP);
+                writer.Append(_request.Uri.Host);
+                writer.Append(CRLF);
             }
+
+            foreach (HttpHeader header in _request.Headers)
+            {
+                writer.Append(header.Name);
+                writer.Append(ColonSP);
+                writer.Append(header.Value);
+                writer.Append(CRLF);
+            }
+
+            writer.Append(CRLF);
         }
 
         /// <summary>
-        /// Serializes the header fields.
+        /// A default writer counts UTF-8 bytes; a writer with a builder appends fragments instead.
         /// </summary>
-        /// <param name="message">Where to write the status line.</param>
-        /// <param name="headers">The headers to write.</param>
-        private static void SerializeHeaderFields(StringBuilder message, RequestHeaders headers)
+        private struct HeaderWriter
         {
-            Argument.AssertNotNull(message, nameof(message));
-            foreach (HttpHeader header in headers)
+            private readonly StringBuilder _message;
+
+            /// <summary>
+            /// Initializes a writer that appends to the supplied header builder.
+            /// </summary>
+            public HeaderWriter(StringBuilder message)
             {
-                message.Append(header.Name + ColonSP + header.Value + CRLF);
+                _message = message;
+                Length = 0;
+            }
+
+            /// <summary>
+            /// Gets the accumulated UTF-8 byte count in counting mode.
+            /// </summary>
+            public long Length { get; private set; }
+
+            /// <summary>
+            /// Appends or counts a fragment, treating null like string concatenation.
+            /// </summary>
+            public void Append(string value)
+            {
+                if (_message != null)
+                {
+                    _message.Append(value);
+                }
+                else if (value != null)
+                {
+                    Length += Encoding.UTF8.GetByteCount(value);
+                }
             }
         }
 
