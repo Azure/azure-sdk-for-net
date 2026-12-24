@@ -2557,5 +2557,451 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(flattened!.Type.IsNullable, Is.True,
                 "Required value-type property flattened from an optional parent should be exposed as Nullable<T>");
         }
+
+        [TestCase("internal", false)]
+        [TestCase("internal", true)]
+        [TestCase("private", false)]
+        [TestCase("public", false)]
+        public void TestSafeFlattenExcludesAnnotatedCustomProperty(string visibility, bool nested)
+        {
+            var leafModel = InputFactory.Model("LeafModel", properties:
+                [InputFactory.Property("leaf", InputPrimitiveType.String, isRequired: true, serializedName: "leaf")]);
+            InputType valueType = nested ? leafModel : InputPrimitiveType.String;
+            var wrapperModel = InputFactory.Model("WrapperModel", properties:
+                [InputFactory.Property("value", valueType, isRequired: true, serializedName: "value")]);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper")]);
+            var customization = $$"""
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    [System.AttributeUsage(System.AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
+                    internal partial class CodeGenExcludeFromSafeFlattenAttribute : System.Attribute
+                    {
+                    }
+                }
+
+                namespace Samples.Models
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    public partial class WrapperModel
+                    {
+                        [CodeGenExcludeFromSafeFlatten]
+                        {{visibility}} float LegacyValue { get; set; }
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, wrapperModel, leafModel],
+                customizationSources: [customization]);
+            var wrapperProvider = plugin.Object.TypeFactory.CreateModel(wrapperModel)!;
+            var legacy = wrapperProvider.CustomCodeView?.Properties.SingleOrDefault(p => p.Name == "LegacyValue");
+            Assert.That(legacy, Is.Not.Null);
+            Assert.That(legacy!.WireInfo, Is.Null);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenApplied(parentProvider, $"{visibility} opted-out custom property");
+            var flattened = parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            Assert.That(flattened.Name, Is.EqualTo(nested ? "WrapperValueLeaf" : "WrapperValue"));
+            Assert.That(flattened.WireInfo?.SerializedName, Is.EqualTo(nested ? "leaf" : "value"));
+            var expectedModifier = visibility switch
+            {
+                "internal" => MethodSignatureModifiers.Internal,
+                "private" => MethodSignatureModifiers.Private,
+                "public" => MethodSignatureModifiers.Public,
+                _ => throw new ArgumentOutOfRangeException(nameof(visibility))
+            };
+            Assert.That(legacy.Modifiers.HasFlag(expectedModifier), Is.True, "Custom property visibility must remain unchanged.");
+        }
+
+        [Test]
+        public void TestSafeFlattenExcludesAnnotatedCustomPropertyAcrossChainedNestedModels()
+        {
+            // Mirrors FunctionsScaleAndConcurrency -> Triggers -> Http where Http has
+            // one generated public wire property and one opted-out internal compatibility property.
+            var httpModel = InputFactory.Model("TriggersHttpModel", properties:
+                [InputFactory.Property("perInstanceConcurrency", InputPrimitiveType.Int32, isRequired: false, serializedName: "perInstanceConcurrency")]);
+            var triggersModel = InputFactory.Model("TriggersModel", properties:
+                [InputFactory.Property("http", httpModel, isRequired: false, serializedName: "http")]);
+            var parentModel = InputFactory.Model("ScaleAndConcurrencyModel", properties:
+                [InputFactory.Property("triggers", triggersModel, isRequired: false, serializedName: "triggers")]);
+
+            var customization = """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    [System.AttributeUsage(System.AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
+                    internal partial class CodeGenExcludeFromSafeFlattenAttribute : System.Attribute
+                    {
+                    }
+                }
+
+                namespace Samples.Models
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    public partial class TriggersHttpModel
+                    {
+                        [CodeGenExcludeFromSafeFlatten]
+                        internal float HttpPerInstanceConcurrency { get; set; }
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, triggersModel, httpModel],
+                customizationSources: [customization]);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            var triggersProvider = plugin.Object.TypeFactory.CreateModel(triggersModel)!;
+            var httpProvider = plugin.Object.TypeFactory.CreateModel(httpModel)!;
+
+            RunVisitors(parentProvider);
+
+            var triggersFlattened = triggersProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            Assert.That(triggersFlattened.Name, Is.EqualTo("HttpPerInstanceConcurrency"));
+            var parentFlattened = parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            Assert.That(parentFlattened.Name, Is.EqualTo("TriggersHttpPerInstanceConcurrency"));
+            Assert.That(httpProvider.CustomCodeView?.Properties.SingleOrDefault(p => p.Name == "HttpPerInstanceConcurrency")?.Modifiers.HasFlag(MethodSignatureModifiers.Internal), Is.True);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void TestSafeFlattenExcludesAnnotatedCustomPropertyOnInheritedModel(bool customPropertyOnBase)
+        {
+            var baseProperties = customPropertyOnBase
+                ? Array.Empty<InputModelProperty>()
+                : [InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value")];
+            var derivedProperties = customPropertyOnBase
+                ? [InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value")]
+                : Array.Empty<InputModelProperty>();
+
+            var baseModel = InputFactory.Model("BaseWrapperModel", properties: baseProperties);
+            var derivedModel = InputFactory.Model("DerivedWrapperModel", baseModel: baseModel, properties: derivedProperties);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", derivedModel, isRequired: true, serializedName: "wrapper")]);
+
+            var targetClass = customPropertyOnBase ? "BaseWrapperModel" : "DerivedWrapperModel";
+            var customization = $$"""
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    [System.AttributeUsage(System.AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
+                    internal partial class CodeGenExcludeFromSafeFlattenAttribute : System.Attribute
+                    {
+                    }
+                }
+
+                namespace Samples.Models
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    public partial class {{targetClass}}
+                    {
+                        [CodeGenExcludeFromSafeFlatten]
+                        internal string LegacyHelper { get; set; }
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, derivedModel, baseModel],
+                customizationSources: [customization]);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenApplied(parentProvider, $"inherited model (customPropertyOnBase={customPropertyOnBase})");
+            var flattened = parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            Assert.That(flattened.Name, Is.EqualTo("WrapperValue"));
+        }
+
+        [TestCase("public")]
+        [TestCase("internal")]
+        public void TestSafeFlattenDoesNotExcludeWireBackedPropertyWhenAnnotated(string visibility)
+        {
+            var wrapperModel = InputFactory.Model("WrapperModel", properties:
+                [
+                    InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value"),
+                    InputFactory.Property("other", InputPrimitiveType.String, isRequired: false, serializedName: "other")
+                ]);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper")]);
+
+            var customization = $$"""
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    [System.AttributeUsage(System.AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
+                    internal partial class CodeGenExcludeFromSafeFlattenAttribute : System.Attribute
+                    {
+                    }
+                }
+
+                namespace Samples.Models
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    public partial class WrapperModel
+                    {
+                        [CodeGenExcludeFromSafeFlatten]
+                        {{visibility}} string Other { get; set; }
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, wrapperModel],
+                customizationSources: [customization]);
+
+            var wrapperProvider = plugin.Object.TypeFactory.CreateModel(wrapperModel)!;
+            var otherProperty = wrapperProvider.CanonicalView.Properties.Single(p => p.Name == "Other");
+            Assert.That(otherProperty.WireInfo, Is.Not.Null, "Precondition: customized wire property must retain WireInfo.");
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenSkipped(parentProvider, $"multiple wire properties with {visibility} annotated wire property");
+        }
+
+        [Test]
+        public void TestSafeFlattenStillSkippedWhenUnannotatedInternalPropertyCoexistsWithOptedOutProperty()
+        {
+            var wrapperModel = InputFactory.Model("WrapperModel", properties:
+                [InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value")]);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper")]);
+
+            var customization = """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    [System.AttributeUsage(System.AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
+                    internal partial class CodeGenExcludeFromSafeFlattenAttribute : System.Attribute
+                    {
+                    }
+                }
+
+                namespace Samples.Models
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    public partial class WrapperModel
+                    {
+                        [CodeGenExcludeFromSafeFlatten]
+                        internal float LegacyValue { get; set; }
+
+                        internal string UnannotatedState { get; set; }
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, wrapperModel],
+                customizationSources: [customization]);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenSkipped(parentProvider, "unannotated internal sibling alongside opted-out property");
+        }
+
+        [Test]
+        public void TestSafeFlattenIgnoresSameNamedAttributeFromDifferentNamespace()
+        {
+            var wrapperModel = InputFactory.Model("WrapperModel", properties:
+                [InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value")]);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper")]);
+
+            var customization = """
+                namespace Custom.OtherNamespace
+                {
+                    [System.AttributeUsage(System.AttributeTargets.Property)]
+                    internal sealed class CodeGenExcludeFromSafeFlattenAttribute : System.Attribute
+                    {
+                    }
+                }
+
+                namespace Samples.Models
+                {
+                    using Custom.OtherNamespace;
+
+                    public partial class WrapperModel
+                    {
+                        [CodeGenExcludeFromSafeFlatten]
+                        internal float LegacyValue { get; set; }
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, wrapperModel],
+                customizationSources: [customization]);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenSkipped(parentProvider, "attribute in unrelated namespace must not opt out");
+        }
+
+        [Test]
+        public void TestFilterAttributesForFlattenStripsExcludeFromSafeFlattenAttribute()
+        {
+            var wrapperModel = InputFactory.Model("WrapperModel", properties:
+                [InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value")]);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper")]);
+
+            var customization = """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    [System.AttributeUsage(System.AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
+                    internal partial class CodeGenExcludeFromSafeFlattenAttribute : System.Attribute
+                    {
+                    }
+                }
+
+                namespace Samples.Models
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    public partial class WrapperModel
+                    {
+                        [CodeGenExcludeFromSafeFlatten]
+                        public string Value { get; set; }
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, wrapperModel],
+                customizationSources: [customization]);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenApplied(parentProvider, "single wire property with redundant opt-out attribute");
+            var flattened = parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            Assert.That(
+                flattened.Attributes.Any(FlattenPropertyVisitor.IsExcludeFromSafeFlattenAttribute),
+                Is.False,
+                "CodeGenExcludeFromSafeFlattenAttribute must not leak onto flattened properties.");
+        }
+
+        [Test]
+        public void TestCodeGenExcludeFromSafeFlattenAttributeDefinitionIsRegisteredAndEmitsExpectedCode()
+        {
+            var (_, models) = InputResourceData.ClientWithResource();
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models);
+
+            var attributeProvider = plugin.Object.OutputLibrary.TypeProviders
+                .FirstOrDefault(p => p.Name == "CodeGenExcludeFromSafeFlattenAttribute");
+
+            Assert.That(attributeProvider, Is.Not.Null);
+            Assert.That(attributeProvider!.Type.Namespace, Is.EqualTo("Microsoft.TypeSpec.Generator.Customizations"));
+            Assert.That(attributeProvider.RelativeFilePath, Is.EqualTo(Path.Combine("src", "Generated", "Internal", "CodeGenExcludeFromSafeFlattenAttribute.cs")));
+
+            var content = new TypeProviderWriter(attributeProvider).Write().Content;
+            Assert.That(content, Does.Contain("namespace Microsoft.TypeSpec.Generator.Customizations"));
+            Assert.That(content, Does.Contain("AttributeTargets.Property"));
+            Assert.That(content, Does.Contain("AllowMultiple = false"));
+            Assert.That(content, Does.Contain("Inherited = false"));
+            Assert.That(content, Does.Contain("internal partial class CodeGenExcludeFromSafeFlattenAttribute : global::System.Attribute"));
+
+            var customCodeAttributeProviders = typeof(CodeModelGenerator).GetProperty(
+                "CustomCodeAttributeProviders",
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!
+                .GetValue(plugin.Object) as IReadOnlyList<TypeProvider>;
+            Assert.That(customCodeAttributeProviders!.Any(p => p.Name == "CodeGenExcludeFromSafeFlattenAttribute"), Is.True);
+        }
+
+        [Test]
+        public void TestSafeFlattenSkipsOptedOutModelTypedCustomProperty()
+        {
+            var helperModel = InputFactory.Model("HelperSinglePropModel", properties:
+                [InputFactory.Property("code", InputPrimitiveType.String, isRequired: true, serializedName: "code")]);
+            var wrapperModel = InputFactory.Model("WrapperModel", properties:
+                [InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value")]);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper")]);
+
+            var customization = """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    [System.AttributeUsage(System.AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
+                    internal partial class CodeGenExcludeFromSafeFlattenAttribute : System.Attribute
+                    {
+                    }
+                }
+
+                namespace Samples.Models
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    public partial class HelperSinglePropModel { }
+
+                    public partial class WrapperModel
+                    {
+                        [CodeGenExcludeFromSafeFlatten]
+                        internal HelperSinglePropModel LegacyHelper { get; set; }
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, wrapperModel, helperModel],
+                customizationSources: [customization]);
+
+            var wrapperProvider = plugin.Object.TypeFactory.CreateModel(wrapperModel)!;
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+
+            RunVisitors(parentProvider);
+
+            Assert.That(
+                wrapperProvider.Properties.OfType<FlattenedPropertyProvider>(),
+                Is.Empty,
+                "An opted-out custom model-typed property must not itself be safe-flattened onto the wrapper model.");
+            AssertSafeFlattenApplied(parentProvider, "model-typed opted-out custom property");
+            var flattened = parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            Assert.That(flattened.Name, Is.EqualTo("WrapperValue"));
+        }
+
+        [Test]
+        public void TestSafeFlattenSkippedWhenOnlyPropertyIsOptedOutCustomProperty()
+        {
+            var wrapperModel = InputFactory.Model("WrapperModel", properties: []);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper")]);
+
+            var customization = """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    [System.AttributeUsage(System.AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
+                    internal partial class CodeGenExcludeFromSafeFlattenAttribute : System.Attribute
+                    {
+                    }
+                }
+
+                namespace Samples.Models
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    public partial class WrapperModel
+                    {
+                        [CodeGenExcludeFromSafeFlatten]
+                        internal float LegacyValue { get; set; }
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, wrapperModel],
+                customizationSources: [customization]);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenSkipped(parentProvider, "model with only an opted-out custom property and no wire property");
+        }
     }
 }
