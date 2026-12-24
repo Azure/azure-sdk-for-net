@@ -16,6 +16,7 @@ namespace Azure.ResourceManager.Playwright
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(ManagedIdentity))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(PlaywrightFreeTrialProperties))]
     [ModelReaderWriterBuildable(typeof(PlaywrightNameAvailabilityContent))]
@@ -38,6 +39,8 @@ namespace Azure.ResourceManager.Playwright
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
+    [ModelReaderWriterBuildable(typeof(WebBotAuthSettings))]
+    [ModelReaderWriterBuildable(typeof(WebBotAuthSettingsUpdate))]
     public partial class AzureResourceManagerPlaywrightContext : ModelReaderWriterContext
     {
     }

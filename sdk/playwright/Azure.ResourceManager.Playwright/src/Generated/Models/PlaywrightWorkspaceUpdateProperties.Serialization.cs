@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Playwright;
 
 namespace Azure.ResourceManager.Playwright.Models
@@ -94,6 +95,43 @@ namespace Azure.ResourceManager.Playwright.Models
                 writer.WritePropertyName("storageUri"u8);
                 writer.WriteStringValue(StorageUri.AbsoluteUri);
             }
+            if (Optional.IsDefined(SessionArtifacts))
+            {
+                writer.WritePropertyName("sessionArtifacts"u8);
+                writer.WriteStringValue(SessionArtifacts.Value.ToString());
+            }
+            if (Optional.IsDefined(StorageIdentity))
+            {
+                writer.WritePropertyName("storageIdentity"u8);
+                writer.WriteObjectValue(StorageIdentity, options);
+            }
+            if (Optional.IsDefined(BrowserProxy))
+            {
+                writer.WritePropertyName("browserProxy"u8);
+                writer.WriteStringValue(BrowserProxy.Value.ToString());
+            }
+            if (Optional.IsDefined(BrowserProfile))
+            {
+                writer.WritePropertyName("browserProfile"u8);
+                writer.WriteStringValue(BrowserProfile.Value.ToString());
+            }
+            if (Optional.IsDefined(SubnetId, _subnetIdIsDefined))
+            {
+                if (SubnetId != null)
+                {
+                    writer.WritePropertyName("subnetId"u8);
+                    writer.WriteStringValue(SubnetId);
+                }
+                else
+                {
+                    writer.WriteNull("subnetId"u8);
+                }
+            }
+            if (Optional.IsDefined(WebBotAuth))
+            {
+                writer.WritePropertyName("webBotAuth"u8);
+                writer.WriteObjectValue(WebBotAuth, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -140,6 +178,13 @@ namespace Azure.ResourceManager.Playwright.Models
             PlaywrightEnablementStatus? localAuth = default;
             PlaywrightEnablementStatus? reporting = default;
             Uri storageUri = default;
+            PlaywrightEnablementStatus? sessionArtifacts = default;
+            ManagedIdentity storageIdentity = default;
+            PlaywrightEnablementStatus? browserProxy = default;
+            PlaywrightEnablementStatus? browserProfile = default;
+            bool subnetIdIsDefined = false;
+            ResourceIdentifier subnetId = default;
+            WebBotAuthSettingsUpdate webBotAuth = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -179,12 +224,82 @@ namespace Azure.ResourceManager.Playwright.Models
                     storageUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
+                if (prop.NameEquals("sessionArtifacts"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    sessionArtifacts = new PlaywrightEnablementStatus(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("storageIdentity"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    storageIdentity = ManagedIdentity.DeserializeManagedIdentity(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("browserProxy"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    browserProxy = new PlaywrightEnablementStatus(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("browserProfile"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    browserProfile = new PlaywrightEnablementStatus(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("subnetId"u8))
+                {
+                    subnetIdIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        subnetId = null;
+                        continue;
+                    }
+                    subnetId = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("webBotAuth"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    webBotAuth = WebBotAuthSettingsUpdate.DeserializeWebBotAuthSettingsUpdate(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PlaywrightWorkspaceUpdateProperties(regionalAffinity, localAuth, reporting, storageUri, additionalBinaryDataProperties);
+            return new PlaywrightWorkspaceUpdateProperties(
+                regionalAffinity,
+                localAuth,
+                reporting,
+                storageUri,
+                sessionArtifacts,
+                storageIdentity,
+                browserProxy,
+                browserProfile,
+                subnetId,
+                webBotAuth,
+                additionalBinaryDataProperties)
+            {
+                _subnetIdIsDefined = subnetIdIsDefined
+            };
         }
     }
 }
