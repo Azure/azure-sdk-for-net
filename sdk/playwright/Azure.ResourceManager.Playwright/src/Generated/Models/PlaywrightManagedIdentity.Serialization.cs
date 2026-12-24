@@ -75,10 +75,10 @@ namespace Azure.ResourceManager.Playwright.Models
             {
                 throw new FormatException($"The model {nameof(PlaywrightManagedIdentity)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Type))
+            if (Optional.IsDefined(IdentityType))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(Type.Value.ToString());
+                writer.WriteStringValue(IdentityType.Value.ToString());
             }
             if (Optional.IsDefined(ResourceId))
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Playwright.Models
             {
                 return null;
             }
-            PlaywrightManagedIdentityType? @type = default;
+            PlaywrightManagedIdentityType? identityType = default;
             ResourceIdentifier resourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.Playwright.Models
                     {
                         continue;
                     }
-                    @type = new PlaywrightManagedIdentityType(prop.Value.GetString());
+                    identityType = new PlaywrightManagedIdentityType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("resourceId"u8))
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Playwright.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PlaywrightManagedIdentity(@type, resourceId, additionalBinaryDataProperties);
+            return new PlaywrightManagedIdentity(identityType, resourceId, additionalBinaryDataProperties);
         }
     }
 }

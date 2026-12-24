@@ -1,5 +1,5 @@
 directory: specification/loadtestservice/resource-manager/Microsoft.LoadTestService/playwright
-commit: 0582e2828ec3b0d9355f8146fc8b5fe019e8321a
+commit: 122ff73afe058c7c7fa8802c265b549ca1bb0beb
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.Playwright.Tests
             var identityId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test/providers/Microsoft.ManagedIdentity/userAssignedIdentities/storage");
             var properties = ArmPlaywrightModelFactory.PlaywrightWorkspaceProperties(
                 storageIdentity: ArmPlaywrightModelFactory.PlaywrightManagedIdentity(
-                    type: PlaywrightManagedIdentityType.UserAssigned,
+                    identityType: PlaywrightManagedIdentityType.UserAssigned,
                     resourceId: identityId));
 
             var data = ModelReaderWriter.Write(properties, new ModelReaderWriterOptions("W"));
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.Playwright.Tests
             Assert.AreEqual(identityId.ToString(), identity.GetProperty("resourceId").GetString());
 
             var roundTrip = ModelReaderWriter.Read<PlaywrightWorkspaceProperties>(data);
-            Assert.AreEqual(PlaywrightManagedIdentityType.UserAssigned, roundTrip.StorageIdentity.Type);
+            Assert.AreEqual(PlaywrightManagedIdentityType.UserAssigned, roundTrip.StorageIdentity.IdentityType);
             Assert.AreEqual(identityId, roundTrip.StorageIdentity.ResourceId);
         }
     }

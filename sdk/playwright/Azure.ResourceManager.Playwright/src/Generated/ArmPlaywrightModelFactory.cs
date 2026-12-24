@@ -79,12 +79,12 @@ namespace Azure.ResourceManager.Playwright.Models
         }
 
         /// <summary> Managed identity properties for accessing Azure resources. </summary>
-        /// <param name="type"> The managed identity type: SystemAssigned or UserAssigned. </param>
+        /// <param name="identityType"> The managed identity type: SystemAssigned or UserAssigned. </param>
         /// <param name="resourceId"> The Azure Resource Manager resource ID of the user-assigned managed identity. Required when type is UserAssigned. Omit when type is SystemAssigned. </param>
         /// <returns> A new <see cref="Models.PlaywrightManagedIdentity"/> instance for mocking. </returns>
-        public static PlaywrightManagedIdentity PlaywrightManagedIdentity(PlaywrightManagedIdentityType? @type = default, ResourceIdentifier resourceId = default)
+        public static PlaywrightManagedIdentity PlaywrightManagedIdentity(PlaywrightManagedIdentityType? identityType = default, ResourceIdentifier resourceId = default)
         {
-            return new PlaywrightManagedIdentity(@type, resourceId, default);
+            return new PlaywrightManagedIdentity(identityType, resourceId, default);
         }
 
         /// <summary> The Web Bot Authentication settings for a workspace. </summary>

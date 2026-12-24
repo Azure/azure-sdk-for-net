@@ -23,18 +23,18 @@ namespace Azure.ResourceManager.Playwright.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="PlaywrightManagedIdentity"/>. </summary>
-        /// <param name="type"> The managed identity type: SystemAssigned or UserAssigned. </param>
+        /// <param name="identityType"> The managed identity type: SystemAssigned or UserAssigned. </param>
         /// <param name="resourceId"> The Azure Resource Manager resource ID of the user-assigned managed identity. Required when type is UserAssigned. Omit when type is SystemAssigned. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PlaywrightManagedIdentity(PlaywrightManagedIdentityType? @type, ResourceIdentifier resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlaywrightManagedIdentity(PlaywrightManagedIdentityType? identityType, ResourceIdentifier resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Type = @type;
+            IdentityType = identityType;
             ResourceId = resourceId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The managed identity type: SystemAssigned or UserAssigned. </summary>
-        public PlaywrightManagedIdentityType? Type { get; set; }
+        public PlaywrightManagedIdentityType? IdentityType { get; set; }
 
         /// <summary> The Azure Resource Manager resource ID of the user-assigned managed identity. Required when type is UserAssigned. Omit when type is SystemAssigned. </summary>
         public ResourceIdentifier ResourceId { get; set; }

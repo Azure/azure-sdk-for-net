@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.Playwright.Models
     public static partial class ArmPlaywrightModelFactory
     {
         public static Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialProperties PlaywrightFreeTrialProperties(string workspaceId = null, Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialState state = default(Azure.ResourceManager.Playwright.Models.PlaywrightFreeTrialState)) { throw null; }
-        public static Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity PlaywrightManagedIdentity(Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType? type = default(Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType?), Azure.Core.ResourceIdentifier resourceId = null) { throw null; }
+        public static Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity PlaywrightManagedIdentity(Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType? identityType = default(Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType?), Azure.Core.ResourceIdentifier resourceId = null) { throw null; }
         public static Azure.ResourceManager.Playwright.Models.PlaywrightNameAvailabilityContent PlaywrightNameAvailabilityContent(string name = null, string type = null) { throw null; }
         public static Azure.ResourceManager.Playwright.Models.PlaywrightNameAvailabilityResult PlaywrightNameAvailabilityResult(bool? isNameAvailable = default(bool?), Azure.ResourceManager.Playwright.Models.PlaywrightNameUnavailableReason? reason = default(Azure.ResourceManager.Playwright.Models.PlaywrightNameUnavailableReason?), string message = null) { throw null; }
         public static Azure.ResourceManager.Playwright.PlaywrightQuotaData PlaywrightQuotaData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Playwright.Models.PlaywrightQuotaProperties properties = null) { throw null; }
@@ -276,8 +276,8 @@ namespace Azure.ResourceManager.Playwright.Models
     public partial class PlaywrightManagedIdentity : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity>
     {
         public PlaywrightManagedIdentity() { }
+        public Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType? IdentityType { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier ResourceId { get { throw null; } set { } }
-        public Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentityType? Type { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Playwright.Models.PlaywrightManagedIdentity PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
