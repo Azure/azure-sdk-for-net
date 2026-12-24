@@ -23,15 +23,21 @@ namespace Azure.Identity
         {
             bool disableMultiTenantAuth = IdentityCompatSwitches.DisableTenantDiscovery;
 
-            if (!string.Equals(context.TenantId, explicitTenantId, StringComparison.OrdinalIgnoreCase) && context.TenantId != null && explicitTenantId != null)
+            // "dstsv2" is the dSTS path prefix, not a tenant. Challenge-based tenant discovery can surface it as the
+            // per-request tenant; passing it through would fail the allowed-tenants check below, and for MSAL credentials
+            // it would build a "/dstsv2/dstsv2/oauth2/v2.0/token" URL. Treat it as absent so the configured tenant is used.
+            // See https://github.com/Azure/azure-sdk-for-net/issues/65304.
+            string contextTenantId = string.Equals(context.TenantId, "dstsv2", StringComparison.OrdinalIgnoreCase) ? null : context.TenantId;
+
+            if (!string.Equals(contextTenantId, explicitTenantId, StringComparison.OrdinalIgnoreCase) && contextTenantId != null && explicitTenantId != null)
             {
                 if (disableMultiTenantAuth || string.Equals(explicitTenantId, Constants.AdfsTenantId, StringComparison.OrdinalIgnoreCase))
                 {
-                    AzureIdentityEventSource.Singleton.TenantIdDiscoveredAndNotUsed(explicitTenantId, context.TenantId);
+                    AzureIdentityEventSource.Singleton.TenantIdDiscoveredAndNotUsed(explicitTenantId, contextTenantId);
                 }
                 else
                 {
-                    AzureIdentityEventSource.Singleton.TenantIdDiscoveredAndUsed(explicitTenantId, context.TenantId);
+                    AzureIdentityEventSource.Singleton.TenantIdDiscoveredAndUsed(explicitTenantId, contextTenantId);
                 }
             }
 
@@ -39,7 +45,7 @@ namespace Azure.Identity
             {
                 true => explicitTenantId,
                 false when string.Equals(explicitTenantId, Constants.AdfsTenantId, StringComparison.OrdinalIgnoreCase) => explicitTenantId,
-                _ => context.TenantId ?? explicitTenantId
+                _ => contextTenantId ?? explicitTenantId
             };
 
             if (explicitTenantId != null && !string.Equals(resolvedTenantId, explicitTenantId, StringComparison.OrdinalIgnoreCase) && additionallyAllowedTenantIds != AllTenants && Array.BinarySearch(additionallyAllowedTenantIds, resolvedTenantId, StringComparer.OrdinalIgnoreCase) < 0)
