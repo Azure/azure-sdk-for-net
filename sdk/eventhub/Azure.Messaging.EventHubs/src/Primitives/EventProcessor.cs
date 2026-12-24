@@ -1945,8 +1945,10 @@ namespace Azure.Messaging.EventHubs.Primitives
 
             // If load balancing is greedy and ownership is not balanced, then signal that there should be a very minimal delay before
             // invoking the next load balancing cycle, to ensure a yield which allows the thread pool to manage its load.
+            //
+            // If the partitions could not be queried, no ownership can be claimed.  Apply the interval to avoid a tight failure loop.
 
-            if ((Options.LoadBalancingStrategy == LoadBalancingStrategy.Greedy) && (!LoadBalancer.IsBalanced))
+            if ((Options.LoadBalancingStrategy == LoadBalancingStrategy.Greedy) && (partitionIds != default) && (!LoadBalancer.IsBalanced))
             {
                 return MinimumLoadBalancingDelay;
             }

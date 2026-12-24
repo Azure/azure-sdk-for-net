@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
@@ -2447,6 +2448,183 @@ namespace Azure.Messaging.EventHubs.Tests
 
             mockLoadBalancer
                 .Verify(lb => lb.RunLoadBalancingAsync(partitionIds, It.IsAny<CancellationToken>()), Times.Once(), "The load balancer did not run the correct number of cycles.");
+        }
+
+        /// <summary>
+        ///   Verifies functionality of the <see cref="EventProcessor{TPartition}" />
+        ///   background processing loop.
+        /// </summary>
+        ///
+        [Test]
+        [TestCase(true)]
+        [TestCase(false)]
+        public async Task LoadBalancingWhenGreedyAppliesTheIntervalAfterPartitionQueryFailure(bool failPropertiesQuery)
+        {
+            using var cancellationSource = new CancellationTokenSource();
+            cancellationSource.CancelAfter(EventHubsTestEnvironment.Instance.TestExecutionTimeLimit);
+
+            var partitionIds = new[] { "0", "1" };
+            var expectedException = new SocketException((int)SocketError.HostNotFound);
+            var options = new EventProcessorOptions { LoadBalancingUpdateInterval = TimeSpan.FromDays(5), LoadBalancingStrategy = LoadBalancingStrategy.Greedy };
+            var completionSource = new TaskCompletionSource<double>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var handlerCompletionSource = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var mockLogger = new Mock<EventHubsEventSource>();
+            var mockLoadBalancer = new Mock<PartitionLoadBalancer>();
+            var mockConnection = new Mock<EventHubConnection>();
+            var mockProcessor = new Mock<MinimalProcessorMock>(65, "consumerGroup", "namespace", "eventHub", Mock.Of<TokenCredential>(), options, mockLoadBalancer.Object) { CallBase = true };
+
+            mockLoadBalancer.Object.LoadBalanceInterval = options.LoadBalancingUpdateInterval;
+
+            mockLogger
+                .Setup(log => log.EventProcessorLoadBalancingCycleComplete(
+                    It.IsAny<string>(),
+                    It.IsAny<string>(),
+                    It.IsAny<int>(),
+                    It.IsAny<int>(),
+                    It.IsAny<double>(),
+                    It.IsAny<double>()))
+                .Callback<string, string, int, int, double, double>((identifier, eventHub, total, owned, duration, delay) => completionSource.TrySetResult(delay));
+
+            mockConnection
+                .Setup(conn => conn.GetPropertiesAsync(It.IsAny<EventHubsRetryPolicy>(), It.IsAny<CancellationToken>()))
+                .Returns(() => failPropertiesQuery
+                    ? Task.FromException<EventHubProperties>(expectedException)
+                    : Task.FromResult(new EventHubProperties("", DateTime.Now, partitionIds, false)));
+
+            mockProcessor.Object.Logger = mockLogger.Object;
+
+            mockProcessor
+                .Setup(processor => processor.CreateConnection())
+                .Returns(mockConnection.Object);
+
+            mockProcessor
+                .Protected()
+                .Setup<Task<string[]>>("ListPartitionIdsAsync", ItExpr.IsAny<EventHubConnection>(), ItExpr.IsAny<CancellationToken>())
+                .Returns(Task.FromException<string[]>(expectedException));
+
+            mockProcessor
+                .Protected()
+                .Setup<Task>("OnProcessingErrorAsync", ItExpr.IsAny<Exception>(), ItExpr.IsAny<EventProcessorPartition>(), ItExpr.IsAny<string>(), ItExpr.IsAny<CancellationToken>())
+                .Callback(() => handlerCompletionSource.TrySetResult(true))
+                .Returns(Task.CompletedTask);
+
+            await mockProcessor.Object.StartProcessingAsync(cancellationSource.Token);
+
+            await Task.WhenAny(Task.WhenAll(completionSource.Task, handlerCompletionSource.Task), Task.Delay(Timeout.Infinite, cancellationSource.Token));
+            Assert.That(cancellationSource.IsCancellationRequested, Is.False, "The cancellation token should not have been signaled.");
+
+            await mockProcessor.Object.StopProcessingAsync(cancellationSource.Token).IgnoreExceptions();
+            cancellationSource.Cancel();
+
+            Assert.That(await completionSource.Task, Is.GreaterThan(TimeSpan.FromDays(4).TotalSeconds), "The load balancing interval should have been applied.");
+
+            mockProcessor
+                .Protected()
+                .Verify("OnProcessingErrorAsync", Times.Once(),
+                     expectedException,
+                     ItExpr.IsNull<EventProcessorPartition>(),
+                     Resources.OperationGetPartitionIds,
+                     CancellationToken.None);
+        }
+
+        /// <summary>
+        ///   Verifies functionality of the <see cref="EventProcessor{TPartition}" />
+        ///   background processing loop.
+        /// </summary>
+        ///
+        [Test]
+        public async Task LoadBalancingWhenGreedyResumesAfterPartitionQueryRecovery()
+        {
+            using var cancellationSource = new CancellationTokenSource();
+            cancellationSource.CancelAfter(EventHubsTestEnvironment.Instance.TestExecutionTimeLimit);
+
+            var partitionIds = new[] { "0", "1" };
+            var ownedPartitions = new List<string> { partitionIds[0] };
+            var properties = new EventHubProperties("", DateTime.Now, partitionIds, false);
+            var cycles = new List<(int Total, double Duration, double Delay)>();
+            var options = new EventProcessorOptions { LoadBalancingUpdateInterval = TimeSpan.FromSeconds(1), LoadBalancingStrategy = LoadBalancingStrategy.Greedy };
+            var completionSource = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var mockLogger = new Mock<EventHubsEventSource>();
+            var mockLoadBalancer = new Mock<PartitionLoadBalancer>();
+            var mockConnection = new Mock<EventHubConnection>();
+            var mockConsumer = new Mock<TransportConsumer>();
+            var mockProcessor = new Mock<MinimalProcessorMock>(65, "consumerGroup", "namespace", "eventHub", Mock.Of<TokenCredential>(), options, mockLoadBalancer.Object) { CallBase = true };
+
+            mockLoadBalancer.Object.LoadBalanceInterval = options.LoadBalancingUpdateInterval;
+
+            mockLoadBalancer
+                .SetupGet(lb => lb.OwnedPartitionIds)
+                .Returns(ownedPartitions);
+
+            mockLoadBalancer
+                .Setup(lb => lb.IsPartitionOwned(It.IsAny<string>()))
+                .Returns<string>(ownedPartitions.Contains);
+
+            mockLogger
+                .Setup(log => log.EventProcessorLoadBalancingCycleComplete(
+                    It.IsAny<string>(),
+                    It.IsAny<string>(),
+                    It.IsAny<int>(),
+                    It.IsAny<int>(),
+                    It.IsAny<double>(),
+                    It.IsAny<double>()))
+                .Callback<string, string, int, int, double, double>((identifier, eventHub, total, owned, duration, delay) =>
+                {
+                    if (cycles.Count < 3)
+                    {
+                        cycles.Add((total, duration, delay));
+                    }
+
+                    if (cycles.Count == 3)
+                    {
+                        completionSource.TrySetResult(true);
+                    }
+                });
+
+            mockConnection
+                .SetupSequence(conn => conn.GetPropertiesAsync(It.IsAny<EventHubsRetryPolicy>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(properties)
+                .ThrowsAsync(new SocketException((int)SocketError.HostNotFound))
+                .ReturnsAsync(properties);
+
+            mockConsumer
+                .Setup(consumer => consumer.ReceiveAsync(It.IsAny<int>(), It.IsAny<TimeSpan?>(), It.IsAny<CancellationToken>()))
+                .Returns<int, TimeSpan?, CancellationToken>(async (count, waitTime, token) =>
+                {
+                    await Task.Delay(Timeout.Infinite, token);
+                    return Array.Empty<EventData>();
+                });
+
+            mockProcessor.Object.Logger = mockLogger.Object;
+
+            mockProcessor
+                .Setup(processor => processor.CreateConnection())
+                .Returns(mockConnection.Object);
+
+            mockProcessor
+                .Setup(processor => processor.CreateConsumer(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<EventPosition>(), It.IsAny<EventHubConnection>(), It.IsAny<EventProcessorOptions>(), It.IsAny<bool>()))
+                .Returns(mockConsumer.Object);
+
+            await mockProcessor.Object.StartProcessingAsync(cancellationSource.Token);
+
+            await Task.WhenAny(completionSource.Task, Task.Delay(Timeout.Infinite, cancellationSource.Token));
+            Assert.That(cancellationSource.IsCancellationRequested, Is.False, "The cancellation token should not have been signaled.");
+
+            await mockProcessor.Object.StopProcessingAsync(cancellationSource.Token).IgnoreExceptions();
+            cancellationSource.Cancel();
+
+            // The logged duration ends after the delay is calculated, so a slow host cannot violate this lower bound.
+
+            var minimumDelay = 0.015;
+            var expectedDelay = Math.Max(minimumDelay, options.LoadBalancingUpdateInterval.TotalSeconds - cycles[1].Duration);
+
+            Assert.That(cycles.Select(cycle => cycle.Total), Is.EqualTo(new[] { 2, 0, 2 }), "Only the second cycle should have failed to query partitions.");
+            Assert.That(cycles[0].Delay, Is.EqualTo(minimumDelay).Within(0.001), "The minimal delay should have been applied before the failure.");
+            Assert.That(cycles[1].Delay, Is.GreaterThanOrEqualTo(expectedDelay - 0.001), "The load balancing interval should have been applied after the failure.");
+            Assert.That(cycles[2].Delay, Is.EqualTo(minimumDelay).Within(0.001), "The minimal delay should have been applied after recovery.");
+
+            mockConsumer
+                .Verify(consumer => consumer.ReceiveAsync(It.IsAny<int>(), It.IsAny<TimeSpan?>(), It.IsAny<CancellationToken>()), Times.AtMostOnce(), "The owned partition should not have been restarted.");
         }
 
         /// <summary>
