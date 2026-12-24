@@ -12,6 +12,8 @@
 
 ### Other Changes
 
+- Improved encoding performance for `AmqpUtf8String` values backed by non-array memory.
+
 ## 1.3.1 (2024-07-30)
 
 ### Bugs Fixed
