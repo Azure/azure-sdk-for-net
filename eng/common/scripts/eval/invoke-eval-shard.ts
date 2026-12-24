@@ -172,6 +172,15 @@ export function parseArgs(argv, env = process.env) {
         throw new Error(`Unknown argument: ${argv[i]}`);
     }
   }
+  // A pre-eval setup step can select a threshold for its shard.
+  if (env.EVAL_SHARD_THRESHOLD !== undefined) {
+    const value = env.EVAL_SHARD_THRESHOLD.trim();
+    const threshold = Number(value);
+    if (!value || !Number.isFinite(threshold) || threshold < 0 || threshold > 1) {
+      throw new Error("EVAL_SHARD_THRESHOLD must be a number between 0 and 1.");
+    }
+    options.threshold = threshold;
+  }
   if (!options.validateOnly) {
     for (const required of ["evalArgs", "shardName", "outputDir"]) {
       if (!options[required]) {

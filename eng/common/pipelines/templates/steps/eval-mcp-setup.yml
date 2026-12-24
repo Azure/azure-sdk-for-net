@@ -40,6 +40,7 @@ steps:
     - script: |
         set -e
         dotnet build tools/azsdk-cli/Azure.Sdk.Tools.Cli -c Release -o "$(Build.SourcesDirectory)/artifacts/mcp/cli" --nologo
+        dotnet msbuild tools/azsdk-cli/Azure.Sdk.Tools.Cli/Azure.Sdk.Tools.Cli.csproj -p:Configuration=Release -nologo -getProperty:CopilotCliVersion > "$(Build.SourcesDirectory)/artifacts/mcp/cli/copilot-cli-version.txt"
       displayName: 'Build MCP: Cli (live) server'
       ${{ if parameters.toolsRepo }}:
         workingDirectory: $(Build.SourcesDirectory)/azure-sdk-tools
