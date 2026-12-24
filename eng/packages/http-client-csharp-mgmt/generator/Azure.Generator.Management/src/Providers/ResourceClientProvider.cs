@@ -88,6 +88,7 @@ namespace Azure.Generator.Management.Providers
         }
 
         internal ResourceScope ResourceScope => _resourceMetadata.Scope.Kind;
+        internal RequestPathPattern ResourceScopeIdPattern => _resourceMetadata.Scope.ScopeIdPattern;
         internal RequestPathPattern? ParentResourceIdPattern => _resourceMetadata.ParentResourceId;
         internal RequestPathPattern ResourceIdPattern => _resourceMetadata.ResourceIdPattern;
 

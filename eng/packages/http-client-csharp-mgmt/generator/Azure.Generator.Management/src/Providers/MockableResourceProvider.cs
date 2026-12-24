@@ -220,10 +220,11 @@ namespace Azure.Generator.Management.Providers
 
             foreach (var (resource, resourceMethods) in _resourceMethods)
             {
+                var resolvedSyncNames = ResolveResourceMethodSyncNames(resource, resourceMethods);
                 foreach (var resourceMethod in resourceMethods)
                 {
-                    methods.Add(BuildResourceServiceMethod(resource, resourceMethod, true, _operationContext));
-                    methods.Add(BuildResourceServiceMethod(resource, resourceMethod, false, _operationContext));
+                    methods.Add(BuildResourceServiceMethod(resource, resourceMethod, true, _operationContext, resolvedSyncNames[resourceMethod]));
+                    methods.Add(BuildResourceServiceMethod(resource, resourceMethod, false, _operationContext, resolvedSyncNames[resourceMethod]));
                 }
             }
 
@@ -328,19 +329,60 @@ namespace Azure.Generator.Management.Providers
             }
         }
 
-        private static string? GetResourceMethodNameOverride(ResourceClientProvider resource, ResourceMethod method, bool isAsync)
+        private protected virtual bool HostsSingletonFactory(ResourceClientProvider resource) =>
+            resource.IsSingleton && _resources.Contains(resource);
+
+        private string? GetBaseResourceMethodSyncNameOverride(ResourceClientProvider resource, ResourceMethod method)
         {
-            var name = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync,
-                resource.PreserveResourceNameCasing ? resource.PluralResourceName : null);
             // Explicit List client names override the synthesized plural extension method name.
-            return method.Kind == ResourceOperationKind.List &&
-                ManagementClientGenerator.Instance.InputLibrary.ClientNameOverriddenMethods.Contains(method.InputMethod) ? null : name;
+            if (method.Kind == ResourceOperationKind.List &&
+                ManagementClientGenerator.Instance.InputLibrary.ClientNameOverriddenMethods.Contains(method.InputMethod))
+            {
+                return null;
+            }
+
+            var pluralName = resource.PreserveResourceNameCasing ? resource.PluralResourceName : null;
+            var syncName = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync: false, pluralName);
+
+            // When a singleton's List method is hosted on the same extension class as its factory method
+            // and the pluralized name collides with the factory name (e.g. "DiagnosticSettings"),
+            // fall back to "GetAll{ResourceName}" to avoid shadowing.
+            if (HostsSingletonFactory(resource) &&
+                method.Kind == ResourceOperationKind.List &&
+                syncName is not null &&
+                syncName == resource.FactoryMethodSignature.Name)
+            {
+                return $"GetAll{resource.ResourceName}";
+            }
+
+            return syncName;
         }
 
-        private protected MethodProvider BuildResourceServiceMethod(ResourceClientProvider resource, ResourceMethod resourceMethod, bool isAsync, OperationContext operationContext, ParameterProvider? scopeParameter = null)
+        private protected IReadOnlyDictionary<ResourceMethod, string?> ResolveResourceMethodSyncNames(
+            ResourceClientProvider resource,
+            IReadOnlyList<ResourceMethod> resourceMethods)
         {
-            var methodName = GetResourceMethodNameOverride(resource, resourceMethod, isAsync) ??
-                _clientInfos[resourceMethod.InputClient].RestClientProvider
+            var resolved = new Dictionary<ResourceMethod, string?>(resourceMethods.Count);
+            foreach (var method in resourceMethods)
+            {
+                resolved[method] = GetBaseResourceMethodSyncNameOverride(resource, method);
+            }
+
+            ExtensionMethodNameDisambiguator.DisambiguateCollidingListNames(resolved, resource.ResourceScopeIdPattern);
+            return resolved;
+        }
+
+        private protected MethodProvider BuildResourceServiceMethod(
+            ResourceClientProvider resource,
+            ResourceMethod resourceMethod,
+            bool isAsync,
+            OperationContext operationContext,
+            string? syncNameOverride,
+            ParameterProvider? scopeParameter = null)
+        {
+            var methodName = syncNameOverride is not null
+                ? (isAsync ? $"{syncNameOverride}Async" : syncNameOverride)
+                : _clientInfos[resourceMethod.InputClient].RestClientProvider
                     .GetConvenienceMethodByOperation(resourceMethod.InputMethod.Operation, isAsync, this).Signature.Name;
             return BuildServiceMethodWithContext(resourceMethod.InputMethod, resourceMethod.InputClient, operationContext, isAsync, methodName, resource, scopeParameter);
         }
