@@ -621,6 +621,11 @@ namespace Azure.Generator.Management.Visitors
                 }
             }
 
+            foreach (var (wrapper, flattened) in propertyMap)
+            {
+                FlattenedCollectionWrapperHelper.PreserveOptionalCollectionWrapper(model, wrapper, flattened.Select(info => info.FlattenedProperty));
+            }
+
             var propertyNameMap = propertyMap.ToDictionary(kvp => kvp.Key.Name.ToVariableName(), kvp => kvp.Value);
 
             if (isSafeFlatten || isFlattenProperty)

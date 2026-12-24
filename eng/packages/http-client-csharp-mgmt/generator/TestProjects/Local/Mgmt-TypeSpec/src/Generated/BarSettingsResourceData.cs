@@ -18,6 +18,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OptionalFlattenPropertyType _flattenedOptionalFlattenProperty;
+        private bool _hasFlattenedOptionalFlattenProperty;
 
         /// <summary> Initializes a new instance of <see cref="BarSettingsResourceData"/>. </summary>
         /// <param name="propertyLeft"> enabled. </param>
@@ -98,7 +100,22 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
         /// getters initialize the nested collection wrapper instead of returning null.
         /// </summary>
         [WirePath("optionalFlattenProperty")]
-        internal OptionalFlattenPropertyType OptionalFlattenProperty { get; set; }
+        internal OptionalFlattenPropertyType OptionalFlattenProperty
+        {
+            get
+            {
+                if (_hasFlattenedOptionalFlattenProperty || _flattenedOptionalFlattenProperty is not null && _flattenedOptionalFlattenProperty.RandomCollectionProp is not null && Optional.IsCollectionDefined(_flattenedOptionalFlattenProperty.RandomCollectionProp))
+                {
+                    return _flattenedOptionalFlattenProperty;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedOptionalFlattenProperty = value;
+                _hasFlattenedOptionalFlattenProperty = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the DiscriminatorProperty. </summary>
         [WirePath("discriminatorProperty")]
@@ -248,11 +265,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
         {
             get
             {
-                if (OptionalFlattenProperty is null)
-                {
-                    OptionalFlattenProperty = new OptionalFlattenPropertyType();
-                }
-                return OptionalFlattenProperty.RandomCollectionProp;
+                _flattenedOptionalFlattenProperty ??= new OptionalFlattenPropertyType();
+                return _flattenedOptionalFlattenProperty.RandomCollectionProp;
             }
         }
     }

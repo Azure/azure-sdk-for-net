@@ -16,6 +16,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MaintenanceConfiguration _flattenedMaintenanceConfiguration;
+        private bool _hasFlattenedMaintenanceConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="ClusterProperties"/>. </summary>
         public ClusterProperties()
@@ -76,7 +78,22 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// This nested object was missing in the factory constructor call.
         /// </summary>
         [WirePath("maintenanceConfiguration")]
-        internal MaintenanceConfiguration MaintenanceConfiguration { get; set; }
+        internal MaintenanceConfiguration MaintenanceConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedMaintenanceConfiguration || _flattenedMaintenanceConfiguration is not null && _flattenedMaintenanceConfiguration.MaintenanceWindows is not null && Optional.IsCollectionDefined(_flattenedMaintenanceConfiguration.MaintenanceWindows))
+                {
+                    return _flattenedMaintenanceConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedMaintenanceConfiguration = value;
+                _hasFlattenedMaintenanceConfiguration = value is not null;
+            }
+        }
 
         /// <summary> DNS name of the cluster endpoint. </summary>
         [WirePath("hostName")]
@@ -126,11 +143,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (MaintenanceConfiguration is null)
-                {
-                    MaintenanceConfiguration = new MaintenanceConfiguration();
-                }
-                return MaintenanceConfiguration.MaintenanceWindows;
+                _flattenedMaintenanceConfiguration ??= new MaintenanceConfiguration();
+                return _flattenedMaintenanceConfiguration.MaintenanceWindows;
             }
         }
     }

@@ -445,6 +445,14 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         private bool PropagateSet(ReadOnlySpan<byte> jsonPath, JsonPatch.EncodedValue value)
         {
+            if (!_hasFlattenedVmProfile && _flattenedVmProfile is not null && jsonPath.SliceToStartOfPropertyName().StartsWith("vmProfile"u8))
+            {
+                _hasFlattenedVmProfile = true;
+            }
+            if (!_hasFlattenedOptionalProperty && _flattenedOptionalProperty is not null && jsonPath.SliceToStartOfPropertyName().StartsWith("optionalProperty"u8))
+            {
+                _hasFlattenedOptionalProperty = true;
+            }
             ReadOnlySpan<byte> local = jsonPath.SliceToStartOfPropertyName();
 
             if (local.StartsWith("nestedProperty"u8))

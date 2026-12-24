@@ -19,6 +19,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         [Experimental("SCME0001")]
         private JsonPatch _patch;
+        private ApplicationProfile _flattenedApplicationProfile;
+        private bool _hasFlattenedApplicationProfile;
 
         /// <summary> Initializes a new instance of <see cref="VmProfile"/>. </summary>
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -48,7 +50,22 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
         /// <summary> Application profile. </summary>
         [WirePath("applicationProfile")]
-        internal ApplicationProfile ApplicationProfile { get; set; }
+        internal ApplicationProfile ApplicationProfile
+        {
+            get
+            {
+                if (_hasFlattenedApplicationProfile || _flattenedApplicationProfile is not null && _flattenedApplicationProfile.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedApplicationProfile.GalleryApplications))
+                {
+                    return _flattenedApplicationProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedApplicationProfile = value;
+                _hasFlattenedApplicationProfile = value is not null;
+            }
+        }
 
         /// <summary> Specifies the gallery applications that should be made available. </summary>
         [WirePath("applicationProfile.galleryApplications")]
@@ -56,11 +73,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (ApplicationProfile is null)
-                {
-                    ApplicationProfile = new ApplicationProfile();
-                }
-                return ApplicationProfile.GalleryApplications;
+                _flattenedApplicationProfile ??= new ApplicationProfile();
+                return _flattenedApplicationProfile.GalleryApplications;
             }
         }
     }
