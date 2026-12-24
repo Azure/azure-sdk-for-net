@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@azure-tools/typespec-client-generator-cli": "0.33.1"
+    "@azure-tools/typespec-client-generator-cli": "0.34.0"
   },
   "engines": {
     "node": ">=22.13.0"
