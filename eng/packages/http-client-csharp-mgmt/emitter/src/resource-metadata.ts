@@ -29,6 +29,22 @@ export function isVariableSegment(segment: string): boolean {
 }
 
 /**
+ * Strips a query (`?...`) or fragment (`#...`) suffix from a path segment.
+ * Query-bearing routes (for example `{name}?disambiguation_dummy`) keep the
+ * suffix for operation disambiguation, but the suffix is not part of the
+ * resource name and must not affect segment classification.
+ */
+export function stripQueryAndFragmentSuffix(segment: string): string {
+  const queryIndex = segment.indexOf("?");
+  const fragmentIndex = segment.indexOf("#");
+  const cutIndex =
+    queryIndex >= 0 && fragmentIndex >= 0
+      ? Math.min(queryIndex, fragmentIndex)
+      : Math.max(queryIndex, fragmentIndex);
+  return cutIndex >= 0 ? segment.slice(0, cutIndex) : segment;
+}
+
+/**
  * Gets the parameter name from a variable segment like {resourceName}.
  */
 export function getVariableSegmentName(segment: string): string {
@@ -123,12 +139,19 @@ export class RequestPath {
   /**
    * Extracts the singleton resource name from this path, if it exists.
    * A path ending with a fixed (non-variable) segment indicates a singleton resource.
+   * A query or fragment suffix on the last segment is stripped before classification,
+   * so a variable name such as `{name}?disambiguation_dummy` is not mistaken for
+   * a fixed singleton name, while a fixed name such as `default?foo` still is one.
    */
   get singletonName(): string | undefined {
     const lastSeg =
       this.length > 0 ? this.segments[this.length - 1] : undefined;
-    if (lastSeg && !isVariableSegment(lastSeg)) {
-      return lastSeg;
+    if (!lastSeg) {
+      return undefined;
+    }
+    const name = stripQueryAndFragmentSuffix(lastSeg);
+    if (name && !isVariableSegment(name)) {
+      return name;
     }
     return undefined;
   }
