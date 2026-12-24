@@ -10,6 +10,8 @@
 
 ### Bugs Fixed
 
+- Fixed generic resource API-version discovery to prefer the resource provider's default API version when available, falling back to the first advertised version otherwise.
+
 ### Other Changes
 
 ## 1.14.0 (2026-02-26)
