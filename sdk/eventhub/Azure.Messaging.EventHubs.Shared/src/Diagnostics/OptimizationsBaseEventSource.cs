@@ -938,6 +938,7 @@ namespace Azure.Messaging.EventHubs.Diagnostics
         {
             fixed (char* arg1Ptr = arg1)
             fixed (char* arg2Ptr = arg2)
+            fixed (char* arg3Ptr = arg3)
             {
                 var eventPayload = stackalloc EventData[4];
 
@@ -947,10 +948,41 @@ namespace Azure.Messaging.EventHubs.Diagnostics
                 eventPayload[1].Size = (arg2.Length + 1) * sizeof(char);
                 eventPayload[1].DataPointer = (IntPtr)arg2Ptr;
 
-                eventPayload[2].Size = Unsafe.SizeOf<double>();
-                eventPayload[2].DataPointer = (IntPtr)Unsafe.AsPointer(ref arg3);
+                eventPayload[2].Size = (arg3.Length + 1) * sizeof(char);
+                eventPayload[2].DataPointer = (IntPtr)arg3Ptr;
 
                 eventPayload[3].Size = Unsafe.SizeOf<double>();
+                eventPayload[3].DataPointer = (IntPtr)Unsafe.AsPointer(ref arg4);
+
+                WriteEventCore(eventId, 4, eventPayload);
+            }
+        }
+
+        [NonEvent]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2026", Justification = EventSourceSuppressMessage)]
+        public unsafe void WriteEvent(int eventId,
+                                       string arg1,
+                                       string arg2,
+                                       string arg3,
+                                       int arg4)
+        {
+            fixed (char* arg1Ptr = arg1)
+            fixed (char* arg2Ptr = arg2)
+            fixed (char* arg3Ptr = arg3)
+            {
+                var eventPayload = stackalloc EventData[4];
+
+                eventPayload[0].Size = (arg1.Length + 1) * sizeof(char);
+                eventPayload[0].DataPointer = (IntPtr)arg1Ptr;
+
+                eventPayload[1].Size = (arg2.Length + 1) * sizeof(char);
+                eventPayload[1].DataPointer = (IntPtr)arg2Ptr;
+
+                eventPayload[2].Size = (arg3.Length + 1) * sizeof(char);
+                eventPayload[2].DataPointer = (IntPtr)arg3Ptr;
+
+                eventPayload[3].Size = Unsafe.SizeOf<int>();
                 eventPayload[3].DataPointer = (IntPtr)Unsafe.AsPointer(ref arg4);
 
                 WriteEventCore(eventId, 4, eventPayload);
