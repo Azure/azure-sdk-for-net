@@ -257,6 +257,42 @@ namespace Azure.ResourceManager.Resources
         }
 
         /// <summary>
+        /// List SingletonTrackedResource resources by resource group
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesResourceGroupResource.GetSingletonTrackedResourcesAsync(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="SingletonTrackedResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<SingletonTrackedResource> GetSingletonTrackedResourcesAsync(this ResourceGroupResource resourceGroupResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableResourcesResourceGroupResource(resourceGroupResource).GetSingletonTrackedResourcesAsync(cancellationToken);
+        }
+
+        /// <summary>
+        /// List SingletonTrackedResource resources by resource group
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesResourceGroupResource.GetSingletonTrackedResources(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="SingletonTrackedResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<SingletonTrackedResource> GetSingletonTrackedResources(this ResourceGroupResource resourceGroupResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableResourcesResourceGroupResource(resourceGroupResource).GetSingletonTrackedResources(cancellationToken);
+        }
+
+        /// <summary>
         /// Gets a collection of LocationResources in the <see cref="SubscriptionResource"/>
         /// <item>
         /// <term> Mocking. </term>
