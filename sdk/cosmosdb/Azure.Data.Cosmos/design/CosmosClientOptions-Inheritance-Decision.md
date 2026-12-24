@@ -1,6 +1,8 @@
 # Should `CosmosClientOptions` inherit from Azure.Core `ClientOptions`?
 
-> **Decision summary:** `CosmosClientOptions` could technically inherit from Azure.Core `ClientOptions`, but doing so today would expose a public surface whose most important members do not match the current Cosmos V4 execution model. Keep it standalone unless the native design adds a real managed `HttpPipeline`, per-attempt policy execution, and replaceable HTTP transport semantics.
+> **Recommendation for API review:** Match Storage's .NET entry points where the behavior matches. Keep `CosmosClientOptions` standalone and pass typed settings to Rust. Inheriting `ClientOptions` also exposes executable policies and a replaceable HTTP transport that the current Gateway path cannot honor. See [the 13-row feasibility assessment](#storage-entry-point-feasibility) for what can change independently.
+
+For a short API-review summary, see [Immediate impact of inheriting `ClientOptions`](CosmosClientOptions-Inheritance-Immediate-Impact.md). It separates the effects of changing the base type from the risks of adding a managed retry loop.
 
 ## 1. Question
 
@@ -50,7 +52,7 @@ Blob public API
 Cosmos public API
     -> managed validation and model conversion
     -> native operation request
-    -> one FFI operation submission
+    -> native setup, resolution and operation submissions as needed
     -> Rust operation pipeline
         -> metadata/routing/session logic
         -> retry/failover/hedging
@@ -59,7 +61,7 @@ Cosmos public API
     -> managed response
 ```
 
-There is no Azure.Core `HttpPipeline` on this public path. One managed submission may produce zero, one, or several native HTTP attempts.
+There is no Azure.Core `HttpPipeline` on this public path. One managed submission may produce zero, one, or several native HTTP attempts. For example, a point read resolves a container and submits the item separately. Repeating an entire managed operation is not equivalent to retrying a single HTTP request.
 
 That distinction is the central reason not to inherit automatically.
 
@@ -83,10 +85,7 @@ A compiled public member therefore needs an explicit behavior:
 
 1. it is supported and mapped to native/managed Cosmos behavior;
 2. it is rejected before I/O;
-3. it is intentionally documented as advisory only;
-4. or it is ignored.
-
-Ignoring it is not acceptable for a public SDK contract.
+3. or it should not be exposed. Documenting an ignored policy as advisory does not satisfy its contract.
 
 ## 4. Pros of inheritance
 
@@ -403,6 +402,7 @@ public sealed class CosmosClientOptions
     public CosmosRuntime Runtime { get; init; }
     public CosmosOperationOptions Operation { get; init; }
     public CosmosRoutingStrategy Routing { get; init; }
+    public bool? ResourceNameValidation { get; init; }
     public CosmosDiagnosticsVerbosity DiagnosticsVerbosity { get; init; }
     public Action<CosmosOperationDiagnostic> DiagnosticsHandler { get; init; }
 }
@@ -489,6 +489,74 @@ The current implementation already has a precise design:
 - `CosmosDiagnostics` and `DiagnosticsHandler` for observed native outcomes.
 
 This design matches the actual V4 boundary.
+
+### Storage entry point feasibility
+
+**Baseline: 2026-12-23, .NET checkout `229a467c896`, native ABI `0.4.0`.** This table tracks the 13 areas originally rated **Partially similar**. The first two are implemented in the working tree and are now **Similar** in the [comparison table](../../../storage/STORAGE_VS_COSMOS_V4_PIPELINE_COMPARISON.md#2-current-at-a-glance-comparison). Implementation does not imply API approval.
+
+The [interop design, §13](V4-RustInterop-Design.md#13-clarifications-from-central-team) permits bypassing `HttpPipeline` (C-2); it does not approve an exception to public options conventions (C-5/C-6). [D-5 and D-13](V4-RustInterop-Design.md#15-appendix--decision-log) put HTTP and retry decisions in Rust. They do not require .NET callers to learn a different way to get a local resource reference, configure DI or catch service failures.
+
+| Original area | Status or feasibility | Storage-like entry point or action | Reason to keep a difference |
+|---|---|---|---|
+| First use and eager startup | **Implemented** | `CosmosDatabase.GetContainer(id)` and `CosmosClient.GetContainer(databaseId, containerId)` validate IDs and create a [local reference](../src/CosmosClient.cs#L226-L243) without acquiring a driver lease. | `GetContainerAsync` still resolves an existing container and `CreateAsync` initializes the account eagerly. A local reference does not check existence. [Construction tests](../tests/Azure.Data.Cosmos.Tests/CosmosClientConstructionTests.cs). |
+| Configuration and DI | **Implemented (experimental)** | [CosmosClientSettings](../src/CosmosClientSettings.cs) derives from `ClientSettings`. [AddCosmosClient and AddKeyedCosmosClient](../src/CosmosClientHostExtensions.cs) create lazy singletons through the settings constructor. [Tests](../tests/Azure.Data.Cosmos.Tests/CosmosClientSettingsTests.cs) cover both credential paths. | The [Azure.Core host APIs](../../../core/Azure.Core/src/Identity/ConfigurationExtensions.cs#L239-L295) constrain the **settings**, not the service options. The [configuration schema](../schema/ConfigurationSchema.json) exposes Cosmos defaults, not HTTP pipeline controls. These APIs carry `SCME0002`. |
+| Configuration snapshot | **Managed change** | Keep a single validated snapshot at construction. Offer settable configuration input for host binding and a shared conversion to the existing immutable options. Test that mutating the input later cannot affect an existing client. | Match the construction guarantee, not the exact copy algorithm. [Cosmos options](../src/CosmosClientOptions.cs) deliberately retain the runtime and observer; Storage also retains object references. No need to make the request snapshot mutable. |
+| Token credentials | **Already similar at entry** | Keep `new CosmosClient(uri, credential, options)` with the same `TokenCredential` abstraction. Configure the identity on the credential. | Storage's audience and tenant-discovery switches are not generic credential options. The [native token request](../src/Interop/NativeTokenAbi.cs) carries an ID and scope, not tenant or claims. Require a supported driver/service contract before promising equivalent challenges or CAE. |
+| Account-key authentication | **Partial** | Keep the key-credential overload. Document that it captures the current key and use a new client with isolated authentication state when replacing it. | [Storage supports key updates](../../../storage/Azure.Storage.Common/src/StorageSharedKeyCredential.cs). V4 captures `AzureKeyCredential.Key` at construction. In-place rotation needs safe native credential/cache invalidation or coordinated client replacement and draining. |
+| Service permissions | **Service-specific** | Make the supported permission matrix and errors explicit. Distinguish ARM provisioning from Entra item access. | A .NET wrapper cannot grant permissions. Current [management writes](../src/CosmosManagementClients.cs#L30-L35) and [throughput operations](../src/CosmosThroughputClients.cs) enforce account keys. Do not silently use another credential or invoke ARM inside a data operation. |
+| Caller cancellation | **Partial** | Retain the final optional `CancellationToken`, consistent pre-admission checks and `OperationCanceledException`. Bound the startup wait separately from the item deadline. | The current binding can stop waiting while admitted work holds its lease. Aborting a specific native send needs driver support. Never cancel other callers' shared discovery or promise write rollback. [Item execution](../src/CosmosItemClient.cs) and [feed budgets](../src/Interop/NativeFeedBudget.cs) illustrate the distinction. |
+| Diagnostics | **Partial** | Add standard .NET activities and sanitized events for logical calls, including pages and batches. Preserve `DiagnosticsHandler` timing for point items and the optional typed snapshot. | [Retained attempts](../src/CosmosDiagnostics.cs) can be compacted. They are not live policy callbacks. A managed span cannot by itself inject trace context into Rust's sends. `ApplicationId` is currently runtime-scoped. |
+| Custom headers | **Partial** | Use [declarative `CustomHeaders`](../src/CosmosOperationOptions.cs) for client defaults and request overrides. Preserve `null` for inherit and an empty map for clear. Validate delivery on supported Gateway paths. | A static header can cover a stable `PerCall` use case. It cannot inspect a 429 and compute a different header for the next send. That requires an explicit native feature or a per-exchange contract. |
+| Responses and headers | **Partial** | Standardize access to final status, headers and optional content. Consider a typed convenience result for reads with a defined body. Keep request charge, activity ID, session token and diagnostics available. | `Response<T>` requires an [Azure response](../../../core/Azure.Core/src/Response.cs). Adapt only if the metadata is truthful. Do not invent an HTTP exchange for local failures, aggregate pages or multi-step batches, or describe copied `BinaryData` as a network stream. |
+| Error handling | **Already similar at entry** | Keep `catch (RequestFailedException)` for common status/code handling. Catch `CosmosException` first when substatus, `FromWire`, `RetryAfter` or diagnostics matter. | [CosmosException](../src/CosmosException.cs) already derives from the common type. Its `Response` is a Cosmos result; the base `GetRawResponse()` need not be populated. Keep caller cancellation and local deadlines distinguishable from service errors. |
+| Feed/paging | **Partial** | Offer `await foreach` for finite queries. Consider `AsyncPageable<T>` for result sets with accurate page response metadata and supported continuations. Dispose the cursor on early exit and create a fresh one per enumeration. | [Azure pages](../../../core/Azure.Core/src/Page.cs) require a raw response. Some query checkpoints are unsupported, read-many cannot resume, and an empty change-feed poll does not end the feed. Keep the [explicit reader/pager](../src/CosmosFeedPager.cs) for these cases. |
+| Lifetime and identity isolation | **Partial** | Recommend one reusable client per endpoint, identity and settings set. Let DI own clients it creates and dispose them on shutdown. Document ownership of any explicitly supplied runtime. | [Same-account native caches](../src/CosmosRuntime.cs) may include authentication state. Use separate runtimes across identities. A DI key names a registration; it does not isolate native state. V4 must drain active work and release native resources. |
+
+### Familiar options without a second retry policy
+
+**Use the existing options initializer first.** These are current call sites, not a proposed overload. Assume an authorized `TokenCredential credential` and the appropriate HTTPS endpoints. The counts intentionally have different meanings.
+
+```csharp
+BlobClientOptions storageOptions = new BlobClientOptions();
+storageOptions.Retry.MaxRetries = 2; // Per eligible REST request.
+BlobServiceClient storage = new BlobServiceClient(blobEndpoint, credential, storageOptions);
+
+CosmosClientOptions cosmosOptions = new CosmosClientOptions
+{
+    Operation = new CosmosOperationOptions
+    {
+        ThrottlingRetry = new CosmosThrottlingRetryOptions
+        {
+            MaxRetryCount = 2, // 429 retries per native transport invocation only.
+            MaxRetryWaitTime = TimeSpan.FromSeconds(5)
+        },
+        EndToEndTimeout = TimeSpan.FromSeconds(10)
+    }
+};
+using CosmosClient cosmos = new CosmosClient(cosmosEndpoint, credential, cosmosOptions);
+```
+
+If the nested initializer is the usability problem, solve **that** problem in .NET. A possible **configuration-only** shape for review is `settings.Retry.Throttling.MaxRetryCount`, `settings.Retry.MaxSessionRetryCount` and `settings.Retry.MaxFailoverRetryCount`. Bind them into the existing `Operation` model before constructing the client. Do not expose two independently writable sources of truth. Prefer the existing shape unless usability testing justifies another one.
+
+| Storage expectation | V4 decision | Reason |
+|---|---|---|
+| `Retry.MaxRetries` | Keep throttle, session and failover limits separate. | One generic value cannot express which category to limit. A hedge is not a retry. |
+| `Retry.Mode`, `Delay`, `MaxDelay` | Leave the algorithm in Rust. | A cumulative 429 wait budget is not a fixed delay or a cap on each backoff. |
+| `Retry.NetworkTimeout` | Retain `EndToEndTimeout` as an operation budget. | It excludes initial discovery; each feed fetch has a fresh budget. It is not a socket timeout. |
+| `RetryPolicy`, `AddPolicy`, `Transport` | Do not expose as no-ops or wrap the whole operation in another retry loop. | .NET cannot intercept intermediate native responses. Two outer retries and two inner retries could send the same data operation up to nine times in a simple persistent-failure case, before other work. |
+
+**Why not inherit and throw?** A non-null `RetryPolicy` is visible, but [ClientOptions](../../../core/Azure.Core/src/ClientOptions.cs) keeps its policy list and explicit-transport flag internal. `AddPolicy` is nonvirtual; hiding it does not prevent a call through a base reference. `ClientOptions.Default` can supply inherited settings, and the retry properties do not track whether a value was explicitly chosen. Rejecting every non-default value is not reliable, and copying defaults can silently replace Rust's own defaults. A supported Azure.Core capability check could help with rejection, not with execution.
+
+### Design reconciliation and acceptance checks
+
+Treat [§§6.6–6.12 of the draft](V4-RustInterop-Design.md#66-diagnostics) as a mix of historical behavior and goals. For the current binding:
+
+- **§6.10:** “0 means inherit” is not a general rule. Omitted values inherit; a zero throttle count disables that category, zero wait disables waiting, and an explicit zero operation timeout becomes one second. [Native mapping](../src/Interop/NativeOptions.cs) starts with native defaults and overlays supplied fields. Check omitted, zero, false and empty values through direct and keyed/unkeyed configuration.
+- **§§6.6, 6.8–6.9:** Completion queues do not imply an entirely callback-free ABI. Token acquisition and snapshot visitors exist. Managed telemetry and native abort are not established by the draft. Test cancellation before and after admission, late cleanup, observer isolation and credential separation.
+- **§6.12:** The shipped-shape proposal for `AsyncPageable<T>` is not the current cursor contract. Test empty pages, unsupported checkpoints, resumption and early disposal before adding an adapter.
+- **Retry proof:** On one public client, use a controlled endpoint with persistent eligible 429s, ample wait/deadline budgets, no hedging or failover, and a single data leg. Client default `2`, request override `0`, then inherited `2` should produce `3 / 1 / 3` data sends. Count discovery and metadata separately. This is an acceptance criterion, not a measured result.
+
+**Next steps:** Review the new local references and experimental settings/DI surface. Then align logical diagnostics and finite query enumeration. Escalate only required wire-level gaps to the driver team.
 
 ### When to reconsider inheritance
 

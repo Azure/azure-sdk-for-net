@@ -76,6 +76,8 @@ namespace Azure.Data.Cosmos
     public partial class CosmosClient : System.IDisposable
     {
         protected CosmosClient() { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
+        public CosmosClient(Azure.Data.Cosmos.CosmosClientSettings settings) { }
         public CosmosClient(System.Uri endpoint, Azure.AzureKeyCredential credential, Azure.Data.Cosmos.CosmosClientOptions options = null) { }
         public CosmosClient(System.Uri endpoint, Azure.Core.TokenCredential credential, Azure.Data.Cosmos.CosmosClientOptions options = null) { }
         public System.Uri Endpoint { get { throw null; } }
@@ -84,8 +86,17 @@ namespace Azure.Data.Cosmos
         public virtual System.Threading.Tasks.Task<Azure.Data.Cosmos.CosmosDatabaseResponse> CreateDatabaseAsync(Azure.Data.Cosmos.CosmosDatabaseProperties properties, Azure.Data.Cosmos.CosmosCreateDatabaseOptions options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public Azure.Data.Cosmos.CosmosFeedPager<Azure.Data.Cosmos.CosmosDatabaseProperties> CreateQueryDatabasesPager(Azure.Data.Cosmos.CosmosQuery query, Azure.Data.Cosmos.CosmosManagementQueryOptions options = null) { throw null; }
         public void Dispose() { }
+        public virtual Azure.Data.Cosmos.CosmosContainer GetContainer(string databaseId, string containerId) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Data.Cosmos.CosmosContainer> GetContainerAsync(string databaseId, string containerId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Data.Cosmos.CosmosDatabase GetDatabase(string id) { throw null; }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
+    public static partial class CosmosClientHostExtensions
+    {
+        public static System.ClientModel.Primitives.IClientBuilder AddCosmosClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddCosmosClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName, System.Action<Azure.Data.Cosmos.CosmosClientSettings> configureSettings) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddKeyedCosmosClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddKeyedCosmosClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName, System.Action<Azure.Data.Cosmos.CosmosClientSettings> configureSettings) { throw null; }
     }
     public sealed partial class CosmosClientOptions
     {
@@ -96,6 +107,14 @@ namespace Azure.Data.Cosmos
         public bool? ResourceNameValidation { get { throw null; } set { } }
         public Azure.Data.Cosmos.CosmosRoutingStrategy Routing { get { throw null; } set { } }
         public Azure.Data.Cosmos.CosmosRuntime Runtime { get { throw null; } set { } }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
+    public sealed partial class CosmosClientSettings : System.ClientModel.Primitives.ClientSettings
+    {
+        public CosmosClientSettings() { }
+        public System.Uri Endpoint { get { throw null; } set { } }
+        public Azure.Data.Cosmos.CosmosClientOptions Options { get { throw null; } set { } }
+        protected override void BindCore(Microsoft.Extensions.Configuration.IConfigurationSection section) { }
     }
     public sealed partial class CosmosCompositeIndex : Azure.Data.Cosmos.CosmosIndexPath
     {
@@ -195,6 +214,7 @@ namespace Azure.Data.Cosmos
         public System.Threading.Tasks.Task<Azure.Data.Cosmos.CosmosContainerResponse> CreateContainerAsync(Azure.Data.Cosmos.CosmosContainerProperties properties, Azure.Data.Cosmos.CosmosCreateContainerOptions options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public Azure.Data.Cosmos.CosmosFeedPager<Azure.Data.Cosmos.CosmosContainerProperties> CreateQueryContainersPager(Azure.Data.Cosmos.CosmosQuery query, Azure.Data.Cosmos.CosmosManagementQueryOptions options = null) { throw null; }
         public System.Threading.Tasks.Task<Azure.Data.Cosmos.CosmosDatabaseResponse> DeleteAsync(Azure.Data.Cosmos.CosmosDeleteDatabaseOptions options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public Azure.Data.Cosmos.CosmosContainer GetContainer(string id) { throw null; }
         public System.Threading.Tasks.Task<Azure.Data.Cosmos.CosmosContainer> GetContainerAsync(string id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public System.Threading.Tasks.Task<Azure.Data.Cosmos.CosmosDatabaseResponse> ReadAsync(Azure.Data.Cosmos.CosmosReadDatabaseOptions options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public System.Threading.Tasks.Task<Azure.Data.Cosmos.CosmosThroughputResponse> ReadThroughputAsync(Azure.Data.Cosmos.CosmosReadThroughputOptions options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }

@@ -8,6 +8,7 @@ namespace Azure.Data.Cosmos.Tests;
 internal sealed record TestItem([property: JsonPropertyName("id")] string Id);
 
 [JsonSerializable(typeof(TestItem))]
+[JsonSerializable(typeof(LiveItem))]
 [JsonSerializable(typeof(CosmosChangeFeedItem<int?>), TypeInfoPropertyName = "NullableIntChange")]
 [JsonSerializable(typeof(int[]))]
 [JsonSerializable(typeof(bool))]

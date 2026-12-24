@@ -102,6 +102,11 @@ public partial class CosmosClient : IDisposable
     /// <summary>Returns a database reference without contacting the service.</summary>
     public virtual CosmosDatabase GetDatabase(string id) => new(this, id);
 
+    /// <summary>Returns a local container reference without contacting the service or checking existence.</summary>
+    /// <remarks>Use <see cref="GetContainerAsync"/> to resolve an existing container immediately.</remarks>
+    public virtual CosmosContainer GetContainer(string databaseId, string containerId) =>
+        GetDatabase(databaseId).GetContainer(containerId);
+
 #pragma warning disable AZC0004, AZC0015 // The native async lookup returns a resolved resource client, not a response.
     /// <summary>Resolves an existing container using the driver's metadata cache.</summary>
     public virtual Task<CosmosContainer> GetContainerAsync(string databaseId, string containerId, CancellationToken cancellationToken = default) =>
@@ -218,15 +223,22 @@ public sealed partial class CosmosDatabase
     /// <summary>The database identifier.</summary>
     public string Id { get; }
 
+    /// <summary>Returns a local container reference. The first service operation resolves the container.</summary>
+    public CosmosContainer GetContainer(string id)
+    {
+        CosmosItemJson.ValidateText(id, nameof(id), true);
+        return new CosmosContainer(this, id);
+    }
+
     /// <summary>Resolves the existing container; it is not created by this call.</summary>
     public Task<CosmosContainer> GetContainerAsync(string id, CancellationToken cancellationToken = default)
     {
-        CosmosItemJson.ValidateText(id, nameof(id), true);
+        CosmosContainer container = GetContainer(id);
         return Client.ExecuteAsync(async native =>
         {
             nint handle = await native.ResolveFeedContainerAsync(Id, id).ConfigureAwait(false);
             NativeMethods.ContainerRefFree(handle);
-            return new CosmosContainer(this, id);
+            return container;
         }, cancellationToken);
     }
 }

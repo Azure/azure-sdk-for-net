@@ -26,15 +26,37 @@ public class CosmosClientConstructionTests
         Assert.That(client.Options.DiagnosticsVerbosity, Is.EqualTo(CosmosDiagnosticsVerbosity.Detailed));
         var db = client.GetDatabase("db");
         Assert.That(db.Id, Is.EqualTo("db"));
+        CosmosContainer local = db.GetContainer("items");
+        CosmosContainer fromAccount = client.GetContainer("db", "items");
+        Assert.That(local.Database, Is.SameAs(db));
+        Assert.That(fromAccount.Database.Client, Is.SameAs(client));
+        Assert.That(fromAccount.Database.Id, Is.EqualTo(db.Id));
+        Assert.That(fromAccount.Id, Is.EqualTo(local.Id).And.EqualTo("items"));
         using var pager = db.CreateQueryContainersPager(new CosmosQuery("SELECT * FROM c"));
         Assert.That(pager.HasMoreResults, Is.True);
         Assert.That(credential.Calls, Is.Zero);
         var cancelled = new CancellationToken(true);
         Assert.CatchAsync<OperationCanceledException>(async () => await client.GetContainerAsync("db", "items", cancelled));
+        Assert.CatchAsync<OperationCanceledException>(async () => await db.GetContainerAsync("items", cancelled));
+        Assert.CatchAsync<OperationCanceledException>(async () => await local.ReadItemAsync("id", CosmosPartitionKey.Null, cancellationToken: cancelled));
         Assert.CatchAsync<OperationCanceledException>(async () => await pager.ReadNextAsync(cancelled));
         client.Dispose();
         Assert.ThrowsAsync<ObjectDisposedException>(async () => await db.ReadAsync());
+        Assert.ThrowsAsync<ObjectDisposedException>(async () => await fromAccount.ReadAsync());
         Assert.That(credential.Calls, Is.Zero);
+    }
+
+    [TestCase(null)]
+    [TestCase("")]
+    [TestCase("bad\0id")]
+    public void LocalReferencesUseTheSameIdValidationAsResolution(string id)
+    {
+        using var client = new CosmosClient(Endpoint, new NeverCalledCredential());
+        CosmosDatabase db = client.GetDatabase("db");
+        Assert.Catch<ArgumentException>(() => client.GetContainer(id, "items"));
+        Assert.Catch<ArgumentException>(() => client.GetContainer("db", id));
+        Assert.Catch<ArgumentException>(() => db.GetContainer(id));
+        Assert.Catch<ArgumentException>(() => db.GetContainerAsync(id));
     }
 
     [Test]
@@ -57,7 +79,7 @@ public class CosmosClientConstructionTests
     {
         int observations = 0;
         using var client = new CosmosClient(Endpoint, Key, new() { DiagnosticsHandler = _ => observations++ });
-        var container = new CosmosContainer(client.GetDatabase("db"), "items");
+        var container = client.GetContainer("db", "items");
         client.Dispose();
         Assert.ThrowsAsync<ObjectDisposedException>(async () => await container.ReadItemAsync("id", CosmosPartitionKey.Null));
         Assert.That(observations, Is.Zero);

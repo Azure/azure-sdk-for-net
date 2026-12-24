@@ -1,1203 +1,170 @@
 # Azure Storage pipeline vs. Cosmos V4 native pipeline prototype
 
-> **Scope:** This document compares the current Azure Storage .NET SDK pipeline with the current Azure.Data.Cosmos native-driver V4 implementation in this checkout. It distinguishes the managed Azure.Core request pipeline from the native Cosmos operation/transport pipeline.
+> **Scope:** Azure Blob Storage is the Storage example. Cosmos V4 means the experimental `Azure.Data.Cosmos` public API in this checkout, not the released `Microsoft.Azure.Cosmos` SDK or the internal `GatewayPrototypeClient`.
 >
-> **Re-audited on 2026-12-14:** The earlier 2026-12-11 snapshot below is retained as history but is **not current**. The Cosmos implementation now uses native ABI `0.4.0`, has a public `CosmosClient`-based API, supports token credentials through a bounded FFI callback, exposes owned headers and native diagnostics, provides cancellation of the managed wait/admission path, and implements item, management, batch, query, read-many, and change-feed surfaces. The core one-submit/native-retry architecture remains unchanged.
+> **Reviewed 2026-12-23:** Working tree based on `229a467c896`, including local container references, public host registration and the explicit live test. This is a source review, not a report of observed Gateway traffic.
 
 ## 1. Current re-audit verdict
 
-The original central conclusion still holds:
+**The clients look similar at construction. They differ most at the HTTP boundary.** Storage runs managed Azure.Core policies around REST requests. Cosmos passes operation data and settings through a native interface (FFI); Rust controls the Gateway sends and HTTP retries.
 
-> **Storage composes and controls each HTTP attempt in Azure.Core managed code. Cosmos submits a complete logical operation to the native driver and Rust owns the physical attempts below that boundary.**
+- **Similar:** Both accept a `TokenCredential`, support reusable clients, take typed options and return awaitable results.
+- **Partially similar:** Both support diagnostics, cancellation and paging, but they differ in what callers can observe, stop and resume.
+- **Different:** Storage lets application code intercept a send or replace the HTTP transport. Cosmos lets callers configure native behavior and inspect retained attempts afterward, not intervene between them.
 
-What changed is **not the ownership boundary**, but the amount of functionality now represented on each side of it.
-
-The updated Cosmos implementation can now:
-
-- use account-key or `TokenCredential` authentication;
-- accept declarative custom headers and a broad operation-options model;
-- expose typed responses, response headers, request charge, retry-after, diagnostics, and attempt timelines;
-- accept `CancellationToken` on public operations;
-- provide feed paging and continuation checkpoints;
-- run item CRUD, patch, batch, management, query, read-many, change-feed, and throughput operations;
-- observe completed item operations through a diagnostics callback;
-- share a process/default runtime or attach clients to an explicit `CosmosRuntime`.
-
-Those additions do **not** add a managed `HttpPipeline`, `HttpPipelinePolicy`, arbitrary per-attempt interception, or a public native HTTP transport replacement hook.
+One public call can involve several requests in **either** SDK. In Cosmos, it can also involve multiple native submissions. For example, resolving a container and submitting a point read are separate steps.
 
 ## 2. Current at-a-glance comparison
 
-| Area | Classification | Azure Storage | Current Cosmos V4 | Current interpretation |
-|---|---|---|---|---|
-| Typed .NET client API | **Similar outcome** | `BlobServiceClient`, `BlobContainerClient`, `BlobClient` | Public `CosmosClient`, `CosmosDatabase`, `CosmosContainer` in the V4 branch | Both expose resource-oriented typed APIs. The Cosmos types are source-visible in this POC branch; this is not a statement of API approval or release. |
-| Direct construction | **Similar call pattern** | `new BlobServiceClient(endpoint, credential, options)` | `new CosmosClient(endpoint, credential, options)` accepts a `Uri` and either `TokenCredential` or `AzureKeyCredential`; options are optional. | Neither constructor contacts the service. Cosmos validates and snapshots options immediately; the first service operation starts native account discovery. |
-| Configuration/DI | **Partially similar** | Client settings and host integration exist for Blob client variants. | Application code can construct and reuse the public `CosmosClient`. `GatewayPrototypeClientSettings` and its host extension configure the internal prototype. | The prototype registration is not a prerequisite for public client construction. |
-| Client-level defaults | **Similar concept, different type** | `BlobClientOptions : ClientOptions` | Public standalone `CosmosClientOptions` with `Operation`, `Routing`, diagnostics, and optional `CosmosRuntime` | Both snapshot client defaults. Cosmos does not inherit Azure.Core `ClientOptions`. |
-| Per-operation overrides | **Similar concept** | `BlobUploadOptions`, `BlobDownloadOptions`, request conditions | `CosmosItemOptions`, `CosmosQueryOptions`, management options, and `CosmosOperationOptions` | Both layer call-specific settings over client defaults. Cosmos also resolves runtime → client → request native option layers. |
-| Token credentials | **Similar outcome, different execution** | Managed bearer-token policy gets/refreshes tokens and handles challenges | Native driver invokes managed `TokenCredential` through `NativeTokenProvider`/FFI callbacks, then Rust owns wire use | Token auth is no longer rejected. CAE/claims-challenge handling is still not demonstrated. |
-| Account-key authentication | **Similar outcome, different owner** | Managed `StorageSharedKeyPipelinePolicy` signs each attempt | Key is passed into native account construction; Rust signs native requests | The caller credential shape is similar, but request signing is not managed by C#. |
-| Cancellation | **Similar API, weaker native control** | `CancellationToken` propagates through managed retry/transport work | Public Cosmos APIs accept tokens; tokens stop admission or the managed wait, while admitted native work can continue and is observed until released | Cosmos cancellation is not a guarantee that an already admitted native write is aborted. |
-| Diagnostics | **Similar result, different access and timing** | Managed operation spans plus per-attempt HTTP logging/tracing activities | `CosmosResponse.Diagnostics`, typed attempt timeline, headers, request charge, retry-after, and item diagnostics callback | Cosmos now exposes attempt details after native completion, but not a live per-attempt `HttpPipelinePolicy` or standard Azure.Core HTTP activity. |
-| Response headers/body | **Similar observable result** | `Response<T>` plus raw response and optional streaming | `CosmosResponse`, `CosmosItemResponse`, feed metadata, and batch responses own copied data after native completion release | Native borrowed data is copied into managed types. Storage can stream; Cosmos singleton bodies are currently buffered. |
-| Feed/paging | **Similar customer behavior** | `AsyncPageable<T>` and lazy page requests | `CosmosFeedReader<T>` / `CosmosFeedPager<T>` and native cursors | Both support lazy paging. Cosmos pagination is managed by the native cursor boundary and bounded/observed by managed page APIs. |
-| Retry owner | **Different** | Managed `RetryPolicy` reruns the per-retry pipeline | Rust driver retries inside one logical submission | This remains the fundamental difference. |
-| Retry settings | **Different but broader than before** | Generic count, delay/mode, max delay, timeout, custom retry policy | Native operation options include throttle, failover, session, endpoint TTL, availability/hedging, and end-to-end timeout | Cosmos now has a rich declarative retry/routing surface, but not a managed retry policy. |
-| HTTP attempt visibility | **Different timing/intervention** | Policies/transports observe or modify each attempt before and after send | `CosmosDiagnostics.Attempts` and headers expose retained completed attempt data | Cosmos can report what happened; it cannot invoke customer C# code between attempts. |
-| Managed policies | **Different** | `PerCall`, `PerRetry`, `BeforeTransport`, classifiers, and custom policies | No Azure.Core policy chain on the public Cosmos native path | Arbitrary custom .NET policy semantics are not preserved. |
-| Custom headers | **More similar than before, still different mechanism** | A policy or operation can add headers in managed request construction | `CosmosOperationOptions.CustomHeaders` is marshalled as native operation options | Cosmos supports the declarative outcome, but not an arbitrary header-generating callback on each attempt. |
-| Transport replacement | **Different** | Public `BlobClientOptions.Transport` accepts a custom `HttpPipelineTransport` | No public custom transport on `CosmosClient`; the old `INativeOperationTransport` seam belongs only to the internal `GatewayPrototypeClient` tests | A custom Cosmos transport can be used only inside current internal test/prototype code. It is operation-shaped, not HTTP-message-shaped. |
-| Protocol/wire construction | **Different** | Generated managed REST code builds method/URI/headers/body | Rust creates native Gateway/Gateway V2 requests from `OperationRequest` | Managed Cosmos code supplies logical intent and copied option data, not an HTTP message per attempt. |
-| Proxy/TLS/HTTP/2 controls | **Different** | Expose via custom `HttpClient`/handler or supported transport options | No equivalent public managed handler; runtime/driver owns transport behavior | `HttpPipelineTransportOptions` cannot be assumed to configure the Cosmos native transport. |
-| Completion model | **Different** | Managed policy chain completes through `HttpPipelineTransport` | Native completion queue pumps a final result into managed `Task` objects; feed cursors have separate native queues | Cosmos FFI/lifetime state remains an explicit native bridge concern. |
-| Lifetime safety | **Partially different** | Managed transport abstraction manages HttpClient resources | `CosmosRuntime` uses `SafeHandle` leases; driver/account/container/operation handles remain controlled by explicit ownership/free paths | Runtime ownership improved, but the entire native surface is not yet represented by one SafeHandle model. |
-| Framework/package maturity | **Different** | Established multi-targeted package | Current V4 branch is `net10.0`; native library pin is `0.4.0` | Packaging/RID delivery and API/release approval remain separate from implementation completeness. |
+**Classification** compares the behavior available to a .NET caller. **Similar** means the same basic task is available; **Partially similar** means the scope, timing or guarantees differ; **Different** means the execution model or extension point is not equivalent.
+
+The [feasibility assessment](../cosmosdb/Azure.Data.Cosmos/design/CosmosClientOptions-Inheritance-Decision.md#storage-entry-point-feasibility) tracks the original 13 **Partially similar** areas. Local references and host configuration now match the basic Storage workflow, leaving 11 **Partially similar** rows.
+
+**Rationale** explains why V4 follows Storage or takes a different approach. The [interop decision log](../cosmosdb/Azure.Data.Cosmos/design/V4-RustInterop-Design.md#15-appendix--decision-log) assigns HTTP, retries and partition routing to Rust (D-5, D-13). Limitations of the current binding or public API are not necessarily permanent design decisions.
+
+| Area | Classification | Azure Storage | Current Cosmos V4 | Current interpretation | Rationale |
+|---|---|---|---|---|---|
+| Typed .NET client API | **Similar** | `BlobServiceClient` → `BlobContainerClient` → `BlobClient` | `CosmosClient` → `CosmosDatabase` → `CosmosContainer` | Both expose resource-oriented clients rather than requiring raw HTTP calls. | The resource hierarchy is familiar to Cosmos V3 users and keeps native handles out of application code (D-7). |
+| Direct construction | **Similar** | `new BlobServiceClient(uri, credential, options)` builds the pipeline locally. Storage also accepts a connection string. | `new CosmosClient(uri, credential, options)` validates and captures settings locally. There is no public connection-string overload. | Neither URI constructor contacts the service. The Cosmos live test parses a connection string into a `Uri` and an `AzureKeyCredential` outside the SDK. | Separating the endpoint from the credential supports both Entra and keys. A connection-string overload is a managed API gap, not a Rust restriction. |
+| Long-lived client reuse | **Similar** | Container and blob clients reuse the service client's pipeline. | Database and container references use the owning account client. | Reuse the client across requests rather than constructing one per operation. | Sharing the account client avoids repeating discovery and lets child references reuse initialized routing state. |
+| Client-level defaults | **Similar** | Configure retry, diagnostics and service defaults before construction. | Configure `Operation`, `Routing`, diagnostics, resource-name validation and an optional `Runtime`. | Both support reusable defaults. The available controls differ. | Typed defaults express the decisions the driver can apply without requiring callers to understand native option records. |
+| Per-operation overrides | **Similar** | `BlobUploadOptions`, `BlobDownloadOptions` and request conditions apply to one call. | Item, query, feed, management and batch options can supply `CosmosOperationOptions`. | Call-specific settings do not require rebuilding the client. | Layering request values over shared defaults lets one call change its budget without affecting concurrent calls. |
+| Managed convenience logic | **Similar** | Validation, transfer partitioning, paging and response conversion. | Validation, JSON conversion, batch construction, paging and response conversion. | Native I/O does not mean all Cosmos SDK logic runs in Rust. | Keeping serialization in .NET preserves support for .NET models and source-generated JSON metadata (D-6). |
+| First use and eager startup | **Similar** | `GetBlobContainerClient` and `GetBlobClient` create local references. | `GetDatabase` and both `GetContainer` methods create local references. | Neither checks existence. Cosmos also offers `GetContainerAsync` for resolution and `CreateAsync` for eager account discovery. | A parent and ID suffice for a local reference. Separate async entry points let callers choose when to pay for discovery or surface lookup failures. |
+| Configuration and DI | **Similar** | `BlobClientSettings.Url` identifies a blob. Use Azure.Core's generic host APIs; the generated Blob host helpers are internal here. | `CosmosClientSettings.Endpoint` identifies an account. Public `AddCosmosClient` and `AddKeyedCosmosClient` register lazy singletons. | Both use experimental `ClientSettings` (`SCME0002`). This does not require Cosmos to inherit `ClientOptions` or accept managed HTTP policies. A DI key does not isolate native credentials. | Azure.Core binds settings independently of the HTTP pipeline. Registering the account client lets one singleton serve multiple databases and containers. |
+| Configuration snapshot | **Partially similar** | The pipeline captures settings at construction and retains references to policies and transport. | Init-only options are snapshotted; header and region inputs are copied. Runtime and observer retain identity. | Do not rely on later mutations to reconfigure either client. Storage does not deep-copy arbitrary policy objects. | Copying values prevents caller edits from changing a deferred first request. Cloning the runtime or callback would change which resources or observer the client uses. |
+| Token credentials | **Partially similar** | A managed bearer policy uses `TokenCredential`, `Audience` and optional `EnableTenantDiscovery`. It handles supported claims challenges. | Rust requests a scope. `NativeTokenProvider` calls `GetTokenAsync` and returns a token and expiry or a redacted error. | Same credential abstraction, different owner. V4 exposes no equivalent audience or tenant-discovery option. The callback has no claims field; renewal does not establish CAE support. | Rust receives the HTTP challenge. The current callback passes only a request ID and scope, so .NET cannot forward tenant or claims challenges to the credential. |
+| Account-key authentication | **Partially similar** | The managed signing policy uses a shared `StorageSharedKeyCredential`. `SetAccountKey` updates that credential for subsequent requests. | The constructor captures the current `AzureKeyCredential.Key` for native account creation, even when discovery is deferred. | Updating the original `AzureKeyCredential` does not rotate the captured key. Same-account clients can also share runtime authentication state. | Native signing uses a key value, not the managed credential object. In-place rotation would need coordinated updates to cached authentication state. |
+| Service permissions | **Partially similar** | Authorized Entra identities can create containers and operate on blobs. Storage also supports SAS. | Authorized token clients can access items and read database/container metadata. Database/container management writes and throughput operations require a key on this data-plane path. | The key-based live test creates missing resources. The Entra sample can provision through ARM or use an existing container. There is no Blob SAS equivalent here. | A data-plane call cannot grant management permissions. Silently switching to ARM or another credential would change the authorization requirements. |
+| Caller cancellation | **Partially similar** | The caller token flows through managed retry waits, transport and transfers. | The token can prevent admission or stop the managed wait. Already admitted native work may finish later. | Neither cancellation nor a timeout proves that a write was rolled back. | One caller must not cancel shared discovery. After submission, the binding must keep native resources alive until completion even if that caller leaves. |
+| Diagnostics | **Partially similar** | Operation scopes, HTTP activities and EventSource logging are observable with listeners. | `DiagnosticsHandler` observes point-item outcomes after lease release, not every SDK operation. `DiagnosticsSnapshot` can be absent. | The observer can run after the caller stops waiting. `Detailed` adds retained attempts to JSON; typed attempts are also available at `Summary`. Neither is a per-send hook. | Releasing the lease first lets an observer dispose its client without waiting on itself. Broader .NET tracing is a separate instrumentation task. |
+| Custom headers | **Partially similar** | A `PerCall` policy can set a stable header before authentication. | `CosmosOperationOptions.CustomHeaders` is copied and mapped to native options. An empty dictionary clears inherited headers. | Supplying values is not executing a callback on each retry. Verify actual delivery for the Gateway mode in use. | Stable values can cross the native boundary once. Computing a new value from each response would require a callback inside the driver's retry loop. |
+| Responses and headers | **Partially similar** | `Response<T>` exposes a typed value and `GetRawResponse()` for status and headers. | `CosmosResponse` and `CosmosItemResponse` expose copied headers, status, activity ID, request charge and optional content. | Cosmos owns copies of native completion data. Response headers are not a header capture for every attempt. | The driver releases completion buffers after delivery. Copying the result keeps it usable without implying that every logical operation has one raw HTTP response. |
+| Error handling | **Partially similar** | `RequestFailedException` exposes status and a Storage error code. | `CosmosException : RequestFailedException` adds `FromWire`, substatus, `RetryAfter`, request charge and optional diagnostics. | Catch `CosmosException` first if Cosmos-specific details matter. `RetryAfter` is not a general `CosmosResponse` property. | Deriving from the common exception preserves existing catch blocks while exposing distinctions such as a local failure versus a service response. |
+| Feed/paging | **Partially similar** | Lazy `AsyncPageable<T>` supports `AsPages` and continuation tokens. | `CosmosFeedPager<T>` supports checkpoints where available. Read-many returns a non-resumable `CosmosFeedReader<T>`. | Dispose Cosmos readers. An empty page need not mean exhaustion, especially for change feed. | Separate reader and pager types avoid promising checkpoints for read-many. Explicit page reads let callers decide when to poll an open change feed again. |
+| Lifetime and identity isolation | **Partially similar** | Keep a caller-supplied transport alive for all clients using it. | `CosmosClient` is disposable. `CosmosRuntime` uses `SafeHandle` leases. Same-account clients on a runtime may share authentication state. | Use separate Cosmos runtimes for different identities. Client disposal can wait for initialization and admitted work. | Leases prevent handles from being freed during native work. The runtime, not the DI registration, determines which clients share caches. |
+| Options base type | **Different** | `BlobClientOptions : ClientOptions` inherits Azure.Core transport, retry, policy and diagnostics controls. | `CosmosClientOptions` is standalone. Operation settings layer from runtime to client to request. | An Azure.Core options configurator cannot be applied unchanged to V4. | Inheriting `ClientOptions` would advertise `Transport`, `RetryPolicy` and `AddPolicy` even though native sends would bypass them. |
+| Unit of managed submission | **Different** | A generated REST `HttpMessage` can be reused across retries. A staged upload creates multiple messages. | .NET can issue separate native calls for resolution, setup, item submission or cursor work. | One SDK call, one native submission and one HTTP attempt are different units. | Some steps depend on earlier results. For example, a batch needs the container's partition-key definition before submission. |
+| Pipeline and protocol owner | **Different** | Generated .NET code builds REST methods, URIs, headers and bodies for `HttpPipeline`. | .NET supplies operation records and snapshots. Rust builds and sends Gateway exchanges. | The V4 branch supports Gateway mode. Do not infer a negotiated HTTP version from the managed API. | Sharing the Rust Gateway implementation avoids duplicating protocol logic across SDKs. Gateway is the mode supported by the current driver (D-1, D-13). |
+| Retry owner | **Different** | Azure.Core `RetryPolicy` reruns downstream policies for eligible failures. | Rust controls HTTP retry eligibility and delays. Managed code also coordinates initialization, paging and polling. | Retrying an entire native call in a second .NET loop can multiply sends or replay a write. | The driver sees each failure and the current route. Keeping retry decisions there gives all SDKs using it one consistent policy (D-5). |
+| Retry configuration | **Different** | `Retry.MaxRetries` defaults to five retries per REST request. Mode, delay, maximum delay and replacement `RetryPolicy` are configurable. | `ThrottlingRetry` limits 429 retries and cumulative wait per transport invocation. Failover and session retries have separate counts. | `MaxRetryCount = 0` turns off throttle retries only. A zero wait budget is not a zero retry count. | A single retry count cannot express “do not wait on throttling, but still allow session recovery or regional failover.” |
+| Timeout meaning | **Different** | `Retry.NetworkTimeout` covers individual network operations. A service timeout scope sends a `timeout` query parameter. | `EndToEndTimeout` excludes initial account discovery. Point-item timing includes container resolution. Each feed fetch has a fresh budget. | Use a caller token to bound the startup wait. A Cosmos operation deadline is not a Storage network timeout. | An operation budget limits time across multiple steps and retries. Starting a fresh network timeout on each send would not bound their total duration. |
+| HTTP attempt visibility | **Different** | A policy can inspect an outgoing send and its returning response inside the retry loop. | `CosmosDiagnostics.Attempts` contains retained records **after** completion. `AttemptCount` includes retries and hedges and can exceed `Attempts.Count`. | V4 can report earlier attempts but cannot run a customer policy between them. Missing diagnostics do not prove zero sends. | Returning a timeline at completion lets .NET inspect retries without making every native send wait for managed code. |
+| Managed policies and classification | **Different** | `AddPolicy` supports `PerCall`, `PerRetry` and `BeforeTransport`. Generated classifiers and Storage rules determine errors and retryability. | No public Azure.Core policy chain, HTTP classifier or replacement retry policy on this path. | Mapping a final Cosmos error to `ErrorCode` does not let .NET change a native retry decision. | A managed wrapper sees the operation result only after Rust has classified individual responses. Changing those decisions would require a driver hook. |
+| Transport replacement | **Different** | Set `BlobClientOptions.Transport` to an `HttpPipelineTransport` before construction. | The public client creates `NativeCosmosClient` internally. It has no customer transport setter. | The internal `INativeOperationTransport` factory is not a public HTTP transport hook. | The native interface accepts Cosmos operations, not `HttpMessage` instances. Replacing the operation executor would replace more than HTTP delivery. |
+| Proxy, TLS and HTTP/2 controls | **Different** | Supply a configured `HttpClient` or handler via `HttpClientTransport`. Storage calls the builder without `HttpPipelineTransportOptions`. | Rust owns connections. The public options do not take a managed handler or `HttpPipelineTransportOptions`. | A .NET handler does not configure Rust's connection pool or proxy. | Connection settings must reach the component that opens sockets and negotiates TLS. Exposing them in .NET needs corresponding native configuration. |
+| Retry-aware recording and mocking | **Different** | A mock HTTP transport can record each send that reaches it. | The prototype recording transport sees logical operations. The public client has a protected mock constructor, not a per-send recorder. | Use a controlled endpoint to prove native send counts and header delivery. | A managed mock can verify the budget submitted to Rust. Replacing Rust with that mock also removes the retry loop being measured. |
+| Routing and failover | **Different** | `GeoRedundantSecondaryUri` alternates eligible `GET`/`HEAD` retries. After a secondary 404, later retries stay on the primary. | `Routing` sets preferences. Region exclusions, endpoint TTL, session retries and read hedging affect native decisions. | Region preferences are not an allowlist or a Storage-style secondary-host swap. | Cosmos may need to account for partition placement, session consistency and region availability together. Alternating two hosts cannot express those choices. |
+| Streaming | **Different** | `DownloadStreamingAsync` returns a stream that the caller disposes. | Point responses expose buffered `BinaryData` when present. Feeds deliver owned pages. | Paging is not unbuffered HTTP body streaming. | The current driver returns completed buffers. True streaming would need a way to request chunks, control their lifetime and stop a read early. |
+| Sync/async and completion | **Different** | Sync and async service methods use the managed policy chain and transport. | The async API offloads blocking account discovery to `Task.Run`. Item submissions use native completion queues; cursors have separate queue handling. | Synchronous constructors and local getters do not imply synchronous service operations. | A queue pump can complete many managed tasks without blocking a thread per pending item. A synchronous wrapper would block the caller while waiting (D-12). |
+| Framework/package maturity | **Different** | Established, multi-targeted Blob package. | Experimental public types in a `net10.0` project. `NativeMethods.ExpectedVersion` requires `azurecosmosdriver` `0.4.0`. | The runtime version check neither downloads nor packages a native binary. Public source is not release approval. | The prototype targets modern .NET for source-generated interop and AOT support. Pinning the driver protects against incompatible native record layouts (D-3, D-9, D-11). |
 
 ## 3. Small examples using the current surfaces
 
+Each cell is an independent C# fragment. Assume the appropriate HTTPS endpoint, an authorized `TokenCredential` named `credential`, a `CancellationToken` named `ct` and existing resources. `blob` is a `BlobClient`, `blobs` a `BlobContainerClient`, `orders` a `CosmosContainer`, and `pk` a complete `CosmosPartitionKey`. Configure options **before** constructing each client.
+
 | Concept | Storage | Current Cosmos V4 |
 |---|---|---|
-| Client construction with token | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options)` | `using var client = new CosmosClient(endpoint, new DefaultAzureCredential(), options);` |
-| Client retry defaults | `options.Retry.MaxRetries = 5; options.Retry.Mode = RetryMode.Exponential;` | `var options = new CosmosClientOptions { Operation = new() { ThrottlingRetry = new() { MaxRetryCount = 2, MaxRetryWaitTime = TimeSpan.FromSeconds(5) } } };` |
-| Per-operation override | `await blob.UploadAsync(content, new BlobUploadOptions { ... }, token);` | `await container.ReadItemAsync(id, key, new CosmosItemOptions { Operation = new() { ThrottlingRetry = new() { MaxRetryCount = 0 } } }, token);` |
-| Custom headers | `options.AddPolicy(headerPolicy, HttpPipelinePosition.PerCall);` | `Operation = new CosmosOperationOptions { CustomHeaders = new Dictionary<string, string> { ["x-caller"] = "demo" } }` |
-| Per-attempt diagnostics | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` | `CosmosDiagnostics d = response.DiagnosticsSnapshot; foreach (CosmosDiagnosticAttempt a in d.Attempts) ...` — observation occurs after native completion. |
-| Diagnostics callback | `options.Diagnostics.IsDistributedTracingEnabled = true;` plus an exporter/listener | `DiagnosticsHandler = diagnostic => Console.WriteLine(diagnostic.Operation);` — currently for completed item calls; it is not an HTTP attempt policy. |
-| Cancellation | `await blob.GetPropertiesAsync(cancellationToken: token);` can cancel managed retry/transport work. | `await container.ReadItemAsync(..., cancellationToken: token);` cancels admission/wait; an already admitted native operation may finish after the caller observes cancellation. |
-| Transport replacement | `options.Transport = new HttpClientTransport(httpClient);` | Not public. Internal prototype only: `new GatewayPrototypeClient(settings, operationTransportFactory, tokenTransportFactory)`. |
-| Response details | `Response<BlobProperties>` plus `GetRawResponse().Headers` | `CosmosItemResponse` / `CosmosResponse` expose status, headers, charge, ETag, diagnostics, and attempt count. |
-| Feed/paging | `container.GetBlobsAsync(...)` / `AsyncPageable<T>` | `container.CreateQueryItemsPager(...)`, `ReadNextAsync(token)`, and `GetContinuationTokenAsync(token)` |
+| Client construction with token | `BlobServiceClient service = new(blobEndpoint, credential, options);` | `using CosmosClient client = new(cosmosEndpoint, credential, options);` |
+| Client construction with account key | `BlobServiceClient service = new(blobEndpoint, new StorageSharedKeyCredential(accountName, key), options);` | `using CosmosClient client = new(cosmosEndpoint, new AzureKeyCredential(key), options);` |
+| Get a local reference | `BlobClient blob = service.GetBlobContainerClient("reports").GetBlobClient("summary.txt");` | `CosmosContainer orders = client.GetDatabase("sales").GetContainer("orders");` or `client.GetContainer("sales", "orders")` |
+| Register a singleton | `builder.AddAzureClient<BlobClient, BlobClientSettings>("AzureClients:BlobClient");` | `builder.AddCosmosClient("AzureClients:CosmosClient");` or `builder.AddKeyedCosmosClient("sales", "AzureClients:CosmosClient");` |
+| Client retry defaults | `BlobClientOptions options = new(); options.Retry.MaxRetries = 2; options.Retry.Mode = RetryMode.Exponential;` | `CosmosClientOptions options = new() { Operation = new() { ThrottlingRetry = new() { MaxRetryCount = 2, MaxRetryWaitTime = TimeSpan.FromSeconds(5) } } };` |
+| Per-operation override | `await blob.UploadAsync(content, new BlobUploadOptions { Conditions = new() { IfNoneMatch = ETag.All } }, ct);` | `await orders.ReadItemAsync(id, pk, new CosmosItemOptions { Operation = new() { ThrottlingRetry = new() { MaxRetryCount = 0 } } }, ct);` |
+| Timeout | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(10);` | `CosmosOperationOptions operation = new() { EndToEndTimeout = TimeSpan.FromSeconds(10) };` |
+| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: ct);` | `await orders.ReadItemAsync(id, pk, cancellationToken: ct);` |
+| Custom headers | `options.AddPolicy(headerPolicy, HttpPipelinePosition.PerCall);` | `CosmosOperationOptions operation = new() { CustomHeaders = new Dictionary<string, string> { ["x-caller"] = "demo" } };` |
+| Observe attempts | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` | `if (result.DiagnosticsSnapshot is CosmosDiagnostics d) foreach (CosmosDiagnosticAttempt a in d.Attempts) Console.WriteLine(a.StatusCode);` |
+| Diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;` plus a listener/exporter | `CosmosClientOptions options = new() { DiagnosticsVerbosity = CosmosDiagnosticsVerbosity.Detailed, DiagnosticsHandler = d => Console.WriteLine(d.Operation) };` |
+| Application ID | `options.Diagnostics.ApplicationId = "orders";` | `using CosmosRuntime runtime = new(new CosmosRuntimeOptions { ApplicationId = "orders" });` then `new CosmosClientOptions { Runtime = runtime }` |
+| Transport replacement | `options.Transport = new HttpClientTransport(sharedHttpClient);` | No public equivalent. The internal prototype factory works at the operation level only. |
+| Response details | `Response<BlobProperties> result = await blob.GetPropertiesAsync(cancellationToken: ct);` then `result.GetRawResponse().Headers.RequestId` | `CosmosItemResponse result = await orders.ReadItemAsync(id, pk, cancellationToken: ct);` then `result.ActivityId`, `result.RequestCharge` or `result.DiagnosticsSnapshot` |
+| Feed/paging | `blobs.GetBlobsAsync(cancellationToken: ct).AsPages(pageSizeHint: 100)` | `using CosmosFeedPager<BinaryData> pager = orders.CreateQueryItemsPager(query, scope);` then `await pager.ReadNextAsync(ct)` while `pager.HasMoreResults`. |
+| Resume | `blobs.GetBlobsAsync(cancellationToken: ct).AsPages(continuationToken: savedToken)` | `using var resumed = orders.CreateQueryItemsPager(query, scope, new CosmosQueryOptions { ContinuationToken = savedToken });` Use the same query and scope. Obtain `savedToken` from `await pager.GetContinuationTokenAsync(ct)` after a supported fetch and before exhaustion. |
+| Routing | `options.GeoRedundantSecondaryUri = secondaryUri;` | `CosmosClientOptions options = new() { Routing = CosmosRoutingStrategy.PreferredRegions("eastus") };` |
 
-**Optional eager startup:** Use `await CosmosClient.CreateAsync(endpoint, credential, options, cancellationToken)` only if startup must wait for account discovery. With the constructor, await the first service operation instead and pass the token to that operation. Concurrent first calls on the same client share discovery; cancelling one wait does not cancel it for the others.
+**Local reference vs. service call:** `client.GetContainer("sales", "orders")` validates IDs only. `await client.GetContainerAsync("sales", "orders", ct)` resolves the existing container using the driver's metadata cache. `await orders.ReadAsync(cancellationToken: ct)` reads container metadata. Neither getter creates a resource.
+
+**Host configuration:** The registration examples use `IHostApplicationBuilder` and require opting in to `SCME0002`. The [Cosmos schema](../cosmosdb/Azure.Data.Cosmos/schema/ConfigurationSchema.json) covers `Operation`, `Routing`, `ResourceNameValidation` and `DiagnosticsVerbosity`. Supply `Runtime` and `DiagnosticsHandler` in code. Assigning `settings.Options` in a registration callback replaces the bound options, not individual fields. The host disposes registered clients.
+
+**Optional eager startup:** Use `using CosmosClient client = await CosmosClient.CreateAsync(cosmosEndpoint, credential, options, ct);` instead of the constructor to wait for account discovery at startup. With lazy construction, concurrent first calls share discovery. Cancelling one wait does not cancel discovery for the others. A later call can retry failed initialization. This is separate from HTTP retries.
+
+**Scope matters:** Pass a `CosmosOperationOptions` value via `CosmosClientOptions.Operation` for client defaults or `CosmosItemOptions.Operation` for one item call. Explicit nonnegative `EndToEndTimeout` values below one second become one second. Negative durations are rejected. A positive fractional millisecond is truncated with a minimum of one millisecond for the throttle wait budget.
+
+See the [Storage usage guide](STORAGE_CLIENT_PIPELINE_USAGE.md) and [Cosmos client examples](../cosmosdb/Azure.Data.Cosmos/README.md#get-a-container-without-a-service-call). For the live create/read flow and its current input limitations, see [§6](#6-current-acceptance-status).
 
 ## 4. What remains unchanged
 
-1. Storage has a managed `HttpPipeline` and each physical attempt traverses it.
-2. Cosmos has no Azure.Core `HttpPipeline` on the public native path.
-3. Cosmos submits one logical native operation; Rust can perform metadata work, routing, and multiple physical attempts before one completion.
-4. Managed Cosmos code cannot execute arbitrary user policies between those physical attempts.
-5. A custom Azure.Core transport cannot replace the Rust HTTP transport.
-6. Retry classification, backoff, failover, and hedging remain native concerns.
-7. Per-operation option snapshots are passed through the C ABI rather than serializing .NET policy objects or delegates.
-8. FFI callbacks are now used for narrow, purpose-built contracts—token acquisition and diagnostics—not as general HTTP middleware.
+1. **Storage builds a managed pipeline.** The generated client creates a REST message. `PerCall` runs once per pipeline invocation, not once per high-level upload or enumeration. A staged upload can send block requests and a commit; a listing can fetch multiple pages.
+2. **The retry loop surrounds downstream policies.** Storage authentication runs before user `PerRetry` policies. `BeforeTransport` runs immediately before the terminal transport policy. Modifying signed fields after Shared Key signing can invalidate the signature.
+3. **Cosmos delegates HTTP to Rust.** The public client does not build an Azure.Core `HttpPipeline`. Token acquisition and diagnostic visitors are narrow FFI callbacks, not general request middleware.
+4. **Managed orchestration is not an HTTP retry loop.** Point calls capture an options snapshot, resolve a container and submit the item. Batches read the partition-key definition before submitting the transaction. Feed cursors can require setup and page fetches. Throughput polling can issue additional reads without replaying the write.
+
+**Example: one eligible 429 followed by success.** Assume one request, one retry, no auth challenge, redirect, hedge or failover, and sufficient time. These are expected observations, not a captured run.
+
+| Observation | Storage | Current Cosmos V4 |
+|---|---|---|
+| Before the retry | A managed `PerRetry` policy can see the first 429 on the response path. | Rust decides whether and when to retry. No customer HTTP policy runs between sends. |
+| After success | `PerCall` ran once; `PerRetry` ran twice. The caller receives one success. | The caller receives one success. The snapshot may retain both attempts, subject to availability and compaction. |
+| Adding an outer retry | Can multiply the SDK's own attempts. | Replays a logical operation, not just one failed native HTTP exchange. It cannot restore per-attempt interception. |
 
 ## 5. What changed and is no longer correct in the old snapshot
 
 | Earlier claim | Current status |
 |---|---|
-| Native ABI 0.2.0 | **Updated to 0.4.0** in `NativeMethods.ExpectedVersion`. |
-| Token credentials are rejected | **Stale.** `NativeTokenProvider` and `NativeTokenAbi` bridge `TokenCredential` calls into native requests. CAE claims challenges are still not present. |
-| Only create database/container/item exists | **Stale.** The public V4 source includes item CRUD/patch, batches, queries, read-many, change feed, database/container management, throughput, and feed-range APIs. |
-| Only three Cosmos settings exist | **Partially stale.** The internal gateway prototype still has three settings. The public `CosmosClientOptions`/`CosmosOperationOptions` surface is substantially richer. |
-| Native diagnostics and headers are discarded | **Stale.** `NativeResponse.Copy` copies headers, charge, retry-after, diagnostics, continuations, and other metadata. |
-| No caller cancellation exists | **Partially stale.** Public APIs accept cancellation. It controls managed admission/wait and not necessarily an already admitted native write. |
-| No public Cosmos client surface exists | **Stale for this branch.** `CosmosClient`, options, item, feed, management, response, and diagnostics types are public source types, although this remains a POC/experimental branch. |
-| No managed feed/streaming behavior exists | **Partially stale.** Feed page iteration now exists. It is paged pull, not an unbuffered HTTP response stream. |
-| Runtime lifetime has no SafeHandle use | **Partially stale.** `CosmosRuntime` uses SafeHandle ownership/leases; other native handles still use explicit FFI free calls. |
-| No transport factory exists | The internal `GatewayPrototypeClient` still has an operation-transport factory, but the public `CosmosClient` directly owns `NativeCosmosClient`. This is not a public/custom HTTP transport. |
+| The only client is the three-setting internal prototype. | Public `CosmosClient`, `CosmosDatabase` and `CosmosContainer` now coexist with the internal prototype. The public options include routing, runtime, diagnostics and operation defaults. |
+| `CreateAsync` is required. | Both credential types support lazy constructors and optional eager factories. An explicit runtime is attached at construction; the default runtime is acquired lazily. |
+| A container reference requires `GetContainerAsync`, and only the prototype supports host registration. | Both public `GetContainer` overload paths are local. Experimental host extensions register the public `CosmosClient`, not `GatewayPrototypeClient`. |
+| The `0.2.0` binding rejects tokens. | The `0.4.0` bridge accepts `TokenCredential`. The native callback supplies the scope and bounds its reply to one minute. This is not the caller's operation timeout or evidence of Continuous Access Evaluation (CAE). |
+| Every public call submits once. | A single item submission can result in multiple HTTP attempts, and a public call can require separate setup, resolution, submission or polling steps. |
+| Headers and diagnostics are discarded. | `NativeResponse.Copy` copies available metadata before releasing the native completion. Typed retained attempts are available even at summary verbosity; `Detailed` also includes them in JSON. |
+| Cancellation is absent or guarantees an abort. | Public APIs accept caller tokens. Cancellation can end waiting while native work retains its lease. `Dispose()` may wait for initialization and active leases. |
+| Only create operations are available. | The public API also includes point reads, upsert, replace, delete, patch, transactional batches, queries, read-many, change feed, feed ranges, management and throughput operations. |
+| The prototype transport factory also configures the public client. | The factory remains internal. The public client initializes `NativeCosmosClient` directly. Neither path exposes Rust's HTTP transport to the customer. |
 
 ## 6. Current acceptance status
 
+**Live test caution:** The [runner](../cosmosdb/Azure.Data.Cosmos/tests/Run-CreateAndReadLive.ps1) uses `COSMOS_CONNECTION_STRING` or a masked prompt. Use a writable test account. The test deletes its item conditionally but leaves the database and container in place, which can incur ongoing charges.
+
 | Capability | Current evidence | Remaining proof |
 |---|---|---|
-| Token credential bridge | Callback, timeout, late-result, and credential-error tests; native 0.4.0 binding | Live/packed service behavior and any claims-challenge/CAE design |
-| Diagnostics extraction | Unit and native-layout tests for headers, attempts, regions, charge, retry-after, and JSON | Standard tracing/export integration and full live diagnostics correlation |
-| Cancellation | Unit tests for cancellation-before-admission and abandonment-after-admission | A native abort/cancel API if required; clear customer semantics for every operation family |
-| Option layering | Runtime/client/request option snapshots and ABI parity tests | Controlled wire behavior for each option and supported native version matrix |
-| Retry override | Managed/native option mapping and internal recording tests | Controlled 429 fixture proving exact physical attempt counts and delays |
-| Feed paging | Extensive feed tests and native ABI layout/decoder tests | Broader live Gateway and checkpoint/resume validation |
-| Transport/proxy/TLS | No public managed transport replacement | Define supported native controls and packaging/platform behavior |
-| Packaging | Native loader/layout parity exists in tests | Shipping RID-specific native assets and packed-consumer validation |
+| Lazy and eager startup | [Construction tests](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/CosmosClientConstructionTests.cs) cover validation, local references, pre-cancellation and disposal. The [bootstrap probe](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/TokenBootstrapProbe.cs) exercises shared discovery and retry after initialization failure. | Run driver-dependent scenarios on each supported platform. A bootstrap retry is not a throttled item retry. |
+| Settings and DI | [Settings tests](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/CosmosClientSettingsTests.cs) cover direct binding, keyed and unkeyed singletons, callbacks, disposal and invalid options. | Resolving a singleton does not establish connectivity, token acquisition or data-plane authorization. |
+| Live item round trip | The [explicit account-key test](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/CosmosItemLiveTests.cs) uses `GetContainer`, verifies `/tenantId`, creates an item (201), passes the session token to a point read (200) and compares the typed payload. | These are assertions, not a reported pass. Even a successful round trip does not establish retry counts, automatic session capture or token renewal. |
+| Token credential bridge | [Callback tests](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/TokenParityTests.cs) simulate repeated requests, expiry, timeout and shutdown. [Driver tests](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/NativeDriverParityTests.cs) include an authenticated HTTP/1.1 loopback discovery GET. | Verify live renewal separately. The loopback test does not establish CAE, Gateway V2 item traffic or production TLS behavior. |
+| Diagnostics and cancellation | [Diagnostics tests](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/DiagnosticsParityTests.cs) cover copied snapshots, compacted timelines, observer timing and abandoned waits. | Correlate native attempts with observed sends. Verify trace propagation separately; a snapshot is not an HTTP span. |
+| Option layering and retry limits | [Option tests](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/OptionsParityTests.cs) cover mapping and inheritance. The [prototype test](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/GatewayPrototypeTests.cs) records effective counts `2 / 0 / 2`. | Under persistent eligible 429s, verify expected data sends `3 / 1 / 3` and delays with sufficient budget. Count metadata separately and exclude hedging/failover. |
+| Feed paging | [Feed tests](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/FeedParityTests.cs) and [budget tests](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/FeedBudgetTests.cs) cover decoding, checkpoints, cancellation and timing. | Verify live resumption and supported query shapes. |
+| Transport and packaging | [Driver tests](../cosmosdb/Azure.Data.Cosmos/tests/Azure.Data.Cosmos.Tests/NativeDriverParityTests.cs) check version, layouts and exports when the required library is available. | Verify a packed consumer, native asset delivery, negotiated protocol, proxy routing, custom headers and user-agent values at the endpoint. |
 
 ## 7. Current source map
 
+### Storage and Azure.Core
+
+1. [Blob options](Azure.Storage.Blobs/src/BlobClientOptions.cs) and [service client](Azure.Storage.Blobs/src/BlobServiceClient.cs) — construction and child-client reuse.
+2. [Storage policy assembly](Azure.Storage.Common/src/Shared/StorageClientOptions.cs) and [Azure.Core pipeline builder](../core/Azure.Core/src/Pipeline/HttpPipelineBuilder.cs) — policy order and transport selection.
+3. [Generated REST request](Azure.Storage.Blobs/src/Generated/BlobRestClient.RestClient.cs), [retry loop](../core/Azure.Core/src/Pipeline/RetryPolicy.cs) and [terminal transport policy](../core/Azure.Core/src/Pipeline/Internal/HttpPipelineTransportPolicy.cs) — one request through the pipeline.
+4. [Bearer challenges](Azure.Storage.Common/src/Shared/StorageBearerTokenChallengeAuthorizationPolicy.cs), [secondary reads](Azure.Storage.Common/src/Shared/GeoRedundantReadPolicy.cs) and [host registration](Azure.Storage.Blobs/src/Generated/BlobClientHostExtensions.cs).
+
 ### Public V4 path
 
-1. [`../cosmosdb/Azure.Data.Cosmos/src/CosmosClient.cs`](../cosmosdb/Azure.Data.Cosmos/src/CosmosClient.cs)
-2. [`../cosmosdb/Azure.Data.Cosmos/src/CosmosClientOptions.cs`](../cosmosdb/Azure.Data.Cosmos/src/CosmosClientOptions.cs)
-3. [`../cosmosdb/Azure.Data.Cosmos/src/CosmosOperationOptions.cs`](../cosmosdb/Azure.Data.Cosmos/src/CosmosOperationOptions.cs)
-4. [`../cosmosdb/Azure.Data.Cosmos/src/CosmosItemClient.cs`](../cosmosdb/Azure.Data.Cosmos/src/CosmosItemClient.cs)
-5. [`../cosmosdb/Azure.Data.Cosmos/src/CosmosFeedClients.cs`](../cosmosdb/Azure.Data.Cosmos/src/CosmosFeedClients.cs)
-6. [`../cosmosdb/Azure.Data.Cosmos/src/CosmosManagementClients.cs`](../cosmosdb/Azure.Data.Cosmos/src/CosmosManagementClients.cs)
-7. [`../cosmosdb/Azure.Data.Cosmos/src/CosmosDiagnostics.cs`](../cosmosdb/Azure.Data.Cosmos/src/CosmosDiagnostics.cs)
-8. [`../cosmosdb/Azure.Data.Cosmos/src/CosmosResponse.cs`](../cosmosdb/Azure.Data.Cosmos/src/CosmosResponse.cs)
+1. [Package status](../cosmosdb/Azure.Data.Cosmos/README.md), [public API listing](../cosmosdb/Azure.Data.Cosmos/api/Azure.Data.Cosmos.net10.0.cs) and [client initialization](../cosmosdb/Azure.Data.Cosmos/src/CosmosClient.cs).
+2. [Client options](../cosmosdb/Azure.Data.Cosmos/src/CosmosClientOptions.cs), [operation options](../cosmosdb/Azure.Data.Cosmos/src/CosmosOperationOptions.cs) and [runtime leases](../cosmosdb/Azure.Data.Cosmos/src/CosmosRuntime.cs).
+3. [Point-item execution](../cosmosdb/Azure.Data.Cosmos/src/CosmosItemClient.cs), [batch setup](../cosmosdb/Azure.Data.Cosmos/src/CosmosTransactionalBatch.cs), [feed clients](../cosmosdb/Azure.Data.Cosmos/src/CosmosFeedClients.cs) and [pager](../cosmosdb/Azure.Data.Cosmos/src/CosmosFeedPager.cs).
+4. [Management permissions](../cosmosdb/Azure.Data.Cosmos/src/CosmosManagementClients.cs), [throughput operations](../cosmosdb/Azure.Data.Cosmos/src/CosmosThroughputClients.cs) and [poller](../cosmosdb/Azure.Data.Cosmos/src/CosmosThroughputPoller.cs).
+5. [Response](../cosmosdb/Azure.Data.Cosmos/src/CosmosResponse.cs), [item response](../cosmosdb/Azure.Data.Cosmos/src/CosmosItemResponse.cs), [diagnostics](../cosmosdb/Azure.Data.Cosmos/src/CosmosDiagnostics.cs) and [exception](../cosmosdb/Azure.Data.Cosmos/src/CosmosException.cs).
+6. [Public host extensions](../cosmosdb/Azure.Data.Cosmos/src/CosmosClientHostExtensions.cs), [settings](../cosmosdb/Azure.Data.Cosmos/src/CosmosClientSettings.cs) and [usage examples](../cosmosdb/Azure.Data.Cosmos/README.md#register-a-singleton-with-the-net-host).
 
 ### Native bridge
 
-1. [`../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeCosmosClient.cs`](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeCosmosClient.cs)
-2. [`../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeMethods.cs`](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeMethods.cs)
-3. [`../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeTokenProvider.cs`](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeTokenProvider.cs)
-4. [`../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeTokenAbi.cs`](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeTokenAbi.cs)
-5. [`../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeResponse.cs`](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeResponse.cs)
-6. [`../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeDiagnostics.cs`](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeDiagnostics.cs)
-7. [`../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeOptions.cs`](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeOptions.cs)
-8. [`../cosmosdb/Azure.Data.Cosmos/src/Interop/CompletionQueueLoop.cs`](../cosmosdb/Azure.Data.Cosmos/src/Interop/CompletionQueueLoop.cs)
-9. [`../cosmosdb/Azure.Data.Cosmos/src/CosmosRuntime.cs`](../cosmosdb/Azure.Data.Cosmos/src/CosmosRuntime.cs)
+1. [Driver version and imports](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeMethods.cs), [driver construction and submission](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeCosmosClient.cs) and [options mapping](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeOptions.cs).
+2. [Token provider](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeTokenProvider.cs) and [token callback contract](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeTokenAbi.cs).
+3. [Item requests](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeItemClient.cs), [item snapshots](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeItemCompletion.cs), [feed budgets](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeFeedBudget.cs) and [completion queue](../cosmosdb/Azure.Data.Cosmos/src/Interop/CompletionQueueLoop.cs).
+4. [Response copy](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeResponse.cs) and [native diagnostic visitors](../cosmosdb/Azure.Data.Cosmos/src/Interop/NativeDiagnostics.cs).
+5. [Internal operation transport](../cosmosdb/Azure.Data.Cosmos/src/Interop/INativeOperationTransport.cs) — prototype-only, not part of the public client's HTTP path.
 
 ## 8. Bottom line after the re-audit
 
-The similarities and differences are still fundamentally the same at the **execution-pipeline level**:
+**Use the same .NET patterns for credentials, client reuse and typed operation options. Do not assume the same HTTP extension points.** Storage lets a policy participate in a retry. Cosmos lets a caller set native retry budgets and inspect the recorded outcome. A requirement to modify the next Gateway send based on a prior response cannot be met by `DiagnosticsHandler` or `CustomHeaders`.
 
-```text
-Storage: managed policy pipeline controls each HTTP attempt.
-Cosmos V4: managed façade submits one logical operation; native code controls physical attempts.
-```
-
-But the earlier statements about **token auth, diagnostics, options, cancellation, operation breadth, response metadata, feed paging, and public client shape** were substantially stale and are corrected above.
-
----
-
-<!--
-## Appendix A: 2026-12-11 historical snapshot
-
-> **Historical warning:** The material below records the earlier prototype state. It is retained for comparison only. In particular, statements that token credentials are rejected, diagnostics are discarded, or public cancellation/client APIs do not exist are superseded by Sections 1–8 above.
-
-## 1. At-a-glance: similarities and differences
-
-Read this table first. **Similar** means the customer-facing concept can be aligned; it does not mean the implementation is the same.
-
-| Area | Classification | Azure Storage | Cosmos V4 POC | What the difference means |
-|---|---|---|---|---|
-| Strongly typed .NET client API | **Similar** | Public service/container/blob clients | Internal `GatewayPrototypeClient` façade | Both can expose typed C# operations and hide low-level wire details. |
-| Direct construction | **Similar** | Endpoint/connection string + credential + options | Endpoint + credential/settings + native configuration | The caller construction pattern can look familiar in both systems. |
-| Host configuration and DI | **Similar** | `ClientSettings` and `AddAzureClient`-style registration | `ClientSettings` and `AddCosmosPrototypeClient` | Configuration and DI are independent of how requests are executed. |
-| Client-level defaults | **Similar** | Retry, transport, diagnostics, version, and service options | Endpoint, credential, and three native operation settings | Both support reusable defaults, but the kinds of supported settings differ. |
-| Configuration snapshot | **Similar** | Pipeline/options are materialized when the client is created | `GatewaySettings` is captured when the client is created | Later settings mutation should not silently change an existing client. |
-| Per-operation overrides | **Similar** | Typed models such as `BlobUploadOptions` | A per-operation `GatewayPrototypeOptions` snapshot | Both support call-specific behavior without rebuilding the client. |
-| Convenience logic in managed code | **Similar** | Validation, public model conversion, paging, transfers | Validation and result/error mapping can remain in the façade | Native I/O ownership does not require all SDK behavior to move to native code. |
-| Long-lived client reuse | **Similar goal** | Shared pipeline, transport, and child clients | One lazily-created native transport per façade/client | Both are intended to amortize setup and be reused safely. |
-| Unit of managed submission | **Different** | One `HttpMessage` represents one REST operation | One `OperationRequest` represents one logical Cosmos operation | One Cosmos submission may perform metadata work and multiple HTTP attempts internally. |
-| HTTP attempt visibility | **Different** | Managed code can observe each attempt | Managed code receives only the final native completion | The Cosmos caller cannot inspect an intermediate 429 or 2xx retry. |
-| Pipeline owner | **Different** | Azure.Core `HttpPipeline` in managed .NET | Rust operation/transport pipeline | The central retry and interception boundary is in different runtimes. |
-| Managed policies | **Different** | `PerCall`, `PerRetry`, and `BeforeTransport` policies | No managed policy chain on the native path | Arbitrary .NET code cannot run between native HTTP attempts. |
-| Retry owner | **Different** | Managed `RetryPolicy` | Native Rust driver | Storage retries by re-entering managed policies; Cosmos submits the operation once. |
-| Retry configuration | **Different** | Generic count, mode, delay, max delay, and custom policy | Cosmos-specific throttle count, wait budget, and operation timeout | An Azure.Core `RetryOptions` object cannot be assumed to map 1:1. |
-| Transport replacement | **Different** | Public `ClientOptions.Transport` | No customer-replaceable transport | An `HttpClient`/handler or custom `HttpPipelineTransport` is not an equivalent Cosmos hook. |
-| Protocol construction | **Different** | Generated managed REST code builds method, URI, headers, and body | Rust creates the Gateway protocol request from a logical operation | Cosmos wire and Gateway V2 details remain native-owned. |
-| Connection, proxy, and HTTP/2 control | **Different** | Managed HttpClient/handler or custom transport | Native driver/runtime | Managed Storage transport settings cannot be assumed to apply to Cosmos. |
-| Shared-key authentication | **Similar outcome, different owner** | Managed policy signs every Storage attempt | Key is passed into native account construction; Rust owns signing | The caller can select account-key auth, but the signing layer is different. |
-| Token authentication | **Different / POC gap** | Managed bearer policy supports token acquisition, renewal, tenant discovery, and challenges | DI accepts a credential provider, but pinned ABI 0.2.0 rejects it | Token support needs a dedicated native host-callback ABI. |
-| Per-attempt diagnostics | **Different** | Request activity, EventSource logging, retry count, status, and trace propagation | Native completion contains diagnostics, but the POC currently discards them | A managed scope around submission is not evidence of native trace propagation. |
-| Custom response classification | **Different** | Managed `ResponseClassifier` and `RequestContext` | Cosmos-native classification only | Standard status-code overrides do not apply to hidden native attempts. |
-| Retry-aware recording/mocking | **Different** | Mock/custom transport sees every managed attempt | `INativeOperationTransport` sees logical POC operations only | A native attempt recorder must observe the native wire or expose native diagnostics. |
-| Caller cancellation | **Different / POC gap** | `CancellationToken` reaches retry, transport, and streaming | POC operations do not accept a cancellation token | Cancellation is still missing from the V4 façade contract. |
-| Timeout meaning | **Different** | Per-network timeout, caller deadline, and Storage service timeout are separate | One proposed native end-to-end operation timeout plus throttle wait budget | Identically named “timeout” settings must not be treated as equivalent. |
-| Response and streaming | **Different** | `Response<T>` and unbuffered `Stream` support | Internal `NativeResponse`; completion body copied to `byte[]` | A production native streaming model is not implemented. |
-| Completion model | **Different** | Awaited managed HTTP send/policy chain | Native completion queue + background managed pump thread | Completion correlation and native handle lifetime become explicit bridge concerns. |
-| Geo/failover behavior | **Different** | Managed Storage secondary URI and read failover policy | Native Cosmos endpoint discovery, region routing, session, and failover | Storage primary/secondary host switching is not the Cosmos routing model. |
-| Packaging and frameworks | **Different / POC gap** | Multi-targeted established package | Internal `net10.0` POC with a separately supplied native library | Shipping requires platform packaging, framework, and loading decisions. |
-| Public contract maturity | **Different** | Established public pipeline/options behavior | Internal prototype; no API approval or wire validation | The comparison describes architecture, not promised V4 behavior. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-| Public contract maturity | `BlobClient`, `BlobClientOptions`, `RetryOptions`, and `HttpPipelinePolicy` are public SDK surfaces. | `GatewayPrototypeClient`, `GatewayPrototypeOptions`, `INativeOperationTransport`, and `NativeResponse` are internal POC surfaces. |
-
-## 2. One-line rule
-
-**The systems can preserve similar customer outcomes and configuration patterns, but they do not provide the same execution extension points.** Storage lets managed code participate in every HTTP attempt; Cosmos V4 currently lets managed code configure and submit a whole logical operation, while Rust owns the attempts inside it.
-
-### Small code examples for the differences
-
-The V4 examples below are **POC/test examples**, not approved customer-facing APIs. Where the row says “not available,” the code comments are intentional: the POC currently has no equivalent hook.
-
-| Difference | Storage example | V4 POC example or current behavior |
-|---|---|---|
-| Unit of managed submission | `await blob.GetPropertiesAsync();` — creates one REST `HttpMessage`; a large upload can create many. | `await client.CreateItemAsync(db, container, pk, json);` — submits one logical `OperationRequest`; Rust may make several native attempts. |
-| HTTP attempt visibility | `options.AddPolicy(observer, HttpPipelinePosition.PerRetry);` — the observer runs for every retry attempt. | `NativeResponse response = await client.CreateItemAsync(...);` — only the final logical result is returned; no per-attempt callback. |
-| Pipeline owner | `BlobServiceClient client = new BlobServiceClient(endpoint, credential, options);` — construction builds the managed `HttpPipeline`. | `GatewayPrototypeClient client = new GatewayPrototypeClient(settings);` — transport construction leads directly to the native driver, with no `HttpPipeline`. |
-| Managed policies | `options.AddPolicy(policy, HttpPipelinePosition.PerRetry);` | `// Not available: the native path has no AddPolicy/PerRetry hook.` |
-| Retry owner | `await blob.GetPropertiesAsync();` — Azure.Core automatically invokes `RetryPolicy` and reruns the managed chain. | `await client.CreateItemAsync(...);` — .NET submits once; the Rust driver owns and executes retries. |
-| Retry configuration | `options.Retry.MaxRetries = 5;`<br>`options.Retry.Mode = RetryMode.Exponential;`<br>`options.Retry.Delay = TimeSpan.FromSeconds(1);` | `GatewayPrototypeOptions operation = new() { MaxThrottleRetries = 0, MaxThrottleRetryWaitTime = TimeSpan.FromSeconds(5) };`<br>`await client.CreateItemAsync(..., operation);` |
-| Transport replacement | `options.Transport = new HttpClientTransport(new HttpClient(handler));` | `// No public transport replacement.`<br>`new GatewayPrototypeClient(settings, (_, _, defaults) => recordingTransport); // internal test seam only` |
-| Protocol construction | `await blob.GetPropertiesAsync();` — generated code builds the `HEAD` request, `x-ms-version`, and headers. | `request.Kind = NativeMethods.OperationKindCreateItem;`<br>`NativeMethods.SubmitSingletonOperation(...); // internal native boundary` |
-| Connection, proxy, and HTTP/2 control | `options.Transport = new HttpClientTransport(new HttpClient(new SocketsHttpHandler { Proxy = proxy }));` | `// Not available in the POC: no managed handler, proxy, pool, or HTTP/2 option.` |
-| Shared-key authentication | `new BlobServiceClient(endpoint, new StorageSharedKeyCredential(account, key), options);` | Configuration: `Credential:CredentialSource=ApiKeyCredential` and `Credential:Key=...`; the native account/driver performs signing. |
-| Token authentication | `new BlobServiceClient(endpoint, new DefaultAzureCredential(), options);` | `settings.CredentialProvider = tokenProvider;`<br>`client.CreateItemAsync(...); // throws NotSupportedException with pinned 0.2.0 ABI` |
-| Per-attempt diagnostics | `options.Diagnostics.IsDistributedTracingEnabled = true;`<br>`options.Diagnostics.IsLoggingEnabled = true;` | `// Native diagnostics are present in the ABI completion, but the POC currently discards them.` |
-| Custom response classification | `RequestContext context = new();`<br>`context.AddClassifier(404, isError: false); // protocol-level method accepting RequestContext` | `// Not available: retry/error classification of native attempts is internal to Rust.` |
-| Retry-aware recording/mocking | `options.Transport = mockTransport;`<br>`await blob.GetPropertiesAsync();`<br>`// mockTransport records every attempt` | `using GatewayPrototypeClient client = new(settings, (_, _, defaults) => recordingTransport);` — records logical submissions, not native HTTP attempts. |
-| Caller cancellation | `await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `await client.CreateItemAsync(db, container, pk, json); // no CancellationToken parameter in the POC` |
-| Timeout meaning | `options.Retry.NetworkTimeout = TimeSpan.FromSeconds(30);`<br>`await blob.GetPropertiesAsync(cancellationToken: cts.Token);` | `new GatewayPrototypeOptions { OperationTimeout = TimeSpan.FromSeconds(10) };` — proposed end-to-end native timeout, separate from throttle wait. |
-| Storage service timeout versus Cosmos timeout | `using (StorageExtensions.CreateServiceTimeoutScope(TimeSpan.FromSeconds(30)))`<br>`await blob.GetPropertiesAsync();` — adds the service `timeout` query parameter. | `// No Storage-style service-timeout scope; OperationTimeout is a native logical-operation setting.` |
-| Response model and streaming | `Response<BlobDownloadStreamingResult> download = await blob.DownloadStreamingAsync();`<br>`Stream content = download.Value.Content;` | `NativeResponse response = await client.CreateItemAsync(...);`<br>`byte[] body = response.Body; // completion is buffered` |
-| Completion model | `Response<BlobProperties> result = await blob.GetPropertiesAsync();` — managed pipeline completion returns directly. | Internal bridge: `operation.Completion.TrySetResult(new NativeResponse(...));` — a completion-queue thread settles the managed `Task`. |
-| Sync/async shape | `blob.GetProperties();`<br>`await blob.GetPropertiesAsync();` | `await client.CreateItemAsync(...); // POC has no synchronous API` |
-| Geo-redundancy and Cosmos failover | `options.GeoRedundantSecondaryUri = secondaryUri;` — managed GET/HEAD retries can switch hosts. | `// No secondary-URI policy in the POC; endpoint discovery/routing/failover remain native.` |
-| Options base and supported surface | `BlobClientOptions options = new();` — derives from `ClientOptions`, so transport, retry, policy, and diagnostics APIs are present. | `GatewayPrototypeOptions options = new();` — standalone/internal; only native-supported fields are exposed. |
-| Packaging and framework use | `dotnet add package Azure.Storage.Blobs` — established multi-targeted package. | POC test runner uses `net10.0` and `COSMOS_NATIVE_DRIVER_DIR` pointing to the matching native library. |
-|
+The superseded prototype comparison is preserved in Git at `55b0daa47b3`. Section 5 summarizes its changes without repeating obsolete examples.
