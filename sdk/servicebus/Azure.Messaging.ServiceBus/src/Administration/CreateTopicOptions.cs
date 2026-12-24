@@ -44,6 +44,7 @@ namespace Azure.Messaging.ServiceBus.Administration
             AuthorizationRules = topic.AuthorizationRules.Clone();
             Status = topic.Status;
             EnablePartitioning = topic.EnablePartitioning;
+            EnableExpress = topic.EnableExpress;
             MaxMessageSizeInKilobytes = topic.MaxMessageSizeInKilobytes;
             SupportOrdering = topic.SupportOrdering;
             if (topic.UserMetadata != null)
@@ -164,6 +165,13 @@ namespace Azure.Messaging.ServiceBus.Administration
         public bool EnablePartitioning { get; set; }
 
         /// <summary>
+        /// Indicates whether express entities are enabled. Express entities hold a message in memory
+        /// temporarily before writing it to persistent storage.
+        /// </summary>
+        /// <remarks>Defaults to false.</remarks>
+        public bool EnableExpress { get; set; }
+
+        /// <summary>
         /// Defines whether ordering needs to be maintained. If true, messages sent to topic will be
         /// forwarded to the subscription in order. For partitioned topics, defaults to false, and
         /// setting it to true has no effect.
@@ -228,6 +236,7 @@ namespace Azure.Messaging.ServiceBus.Administration
                    && (!RequiresDuplicateDetection || DuplicateDetectionHistoryTimeWindow.Equals(other.DuplicateDetectionHistoryTimeWindow))
                    && EnableBatchedOperations == other.EnableBatchedOperations
                    && EnablePartitioning == other.EnablePartitioning
+                        && EnableExpress == other.EnableExpress
                    && MaxSizeInMegabytes == other.MaxSizeInMegabytes
                    && RequiresDuplicateDetection.Equals(other.RequiresDuplicateDetection)
                    && Status.Equals(other.Status)

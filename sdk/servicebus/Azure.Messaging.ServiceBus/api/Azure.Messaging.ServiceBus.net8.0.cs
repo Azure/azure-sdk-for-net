@@ -688,6 +688,7 @@ namespace Azure.Messaging.ServiceBus.Administration
         public System.TimeSpan DefaultMessageTimeToLive { get { throw null; } set { } }
         public System.TimeSpan DuplicateDetectionHistoryTimeWindow { get { throw null; } set { } }
         public bool EnableBatchedOperations { get { throw null; } set { } }
+        public bool EnableExpress { get { throw null; } set { } }
         public bool EnablePartitioning { get { throw null; } set { } }
         public long? MaxMessageSizeInKilobytes { get { throw null; } set { } }
         public long MaxSizeInMegabytes { get { throw null; } set { } }

@@ -74,12 +74,14 @@ namespace Azure.Messaging.ServiceBus.Tests.Management
                 AuthorizationRules = { new SharedAccessAuthorizationRule("key", new AccessRights[] { AccessRights.Listen }) },
                 Status = EntityStatus.Disabled,
                 EnablePartitioning = true,
+                EnableExpress = true,
                 UserMetadata = "metadata",
                 MaxMessageSizeInKilobytes = 2000
             };
             var properties = new TopicProperties(options);
 
             Assert.AreEqual(options, new CreateTopicOptions(properties));
+            Assert.IsTrue(properties.EnableExpress);
         }
 
         [Test]
