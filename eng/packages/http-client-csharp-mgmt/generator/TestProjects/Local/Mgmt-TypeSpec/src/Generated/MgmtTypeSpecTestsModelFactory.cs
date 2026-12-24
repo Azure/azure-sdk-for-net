@@ -56,10 +56,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.AzureGeneratorMgmtTypeSpecTestsPrivateLinkResourceProperties"/> instance for mocking. </returns>
         public static AzureGeneratorMgmtTypeSpecTestsPrivateLinkResourceProperties AzureGeneratorMgmtTypeSpecTestsPrivateLinkResourceProperties(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
         {
-            requiredMembers ??= new ChangeTrackingList<string>();
-            requiredZoneNames ??= new ChangeTrackingList<string>();
 
-            return new AzureGeneratorMgmtTypeSpecTestsPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new AzureGeneratorMgmtTypeSpecTestsPrivateLinkResourceProperties(groupId, requiredMembers is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : requiredMembers.ToList(), requiredZoneNames is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : requiredZoneNames.ToList(), default);
         }
 
         /// <summary> A private endpoint connection resource. </summary>
@@ -88,9 +86,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.PrivateEndpointConnectionProperties"/> instance for mocking. </returns>
         public static PrivateEndpointConnectionProperties PrivateEndpointConnectionProperties(IEnumerable<string> groupIds = default, SubResource privateEndpoint = default, AzureGeneratorMgmtTypeSpecTestsPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, AzureGeneratorMgmtTypeSpecTestsPrivateEndpointConnectionProvisioningState? provisioningState = default)
         {
-            groupIds ??= new ChangeTrackingList<string>();
 
-            return new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpoint, privateLinkServiceConnectionState, provisioningState, default);
+            return new PrivateEndpointConnectionProperties(groupIds is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : groupIds.ToList(), privateEndpoint, privateLinkServiceConnectionState, provisioningState, default);
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
@@ -168,10 +165,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                     boolValue,
                     floatValue,
                     doubleValue,
-                    (prop1 ?? new ChangeTrackingList<string>()).ToList(),
-                    (prop2 ?? new ChangeTrackingList<int>()).ToList(),
+                    prop1 is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : prop1.ToList(),
+                    prop2 is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<int>() : prop2.ToList(),
                     new NestedFooModel(nestedPropertyProperties, default),
-                    flattenedProperty is null ? default : new SafeFlattenModel((flattenedProperty ?? new ChangeTrackingList<string>()).ToList(), default),
+                    flattenedProperty is null ? default : new SafeFlattenModel(flattenedProperty is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : flattenedProperty.ToList(), default),
                     default,
                     eTag,
                     writableSubResourceProp,
@@ -199,8 +196,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.FooProperties"/> instance for mocking. </returns>
         public static FooProperties FooProperties(Uri serviceUri = default, ManagedServiceIdentity something = default, bool? boolValue = default, float? floatValue = default, double? doubleValue = default, IEnumerable<string> prop1 = default, IEnumerable<int> prop2 = default, FooProperties nestedPropertyProperties = default, IEnumerable<string> flattenedProperty = default, IEnumerable<string> vmGalleryApplications = default, ETag? eTag = default, WritableSubResource writableSubResourceProp = default, ResourceIdentifier computeFleetVmCapacityReservationGroupId = default)
         {
-            prop1 ??= new ChangeTrackingList<string>();
-            prop2 ??= new ChangeTrackingList<int>();
 
             return new FooProperties(
                 serviceUri,
@@ -208,10 +203,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 boolValue,
                 floatValue,
                 doubleValue,
-                (prop1 ?? new ChangeTrackingList<string>()).ToList(),
-                (prop2 ?? new ChangeTrackingList<int>()).ToList(),
+                prop1 is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : prop1.ToList(),
+                prop2 is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<int>() : prop2.ToList(),
                 nestedPropertyProperties is null ? default : new NestedFooModel(nestedPropertyProperties, default),
-                flattenedProperty is null ? default : new SafeFlattenModel((flattenedProperty ?? new ChangeTrackingList<string>()).ToList(), default),
+                flattenedProperty is null ? default : new SafeFlattenModel(flattenedProperty is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : flattenedProperty.ToList(), default),
                 default,
                 eTag,
                 writableSubResourceProp,
@@ -276,7 +271,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 user,
                 provisioningState,
                 accessControlEnabled,
-                metaDatas is null ? default : new FooSettingsPropertiesMetaData((metaDatas ?? new ChangeTrackingList<string>()).ToList(), default),
+                metaDatas is null ? default : new FooSettingsPropertiesMetaData(metaDatas is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : metaDatas.ToList(), default),
                 default);
         }
 
@@ -580,9 +575,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.ZooAddressListListResult"/> instance for mocking. </returns>
         public static ZooAddressListListResult ZooAddressListListResult(IEnumerable<SubResource> value = default, Uri nextLink = default)
         {
-            value ??= new ChangeTrackingList<SubResource>();
 
-            return new ZooAddressListListResult((value ?? new ChangeTrackingList<SubResource>()).ToList(), nextLink, default);
+            return new ZooAddressListListResult(value is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.ResourceManager.Resources.Models.SubResource>() : value.ToList(), nextLink, default);
         }
 
         /// <summary> The ZooRecommendation. </summary>
@@ -808,7 +802,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 comment,
                 unit,
                 availableLimit,
-                allocatedToSubscriptionsValue is null ? default : new AllocatedQuotaToSubscriptionList((allocatedToSubscriptionsValue ?? new ChangeTrackingList<AllocatedToSubscription>()).ToList(), default),
+                allocatedToSubscriptionsValue is null ? default : new AllocatedQuotaToSubscriptionList(allocatedToSubscriptionsValue is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.AllocatedToSubscription>() : allocatedToSubscriptionsValue.ToList(), default),
                 default);
         }
 
@@ -827,7 +821,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 comment,
                 unit,
                 availableLimit,
-                allocatedToSubscriptionsValue is null ? default : new AllocatedQuotaToSubscriptionList((allocatedToSubscriptionsValue ?? new ChangeTrackingList<AllocatedToSubscription>()).ToList(), default),
+                allocatedToSubscriptionsValue is null ? default : new AllocatedQuotaToSubscriptionList(allocatedToSubscriptionsValue is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.AllocatedToSubscription>() : allocatedToSubscriptionsValue.ToList(), default),
                 default);
         }
 
@@ -864,9 +858,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.SubscriptionQuotaAllocationsListProperties"/> instance for mocking. </returns>
         public static SubscriptionQuotaAllocationsListProperties SubscriptionQuotaAllocationsListProperties(IEnumerable<string> value = default, string nextLink = default)
         {
-            value ??= new ChangeTrackingList<string>();
 
-            return new SubscriptionQuotaAllocationsListProperties((value ?? new ChangeTrackingList<string>()).ToList(), nextLink, default);
+            return new SubscriptionQuotaAllocationsListProperties(value is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : value.ToList(), nextLink, default);
         }
 
         /// <summary> Request for querying network sibling set. </summary>
@@ -898,9 +891,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.NetworkSiblingSetProperties"/> instance for mocking. </returns>
         public static NetworkSiblingSetProperties NetworkSiblingSetProperties(IEnumerable<NetworkSibling> siblings = default, string status = default)
         {
-            siblings ??= new ChangeTrackingList<NetworkSibling>();
 
-            return new NetworkSiblingSetProperties((siblings ?? new ChangeTrackingList<NetworkSibling>()).ToList(), status, default);
+            return new NetworkSiblingSetProperties(siblings is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.NetworkSibling>() : siblings.ToList(), status, default);
         }
 
         /// <summary> Information about a network sibling. </summary>
@@ -942,7 +934,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.JooProperties"/> instance for mocking. </returns>
         public static JooProperties JooProperties(string name = default, IEnumerable<long> predictionInputHistoricalData = default)
         {
-            return new JooProperties(name, predictionInputHistoricalData is null ? default : new Prediction(new PredictionInput((predictionInputHistoricalData ?? new ChangeTrackingList<long>()).ToList(), default), default), default);
+            return new JooProperties(name, predictionInputHistoricalData is null ? default : new Prediction(new PredictionInput(predictionInputHistoricalData is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<long>() : predictionInputHistoricalData.ToList(), default), default), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1186,9 +1178,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.WorkloadNetworkVmGroupProperties"/> instance for mocking. </returns>
         public static WorkloadNetworkVmGroupProperties WorkloadNetworkVmGroupProperties(string displayName = default, IEnumerable<string> members = default, string provisioningState = default)
         {
-            members ??= new ChangeTrackingList<string>();
 
-            return new WorkloadNetworkVmGroupProperties(displayName, (members ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default);
+            return new WorkloadNetworkVmGroupProperties(displayName, members is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<string>() : members.ToList(), provisioningState, default);
         }
 
         /// <summary> Test resource for verifying Get and Delete operation naming with. </summary>
@@ -1281,13 +1272,13 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                     highAvailability,
                     minimumTlsVersion,
                     customerManagedKeyEncryption is null ? default : new ClusterPropertiesEncryption(customerManagedKeyEncryption, default),
-                    maintenanceWindows is null ? default : new MaintenanceConfiguration((maintenanceWindows ?? new ChangeTrackingList<MaintenanceWindow>()).ToList(), default),
+                    maintenanceWindows is null ? default : new MaintenanceConfiguration(maintenanceWindows is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.MaintenanceWindow>() : maintenanceWindows.ToList(), default),
                     hostName,
                     provisioningState,
                     redundancyMode,
                     resourceState,
                     redisVersion,
-                    (privateEndpointConnections ?? new ChangeTrackingList<RedisPrivateEndpointConnection>()).ToList(),
+                    privateEndpointConnections is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.RedisPrivateEndpointConnection>() : privateEndpointConnections.ToList(),
                     default,
                     publicNetworkAccess),
                 default);
@@ -1728,9 +1719,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.ContainerItemLikeListResult"/> instance for mocking. </returns>
         public static ContainerItemLikeListResult ContainerItemLikeListResult(IEnumerable<ContainerItemLike> value = default, Uri nextLink = default)
         {
-            value ??= new ChangeTrackingList<ContainerItemLike>();
 
-            return new ContainerItemLikeListResult((value ?? new ChangeTrackingList<ContainerItemLike>()).ToList(), nextLink, default);
+            return new ContainerItemLikeListResult(value is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.ContainerItemLike>() : value.ToList(), nextLink, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1776,9 +1766,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.SharedParamReproListResult"/> instance for mocking. </returns>
         public static SharedParamReproListResult SharedParamReproListResult(IEnumerable<DerivedPatch> value = default, Uri nextLink = default)
         {
-            value ??= new ChangeTrackingList<DerivedPatch>();
 
-            return new SharedParamReproListResult((value ?? new ChangeTrackingList<DerivedPatch>()).ToList(), nextLink, default);
+            return new SharedParamReproListResult(value is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.DerivedPatch>() : value.ToList(), nextLink, default);
         }
 
         /// <summary> A derived patch model extending the custom base — triggers FixRawDataFieldReference. </summary>
@@ -1829,9 +1818,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.SiblingPatchListResult"/> instance for mocking. </returns>
         public static SiblingPatchListResult SiblingPatchListResult(IEnumerable<SiblingPatch> value = default, Uri nextLink = default)
         {
-            value ??= new ChangeTrackingList<SiblingPatch>();
 
-            return new SiblingPatchListResult((value ?? new ChangeTrackingList<SiblingPatch>()).ToList(), nextLink, default);
+            return new SiblingPatchListResult(value is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.SiblingPatch>() : value.ToList(), nextLink, default);
         }
 
         /// <summary> A sibling model that also extends Resource — affected by the shared mutation. </summary>
@@ -1898,9 +1886,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.GrandparentFlattenLeafListResult"/> instance for mocking. </returns>
         public static GrandparentFlattenLeafListResult GrandparentFlattenLeafListResult(IEnumerable<GrandparentFlattenLeaf> value = default, Uri nextLink = default)
         {
-            value ??= new ChangeTrackingList<GrandparentFlattenLeaf>();
 
-            return new GrandparentFlattenLeafListResult((value ?? new ChangeTrackingList<GrandparentFlattenLeaf>()).ToList(), nextLink, default);
+            return new GrandparentFlattenLeafListResult(value is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.GrandparentFlattenLeaf>() : value.ToList(), nextLink, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1988,9 +1975,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <returns> A new <see cref="Models.CycleTestStoreProperties"/> instance for mocking. </returns>
         public static CycleTestStoreProperties CycleTestStoreProperties(string endpoint = default, IEnumerable<CycleTestConnectionReference> connections = default)
         {
-            connections ??= new ChangeTrackingList<CycleTestConnectionReference>();
 
-            return new CycleTestStoreProperties(endpoint, (connections ?? new ChangeTrackingList<CycleTestConnectionReference>()).ToList(), default);
+            return new CycleTestStoreProperties(endpoint, connections is null ? new global::Azure.Generator.MgmtTypeSpec.Tests.ChangeTrackingList<global::Azure.Generator.MgmtTypeSpec.Tests.Models.CycleTestConnectionReference>() : connections.ToList(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
