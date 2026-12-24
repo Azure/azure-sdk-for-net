@@ -1,7 +1,9 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System;
 using System.Diagnostics.Tracing;
+using System.Text;
 using Azure.Core.Diagnostics;
 
 namespace Azure.Storage.DataMovement
@@ -35,7 +37,7 @@ namespace Azure.Storage.DataMovement
         {
             if (IsEnabled(EventLevel.Informational, EventKeywords.None))
             {
-                TransferQueued(transferId, source.Uri.AbsoluteUri, destination.Uri.AbsoluteUri);
+                TransferQueued(transferId, GetDiagnosticUri(source.Uri), GetDiagnosticUri(destination.Uri));
             }
         }
 
@@ -86,8 +88,41 @@ namespace Azure.Storage.DataMovement
         {
             if (IsEnabled(EventLevel.Informational, EventKeywords.None))
             {
-                ResumeTransfer(transferId, source.Uri.AbsoluteUri, destination.Uri.AbsoluteUri);
+                ResumeTransfer(transferId, GetDiagnosticUri(source.Uri), GetDiagnosticUri(destination.Uri));
             }
+        }
+
+        [NonEvent]
+        private static string GetDiagnosticUri(Uri uri)
+        {
+            string path = uri.GetLeftPart(UriPartial.Path);
+            string query = uri.Query;
+            if (query.Length <= 1)
+            {
+                return path;
+            }
+
+            StringBuilder result = null;
+            foreach (string parameter in query.Substring(1).Split('&'))
+            {
+                int separator = parameter.IndexOf('=');
+                if (separator <= 0)
+                {
+                    continue;
+                }
+
+                string name = Uri.UnescapeDataString(parameter.Substring(0, separator));
+                if (name.Equals(Constants.SnapshotParameterName, StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals(Constants.VersionIdParameterName, StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals(Constants.ShareSnapshotParameterName, StringComparison.OrdinalIgnoreCase))
+                {
+                    char delimiter = result == null ? '?' : '&';
+                    result ??= new StringBuilder(path);
+                    result.Append(delimiter).Append(parameter);
+                }
+            }
+
+            return result?.ToString() ?? path;
         }
 
         [Event(ResumeEnumerationCompleteEvent, Level = EventLevel.Informational, Message = "Resume transfer [{0}] Resumed saved job parts: JobPartCount={1}")]
