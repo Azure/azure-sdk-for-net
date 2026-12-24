@@ -1,14 +1,12 @@
 # Release History
 
-## 1.3.0-beta.1 (Unreleased)
+## 1.3.0-beta.1 (2026-12-24)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Added support for service API version `2026-12-01-preview`.
+- Added donor quota-transfer creation and cancellation, recipient approval and rejection, and scoped and subscription-wide incoming-transfer listing.
+- Added quota-request comments through `QuotaProperties.Comment` and `QuotaSubRequestDetail.Comment`.
 
 ## 1.2.1 (2026-06-28)
 

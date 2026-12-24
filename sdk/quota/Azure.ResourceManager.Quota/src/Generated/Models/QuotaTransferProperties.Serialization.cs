@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.Quota.Models
             if (options.Format != "W" && Optional.IsDefined(TransferId))
             {
                 writer.WritePropertyName("transferId"u8);
-                writer.WriteStringValue(TransferId);
+                writer.WriteStringValue(TransferId.Value);
             }
             writer.WritePropertyName("displayName"u8);
             writer.WriteStringValue(DisplayName);
@@ -189,9 +189,9 @@ namespace Azure.ResourceManager.Quota.Models
             {
                 return null;
             }
-            TransferProvisioningState? provisioningState = default;
-            TransferStatus? transferStatus = default;
-            string transferId = default;
+            QuotaTransferProvisioningState? provisioningState = default;
+            QuotaTransferStatus? transferStatus = default;
+            Guid? transferId = default;
             string displayName = default;
             string comment = default;
             string destinationSubscriptionId = default;
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.Quota.Models
                     {
                         continue;
                     }
-                    provisioningState = new TransferProvisioningState(prop.Value.GetString());
+                    provisioningState = new QuotaTransferProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("transferStatus"u8))
@@ -223,12 +223,16 @@ namespace Azure.ResourceManager.Quota.Models
                     {
                         continue;
                     }
-                    transferStatus = new TransferStatus(prop.Value.GetString());
+                    transferStatus = new QuotaTransferStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("transferId"u8))
                 {
-                    transferId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    transferId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("displayName"u8))

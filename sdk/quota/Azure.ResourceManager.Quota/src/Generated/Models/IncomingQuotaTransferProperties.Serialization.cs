@@ -89,12 +89,12 @@ namespace Azure.ResourceManager.Quota.Models
             if (options.Format != "W" && Optional.IsDefined(TransferId))
             {
                 writer.WritePropertyName("transferId"u8);
-                writer.WriteStringValue(TransferId);
+                writer.WriteStringValue(TransferId.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(TransferRef))
+            if (options.Format != "W" && Optional.IsDefined(TransferResourceId))
             {
                 writer.WritePropertyName("transferRef"u8);
-                writer.WriteStringValue(TransferRef);
+                writer.WriteStringValue(TransferResourceId);
             }
             if (options.Format != "W" && Optional.IsDefined(SourceSubscriptionId))
             {
@@ -121,10 +121,10 @@ namespace Azure.ResourceManager.Quota.Models
                 writer.WritePropertyName("amount"u8);
                 writer.WriteNumberValue(Amount.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(SourceEtag))
+            if (options.Format != "W" && Optional.IsDefined(SourceETag))
             {
                 writer.WritePropertyName("sourceEtag"u8);
-                writer.WriteStringValue(SourceEtag.Value.ToString());
+                writer.WriteStringValue(SourceETag.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(Approval))
             {
@@ -178,16 +178,16 @@ namespace Azure.ResourceManager.Quota.Models
             {
                 return null;
             }
-            TransferProvisioningState? provisioningState = default;
-            TransferStatus? transferStatus = default;
-            string transferId = default;
-            ResourceIdentifier transferRef = default;
+            QuotaTransferProvisioningState? provisioningState = default;
+            QuotaTransferStatus? transferStatus = default;
+            Guid? transferId = default;
+            ResourceIdentifier transferResourceId = default;
             string sourceSubscriptionId = default;
             string sourceTenantId = default;
             string billingAccountId = default;
             string resourceName = default;
             long? amount = default;
-            ETag? sourceEtag = default;
+            ETag? sourceETag = default;
             QuotaTransferApprovalRecord approval = default;
             QuotaTransferRejectionRecord rejection = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.Quota.Models
                     {
                         continue;
                     }
-                    provisioningState = new TransferProvisioningState(prop.Value.GetString());
+                    provisioningState = new QuotaTransferProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("transferStatus"u8))
@@ -208,12 +208,16 @@ namespace Azure.ResourceManager.Quota.Models
                     {
                         continue;
                     }
-                    transferStatus = new TransferStatus(prop.Value.GetString());
+                    transferStatus = new QuotaTransferStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("transferId"u8))
                 {
-                    transferId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    transferId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("transferRef"u8))
@@ -222,7 +226,7 @@ namespace Azure.ResourceManager.Quota.Models
                     {
                         continue;
                     }
-                    transferRef = new ResourceIdentifier(prop.Value.GetString());
+                    transferResourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sourceSubscriptionId"u8))
@@ -260,7 +264,7 @@ namespace Azure.ResourceManager.Quota.Models
                     {
                         continue;
                     }
-                    sourceEtag = new ETag(prop.Value.GetString());
+                    sourceETag = new ETag(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("approval"u8))
@@ -290,13 +294,13 @@ namespace Azure.ResourceManager.Quota.Models
                 provisioningState,
                 transferStatus,
                 transferId,
-                transferRef,
+                transferResourceId,
                 sourceSubscriptionId,
                 sourceTenantId,
                 billingAccountId,
                 resourceName,
                 amount,
-                sourceEtag,
+                sourceETag,
                 approval,
                 rejection,
                 additionalBinaryDataProperties);

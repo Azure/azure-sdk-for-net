@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Quota.Models
         /// Mutually exclusive with `approval`.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QuotaTransferProperties(TransferProvisioningState? provisioningState, TransferStatus? transferStatus, string transferId, string displayName, string comment, string destinationSubscriptionId, string destinationTenantId, string billingAccountId, string resourceName, long amount, bool? isAutoApproveEnabled, DateTimeOffset? createdOn, DateTimeOffset? expiresOn, string createdBy, QuotaTransferApprovalRecord approval, QuotaTransferCancellationRecord cancellation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QuotaTransferProperties(QuotaTransferProvisioningState? provisioningState, QuotaTransferStatus? transferStatus, Guid? transferId, string displayName, string comment, string destinationSubscriptionId, string destinationTenantId, string billingAccountId, string resourceName, long amount, bool? isAutoApproveEnabled, DateTimeOffset? createdOn, DateTimeOffset? expiresOn, string createdBy, QuotaTransferApprovalRecord approval, QuotaTransferCancellationRecord cancellation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             TransferStatus = transferStatus;
@@ -97,18 +97,18 @@ namespace Azure.ResourceManager.Quota.Models
 
         /// <summary> The status of the underlying ARM resource operation. </summary>
         [WirePath("provisioningState")]
-        public TransferProvisioningState? ProvisioningState { get; }
+        public QuotaTransferProvisioningState? ProvisioningState { get; }
 
         /// <summary> The business status of the transfer. </summary>
         [WirePath("transferStatus")]
-        public TransferStatus? TransferStatus { get; }
+        public QuotaTransferStatus? TransferStatus { get; }
 
         /// <summary>
         /// Server-generated identifier the recipient uses to address the transfer on the
         /// incomingQuotaTransfers URI.
         /// </summary>
         [WirePath("transferId")]
-        public string TransferId { get; }
+        public Guid? TransferId { get; }
 
         /// <summary> Human-friendly label surfaced on customer GET responses and recipient inbox listings. </summary>
         [WirePath("displayName")]

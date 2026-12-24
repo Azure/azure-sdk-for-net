@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.Quota.Models
     /// Reflects the infrastructure outcome of that call only; the business outcome of the
     /// transfer itself is reported separately on `transferStatus`.
     /// </summary>
-    public readonly partial struct TransferProvisioningState : IEquatable<TransferProvisioningState>
+    public readonly partial struct QuotaTransferProvisioningState : IEquatable<QuotaTransferProvisioningState>
     {
         private readonly string _value;
         /// <summary> The LRO completed successfully. </summary>
@@ -27,10 +27,10 @@ namespace Azure.ResourceManager.Quota.Models
         /// <summary> The LRO was canceled before it reached a terminal state. </summary>
         private const string CanceledValue = "Canceled";
 
-        /// <summary> Initializes a new instance of <see cref="TransferProvisioningState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="QuotaTransferProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public TransferProvisioningState(string value)
+        public QuotaTransferProvisioningState(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -38,38 +38,38 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> The LRO completed successfully. </summary>
-        public static TransferProvisioningState Succeeded { get; } = new TransferProvisioningState(SucceededValue);
+        public static QuotaTransferProvisioningState Succeeded { get; } = new QuotaTransferProvisioningState(SucceededValue);
 
         /// <summary> The LRO terminated with a failure. </summary>
-        public static TransferProvisioningState Failed { get; } = new TransferProvisioningState(FailedValue);
+        public static QuotaTransferProvisioningState Failed { get; } = new QuotaTransferProvisioningState(FailedValue);
 
         /// <summary> The LRO was canceled before it reached a terminal state. </summary>
-        public static TransferProvisioningState Canceled { get; } = new TransferProvisioningState(CanceledValue);
+        public static QuotaTransferProvisioningState Canceled { get; } = new QuotaTransferProvisioningState(CanceledValue);
 
-        /// <summary> Determines if two <see cref="TransferProvisioningState"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="QuotaTransferProvisioningState"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(TransferProvisioningState left, TransferProvisioningState right) => left.Equals(right);
+        public static bool operator ==(QuotaTransferProvisioningState left, QuotaTransferProvisioningState right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="TransferProvisioningState"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="QuotaTransferProvisioningState"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(TransferProvisioningState left, TransferProvisioningState right) => !left.Equals(right);
+        public static bool operator !=(QuotaTransferProvisioningState left, QuotaTransferProvisioningState right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="TransferProvisioningState"/>. </summary>
+        /// <summary> Converts a string to a <see cref="QuotaTransferProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TransferProvisioningState(string value) => new TransferProvisioningState(value);
+        public static implicit operator QuotaTransferProvisioningState(string value) => new QuotaTransferProvisioningState(value);
 
-        /// <summary> Converts a string to a <see cref="TransferProvisioningState"/>. </summary>
+        /// <summary> Converts a string to a <see cref="QuotaTransferProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TransferProvisioningState?(string value) => value == null ? (TransferProvisioningState?)null : new TransferProvisioningState(value);
+        public static implicit operator QuotaTransferProvisioningState?(string value) => value == null ? (QuotaTransferProvisioningState?)null : new QuotaTransferProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is TransferProvisioningState other && Equals(other);
+        public override bool Equals(object obj) => obj is QuotaTransferProvisioningState other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(TransferProvisioningState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(QuotaTransferProvisioningState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
