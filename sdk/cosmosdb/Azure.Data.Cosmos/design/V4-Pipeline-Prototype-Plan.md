@@ -4,7 +4,7 @@
 
 ## Implemented POC slice (2026-12-11)
 
-> **Historical prototype, not public construction guidance.** The `GatewayPrototypeClient` and DI examples below describe the December 11 experiment. In the current SDK use `new CosmosClient(endpoint, credential, options)`; the first service operation triggers account discovery. See [the runnable sample](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/Example.cs).
+> **Historical prototype, not public construction guidance.** The `GatewayPrototypeClient` and DI examples below describe the December 11 experiment. In the current SDK use `new CosmosClient(endpoint, credential, options)`; the first service operation triggers account discovery. See [the client setup examples](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/README.md#getting-started).
 
 The internal POC lives under `src/Interop/` and is exercised by `tests/Azure.Data.Cosmos.NativePoc` and `tests/Azure.Data.Cosmos.Tests/GatewayPrototypeTests.cs`. It deliberately does not add public Azure.Data.Cosmos types or change the public API listing.
 

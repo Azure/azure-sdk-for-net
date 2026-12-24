@@ -23,7 +23,7 @@ Use `new CosmosClient(endpoint, credential, options)` with the account endpoint 
 
 The first service operation loads account metadata and initializes routing. To do this at startup instead, await `CosmosClient.CreateAsync` with either credential type. In either case, cancellation bounds the caller's wait; native initialization can continue after cancellation.
 
-The [runnable create and point-read example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/README.md) shows how to use a developer credential or a managed identity. In Azure, the example uses Azure Resource Manager to create the database and container, then the native data-plane client to create and read items.
+When using Microsoft Entra authentication, provision the database and container through Azure Resource Manager before using the data-plane client to create and read items.
 
 ### Get a container without a service call
 
@@ -93,7 +93,8 @@ We guarantee that all client instance methods are thread-safe and independent of
 
 ## Examples
 
-- [Create a database and container, insert documents, and point-read them](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/README.md) — a runnable .NET 10 console example with Azure and local emulator modes. All application code is in [Example.cs](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/Example.cs).
+- [Get a container and read an item by ID and partition key](#get-a-container-without-a-service-call)
+- [Register a singleton with the .NET host](#register-a-singleton-with-the-net-host)
 
 ## Troubleshooting
 

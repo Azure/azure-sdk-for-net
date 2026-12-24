@@ -631,7 +631,6 @@ This is why deriving `CosmosClientOptions` from `ClientOptions` would not automa
 - `sdk/cosmosdb/Azure.Data.Cosmos/src/CosmosClientOptions.cs`
 - `sdk/cosmosdb/Azure.Data.Cosmos/src/CosmosRuntime.cs`
 - `sdk/cosmosdb/Azure.Data.Cosmos/src/CosmosOperationOptions.cs`
-- `sdk/cosmosdb/Azure.Data.Cosmos/samples/CreateAndRead/Example.cs`
 
 ### Cosmos V4 native token bridge
 

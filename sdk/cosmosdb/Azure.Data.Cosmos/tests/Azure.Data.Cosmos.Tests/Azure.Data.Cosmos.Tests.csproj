@@ -6,6 +6,24 @@
     <GenerateProgramFile>false</GenerateProgramFile>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <CosmosNativeDriverDir Condition="'$(CosmosNativeDriverDir)' == ''">$(COSMOS_NATIVE_DRIVER_DIR)</CosmosNativeDriverDir>
+    <_CosmosDriverFile Condition="$([MSBuild]::IsOSPlatform('Windows'))">azurecosmosdriver.dll</_CosmosDriverFile>
+    <_CosmosDriverFile Condition="$([MSBuild]::IsOSPlatform('Linux'))">libazurecosmosdriver.so</_CosmosDriverFile>
+    <_CosmosDriverFile Condition="$([MSBuild]::IsOSPlatform('OSX'))">libazurecosmosdriver.dylib</_CosmosDriverFile>
+  </PropertyGroup>
+
+  <!-- Match Run-CreateAndReadLive.ps1 when Test Explorer builds without an explicit driver directory. -->
+  <PropertyGroup Condition="'$(CosmosNativeDriverDir)' == '' and '$(TargetFramework)' != '' and '$(ArtifactsDir)' != ''">
+    <_PocBin>$(ArtifactsDir)bin/Azure.Data.Cosmos.NativePoc</_PocBin>
+    <CosmosNativeDriverDir Condition="Exists('$(_PocBin)/Release/$(TargetFramework)/$(_CosmosDriverFile)')">$(_PocBin)/Release/$(TargetFramework)</CosmosNativeDriverDir>
+    <CosmosNativeDriverDir Condition="'$(CosmosNativeDriverDir)' == '' and Exists('$(_PocBin)/Debug/$(TargetFramework)/$(_CosmosDriverFile)')">$(_PocBin)/Debug/$(TargetFramework)</CosmosNativeDriverDir>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(CosmosNativeDriverDir)' != '' and '$(_CosmosDriverFile)' != '' and Exists('$(CosmosNativeDriverDir)/$(_CosmosDriverFile)')">
+    <None Include="$(CosmosNativeDriverDir)/$(_CosmosDriverFile)" Link="$(_CosmosDriverFile)" CopyToOutputDirectory="IfDifferent" Pack="false" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\src\Azure.Data.Cosmos.csproj" />
   </ItemGroup>

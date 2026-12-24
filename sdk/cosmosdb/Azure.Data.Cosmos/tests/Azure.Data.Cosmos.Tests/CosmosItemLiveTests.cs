@@ -6,6 +6,7 @@ using System.Data.Common;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.Identity;
 using NUnit.Framework;
 
 namespace Azure.Data.Cosmos.Tests;
@@ -32,47 +33,65 @@ public class CosmosItemLiveTests
         (Uri endpoint, AzureKeyCredential credential) = ParseConnectionString(connectionString);
         using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(2));
         using var runtime = new CosmosRuntime(); // Do not share account authentication caches with other tests.
-        using var client = new CosmosClient(endpoint, credential, new CosmosClientOptions
-        {
-            Runtime = runtime,
-            Operation = new CosmosOperationOptions
-            {
-                ConsistencyStrategy = CosmosReadConsistencyStrategy.Session,
-                EndToEndTimeout = TimeSpan.FromSeconds(30),
-            },
-            DiagnosticsVerbosity = CosmosDiagnosticsVerbosity.Summary,
-        });
+        using var client = new CosmosClient(endpoint, credential, CreateOptions(runtime));
+        await EnsureResourcesAsync(client, timeout.Token);
+        await CreateAndReadItemAsync(client, timeout.Token);
+    }
 
-        CosmosContainer container = await EnsureResourcesAsync(client, timeout.Token);
+    [Test, Category("Live"), NonParallelizable]
+    [Explicit("Writes and retains an item in an existing Cosmos DB container using Microsoft Entra ID.")]
+    public async Task CreateAndReadItem_Aad_LiveAsync()
+    {
+        string address = Environment.GetEnvironmentVariable("COSMOS_ENDPOINT");
+        if (string.IsNullOrWhiteSpace(address))
+            Assert.Ignore("Set COSMOS_ENDPOINT to the HTTPS endpoint of a writable Cosmos DB test account.");
+
+        if (!TryParseAccountEndpoint(address, out Uri endpoint))
+            throw new FormatException("COSMOS_ENDPOINT must be an HTTPS account endpoint, not a connection string.");
+
+        using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(2));
+        using var runtime = new CosmosRuntime();
+        using var client = new CosmosClient(endpoint, new DefaultAzureCredential(), CreateOptions(runtime));
+        // Data-plane provisioning requires a key. Use only the Entra identity for this test.
+        await CreateAndReadItemAsync(client, timeout.Token);
+    }
+
+    private static CosmosClientOptions CreateOptions(CosmosRuntime runtime) => new()
+    {
+        Runtime = runtime,
+        Operation = new CosmosOperationOptions
+        {
+            ConsistencyStrategy = CosmosReadConsistencyStrategy.Session,
+            EndToEndTimeout = TimeSpan.FromSeconds(30),
+        },
+        DiagnosticsVerbosity = CosmosDiagnosticsVerbosity.Detailed,
+        DiagnosticsHandler = LogDiagnostics,
+    };
+
+    private static async Task CreateAndReadItemAsync(CosmosClient client, CancellationToken token)
+    {
+        CosmosContainer container = client.GetContainer(DatabaseId, ContainerId);
+        CosmosContainerResponse metadata = await container.ReadAsync(cancellationToken: token);
+        Assert.That(metadata.Properties?.PartitionKeyDefinition?.Paths, Is.EqualTo(new[] { PartitionPath }),
+            $"Expected {DatabaseId}/{ContainerId} to be partitioned by {PartitionPath}. No item was written.");
 
         var item = new LiveItem(Guid.NewGuid().ToString("N"), "test-tenant", "Cosmos V4 round trip");
         var partitionKey = new CosmosPartitionKey(item.TenantId);
-        TestContext.Progress.WriteLine($"Creating {DatabaseId}/{ContainerId}: id={item.Id}, tenantId={item.TenantId}");
+        TestContext.Out.WriteLine($"Creating {DatabaseId}/{ContainerId}: id={item.Id}, tenantId={item.TenantId}");
         CosmosItemResponse created = await container.CreateItemAsync(SerializationTestContext.Default.LiveItem,
-            item.Id, partitionKey, item, cancellationToken: timeout.Token);
+            item.Id, partitionKey, item, cancellationToken: token);
         LogResponse("Create", created);
         Assert.That(created.Status, Is.EqualTo(201));
-        Assert.That(created.ETag, Is.Not.Null.And.Not.Empty, "Missing create ETag; refusing an unconditional delete.");
-        try
-        {
-            CosmosItemResponse read = await container.ReadItemAsync(item.Id, partitionKey,
-                new CosmosItemOptions { SessionToken = created.SessionToken }, timeout.Token);
-            LogResponse("Read", read);
-            Assert.That(read.Status, Is.EqualTo(200));
-            Assert.That(read.ReadContent(SerializationTestContext.Default.LiveItem), Is.EqualTo(item));
-        }
-        finally
-        {
-            // Never delete a conflicting item or a replacement written by another caller.
-            using var cleanup = new CancellationTokenSource(TimeSpan.FromSeconds(30));
-            CosmosItemResponse deleted = await container.DeleteItemAsync(item.Id, partitionKey,
-                new CosmosItemOptions { IfMatchETag = created.ETag }, cleanup.Token);
-            LogResponse("Delete", deleted);
-            Assert.That(deleted.Status, Is.EqualTo(204));
-        }
+        Assert.That(created.ETag, Is.Not.Null.And.Not.Empty);
+
+        CosmosItemResponse read = await container.ReadItemAsync(item.Id, partitionKey,
+            new CosmosItemOptions { SessionToken = created.SessionToken }, token);
+        LogResponse("Read", read);
+        Assert.That(read.Status, Is.EqualTo(200));
+        Assert.That(read.ReadContent(SerializationTestContext.Default.LiveItem), Is.EqualTo(item));
     }
 
-    private static async Task<CosmosContainer> EnsureResourcesAsync(CosmosClient client, CancellationToken token)
+    private static async Task EnsureResourcesAsync(CosmosClient client, CancellationToken token)
     {
         try
         {
@@ -89,19 +108,22 @@ public class CosmosItemLiveTests
             }, cancellationToken: token);
         }
         catch (CosmosException ex) when (ex.Status == 409) { /* Check the existing container before writing. */ }
-
-        CosmosContainer container = client.GetContainer(DatabaseId, ContainerId);
-        CosmosContainerResponse metadata = await container.ReadAsync(cancellationToken: token);
-        Assert.That(metadata.Properties?.PartitionKeyDefinition?.Paths, Is.EqualTo(new[] { PartitionPath }),
-            $"Expected {DatabaseId}/{ContainerId} to be partitioned by {PartitionPath}. No item was written.");
-        return container;
     }
+
+    // NUnit captures Out in the individual test result; Progress is not retained there.
+    private static void LogDiagnostics(CosmosOperationDiagnostic diagnostic) =>
+        TestContext.Out.WriteLine($"{diagnostic.Operation} diagnostics: {diagnostic.Diagnostics?.ToString() ?? "unavailable"}");
 
     private static void LogResponse(string operation, CosmosItemResponse response)
     {
-        TestContext.Progress.WriteLine($"{operation}: HTTP {response.Status}, {response.RequestCharge:F2} RU, " +
+        TestContext.Out.WriteLine($"{operation}: HTTP {response.Status}, {response.RequestCharge:F2} RU, " +
             $"{response.AttemptCount} attempt(s), elapsed={response.DiagnosticsSnapshot?.Elapsed}, activity={response.ActivityId}");
     }
+
+    private static bool TryParseAccountEndpoint(string address, out Uri endpoint) =>
+        Uri.TryCreate(address, UriKind.Absolute, out endpoint) &&
+        endpoint.Scheme == Uri.UriSchemeHttps && endpoint.UserInfo.Length == 0 &&
+        endpoint.AbsolutePath == "/" && endpoint.Query.Length == 0 && endpoint.Fragment.Length == 0;
 
     private static (Uri Endpoint, AzureKeyCredential Credential) ParseConnectionString(string value)
     {
@@ -118,9 +140,7 @@ public class CosmosItemLiveTests
         }
 
         if (!settings.TryGetValue("AccountEndpoint", out object address) ||
-            !Uri.TryCreate(address as string, UriKind.Absolute, out Uri endpoint) ||
-            endpoint.Scheme != Uri.UriSchemeHttps || endpoint.UserInfo.Length != 0 ||
-            endpoint.AbsolutePath != "/" || endpoint.Query.Length != 0 || endpoint.Fragment.Length != 0 ||
+            !TryParseAccountEndpoint(address as string, out Uri endpoint) ||
             !settings.TryGetValue("AccountKey", out object key) || string.IsNullOrWhiteSpace(key as string))
             throw new FormatException(error);
 
