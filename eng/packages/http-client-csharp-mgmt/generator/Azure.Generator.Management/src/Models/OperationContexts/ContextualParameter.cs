@@ -3,6 +3,7 @@
 
 using Azure.Core;
 using Microsoft.TypeSpec.Generator.Expressions;
+using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Snippets;
 using System;
 
@@ -27,12 +28,19 @@ namespace Azure.Generator.Management.Models;
 internal class ContextualParameter
 {
     private readonly Func<ScopedApi<ResourceIdentifier>, ValueExpression> _valueExpressionBuilder;
-    public ContextualParameter(string key, string variableName, Func<ScopedApi<ResourceIdentifier>, ValueExpression> valueExpressionBuilder, Type? valueType = null)
+    private readonly Func<CSharpType> _valueTypeProvider;
+
+    public ContextualParameter(string key, string variableName, Func<ScopedApi<ResourceIdentifier>, ValueExpression> valueExpressionBuilder, CSharpType? valueType = null)
+        : this(key, variableName, valueExpressionBuilder, () => valueType ?? typeof(string))
+    {
+    }
+
+    public ContextualParameter(string key, string variableName, Func<ScopedApi<ResourceIdentifier>, ValueExpression> valueExpressionBuilder, Func<CSharpType> valueTypeProvider)
     {
         Key = key;
         VariableName = variableName;
         _valueExpressionBuilder = valueExpressionBuilder;
-        ValueType = valueType ?? typeof(string);
+        _valueTypeProvider = valueTypeProvider;
     }
 
     public string Key { get; }
@@ -41,10 +49,10 @@ internal class ContextualParameter
 
     /// <summary>
     /// The .NET type of the value produced by <see cref="BuildValueExpression"/>. Defaults to <see cref="string"/>.
-    /// Used by callers to determine whether a conversion (e.g., ToString()) is required when passing the value
+    /// Used by callers to determine whether a conversion (e.g., ToString() or Parse()) is required when passing the value
     /// as an argument whose declared parameter type differs.
     /// </summary>
-    public Type ValueType { get; }
+    public CSharpType ValueType => _valueTypeProvider();
 
     public ValueExpression BuildValueExpression(ScopedApi<ResourceIdentifier> id)
         => _valueExpressionBuilder(id);
