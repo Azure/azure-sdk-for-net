@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Playwright.Models
 {
     /// <summary> The Web Bot Authentication settings that can be updated for a workspace. </summary>
-    public partial class WebBotAuthSettingsUpdate
+    public partial class WebBotAuthenticationSettingsPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WebBotAuthSettingsUpdate"/>. </summary>
-        public WebBotAuthSettingsUpdate()
+        /// <summary> Initializes a new instance of <see cref="WebBotAuthenticationSettingsPatch"/>. </summary>
+        public WebBotAuthenticationSettingsPatch()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="WebBotAuthSettingsUpdate"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="WebBotAuthenticationSettingsPatch"/>. </summary>
         /// <param name="status"> Controls whether Web Bot Authentication is enabled for the workspace. </param>
         /// <param name="signingKey"> The signing key used for Web Bot Authentication. If omitted, the existing signing key selection is preserved. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebBotAuthSettingsUpdate(PlaywrightEnablementStatus? status, WebBotAuthSigningKey? signingKey, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebBotAuthenticationSettingsPatch(PlaywrightEnablementStatus? status, WebBotAuthenticationSigningKey? signingKey, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             SigningKey = signingKey;
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Playwright.Models
         public PlaywrightEnablementStatus? Status { get; set; }
 
         /// <summary> The signing key used for Web Bot Authentication. If omitted, the existing signing key selection is preserved. </summary>
-        public WebBotAuthSigningKey? SigningKey { get; set; }
+        public WebBotAuthenticationSigningKey? SigningKey { get; set; }
     }
 }

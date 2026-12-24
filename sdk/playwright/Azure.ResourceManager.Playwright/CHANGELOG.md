@@ -1,14 +1,12 @@
 # Release History
 
-## 1.1.0-beta.3 (Unreleased)
+## 1.1.0-beta.3 (2026-12-24)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Upgraded the service API version to `2026-12-01-preview`.
+- Added workspace settings for subnet connectivity, session artifacts, storage managed identity, browser proxy, browser profiles, and web bot authentication.
+- Added long-running `PlaywrightWorkspaceResource.Update` and `UpdateAsync` overloads that take a `WaitUntil` argument and return `ArmOperation<PlaywrightWorkspaceResource>` and `Task<ArmOperation<PlaywrightWorkspaceResource>>`, respectively. Pass `WaitUntil.Completed` and read the operation's `Value` to access the updated workspace. Existing `Response<PlaywrightWorkspaceResource>`-returning overloads remain supported and wait for completion.
 
 ## 1.1.0-beta.2 (2026-06-23)
 

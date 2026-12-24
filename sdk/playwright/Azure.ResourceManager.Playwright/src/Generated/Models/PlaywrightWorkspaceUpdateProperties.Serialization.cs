@@ -127,10 +127,10 @@ namespace Azure.ResourceManager.Playwright.Models
                     writer.WriteNull("subnetId"u8);
                 }
             }
-            if (Optional.IsDefined(WebBotAuth))
+            if (Optional.IsDefined(WebBotAuthentication))
             {
                 writer.WritePropertyName("webBotAuth"u8);
-                writer.WriteObjectValue(WebBotAuth, options);
+                writer.WriteObjectValue(WebBotAuthentication, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -179,12 +179,12 @@ namespace Azure.ResourceManager.Playwright.Models
             PlaywrightEnablementStatus? reporting = default;
             Uri storageUri = default;
             PlaywrightEnablementStatus? sessionArtifacts = default;
-            ManagedIdentity storageIdentity = default;
+            PlaywrightManagedIdentity storageIdentity = default;
             PlaywrightEnablementStatus? browserProxy = default;
             PlaywrightEnablementStatus? browserProfile = default;
             bool subnetIdIsDefined = false;
             ResourceIdentifier subnetId = default;
-            WebBotAuthSettingsUpdate webBotAuth = default;
+            WebBotAuthenticationSettingsPatch webBotAuthentication = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.Playwright.Models
                     {
                         continue;
                     }
-                    storageIdentity = ManagedIdentity.DeserializeManagedIdentity(prop.Value, options);
+                    storageIdentity = PlaywrightManagedIdentity.DeserializePlaywrightManagedIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("browserProxy"u8))
@@ -277,7 +277,7 @@ namespace Azure.ResourceManager.Playwright.Models
                     {
                         continue;
                     }
-                    webBotAuth = WebBotAuthSettingsUpdate.DeserializeWebBotAuthSettingsUpdate(prop.Value, options);
+                    webBotAuthentication = WebBotAuthenticationSettingsPatch.DeserializeWebBotAuthenticationSettingsPatch(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Playwright.Models
                 browserProxy,
                 browserProfile,
                 subnetId,
-                webBotAuth,
+                webBotAuthentication,
                 additionalBinaryDataProperties)
             {
                 _subnetIdIsDefined = subnetIdIsDefined

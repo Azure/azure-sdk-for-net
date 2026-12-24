@@ -9,56 +9,57 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Playwright;
 
 namespace Azure.ResourceManager.Playwright.Models
 {
-    /// <summary> The Web Bot Authentication settings for a workspace. </summary>
-    public partial class WebBotAuthSettings : IJsonModel<WebBotAuthSettings>
+    /// <summary> Managed identity properties for accessing Azure resources. </summary>
+    public partial class PlaywrightManagedIdentity : IJsonModel<PlaywrightManagedIdentity>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual WebBotAuthSettings PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PlaywrightManagedIdentity PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebBotAuthSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlaywrightManagedIdentity>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeWebBotAuthSettings(document.RootElement, options);
+                        return DeserializePlaywrightManagedIdentity(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(WebBotAuthSettings)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlaywrightManagedIdentity)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebBotAuthSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlaywrightManagedIdentity>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPlaywrightContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(WebBotAuthSettings)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlaywrightManagedIdentity)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<WebBotAuthSettings>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PlaywrightManagedIdentity>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WebBotAuthSettings IPersistableModel<WebBotAuthSettings>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PlaywrightManagedIdentity IPersistableModel<PlaywrightManagedIdentity>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<WebBotAuthSettings>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PlaywrightManagedIdentity>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<WebBotAuthSettings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PlaywrightManagedIdentity>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,25 +70,20 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebBotAuthSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlaywrightManagedIdentity>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(WebBotAuthSettings)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PlaywrightManagedIdentity)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Status))
+            if (Optional.IsDefined(Type))
             {
-                writer.WritePropertyName("status"u8);
-                writer.WriteStringValue(Status.Value.ToString());
+                writer.WritePropertyName("type"u8);
+                writer.WriteStringValue(Type.Value.ToString());
             }
-            if (Optional.IsDefined(SigningKey))
+            if (Optional.IsDefined(ResourceId))
             {
-                writer.WritePropertyName("signingKey"u8);
-                writer.WriteStringValue(SigningKey.Value.ToString());
-            }
-            if (options.Format != "W" && Optional.IsDefined(PublicKeyDirectoryUri))
-            {
-                writer.WritePropertyName("publicKeyDirectoryUri"u8);
-                writer.WriteStringValue(PublicKeyDirectoryUri.AbsoluteUri);
+                writer.WritePropertyName("resourceId"u8);
+                writer.WriteStringValue(ResourceId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -108,60 +104,50 @@ namespace Azure.ResourceManager.Playwright.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        WebBotAuthSettings IJsonModel<WebBotAuthSettings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PlaywrightManagedIdentity IJsonModel<PlaywrightManagedIdentity>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual WebBotAuthSettings JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PlaywrightManagedIdentity JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<WebBotAuthSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlaywrightManagedIdentity>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(WebBotAuthSettings)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PlaywrightManagedIdentity)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeWebBotAuthSettings(document.RootElement, options);
+            return DeserializePlaywrightManagedIdentity(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static WebBotAuthSettings DeserializeWebBotAuthSettings(JsonElement element, ModelReaderWriterOptions options)
+        internal static PlaywrightManagedIdentity DeserializePlaywrightManagedIdentity(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            PlaywrightEnablementStatus? status = default;
-            WebBotAuthSigningKey? signingKey = default;
-            Uri publicKeyDirectoryUri = default;
+            PlaywrightManagedIdentityType? @type = default;
+            ResourceIdentifier resourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("status"u8))
+                if (prop.NameEquals("type"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    status = new PlaywrightEnablementStatus(prop.Value.GetString());
+                    @type = new PlaywrightManagedIdentityType(prop.Value.GetString());
                     continue;
                 }
-                if (prop.NameEquals("signingKey"u8))
+                if (prop.NameEquals("resourceId"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    signingKey = new WebBotAuthSigningKey(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("publicKeyDirectoryUri"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    publicKeyDirectoryUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    resourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -169,7 +155,7 @@ namespace Azure.ResourceManager.Playwright.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WebBotAuthSettings(status, signingKey, publicKeyDirectoryUri, additionalBinaryDataProperties);
+            return new PlaywrightManagedIdentity(@type, resourceId, additionalBinaryDataProperties);
         }
     }
 }

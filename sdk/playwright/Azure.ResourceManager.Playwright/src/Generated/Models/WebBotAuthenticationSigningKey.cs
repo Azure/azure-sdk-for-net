@@ -12,7 +12,7 @@ using Azure.ResourceManager.Playwright;
 namespace Azure.ResourceManager.Playwright.Models
 {
     /// <summary> The signing key used for Web Bot Authentication. </summary>
-    public readonly partial struct WebBotAuthSigningKey : IEquatable<WebBotAuthSigningKey>
+    public readonly partial struct WebBotAuthenticationSigningKey : IEquatable<WebBotAuthenticationSigningKey>
     {
         private readonly string _value;
         /// <summary> Use a Microsoft-managed regional signing key common to all workspaces. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <summary> Use a workspace-specific signing key. </summary>
         private const string WorkspaceValue = "Workspace";
 
-        /// <summary> Initializes a new instance of <see cref="WebBotAuthSigningKey"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="WebBotAuthenticationSigningKey"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public WebBotAuthSigningKey(string value)
+        public WebBotAuthenticationSigningKey(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.Playwright.Models
         }
 
         /// <summary> Use a Microsoft-managed regional signing key common to all workspaces. </summary>
-        public static WebBotAuthSigningKey Microsoft { get; } = new WebBotAuthSigningKey(MicrosoftValue);
+        public static WebBotAuthenticationSigningKey Microsoft { get; } = new WebBotAuthenticationSigningKey(MicrosoftValue);
 
         /// <summary> Use a workspace-specific signing key. </summary>
-        public static WebBotAuthSigningKey Workspace { get; } = new WebBotAuthSigningKey(WorkspaceValue);
+        public static WebBotAuthenticationSigningKey Workspace { get; } = new WebBotAuthenticationSigningKey(WorkspaceValue);
 
-        /// <summary> Determines if two <see cref="WebBotAuthSigningKey"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="WebBotAuthenticationSigningKey"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(WebBotAuthSigningKey left, WebBotAuthSigningKey right) => left.Equals(right);
+        public static bool operator ==(WebBotAuthenticationSigningKey left, WebBotAuthenticationSigningKey right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="WebBotAuthSigningKey"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="WebBotAuthenticationSigningKey"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(WebBotAuthSigningKey left, WebBotAuthSigningKey right) => !left.Equals(right);
+        public static bool operator !=(WebBotAuthenticationSigningKey left, WebBotAuthenticationSigningKey right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="WebBotAuthSigningKey"/>. </summary>
+        /// <summary> Converts a string to a <see cref="WebBotAuthenticationSigningKey"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WebBotAuthSigningKey(string value) => new WebBotAuthSigningKey(value);
+        public static implicit operator WebBotAuthenticationSigningKey(string value) => new WebBotAuthenticationSigningKey(value);
 
-        /// <summary> Converts a string to a <see cref="WebBotAuthSigningKey"/>. </summary>
+        /// <summary> Converts a string to a <see cref="WebBotAuthenticationSigningKey"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WebBotAuthSigningKey?(string value) => value == null ? (WebBotAuthSigningKey?)null : new WebBotAuthSigningKey(value);
+        public static implicit operator WebBotAuthenticationSigningKey?(string value) => value == null ? (WebBotAuthenticationSigningKey?)null : new WebBotAuthenticationSigningKey(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is WebBotAuthSigningKey other && Equals(other);
+        public override bool Equals(object obj) => obj is WebBotAuthenticationSigningKey other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(WebBotAuthSigningKey other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(WebBotAuthenticationSigningKey other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

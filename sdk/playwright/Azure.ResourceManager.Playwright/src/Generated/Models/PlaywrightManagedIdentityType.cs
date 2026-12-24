@@ -12,7 +12,7 @@ using Azure.ResourceManager.Playwright;
 namespace Azure.ResourceManager.Playwright.Models
 {
     /// <summary> The type of managed identity used to access Azure resources. </summary>
-    public readonly partial struct IdentityType : IEquatable<IdentityType>
+    public readonly partial struct PlaywrightManagedIdentityType : IEquatable<PlaywrightManagedIdentityType>
     {
         private readonly string _value;
         /// <summary> System-assigned managed identity. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <summary> User-assigned managed identity. </summary>
         private const string UserAssignedValue = "UserAssigned";
 
-        /// <summary> Initializes a new instance of <see cref="IdentityType"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlaywrightManagedIdentityType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public IdentityType(string value)
+        public PlaywrightManagedIdentityType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.Playwright.Models
         }
 
         /// <summary> System-assigned managed identity. </summary>
-        public static IdentityType SystemAssigned { get; } = new IdentityType(SystemAssignedValue);
+        public static PlaywrightManagedIdentityType SystemAssigned { get; } = new PlaywrightManagedIdentityType(SystemAssignedValue);
 
         /// <summary> User-assigned managed identity. </summary>
-        public static IdentityType UserAssigned { get; } = new IdentityType(UserAssignedValue);
+        public static PlaywrightManagedIdentityType UserAssigned { get; } = new PlaywrightManagedIdentityType(UserAssignedValue);
 
-        /// <summary> Determines if two <see cref="IdentityType"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="PlaywrightManagedIdentityType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(IdentityType left, IdentityType right) => left.Equals(right);
+        public static bool operator ==(PlaywrightManagedIdentityType left, PlaywrightManagedIdentityType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="IdentityType"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="PlaywrightManagedIdentityType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(IdentityType left, IdentityType right) => !left.Equals(right);
+        public static bool operator !=(PlaywrightManagedIdentityType left, PlaywrightManagedIdentityType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="IdentityType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="PlaywrightManagedIdentityType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IdentityType(string value) => new IdentityType(value);
+        public static implicit operator PlaywrightManagedIdentityType(string value) => new PlaywrightManagedIdentityType(value);
 
-        /// <summary> Converts a string to a <see cref="IdentityType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="PlaywrightManagedIdentityType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IdentityType?(string value) => value == null ? (IdentityType?)null : new IdentityType(value);
+        public static implicit operator PlaywrightManagedIdentityType?(string value) => value == null ? (PlaywrightManagedIdentityType?)null : new PlaywrightManagedIdentityType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is IdentityType other && Equals(other);
+        public override bool Equals(object obj) => obj is PlaywrightManagedIdentityType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(IdentityType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(PlaywrightManagedIdentityType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

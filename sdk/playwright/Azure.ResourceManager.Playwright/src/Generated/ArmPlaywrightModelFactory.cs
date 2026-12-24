@@ -57,9 +57,9 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <param name="storageIdentity"> The managed identity used to manage session artifacts in the storage account. </param>
         /// <param name="browserProxy"> Specifies whether the browser proxy is enabled for the workspace. </param>
         /// <param name="browserProfile"> Specifies whether the browser profile is enabled for the workspace. </param>
-        /// <param name="webBotAuth"> The Web Bot Authentication settings for the workspace. </param>
+        /// <param name="webBotAuthentication"> The Web Bot Authentication settings for the workspace. </param>
         /// <returns> A new <see cref="Models.PlaywrightWorkspaceProperties"/> instance for mocking. </returns>
-        public static PlaywrightWorkspaceProperties PlaywrightWorkspaceProperties(PlaywrightProvisioningState? provisioningState = default, Uri dataplaneUri = default, PlaywrightEnablementStatus? regionalAffinity = default, PlaywrightEnablementStatus? localAuth = default, string workspaceId = default, PlaywrightEnablementStatus? reporting = default, Uri storageUri = default, ResourceIdentifier subnetId = default, PlaywrightEnablementStatus? sessionArtifacts = default, ManagedIdentity storageIdentity = default, PlaywrightEnablementStatus? browserProxy = default, PlaywrightEnablementStatus? browserProfile = default, WebBotAuthSettings webBotAuth = default)
+        public static PlaywrightWorkspaceProperties PlaywrightWorkspaceProperties(PlaywrightProvisioningState? provisioningState = default, Uri dataplaneUri = default, PlaywrightEnablementStatus? regionalAffinity = default, PlaywrightEnablementStatus? localAuth = default, string workspaceId = default, PlaywrightEnablementStatus? reporting = default, Uri storageUri = default, ResourceIdentifier subnetId = default, PlaywrightEnablementStatus? sessionArtifacts = default, PlaywrightManagedIdentity storageIdentity = default, PlaywrightEnablementStatus? browserProxy = default, PlaywrightEnablementStatus? browserProfile = default, WebBotAuthenticationSettings webBotAuthentication = default)
         {
             return new PlaywrightWorkspaceProperties(
                 provisioningState,
@@ -74,27 +74,27 @@ namespace Azure.ResourceManager.Playwright.Models
                 storageIdentity,
                 browserProxy,
                 browserProfile,
-                webBotAuth,
+                webBotAuthentication,
                 default);
         }
 
         /// <summary> Managed identity properties for accessing Azure resources. </summary>
         /// <param name="type"> The managed identity type: SystemAssigned or UserAssigned. </param>
         /// <param name="resourceId"> The Azure Resource Manager resource ID of the user-assigned managed identity. Required when type is UserAssigned. Omit when type is SystemAssigned. </param>
-        /// <returns> A new <see cref="Models.ManagedIdentity"/> instance for mocking. </returns>
-        public static ManagedIdentity ManagedIdentity(IdentityType? @type = default, ResourceIdentifier resourceId = default)
+        /// <returns> A new <see cref="Models.PlaywrightManagedIdentity"/> instance for mocking. </returns>
+        public static PlaywrightManagedIdentity PlaywrightManagedIdentity(PlaywrightManagedIdentityType? @type = default, ResourceIdentifier resourceId = default)
         {
-            return new ManagedIdentity(@type, resourceId, default);
+            return new PlaywrightManagedIdentity(@type, resourceId, default);
         }
 
         /// <summary> The Web Bot Authentication settings for a workspace. </summary>
         /// <param name="status"> Controls whether Web Bot Authentication is enabled for the workspace. </param>
         /// <param name="signingKey"> The signing key used for Web Bot Authentication. If omitted, the service defaults to Microsoft. </param>
         /// <param name="publicKeyDirectoryUri"> The URI of the public key directory used for HTTP message signature verification. This property is returned only when signingKey is Workspace. </param>
-        /// <returns> A new <see cref="Models.WebBotAuthSettings"/> instance for mocking. </returns>
-        public static WebBotAuthSettings WebBotAuthSettings(PlaywrightEnablementStatus? status = default, WebBotAuthSigningKey? signingKey = default, Uri publicKeyDirectoryUri = default)
+        /// <returns> A new <see cref="Models.WebBotAuthenticationSettings"/> instance for mocking. </returns>
+        public static WebBotAuthenticationSettings WebBotAuthenticationSettings(PlaywrightEnablementStatus? status = default, WebBotAuthenticationSigningKey? signingKey = default, Uri publicKeyDirectoryUri = default)
         {
-            return new WebBotAuthSettings(status, signingKey, publicKeyDirectoryUri, default);
+            return new WebBotAuthenticationSettings(status, signingKey, publicKeyDirectoryUri, default);
         }
 
         /// <summary> The type used for update operations of the PlaywrightWorkspace. </summary>
@@ -119,9 +119,9 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <param name="browserProxy"> Specifies whether the browser proxy is enabled for the workspace. </param>
         /// <param name="browserProfile"> Specifies whether the browser profile is enabled for the workspace. </param>
         /// <param name="subnetId"> The Azure Resource Manager resource ID of the subnet used for private network connectivity. Set to null to disconnect the workspace from its subnet. If omitted, the existing subnet configuration is preserved. Before configuring a subnet, ensure it meets the virtual network prerequisites at https://aka.ms/pww/docs/vnet. Regional affinity must be disabled when a subnet is configured. </param>
-        /// <param name="webBotAuth"> The Web Bot Authentication settings for the workspace. </param>
+        /// <param name="webBotAuthentication"> The Web Bot Authentication settings for the workspace. </param>
         /// <returns> A new <see cref="Models.PlaywrightWorkspaceUpdateProperties"/> instance for mocking. </returns>
-        public static PlaywrightWorkspaceUpdateProperties PlaywrightWorkspaceUpdateProperties(PlaywrightEnablementStatus? regionalAffinity = default, PlaywrightEnablementStatus? localAuth = default, PlaywrightEnablementStatus? reporting = default, Uri storageUri = default, PlaywrightEnablementStatus? sessionArtifacts = default, ManagedIdentity storageIdentity = default, PlaywrightEnablementStatus? browserProxy = default, PlaywrightEnablementStatus? browserProfile = default, ResourceIdentifier subnetId = default, WebBotAuthSettingsUpdate webBotAuth = default)
+        public static PlaywrightWorkspaceUpdateProperties PlaywrightWorkspaceUpdateProperties(PlaywrightEnablementStatus? regionalAffinity = default, PlaywrightEnablementStatus? localAuth = default, PlaywrightEnablementStatus? reporting = default, Uri storageUri = default, PlaywrightEnablementStatus? sessionArtifacts = default, PlaywrightManagedIdentity storageIdentity = default, PlaywrightEnablementStatus? browserProxy = default, PlaywrightEnablementStatus? browserProfile = default, ResourceIdentifier subnetId = default, WebBotAuthenticationSettingsPatch webBotAuthentication = default)
         {
             return new PlaywrightWorkspaceUpdateProperties(
                 regionalAffinity,
@@ -133,17 +133,17 @@ namespace Azure.ResourceManager.Playwright.Models
                 browserProxy,
                 browserProfile,
                 subnetId,
-                webBotAuth,
+                webBotAuthentication,
                 default);
         }
 
         /// <summary> The Web Bot Authentication settings that can be updated for a workspace. </summary>
         /// <param name="status"> Controls whether Web Bot Authentication is enabled for the workspace. </param>
         /// <param name="signingKey"> The signing key used for Web Bot Authentication. If omitted, the existing signing key selection is preserved. </param>
-        /// <returns> A new <see cref="Models.WebBotAuthSettingsUpdate"/> instance for mocking. </returns>
-        public static WebBotAuthSettingsUpdate WebBotAuthSettingsUpdate(PlaywrightEnablementStatus? status = default, WebBotAuthSigningKey? signingKey = default)
+        /// <returns> A new <see cref="Models.WebBotAuthenticationSettingsPatch"/> instance for mocking. </returns>
+        public static WebBotAuthenticationSettingsPatch WebBotAuthenticationSettingsPatch(PlaywrightEnablementStatus? status = default, WebBotAuthenticationSigningKey? signingKey = default)
         {
-            return new WebBotAuthSettingsUpdate(status, signingKey, default);
+            return new WebBotAuthenticationSettingsPatch(status, signingKey, default);
         }
 
         /// <summary> The check availability request body. </summary>

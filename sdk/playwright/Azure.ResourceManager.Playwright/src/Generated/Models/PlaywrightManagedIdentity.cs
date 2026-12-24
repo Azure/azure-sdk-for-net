@@ -12,21 +12,21 @@ using Azure.Core;
 namespace Azure.ResourceManager.Playwright.Models
 {
     /// <summary> Managed identity properties for accessing Azure resources. </summary>
-    public partial class ManagedIdentity
+    public partial class PlaywrightManagedIdentity
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ManagedIdentity"/>. </summary>
-        public ManagedIdentity()
+        /// <summary> Initializes a new instance of <see cref="PlaywrightManagedIdentity"/>. </summary>
+        public PlaywrightManagedIdentity()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ManagedIdentity"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlaywrightManagedIdentity"/>. </summary>
         /// <param name="type"> The managed identity type: SystemAssigned or UserAssigned. </param>
         /// <param name="resourceId"> The Azure Resource Manager resource ID of the user-assigned managed identity. Required when type is UserAssigned. Omit when type is SystemAssigned. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedIdentity(IdentityType? @type, ResourceIdentifier resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlaywrightManagedIdentity(PlaywrightManagedIdentityType? @type, ResourceIdentifier resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             ResourceId = resourceId;
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Playwright.Models
         }
 
         /// <summary> The managed identity type: SystemAssigned or UserAssigned. </summary>
-        public IdentityType? Type { get; set; }
+        public PlaywrightManagedIdentityType? Type { get; set; }
 
         /// <summary> The Azure Resource Manager resource ID of the user-assigned managed identity. Required when type is UserAssigned. Omit when type is SystemAssigned. </summary>
         public ResourceIdentifier ResourceId { get; set; }

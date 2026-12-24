@@ -34,9 +34,9 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <param name="browserProxy"> Specifies whether the browser proxy is enabled for the workspace. </param>
         /// <param name="browserProfile"> Specifies whether the browser profile is enabled for the workspace. </param>
         /// <param name="subnetId"> The Azure Resource Manager resource ID of the subnet used for private network connectivity. Set to null to disconnect the workspace from its subnet. If omitted, the existing subnet configuration is preserved. Before configuring a subnet, ensure it meets the virtual network prerequisites at https://aka.ms/pww/docs/vnet. Regional affinity must be disabled when a subnet is configured. </param>
-        /// <param name="webBotAuth"> The Web Bot Authentication settings for the workspace. </param>
+        /// <param name="webBotAuthentication"> The Web Bot Authentication settings for the workspace. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PlaywrightWorkspaceUpdateProperties(PlaywrightEnablementStatus? regionalAffinity, PlaywrightEnablementStatus? localAuth, PlaywrightEnablementStatus? reporting, Uri storageUri, PlaywrightEnablementStatus? sessionArtifacts, ManagedIdentity storageIdentity, PlaywrightEnablementStatus? browserProxy, PlaywrightEnablementStatus? browserProfile, ResourceIdentifier subnetId, WebBotAuthSettingsUpdate webBotAuth, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlaywrightWorkspaceUpdateProperties(PlaywrightEnablementStatus? regionalAffinity, PlaywrightEnablementStatus? localAuth, PlaywrightEnablementStatus? reporting, Uri storageUri, PlaywrightEnablementStatus? sessionArtifacts, PlaywrightManagedIdentity storageIdentity, PlaywrightEnablementStatus? browserProxy, PlaywrightEnablementStatus? browserProfile, ResourceIdentifier subnetId, WebBotAuthenticationSettingsPatch webBotAuthentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RegionalAffinity = regionalAffinity;
             LocalAuth = localAuth;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Playwright.Models
             BrowserProxy = browserProxy;
             BrowserProfile = browserProfile;
             _subnetId = subnetId;
-            WebBotAuth = webBotAuth;
+            WebBotAuthentication = webBotAuthentication;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Playwright.Models
         public PlaywrightEnablementStatus? SessionArtifacts { get; set; }
 
         /// <summary> The managed identity used to manage session artifacts in the storage account. </summary>
-        public ManagedIdentity StorageIdentity { get; set; }
+        public PlaywrightManagedIdentity StorageIdentity { get; set; }
 
         /// <summary> Specifies whether the browser proxy is enabled for the workspace. </summary>
         public PlaywrightEnablementStatus? BrowserProxy { get; set; }
@@ -90,6 +90,6 @@ namespace Azure.ResourceManager.Playwright.Models
         }
 
         /// <summary> The Web Bot Authentication settings for the workspace. </summary>
-        public WebBotAuthSettingsUpdate WebBotAuth { get; set; }
+        public WebBotAuthenticationSettingsPatch WebBotAuthentication { get; set; }
     }
 }

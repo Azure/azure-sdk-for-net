@@ -35,9 +35,9 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <param name="storageIdentity"> The managed identity used to manage session artifacts in the storage account. </param>
         /// <param name="browserProxy"> Specifies whether the browser proxy is enabled for the workspace. </param>
         /// <param name="browserProfile"> Specifies whether the browser profile is enabled for the workspace. </param>
-        /// <param name="webBotAuth"> The Web Bot Authentication settings for the workspace. </param>
+        /// <param name="webBotAuthentication"> The Web Bot Authentication settings for the workspace. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PlaywrightWorkspaceProperties(PlaywrightProvisioningState? provisioningState, Uri dataplaneUri, PlaywrightEnablementStatus? regionalAffinity, PlaywrightEnablementStatus? localAuth, string workspaceId, PlaywrightEnablementStatus? reporting, Uri storageUri, ResourceIdentifier subnetId, PlaywrightEnablementStatus? sessionArtifacts, ManagedIdentity storageIdentity, PlaywrightEnablementStatus? browserProxy, PlaywrightEnablementStatus? browserProfile, WebBotAuthSettings webBotAuth, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlaywrightWorkspaceProperties(PlaywrightProvisioningState? provisioningState, Uri dataplaneUri, PlaywrightEnablementStatus? regionalAffinity, PlaywrightEnablementStatus? localAuth, string workspaceId, PlaywrightEnablementStatus? reporting, Uri storageUri, ResourceIdentifier subnetId, PlaywrightEnablementStatus? sessionArtifacts, PlaywrightManagedIdentity storageIdentity, PlaywrightEnablementStatus? browserProxy, PlaywrightEnablementStatus? browserProfile, WebBotAuthenticationSettings webBotAuthentication, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             DataplaneUri = dataplaneUri;
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Playwright.Models
             StorageIdentity = storageIdentity;
             BrowserProxy = browserProxy;
             BrowserProfile = browserProfile;
-            WebBotAuth = webBotAuth;
+            WebBotAuthentication = webBotAuthentication;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.Playwright.Models
         public PlaywrightEnablementStatus? SessionArtifacts { get; set; }
 
         /// <summary> The managed identity used to manage session artifacts in the storage account. </summary>
-        public ManagedIdentity StorageIdentity { get; set; }
+        public PlaywrightManagedIdentity StorageIdentity { get; set; }
 
         /// <summary> Specifies whether the browser proxy is enabled for the workspace. </summary>
         public PlaywrightEnablementStatus? BrowserProxy { get; set; }
@@ -92,6 +92,6 @@ namespace Azure.ResourceManager.Playwright.Models
         public PlaywrightEnablementStatus? BrowserProfile { get; set; }
 
         /// <summary> The Web Bot Authentication settings for the workspace. </summary>
-        public WebBotAuthSettings WebBotAuth { get; set; }
+        public WebBotAuthenticationSettings WebBotAuthentication { get; set; }
     }
 }
