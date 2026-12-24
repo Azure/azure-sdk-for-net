@@ -307,6 +307,18 @@ Describe 'Export-PrReReviewInput' {
         $reassembled | Should -BeExactly "$header$patch`n# End of review input 1/1 [$($marker.marker)]`n"
     }
 
+    It 'names the read file of each marker chunk, so the read-coverage check can say what to reread' {
+        $export = Invoke-Export @(
+            (New-ChangedFile 'src/Short.cs')
+            (New-ChangedFile 'src/Long.cs' -Patch ('x' * 9000))
+        )
+        $export.Files[1].readFiles.Count | Should -BeGreaterThan 1
+        foreach ($entry in $export.Files) {
+            $marker = @($export.Markers | Where-Object path -ceq $entry.path)[0]
+            [string[]]@($marker.chunks.file) | Should -Be ([string[]]$entry.readFiles)
+        }
+    }
+
     It 'writes each patch once, so the patches directory holds exactly the files the agent must read' {
         $export = Invoke-Export @(
             (New-ChangedFile 'src/Short.cs')
