@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -163,10 +162,8 @@ namespace Azure.Provisioning.Enclave
         public static partial class ResourceVersions
         {
             /// <summary> API version "2026-03-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2026_03_01_PREVIEW = "2026-03-01-preview";
             /// <summary> API version "2025-11-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2025_11_01_PREVIEW = "2025-11-01-preview";
         }
     }

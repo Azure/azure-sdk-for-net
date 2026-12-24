@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -235,7 +234,6 @@ namespace Azure.Provisioning.Dns
         public static partial class ResourceVersions
         {
             /// <summary> API version "2023-07-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
             public static readonly string V2023_07_01_PREVIEW = "2023-07-01-preview";
         }
     }
