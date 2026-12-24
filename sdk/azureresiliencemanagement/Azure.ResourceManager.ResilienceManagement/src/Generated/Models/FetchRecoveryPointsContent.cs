@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Initializes a new instance of <see cref="FetchRecoveryPointsContent"/>. </summary>
         public FetchRecoveryPointsContent()
         {
-            RecoveryGroups = new ChangeTrackingList<RecoveryGroupsInput>();
+            RecoveryGroups = new ChangeTrackingList<RecoveryGroupSelection>();
             RecoveryResources = new ChangeTrackingList<RecoveryResourcePolicySet>();
         }
 
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="recoveryGroups"> Selected recovery groups and their optional recovery point policy overrides. </param>
         /// <param name="recoveryResources"> Selected sets of recovery resources, each with an optional shared recovery point policy override. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FetchRecoveryPointsContent(RecoveryPointPolicy recoveryPointPolicy, IList<RecoveryGroupsInput> recoveryGroups, IList<RecoveryResourcePolicySet> recoveryResources, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FetchRecoveryPointsContent(RecoveryPointPolicy recoveryPointPolicy, IList<RecoveryGroupSelection> recoveryGroups, IList<RecoveryResourcePolicySet> recoveryResources, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RecoveryPointPolicy = recoveryPointPolicy;
             RecoveryGroups = recoveryGroups;
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public RecoveryPointPolicy RecoveryPointPolicy { get; set; }
 
         /// <summary> Selected recovery groups and their optional recovery point policy overrides. </summary>
-        public IList<RecoveryGroupsInput> RecoveryGroups { get; }
+        public IList<RecoveryGroupSelection> RecoveryGroups { get; }
 
         /// <summary> Selected sets of recovery resources, each with an optional shared recovery point policy override. </summary>
         public IList<RecoveryResourcePolicySet> RecoveryResources { get; }

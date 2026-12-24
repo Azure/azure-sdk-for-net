@@ -491,10 +491,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             var groupId = Guid.NewGuid();
             var recoveryPointOn = new DateTimeOffset(2026, 12, 24, 1, 2, 3, TimeSpan.Zero);
             var filter = new RestoreResourceFilter(RestoreFilterType.Include);
-            filter.RecoveryResources.Add(new RecoveryResourcesInput(resourceId) { RecoveryPointId = "point-1" });
-            filter.RecoveryResources.Add(ArmResilienceManagementModelFactory.RecoveryResourcesInput(
+            filter.RecoveryResources.Add(new RecoveryResourceSelection(resourceId) { RecoveryPointId = "point-1" });
+            filter.RecoveryResources.Add(ArmResilienceManagementModelFactory.RecoveryResourceSelection(
                 recoveryResourceId: Guid.Empty, recoveryPointOn: recoveryPointOn));
-            filter.RecoveryGroups.Add(new RecoveryGroupsInput(groupId)
+            filter.RecoveryGroups.Add(new RecoveryGroupSelection(groupId)
             {
                 RecoveryPointPolicy = new RecoveryPointPolicy(RecoveryPointPolicyType.Latest, new[] { RecoveryPointBackupType.Snapshot })
             });
@@ -523,7 +523,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(roundTrip.ResourceFilter.RecoveryGroups[0].RecoveryGroupId, Is.EqualTo(groupId));
 
             var fetch = new FetchRecoveryPointsContent();
-            fetch.RecoveryGroups.Add(ArmResilienceManagementModelFactory.RecoveryGroupsInput(recoveryGroupId: groupId));
+            fetch.RecoveryGroups.Add(ArmResilienceManagementModelFactory.RecoveryGroupSelection(recoveryGroupId: groupId));
             fetch.RecoveryResources.Add(new RecoveryResourcePolicySet(new[] { resourceId }));
             fetch.RecoveryResources.Add(ArmResilienceManagementModelFactory.RecoveryResourcePolicySet(recoveryResourceIds: new[] { Guid.Empty }));
             using JsonDocument fetchJson = JsonDocument.Parse(ModelReaderWriter.Write(fetch, WireOptions, AzureResourceManagerResilienceManagementContext.Default));

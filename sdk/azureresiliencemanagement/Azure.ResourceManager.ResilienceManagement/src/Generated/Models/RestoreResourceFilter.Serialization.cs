@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 writer.WritePropertyName("recoveryResources"u8);
                 writer.WriteStartArray();
-                foreach (RecoveryResourcesInput item in RecoveryResources)
+                foreach (RecoveryResourceSelection item in RecoveryResources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 writer.WritePropertyName("recoveryGroups"u8);
                 writer.WriteStartArray();
-                foreach (RecoveryGroupsInput item in RecoveryGroups)
+                foreach (RecoveryGroupSelection item in RecoveryGroups)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -154,9 +154,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 return null;
             }
             RestoreFilterType filterType = default;
-            IList<RecoveryResourcesInput> recoveryResources = default;
+            IList<RecoveryResourceSelection> recoveryResources = default;
             IList<WorkloadType> workloadTypes = default;
-            IList<RecoveryGroupsInput> recoveryGroups = default;
+            IList<RecoveryGroupSelection> recoveryGroups = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -171,10 +171,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    List<RecoveryResourcesInput> array = new List<RecoveryResourcesInput>();
+                    List<RecoveryResourceSelection> array = new List<RecoveryResourceSelection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RecoveryResourcesInput.DeserializeRecoveryResourcesInput(item, options));
+                        array.Add(RecoveryResourceSelection.DeserializeRecoveryResourceSelection(item, options));
                     }
                     recoveryResources = array;
                     continue;
@@ -199,10 +199,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    List<RecoveryGroupsInput> array = new List<RecoveryGroupsInput>();
+                    List<RecoveryGroupSelection> array = new List<RecoveryGroupSelection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RecoveryGroupsInput.DeserializeRecoveryGroupsInput(item, options));
+                        array.Add(RecoveryGroupSelection.DeserializeRecoveryGroupSelection(item, options));
                     }
                     recoveryGroups = array;
                     continue;
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RestoreResourceFilter(filterType, recoveryResources ?? new ChangeTrackingList<RecoveryResourcesInput>(), workloadTypes ?? new ChangeTrackingList<WorkloadType>(), recoveryGroups ?? new ChangeTrackingList<RecoveryGroupsInput>(), additionalBinaryDataProperties);
+            return new RestoreResourceFilter(filterType, recoveryResources ?? new ChangeTrackingList<RecoveryResourceSelection>(), workloadTypes ?? new ChangeTrackingList<WorkloadType>(), recoveryGroups ?? new ChangeTrackingList<RecoveryGroupSelection>(), additionalBinaryDataProperties);
         }
     }
 }

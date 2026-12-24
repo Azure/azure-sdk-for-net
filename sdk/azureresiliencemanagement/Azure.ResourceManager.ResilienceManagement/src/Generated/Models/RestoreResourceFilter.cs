@@ -22,9 +22,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public RestoreResourceFilter(RestoreFilterType filterType)
         {
             FilterType = filterType;
-            RecoveryResources = new ChangeTrackingList<RecoveryResourcesInput>();
+            RecoveryResources = new ChangeTrackingList<RecoveryResourceSelection>();
             WorkloadTypes = new ChangeTrackingList<WorkloadType>();
-            RecoveryGroups = new ChangeTrackingList<RecoveryGroupsInput>();
+            RecoveryGroups = new ChangeTrackingList<RecoveryGroupSelection>();
         }
 
         /// <summary> Initializes a new instance of <see cref="RestoreResourceFilter"/>. </summary>
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="workloadTypes"> Workload selectors combined with the recovery resource and recovery group selectors by union. </param>
         /// <param name="recoveryGroups"> Recovery group selectors and optional request-only recovery point policy overrides. Duplicate recoveryGroupId values are not allowed. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RestoreResourceFilter(RestoreFilterType filterType, IList<RecoveryResourcesInput> recoveryResources, IList<WorkloadType> workloadTypes, IList<RecoveryGroupsInput> recoveryGroups, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RestoreResourceFilter(RestoreFilterType filterType, IList<RecoveryResourceSelection> recoveryResources, IList<WorkloadType> workloadTypes, IList<RecoveryGroupSelection> recoveryGroups, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FilterType = filterType;
             RecoveryResources = recoveryResources;
@@ -46,12 +46,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public RestoreFilterType FilterType { get; }
 
         /// <summary> Recovery resource GUID selectors with optional per-resource recovery point IDs or point-in-time selections. Duplicate recoveryResourceId values are not allowed. </summary>
-        public IList<RecoveryResourcesInput> RecoveryResources { get; }
+        public IList<RecoveryResourceSelection> RecoveryResources { get; }
 
         /// <summary> Workload selectors combined with the recovery resource and recovery group selectors by union. </summary>
         public IList<WorkloadType> WorkloadTypes { get; }
 
         /// <summary> Recovery group selectors and optional request-only recovery point policy overrides. Duplicate recoveryGroupId values are not allowed. </summary>
-        public IList<RecoveryGroupsInput> RecoveryGroups { get; }
+        public IList<RecoveryGroupSelection> RecoveryGroups { get; }
     }
 }

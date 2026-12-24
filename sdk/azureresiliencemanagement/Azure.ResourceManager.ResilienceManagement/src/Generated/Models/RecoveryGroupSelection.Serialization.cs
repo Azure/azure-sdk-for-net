@@ -14,56 +14,56 @@ using Azure.ResourceManager.ResilienceManagement;
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary> Selects a recovery group in the recovery plan, with an optional request-only recovery point policy override. Used by Restore, ValidateForRestore, and FetchRecoveryPoints. </summary>
-    public partial class RecoveryGroupsInput : IJsonModel<RecoveryGroupsInput>
+    public partial class RecoveryGroupSelection : IJsonModel<RecoveryGroupSelection>
     {
-        /// <summary> Initializes a new instance of <see cref="RecoveryGroupsInput"/> for deserialization. </summary>
-        internal RecoveryGroupsInput()
+        /// <summary> Initializes a new instance of <see cref="RecoveryGroupSelection"/> for deserialization. </summary>
+        internal RecoveryGroupSelection()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual RecoveryGroupsInput PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual RecoveryGroupSelection PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RecoveryGroupsInput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecoveryGroupSelection>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRecoveryGroupsInput(document.RootElement, options);
+                        return DeserializeRecoveryGroupSelection(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(RecoveryGroupsInput)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RecoveryGroupSelection)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RecoveryGroupsInput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecoveryGroupSelection>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerResilienceManagementContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(RecoveryGroupsInput)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RecoveryGroupSelection)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RecoveryGroupsInput>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RecoveryGroupSelection>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RecoveryGroupsInput IPersistableModel<RecoveryGroupsInput>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RecoveryGroupSelection IPersistableModel<RecoveryGroupSelection>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<RecoveryGroupsInput>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<RecoveryGroupSelection>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<RecoveryGroupsInput>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<RecoveryGroupSelection>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RecoveryGroupsInput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecoveryGroupSelection>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(RecoveryGroupsInput)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(RecoveryGroupSelection)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("recoveryGroupId"u8);
             writer.WriteStringValue(RecoveryGroupId);
@@ -105,24 +105,24 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RecoveryGroupsInput IJsonModel<RecoveryGroupsInput>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RecoveryGroupSelection IJsonModel<RecoveryGroupSelection>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual RecoveryGroupsInput JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual RecoveryGroupSelection JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RecoveryGroupsInput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecoveryGroupSelection>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(RecoveryGroupsInput)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(RecoveryGroupSelection)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRecoveryGroupsInput(document.RootElement, options);
+            return DeserializeRecoveryGroupSelection(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static RecoveryGroupsInput DeserializeRecoveryGroupsInput(JsonElement element, ModelReaderWriterOptions options)
+        internal static RecoveryGroupSelection DeserializeRecoveryGroupSelection(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecoveryGroupsInput(recoveryGroupId, recoveryPointPolicy, additionalBinaryDataProperties);
+            return new RecoveryGroupSelection(recoveryGroupId, recoveryPointPolicy, additionalBinaryDataProperties);
         }
     }
 }

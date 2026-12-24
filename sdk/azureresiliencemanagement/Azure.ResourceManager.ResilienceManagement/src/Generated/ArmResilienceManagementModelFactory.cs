@@ -792,32 +792,32 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="workloadTypes"> Workload selectors combined with the recovery resource and recovery group selectors by union. </param>
         /// <param name="recoveryGroups"> Recovery group selectors and optional request-only recovery point policy overrides. Duplicate recoveryGroupId values are not allowed. </param>
         /// <returns> A new <see cref="Models.RestoreResourceFilter"/> instance for mocking. </returns>
-        public static RestoreResourceFilter RestoreResourceFilter(RestoreFilterType filterType = default, IEnumerable<RecoveryResourcesInput> recoveryResources = default, IEnumerable<WorkloadType> workloadTypes = default, IEnumerable<RecoveryGroupsInput> recoveryGroups = default)
+        public static RestoreResourceFilter RestoreResourceFilter(RestoreFilterType filterType = default, IEnumerable<RecoveryResourceSelection> recoveryResources = default, IEnumerable<WorkloadType> workloadTypes = default, IEnumerable<RecoveryGroupSelection> recoveryGroups = default)
         {
-            recoveryResources ??= new ChangeTrackingList<RecoveryResourcesInput>();
+            recoveryResources ??= new ChangeTrackingList<RecoveryResourceSelection>();
             workloadTypes ??= new ChangeTrackingList<WorkloadType>();
-            recoveryGroups ??= new ChangeTrackingList<RecoveryGroupsInput>();
+            recoveryGroups ??= new ChangeTrackingList<RecoveryGroupSelection>();
 
-            return new RestoreResourceFilter(filterType, (recoveryResources ?? new ChangeTrackingList<RecoveryResourcesInput>()).ToList(), (workloadTypes ?? new ChangeTrackingList<WorkloadType>()).ToList(), (recoveryGroups ?? new ChangeTrackingList<RecoveryGroupsInput>()).ToList(), default);
+            return new RestoreResourceFilter(filterType, (recoveryResources ?? new ChangeTrackingList<RecoveryResourceSelection>()).ToList(), (workloadTypes ?? new ChangeTrackingList<WorkloadType>()).ToList(), (recoveryGroups ?? new ChangeTrackingList<RecoveryGroupSelection>()).ToList(), default);
         }
 
         /// <summary> Selects a recovery resource within the plan by GUID. The service resolves its backup protected items from the resource catalog. recoveryPointId and pointInTime are alternatives; the service rejects a request containing both for the same resource. Either selection overrides group, operation, and profile policies. When neither is supplied, policy precedence applies. Exclude selectors must omit both. </summary>
         /// <param name="recoveryResourceId"> The GUID identifying the recovery resource within the selected recovery plan. This is not an Azure resource ID or a backup protected item ID. </param>
         /// <param name="recoveryPointId"> An optional recovery point name or full recovery point Azure resource ID. The service verifies ownership against the selected resource's backup protected items. Mutually exclusive with pointInTime and not allowed in Exclude filters. </param>
         /// <param name="recoveryPointOn"> An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the timestamp is recoverable. </param>
-        /// <returns> A new <see cref="Models.RecoveryResourcesInput"/> instance for mocking. </returns>
-        public static RecoveryResourcesInput RecoveryResourcesInput(Guid recoveryResourceId = default, string recoveryPointId = default, DateTimeOffset? recoveryPointOn = default)
+        /// <returns> A new <see cref="Models.RecoveryResourceSelection"/> instance for mocking. </returns>
+        public static RecoveryResourceSelection RecoveryResourceSelection(Guid recoveryResourceId = default, string recoveryPointId = default, DateTimeOffset? recoveryPointOn = default)
         {
-            return new RecoveryResourcesInput(recoveryResourceId, recoveryPointId, recoveryPointOn, default);
+            return new RecoveryResourceSelection(recoveryResourceId, recoveryPointId, recoveryPointOn, default);
         }
 
         /// <summary> Selects a recovery group in the recovery plan, with an optional request-only recovery point policy override. Used by Restore, ValidateForRestore, and FetchRecoveryPoints. </summary>
         /// <param name="recoveryGroupId"> The GUID identifying the recovery group within the recovery plan. </param>
         /// <param name="recoveryPointPolicy"> A request-only recovery point policy for the selected recovery group. An explicit resource recovery point selection takes precedence; this policy overrides operation and profile defaults. Restore and ValidateForRestore Exclude filters cannot specify a recovery group policy. </param>
-        /// <returns> A new <see cref="Models.RecoveryGroupsInput"/> instance for mocking. </returns>
-        public static RecoveryGroupsInput RecoveryGroupsInput(Guid recoveryGroupId = default, RecoveryPointPolicy recoveryPointPolicy = default)
+        /// <returns> A new <see cref="Models.RecoveryGroupSelection"/> instance for mocking. </returns>
+        public static RecoveryGroupSelection RecoveryGroupSelection(Guid recoveryGroupId = default, RecoveryPointPolicy recoveryPointPolicy = default)
         {
-            return new RecoveryGroupsInput(recoveryGroupId, recoveryPointPolicy, default);
+            return new RecoveryGroupSelection(recoveryGroupId, recoveryPointPolicy, default);
         }
 
         /// <summary> Optional scope and request-only recovery point policy overrides for fetching recovery points. Overrides apply only to this request and do not modify the recovery plan or its saved recovery configuration profiles. </summary>
@@ -825,12 +825,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="recoveryGroups"> Selected recovery groups and their optional recovery point policy overrides. </param>
         /// <param name="recoveryResources"> Selected sets of recovery resources, each with an optional shared recovery point policy override. </param>
         /// <returns> A new <see cref="Models.FetchRecoveryPointsContent"/> instance for mocking. </returns>
-        public static FetchRecoveryPointsContent FetchRecoveryPointsContent(RecoveryPointPolicy recoveryPointPolicy = default, IEnumerable<RecoveryGroupsInput> recoveryGroups = default, IEnumerable<RecoveryResourcePolicySet> recoveryResources = default)
+        public static FetchRecoveryPointsContent FetchRecoveryPointsContent(RecoveryPointPolicy recoveryPointPolicy = default, IEnumerable<RecoveryGroupSelection> recoveryGroups = default, IEnumerable<RecoveryResourcePolicySet> recoveryResources = default)
         {
-            recoveryGroups ??= new ChangeTrackingList<RecoveryGroupsInput>();
+            recoveryGroups ??= new ChangeTrackingList<RecoveryGroupSelection>();
             recoveryResources ??= new ChangeTrackingList<RecoveryResourcePolicySet>();
 
-            return new FetchRecoveryPointsContent(recoveryPointPolicy, (recoveryGroups ?? new ChangeTrackingList<RecoveryGroupsInput>()).ToList(), (recoveryResources ?? new ChangeTrackingList<RecoveryResourcePolicySet>()).ToList(), default);
+            return new FetchRecoveryPointsContent(recoveryPointPolicy, (recoveryGroups ?? new ChangeTrackingList<RecoveryGroupSelection>()).ToList(), (recoveryResources ?? new ChangeTrackingList<RecoveryResourcePolicySet>()).ToList(), default);
         }
 
         /// <summary> Recovery resource selectors that share one optional request-only recovery point policy override. </summary>

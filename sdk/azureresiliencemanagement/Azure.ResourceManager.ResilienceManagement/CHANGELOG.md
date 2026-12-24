@@ -5,7 +5,7 @@
 ### Features Added
 
 - Added support for API version `2026-12-31-preview`, including restore, restore-readiness validation, and recovery-point selection operations with typed long-running operation results.
-- Added restore resource and group selectors with `Guid` identifiers and `RecoveryPointOn` timestamps, request-only recovery point policy overrides, and the latest cyber recovery restore-readiness status.
+- Added `RecoveryResourceSelection` and `RecoveryGroupSelection` restore selectors with `Guid` identifiers and `RecoveryPointOn` timestamps, request-only recovery point policy overrides, and the latest cyber recovery restore-readiness status.
 - Added full/differential and combined log backup selections, SQL database target physical paths, and additional recovery job details.
 
 ### Breaking Changes
