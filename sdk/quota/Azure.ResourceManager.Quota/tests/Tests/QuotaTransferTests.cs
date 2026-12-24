@@ -250,16 +250,24 @@ namespace Azure.ResourceManager.Quota.Tests.Tests
             Assert.That(quota.Unit, Is.EqualTo("Count"));
             Assert.That(quota.ResourceTypeName, Is.EqualTo("cores"));
             Assert.That(quota.QuotaPeriod, Is.EqualTo(period));
+            Assert.That(ArmQuotaModelFactory.QuotaProperties().Comment, Is.Null);
+            Assert.That(ArmQuotaModelFactory.QuotaProperties(null, "Bytes").Unit, Is.EqualTo("Bytes"));
             Assert.That(ArmQuotaModelFactory.QuotaProperties(unit: "Bytes").Unit, Is.EqualTo("Bytes"));
-            Assert.That(ArmQuotaModelFactory.QuotaProperties(null, null, null, null, null, null, null, "reason").Comment, Is.EqualTo("reason"));
+            Assert.That(ArmQuotaModelFactory.QuotaProperties(comment: "reason").Comment, Is.EqualTo("reason"));
+            Func<QuotaLimitJsonObject, string, QuotaRequestResourceName, string, TimeSpan?, bool?, BinaryData, QuotaProperties> quotaFactory = ArmQuotaModelFactory.QuotaProperties;
+            Assert.That(quotaFactory(null, "Count", null, "cores", period, true, null).QuotaPeriod, Is.EqualTo(period));
 
             Guid requestId = Guid.Parse(TransferId);
             QuotaSubRequestDetail request = ArmQuotaModelFactory.QuotaSubRequestDetail(null, "cores", "Count", QuotaRequestState.Succeeded, "done", requestId, null);
             Assert.That(request.ResourceTypeName, Is.EqualTo("cores"));
             Assert.That(request.Unit, Is.EqualTo("Count"));
             Assert.That(request.SubRequestId, Is.EqualTo(requestId));
+            Assert.That(ArmQuotaModelFactory.QuotaSubRequestDetail().Comment, Is.Null);
+            Assert.That(ArmQuotaModelFactory.QuotaSubRequestDetail(null, "cores").ResourceTypeName, Is.EqualTo("cores"));
             Assert.That(ArmQuotaModelFactory.QuotaSubRequestDetail(message: "ready").Message, Is.EqualTo("ready"));
-            Assert.That(ArmQuotaModelFactory.QuotaSubRequestDetail(null, null, null, null, null, null, null, "reason").Comment, Is.EqualTo("reason"));
+            Assert.That(ArmQuotaModelFactory.QuotaSubRequestDetail(comment: "reason").Comment, Is.EqualTo("reason"));
+            Func<QuotaRequestResourceName, string, string, QuotaRequestState?, string, Guid?, QuotaLimitJsonObject, QuotaSubRequestDetail> requestFactory = ArmQuotaModelFactory.QuotaSubRequestDetail;
+            Assert.That(requestFactory(null, "cores", "Count", QuotaRequestState.Succeeded, "done", requestId, null).SubRequestId, Is.EqualTo(requestId));
         }
 
         [TestCase(false)]

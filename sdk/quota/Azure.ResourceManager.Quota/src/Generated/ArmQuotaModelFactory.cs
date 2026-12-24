@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -484,6 +485,36 @@ namespace Azure.ResourceManager.Quota.Models
                 default);
         }
 
+        /// <summary> Quota properties for the specified resource. </summary>
+        /// <param name="limit"> Resource quota limit properties. </param>
+        /// <param name="unit"> The quota units, such as Count and Bytes. When requesting quota, use the <b>unit</b> value returned in the GET response in the request body of your PUT operation. </param>
+        /// <param name="name"> Resource name provided by the resource provider. Use this property name when requesting quota. </param>
+        /// <param name="resourceTypeName"> The name of the resource type. Optional field. </param>
+        /// <param name="quotaPeriod">
+        /// The time period over which the quota usage values are summarized. For example:
+        /// *P1D (per one day)
+        /// *PT1M (per one minute)
+        /// *PT1S (per one second).
+        /// This parameter is optional because, for some resources like compute, the period is irrelevant.
+        /// </param>
+        /// <param name="isQuotaApplicable"> States if quota can be requested for this resource. </param>
+        /// <param name="properties"> Additional properties for the specific resource provider. </param>
+        /// <param name="comment"> Optional reason for the quota request. Echoed in a synchronous (200) quota update response and returned in the quota request details. Not returned when reading current quota limits, so it's absent from the final result of a quota update that completes asynchronously. Don't include personal or confidential information. </param>
+        /// <returns> A new <see cref="Models.QuotaProperties"/> instance for mocking. </returns>
+        public static QuotaProperties QuotaProperties(QuotaLimitJsonObject limit = default, string unit = default, QuotaRequestResourceName name = default, string resourceTypeName = default, TimeSpan? quotaPeriod = default, bool? isQuotaApplicable = default, BinaryData properties = default, string comment = default)
+        {
+            return new QuotaProperties(
+                limit,
+                unit,
+                name,
+                resourceTypeName,
+                quotaPeriod,
+                isQuotaApplicable,
+                properties,
+                comment,
+                default);
+        }
+
         /// <summary>
         /// LimitJson abstract class.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.QuotaLimitObject"/>.
@@ -502,6 +533,30 @@ namespace Azure.ResourceManager.Quota.Models
         public static QuotaLimitObject QuotaLimitObject(int value = default, QuotaLimitType? limitType = default)
         {
             return new QuotaLimitObject(LimitType.LimitValue, default, value, limitType);
+        }
+
+        /// <summary> Request property. </summary>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceTypeName"> Resource type for which the quota properties were requested. </param>
+        /// <param name="unit"> Quota limit units, such as Count and Bytes. When requesting quota, use the <b>unit</b> value returned in the GET response in the request body of your PUT operation. </param>
+        /// <param name="provisioningState"> The quota request status. </param>
+        /// <param name="message"> User-friendly status message. </param>
+        /// <param name="subRequestId"> Quota request ID. </param>
+        /// <param name="limit"> Resource quota limit properties. </param>
+        /// <param name="comment"> Reason submitted with the quota request. Don't include personal or confidential information. </param>
+        /// <returns> A new <see cref="Models.QuotaSubRequestDetail"/> instance for mocking. </returns>
+        public static QuotaSubRequestDetail QuotaSubRequestDetail(QuotaRequestResourceName name = default, string resourceTypeName = default, string unit = default, QuotaRequestState? provisioningState = default, string message = default, Guid? subRequestId = default, QuotaLimitJsonObject limit = default, string comment = default)
+        {
+            return new QuotaSubRequestDetail(
+                name,
+                resourceTypeName,
+                unit,
+                provisioningState,
+                message,
+                subRequestId,
+                limit,
+                comment,
+                default);
         }
 
         /// <summary>
@@ -704,6 +759,60 @@ namespace Azure.ResourceManager.Quota.Models
         public static IncomingQuotaTransferRejectContent IncomingQuotaTransferRejectContent(string reason = default)
         {
             return new IncomingQuotaTransferRejectContent(reason, default);
+        }
+
+        /// <summary> Quota properties for the specified resource. </summary>
+        /// <param name="limit"> Resource quota limit properties. </param>
+        /// <param name="unit"> The quota units, such as Count and Bytes. When requesting quota, use the <b>unit</b> value returned in the GET response in the request body of your PUT operation. </param>
+        /// <param name="name"> Resource name provided by the resource provider. Use this property name when requesting quota. </param>
+        /// <param name="resourceTypeName"> The name of the resource type. Optional field. </param>
+        /// <param name="quotaPeriod">
+        /// The time period over which the quota usage values are summarized. For example:
+        /// *P1D (per one day)
+        /// *PT1M (per one minute)
+        /// *PT1S (per one second).
+        /// This parameter is optional because, for some resources like compute, the period is irrelevant.
+        /// </param>
+        /// <param name="isQuotaApplicable"> States if quota can be requested for this resource. </param>
+        /// <param name="properties"> Additional properties for the specific resource provider. </param>
+        /// <returns> A new <see cref="Models.QuotaProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static QuotaProperties QuotaProperties(QuotaLimitJsonObject limit, string unit, QuotaRequestResourceName name, string resourceTypeName, TimeSpan? quotaPeriod, bool? isQuotaApplicable, BinaryData properties)
+        {
+            return new QuotaProperties(
+                limit,
+                unit,
+                name,
+                resourceTypeName,
+                quotaPeriod,
+                isQuotaApplicable,
+                properties,
+                default,
+                default);
+        }
+
+        /// <summary> Request property. </summary>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceTypeName"> Resource type for which the quota properties were requested. </param>
+        /// <param name="unit"> Quota limit units, such as Count and Bytes. When requesting quota, use the <b>unit</b> value returned in the GET response in the request body of your PUT operation. </param>
+        /// <param name="provisioningState"> The quota request status. </param>
+        /// <param name="message"> User-friendly status message. </param>
+        /// <param name="subRequestId"> Quota request ID. </param>
+        /// <param name="limit"> Resource quota limit properties. </param>
+        /// <returns> A new <see cref="Models.QuotaSubRequestDetail"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static QuotaSubRequestDetail QuotaSubRequestDetail(QuotaRequestResourceName name, string resourceTypeName, string unit, QuotaRequestState? provisioningState, string message, Guid? subRequestId, QuotaLimitJsonObject limit)
+        {
+            return new QuotaSubRequestDetail(
+                name,
+                resourceTypeName,
+                unit,
+                provisioningState,
+                message,
+                subRequestId,
+                limit,
+                default,
+                default);
         }
     }
 }

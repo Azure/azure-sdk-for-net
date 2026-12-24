@@ -13,83 +13,13 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.Quota.Models
 {
-    // Generation retains flattened GA factories only as hidden overloads without defaults.
-    // Replace those copies, and the expanded comment overloads, to preserve GA source calls.
-    [CodeGenSuppress("QuotaProperties", typeof(QuotaLimitJsonObject), typeof(string), typeof(QuotaRequestResourceName), typeof(string), typeof(TimeSpan?), typeof(bool?), typeof(BinaryData))]
-    [CodeGenSuppress("QuotaProperties", typeof(QuotaLimitJsonObject), typeof(string), typeof(QuotaRequestResourceName), typeof(string), typeof(TimeSpan?), typeof(bool?), typeof(BinaryData), typeof(string))]
-    [CodeGenSuppress("QuotaSubRequestDetail", typeof(QuotaRequestResourceName), typeof(string), typeof(string), typeof(QuotaRequestState?), typeof(string), typeof(Guid?), typeof(QuotaLimitJsonObject))]
-    [CodeGenSuppress("QuotaSubRequestDetail", typeof(QuotaRequestResourceName), typeof(string), typeof(string), typeof(QuotaRequestState?), typeof(string), typeof(Guid?), typeof(QuotaLimitJsonObject), typeof(string))]
+    // Generation retains these flattened GA factories only as hidden overloads without
+    // defaults and without a replacement optional overload. Preserve their GA source calls.
     [CodeGenSuppress("GroupQuotaDetails", typeof(string), typeof(long?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(long?), typeof(IEnumerable<SubscriptionAllocatedQuota>))]
     [CodeGenSuppress("GroupQuotaLimitProperties", typeof(string), typeof(long?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(long?), typeof(IEnumerable<SubscriptionAllocatedQuota>))]
     [CodeGenSuppress("QuotaRequestDetailData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(QuotaRequestState?), typeof(string), typeof(ServiceErrorDetail), typeof(DateTimeOffset?), typeof(IEnumerable<QuotaSubRequestDetail>))]
     public static partial class ArmQuotaModelFactory
     {
-        // The generated compatibility copy loses GA's optional arguments and discoverability
-        // when comment is appended. Keep the original contract and forward to the expanded factory.
-        /// <summary> Initializes quota properties for mocking. </summary>
-        /// <param name="limit"> Resource quota limit properties. </param>
-        /// <param name="unit"> The quota units. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceTypeName"> Resource type. </param>
-        /// <param name="quotaPeriod"> Quota usage aggregation period. </param>
-        /// <param name="isQuotaApplicable"> Whether quota can be requested. </param>
-        /// <param name="properties"> Resource provider properties. </param>
-        /// <returns> Quota properties for mocking. </returns>
-        public static QuotaProperties QuotaProperties(QuotaLimitJsonObject limit = default, string unit = default, QuotaRequestResourceName name = default, string resourceTypeName = default, TimeSpan? quotaPeriod = default, bool? isQuotaApplicable = default, BinaryData properties = default)
-        {
-            return QuotaProperties(limit, unit, name, resourceTypeName, quotaPeriod, isQuotaApplicable, properties, default);
-        }
-
-        // Defaults on both the seven- and eight-argument overloads make existing partial
-        // calls ambiguous. Require all arguments only on this new, unshipped overload.
-        /// <summary> Initializes quota properties, including the request comment, for mocking. </summary>
-        /// <param name="limit"> Resource quota limit properties. </param>
-        /// <param name="unit"> The quota units. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceTypeName"> Resource type. </param>
-        /// <param name="quotaPeriod"> Quota usage aggregation period. </param>
-        /// <param name="isQuotaApplicable"> Whether quota can be requested. </param>
-        /// <param name="properties"> Resource provider properties. </param>
-        /// <param name="comment"> Reason for the quota request. </param>
-        /// <returns> Quota properties for mocking. </returns>
-        public static QuotaProperties QuotaProperties(QuotaLimitJsonObject limit, string unit, QuotaRequestResourceName name, string resourceTypeName, TimeSpan? quotaPeriod, bool? isQuotaApplicable, BinaryData properties, string comment)
-        {
-            return new QuotaProperties(limit, unit, name, resourceTypeName, quotaPeriod, isQuotaApplicable, properties, comment, default);
-        }
-
-        // Appending comment otherwise leaves the shipped seven-argument factory hidden
-        // and required-only. Preserve its optional argument names, order and visibility.
-        /// <summary> Initializes a quota subrequest for mocking. </summary>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceTypeName"> Resource type. </param>
-        /// <param name="unit"> Quota limit units. </param>
-        /// <param name="provisioningState"> Quota request status. </param>
-        /// <param name="message"> Status message. </param>
-        /// <param name="subRequestId"> Quota request ID. </param>
-        /// <param name="limit"> Resource quota limit properties. </param>
-        /// <returns> A quota subrequest for mocking. </returns>
-        public static QuotaSubRequestDetail QuotaSubRequestDetail(QuotaRequestResourceName name = default, string resourceTypeName = default, string unit = default, QuotaRequestState? provisioningState = default, string message = default, Guid? subRequestId = default, QuotaLimitJsonObject limit = default)
-        {
-            return QuotaSubRequestDetail(name, resourceTypeName, unit, provisioningState, message, subRequestId, limit, default);
-        }
-
-        // Keep the new comment overload required-only so GA calls with omitted or named
-        // optional arguments continue to bind to their original seven-argument method.
-        /// <summary> Initializes a quota subrequest, including its comment, for mocking. </summary>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceTypeName"> Resource type. </param>
-        /// <param name="unit"> Quota limit units. </param>
-        /// <param name="provisioningState"> Quota request status. </param>
-        /// <param name="message"> Status message. </param>
-        /// <param name="subRequestId"> Quota request ID. </param>
-        /// <param name="limit"> Resource quota limit properties. </param>
-        /// <param name="comment"> Reason submitted with the quota request. </param>
-        /// <returns> A quota subrequest for mocking. </returns>
-        public static QuotaSubRequestDetail QuotaSubRequestDetail(QuotaRequestResourceName name, string resourceTypeName, string unit, QuotaRequestState? provisioningState, string message, Guid? subRequestId, QuotaLimitJsonObject limit, string comment)
-        {
-            return new QuotaSubRequestDetail(name, resourceTypeName, unit, provisioningState, message, subRequestId, limit, comment, default);
-        }
-
         // Reshaping the flattened name and allocation models produced a hidden GA copy
         // without defaults. Rebuild that shape while retaining GA's visible optional signature.
         /// <summary> Initializes group quota details for mocking. </summary>
