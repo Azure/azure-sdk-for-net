@@ -20,6 +20,7 @@
 ### Other Changes
 
 - Upgraded `System.ClientModel` package dependency to 1.18.0.
+- Reduced CPU and memory used when constructing clients by caching the Azure resource provider namespace read from the client library's assembly attributes. Previously, each client construction scanned all assembly attributes twice, allocating roughly 45 KB.
 
 ## 1.65.1 (2026-12-15)
 
