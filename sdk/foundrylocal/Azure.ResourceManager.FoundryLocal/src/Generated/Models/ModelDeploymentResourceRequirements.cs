@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         /// <param name="requests"> Resource requests. </param>
         /// <param name="limits"> Resource limits. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ModelDeploymentResourceRequirements(ModelDeploymentResourceRequestsContent requests, ModelDeploymentResourceLimits limits, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ModelDeploymentResourceRequirements(ModelDeploymentRequestedResources requests, ModelDeploymentResourceLimits limits, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Requests = requests;
             Limits = limits;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         }
 
         /// <summary> Resource requests. </summary>
-        public ModelDeploymentResourceRequestsContent Requests { get; set; }
+        public ModelDeploymentRequestedResources Requests { get; set; }
 
         /// <summary> Resource limits. </summary>
         public ModelDeploymentResourceLimits Limits { get; set; }

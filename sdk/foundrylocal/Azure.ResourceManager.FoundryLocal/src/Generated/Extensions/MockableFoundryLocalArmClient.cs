@@ -34,12 +34,12 @@ namespace Azure.ResourceManager.FoundryLocal.Mocking
             return new FoundryLocalModelDeploymentResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ModelsServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="FoundryLocalModelsServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ModelsServiceResource"/> object. </returns>
-        public virtual ModelsServiceResource GetModelsServiceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="FoundryLocalModelsServiceResource"/> object. </returns>
+        public virtual FoundryLocalModelsServiceResource GetFoundryLocalModelsServiceResource(ResourceIdentifier id)
         {
-            return new ModelsServiceResource(Client, id);
+            return new FoundryLocalModelsServiceResource(Client, id);
         }
     }
 }

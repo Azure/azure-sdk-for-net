@@ -12,22 +12,22 @@ using Azure.ResourceManager.FoundryLocal;
 namespace Azure.ResourceManager.FoundryLocal.Models
 {
     /// <summary> Update to a ModelsService. </summary>
-    public partial class ModelsServicePatch
+    public partial class FoundryLocalModelsServicePatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServicePatch"/>. </summary>
-        public ModelsServicePatch()
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServicePatch"/>. </summary>
+        public FoundryLocalModelsServicePatch()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServicePatch"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServicePatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> Properties to update. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ModelsServicePatch(IDictionary<string, string> tags, ModelsServiceUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FoundryLocalModelsServicePatch(IDictionary<string, string> tags, DisplayNameProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Properties = properties;
@@ -38,10 +38,10 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Properties to update. </summary>
-        internal ModelsServiceUpdateProperties Properties { get; set; }
+        internal DisplayNameProperties Properties { get; set; }
 
         /// <summary> Human-readable service name. </summary>
-        public string ModelsServiceUpdateDisplayName
+        public string DisplayName
         {
             get
             {
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new ModelsServiceUpdateProperties();
+                    Properties = new DisplayNameProperties();
                 }
                 Properties.DisplayName = value;
             }

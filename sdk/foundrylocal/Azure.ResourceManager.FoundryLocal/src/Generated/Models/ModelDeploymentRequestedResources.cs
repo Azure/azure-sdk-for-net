@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.FoundryLocal.Models
 {
     /// <summary> Resources reserved for each replica. </summary>
-    public partial class ModelDeploymentResourceRequestsContent
+    public partial class ModelDeploymentRequestedResources
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModelDeploymentResourceRequestsContent"/>. </summary>
-        public ModelDeploymentResourceRequestsContent()
+        /// <summary> Initializes a new instance of <see cref="ModelDeploymentRequestedResources"/>. </summary>
+        public ModelDeploymentRequestedResources()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelDeploymentResourceRequestsContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ModelDeploymentRequestedResources"/>. </summary>
         /// <param name="cpu"> CPU request, for example '500m' or '2'. If omitted, the cluster default applies. </param>
         /// <param name="memory"> Memory request, for example '512Mi' or '4Gi'. If omitted, the cluster default applies. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ModelDeploymentResourceRequestsContent(string cpu, string memory, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ModelDeploymentRequestedResources(string cpu, string memory, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Cpu = cpu;
             Memory = memory;

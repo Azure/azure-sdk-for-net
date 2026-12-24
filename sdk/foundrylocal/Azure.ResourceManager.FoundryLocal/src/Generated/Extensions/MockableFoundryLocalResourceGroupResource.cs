@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.FoundryLocal.Mocking
         {
         }
 
-        /// <summary> Gets a collection of ModelsServices in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of ModelsServices and their operations over a ModelsServiceResource. </returns>
-        public virtual ModelsServiceCollection GetModelsServices()
+        /// <summary> Gets a collection of FoundryLocalModelsServices in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of FoundryLocalModelsServices and their operations over a FoundryLocalModelsServiceResource. </returns>
+        public virtual FoundryLocalModelsServiceCollection GetFoundryLocalModelsServices()
         {
-            return GetCachedClient(client => new ModelsServiceCollection(client, Id));
+            return GetCachedClient(client => new FoundryLocalModelsServiceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.FoundryLocal.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="modelsServiceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="modelsServiceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ModelsServiceResource>> GetModelsServiceAsync(string modelsServiceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<FoundryLocalModelsServiceResource>> GetFoundryLocalModelsServiceAsync(string modelsServiceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(modelsServiceName, nameof(modelsServiceName));
 
-            return await GetModelsServices().GetAsync(modelsServiceName, cancellationToken).ConfigureAwait(false);
+            return await GetFoundryLocalModelsServices().GetAsync(modelsServiceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.FoundryLocal.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="modelsServiceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="modelsServiceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ModelsServiceResource> GetModelsService(string modelsServiceName, CancellationToken cancellationToken = default)
+        public virtual Response<FoundryLocalModelsServiceResource> GetFoundryLocalModelsService(string modelsServiceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(modelsServiceName, nameof(modelsServiceName));
 
-            return GetModelsServices().Get(modelsServiceName, cancellationToken);
+            return GetFoundryLocalModelsServices().Get(modelsServiceName, cancellationToken);
         }
     }
 }

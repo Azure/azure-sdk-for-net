@@ -11,22 +11,22 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.FoundryLocal.Models
 {
     /// <summary> Properties of a ModelsService. </summary>
-    public partial class ModelsServiceProperties
+    public partial class FoundryLocalModelsServiceProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServiceProperties"/>. </summary>
-        public ModelsServiceProperties()
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServiceProperties"/>. </summary>
+        public FoundryLocalModelsServiceProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServiceProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServiceProperties"/>. </summary>
         /// <param name="displayName"> Human-readable service name. </param>
         /// <param name="provisioningState"> Provisioning state of the service. </param>
         /// <param name="status"> Observed status of the service. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ModelsServiceProperties(string displayName, FoundryLocalProvisioningState? provisioningState, ModelsServiceStatus status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FoundryLocalModelsServiceProperties(string displayName, FoundryLocalProvisioningState? provisioningState, ModelsServiceStatus status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             ProvisioningState = provisioningState;

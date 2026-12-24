@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
             {
                 return null;
             }
-            ModelDeploymentResourceRequestsContent requests = default;
+            ModelDeploymentRequestedResources requests = default;
             ModelDeploymentResourceLimits limits = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
                     {
                         continue;
                     }
-                    requests = ModelDeploymentResourceRequestsContent.DeserializeModelDeploymentResourceRequestsContent(prop.Value, options);
+                    requests = ModelDeploymentRequestedResources.DeserializeModelDeploymentRequestedResources(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("limits"u8))

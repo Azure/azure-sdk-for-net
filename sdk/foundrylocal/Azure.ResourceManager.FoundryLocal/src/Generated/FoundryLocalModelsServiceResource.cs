@@ -21,36 +21,36 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.FoundryLocal
 {
     /// <summary>
-    /// A class representing a ModelsService along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ModelsServiceResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetModelsServices method.
+    /// A class representing a FoundryLocalModelsService along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="FoundryLocalModelsServiceResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetFoundryLocalModelsServices method.
     /// </summary>
-    public partial class ModelsServiceResource : ArmResource
+    public partial class FoundryLocalModelsServiceResource : ArmResource
     {
         private readonly ClientDiagnostics _modelsServicesClientDiagnostics;
         private readonly ModelsServices _modelsServicesRestClient;
-        private readonly ModelsServiceData _data;
+        private readonly FoundryLocalModelsServiceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.FoundryLocal/modelsServices";
 
-        /// <summary> Initializes a new instance of ModelsServiceResource for mocking. </summary>
-        protected ModelsServiceResource()
+        /// <summary> Initializes a new instance of FoundryLocalModelsServiceResource for mocking. </summary>
+        protected FoundryLocalModelsServiceResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServiceResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServiceResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal ModelsServiceResource(ArmClient client, ModelsServiceData data) : this(client, data.Id)
+        internal FoundryLocalModelsServiceResource(ArmClient client, FoundryLocalModelsServiceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServiceResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServiceResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal ModelsServiceResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal FoundryLocalModelsServiceResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             _modelsServicesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.FoundryLocal", ResourceType.Namespace, Diagnostics);
             _modelsServicesRestClient = new ModelsServices(_modelsServicesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.FoundryLocal/modelsServices", out string modelsServicesApiVersionOverride) ? modelsServicesApiVersionOverride : "2026-12-01-preview");
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.FoundryLocal
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual ModelsServiceData Data
+        public virtual FoundryLocalModelsServiceData Data
         {
             get
             {
@@ -110,14 +110,14 @@ namespace Azure.ResourceManager.FoundryLocal
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ModelsServiceResource"/>. </description>
+        /// <description> <see cref="FoundryLocalModelsServiceResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<ModelsServiceResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<FoundryLocalModelsServiceResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.Get");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.Get");
             scope.Start();
             try
             {
@@ -127,12 +127,12 @@ namespace Azure.ResourceManager.FoundryLocal
                 };
                 HttpMessage message = _modelsServicesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ModelsServiceData> response = Response.FromValue(ModelsServiceData.FromResponse(result), result);
+                Response<FoundryLocalModelsServiceData> response = Response.FromValue(FoundryLocalModelsServiceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ModelsServiceResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new FoundryLocalModelsServiceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -158,14 +158,14 @@ namespace Azure.ResourceManager.FoundryLocal
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ModelsServiceResource"/>. </description>
+        /// <description> <see cref="FoundryLocalModelsServiceResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<ModelsServiceResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<FoundryLocalModelsServiceResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.Get");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.Get");
             scope.Start();
             try
             {
@@ -175,12 +175,12 @@ namespace Azure.ResourceManager.FoundryLocal
                 };
                 HttpMessage message = _modelsServicesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ModelsServiceData> response = Response.FromValue(ModelsServiceData.FromResponse(result), result);
+                Response<FoundryLocalModelsServiceData> response = Response.FromValue(FoundryLocalModelsServiceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ModelsServiceResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new FoundryLocalModelsServiceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.FoundryLocal
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ModelsServiceResource"/>. </description>
+        /// <description> <see cref="FoundryLocalModelsServiceResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -214,11 +214,11 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<ArmOperation<ModelsServiceResource>> UpdateAsync(WaitUntil waitUntil, ModelsServicePatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<FoundryLocalModelsServiceResource>> UpdateAsync(WaitUntil waitUntil, FoundryLocalModelsServicePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.Update");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.Update");
             scope.Start();
             try
             {
@@ -226,10 +226,10 @@ namespace Azure.ResourceManager.FoundryLocal
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _modelsServicesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ModelsServicePatch.ToRequestContent(patch), context);
+                HttpMessage message = _modelsServicesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, FoundryLocalModelsServicePatch.ToRequestContent(patch), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                FoundryLocalArmOperation<ModelsServiceResource> operation = new FoundryLocalArmOperation<ModelsServiceResource>(
-                    new ModelsServiceResourceOperationSource(Client),
+                FoundryLocalArmOperation<FoundryLocalModelsServiceResource> operation = new FoundryLocalArmOperation<FoundryLocalModelsServiceResource>(
+                    new FoundryLocalModelsServiceResourceOperationSource(Client),
                     _modelsServicesClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -265,7 +265,7 @@ namespace Azure.ResourceManager.FoundryLocal
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ModelsServiceResource"/>. </description>
+        /// <description> <see cref="FoundryLocalModelsServiceResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -273,11 +273,11 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual ArmOperation<ModelsServiceResource> Update(WaitUntil waitUntil, ModelsServicePatch patch, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<FoundryLocalModelsServiceResource> Update(WaitUntil waitUntil, FoundryLocalModelsServicePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.Update");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.Update");
             scope.Start();
             try
             {
@@ -285,10 +285,10 @@ namespace Azure.ResourceManager.FoundryLocal
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _modelsServicesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ModelsServicePatch.ToRequestContent(patch), context);
+                HttpMessage message = _modelsServicesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, FoundryLocalModelsServicePatch.ToRequestContent(patch), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                FoundryLocalArmOperation<ModelsServiceResource> operation = new FoundryLocalArmOperation<ModelsServiceResource>(
-                    new ModelsServiceResourceOperationSource(Client),
+                FoundryLocalArmOperation<FoundryLocalModelsServiceResource> operation = new FoundryLocalArmOperation<FoundryLocalModelsServiceResource>(
+                    new FoundryLocalModelsServiceResourceOperationSource(Client),
                     _modelsServicesClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.FoundryLocal
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ModelsServiceResource"/>. </description>
+        /// <description> <see cref="FoundryLocalModelsServiceResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.Delete");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.Delete");
             scope.Start();
             try
             {
@@ -373,7 +373,7 @@ namespace Azure.ResourceManager.FoundryLocal
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="ModelsServiceResource"/>. </description>
+        /// <description> <see cref="FoundryLocalModelsServiceResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -381,7 +381,7 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.Delete");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.Delete");
             scope.Start();
             try
             {
@@ -410,12 +410,12 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="value"> The value for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="value"/> is null. </exception>
-        public virtual async Task<Response<ModelsServiceResource>> AddTagAsync(string key, string value, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<FoundryLocalModelsServiceResource>> AddTagAsync(string key, string value, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.AddTag");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.AddTag");
             scope.Start();
             try
             {
@@ -430,19 +430,19 @@ namespace Azure.ResourceManager.FoundryLocal
                     };
                     HttpMessage message = _modelsServicesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<ModelsServiceData> response = Response.FromValue(ModelsServiceData.FromResponse(result), result);
-                    return Response.FromValue(new ModelsServiceResource(Client, response.Value), response.GetRawResponse());
+                    Response<FoundryLocalModelsServiceData> response = Response.FromValue(FoundryLocalModelsServiceData.FromResponse(result), result);
+                    return Response.FromValue(new FoundryLocalModelsServiceResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    ModelsServiceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    ModelsServicePatch patch = new ModelsServicePatch();
+                    FoundryLocalModelsServiceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    FoundryLocalModelsServicePatch patch = new FoundryLocalModelsServicePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    ArmOperation<ModelsServiceResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    ArmOperation<FoundryLocalModelsServiceResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -458,12 +458,12 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="value"> The value for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="value"/> is null. </exception>
-        public virtual Response<ModelsServiceResource> AddTag(string key, string value, CancellationToken cancellationToken = default)
+        public virtual Response<FoundryLocalModelsServiceResource> AddTag(string key, string value, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.AddTag");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.AddTag");
             scope.Start();
             try
             {
@@ -478,19 +478,19 @@ namespace Azure.ResourceManager.FoundryLocal
                     };
                     HttpMessage message = _modelsServicesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<ModelsServiceData> response = Response.FromValue(ModelsServiceData.FromResponse(result), result);
-                    return Response.FromValue(new ModelsServiceResource(Client, response.Value), response.GetRawResponse());
+                    Response<FoundryLocalModelsServiceData> response = Response.FromValue(FoundryLocalModelsServiceData.FromResponse(result), result);
+                    return Response.FromValue(new FoundryLocalModelsServiceResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    ModelsServiceData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    ModelsServicePatch patch = new ModelsServicePatch();
+                    FoundryLocalModelsServiceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    FoundryLocalModelsServicePatch patch = new FoundryLocalModelsServicePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    ArmOperation<ModelsServiceResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
+                    ArmOperation<FoundryLocalModelsServiceResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -505,11 +505,11 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="tags"> The tags to set on the resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
-        public virtual async Task<Response<ModelsServiceResource>> SetTagsAsync(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<FoundryLocalModelsServiceResource>> SetTagsAsync(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.SetTags");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.SetTags");
             scope.Start();
             try
             {
@@ -524,15 +524,15 @@ namespace Azure.ResourceManager.FoundryLocal
                     };
                     HttpMessage message = _modelsServicesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<ModelsServiceData> response = Response.FromValue(ModelsServiceData.FromResponse(result), result);
-                    return Response.FromValue(new ModelsServiceResource(Client, response.Value), response.GetRawResponse());
+                    Response<FoundryLocalModelsServiceData> response = Response.FromValue(FoundryLocalModelsServiceData.FromResponse(result), result);
+                    return Response.FromValue(new FoundryLocalModelsServiceResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    ModelsServiceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    ModelsServicePatch patch = new ModelsServicePatch();
+                    FoundryLocalModelsServiceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    FoundryLocalModelsServicePatch patch = new FoundryLocalModelsServicePatch();
                     patch.Tags.ReplaceWith(tags);
-                    ArmOperation<ModelsServiceResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    ArmOperation<FoundryLocalModelsServiceResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -547,11 +547,11 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="tags"> The tags to set on the resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
-        public virtual Response<ModelsServiceResource> SetTags(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
+        public virtual Response<FoundryLocalModelsServiceResource> SetTags(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.SetTags");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.SetTags");
             scope.Start();
             try
             {
@@ -566,15 +566,15 @@ namespace Azure.ResourceManager.FoundryLocal
                     };
                     HttpMessage message = _modelsServicesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<ModelsServiceData> response = Response.FromValue(ModelsServiceData.FromResponse(result), result);
-                    return Response.FromValue(new ModelsServiceResource(Client, response.Value), response.GetRawResponse());
+                    Response<FoundryLocalModelsServiceData> response = Response.FromValue(FoundryLocalModelsServiceData.FromResponse(result), result);
+                    return Response.FromValue(new FoundryLocalModelsServiceResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    ModelsServiceData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    ModelsServicePatch patch = new ModelsServicePatch();
+                    FoundryLocalModelsServiceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    FoundryLocalModelsServicePatch patch = new FoundryLocalModelsServicePatch();
                     patch.Tags.ReplaceWith(tags);
-                    ArmOperation<ModelsServiceResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
+                    ArmOperation<FoundryLocalModelsServiceResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -589,11 +589,11 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="key"> The key for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
-        public virtual async Task<Response<ModelsServiceResource>> RemoveTagAsync(string key, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<FoundryLocalModelsServiceResource>> RemoveTagAsync(string key, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.RemoveTag");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.RemoveTag");
             scope.Start();
             try
             {
@@ -608,19 +608,19 @@ namespace Azure.ResourceManager.FoundryLocal
                     };
                     HttpMessage message = _modelsServicesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<ModelsServiceData> response = Response.FromValue(ModelsServiceData.FromResponse(result), result);
-                    return Response.FromValue(new ModelsServiceResource(Client, response.Value), response.GetRawResponse());
+                    Response<FoundryLocalModelsServiceData> response = Response.FromValue(FoundryLocalModelsServiceData.FromResponse(result), result);
+                    return Response.FromValue(new FoundryLocalModelsServiceResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    ModelsServiceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    ModelsServicePatch patch = new ModelsServicePatch();
+                    FoundryLocalModelsServiceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    FoundryLocalModelsServicePatch patch = new FoundryLocalModelsServicePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    ArmOperation<ModelsServiceResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    ArmOperation<FoundryLocalModelsServiceResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -635,11 +635,11 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="key"> The key for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
-        public virtual Response<ModelsServiceResource> RemoveTag(string key, CancellationToken cancellationToken = default)
+        public virtual Response<FoundryLocalModelsServiceResource> RemoveTag(string key, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("ModelsServiceResource.RemoveTag");
+            using DiagnosticScope scope = _modelsServicesClientDiagnostics.CreateScope("FoundryLocalModelsServiceResource.RemoveTag");
             scope.Start();
             try
             {
@@ -654,19 +654,19 @@ namespace Azure.ResourceManager.FoundryLocal
                     };
                     HttpMessage message = _modelsServicesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<ModelsServiceData> response = Response.FromValue(ModelsServiceData.FromResponse(result), result);
-                    return Response.FromValue(new ModelsServiceResource(Client, response.Value), response.GetRawResponse());
+                    Response<FoundryLocalModelsServiceData> response = Response.FromValue(FoundryLocalModelsServiceData.FromResponse(result), result);
+                    return Response.FromValue(new FoundryLocalModelsServiceResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    ModelsServiceData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    ModelsServicePatch patch = new ModelsServicePatch();
+                    FoundryLocalModelsServiceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    FoundryLocalModelsServicePatch patch = new FoundryLocalModelsServicePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    ArmOperation<ModelsServiceResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
+                    ArmOperation<FoundryLocalModelsServiceResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -677,7 +677,7 @@ namespace Azure.ResourceManager.FoundryLocal
             }
         }
 
-        /// <summary> Gets a collection of FoundryLocalModelDeployments in the <see cref="ModelsServiceResource"/>. </summary>
+        /// <summary> Gets a collection of FoundryLocalModelDeployments in the <see cref="FoundryLocalModelsServiceResource"/>. </summary>
         /// <returns> An object representing collection of FoundryLocalModelDeployments and their operations over a FoundryLocalModelDeploymentResource. </returns>
         public virtual FoundryLocalModelDeploymentCollection GetFoundryLocalModelDeployments()
         {

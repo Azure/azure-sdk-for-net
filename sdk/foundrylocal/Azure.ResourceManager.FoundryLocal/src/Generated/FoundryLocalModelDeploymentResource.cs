@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.FoundryLocal
     /// <summary>
     /// A class representing a FoundryLocalModelDeployment along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="FoundryLocalModelDeploymentResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ModelsServiceResource"/> using the GetFoundryLocalModelDeployments method.
+    /// Otherwise you can get one from its parent resource <see cref="FoundryLocalModelsServiceResource"/> using the GetFoundryLocalModelDeployments method.
     /// </summary>
     public partial class FoundryLocalModelDeploymentResource : ArmResource
     {

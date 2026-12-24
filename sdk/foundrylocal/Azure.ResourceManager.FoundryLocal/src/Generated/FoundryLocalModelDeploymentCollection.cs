@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.FoundryLocal
 {
     /// <summary>
     /// A class representing a collection of <see cref="FoundryLocalModelDeploymentResource"/> and their operations.
-    /// Each <see cref="FoundryLocalModelDeploymentResource"/> in the collection will belong to the same instance of <see cref="ModelsServiceResource"/>.
-    /// To get a <see cref="FoundryLocalModelDeploymentCollection"/> instance call the GetFoundryLocalModelDeployments method from an instance of <see cref="ModelsServiceResource"/>.
+    /// Each <see cref="FoundryLocalModelDeploymentResource"/> in the collection will belong to the same instance of <see cref="FoundryLocalModelsServiceResource"/>.
+    /// To get a <see cref="FoundryLocalModelDeploymentCollection"/> instance call the GetFoundryLocalModelDeployments method from an instance of <see cref="FoundryLocalModelsServiceResource"/>.
     /// </summary>
     public partial class FoundryLocalModelDeploymentCollection : ArmCollection, IEnumerable<FoundryLocalModelDeploymentResource>, IAsyncEnumerable<FoundryLocalModelDeploymentResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.FoundryLocal
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != ModelsServiceResource.ResourceType)
+            if (id.ResourceType != FoundryLocalModelsServiceResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ModelsServiceResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, FoundryLocalModelsServiceResource.ResourceType), nameof(id));
             }
         }
 

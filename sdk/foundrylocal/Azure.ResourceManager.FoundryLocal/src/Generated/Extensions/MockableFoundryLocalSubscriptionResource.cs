@@ -56,14 +56,14 @@ namespace Azure.ResourceManager.FoundryLocal.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ModelsServiceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ModelsServiceResource> GetModelsServicesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="FoundryLocalModelsServiceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<FoundryLocalModelsServiceResource> GetFoundryLocalModelsServicesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ModelsServiceData, ModelsServiceResource>(new ModelsServices.GetBySubscriptionAsyncCollectionResultOfT(ModelsServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFoundryLocalSubscriptionResource.GetModelsServices"), data => new ModelsServiceResource(Client, data));
+            return new AsyncPageableWrapper<FoundryLocalModelsServiceData, FoundryLocalModelsServiceResource>(new ModelsServices.GetBySubscriptionAsyncCollectionResultOfT(ModelsServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFoundryLocalSubscriptionResource.GetFoundryLocalModelsServices"), data => new FoundryLocalModelsServiceResource(Client, data));
         }
 
         /// <summary>
@@ -84,14 +84,14 @@ namespace Azure.ResourceManager.FoundryLocal.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ModelsServiceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ModelsServiceResource> GetModelsServices(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="FoundryLocalModelsServiceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<FoundryLocalModelsServiceResource> GetFoundryLocalModelsServices(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ModelsServiceData, ModelsServiceResource>(new ModelsServices.GetBySubscriptionCollectionResultOfT(ModelsServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFoundryLocalSubscriptionResource.GetModelsServices"), data => new ModelsServiceResource(Client, data));
+            return new PageableWrapper<FoundryLocalModelsServiceData, FoundryLocalModelsServiceResource>(new ModelsServices.GetBySubscriptionCollectionResultOfT(ModelsServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFoundryLocalSubscriptionResource.GetFoundryLocalModelsServices"), data => new FoundryLocalModelsServiceResource(Client, data));
         }
     }
 }

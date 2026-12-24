@@ -15,23 +15,23 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.FoundryLocal
 {
     /// <summary> A service that groups model deployments on an Azure Arc-enabled Kubernetes cluster. Only one ModelsService can exist per Custom Location. </summary>
-    public partial class ModelsServiceData : TrackedResourceData
+    public partial class FoundryLocalModelsServiceData : TrackedResourceData
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServiceData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServiceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="extendedLocation"> Custom Location of the Arc-enabled Kubernetes cluster. Cannot be changed after creation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="extendedLocation"/> is null. </exception>
-        public ModelsServiceData(AzureLocation location, ExtendedLocation extendedLocation) : base(location)
+        public FoundryLocalModelsServiceData(AzureLocation location, ExtendedLocation extendedLocation) : base(location)
         {
             Argument.AssertNotNull(extendedLocation, nameof(extendedLocation));
 
             ExtendedLocation = extendedLocation;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServiceData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServiceData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="extendedLocation"> Custom Location of the Arc-enabled Kubernetes cluster. Cannot be changed after creation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ModelsServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ModelsServiceProperties properties, ExtendedLocation extendedLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal FoundryLocalModelsServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, FoundryLocalModelsServiceProperties properties, ExtendedLocation extendedLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             ExtendedLocation = extendedLocation;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.FoundryLocal
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public ModelsServiceProperties Properties { get; set; }
+        public FoundryLocalModelsServiceProperties Properties { get; set; }
 
         /// <summary> Custom Location of the Arc-enabled Kubernetes cluster. Cannot be changed after creation. </summary>
         public ExtendedLocation ExtendedLocation { get; set; }

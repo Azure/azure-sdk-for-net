@@ -1,6 +1,6 @@
-# Azure.ResourceManager.FoundryLocal management client library for .NET
+# Azure Foundry Local management client library for .NET
 
-This library supports managing Microsoft Azure resources.
+This library supports managing Microsoft Azure Foundry Local resources: models services, which group model deployments on an Azure Arc-enabled Kubernetes cluster, and the model deployments that serve Foundry Local catalog, Azure Machine Learning registry, and Models-as-a-Service models.
 
 This library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:
 

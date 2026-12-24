@@ -15,61 +15,61 @@ using Azure.ResourceManager.FoundryLocal;
 namespace Azure.ResourceManager.FoundryLocal.Models
 {
     /// <summary> Update to a ModelsService. </summary>
-    public partial class ModelsServicePatch : IJsonModel<ModelsServicePatch>
+    public partial class FoundryLocalModelsServicePatch : IJsonModel<FoundryLocalModelsServicePatch>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ModelsServicePatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual FoundryLocalModelsServicePatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelsServicePatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<FoundryLocalModelsServicePatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeModelsServicePatch(document.RootElement, options);
+                        return DeserializeFoundryLocalModelsServicePatch(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ModelsServicePatch)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(FoundryLocalModelsServicePatch)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelsServicePatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<FoundryLocalModelsServicePatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerFoundryLocalContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ModelsServicePatch)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(FoundryLocalModelsServicePatch)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ModelsServicePatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<FoundryLocalModelsServicePatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ModelsServicePatch IPersistableModel<ModelsServicePatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        FoundryLocalModelsServicePatch IPersistableModel<FoundryLocalModelsServicePatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ModelsServicePatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<FoundryLocalModelsServicePatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="modelsServicePatch"> The <see cref="ModelsServicePatch"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(ModelsServicePatch modelsServicePatch)
+        /// <param name="foundryLocalModelsServicePatch"> The <see cref="FoundryLocalModelsServicePatch"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(FoundryLocalModelsServicePatch foundryLocalModelsServicePatch)
         {
-            if (modelsServicePatch == null)
+            if (foundryLocalModelsServicePatch == null)
             {
                 return null;
             }
-            return RequestContent.Create(modelsServicePatch, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(foundryLocalModelsServicePatch, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ModelsServicePatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<FoundryLocalModelsServicePatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -80,10 +80,10 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelsServicePatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<FoundryLocalModelsServicePatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ModelsServicePatch)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(FoundryLocalModelsServicePatch)} does not support writing '{format}' format.");
             }
             if (Optional.IsCollectionDefined(Tags))
             {
@@ -125,31 +125,31 @@ namespace Azure.ResourceManager.FoundryLocal.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ModelsServicePatch IJsonModel<ModelsServicePatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        FoundryLocalModelsServicePatch IJsonModel<FoundryLocalModelsServicePatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ModelsServicePatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual FoundryLocalModelsServicePatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelsServicePatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<FoundryLocalModelsServicePatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ModelsServicePatch)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(FoundryLocalModelsServicePatch)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeModelsServicePatch(document.RootElement, options);
+            return DeserializeFoundryLocalModelsServicePatch(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ModelsServicePatch DeserializeModelsServicePatch(JsonElement element, ModelReaderWriterOptions options)
+        internal static FoundryLocalModelsServicePatch DeserializeFoundryLocalModelsServicePatch(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
             IDictionary<string, string> tags = default;
-            ModelsServiceUpdateProperties properties = default;
+            DisplayNameProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
                     {
                         continue;
                     }
-                    properties = ModelsServiceUpdateProperties.DeserializeModelsServiceUpdateProperties(prop.Value, options);
+                    properties = DisplayNameProperties.DeserializeDisplayNameProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ModelsServicePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, additionalBinaryDataProperties);
+            return new FoundryLocalModelsServicePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, additionalBinaryDataProperties);
         }
     }
 }

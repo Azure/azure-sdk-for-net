@@ -15,13 +15,13 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.FoundryLocal
 {
     /// <summary></summary>
-    internal partial class ModelsServiceResourceOperationSource : IOperationSource<ModelsServiceResource>
+    internal partial class FoundryLocalModelsServiceResourceOperationSource : IOperationSource<FoundryLocalModelsServiceResource>
     {
         private readonly ArmClient _client;
 
         /// <summary></summary>
         /// <param name="client"></param>
-        internal ModelsServiceResourceOperationSource(ArmClient client)
+        internal FoundryLocalModelsServiceResourceOperationSource(ArmClient client)
         {
             _client = client;
         }
@@ -29,21 +29,21 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        ModelsServiceResource IOperationSource<ModelsServiceResource>.CreateResult(Response response, CancellationToken cancellationToken)
+        FoundryLocalModelsServiceResource IOperationSource<FoundryLocalModelsServiceResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            ModelsServiceData data = ModelsServiceData.DeserializeModelsServiceData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new ModelsServiceResource(_client, data);
+            FoundryLocalModelsServiceData data = FoundryLocalModelsServiceData.DeserializeFoundryLocalModelsServiceData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new FoundryLocalModelsServiceResource(_client, data);
         }
 
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        async ValueTask<ModelsServiceResource> IOperationSource<ModelsServiceResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
+        async ValueTask<FoundryLocalModelsServiceResource> IOperationSource<FoundryLocalModelsServiceResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            ModelsServiceData data = ModelsServiceData.DeserializeModelsServiceData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new ModelsServiceResource(_client, data);
+            FoundryLocalModelsServiceData data = FoundryLocalModelsServiceData.DeserializeFoundryLocalModelsServiceData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new FoundryLocalModelsServiceResource(_client, data);
         }
     }
 }

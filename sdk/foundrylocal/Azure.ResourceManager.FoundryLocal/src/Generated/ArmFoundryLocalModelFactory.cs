@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         /// <param name="requests"> Resource requests. </param>
         /// <param name="limits"> Resource limits. </param>
         /// <returns> A new <see cref="Models.ModelDeploymentResourceRequirements"/> instance for mocking. </returns>
-        public static ModelDeploymentResourceRequirements ModelDeploymentResourceRequirements(ModelDeploymentResourceRequestsContent requests = default, ModelDeploymentResourceLimits limits = default)
+        public static ModelDeploymentResourceRequirements ModelDeploymentResourceRequirements(ModelDeploymentRequestedResources requests = default, ModelDeploymentResourceLimits limits = default)
         {
             return new ModelDeploymentResourceRequirements(requests, limits, default);
         }
@@ -188,10 +188,10 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         /// <summary> Resources reserved for each replica. </summary>
         /// <param name="cpu"> CPU request, for example '500m' or '2'. If omitted, the cluster default applies. </param>
         /// <param name="memory"> Memory request, for example '512Mi' or '4Gi'. If omitted, the cluster default applies. </param>
-        /// <returns> A new <see cref="Models.ModelDeploymentResourceRequestsContent"/> instance for mocking. </returns>
-        public static ModelDeploymentResourceRequestsContent ModelDeploymentResourceRequestsContent(string cpu = default, string memory = default)
+        /// <returns> A new <see cref="Models.ModelDeploymentRequestedResources"/> instance for mocking. </returns>
+        public static ModelDeploymentRequestedResources ModelDeploymentRequestedResources(string cpu = default, string memory = default)
         {
-            return new ModelDeploymentResourceRequestsContent(cpu, memory, default);
+            return new ModelDeploymentRequestedResources(cpu, memory, default);
         }
 
         /// <summary> Maximum resources for each replica. </summary>
@@ -345,12 +345,12 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="extendedLocation"> Custom Location of the Arc-enabled Kubernetes cluster. Cannot be changed after creation. </param>
-        /// <returns> A new <see cref="FoundryLocal.ModelsServiceData"/> instance for mocking. </returns>
-        public static ModelsServiceData ModelsServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ModelsServiceProperties properties = default, ExtendedLocation extendedLocation = default)
+        /// <returns> A new <see cref="FoundryLocal.FoundryLocalModelsServiceData"/> instance for mocking. </returns>
+        public static FoundryLocalModelsServiceData FoundryLocalModelsServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, FoundryLocalModelsServiceProperties properties = default, ExtendedLocation extendedLocation = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ModelsServiceData(
+            return new FoundryLocalModelsServiceData(
                 id,
                 name,
                 resourceType,
@@ -365,20 +365,20 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         /// <param name="displayName"> Human-readable service name. </param>
         /// <param name="provisioningState"> Provisioning state of the service. </param>
         /// <param name="statusMessage"> Latest status message. Explains why the latest create or update failed. </param>
-        /// <returns> A new <see cref="Models.ModelsServiceProperties"/> instance for mocking. </returns>
-        public static ModelsServiceProperties ModelsServiceProperties(string displayName = default, FoundryLocalProvisioningState? provisioningState = default, string statusMessage = default)
+        /// <returns> A new <see cref="Models.FoundryLocalModelsServiceProperties"/> instance for mocking. </returns>
+        public static FoundryLocalModelsServiceProperties FoundryLocalModelsServiceProperties(string displayName = default, FoundryLocalProvisioningState? provisioningState = default, string statusMessage = default)
         {
-            return new ModelsServiceProperties(displayName, provisioningState, statusMessage is null ? default : new ModelsServiceStatus(statusMessage, default), default);
+            return new FoundryLocalModelsServiceProperties(displayName, provisioningState, statusMessage is null ? default : new ModelsServiceStatus(statusMessage, default), default);
         }
 
         /// <param name="tags"> Resource tags. </param>
-        /// <param name="modelsServiceUpdateDisplayName"> Human-readable service name. </param>
-        /// <returns> A new <see cref="Models.ModelsServicePatch"/> instance for mocking. </returns>
-        public static ModelsServicePatch ModelsServicePatch(IDictionary<string, string> tags = default, string modelsServiceUpdateDisplayName = default)
+        /// <param name="displayName"> Human-readable service name. </param>
+        /// <returns> A new <see cref="Models.FoundryLocalModelsServicePatch"/> instance for mocking. </returns>
+        public static FoundryLocalModelsServicePatch FoundryLocalModelsServicePatch(IDictionary<string, string> tags = default, string displayName = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ModelsServicePatch(tags ?? new ChangeTrackingDictionary<string, string>(), modelsServiceUpdateDisplayName is null ? default : new ModelsServiceUpdateProperties(modelsServiceUpdateDisplayName, default), default);
+            return new FoundryLocalModelsServicePatch(tags ?? new ChangeTrackingDictionary<string, string>(), displayName is null ? default : new DisplayNameProperties(displayName, default), default);
         }
     }
 }

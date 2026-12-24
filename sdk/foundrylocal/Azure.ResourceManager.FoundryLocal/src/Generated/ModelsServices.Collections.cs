@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.FoundryLocal
 {
     internal partial class ModelsServices
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<ModelsServiceData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<FoundryLocalModelsServiceData>
         {
             private readonly ModelsServices _client;
             private readonly Guid _subscriptionId;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.FoundryLocal
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ModelsServiceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<FoundryLocalModelsServiceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -56,9 +56,9 @@ namespace Azure.ResourceManager.FoundryLocal
                     {
                         yield break;
                     }
-                    ModelsServiceListResult result = ModelsServiceListResult.FromResponse(response);
+                    FoundryLocalModelsServiceListResult result = FoundryLocalModelsServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ModelsServiceData>.FromValues((IReadOnlyList<ModelsServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FoundryLocalModelsServiceData>.FromValues((IReadOnlyList<FoundryLocalModelsServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.FoundryLocal
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<ModelsServiceData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<FoundryLocalModelsServiceData>
         {
             private readonly ModelsServices _client;
             private readonly Guid _subscriptionId;
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.FoundryLocal
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ModelsServiceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<FoundryLocalModelsServiceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.FoundryLocal
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ModelsServiceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<FoundryLocalModelsServiceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -131,9 +131,9 @@ namespace Azure.ResourceManager.FoundryLocal
                     {
                         yield break;
                     }
-                    ModelsServiceListResult result = ModelsServiceListResult.FromResponse(response);
+                    FoundryLocalModelsServiceListResult result = FoundryLocalModelsServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ModelsServiceData>.FromValues((IReadOnlyList<ModelsServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FoundryLocalModelsServiceData>.FromValues((IReadOnlyList<FoundryLocalModelsServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.FoundryLocal
             }
         }
 
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<ModelsServiceData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<FoundryLocalModelsServiceData>
         {
             private readonly ModelsServices _client;
             private readonly Guid _subscriptionId;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.FoundryLocal
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ModelsServiceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<FoundryLocalModelsServiceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -204,9 +204,9 @@ namespace Azure.ResourceManager.FoundryLocal
                     {
                         yield break;
                     }
-                    ModelsServiceListResult result = ModelsServiceListResult.FromResponse(response);
+                    FoundryLocalModelsServiceListResult result = FoundryLocalModelsServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ModelsServiceData>.FromValues((IReadOnlyList<ModelsServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FoundryLocalModelsServiceData>.FromValues((IReadOnlyList<FoundryLocalModelsServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.FoundryLocal
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<ModelsServiceData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<FoundryLocalModelsServiceData>
         {
             private readonly ModelsServices _client;
             private readonly Guid _subscriptionId;
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.FoundryLocal
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ModelsServiceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<FoundryLocalModelsServiceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.FoundryLocal
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ModelsServiceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<FoundryLocalModelsServiceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -276,9 +276,9 @@ namespace Azure.ResourceManager.FoundryLocal
                     {
                         yield break;
                     }
-                    ModelsServiceListResult result = ModelsServiceListResult.FromResponse(response);
+                    FoundryLocalModelsServiceListResult result = FoundryLocalModelsServiceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ModelsServiceData>.FromValues((IReadOnlyList<ModelsServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FoundryLocalModelsServiceData>.FromValues((IReadOnlyList<FoundryLocalModelsServiceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

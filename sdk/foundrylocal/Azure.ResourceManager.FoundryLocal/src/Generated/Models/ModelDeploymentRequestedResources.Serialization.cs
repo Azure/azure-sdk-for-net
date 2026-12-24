@@ -14,51 +14,51 @@ using Azure.ResourceManager.FoundryLocal;
 namespace Azure.ResourceManager.FoundryLocal.Models
 {
     /// <summary> Resources reserved for each replica. </summary>
-    public partial class ModelDeploymentResourceRequestsContent : IJsonModel<ModelDeploymentResourceRequestsContent>
+    public partial class ModelDeploymentRequestedResources : IJsonModel<ModelDeploymentRequestedResources>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ModelDeploymentResourceRequestsContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ModelDeploymentRequestedResources PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelDeploymentResourceRequestsContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ModelDeploymentRequestedResources>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeModelDeploymentResourceRequestsContent(document.RootElement, options);
+                        return DeserializeModelDeploymentRequestedResources(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ModelDeploymentResourceRequestsContent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ModelDeploymentRequestedResources)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelDeploymentResourceRequestsContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ModelDeploymentRequestedResources>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerFoundryLocalContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ModelDeploymentResourceRequestsContent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ModelDeploymentRequestedResources)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ModelDeploymentResourceRequestsContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ModelDeploymentRequestedResources>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ModelDeploymentResourceRequestsContent IPersistableModel<ModelDeploymentResourceRequestsContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ModelDeploymentRequestedResources IPersistableModel<ModelDeploymentRequestedResources>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ModelDeploymentResourceRequestsContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ModelDeploymentRequestedResources>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ModelDeploymentResourceRequestsContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ModelDeploymentRequestedResources>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelDeploymentResourceRequestsContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ModelDeploymentRequestedResources>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ModelDeploymentResourceRequestsContent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ModelDeploymentRequestedResources)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Cpu))
             {
@@ -103,24 +103,24 @@ namespace Azure.ResourceManager.FoundryLocal.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ModelDeploymentResourceRequestsContent IJsonModel<ModelDeploymentResourceRequestsContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ModelDeploymentRequestedResources IJsonModel<ModelDeploymentRequestedResources>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ModelDeploymentResourceRequestsContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ModelDeploymentRequestedResources JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelDeploymentResourceRequestsContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ModelDeploymentRequestedResources>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ModelDeploymentResourceRequestsContent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ModelDeploymentRequestedResources)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeModelDeploymentResourceRequestsContent(document.RootElement, options);
+            return DeserializeModelDeploymentRequestedResources(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ModelDeploymentResourceRequestsContent DeserializeModelDeploymentResourceRequestsContent(JsonElement element, ModelReaderWriterOptions options)
+        internal static ModelDeploymentRequestedResources DeserializeModelDeploymentRequestedResources(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ModelDeploymentResourceRequestsContent(cpu, memory, additionalBinaryDataProperties);
+            return new ModelDeploymentRequestedResources(cpu, memory, additionalBinaryDataProperties);
         }
     }
 }

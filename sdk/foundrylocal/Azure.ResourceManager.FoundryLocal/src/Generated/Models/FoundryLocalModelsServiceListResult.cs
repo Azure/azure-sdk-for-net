@@ -13,23 +13,23 @@ using Azure.ResourceManager.FoundryLocal;
 namespace Azure.ResourceManager.FoundryLocal.Models
 {
     /// <summary> The response of a ModelsService list operation. </summary>
-    internal partial class ModelsServiceListResult
+    internal partial class FoundryLocalModelsServiceListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServiceListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServiceListResult"/>. </summary>
         /// <param name="value"> The ModelsService items on this page. </param>
-        internal ModelsServiceListResult(IEnumerable<ModelsServiceData> value)
+        internal FoundryLocalModelsServiceListResult(IEnumerable<FoundryLocalModelsServiceData> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ModelsServiceListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServiceListResult"/>. </summary>
         /// <param name="value"> The ModelsService items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ModelsServiceListResult(IList<ModelsServiceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FoundryLocalModelsServiceListResult(IList<FoundryLocalModelsServiceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.FoundryLocal.Models
         }
 
         /// <summary> The ModelsService items on this page. </summary>
-        public IList<ModelsServiceData> Value { get; }
+        public IList<FoundryLocalModelsServiceData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

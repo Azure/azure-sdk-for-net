@@ -19,10 +19,10 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.FoundryLocal
 {
     /// <summary> A service that groups model deployments on an Azure Arc-enabled Kubernetes cluster. Only one ModelsService can exist per Custom Location. </summary>
-    public partial class ModelsServiceData : TrackedResourceData, IJsonModel<ModelsServiceData>
+    public partial class FoundryLocalModelsServiceData : TrackedResourceData, IJsonModel<FoundryLocalModelsServiceData>
     {
-        /// <summary> Initializes a new instance of <see cref="ModelsServiceData"/> for deserialization. </summary>
-        internal ModelsServiceData()
+        /// <summary> Initializes a new instance of <see cref="FoundryLocalModelsServiceData"/> for deserialization. </summary>
+        internal FoundryLocalModelsServiceData()
         {
         }
 
@@ -30,62 +30,62 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelsServiceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<FoundryLocalModelsServiceData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeModelsServiceData(document.RootElement, options);
+                        return DeserializeFoundryLocalModelsServiceData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ModelsServiceData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(FoundryLocalModelsServiceData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelsServiceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<FoundryLocalModelsServiceData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerFoundryLocalContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ModelsServiceData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(FoundryLocalModelsServiceData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ModelsServiceData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<FoundryLocalModelsServiceData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ModelsServiceData IPersistableModel<ModelsServiceData>.Create(BinaryData data, ModelReaderWriterOptions options) => (ModelsServiceData)PersistableModelCreateCore(data, options);
+        FoundryLocalModelsServiceData IPersistableModel<FoundryLocalModelsServiceData>.Create(BinaryData data, ModelReaderWriterOptions options) => (FoundryLocalModelsServiceData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ModelsServiceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<FoundryLocalModelsServiceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="modelsServiceData"> The <see cref="ModelsServiceData"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(ModelsServiceData modelsServiceData)
+        /// <param name="foundryLocalModelsServiceData"> The <see cref="FoundryLocalModelsServiceData"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(FoundryLocalModelsServiceData foundryLocalModelsServiceData)
         {
-            if (modelsServiceData == null)
+            if (foundryLocalModelsServiceData == null)
             {
                 return null;
             }
-            return RequestContent.Create(modelsServiceData, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(foundryLocalModelsServiceData, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ModelsServiceData"/> from. </param>
-        internal static ModelsServiceData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="FoundryLocalModelsServiceData"/> from. </param>
+        internal static FoundryLocalModelsServiceData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeModelsServiceData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeFoundryLocalModelsServiceData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ModelsServiceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<FoundryLocalModelsServiceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -96,10 +96,10 @@ namespace Azure.ResourceManager.FoundryLocal
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelsServiceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<FoundryLocalModelsServiceData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ModelsServiceData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(FoundryLocalModelsServiceData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(Properties))
@@ -128,24 +128,24 @@ namespace Azure.ResourceManager.FoundryLocal
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ModelsServiceData IJsonModel<ModelsServiceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ModelsServiceData)JsonModelCreateCore(ref reader, options);
+        FoundryLocalModelsServiceData IJsonModel<FoundryLocalModelsServiceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FoundryLocalModelsServiceData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ModelsServiceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<FoundryLocalModelsServiceData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ModelsServiceData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(FoundryLocalModelsServiceData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeModelsServiceData(document.RootElement, options);
+            return DeserializeFoundryLocalModelsServiceData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ModelsServiceData DeserializeModelsServiceData(JsonElement element, ModelReaderWriterOptions options)
+        internal static FoundryLocalModelsServiceData DeserializeFoundryLocalModelsServiceData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.FoundryLocal
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
-            ModelsServiceProperties properties = default;
+            FoundryLocalModelsServiceProperties properties = default;
             ExtendedLocation extendedLocation = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.FoundryLocal
                     {
                         continue;
                     }
-                    properties = ModelsServiceProperties.DeserializeModelsServiceProperties(prop.Value, options);
+                    properties = FoundryLocalModelsServiceProperties.DeserializeFoundryLocalModelsServiceProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("extendedLocation"u8))
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.FoundryLocal
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ModelsServiceData(
+            return new FoundryLocalModelsServiceData(
                 id,
                 name,
                 resourceType,
