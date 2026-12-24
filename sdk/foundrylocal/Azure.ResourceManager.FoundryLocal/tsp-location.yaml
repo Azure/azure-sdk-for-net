@@ -1,0 +1,6 @@
+directory: specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal
+commit: f7ac6eb86a2215d4a4482db943a47011fcf2129c
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
