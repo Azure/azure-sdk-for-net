@@ -27,14 +27,14 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <summary> Initializes a new instance of <see cref="AgentPoolNetworkInterface"/>. </summary>
         /// <param name="type"> Type of NIC to be provisioned on the VM. </param>
         /// <param name="vnetSubnetId"> The resource ID of the subnet which will be attached to the secondary network interface. Required when `type` is `Standard`; must be an empty string (`""`) or omitted when `type` is `Dynamic`. </param>
-        /// <param name="enableAcceleratedNetworking"> Whether accelerated networking is enabled on this secondary NIC. If omitted, this defaults to true only when the agent pool VM SKU supports accelerated networking. Validation will fail if it is enabled on an unsupported SKU or NIC configuration. </param>
+        /// <param name="isAcceleratedNetworkingEnabled"> Whether accelerated networking is enabled on this secondary NIC. If omitted, this defaults to true only when the agent pool VM SKU supports accelerated networking. Validation will fail if it is enabled on an unsupported SKU or NIC configuration. </param>
         /// <param name="publicIPAddressConfigurations"> Public IP configurations for a Standard secondary NIC on a VirtualMachineScaleSets pool. Specify IPv4 alone, or IPv4 and IPv6 in either order. IPv6 requires a dual-stack cluster and secondary subnet. AKS Automatic and node auto-provisioning are unsupported. Configurations are immutable after creation. If omitted on creation, no public IP is provisioned. Older APIs expose IPv4 only; unchanged GET/PUT round trips preserve the full stored configuration. For more information, see https://aka.ms/aks/multi-nic. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentPoolNetworkInterface(AgentPoolNetworkInterfaceType? @type, ResourceIdentifier vnetSubnetId, bool? enableAcceleratedNetworking, IList<AgentPoolNicPublicIPAddressConfiguration> publicIPAddressConfigurations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentPoolNetworkInterface(AgentPoolNetworkInterfaceType? @type, ResourceIdentifier vnetSubnetId, bool? isAcceleratedNetworkingEnabled, IList<AgentPoolNicPublicIPAddressConfiguration> publicIPAddressConfigurations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             VnetSubnetId = vnetSubnetId;
-            EnableAcceleratedNetworking = enableAcceleratedNetworking;
+            IsAcceleratedNetworkingEnabled = isAcceleratedNetworkingEnabled;
             PublicIPAddressConfigurations = publicIPAddressConfigurations;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Whether accelerated networking is enabled on this secondary NIC. If omitted, this defaults to true only when the agent pool VM SKU supports accelerated networking. Validation will fail if it is enabled on an unsupported SKU or NIC configuration. </summary>
         [WirePath("enableAcceleratedNetworking")]
-        public bool? EnableAcceleratedNetworking { get; set; }
+        public bool? IsAcceleratedNetworkingEnabled { get; set; }
 
         /// <summary> Public IP configurations for a Standard secondary NIC on a VirtualMachineScaleSets pool. Specify IPv4 alone, or IPv4 and IPv6 in either order. IPv6 requires a dual-stack cluster and secondary subnet. AKS Automatic and node auto-provisioning are unsupported. Configurations are immutable after creation. If omitted on creation, no public IP is provisioned. Older APIs expose IPv4 only; unchanged GET/PUT round trips preserve the full stored configuration. For more information, see https://aka.ms/aks/multi-nic. </summary>
         [WirePath("publicIPAddressConfigurations")]

@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.ContainerService.Models
                 writer.WritePropertyName("vnetSubnetId"u8);
                 writer.WriteStringValue(VnetSubnetId);
             }
-            if (Optional.IsDefined(EnableAcceleratedNetworking))
+            if (Optional.IsDefined(IsAcceleratedNetworkingEnabled))
             {
                 writer.WritePropertyName("enableAcceleratedNetworking"u8);
-                writer.WriteBooleanValue(EnableAcceleratedNetworking.Value);
+                writer.WriteBooleanValue(IsAcceleratedNetworkingEnabled.Value);
             }
             if (Optional.IsCollectionDefined(PublicIPAddressConfigurations))
             {
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             }
             AgentPoolNetworkInterfaceType? @type = default;
             ResourceIdentifier vnetSubnetId = default;
-            bool? enableAcceleratedNetworking = default;
+            bool? isAcceleratedNetworkingEnabled = default;
             IList<AgentPoolNicPublicIPAddressConfiguration> publicIPAddressConfigurations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    enableAcceleratedNetworking = prop.Value.GetBoolean();
+                    isAcceleratedNetworkingEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("publicIPAddressConfigurations"u8))
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentPoolNetworkInterface(@type, vnetSubnetId, enableAcceleratedNetworking, publicIPAddressConfigurations ?? new ChangeTrackingList<AgentPoolNicPublicIPAddressConfiguration>(), additionalBinaryDataProperties);
+            return new AgentPoolNetworkInterface(@type, vnetSubnetId, isAcceleratedNetworkingEnabled, publicIPAddressConfigurations ?? new ChangeTrackingList<AgentPoolNicPublicIPAddressConfiguration>(), additionalBinaryDataProperties);
         }
     }
 }

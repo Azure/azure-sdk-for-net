@@ -547,11 +547,11 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Whether nodes keep running their local workloads when disconnected from the API server. The default is true for FlexNode agent pools. Turn it off to keep standard Kubernetes behavior, where pods on an unreachable node are evicted and rescheduled on other nodes. </summary>
         [WirePath("flexNodesProfile.disconnectTolerance.enabled")]
-        public bool? DisconnectToleranceEnabled
+        public bool? IsDisconnectToleranceEnabled
         {
             get
             {
-                return FlexNodesProfile is null ? default : FlexNodesProfile.DisconnectToleranceEnabled;
+                return FlexNodesProfile is null ? default : FlexNodesProfile.IsDisconnectToleranceEnabled;
             }
             set
             {
@@ -559,7 +559,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 {
                     FlexNodesProfile = new AgentPoolFlexNodesProfile();
                 }
-                FlexNodesProfile.DisconnectToleranceEnabled = value;
+                FlexNodesProfile.IsDisconnectToleranceEnabled = value;
             }
         }
     }

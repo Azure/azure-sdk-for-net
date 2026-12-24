@@ -92,10 +92,10 @@ namespace Azure.ResourceManager.ContainerService.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(PublicIPPrefixID))
+            if (Optional.IsDefined(PublicIPPrefixId))
             {
                 writer.WritePropertyName("publicIPPrefixID"u8);
-                writer.WriteStringValue(PublicIPPrefixID);
+                writer.WriteStringValue(PublicIPPrefixId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             }
             AgentPoolNicPublicIPAddressVersion publicIPAddressVersion = default;
             IList<ContainerServiceIPTag> ipTags = default;
-            ResourceIdentifier publicIPPrefixID = default;
+            ResourceIdentifier publicIPPrefixId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    publicIPPrefixID = new ResourceIdentifier(prop.Value.GetString());
+                    publicIPPrefixId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentPoolNicPublicIPAddressConfiguration(publicIPAddressVersion, ipTags ?? new ChangeTrackingList<ContainerServiceIPTag>(), publicIPPrefixID, additionalBinaryDataProperties);
+            return new AgentPoolNicPublicIPAddressConfiguration(publicIPAddressVersion, ipTags ?? new ChangeTrackingList<ContainerServiceIPTag>(), publicIPPrefixId, additionalBinaryDataProperties);
         }
     }
 }

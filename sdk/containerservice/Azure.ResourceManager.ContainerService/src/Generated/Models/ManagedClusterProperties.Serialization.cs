@@ -201,10 +201,10 @@ namespace Azure.ResourceManager.ContainerService.Models
                 writer.WritePropertyName("enableFIPS"u8);
                 writer.WriteBooleanValue(IsFipsEnabled.Value);
             }
-            if (Optional.IsDefined(EnableNodeHardening))
+            if (Optional.IsDefined(IsNodeHardeningEnabled))
             {
                 writer.WritePropertyName("enableNodeHardening"u8);
-                writer.WriteBooleanValue(EnableNodeHardening.Value);
+                writer.WriteBooleanValue(IsNodeHardeningEnabled.Value);
             }
             if (Optional.IsDefined(IsNamespaceResourcesEnabled))
             {
@@ -442,7 +442,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             bool? isRbacEnabled = default;
             KubernetesSupportPlan? supportPlan = default;
             bool? isFipsEnabled = default;
-            bool? enableNodeHardening = default;
+            bool? isNodeHardeningEnabled = default;
             bool? isNamespaceResourcesEnabled = default;
             ContainerServiceNetworkProfile networkProfile = default;
             ManagedClusterAadProfile aadProfile = default;
@@ -665,7 +665,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     {
                         continue;
                     }
-                    enableNodeHardening = prop.Value.GetBoolean();
+                    isNodeHardeningEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("enableNamespaceResources"u8))
@@ -995,7 +995,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 isRbacEnabled,
                 supportPlan,
                 isFipsEnabled,
-                enableNodeHardening,
+                isNodeHardeningEnabled,
                 isNamespaceResourcesEnabled,
                 networkProfile,
                 aadProfile,

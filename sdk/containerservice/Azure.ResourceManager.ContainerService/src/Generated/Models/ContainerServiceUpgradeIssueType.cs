@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.ContainerService.Models
     {
         private readonly string _value;
         /// <summary> A restrictive PodDisruptionBudget prevents node drain during upgrade. See https://aka.ms/aks/upgrade-insights/pdb-constraint for remediation guidance. </summary>
-        private const string PDBConstraintValue = "PDBConstraint";
+        private const string PdbConstraintValue = "PDBConstraint";
         /// <summary> The cluster subnet does not have sufficient available IP addresses for surge nodes during upgrade. See https://aka.ms/aks/upgrade-insights/subnet-ip-exhaustion for remediation guidance. </summary>
         private const string SubnetIPExhaustedValue = "SubnetIPExhausted";
         /// <summary> Compute quota for the node pool VM SKU is insufficient to accommodate surge nodes during upgrade. See https://aka.ms/aks/upgrade-insights/quota-exceeded for remediation guidance. </summary>
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <summary> The cluster is running a Kubernetes version that is no longer supported. See https://aka.ms/aks/upgrade-insights/unsupported-kubernetes-version for remediation guidance. </summary>
         private const string UnsupportedKubernetesVersionValue = "UnsupportedKubernetesVersion";
         /// <summary> The cluster node image has not been upgraded within the required compliance interval. See https://aka.ms/aks/upgrade-insights/node-image-out-of-sla for remediation guidance. </summary>
-        private const string NodeImageOutOfSLAValue = "NodeImageOutOfSLA";
+        private const string NodeImageOutOfSlaValue = "NodeImageOutOfSLA";
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceUpgradeIssueType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         }
 
         /// <summary> A restrictive PodDisruptionBudget prevents node drain during upgrade. See https://aka.ms/aks/upgrade-insights/pdb-constraint for remediation guidance. </summary>
-        public static ContainerServiceUpgradeIssueType PDBConstraint { get; } = new ContainerServiceUpgradeIssueType(PDBConstraintValue);
+        public static ContainerServiceUpgradeIssueType PdbConstraint { get; } = new ContainerServiceUpgradeIssueType(PdbConstraintValue);
 
         /// <summary> The cluster subnet does not have sufficient available IP addresses for surge nodes during upgrade. See https://aka.ms/aks/upgrade-insights/subnet-ip-exhaustion for remediation guidance. </summary>
         public static ContainerServiceUpgradeIssueType SubnetIPExhausted { get; } = new ContainerServiceUpgradeIssueType(SubnetIPExhaustedValue);
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         public static ContainerServiceUpgradeIssueType UnsupportedKubernetesVersion { get; } = new ContainerServiceUpgradeIssueType(UnsupportedKubernetesVersionValue);
 
         /// <summary> The cluster node image has not been upgraded within the required compliance interval. See https://aka.ms/aks/upgrade-insights/node-image-out-of-sla for remediation guidance. </summary>
-        public static ContainerServiceUpgradeIssueType NodeImageOutOfSLA { get; } = new ContainerServiceUpgradeIssueType(NodeImageOutOfSLAValue);
+        public static ContainerServiceUpgradeIssueType NodeImageOutOfSla { get; } = new ContainerServiceUpgradeIssueType(NodeImageOutOfSlaValue);
 
         /// <summary> Determines if two <see cref="ContainerServiceUpgradeIssueType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

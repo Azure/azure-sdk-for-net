@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <summary> NVIDIA Kubernetes device plugin is installed on the nodes for resource allocation and scheduling. </summary>
         private const string DevicePluginValue = "DevicePlugin";
         /// <summary> NVIDIA Device Resource Allocation (DRA) driver is installed on the nodes for resource allocation and scheduling. </summary>
-        private const string DRAValue = "DRA";
+        private const string DraValue = "DRA";
 
         /// <summary> Initializes a new instance of <see cref="AgentPoolNvidiaDriverMode"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         public static AgentPoolNvidiaDriverMode DevicePlugin { get; } = new AgentPoolNvidiaDriverMode(DevicePluginValue);
 
         /// <summary> NVIDIA Device Resource Allocation (DRA) driver is installed on the nodes for resource allocation and scheduling. </summary>
-        public static AgentPoolNvidiaDriverMode DRA { get; } = new AgentPoolNvidiaDriverMode(DRAValue);
+        public static AgentPoolNvidiaDriverMode Dra { get; } = new AgentPoolNvidiaDriverMode(DraValue);
 
         /// <summary> Determines if two <see cref="AgentPoolNvidiaDriverMode"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

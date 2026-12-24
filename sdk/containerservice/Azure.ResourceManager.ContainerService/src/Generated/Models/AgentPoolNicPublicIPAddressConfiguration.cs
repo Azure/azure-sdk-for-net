@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <summary> Initializes a new instance of <see cref="AgentPoolNicPublicIPAddressConfiguration"/>. </summary>
         /// <param name="publicIPAddressVersion"> Address family of this public IP configuration. IPv4 is required on the NIC; an additional IPv6 configuration requires a dual-stack cluster and secondary subnet. Each family may appear at most once. </param>
         /// <param name="ipTags"> IP tags supported for the address family of this public IP configuration. Each tag's `ipTagType` must be `FirstPartyUsage`, `NetworkDomain`, or `RoutingPreference`. RoutingPreference=Internet is supported only for IPv4. No configuration on the same NIC may use a public IP prefix when tags are specified. </param>
-        /// <param name="publicIPPrefixID"> The resource ID of a public IP prefix with the same address family as this configuration. An IPv6 prefix requires an IPv4 prefix on the same NIC. No configuration on that NIC may use IP tags when a prefix is specified. </param>
+        /// <param name="publicIPPrefixId"> The resource ID of a public IP prefix with the same address family as this configuration. An IPv6 prefix requires an IPv4 prefix on the same NIC. No configuration on that NIC may use IP tags when a prefix is specified. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentPoolNicPublicIPAddressConfiguration(AgentPoolNicPublicIPAddressVersion publicIPAddressVersion, IList<ContainerServiceIPTag> ipTags, ResourceIdentifier publicIPPrefixID, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentPoolNicPublicIPAddressConfiguration(AgentPoolNicPublicIPAddressVersion publicIPAddressVersion, IList<ContainerServiceIPTag> ipTags, ResourceIdentifier publicIPPrefixId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PublicIPAddressVersion = publicIPAddressVersion;
             IPTags = ipTags;
-            PublicIPPrefixID = publicIPPrefixID;
+            PublicIPPrefixId = publicIPPrefixId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -49,6 +49,6 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> The resource ID of a public IP prefix with the same address family as this configuration. An IPv6 prefix requires an IPv4 prefix on the same NIC. No configuration on that NIC may use IP tags when a prefix is specified. </summary>
         [WirePath("publicIPPrefixID")]
-        public ResourceIdentifier PublicIPPrefixID { get; set; }
+        public ResourceIdentifier PublicIPPrefixId { get; set; }
     }
 }

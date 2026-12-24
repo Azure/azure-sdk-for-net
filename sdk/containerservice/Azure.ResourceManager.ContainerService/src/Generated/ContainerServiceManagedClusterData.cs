@@ -364,11 +364,11 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> Whether to enable node hardening at the cluster level. When enabled, AKS applies hardened defaults for soft eviction thresholds, kube-reserved, and system-reserved on all Linux node pools in the cluster. Per-node-pool kubeletConfig settings take precedence over hardening defaults. On agent pools running Kubernetes 1.37 or later, node hardening is enabled by default and cannot be disabled; setting this field to false has no effect on those pools. </summary>
         [WirePath("properties.enableNodeHardening")]
-        public bool? EnableNodeHardening
+        public bool? IsNodeHardeningEnabled
         {
             get
             {
-                return Properties is null ? default : Properties.EnableNodeHardening;
+                return Properties is null ? default : Properties.IsNodeHardeningEnabled;
             }
             set
             {
@@ -376,7 +376,7 @@ namespace Azure.ResourceManager.ContainerService
                 {
                     Properties = new ManagedClusterProperties();
                 }
-                Properties.EnableNodeHardening = value;
+                Properties.IsNodeHardeningEnabled = value;
             }
         }
 

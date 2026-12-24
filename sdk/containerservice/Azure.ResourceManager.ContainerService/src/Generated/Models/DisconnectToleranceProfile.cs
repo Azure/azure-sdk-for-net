@@ -23,16 +23,16 @@ namespace Azure.ResourceManager.ContainerService.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="DisconnectToleranceProfile"/>. </summary>
-        /// <param name="enabled"> Whether nodes keep running their local workloads when disconnected from the API server. The default is true for FlexNode agent pools. Turn it off to keep standard Kubernetes behavior, where pods on an unreachable node are evicted and rescheduled on other nodes. </param>
+        /// <param name="isDisconnectToleranceEnabled"> Whether nodes keep running their local workloads when disconnected from the API server. The default is true for FlexNode agent pools. Turn it off to keep standard Kubernetes behavior, where pods on an unreachable node are evicted and rescheduled on other nodes. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DisconnectToleranceProfile(bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DisconnectToleranceProfile(bool? isDisconnectToleranceEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Enabled = enabled;
+            IsDisconnectToleranceEnabled = isDisconnectToleranceEnabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Whether nodes keep running their local workloads when disconnected from the API server. The default is true for FlexNode agent pools. Turn it off to keep standard Kubernetes behavior, where pods on an unreachable node are evicted and rescheduled on other nodes. </summary>
         [WirePath("enabled")]
-        public bool? Enabled { get; set; }
+        public bool? IsDisconnectToleranceEnabled { get; set; }
     }
 }

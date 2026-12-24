@@ -85,11 +85,11 @@ namespace Azure.ResourceManager.ContainerService.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(NodePublicIPPrefixIDs))
+            if (Optional.IsCollectionDefined(NodePublicIPPrefixIds))
             {
                 writer.WritePropertyName("nodePublicIPPrefixIDs"u8);
                 writer.WriteStartArray();
-                foreach (ResourceIdentifier item in NodePublicIPPrefixIDs)
+                foreach (ResourceIdentifier item in NodePublicIPPrefixIds)
                 {
                     if (item == null)
                     {
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 return null;
             }
             IList<ContainerServiceIPTag> nodePublicIPTags = default;
-            IList<ResourceIdentifier> nodePublicIPPrefixIDs = default;
+            IList<ResourceIdentifier> nodePublicIPPrefixIds = default;
             IList<AgentPoolNetworkPortRange> allowedHostPorts = default;
             IList<ResourceIdentifier> applicationSecurityGroups = default;
             IList<AgentPoolNetworkInterface> secondaryNetworkInterfaces = default;
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                             array.Add(new ResourceIdentifier(item.GetString()));
                         }
                     }
-                    nodePublicIPPrefixIDs = array;
+                    nodePublicIPPrefixIds = array;
                     continue;
                 }
                 if (prop.NameEquals("allowedHostPorts"u8))
@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             }
             return new AgentPoolNetworkProfile(
                 nodePublicIPTags ?? new ChangeTrackingList<ContainerServiceIPTag>(),
-                nodePublicIPPrefixIDs ?? new ChangeTrackingList<ResourceIdentifier>(),
+                nodePublicIPPrefixIds ?? new ChangeTrackingList<ResourceIdentifier>(),
                 allowedHostPorts ?? new ChangeTrackingList<AgentPoolNetworkPortRange>(),
                 applicationSecurityGroups ?? new ChangeTrackingList<ResourceIdentifier>(),
                 secondaryNetworkInterfaces ?? new ChangeTrackingList<AgentPoolNetworkInterface>(),
