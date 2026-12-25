@@ -1,4 +1,4 @@
 directory: specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights
-commit: 30c2f4e6cac8e27572e83ead6fc08ad005ea8209
+commit: ed478db89a4451819fb0cc25745d20050b491a22
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json
