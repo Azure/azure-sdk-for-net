@@ -4,11 +4,12 @@
 
 ### Features Added
 
+- Upgraded API version to `2026-12-05`.
+- Added `Priority` to Spot placement scoring requests and results to select `Spot` or `SpotPlus` capacity. When the request omits priority or sets it to null, the service uses `SpotPlus` if Spot Plus placement scores are enabled for the subscription, and `Spot` otherwise.
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- Removed the preview SKU-mix placement scoring APIs, including `ComputeSkuMixPlacementResource`, `GetComputeSkuMixPlacement`, and the associated request, result, data, and model factory APIs.
 
 ## 1.1.0-beta.3 (2026-11-12)
 

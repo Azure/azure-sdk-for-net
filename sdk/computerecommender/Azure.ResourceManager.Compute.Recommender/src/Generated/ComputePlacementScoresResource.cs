@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Compute.Recommender
         {
             TryGetApiVersion(ResourceType, out string computePlacementScoresApiVersion);
             _computePlacementScoresClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Compute.Recommender", ResourceType.Namespace, Diagnostics);
-            _computePlacementScoresRestClient = new ComputePlacementScores(_computePlacementScoresClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, computePlacementScoresApiVersion ?? "2026-10-05-preview");
+            _computePlacementScoresRestClient = new ComputePlacementScores(_computePlacementScoresClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, computePlacementScoresApiVersion ?? "2026-12-05");
             ValidateResourceId(id);
         }
 
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.Compute.Recommender
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-05-preview. </description>
+        /// <description> 2026-12-05. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.Compute.Recommender
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-05-preview. </description>
+        /// <description> 2026-12-05. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.Compute.Recommender
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-05-preview. </description>
+        /// <description> 2026-12-05. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -241,7 +241,7 @@ namespace Azure.ResourceManager.Compute.Recommender
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-05-preview. </description>
+        /// <description> 2026-12-05. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
