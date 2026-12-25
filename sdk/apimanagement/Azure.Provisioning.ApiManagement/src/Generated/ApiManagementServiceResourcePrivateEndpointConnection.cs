@@ -14,7 +14,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.ApiManagement
 {
     /// <summary> A private endpoint connection resource. </summary>
-    public partial class ApiManagementPrivateEndpointConnection : ProvisionableResource
+    public partial class ApiManagementServiceResourcePrivateEndpointConnection : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
@@ -22,10 +22,10 @@ namespace Azure.Provisioning.ApiManagement
         private PrivateEndpointConnectionProperties _properties;
         private ProvisioningResourceReference<ApiManagementService> _parent;
 
-        /// <summary> Creates a new ApiManagementPrivateEndpointConnection. </summary>
+        /// <summary> Creates a new ApiManagementServiceResourcePrivateEndpointConnection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public ApiManagementPrivateEndpointConnection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ApiManagement/service/privateEndpointConnections", resourceVersion ?? "2025-09-01-preview")
+        public ApiManagementServiceResourcePrivateEndpointConnection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ApiManagement/service/privateEndpointConnections", resourceVersion ?? "2025-09-01-preview")
         {
         }
 
@@ -150,7 +150,7 @@ namespace Azure.Provisioning.ApiManagement
             }
         }
 
-        /// <summary> Define all the provisionable properties for ApiManagementPrivateEndpointConnection. </summary>
+        /// <summary> Define all the provisionable properties for ApiManagementServiceResourcePrivateEndpointConnection. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -162,17 +162,17 @@ namespace Azure.Provisioning.ApiManagement
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing ApiManagementPrivateEndpointConnection. </summary>
+        /// <summary> Creates a reference to an existing ApiManagementServiceResourcePrivateEndpointConnection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static ApiManagementPrivateEndpointConnection FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static ApiManagementServiceResourcePrivateEndpointConnection FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            ApiManagementPrivateEndpointConnection result = new ApiManagementPrivateEndpointConnection(bicepIdentifier, resourceVersion);
+            ApiManagementServiceResourcePrivateEndpointConnection result = new ApiManagementServiceResourcePrivateEndpointConnection(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for ApiManagementPrivateEndpointConnection that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for ApiManagementServiceResourcePrivateEndpointConnection that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>
