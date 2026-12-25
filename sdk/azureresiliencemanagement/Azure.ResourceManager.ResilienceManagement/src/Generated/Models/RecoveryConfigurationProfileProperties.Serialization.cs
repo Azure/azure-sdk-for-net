@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 throw new FormatException($"The model {nameof(RecoveryConfigurationProfileProperties)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if (options.Format != "W" && Optional.IsDefined(WorkloadType))
             {
                 writer.WritePropertyName("workloadType"u8);
-                writer.WriteStringValue(WorkloadType.ToString());
+                writer.WriteStringValue(WorkloadType.Value.ToString());
             }
             writer.WritePropertyName("targetScope"u8);
             writer.WriteObjectValue(TargetScope, options);
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 return null;
             }
-            WorkloadType workloadType = default;
+            WorkloadType? workloadType = default;
             TargetScope targetScope = default;
             WorkloadConfiguration workloadConfiguration = default;
             RecoveryPointPolicy recoveryPointPolicy = default;
@@ -178,6 +178,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             {
                 if (prop.NameEquals("workloadType"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     workloadType = new WorkloadType(prop.Value.GetString());
                     continue;
                 }

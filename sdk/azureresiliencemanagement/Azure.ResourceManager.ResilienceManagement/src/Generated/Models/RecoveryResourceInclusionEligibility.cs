@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         private const string CanBeIncludedValue = "CanBeIncluded";
         /// <summary> The recovery resource cannot be included. </summary>
         private const string CannotBeIncludedValue = "CannotBeIncluded";
+        /// <summary> The recovery resource is not supported for inclusion. </summary>
+        private const string UnsupportedValue = "Unsupported";
 
         /// <summary> Initializes a new instance of <see cref="RecoveryResourceInclusionEligibility"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -35,6 +37,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> The recovery resource cannot be included. </summary>
         public static RecoveryResourceInclusionEligibility CannotBeIncluded { get; } = new RecoveryResourceInclusionEligibility(CannotBeIncludedValue);
+
+        /// <summary> The recovery resource is not supported for inclusion. </summary>
+        public static RecoveryResourceInclusionEligibility Unsupported { get; } = new RecoveryResourceInclusionEligibility(UnsupportedValue);
 
         /// <summary> Determines if two <see cref="RecoveryResourceInclusionEligibility"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

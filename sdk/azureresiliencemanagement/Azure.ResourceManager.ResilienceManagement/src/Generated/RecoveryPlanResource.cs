@@ -53,9 +53,9 @@ namespace Azure.ResourceManager.ResilienceManagement
         {
             TryGetApiVersion(ResourceType, out string recoveryPlanApiVersion);
             _recoveryPlansClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ResilienceManagement", ResourceType.Namespace, Diagnostics);
-            _recoveryPlansRestClient = new RecoveryPlans(_recoveryPlansClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, recoveryPlanApiVersion ?? "2026-11-30-preview");
+            _recoveryPlansRestClient = new RecoveryPlans(_recoveryPlansClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, recoveryPlanApiVersion ?? "2026-12-31-preview");
             _recoveryPlanActionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ResilienceManagement", ResourceType.Namespace, Diagnostics);
-            _recoveryPlanActionsRestClient = new RecoveryPlanActions(_recoveryPlanActionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, recoveryPlanApiVersion ?? "2026-11-30-preview");
+            _recoveryPlanActionsRestClient = new RecoveryPlanActions(_recoveryPlanActionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, recoveryPlanApiVersion ?? "2026-12-31-preview");
             ValidateResourceId(id);
         }
 
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -262,7 +262,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -419,7 +419,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -473,7 +473,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -527,7 +527,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -589,7 +589,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -651,7 +651,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -711,7 +711,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -759,6 +759,128 @@ namespace Azure.ResourceManager.ResilienceManagement
         }
 
         /// <summary>
+        /// Fetches the recovery point selected for each selected recovery resource using the effective recovery point policy. Request policy overrides apply only to this request and do not modify saved profiles. The final result of the long-running operation contains the selected recovery points.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/fetchRecoveryPoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPlanActions_FetchRecoveryPoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-12-31-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="RecoveryPlanResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="operationId"> A GUID that represents the Long Running OperationId. </param>
+        /// <param name="content"> The content of the action request. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<ArmOperation<FetchRecoveryPointsResult>> FetchRecoveryPointsAsync(WaitUntil waitUntil, string operationId, FetchRecoveryPointsContent content = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            using DiagnosticScope scope = _recoveryPlanActionsClientDiagnostics.CreateScope("RecoveryPlanResource.FetchRecoveryPoints");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _recoveryPlanActionsRestClient.CreateFetchRecoveryPointsRequest(Id.Parent.Name, Id.Name, operationId, FetchRecoveryPointsContent.ToRequestContent(content), context);
+                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                ResilienceManagementArmOperation<FetchRecoveryPointsResult> operation = new ResilienceManagementArmOperation<FetchRecoveryPointsResult>(
+                    new FetchRecoveryPointsResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
+                {
+                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
+                }
+                return operation;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Fetches the recovery point selected for each selected recovery resource using the effective recovery point policy. Request policy overrides apply only to this request and do not modify saved profiles. The final result of the long-running operation contains the selected recovery points.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/fetchRecoveryPoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPlanActions_FetchRecoveryPoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-12-31-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="RecoveryPlanResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="operationId"> A GUID that represents the Long Running OperationId. </param>
+        /// <param name="content"> The content of the action request. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual ArmOperation<FetchRecoveryPointsResult> FetchRecoveryPoints(WaitUntil waitUntil, string operationId, FetchRecoveryPointsContent content = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            using DiagnosticScope scope = _recoveryPlanActionsClientDiagnostics.CreateScope("RecoveryPlanResource.FetchRecoveryPoints");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _recoveryPlanActionsRestClient.CreateFetchRecoveryPointsRequest(Id.Parent.Name, Id.Name, operationId, FetchRecoveryPointsContent.ToRequestContent(content), context);
+                Response response = Pipeline.ProcessMessage(message, context);
+                ResilienceManagementArmOperation<FetchRecoveryPointsResult> operation = new ResilienceManagementArmOperation<FetchRecoveryPointsResult>(
+                    new FetchRecoveryPointsResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
+                {
+                    operation.WaitForCompletion(cancellationToken);
+                }
+                return operation;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
         /// This action finalizes the recovery orchestration plan, ensuring all necessary configurations are in place.
         /// <list type="bullet">
         /// <item>
@@ -771,7 +893,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -831,7 +953,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -891,7 +1013,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -952,7 +1074,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1001,6 +1123,128 @@ namespace Azure.ResourceManager.ResilienceManagement
         }
 
         /// <summary>
+        /// Starts a restore job for the selected included recovery resources. Omitted request content selects all included resources using policy defaults. Recovery point selections and policy overrides apply only to this request and do not modify saved profiles.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/restore. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPlanActions_Restore. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-12-31-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="RecoveryPlanResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="operationId"> A GUID that represents the Long Running OperationId. </param>
+        /// <param name="content"> The content of the action request. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<ArmOperation<RecoveryPlanActionBaseResult>> RestoreAsync(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            using DiagnosticScope scope = _recoveryPlanActionsClientDiagnostics.CreateScope("RecoveryPlanResource.Restore");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _recoveryPlanActionsRestClient.CreateRestoreRequest(Id.Parent.Name, Id.Name, operationId, RecoveryPlanRestoreContent.ToRequestContent(content), context);
+                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                ResilienceManagementArmOperation<RecoveryPlanActionBaseResult> operation = new ResilienceManagementArmOperation<RecoveryPlanActionBaseResult>(
+                    new RecoveryPlanActionBaseResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
+                {
+                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
+                }
+                return operation;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Starts a restore job for the selected included recovery resources. Omitted request content selects all included resources using policy defaults. Recovery point selections and policy overrides apply only to this request and do not modify saved profiles.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/restore. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPlanActions_Restore. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-12-31-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="RecoveryPlanResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="operationId"> A GUID that represents the Long Running OperationId. </param>
+        /// <param name="content"> The content of the action request. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual ArmOperation<RecoveryPlanActionBaseResult> Restore(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            using DiagnosticScope scope = _recoveryPlanActionsClientDiagnostics.CreateScope("RecoveryPlanResource.Restore");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _recoveryPlanActionsRestClient.CreateRestoreRequest(Id.Parent.Name, Id.Name, operationId, RecoveryPlanRestoreContent.ToRequestContent(content), context);
+                Response response = Pipeline.ProcessMessage(message, context);
+                ResilienceManagementArmOperation<RecoveryPlanActionBaseResult> operation = new ResilienceManagementArmOperation<RecoveryPlanActionBaseResult>(
+                    new RecoveryPlanActionBaseResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
+                {
+                    operation.WaitForCompletion(cancellationToken);
+                }
+                return operation;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
         /// This action triggers the test failover operation on the recovery orchestration plan for the qualified resources.
         /// <list type="bullet">
         /// <item>
@@ -1013,7 +1257,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1075,7 +1319,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1137,7 +1381,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1199,7 +1443,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1261,7 +1505,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1323,7 +1567,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1385,7 +1629,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1447,7 +1691,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1509,7 +1753,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1569,7 +1813,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1629,7 +1873,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1691,7 +1935,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1753,7 +1997,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1814,7 +2058,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1863,6 +2107,128 @@ namespace Azure.ResourceManager.ResilienceManagement
         }
 
         /// <summary>
+        /// Starts a job to validate restore readiness for the selected included recovery resources. Returns a job acknowledgement, not qualification results. Readiness failures are reported through the job, task, and job resource error details. Omitted request content selects all included resources using policy defaults; request overrides do not modify saved profiles.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/validateForRestore. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPlanActions_ValidateForRestore. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-12-31-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="RecoveryPlanResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="operationId"> A GUID that represents the Long Running OperationId. </param>
+        /// <param name="content"> The content of the action request. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<ArmOperation<RecoveryPlanActionBaseResult>> ValidateForRestoreAsync(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            using DiagnosticScope scope = _recoveryPlanActionsClientDiagnostics.CreateScope("RecoveryPlanResource.ValidateForRestore");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _recoveryPlanActionsRestClient.CreateValidateForRestoreRequest(Id.Parent.Name, Id.Name, operationId, RecoveryPlanRestoreContent.ToRequestContent(content), context);
+                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                ResilienceManagementArmOperation<RecoveryPlanActionBaseResult> operation = new ResilienceManagementArmOperation<RecoveryPlanActionBaseResult>(
+                    new RecoveryPlanActionBaseResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
+                {
+                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
+                }
+                return operation;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Starts a job to validate restore readiness for the selected included recovery resources. Returns a job acknowledgement, not qualification results. Readiness failures are reported through the job, task, and job resource error details. Omitted request content selects all included resources using policy defaults; request overrides do not modify saved profiles.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/validateForRestore. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPlanActions_ValidateForRestore. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-12-31-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="RecoveryPlanResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="operationId"> A GUID that represents the Long Running OperationId. </param>
+        /// <param name="content"> The content of the action request. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual ArmOperation<RecoveryPlanActionBaseResult> ValidateForRestore(WaitUntil waitUntil, string operationId, RecoveryPlanRestoreContent content = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            using DiagnosticScope scope = _recoveryPlanActionsClientDiagnostics.CreateScope("RecoveryPlanResource.ValidateForRestore");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _recoveryPlanActionsRestClient.CreateValidateForRestoreRequest(Id.Parent.Name, Id.Name, operationId, RecoveryPlanRestoreContent.ToRequestContent(content), context);
+                Response response = Pipeline.ProcessMessage(message, context);
+                ResilienceManagementArmOperation<RecoveryPlanActionBaseResult> operation = new ResilienceManagementArmOperation<RecoveryPlanActionBaseResult>(
+                    new RecoveryPlanActionBaseResultOperationSource(),
+                    _recoveryPlanActionsClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
+                {
+                    operation.WaitForCompletion(cancellationToken);
+                }
+                return operation;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
         /// This action checks if the recovery orchestration plan is eligible for test failover operation, ensuring it meets the necessary criteria and provides a list of qualified and unqualified resources.
         /// <list type="bullet">
         /// <item>
@@ -1875,7 +2241,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1937,7 +2303,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1999,7 +2365,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -2059,7 +2425,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-11-30-preview. </description>
+        /// <description> 2026-12-31-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>

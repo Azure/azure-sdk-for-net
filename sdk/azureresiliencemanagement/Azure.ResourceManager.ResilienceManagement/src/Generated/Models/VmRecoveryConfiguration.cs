@@ -16,22 +16,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     public partial class VmRecoveryConfiguration : WorkloadConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VmRecoveryConfiguration"/>. </summary>
-        /// <param name="resourceGroup"> The target resource group. </param>
-        /// <param name="virtualNetwork"> The target virtual network. </param>
-        /// <param name="subnet"> The target subnet. </param>
-        /// <param name="storageAccount"> The target storage account. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroup"/>, <paramref name="virtualNetwork"/>, <paramref name="subnet"/> or <paramref name="storageAccount"/> is null. </exception>
-        public VmRecoveryConfiguration(TargetResourceSpecification resourceGroup, TargetResourceSpecification virtualNetwork, TargetResourceSpecification subnet, TargetResourceSpecification storageAccount) : base(WorkloadType.AzureVm)
+        public VmRecoveryConfiguration() : base(WorkloadType.AzureVm)
         {
-            Argument.AssertNotNull(resourceGroup, nameof(resourceGroup));
-            Argument.AssertNotNull(virtualNetwork, nameof(virtualNetwork));
-            Argument.AssertNotNull(subnet, nameof(subnet));
-            Argument.AssertNotNull(storageAccount, nameof(storageAccount));
-
-            ResourceGroup = resourceGroup;
-            VirtualNetwork = virtualNetwork;
-            Subnet = subnet;
-            StorageAccount = storageAccount;
             Zones = new ChangeTrackingList<string>();
         }
 

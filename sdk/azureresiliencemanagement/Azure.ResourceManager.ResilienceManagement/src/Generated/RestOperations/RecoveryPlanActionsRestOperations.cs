@@ -262,6 +262,90 @@ namespace Azure.ResourceManager.ResilienceManagement
             return message;
         }
 
+        internal HttpMessage CreateValidateForRestoreRequest(string serviceGroupName, string recoveryPlanName, string operationId, RequestContent content, RequestContext context)
+        {
+            RawRequestUriBuilder uri = new RawRequestUriBuilder();
+            uri.Reset(_endpoint);
+            uri.AppendPath("/providers/Microsoft.Management/serviceGroups/", false);
+            uri.AppendPath(serviceGroupName, true);
+            uri.AppendPath("/providers/Microsoft.AzureResilienceManagement/recoveryPlans/", false);
+            uri.AppendPath(recoveryPlanName, true);
+            uri.AppendPath("/validateForRestore", false);
+            if (_apiVersion != null)
+            {
+                uri.AppendQuery("api-version", _apiVersion, true);
+            }
+            HttpMessage message = Pipeline.CreateMessage();
+            Request request = message.Request;
+            request.Uri = uri;
+            request.Method = RequestMethod.Post;
+            _userAgent.Apply(message);
+            request.Headers.SetValue("operation-id", operationId);
+            if (content != null)
+            {
+                request.Headers.SetValue("Content-Type", "application/json");
+            }
+            request.Headers.SetValue("Accept", "application/json");
+            request.Content = content;
+            return message;
+        }
+
+        internal HttpMessage CreateRestoreRequest(string serviceGroupName, string recoveryPlanName, string operationId, RequestContent content, RequestContext context)
+        {
+            RawRequestUriBuilder uri = new RawRequestUriBuilder();
+            uri.Reset(_endpoint);
+            uri.AppendPath("/providers/Microsoft.Management/serviceGroups/", false);
+            uri.AppendPath(serviceGroupName, true);
+            uri.AppendPath("/providers/Microsoft.AzureResilienceManagement/recoveryPlans/", false);
+            uri.AppendPath(recoveryPlanName, true);
+            uri.AppendPath("/restore", false);
+            if (_apiVersion != null)
+            {
+                uri.AppendQuery("api-version", _apiVersion, true);
+            }
+            HttpMessage message = Pipeline.CreateMessage();
+            Request request = message.Request;
+            request.Uri = uri;
+            request.Method = RequestMethod.Post;
+            _userAgent.Apply(message);
+            request.Headers.SetValue("operation-id", operationId);
+            if (content != null)
+            {
+                request.Headers.SetValue("Content-Type", "application/json");
+            }
+            request.Headers.SetValue("Accept", "application/json");
+            request.Content = content;
+            return message;
+        }
+
+        internal HttpMessage CreateFetchRecoveryPointsRequest(string serviceGroupName, string recoveryPlanName, string operationId, RequestContent content, RequestContext context)
+        {
+            RawRequestUriBuilder uri = new RawRequestUriBuilder();
+            uri.Reset(_endpoint);
+            uri.AppendPath("/providers/Microsoft.Management/serviceGroups/", false);
+            uri.AppendPath(serviceGroupName, true);
+            uri.AppendPath("/providers/Microsoft.AzureResilienceManagement/recoveryPlans/", false);
+            uri.AppendPath(recoveryPlanName, true);
+            uri.AppendPath("/fetchRecoveryPoints", false);
+            if (_apiVersion != null)
+            {
+                uri.AppendQuery("api-version", _apiVersion, true);
+            }
+            HttpMessage message = Pipeline.CreateMessage();
+            Request request = message.Request;
+            request.Uri = uri;
+            request.Method = RequestMethod.Post;
+            _userAgent.Apply(message);
+            request.Headers.SetValue("operation-id", operationId);
+            if (content != null)
+            {
+                request.Headers.SetValue("Content-Type", "application/json");
+            }
+            request.Headers.SetValue("Accept", "application/json");
+            request.Content = content;
+            return message;
+        }
+
         internal HttpMessage CreateFailoverRequest(string serviceGroupName, string recoveryPlanName, string operationId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();

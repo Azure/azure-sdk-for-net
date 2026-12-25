@@ -81,6 +81,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 writer.WritePropertyName("isNonRecoverable"u8);
                 writer.WriteBooleanValue(IsNonRecoverable.Value);
             }
+            if (Optional.IsDefined(TargetPhysicalPath))
+            {
+                writer.WritePropertyName("targetPhysicalPath"u8);
+                writer.WriteStringValue(TargetPhysicalPath);
+            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -118,6 +123,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             DatabaseOverwriteOption? overwriteOption = default;
             string instanceName = default;
             bool? isNonRecoverable = default;
+            string targetPhysicalPath = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("workloadType"u8))
@@ -185,6 +191,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     isNonRecoverable = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("targetPhysicalPath"u8))
+                {
+                    targetPhysicalPath = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -200,7 +211,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 targetVaultId,
                 overwriteOption,
                 instanceName,
-                isNonRecoverable);
+                isNonRecoverable,
+                targetPhysicalPath);
         }
     }
 }
