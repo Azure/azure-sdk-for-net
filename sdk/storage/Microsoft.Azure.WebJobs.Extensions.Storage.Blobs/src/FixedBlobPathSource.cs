@@ -39,8 +39,8 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs
             }
 
             // The path source may be a container name only. In that case, ignore the blob name for determining a match.
-            if (actualBlobPath.ToString() == ToString() ||
-                (String.IsNullOrEmpty(_innerPath.BlobName) && actualBlobPath.ContainerName == _innerPath.ContainerName))
+            if (actualBlobPath.ContainerName == _innerPath.ContainerName &&
+                (String.IsNullOrEmpty(_innerPath.BlobName) || actualBlobPath.BlobName == _innerPath.BlobName))
             {
                 // Some consumers understand null as "blob didn't match". Return an empty dictionary instead for that case.
                 return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);

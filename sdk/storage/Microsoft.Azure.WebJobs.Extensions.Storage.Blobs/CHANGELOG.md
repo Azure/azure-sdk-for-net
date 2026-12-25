@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Blob triggers now log and skip references that do not match the configured trigger path, without retrying.
+
 ### Other Changes
 
 ## 5.3.10 (2026-10-09)
@@ -183,7 +185,7 @@ The `Microsoft.Azure.WebJobs.Extension.Storage.Blobs` offers drop-in replacement
 
 This is a Public Preview version, so expect incompatible changes in subsequent releases as we improve the product. To provide feedback, please submit an issue in our [Azure SDK for .NET GitHub repo](https://github.com/Azure/azure-sdk-for-net/issues).
 
-### Major changes and features 
+### Major changes and features
 - The extension has been split per storage service, i.e. `Microsoft.Azure.WebJobs.Extension.Storage.Blobs` has been created.
 - The extension uses V12 Azure Storage SDK.
 - Added support for token credential authentication using Azure.Identity library, including support for managed identity and client secret credentials.

@@ -39,7 +39,10 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
             var loggerFactory = new LoggerFactory();
             loggerFactory.AddProvider(_loggerProvider);
             _logger = loggerFactory.CreateLogger<BlobListener>();
+        }
 
+        private void SetUpStorage()
+        {
             _blobServiceClient = AzuriteNUnitFixture.Instance.GetBlobServiceClient();
             _blobContainer = _blobServiceClient.GetBlobContainerClient(TestContainerName);
             _blobContainer.DeleteIfExists();
@@ -113,16 +116,44 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
             Assert.True(!string.IsNullOrWhiteSpace(logMessage.GetStateValue<string>("{OriginalFormat}")));
         }
 
+        [TestCase("other-container", "report.csv")]
+        [TestCase(TestContainerName, "report.json")]
+        [TestCase(null, "report.csv")]
+        [TestCase(TestContainerName, "")]
+        public async Task ExecuteAsync_IfBlobPathDoesNotMatch_SkipsDispatch(string containerName, string blobName)
+        {
+            const string functionId = "FunctionId";
+            var product = new BlobQueueTriggerExecutor(CreateDummyCausalityReader(), BlobTriggerSource.EventGrid, CreateDummyBlobWrittenWatcher(), _logger);
+            product.Register(functionId, new BlobQueueRegistration(BlobPathSource.Create($"{TestContainerName}/{{name}}.csv"))
+            {
+                BlobServiceClient = new Mock<BlobServiceClient>(MockBehavior.Strict).Object,
+                Executor = CreateDummyTriggeredFunctionExecutor()
+            });
+            var message = CreateMessage(new BlobTriggerMessage
+            {
+                FunctionId = functionId,
+                ContainerName = containerName,
+                BlobName = blobName
+            });
+
+            FunctionResult result = await product.ExecuteAsync(message, CancellationToken.None);
+
+            Assert.True(result.Succeeded);
+            var logMessage = _loggerProvider.GetAllLogMessages().Single();
+            Assert.AreEqual("BlobPathMismatch", logMessage.EventId.Name);
+        }
+
         [Test]
         public void ExecuteAsync_IfBlobHasBeenDeleted_ReturnsSuccessResult()
         {
             // Arrange
+            SetUpStorage();
             string functionId = "FunctionId";
 
             // by default, Blob doesn't exist in the fake account, so it's as if it were deleted.
             BlobQueueTriggerExecutor product = CreateProductUnderTest();
 
-            BlobQueueRegistration registration = new BlobQueueRegistration
+            BlobQueueRegistration registration = new BlobQueueRegistration(BlobPathSource.Create(TestContainerName))
             {
                 BlobServiceClient = _blobServiceClient,
                 Executor = CreateDummyTriggeredFunctionExecutor()
@@ -151,6 +182,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
         public void ExecuteAsync_IfBlobHasChanged_NotifiesWatcherAndReturnsSuccessResult()
         {
             // Arrange
+            SetUpStorage();
             string functionId = "FunctionId";
             string eTag = TouchBlob(TestContainerName, TestBlobName);
             Mock<IBlobWrittenWatcher> mock = new Mock<IBlobWrittenWatcher>(MockBehavior.Strict);
@@ -160,7 +192,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
 
             BlobQueueTriggerExecutor product = CreateProductUnderTest(null, blobWrittenWatcher);
 
-            BlobQueueRegistration registration = new BlobQueueRegistration
+            BlobQueueRegistration registration = new BlobQueueRegistration(BlobPathSource.Create(TestContainerName))
             {
                 BlobServiceClient = _blobServiceClient,
                 Executor = CreateDummyTriggeredFunctionExecutor()
@@ -182,6 +214,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
         public async Task ExecuteAsync_IfBlobIsUnchanged_CallsInnerExecutor()
         {
             // Arrange
+            SetUpStorage();
             string functionId = "FunctionId";
             Guid expectedParentId = Guid.NewGuid();
 
@@ -207,7 +240,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
             ITriggeredFunctionExecutor innerExecutor = mock.Object;
             BlobQueueTriggerExecutor product = CreateProductUnderTest(causalityReader);
 
-            BlobQueueRegistration registration = new BlobQueueRegistration
+            BlobQueueRegistration registration = new BlobQueueRegistration(BlobPathSource.Create($"{TestContainerName}/{{name}}"))
             {
                 BlobServiceClient = _blobServiceClient,
                 Executor = innerExecutor
@@ -226,6 +259,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
         public void ExecuteAsync_IfInnerExecutorSucceeds_ReturnsSuccessResult()
         {
             // Arrange
+            SetUpStorage();
             string functionId = "FunctionId";
             string matchingETag = TouchBlob(TestContainerName, TestBlobName);
 
@@ -241,7 +275,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
             BlobQueueTriggerExecutor product = CreateProductUnderTest(causalityReader);
 
             ITriggeredFunctionExecutor innerExecutor = mock.Object;
-            BlobQueueRegistration registration = new BlobQueueRegistration
+            BlobQueueRegistration registration = new BlobQueueRegistration(BlobPathSource.Create($"{TestContainerName}/{TestBlobName}"))
             {
                 BlobServiceClient = _blobServiceClient,
                 Executor = innerExecutor
@@ -261,6 +295,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
         public void ExecuteAsync_IfInnerExecutorFails_ReturnsFailureResult()
         {
             // Arrange
+            SetUpStorage();
             string functionId = "FunctionId";
             string matchingETag = TouchBlob(TestContainerName, TestBlobName);
 
@@ -276,7 +311,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
             BlobQueueTriggerExecutor product = CreateProductUnderTest(causalityReader);
 
             ITriggeredFunctionExecutor innerExecutor = mock.Object;
-            BlobQueueRegistration registration = new BlobQueueRegistration
+            BlobQueueRegistration registration = new BlobQueueRegistration(BlobPathSource.Create(TestContainerName))
             {
                 BlobServiceClient = _blobServiceClient,
                 Executor = innerExecutor

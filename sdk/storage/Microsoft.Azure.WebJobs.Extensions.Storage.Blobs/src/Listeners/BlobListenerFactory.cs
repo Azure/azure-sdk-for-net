@@ -195,7 +195,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.Storage.Blobs.Listeners
             BlobServiceClient blobClient,
             QueueServiceClient queueClient)
         {
-            BlobQueueRegistration registration = new BlobQueueRegistration
+            BlobQueueRegistration registration = new BlobQueueRegistration(_input)
             {
                 Executor = _executor,
                 BlobServiceClient = blobClient,
