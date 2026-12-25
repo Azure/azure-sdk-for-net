@@ -20,8 +20,8 @@ namespace Azure.Provisioning.EventGrid
         private BicepValue<EventGridPublicNetworkAccess> _publicNetworkAccess;
         private BicepList<EventGridInboundIPRule> _inboundIPRules;
         private BicepValue<TlsVersion> _minimumTlsVersionAllowed;
-        private BicepValue<IPAddressType> _ipAddressType;
-        private AutoScaleConfiguration _autoScaleConfiguration;
+        private BicepValue<EventGridNamespaceIPAddressType> _ipAddressType;
+        private EventGridNamespaceAutoScaleConfiguration _autoScaleConfiguration;
 
         /// <summary> Creates a new NamespaceProperties. </summary>
         public NamespaceProperties()
@@ -144,7 +144,7 @@ namespace Azure.Provisioning.EventGrid
         }
 
         /// <summary> Gets or sets the IPAddressType. </summary>
-        public BicepValue<IPAddressType> IPAddressType
+        public BicepValue<EventGridNamespaceIPAddressType> IPAddressType
         {
             get
             {
@@ -159,7 +159,7 @@ namespace Azure.Provisioning.EventGrid
         }
 
         /// <summary> Gets or sets the AutoScaleConfiguration. </summary>
-        public AutoScaleConfiguration AutoScaleConfiguration
+        public EventGridNamespaceAutoScaleConfiguration AutoScaleConfiguration
         {
             get
             {
@@ -185,8 +185,8 @@ namespace Azure.Provisioning.EventGrid
             _publicNetworkAccess = DefineProperty<EventGridPublicNetworkAccess>(nameof(PublicNetworkAccess), new string[] { "publicNetworkAccess" });
             _inboundIPRules = DefineListProperty<EventGridInboundIPRule>(nameof(InboundIPRules), new string[] { "inboundIpRules" });
             _minimumTlsVersionAllowed = DefineProperty<TlsVersion>(nameof(MinimumTlsVersionAllowed), new string[] { "minimumTlsVersionAllowed" });
-            _ipAddressType = DefineProperty<IPAddressType>(nameof(IPAddressType), new string[] { "ipAddressType" });
-            _autoScaleConfiguration = DefineModelProperty<AutoScaleConfiguration>(nameof(AutoScaleConfiguration), new string[] { "autoScaleConfiguration" });
+            _ipAddressType = DefineProperty<EventGridNamespaceIPAddressType>(nameof(IPAddressType), new string[] { "ipAddressType" });
+            _autoScaleConfiguration = DefineModelProperty<EventGridNamespaceAutoScaleConfiguration>(nameof(AutoScaleConfiguration), new string[] { "autoScaleConfiguration" });
             DefineAdditionalProperties();
         }
 

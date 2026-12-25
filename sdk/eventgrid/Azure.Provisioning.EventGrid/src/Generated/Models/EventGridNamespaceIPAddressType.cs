@@ -8,7 +8,7 @@
 namespace Azure.Provisioning.EventGrid
 {
     /// <summary> IP address type for the namespace resource. </summary>
-    public enum IPAddressType
+    public enum EventGridNamespaceIPAddressType
     {
         /// <summary> Only IPv4 addresses are supported. </summary>
         IPv4 = 0,

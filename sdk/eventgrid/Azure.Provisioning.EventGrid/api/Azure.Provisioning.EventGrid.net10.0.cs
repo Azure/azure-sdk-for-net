@@ -15,14 +15,6 @@ namespace Azure.Provisioning.EventGrid
         ClientCertificateIP = 3,
         ClientCertificateEmail = 4,
     }
-    public partial class AutoScaleConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public AutoScaleConfiguration() { }
-        public Azure.Provisioning.BicepValue<bool> EnableAutoScale { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> MaximumThroughputUnits { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> MinimumThroughputUnits { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
     public partial class AzureADPartnerClientAuthentication : Azure.Provisioning.EventGrid.PartnerClientAuthentication
     {
         public AzureADPartnerClientAuthentication() { }
@@ -551,11 +543,11 @@ namespace Azure.Provisioning.EventGrid
     public partial class EventGridNamespace : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public EventGridNamespace(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        public Azure.Provisioning.EventGrid.AutoScaleConfiguration AutoScaleConfiguration { get { throw null; } set { } }
+        public Azure.Provisioning.EventGrid.EventGridNamespaceAutoScaleConfiguration AutoScaleConfiguration { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.Resources.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.EventGrid.EventGridInboundIPRule> InboundIPRules { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.EventGrid.IPAddressType> IPAddressType { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.EventGrid.EventGridNamespaceIPAddressType> IPAddressType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsZoneRedundant { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.EventGrid.TlsVersion> MinimumTlsVersionAllowed { get { throw null; } set { } }
@@ -581,6 +573,14 @@ namespace Azure.Provisioning.EventGrid
             [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
             public static readonly string V2026_06_15_PREVIEW;
         }
+    }
+    public partial class EventGridNamespaceAutoScaleConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public EventGridNamespaceAutoScaleConfiguration() { }
+        public Azure.Provisioning.BicepValue<bool> IsAutoScaleEnabled { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> MaximumThroughputUnits { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> MinimumThroughputUnits { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class EventGridNamespaceClientGroup : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -643,6 +643,11 @@ namespace Azure.Provisioning.EventGrid
     {
         Enabled = 0,
         Disabled = 1,
+    }
+    public enum EventGridNamespaceIPAddressType
+    {
+        IPv4 = 0,
+        DualStack = 1,
     }
     public partial class EventGridNamespacePermissionBinding : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -976,11 +981,6 @@ namespace Azure.Provisioning.EventGrid
         public Azure.Provisioning.BicepValue<string> DisplayName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.Uri> DocumentationUri { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
-    }
-    public enum IPAddressType
-    {
-        IPv4 = 0,
-        DualStack = 1,
     }
     public partial class IsNotNullAdvancedFilter : Azure.Provisioning.EventGrid.AdvancedFilter
     {

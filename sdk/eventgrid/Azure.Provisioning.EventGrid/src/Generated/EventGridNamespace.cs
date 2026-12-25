@@ -259,7 +259,7 @@ namespace Azure.Provisioning.EventGrid
         }
 
         /// <summary> Gets or sets the IPAddressType. </summary>
-        public BicepValue<IPAddressType> IPAddressType
+        public BicepValue<EventGridNamespaceIPAddressType> IPAddressType
         {
             get
             {
@@ -276,7 +276,7 @@ namespace Azure.Provisioning.EventGrid
         }
 
         /// <summary> Gets or sets the AutoScaleConfiguration. </summary>
-        public AutoScaleConfiguration AutoScaleConfiguration
+        public EventGridNamespaceAutoScaleConfiguration AutoScaleConfiguration
         {
             get
             {
