@@ -115,6 +115,23 @@ namespace Azure.Security.CodeTransparency
         public Azure.Security.CodeTransparency.CodeTransparencyClientOptions Options { get { throw null; } set { } }
         protected override void BindCore(Microsoft.Extensions.Configuration.IConfigurationSection section) { }
     }
+    public sealed partial class CodeTransparencyDestination
+    {
+        internal CodeTransparencyDestination() { }
+        public System.Uri Endpoint { get { throw null; } }
+        public bool IsWriter { get { throw null; } }
+        public string LedgerName { get { throw null; } }
+        public static Azure.Security.CodeTransparency.CodeTransparencyDestination Read(System.Uri endpoint) { throw null; }
+        public static Azure.Security.CodeTransparency.CodeTransparencyDestination ReadWrite(System.Uri endpoint) { throw null; }
+    }
+    public sealed partial class CodeTransparencyEntryReference
+    {
+        public CodeTransparencyEntryReference(string ledgerName, string entryId) { }
+        public string EntryId { get { throw null; } }
+        public string LedgerName { get { throw null; } }
+        public static Azure.Security.CodeTransparency.CodeTransparencyEntryReference Parse(string value) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public enum CodeTransparencyKeyResolutionMode
     {
         TrustStoreThenNetwork = 0,
@@ -122,7 +139,92 @@ namespace Azure.Security.CodeTransparency
     }
     public static partial class CodeTransparencyModelFactory
     {
+        public static Azure.Security.CodeTransparency.CodeTransparencyRegistrationResult CodeTransparencyRegistrationResult(Azure.Security.CodeTransparency.CodeTransparencyEntryReference reference, System.BinaryData receipt, System.Collections.Generic.IEnumerable<string> uncertainAttempts = null) { throw null; }
         public static Azure.Security.CodeTransparency.ServiceIdentityResult ServiceIdentityResult(string ledgerTlsCertificate) { throw null; }
+    }
+    public sealed partial class CodeTransparencyRegistrationException : Azure.RequestFailedException
+    {
+        internal CodeTransparencyRegistrationException() : base (default(string)) { }
+        public string EntryId { get { throw null; } }
+        public string LedgerName { get { throw null; } }
+        public Azure.Security.CodeTransparency.CodeTransparencyRegistrationOutcome Outcome { get { throw null; } }
+        public string Phase { get { throw null; } }
+        public Azure.Security.CodeTransparency.CodeTransparencyEntryReference Reference { get { throw null; } }
+        public Azure.Response ServiceResponse { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<string> UncertainAttempts { get { throw null; } }
+    }
+    public partial class CodeTransparencyRegistrationOperation : Azure.Operation<Azure.Security.CodeTransparency.CodeTransparencyRegistrationResult>
+    {
+        protected CodeTransparencyRegistrationOperation() { }
+        public CodeTransparencyRegistrationOperation(Azure.Security.CodeTransparency.CodeTransparencySetClient client, string id) { }
+        public override bool HasCompleted { get { throw null; } }
+        public override bool HasValue { get { throw null; } }
+        public override string Id { get { throw null; } }
+        public virtual Azure.Security.CodeTransparency.CodeTransparencyEntryReference Reference { get { throw null; } }
+        public virtual System.Collections.Generic.IReadOnlyList<string> UncertainAttempts { get { throw null; } }
+        public override Azure.Security.CodeTransparency.CodeTransparencyRegistrationResult Value { get { throw null; } }
+        public override Azure.Response GetRawResponse() { throw null; }
+        public override Azure.Response UpdateStatus(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override System.Threading.Tasks.ValueTask<Azure.Response> UpdateStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override Azure.Response<Azure.Security.CodeTransparency.CodeTransparencyRegistrationResult> WaitForCompletion(Azure.Core.DelayStrategy delayStrategy, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override Azure.Response<Azure.Security.CodeTransparency.CodeTransparencyRegistrationResult> WaitForCompletion(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override Azure.Response<Azure.Security.CodeTransparency.CodeTransparencyRegistrationResult> WaitForCompletion(System.TimeSpan pollingInterval, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override System.Threading.Tasks.ValueTask<Azure.Response<Azure.Security.CodeTransparency.CodeTransparencyRegistrationResult>> WaitForCompletionAsync(Azure.Core.DelayStrategy delayStrategy, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override System.Threading.Tasks.ValueTask<Azure.Response<Azure.Security.CodeTransparency.CodeTransparencyRegistrationResult>> WaitForCompletionAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override System.Threading.Tasks.ValueTask<Azure.Response<Azure.Security.CodeTransparency.CodeTransparencyRegistrationResult>> WaitForCompletionAsync(System.TimeSpan pollingInterval, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override Azure.Response WaitForCompletionResponse(Azure.Core.DelayStrategy delayStrategy, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override Azure.Response WaitForCompletionResponse(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override Azure.Response WaitForCompletionResponse(System.TimeSpan pollingInterval, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public override System.Threading.Tasks.ValueTask<Azure.Response> WaitForCompletionResponseAsync(Azure.Core.DelayStrategy delayStrategy, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+    }
+    public enum CodeTransparencyRegistrationOutcome
+    {
+        NotSubmitted = 0,
+        Rejected = 1,
+        Uncertain = 2,
+        Accepted = 3,
+        Invalidated = 4,
+    }
+    public sealed partial class CodeTransparencyRegistrationResult
+    {
+        internal CodeTransparencyRegistrationResult() { }
+        public System.BinaryData Receipt { get { throw null; } }
+        public Azure.Security.CodeTransparency.CodeTransparencyEntryReference Reference { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<string> UncertainAttempts { get { throw null; } }
+    }
+    public partial class CodeTransparencySetClient : System.IDisposable
+    {
+        protected CodeTransparencySetClient() { }
+        public CodeTransparencySetClient(System.Collections.Generic.IEnumerable<Azure.Security.CodeTransparency.CodeTransparencyDestination> destinations) { }
+        public CodeTransparencySetClient(System.Collections.Generic.IEnumerable<Azure.Security.CodeTransparency.CodeTransparencyDestination> destinations, Azure.AzureKeyCredential credential) { }
+        public CodeTransparencySetClient(System.Collections.Generic.IEnumerable<Azure.Security.CodeTransparency.CodeTransparencyDestination> destinations, Azure.AzureKeyCredential credential, Azure.Security.CodeTransparency.CodeTransparencySetClientOptions options) { }
+        public CodeTransparencySetClient(System.Collections.Generic.IEnumerable<Azure.Security.CodeTransparency.CodeTransparencyDestination> destinations, Azure.Security.CodeTransparency.CodeTransparencySetClientOptions options) { }
+        public virtual Azure.Security.CodeTransparency.CodeTransparencyRegistrationOperation CreateEntry(Azure.WaitUntil waitUntil, System.BinaryData signedStatement, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Security.CodeTransparency.CodeTransparencyRegistrationOperation CreateEntry(Azure.WaitUntil waitUntil, string ledgerName, System.BinaryData signedStatement, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Security.CodeTransparency.CodeTransparencyRegistrationOperation> CreateEntryAsync(Azure.WaitUntil waitUntil, System.BinaryData signedStatement, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Security.CodeTransparency.CodeTransparencyRegistrationOperation> CreateEntryAsync(Azure.WaitUntil waitUntil, string ledgerName, System.BinaryData signedStatement, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public void Dispose() { }
+        protected virtual void Dispose(bool disposing) { }
+        public virtual Azure.Response<System.BinaryData> GetEntryStatement(Azure.Security.CodeTransparency.CodeTransparencyEntryReference reference, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<System.BinaryData>> GetEntryStatementAsync(Azure.Security.CodeTransparency.CodeTransparencyEntryReference reference, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Security.CodeTransparency.CodeTransparencyClient GetLedgerClient(string ledgerName) { throw null; }
+    }
+    public sealed partial class CodeTransparencySetClientOptions
+    {
+        public CodeTransparencySetClientOptions(Azure.Security.CodeTransparency.CodeTransparencySetClientOptions.ServiceVersion version = Azure.Security.CodeTransparency.CodeTransparencySetClientOptions.ServiceVersion.V2026_03_26) { }
+        public System.TimeSpan AttemptTimeout { get { throw null; } set { } }
+        public System.TimeSpan FailedLedgerSkipDuration { get { throw null; } set { } }
+        public bool IsAmbiguousWriteRetryEnabled { get { throw null; } set { } }
+        public int MaxAdditionalPasses { get { throw null; } set { } }
+        public System.TimeSpan MaxRetryDelay { get { throw null; } set { } }
+        public System.TimeSpan OperationTimeout { get { throw null; } set { } }
+        public System.TimeSpan RetryDelay { get { throw null; } set { } }
+        public Azure.Core.RetryMode RetryMode { get { throw null; } set { } }
+        public Azure.Security.CodeTransparency.CodeTransparencyWriteStrategy WriteStrategy { get { throw null; } set { } }
+        public enum ServiceVersion
+        {
+            V2026_03_26 = 1,
+        }
     }
     public sealed partial class CodeTransparencyTrustStore
     {
@@ -154,6 +256,11 @@ namespace Azure.Security.CodeTransparency
         public Azure.Security.CodeTransparency.CodeTransparencyKeyResolutionMode KeyResolutionMode { get { throw null; } set { } }
         public Azure.Security.CodeTransparency.CodeTransparencyTrustStore TrustStore { get { throw null; } set { } }
         public Azure.Security.CodeTransparency.UnauthorizedReceiptBehavior UnauthorizedReceiptBehavior { get { throw null; } set { } }
+    }
+    public enum CodeTransparencyWriteStrategy
+    {
+        RoundRobin = 0,
+        Ordered = 1,
     }
     public partial class ServiceIdentityResult
     {
