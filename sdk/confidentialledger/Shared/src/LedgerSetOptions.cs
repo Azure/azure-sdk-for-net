@@ -1,0 +1,62 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System;
+using System.Diagnostics;
+using Azure.Core;
+using Azure.Core.Pipeline;
+
+namespace Azure.Security.Ledger
+{
+    internal sealed class LedgerSetOptions
+    {
+        internal bool Ordered { get; set; }
+        internal bool RetryAmbiguousWrites { get; set; }
+        internal int MaxAdditionalPasses { get; set; } = 1;
+        internal TimeSpan AttemptTimeout { get; set; } = TimeSpan.FromSeconds(5);
+        internal TimeSpan OperationTimeout { get; set; } = TimeSpan.FromSeconds(30);
+        internal TimeSpan FailedLedgerSkipDuration { get; set; } = TimeSpan.FromSeconds(30);
+        internal RetryMode RetryMode { get; set; } = RetryMode.Exponential;
+        internal TimeSpan RetryDelay { get; set; } = TimeSpan.FromMilliseconds(200);
+        internal TimeSpan MaxRetryDelay { get; set; } = TimeSpan.FromSeconds(2);
+
+        internal Func<Uri, HttpPipelineTransport> TestTransport { get; set; }
+        internal Func<TimeSpan> Clock { get; set; }
+        internal Action<TimeSpan> TestDelay { get; set; }
+        internal DelayStrategy Backoff { get; private set; }
+
+        internal LedgerSetOptions Snapshot()
+        {
+            Argument.AssertInRange(MaxAdditionalPasses, 0, int.MaxValue - 1, nameof(MaxAdditionalPasses));
+            if (RetryMode != RetryMode.Fixed && RetryMode != RetryMode.Exponential)
+            {
+                throw new ArgumentOutOfRangeException(nameof(RetryMode));
+            }
+            TimeSpan maximum = TimeSpan.FromMilliseconds(int.MaxValue);
+            Argument.AssertInRange(AttemptTimeout, TimeSpan.FromMilliseconds(1), maximum, nameof(AttemptTimeout));
+            Argument.AssertInRange(OperationTimeout, TimeSpan.FromMilliseconds(1), maximum, nameof(OperationTimeout));
+            Argument.AssertInRange(FailedLedgerSkipDuration, TimeSpan.Zero, maximum, nameof(FailedLedgerSkipDuration));
+            Argument.AssertInRange(RetryDelay, TimeSpan.Zero, maximum, nameof(RetryDelay));
+            Argument.AssertInRange(MaxRetryDelay, RetryDelay, maximum, nameof(MaxRetryDelay));
+            var copy = (LedgerSetOptions)MemberwiseClone();
+            var timer = Stopwatch.StartNew();
+            copy.Clock ??= () => timer.Elapsed;
+            copy.Backoff = new PassDelay(copy);
+            return copy;
+        }
+
+        private sealed class PassDelay : DelayStrategy
+        {
+            private readonly LedgerSetOptions _options;
+
+            internal PassDelay(LedgerSetOptions options) : base(options.MaxRetryDelay) => _options = options;
+
+            protected override TimeSpan GetNextDelayCore(Response response, int retryNumber)
+            {
+                // Saturate before constructing the TimeSpan, even for large pass counts.
+                double factor = _options.RetryMode == RetryMode.Fixed ? 1 : Math.Pow(2, Math.Min(31, retryNumber - 1));
+                return TimeSpan.FromMilliseconds(Math.Min(_options.MaxRetryDelay.TotalMilliseconds, _options.RetryDelay.TotalMilliseconds * factor));
+            }
+        }
+    }
+}

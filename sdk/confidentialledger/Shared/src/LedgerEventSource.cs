@@ -1,0 +1,43 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System.Diagnostics.Tracing;
+using Azure.Core;
+using Azure.Core.Diagnostics;
+
+namespace Azure.Security.Ledger
+{
+    internal sealed class LedgerEventSource : AzureEventSource
+    {
+        internal static readonly LedgerEventSource Log = new();
+
+        private LedgerEventSource() : base(typeof(LedgerEventSource).Assembly.GetName().Name.Replace('.', '-') + "-Set") { }
+
+        [Event(1, Level = EventLevel.Informational, Message = "{0}: {1}, attempt {2}")]
+        public void Routing(string ledger, string action, int attempt)
+        {
+            if (IsEnabled() && ClientOptions.Default.Diagnostics.IsLoggingEnabled)
+            {
+                WriteEvent(1, ledger, action, attempt);
+            }
+        }
+
+        [Event(2, Level = EventLevel.Informational, Message = "{0} {1}: {2}, status {3}, elapsed {4} ms, request {5}")]
+        public void Result(string ledger, string phase, string outcome, int status, long elapsedMilliseconds, string requestId)
+        {
+            if (IsEnabled() && ClientOptions.Default.Diagnostics.IsLoggingEnabled)
+            {
+                WriteEvent(2, ledger, phase, outcome, status, elapsedMilliseconds, requestId);
+            }
+        }
+
+        [Event(3, Level = EventLevel.Informational, Message = "{0}: {1} ms, request {2}")]
+        public void Delay(string reason, long delayMilliseconds, string requestId)
+        {
+            if (IsEnabled() && ClientOptions.Default.Diagnostics.IsLoggingEnabled)
+            {
+                WriteEvent(3, reason, delayMilliseconds, requestId);
+            }
+        }
+    }
+}
