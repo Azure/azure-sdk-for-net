@@ -80,10 +80,10 @@ namespace Azure.ResourceManager.LoadTesting.Models
                 writer.WritePropertyName("sourceResourceId"u8);
                 writer.WriteStringValue(SourceResourceId);
             }
-            if (Optional.IsDefined(AzureLoadTestingResourceId))
+            if (Optional.IsDefined(LoadTestingResourceId))
             {
                 writer.WritePropertyName("azureLoadTestingResourceId"u8);
-                writer.WriteStringValue(AzureLoadTestingResourceId);
+                writer.WriteStringValue(LoadTestingResourceId);
             }
             if (Optional.IsDefined(TestProfileId))
             {
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
                 return null;
             }
             ResourceIdentifier sourceResourceId = default;
-            ResourceIdentifier azureLoadTestingResourceId = default;
+            ResourceIdentifier loadTestingResourceId = default;
             string testProfileId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
                     {
                         continue;
                     }
-                    azureLoadTestingResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    loadTestingResourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("testProfileId"u8))
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LoadTestProfileMappingUpdateProperties(sourceResourceId, azureLoadTestingResourceId, testProfileId, additionalBinaryDataProperties);
+            return new LoadTestProfileMappingUpdateProperties(sourceResourceId, loadTestingResourceId, testProfileId, additionalBinaryDataProperties);
         }
     }
 }
