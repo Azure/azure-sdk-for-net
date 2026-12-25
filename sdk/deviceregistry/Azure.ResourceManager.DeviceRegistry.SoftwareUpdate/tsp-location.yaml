@@ -1,0 +1,6 @@
+directory: specification/deviceupdate/resource-manager/Microsoft.DeviceUpdate/DuDeviceRegistry
+commit: eacf2e795d96f6e9de252027cb0c414ee21d9287
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
