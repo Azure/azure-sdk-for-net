@@ -1362,7 +1362,10 @@ namespace Azure.ResourceManager.AppService.Models
                 vnetPrivatePortsCount,
                 cors,
                 push,
-                apiDefinitionUri is null ? default : new AppServiceApiDefinitionInfo(apiDefinitionUri.AbsoluteUri, default),
+                // This SDK's URI forwarding added AbsoluteUri validation that the shipped SiteConfigData factories
+                // never performed. Preserve relative text instead of newly rejecting accepted GA factory input.
+                // https://github.com/Azure/azure-sdk-for-net/pull/63545#discussion_r5028965297
+                apiDefinitionUri is null ? default : new AppServiceApiDefinitionInfo(apiDefinitionUri.IsAbsoluteUri ? apiDefinitionUri.AbsoluteUri : apiDefinitionUri.OriginalString, default),
                 apiManagementConfigId is null ? default : new ApiManagementConfig(apiManagementConfigId, default),
                 autoSwapSlotName,
                 isLocalMySqlEnabled,

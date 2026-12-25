@@ -1086,6 +1086,41 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
             }
         }
 
+        [TestCase("definition.json", UriKind.Relative, false)]
+        [TestCase("definition.json", UriKind.Relative, true)]
+        [TestCase("https://contoso.example/definition.json", UriKind.Absolute, false)]
+        [TestCase("https://contoso.example/definition.json", UriKind.Absolute, true)]
+        public void SiteConfigData_ModelFactory_AcceptsGaUriInputs(string value, UriKind kind, bool legacyOverload)
+        {
+            var uri = new Uri(value, kind);
+            SiteConfigData data;
+            if (legacyOverload)
+            {
+                var factory = typeof(ArmAppServiceModelFactory).GetMethods().Single(method =>
+                    method.Name == nameof(ArmAppServiceModelFactory.SiteConfigData) &&
+                    method.GetParameters().Any(parameter => parameter.Name == "apiDefinitionUri") &&
+                    method.GetParameters().All(parameter => parameter.Name != "http20ProxyFlag"));
+                object[] arguments = factory.GetParameters().Select(parameter =>
+                    parameter.Name == "apiDefinitionUri" ? uri :
+                    parameter.ParameterType.IsValueType ? Activator.CreateInstance(parameter.ParameterType) : null).ToArray();
+                data = (SiteConfigData)factory.Invoke(null, arguments);
+            }
+            else
+            {
+                data = ArmAppServiceModelFactory.SiteConfigData(apiDefinitionUri: uri);
+            }
+            Assert.AreEqual(uri.IsAbsoluteUri ? uri.AbsoluteUri : uri.OriginalString, data.ApiDefinitionUriStringValue);
+            Assert.AreEqual(uri.IsAbsoluteUri ? uri : null, data.ApiDefinitionUri);
+
+            foreach (string format in new[] { "J", "W" })
+            {
+                using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(
+                    data, new ModelReaderWriterOptions(format), AzureResourceManagerAppServiceContext.Default));
+                Assert.AreEqual(data.ApiDefinitionUriStringValue,
+                    json.RootElement.GetProperty("properties").GetProperty("apiDefinition").GetProperty("url").GetString());
+            }
+        }
+
         // Bicep generation moved to provisioning libraries: https://github.com/Azure/azure-sdk-for-net/issues/65843#issuecomment-7980993716.
         [Test]
         public void ResourceData_BicepPersistenceRequiresProvisioningLibraries()
