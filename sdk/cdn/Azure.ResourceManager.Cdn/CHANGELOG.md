@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added consistently cased `AfdServerTlsGroup` members `Secp256r1MlKem768`, `Secp384r1MlKem1024`, and `X25519MlKem768`. The original members remain available for compatibility.
+
 ### Breaking Changes
 
 ### Bugs Fixed

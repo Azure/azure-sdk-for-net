@@ -16,11 +16,11 @@ namespace Azure.ResourceManager.Cdn.Models
     {
         private readonly string _value;
         /// <summary> Hybrid post-quantum group combining secp256r1 with ML-KEM-768. </summary>
-        private const string SecP256r1MLKEM768Value = "SecP256r1MLKEM768";
+        private const string Secp256r1MlKem768Value = "SecP256r1MLKEM768";
         /// <summary> Hybrid post-quantum group combining secp384r1 with ML-KEM-1024. </summary>
-        private const string SecP384r1MLKEM1024Value = "SecP384r1MLKEM1024";
+        private const string Secp384r1MlKem1024Value = "SecP384r1MLKEM1024";
         /// <summary> Hybrid post-quantum group combining X25519 with ML-KEM-768. </summary>
-        private const string X25519MLKEM768Value = "X25519MLKEM768";
+        private const string X25519MlKem768Value = "X25519MLKEM768";
         /// <summary> The prime256v1 elliptic curve group. </summary>
         private const string Prime256v1Value = "prime256v1";
         /// <summary> The X25519 elliptic curve group. </summary>
@@ -41,13 +41,13 @@ namespace Azure.ResourceManager.Cdn.Models
         }
 
         /// <summary> Hybrid post-quantum group combining secp256r1 with ML-KEM-768. </summary>
-        public static AfdServerTlsGroup SecP256r1MLKEM768 { get; } = new AfdServerTlsGroup(SecP256r1MLKEM768Value);
+        public static AfdServerTlsGroup Secp256r1MlKem768 { get; } = new AfdServerTlsGroup(Secp256r1MlKem768Value);
 
         /// <summary> Hybrid post-quantum group combining secp384r1 with ML-KEM-1024. </summary>
-        public static AfdServerTlsGroup SecP384r1MLKEM1024 { get; } = new AfdServerTlsGroup(SecP384r1MLKEM1024Value);
+        public static AfdServerTlsGroup Secp384r1MlKem1024 { get; } = new AfdServerTlsGroup(Secp384r1MlKem1024Value);
 
         /// <summary> Hybrid post-quantum group combining X25519 with ML-KEM-768. </summary>
-        public static AfdServerTlsGroup X25519MLKEM768 { get; } = new AfdServerTlsGroup(X25519MLKEM768Value);
+        public static AfdServerTlsGroup X25519MlKem768 { get; } = new AfdServerTlsGroup(X25519MlKem768Value);
 
         /// <summary> The prime256v1 elliptic curve group. </summary>
         public static AfdServerTlsGroup Prime256v1 { get; } = new AfdServerTlsGroup(Prime256v1Value);

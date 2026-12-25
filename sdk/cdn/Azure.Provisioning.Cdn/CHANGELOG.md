@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Updated the `Microsoft.Cdn` API version to `2026-10-01`, adding Front Door batch rule sets, mutual TLS settings, server TLS groups, and edge actions. The hybrid TLS group members are `Secp256r1MlKem768`, `Secp384r1MlKem1024`, and `X25519MlKem768`.
+
 ### Breaking Changes
 
 ### Bugs Fixed

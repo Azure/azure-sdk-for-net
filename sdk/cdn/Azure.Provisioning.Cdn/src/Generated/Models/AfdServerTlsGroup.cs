@@ -13,11 +13,14 @@ namespace Azure.Provisioning.Cdn
     public enum AfdServerTlsGroup
     {
         /// <summary> Hybrid post-quantum group combining secp256r1 with ML-KEM-768. </summary>
-        SecP256r1MLKEM768 = 0,
+        [DataMember(Name = "SecP256r1MLKEM768")]
+        Secp256r1MlKem768 = 0,
         /// <summary> Hybrid post-quantum group combining secp384r1 with ML-KEM-1024. </summary>
-        SecP384r1MLKEM1024 = 1,
+        [DataMember(Name = "SecP384r1MLKEM1024")]
+        Secp384r1MlKem1024 = 1,
         /// <summary> Hybrid post-quantum group combining X25519 with ML-KEM-768. </summary>
-        X25519MLKEM768 = 2,
+        [DataMember(Name = "X25519MLKEM768")]
+        X25519MlKem768 = 2,
         /// <summary> The prime256v1 elliptic curve group. </summary>
         [DataMember(Name = "prime256v1")]
         Prime256v1 = 3,

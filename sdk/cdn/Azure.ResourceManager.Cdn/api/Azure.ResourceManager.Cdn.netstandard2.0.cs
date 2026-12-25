@@ -1194,11 +1194,14 @@ namespace Azure.ResourceManager.Cdn.Models
         public AfdServerTlsGroup(string value) { throw null; }
         public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup Prime256v1 { get { throw null; } }
         public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup SecP256r1MLKEM768 { get { throw null; } }
+        public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup Secp256r1MlKem768 { get { throw null; } }
         public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup Secp384r1 { get { throw null; } }
         public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup SecP384r1MLKEM1024 { get { throw null; } }
+        public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup Secp384r1MlKem1024 { get { throw null; } }
         public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup Secp521r1 { get { throw null; } }
         public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup X25519 { get { throw null; } }
         public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup X25519MLKEM768 { get { throw null; } }
+        public static Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup X25519MlKem768 { get { throw null; } }
         public bool Equals(Azure.ResourceManager.Cdn.Models.AfdServerTlsGroup other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }

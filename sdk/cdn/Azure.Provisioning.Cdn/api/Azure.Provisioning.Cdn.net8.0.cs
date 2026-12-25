@@ -34,9 +34,12 @@ namespace Azure.Provisioning.Cdn
     }
     public enum AfdServerTlsGroup
     {
-        SecP256r1MLKEM768 = 0,
-        SecP384r1MLKEM1024 = 1,
-        X25519MLKEM768 = 2,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="SecP256r1MLKEM768")]
+        Secp256r1MlKem768 = 0,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="SecP384r1MLKEM1024")]
+        Secp384r1MlKem1024 = 1,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="X25519MLKEM768")]
+        X25519MlKem768 = 2,
         [System.Runtime.Serialization.DataMemberAttribute(Name="prime256v1")]
         Prime256v1 = 3,
         X25519 = 4,
