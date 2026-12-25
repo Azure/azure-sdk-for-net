@@ -139,12 +139,6 @@
 # ServiceLabel: %Batch
 # ServiceOwners: @dpwatrous @iwang2 @lilinvictorms @wiboris @xingwu1
 
-# PRLabel: %Cognitive - Anomaly Detector
-/sdk/anomalydetector/Azure.AI.AnomalyDetector/    @quentinRobinson @sarkar-rajarshi
-
-# ServiceLabel: %Cognitive - Anomaly Detector
-# ServiceOwners: @quentinRobinson @sarkar-rajarshi
-
 # PRLabel: %Cognitive - Content Safety
 /sdk/contentsafety/Azure.AI.ContentSafety/    @Azure/azure-sdk-write-contentsafety
 

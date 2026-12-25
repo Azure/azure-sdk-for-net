@@ -17,7 +17,6 @@
       or '$(IsStressProject)' == 'true'
       or '$(IsSamplesProject)' == 'true') and (
         $(MSBuildProjectName) == 'Azure.AI.Agents.Persistent.Tests' or
-        $(MSBuildProjectName) == 'Azure.AI.AnomalyDetector.Tests' or
         $(MSBuildProjectName) == 'Azure.AI.ContentSafety.Tests' or
         $(MSBuildProjectName) == 'Azure.AI.ContentUnderstanding.Tests' or
         $(MSBuildProjectName) == 'Azure.AI.DocumentIntelligence.Tests' or
