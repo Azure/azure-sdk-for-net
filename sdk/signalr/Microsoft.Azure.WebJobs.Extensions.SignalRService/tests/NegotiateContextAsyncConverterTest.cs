@@ -75,7 +75,7 @@ namespace SignalRServiceExtension.Tests
             hub.Setup(c => c.GetServiceEndpoints()).Returns(endpoints);
             var subHub = new Mock<ServiceHubContext>(MockBehavior.Strict);
             hub.Setup(c => c.WithEndpoints(It.IsAny<IEnumerable<ServiceEndpoint>>())).Returns(subHub.Object);
-            var expiresOn = new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero);
+            var expiresOn = DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds());
             subHub.Setup(c => c.NegotiateWithTokenLifetimeAsync(It.Is<NegotiationOptions>(options =>
                 options.TokenLifetime == TimeSpan.FromSeconds(300) &&
                 options.AuthenticationExpiresOn == (configureDeadline ? expiresOn : (DateTimeOffset?)null) &&

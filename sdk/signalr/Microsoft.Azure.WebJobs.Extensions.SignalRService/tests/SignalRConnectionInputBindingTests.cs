@@ -50,7 +50,7 @@ namespace SignalRServiceExtension.Tests
         [InlineData(false)]
         public async Task BuildAsync_ExplicitDeadline_ForwardsDeadlineWithOrWithoutValidator(bool useValidator)
         {
-            var expected = new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero);
+            var expected = DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds());
             var (binding, capturedOptions) = CreateBinding(null, useValidator);
             var attr = new SignalRConnectionInfoAttribute
             {
@@ -74,7 +74,7 @@ namespace SignalRServiceExtension.Tests
         {
             const int requestedLifetimeSeconds = 300;
             const int effectiveLifetimeSeconds = 111;
-            var expected = new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero);
+            var expected = DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds());
             var negotiationResult = (NegotiationResult)Activator.CreateInstance(
                 typeof(NegotiationResult),
                 BindingFlags.Instance | BindingFlags.NonPublic,
@@ -122,7 +122,7 @@ namespace SignalRServiceExtension.Tests
         [Fact]
         public async Task BuildAsync_ConfigurerReturnsReplacement_PreservesLegacyNegotiationBehavior()
         {
-            var originalExpiresOn = new DateTimeOffset(2030, 1, 2, 3, 4, 5, TimeSpan.Zero);
+            var originalExpiresOn = DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds());
             var replacement = new SignalRConnectionDetail
             {
                 UserId = "replacement-user",
