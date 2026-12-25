@@ -12,27 +12,33 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> StorageProfile of edge machine. </summary>
-    internal partial class StorageProfile
+    public partial class EdgeMachineStorageProfile
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StorageProfile"/>. </summary>
-        internal StorageProfile()
+        /// <summary> Initializes a new instance of <see cref="EdgeMachineStorageProfile"/>. </summary>
+        internal EdgeMachineStorageProfile()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="StorageProfile"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="EdgeMachineStorageProfile"/>. </summary>
         /// <param name="poolableDisksCount"> Number of storage disks in the device with $CanPool as true. </param>
+        /// <param name="localAvailabilityZoneName"> Local availability zone name assigned to this edge machine after a ConfigureLocalAvailabilityZone job succeeds. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StorageProfile(long? poolableDisksCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EdgeMachineStorageProfile(long? poolableDisksCount, string localAvailabilityZoneName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PoolableDisksCount = poolableDisksCount;
+            LocalAvailabilityZoneName = localAvailabilityZoneName;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Number of storage disks in the device with $CanPool as true. </summary>
         [WirePath("poolableDisksCount")]
         public long? PoolableDisksCount { get; }
+
+        /// <summary> Local availability zone name assigned to this edge machine after a ConfigureLocalAvailabilityZone job succeeds. </summary>
+        [WirePath("localAvailabilityZoneName")]
+        public string LocalAvailabilityZoneName { get; }
     }
 }

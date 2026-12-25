@@ -149,6 +149,11 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("oemActivation"u8);
                 writer.WriteStringValue(OemActivation.Value.ToString());
             }
+            if (options.Format != "W" && Optional.IsDefined(NodeState))
+            {
+                writer.WritePropertyName("nodeState"u8);
+                writer.WriteStringValue(NodeState.Value.ToString());
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -206,6 +211,7 @@ namespace Azure.ResourceManager.Hci.Models
             float? memoryInGiB = default;
             DateTimeOffset? lastLicensingTimestamp = default;
             OemActivation? oemActivation = default;
+            ClusterNodeState? nodeState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -312,6 +318,15 @@ namespace Azure.ResourceManager.Hci.Models
                     oemActivation = new OemActivation(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("nodeState"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    nodeState = new ClusterNodeState(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -333,6 +348,7 @@ namespace Azure.ResourceManager.Hci.Models
                 memoryInGiB,
                 lastLicensingTimestamp,
                 oemActivation,
+                nodeState,
                 additionalBinaryDataProperties);
         }
     }

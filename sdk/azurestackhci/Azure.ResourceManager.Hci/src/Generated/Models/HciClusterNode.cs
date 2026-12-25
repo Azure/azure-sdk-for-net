@@ -38,8 +38,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="memoryInGiB"> Total available memory on the cluster node (in GiB). </param>
         /// <param name="lastLicensingTimestamp"> Most recent licensing timestamp. </param>
         /// <param name="oemActivation"> OEM activation status of the node. </param>
+        /// <param name="nodeState"> Failover cluster membership state of the node, as most recently reported by the cluster agent. This reflects the last reported state and is not a live health probe. The value is `Unknown` when the cluster agent does not report a state or reports an unrecognized state. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciClusterNode(string name, float? id, WindowsServerSubscription? windowsServerSubscription, ClusterNodeType? nodeType, string ehcResourceId, string manufacturer, string model, string osName, string osVersion, string osDisplayVersion, string serialNumber, float? coreCount, float? memoryInGiB, DateTimeOffset? lastLicensingTimestamp, OemActivation? oemActivation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HciClusterNode(string name, float? id, WindowsServerSubscription? windowsServerSubscription, ClusterNodeType? nodeType, string ehcResourceId, string manufacturer, string model, string osName, string osVersion, string osDisplayVersion, string serialNumber, float? coreCount, float? memoryInGiB, DateTimeOffset? lastLicensingTimestamp, OemActivation? oemActivation, ClusterNodeState? nodeState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Id = id;
@@ -56,6 +57,7 @@ namespace Azure.ResourceManager.Hci.Models
             MemoryInGiB = memoryInGiB;
             LastLicensingTimestamp = lastLicensingTimestamp;
             OemActivation = oemActivation;
+            NodeState = nodeState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -118,5 +120,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> OEM activation status of the node. </summary>
         [WirePath("oemActivation")]
         public OemActivation? OemActivation { get; }
+
+        /// <summary> Failover cluster membership state of the node, as most recently reported by the cluster agent. This reflects the last reported state and is not a live health probe. The value is `Unknown` when the cluster agent does not report a state or reports an unrecognized state. </summary>
+        [WirePath("nodeState")]
+        public ClusterNodeState? NodeState { get; }
     }
 }

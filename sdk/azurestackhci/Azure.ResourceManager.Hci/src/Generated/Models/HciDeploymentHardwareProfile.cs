@@ -31,8 +31,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="serialNumber"> Serial number of the machine. </param>
         /// <param name="processorType"> Process type of the machine. </param>
         /// <param name="architecture"> CPU architecture of the machine, for example amd64 or arm64. </param>
+        /// <param name="logicalCoreCount"> Number of logical (SMT/hyper-threaded) cores in the machine, synchronized from Arc Machine DetectedProperties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciDeploymentHardwareProfile(long? cpuCores, long? cpuSockets, long? memoryCapacityInGb, string model, string manufacturer, string serialNumber, string processorType, HciCpuArchitecture? architecture, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HciDeploymentHardwareProfile(long? cpuCores, long? cpuSockets, long? memoryCapacityInGb, string model, string manufacturer, string serialNumber, string processorType, HciCpuArchitecture? architecture, long? logicalCoreCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CpuCores = cpuCores;
             CpuSockets = cpuSockets;
@@ -42,6 +43,7 @@ namespace Azure.ResourceManager.Hci.Models
             SerialNumber = serialNumber;
             ProcessorType = processorType;
             Architecture = architecture;
+            LogicalCoreCount = logicalCoreCount;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -76,5 +78,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> CPU architecture of the machine, for example amd64 or arm64. </summary>
         [WirePath("architecture")]
         public HciCpuArchitecture? Architecture { get; }
+
+        /// <summary> Number of logical (SMT/hyper-threaded) cores in the machine, synchronized from Arc Machine DetectedProperties. </summary>
+        [WirePath("logicalCoreCount")]
+        public long? LogicalCoreCount { get; }
     }
 }
