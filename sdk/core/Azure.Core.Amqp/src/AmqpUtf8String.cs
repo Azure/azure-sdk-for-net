@@ -14,15 +14,16 @@ namespace Azure.Core.Amqp
     /// </summary>
     /// <remarks>
     /// The bytes are not copied. When using <see cref="AmqpAnnotatedMessage.ToBytes"/>,
-    /// keep them valid and unchanged until the call returns. Retain the memory for
-    /// every later serialization that uses this value.
+    /// keep them valid and unchanged through every serialization that uses this
+    /// value. For sends, completion includes retries; when adding the value to a
+    /// message batch, keep the bytes valid and unchanged until the batch is disposed.
     /// <para>
     /// Serialization throws <see cref="InvalidOperationException"/> if the borrowed
     /// bytes have become invalid UTF-8 since creation.
     /// </para>
     /// <para>
-    /// Support in other client libraries requires their explicit adoption of this
-    /// type and a documented lifetime for sends, retries, buffering, and batches.
+    /// Each client library must explicitly adopt this type and document its memory
+    /// lifetime for sends, retries, buffering, and batches.
     /// </para>
     /// </remarks>
     public class AmqpUtf8String
