@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> The kind of license. </summary>
-    internal readonly partial struct LicenseKind : IEquatable<LicenseKind>
+    public readonly partial struct LicenseKind : IEquatable<LicenseKind>
     {
         private readonly string _value;
         private const string VMwareFirewallValue = "VmwareFirewall";

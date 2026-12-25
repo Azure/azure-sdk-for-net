@@ -12,7 +12,7 @@ using Azure.ResourceManager.ResilienceManagement;
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary> Specifies the resiliency type for recovery plan properties. </summary>
-    internal readonly partial struct ResiliencyType : IEquatable<ResiliencyType>
+    public readonly partial struct ResiliencyType : IEquatable<ResiliencyType>
     {
         private readonly string _value;
         /// <summary> Infrastructure resiliency properties. </summary>

@@ -12,7 +12,7 @@ using Azure.ResourceManager.ScVmm;
 namespace Azure.ResourceManager.ScVmm.Models
 {
     /// <summary> The inventory type. </summary>
-    internal readonly partial struct ScVmmInventoryType : IEquatable<ScVmmInventoryType>
+    public readonly partial struct ScVmmInventoryType : IEquatable<ScVmmInventoryType>
     {
         private readonly string _value;
         /// <summary> Cloud inventory type. </summary>

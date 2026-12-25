@@ -105,6 +105,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public string TaskName { get; }
 
         /// <summary> Discriminator for the JobResource object hierarchy. </summary>
-        internal JobResourceType JobResourceType { get; set; }
+        public JobResourceType JobResourceType { get; internal set; }
     }
 }

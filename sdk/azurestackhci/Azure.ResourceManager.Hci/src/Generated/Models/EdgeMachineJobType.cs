@@ -12,7 +12,7 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> Job Type supported. </summary>
-    internal readonly partial struct EdgeMachineJobType : IEquatable<EdgeMachineJobType>
+    public readonly partial struct EdgeMachineJobType : IEquatable<EdgeMachineJobType>
     {
         private readonly string _value;
         /// <summary> Job to collect logs from the device. </summary>

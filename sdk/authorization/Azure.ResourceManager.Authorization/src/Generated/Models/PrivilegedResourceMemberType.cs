@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.Authorization.Models
     /// Membership type of a role grant. Extensible union — clients SHOULD treat
     /// unknown values as "unsupported membership type".
     /// </summary>
-    internal readonly partial struct PrivilegedResourceMemberType : IEquatable<PrivilegedResourceMemberType>
+    public readonly partial struct PrivilegedResourceMemberType : IEquatable<PrivilegedResourceMemberType>
     {
         private readonly string _value;
         /// <summary> Direct user assignment. </summary>
