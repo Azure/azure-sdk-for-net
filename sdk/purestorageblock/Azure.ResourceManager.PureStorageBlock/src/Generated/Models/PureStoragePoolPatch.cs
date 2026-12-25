@@ -44,23 +44,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal PureStoragePoolUpdateProperties Properties { get; set; }
-
-        /// <summary> Total bandwidth provisioned for the pool, in MB/s. </summary>
-        public long? PureStoragePoolUpdateProvisionedBandwidthMbPerSec
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ProvisionedBandwidthMbPerSec;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PureStoragePoolUpdateProperties();
-                }
-                Properties.ProvisionedBandwidthMbPerSec = value;
-            }
-        }
+        public PureStoragePoolUpdateProperties Properties { get; set; }
     }
 }

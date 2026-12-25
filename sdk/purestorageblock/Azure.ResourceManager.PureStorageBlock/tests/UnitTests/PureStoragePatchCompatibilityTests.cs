@@ -23,6 +23,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Tests
             var patch = ArmPureStorageBlockModelFactory.PureStorageReservationPatch(tags: tags, reservationUpdateUser: user);
             Assert.That(patch.ReservationUpdateUser, Is.SameAs(user));
             Assert.That(patch.Tags, Is.EquivalentTo(tags));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageReservationPatch(tags, user).ReservationUpdateUser, Is.SameAs(user));
 
             BinaryData data = ModelReaderWriter.Write(patch, Wire, AzureResourceManagerPureStorageBlockContext.Default);
             using JsonDocument doc = JsonDocument.Parse(data);
@@ -46,6 +47,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Tests
             Assert.That(patch.Identity, Is.SameAs(identity));
             Assert.That(patch.Tags, Is.EquivalentTo(tags));
             Assert.That(patch.StoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(0));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStoragePoolPatch(identity, tags, 0).StoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(0));
 
             BinaryData data = ModelReaderWriter.Write(patch, Wire, AzureResourceManagerPureStorageBlockContext.Default);
             using JsonDocument doc = JsonDocument.Parse(data);
@@ -58,6 +60,30 @@ namespace Azure.ResourceManager.PureStorageBlock.Tests
             empty.Tags.Add("key", "value");
             using JsonDocument emptyDoc = JsonDocument.Parse(ModelReaderWriter.Write(empty, Wire, AzureResourceManagerPureStorageBlockContext.Default));
             Assert.That(emptyDoc.RootElement.TryGetProperty("properties", out _), Is.False);
+        }
+
+        [Test]
+        public void PoolBandwidthSpellingsShareStateAndWireProperty()
+        {
+            var patch = new PureStoragePoolPatch();
+            Assert.That(patch.PureStoragePoolUpdateProvisionedBandwidthMbPerSec, Is.Null);
+            Assert.That(patch.Properties, Is.Null);
+
+            patch.PureStoragePoolUpdateProvisionedBandwidthMbPerSec = 0;
+            Assert.That(patch.StoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(0));
+            patch.StoragePoolUpdateProvisionedBandwidthMbPerSec = 512;
+            Assert.That(patch.PureStoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(512));
+
+            BinaryData data = ModelReaderWriter.Write(patch, Wire, AzureResourceManagerPureStorageBlockContext.Default);
+            using JsonDocument doc = JsonDocument.Parse(data);
+            Assert.That(doc.RootElement.GetProperty("properties").GetProperty("provisionedBandwidthMbPerSec").GetInt64(), Is.EqualTo(512));
+            var roundTrip = ModelReaderWriter.Read<PureStoragePoolPatch>(data, Wire, AzureResourceManagerPureStorageBlockContext.Default);
+            Assert.That(roundTrip.PureStoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(512));
+            Assert.That(roundTrip.StoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(512));
+
+            roundTrip.PureStoragePoolUpdateProvisionedBandwidthMbPerSec = null;
+            Assert.That(roundTrip.StoragePoolUpdateProvisionedBandwidthMbPerSec, Is.Null);
+            Assert.That(roundTrip.Properties.ProvisionedBandwidthMbPerSec, Is.Null);
         }
 
         [Test]
@@ -83,6 +109,29 @@ namespace Azure.ResourceManager.PureStorageBlock.Tests
             Assert.That(ModelReaderWriter.Read<PureStorageAvsVmPatch>(vmData, Wire, AzureResourceManagerPureStorageBlockContext.Default).AvsVmUpdateSoftDeletion.IsDestroyed, Is.True);
             Assert.That(ModelReaderWriter.Read<PureStorageAvsVmVolumePatch>(vmVolumeData, Wire, AzureResourceManagerPureStorageBlockContext.Default).AvsVmVolumeUpdateSoftDeletion.IsDestroyed, Is.True);
             Assert.That(ModelReaderWriter.Read<PureStorageAvsStorageContainerVolumePatch>(storageVolumeData, Wire, AzureResourceManagerPureStorageBlockContext.Default).AvsStorageContainerVolumeUpdateSoftDeletion.IsDestroyed, Is.True);
+        }
+
+        [Test]
+        public void AvsPatchFactoriesPreserveArgumentsAndDefaults()
+        {
+            var state = new PureStorageSoftDeletionState(true);
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmPatch(state).AvsVmUpdateSoftDeletion, Is.SameAs(state));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmPatch(pureStorageAvsVmUpdateSoftDeletion: state).AvsVmUpdateSoftDeletion, Is.SameAs(state));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmVolumePatch(state).AvsVmVolumeUpdateSoftDeletion, Is.SameAs(state));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmVolumePatch(pureStorageAvsVmVolumeUpdateSoftDeletion: state).AvsVmVolumeUpdateSoftDeletion, Is.SameAs(state));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsStorageContainerVolumePatch(state).AvsStorageContainerVolumeUpdateSoftDeletion, Is.SameAs(state));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsStorageContainerVolumePatch(pureStorageAvsStorageContainerVolumeUpdateSoftDeletion: state).AvsStorageContainerVolumeUpdateSoftDeletion, Is.SameAs(state));
+
+            foreach (object patch in new object[]
+            {
+                ArmPureStorageBlockModelFactory.PureStorageAvsVmPatch(),
+                ArmPureStorageBlockModelFactory.PureStorageAvsVmVolumePatch(),
+                ArmPureStorageBlockModelFactory.PureStorageAvsStorageContainerVolumePatch(),
+            })
+            {
+                using JsonDocument doc = JsonDocument.Parse(ModelReaderWriter.Write(patch, Wire, AzureResourceManagerPureStorageBlockContext.Default));
+                Assert.That(doc.RootElement.TryGetProperty("properties", out _), Is.False);
+            }
         }
     }
 }

@@ -1,14 +1,23 @@
 # Release History
 
-## 1.1.0-beta.1 (Unreleased)
+## 1.1.0 (2026-12-25)
 
 ### Features Added
 
+- Added support for API version `2026-10-01`.
+- Added management resources and collections for Volume Groups (`PureStorageVolumeGroupResource`, `PureStorageVolumeGroupCollection`), Recoverable Volume Groups (`PureStorageRecoverableVolumeGroupResource`, `PureStorageRecoverableVolumeGroupCollection`), Volume Group Snapshots (`PureStorageVolumeGroupSnapshotResource`, `PureStorageVolumeGroupSnapshotCollection`), and PureStorage Volumes (`PureStorageVolumeResource`, `PureStorageVolumeCollection`), including POST-based snapshot listing (`PureStorageVolumeGroupResource.GetSnapshots` / `GetSnapshotsAsync` returning `PureStorageVolumeGroupSnapshotPostListResult`) and volume/volume group overwrite and recovery operations.
+- Added Platform Console settings and authentication support (`PlatformConsoleSettings`, `PlatformConsoleAuthenticationConfiguration`, `PlatformConsoleAuthenticationResult`, and `PureStoragePoolResource.ConfigurePlatformConsoleAuthentication` / `ConfigurePlatformConsoleAuthenticationAsync`), as well as iSCSI connection parameters (`PureStorageIscsiEndpoint`, `PureStorageBlockConnectionParametersResult`, and `PureStorageVolumeGroupResource.GetConnectionParameters` / `GetConnectionParametersAsync`).
+- Added SaaS resource activation and linking operations (`ActivatePureStorageSaaSResource` / `ActivatePureStorageSaaSResourceAsync`, `PureStorageReservationResource.LinkSaaS` / `LinkSaaSAsync`, and `PureStorageReservationResource.GetLatestLinkedSaaS` / `GetLatestLinkedSaaSAsync`) and associated content/result models.
+- Added `PureStoragePoolPatch.Properties` (`PureStoragePoolUpdateProperties`) to support updating both provisioned bandwidth and Platform Console settings, while preserving `PureStoragePoolPatch.StoragePoolUpdateProvisionedBandwidthMbPerSec` as a hidden backward-compatibility property.
+
 ### Breaking Changes
 
-### Bugs Fixed
+- The sync and async AVS connection actions (`DisableAvsConnection`, `EnableAvsConnection`, `FinalizeAvsConnection`, and `RepairAvsConnection`) now use `Azure-AsyncOperation` instead of `Location` for long-running operation completion with API version `2026-10-01`. Equivalent live-service completion semantics are assumed and have not been verified.
 
 ### Other Changes
+
+- Additional service/live/recorded scenario tests are not a prerequisite for this stable release, and the release does not wait for service-team test coverage. The SDK continues to follow the published `Azure-AsyncOperation` response contract for `LinkSaaS`; its live completion response remains unverified.
+- Preserved the GA patch properties and model factory parameter names and optional defaults after the generator renamed synthesized update models. Also preserved the prefixed `PureStoragePoolPatch.PureStoragePoolUpdateProvisionedBandwidthMbPerSec` property and the `pureStorageAvs*UpdateSoftDeletion` factory parameter names from the unreleased main-branch API.
 
 ## 1.0.1 (2026-04-28)
 
