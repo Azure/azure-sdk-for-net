@@ -10,6 +10,8 @@
 
 ### Other Changes
 
+- Improved the public names for the external wrapping key reference and its authentication type.
+
 ## 1.6.0-beta.1 (2026-11-17)
 
 ### Features Added

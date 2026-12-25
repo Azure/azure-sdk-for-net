@@ -12,20 +12,35 @@ namespace Azure.Provisioning.KeyVault
     /// <summary> SKU of the managed HSM Pool. </summary>
     public enum ManagedHsmSkuName
     {
-        /// <summary> StandardB1. </summary>
+        /// <summary> Standard_B1 SKU. </summary>
         [DataMember(Name = "Standard_B1")]
         StandardB1 = 0,
-        /// <summary> CustomB32. </summary>
+        /// <summary> Custom_B32 SKU. </summary>
         [DataMember(Name = "Custom_B32")]
         CustomB32 = 1,
-        /// <summary> CustomB6. </summary>
+        /// <summary> Custom_B6 SKU. </summary>
         [DataMember(Name = "Custom_B6")]
         CustomB6 = 2,
-        /// <summary> CustomC42. </summary>
+        /// <summary> Custom_C42 SKU. </summary>
         [DataMember(Name = "Custom_C42")]
         CustomC42 = 3,
-        /// <summary> CustomC10. </summary>
+        /// <summary> Custom_C10 SKU. </summary>
         [DataMember(Name = "Custom_C10")]
-        CustomC10 = 4
+        CustomC10 = 4,
+        /// <summary> Standard_B1v2 SKU. </summary>
+        [DataMember(Name = "Standard_B1v2")]
+        StandardB1v2 = 5,
+        /// <summary> Standard_B5v2 SKU. </summary>
+        [DataMember(Name = "Standard_B5v2")]
+        StandardB5v2 = 6,
+        /// <summary> Standard_B10v2 SKU. </summary>
+        [DataMember(Name = "Standard_B10v2")]
+        StandardB10v2 = 7,
+        /// <summary> Standard_B15v2 SKU. </summary>
+        [DataMember(Name = "Standard_B15v2")]
+        StandardB15v2 = 8,
+        /// <summary> Standard_B20v2 SKU. </summary>
+        [DataMember(Name = "Standard_B20v2")]
+        StandardB20v2 = 9
     }
 }

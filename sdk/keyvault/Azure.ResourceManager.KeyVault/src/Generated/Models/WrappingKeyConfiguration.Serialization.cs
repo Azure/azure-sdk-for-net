@@ -88,9 +88,9 @@ namespace Azure.ResourceManager.KeyVault.Models
                 throw new FormatException($"The model {nameof(WrappingKeyConfiguration)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("keyValue"u8);
-            writer.WriteObjectValue(KeyValue, options);
+            writer.WriteObjectValue(KeyReference, options);
             writer.WritePropertyName("keyAuthenticationData"u8);
-            writer.WriteObjectValue(KeyAuthenticationData, options);
+            writer.WriteObjectValue(Authentication, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -133,19 +133,19 @@ namespace Azure.ResourceManager.KeyVault.Models
             {
                 return null;
             }
-            WrappingKeyValue keyValue = default;
-            WrappingKeyAuthenticationData keyAuthenticationData = default;
+            WrappingKeyReference keyReference = default;
+            WrappingKeyAuthenticationData authentication = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("keyValue"u8))
                 {
-                    keyValue = WrappingKeyValue.DeserializeWrappingKeyValue(prop.Value, options);
+                    keyReference = WrappingKeyReference.DeserializeWrappingKeyReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("keyAuthenticationData"u8))
                 {
-                    keyAuthenticationData = WrappingKeyAuthenticationData.DeserializeWrappingKeyAuthenticationData(prop.Value, options);
+                    authentication = WrappingKeyAuthenticationData.DeserializeWrappingKeyAuthenticationData(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.KeyVault.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WrappingKeyConfiguration(keyValue, keyAuthenticationData, additionalBinaryDataProperties);
+            return new WrappingKeyConfiguration(keyReference, authentication, additionalBinaryDataProperties);
         }
     }
 }

@@ -575,8 +575,8 @@ namespace Azure.ResourceManager.KeyVault.Models
         public static Azure.ResourceManager.KeyVault.Models.SecretPatchProperties SecretPatchProperties(string value = null, string contentType = null, Azure.ResourceManager.KeyVault.Models.SecretAttributes attributes = null) { throw null; }
         public static Azure.ResourceManager.KeyVault.Models.SecretProperties SecretProperties(string value = null, string contentType = null, Azure.ResourceManager.KeyVault.Models.SecretAttributes attributes = null, System.Uri secretUri = null, string secretUriWithVersion = null) { throw null; }
         public static Azure.ResourceManager.KeyVault.Models.TokenBindingConfiguration TokenBindingConfiguration(Azure.ResourceManager.KeyVault.Models.TokenBindingMode? mode = default(Azure.ResourceManager.KeyVault.Models.TokenBindingMode?), Azure.ResourceManager.KeyVault.Models.TokenBindingStrength? minimumTokenBindingStrength = default(Azure.ResourceManager.KeyVault.Models.TokenBindingStrength?)) { throw null; }
-        public static Azure.ResourceManager.KeyVault.Models.WrappingKeyConfiguration WrappingKeyConfiguration(Azure.ResourceManager.KeyVault.Models.WrappingKeyValue keyValue = null, string keyAuthenticationDataAuthType = null) { throw null; }
-        public static Azure.ResourceManager.KeyVault.Models.WrappingKeyValue WrappingKeyValue(System.Uri uri = null) { throw null; }
+        public static Azure.ResourceManager.KeyVault.Models.WrappingKeyConfiguration WrappingKeyConfiguration(Azure.ResourceManager.KeyVault.Models.WrappingKeyReference keyReference = null, string authenticationType = null) { throw null; }
+        public static Azure.ResourceManager.KeyVault.Models.WrappingKeyReference WrappingKeyReference(System.Uri uri = null) { throw null; }
     }
     public partial class DeletedKeyVaultProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.KeyVault.Models.DeletedKeyVaultProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.DeletedKeyVaultProperties>
     {
@@ -2030,9 +2030,9 @@ namespace Azure.ResourceManager.KeyVault.Models
     }
     public partial class WrappingKeyConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyConfiguration>
     {
-        public WrappingKeyConfiguration(Azure.ResourceManager.KeyVault.Models.WrappingKeyValue keyValue) { }
-        public string KeyAuthenticationDataAuthType { get { throw null; } }
-        public Azure.ResourceManager.KeyVault.Models.WrappingKeyValue KeyValue { get { throw null; } set { } }
+        public WrappingKeyConfiguration(Azure.ResourceManager.KeyVault.Models.WrappingKeyReference keyReference) { }
+        public string AuthenticationType { get { throw null; } }
+        public Azure.ResourceManager.KeyVault.Models.WrappingKeyReference KeyReference { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.KeyVault.Models.WrappingKeyConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.KeyVault.Models.WrappingKeyConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2043,19 +2043,19 @@ namespace Azure.ResourceManager.KeyVault.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class WrappingKeyValue : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyValue>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyValue>
+    public partial class WrappingKeyReference : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyReference>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyReference>
     {
-        public WrappingKeyValue(System.Uri uri) { }
+        public WrappingKeyReference(System.Uri uri) { }
         public string KeyType { get { throw null; } }
         public System.Uri Uri { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.KeyVault.Models.WrappingKeyValue JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.KeyVault.Models.WrappingKeyReference JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.KeyVault.Models.WrappingKeyValue PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.KeyVault.Models.WrappingKeyReference PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.KeyVault.Models.WrappingKeyValue System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyValue>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyValue>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.KeyVault.Models.WrappingKeyValue System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyValue>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyValue>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyValue>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.KeyVault.Models.WrappingKeyReference System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyReference>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyReference>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.KeyVault.Models.WrappingKeyReference System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyReference>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyReference>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.WrappingKeyReference>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
 }
