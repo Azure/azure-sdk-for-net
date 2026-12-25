@@ -10,6 +10,10 @@
 - Added SaaS resource activation and linking operations (`ActivatePureStorageSaaSResource` / `ActivatePureStorageSaaSResourceAsync`, `PureStorageReservationResource.LinkSaaS` / `LinkSaaSAsync`, and `PureStorageReservationResource.GetLatestLinkedSaaS` / `GetLatestLinkedSaaSAsync`) and associated content/result models.
 - Added `PureStoragePoolPatch.Properties` (`PureStoragePoolUpdateProperties`) to support updating both provisioned bandwidth and Platform Console settings, while preserving `PureStoragePoolPatch.StoragePoolUpdateProvisionedBandwidthMbPerSec` as a hidden backward-compatibility property.
 
+### Breaking Changes
+
+- The sync and async AVS connection actions (`DisableAvsConnection`, `EnableAvsConnection`, `FinalizeAvsConnection`, and `RepairAvsConnection`) now use `Azure-AsyncOperation` instead of `Location` for long-running operation completion with API version `2026-10-01`. Equivalent live-service completion semantics are assumed and have not been verified.
+
 ### Other Changes
 
 - This is a beta release. Service confirmation and live scenario coverage of the completed `LinkSaaS` response are deferred; the SDK continues to follow the published `Azure-AsyncOperation` response contract.
