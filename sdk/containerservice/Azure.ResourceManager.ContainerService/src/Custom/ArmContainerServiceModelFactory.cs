@@ -496,6 +496,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     kubernetesVersion,
                     osType,
                     (upgrades ?? new List<AgentPoolUpgradeProfilePropertiesUpgradesItem>()).ToList(),
+                    new List<KubernetesVersionComponents>(),
                     (recentlyUsedVersions ?? new List<AgentPoolRecentlyUsedVersion>()).ToList(),
                     latestNodeImageVersion,
                     additionalBinaryDataProperties: null),
@@ -814,6 +815,53 @@ namespace Azure.ResourceManager.ContainerService.Models
                 kind: kind,
                 upstreamSchedulerConfigMode: default);
             return result;
+        }
+
+        // Keep the 1.11.0 overload: preview nests the override under ClusterUpgradeSettings.
+        /// <summary> Initializes a new instance of <see cref="ContainerService.ContainerServiceManagedClusterData"/> for mocking. </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerServiceManagedClusterData ContainerServiceManagedClusterData(
+            ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData,
+            IDictionary<string, string> tags, AzureLocation location, string provisioningState, int? maxAgentPools,
+            string kubernetesVersion, string currentKubernetesVersion, string dnsPrefix, string fqdnSubdomain,
+            string fqdn, string privateFqdn, string azurePortalFqdn,
+            IEnumerable<ManagedClusterAgentPoolProfile> agentPoolProfiles, ContainerServiceLinuxProfile linuxProfile,
+            ManagedClusterWindowsProfile windowsProfile, ManagedClusterServicePrincipalProfile servicePrincipalProfile,
+            IDictionary<string, ManagedClusterAddonProfile> addonProfiles, ManagedClusterPodIdentityProfile podIdentityProfile,
+            ManagedClusterOidcIssuerProfile oidcIssuerProfile, string nodeResourceGroup, bool? isRbacEnabled,
+            KubernetesSupportPlan? supportPlan, bool? isFipsEnabled, ContainerServiceNetworkProfile networkProfile,
+            ManagedClusterAadProfile aadProfile, ManagedClusterAutoUpgradeProfile autoUpgradeProfile,
+            ManagedClusterAutoScalerProfile autoScalerProfile, ManagedClusterApiServerAccessProfile apiServerAccessProfile,
+            ResourceIdentifier diskEncryptionSetId, IDictionary<string, ContainerServiceUserAssignedIdentity> identityProfile,
+            IEnumerable<ContainerServicePrivateLinkResourceData> privateLinkResources, bool? isLocalAccountsDisabled,
+            ManagedClusterHttpProxyConfig httpProxyConfig, ManagedClusterSecurityProfile securityProfile,
+            ManagedClusterStorageProfile storageProfile, ManagedClusterIngressProfile ingressProfile,
+            ContainerServicePublicNetworkAccess? publicNetworkAccess, ManagedClusterWorkloadAutoScalerProfile workloadAutoScalerProfile,
+            ManagedClusterAzureMonitorProfile azureMonitorProfile, ServiceMeshProfile serviceMeshProfile, ResourceIdentifier resourceId,
+            ManagedClusterNodeProvisioningProfile nodeProvisioningProfile, ManagedClusterBootstrapProfile bootstrapProfile,
+            ManagedClusterHostedSystemProfile hostedSystemProfile, ContainerServiceStateCode? powerStateCode,
+            ManagedClusterNodeResourceGroupRestrictionLevel? nodeResourceGroupRestrictionLevel,
+            UpgradeOverrideSettings upgradeOverrideSettings, bool? isCostAnalysisEnabled, bool? isAIToolchainOperatorEnabled,
+            SchedulerConfigMode? upstreamSchedulerConfigMode, ManagedClusterControlPlaneScalingSize? controlPlaneScalingSize,
+            ResponseError statusProvisioningError, ETag? eTag, ManagedClusterSku sku, ExtendedLocation extendedLocation,
+            ManagedClusterIdentity clusterIdentity = default, string kind = default)
+        {
+            var cluster = ContainerServiceManagedClusterData(
+                id, name, resourceType, systemData, tags, location, provisioningState, maxAgentPools,
+                kubernetesVersion, currentKubernetesVersion, dnsPrefix, fqdnSubdomain, fqdn, privateFqdn, azurePortalFqdn,
+                agentPoolProfiles, linuxProfile, windowsProfile, servicePrincipalProfile, addonProfiles, podIdentityProfile,
+                oidcIssuerProfile, nodeResourceGroup, isRbacEnabled, supportPlan, isFipsEnabled, networkProfile, aadProfile,
+                autoUpgradeProfile, autoScalerProfile, apiServerAccessProfile, diskEncryptionSetId, identityProfile,
+                privateLinkResources, isLocalAccountsDisabled, httpProxyConfig, securityProfile, storageProfile, ingressProfile,
+                publicNetworkAccess, workloadAutoScalerProfile, azureMonitorProfile, serviceMeshProfile, resourceId,
+                nodeProvisioningProfile, bootstrapProfile, hostedSystemProfile, powerStateCode, nodeResourceGroupRestrictionLevel,
+                upgradeOverrideSettings, isCostAnalysisEnabled, isAIToolchainOperatorEnabled, upstreamSchedulerConfigMode,
+                statusProvisioningError, eTag, sku, extendedLocation, clusterIdentity, kind);
+            if (controlPlaneScalingSize.HasValue)
+            {
+                cluster.ControlPlaneScalingSize = controlPlaneScalingSize;
+            }
+            return cluster;
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.ManagedClusterAgentPoolProfile"/>. </summary>

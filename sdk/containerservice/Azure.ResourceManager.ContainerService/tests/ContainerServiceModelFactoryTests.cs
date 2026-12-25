@@ -69,20 +69,26 @@ namespace Azure.ResourceManager.ContainerService.Tests
             Assert.AreEqual(referralResource, roundTrip.ReferralResource);
         }
 
-        [Test]
-        public void ControlPlaneScalingSizePreservesFactoryAndWireValues()
+        [TestCase("upgradeOverrideSettings")]
+        [TestCase("upgradeSettings")]
+        public void ControlPlaneScalingSizePreservesFactoryAndWireValues(string upgradeParameter)
         {
+            var overrides = new UpgradeOverrideSettings();
             var factory = typeof(ArmContainerServiceModelFactory).GetMethods()
                 .Single(method => method.Name == nameof(ArmContainerServiceModelFactory.ContainerServiceManagedClusterData)
-                    && method.GetParameters().Any(parameter => parameter.Name == "controlPlaneScalingSize"));
+                    && method.GetParameters().Any(parameter => parameter.Name == "controlPlaneScalingSize")
+                    && method.GetParameters().Any(parameter => parameter.Name == upgradeParameter));
             var arguments = factory.GetParameters().Select(parameter => parameter.Name switch
             {
                 "location" => (object)Azure.Core.AzureLocation.EastUS,
+                "upgradeOverrideSettings" => overrides,
+                "upgradeSettings" => new ClusterUpgradeSettings { OverrideSettings = overrides },
                 "controlPlaneScalingSize" => ManagedClusterControlPlaneScalingSize.H4,
                 _ => parameter.HasDefaultValue ? parameter.DefaultValue : null
             }).ToArray();
             var cluster = (ContainerServiceManagedClusterData)factory.Invoke(null, arguments);
 
+            Assert.AreSame(overrides, cluster.UpgradeOverrideSettings);
             Assert.AreEqual(ManagedClusterControlPlaneScalingSize.H4, cluster.ControlPlaneScalingSize);
             cluster.ControlPlaneScalingSize = ManagedClusterControlPlaneScalingSize.Disabled;
             var data = ModelReaderWriter.Write(cluster);
@@ -161,6 +167,7 @@ namespace Azure.ResourceManager.ContainerService.Tests
             var profile = ArmContainerServiceModelFactory.AgentPoolUpgradeProfileData();
 
             Assert.IsEmpty(profile.Upgrades);
+            Assert.IsEmpty(profile.ComponentsByReleases);
             Assert.IsEmpty(profile.RecentlyUsedVersions);
         }
 
@@ -198,17 +205,19 @@ namespace Azure.ResourceManager.ContainerService.Tests
         }
 
         [Test]
-        public void LegacyUpgradeOverrideSettingsUsesStableProperties()
+        public void LegacyUpgradeOverrideSettingsPreservesUpgradeGate()
         {
             var cluster = new ContainerServiceManagedClusterData(Azure.Core.AzureLocation.EastUS);
             var settings = new UpgradeOverrideSettings();
 
             Assert.IsNull(cluster.UpgradeOverrideSettings);
+            cluster.UpgradeSettings = new ClusterUpgradeSettings { IsEnabled = true };
             cluster.UpgradeOverrideSettings = settings;
-            Assert.AreSame(settings, cluster.Properties.UpgradeOverrideSettings);
+            Assert.AreSame(settings, cluster.UpgradeSettings.OverrideSettings);
             Assert.AreSame(settings, cluster.UpgradeOverrideSettings);
             cluster.UpgradeOverrideSettings = null;
-            Assert.IsNull(cluster.Properties.UpgradeOverrideSettings);
+            Assert.IsNull(cluster.UpgradeSettings.OverrideSettings);
+            Assert.IsTrue(cluster.UpgradeSettings.IsEnabled);
         }
 
         [TestCase(true)]
@@ -276,25 +285,30 @@ namespace Azure.ResourceManager.ContainerService.Tests
         [TestCase(nameof(ArmContainerServiceModelFactory.ContainerServiceAgentPoolData))]
         [TestCase(nameof(ArmContainerServiceModelFactory.ManagedClusterAgentPoolProfileProperties))]
         [TestCase(nameof(ArmContainerServiceModelFactory.ManagedClusterAgentPoolProfile))]
-        public void LegacyAgentPoolFactoriesPreserveGpuProfile(string factoryName)
+        public void AgentPoolFactoriesPreserveGpuProfile(string factoryName)
         {
             var gpuProfile = ArmContainerServiceModelFactory.AgentPoolGpuProfile(
                 AgentPoolGpuDriver.Install, GpuManagementMode.Managed);
-            var method = typeof(ArmContainerServiceModelFactory).GetMethods()
-                .Single(candidate => candidate.Name == factoryName && candidate.GetParameters().Any(parameter => parameter.Name == "gpuProfile"));
-            var arguments = method.GetParameters()
-                .Select(parameter => parameter.Name == "gpuProfile" ? (object)gpuProfile : null).ToArray();
-            var result = method.Invoke(null, arguments);
-            var actual = result switch
+            var factories = typeof(ArmContainerServiceModelFactory).GetMethods()
+                .Where(candidate => candidate.Name == factoryName && candidate.GetParameters().Any(parameter => parameter.Name == "gpuProfile"))
+                .ToArray();
+            Assert.IsNotEmpty(factories);
+            foreach (var method in factories)
             {
-                ContainerServiceAgentPoolData pool => pool.Properties.GpuProfile,
-                ManagedClusterAgentPoolProfileProperties profile => profile.GpuProfile,
-                _ => throw new InvalidOperationException("Unexpected factory result")
-            };
+                var arguments = method.GetParameters()
+                    .Select(parameter => parameter.Name == "gpuProfile" ? (object)gpuProfile : null).ToArray();
+                var result = method.Invoke(null, arguments);
+                var actual = result switch
+                {
+                    ContainerServiceAgentPoolData pool => pool.Properties.GpuProfile,
+                    ManagedClusterAgentPoolProfileProperties profile => profile.GpuProfile,
+                    _ => throw new InvalidOperationException("Unexpected factory result")
+                };
 
-            Assert.AreSame(gpuProfile, actual);
-            Assert.AreEqual(AgentPoolGpuDriver.Install, actual.Driver);
-            Assert.AreEqual(GpuManagementMode.Managed, actual.NvidiaManagementMode);
+                Assert.AreSame(gpuProfile, actual);
+                Assert.AreEqual(AgentPoolGpuDriver.Install, actual.Driver);
+                Assert.AreEqual(GpuManagementMode.Managed, actual.NvidiaManagementMode);
+            }
         }
 
         [Test]

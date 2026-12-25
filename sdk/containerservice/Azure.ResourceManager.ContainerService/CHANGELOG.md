@@ -1,14 +1,12 @@
 # Release History
 
-## 1.12.0-beta.1 (Unreleased)
+## 1.12.0-beta.1 (2026-12-24)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Updated the AKS API version to `2026-10-02-preview`.
+- Added disconnect-tolerance settings for FlexNode agent pools and machines.
+- Added upgrade gating for clusters and agent pools, and component versions grouped by Kubernetes release in agent pool upgrade profiles.
 
 ## 1.11.0 (2026-12-22)
 
