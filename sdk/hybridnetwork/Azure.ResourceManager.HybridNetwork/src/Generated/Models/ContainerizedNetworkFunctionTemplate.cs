@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The network function type. </summary>
-        internal ContainerizedNetworkFunctionNfviType NfviType { get; set; }
+        public ContainerizedNetworkFunctionNfviType NfviType { get; internal set; }
     }
 }

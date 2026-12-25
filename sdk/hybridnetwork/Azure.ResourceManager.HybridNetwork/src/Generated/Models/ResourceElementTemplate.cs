@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public string Name { get; set; }
 
         /// <summary> The resource element template type. </summary>
-        internal Type ResourceElementType { get; set; }
+        public Type ResourceElementType { get; internal set; }
 
         /// <summary> The depends on profile. </summary>
         public DependsOnProfile DependsOnProfile { get; set; }
