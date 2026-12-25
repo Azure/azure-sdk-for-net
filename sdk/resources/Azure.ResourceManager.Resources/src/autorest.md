@@ -72,7 +72,6 @@ override-operation-name:
   Deployments_WhatIfAtSubscriptionScope: WhatIf
   Deployments_WhatIfAtTenantScope: WhatIf
   Deployments_CheckExistenceAtScope: CheckExistence
-  jitRequests_ListBySubscription: GetJitRequestDefinitions
   Deployments_CalculateTemplateHash: CalculateDeploymentTemplateHash
 operation-groups-to-omit:
    Providers;ProviderResourceTypes;Resources;ResourceGroups;Tags;Subscriptions;Tenants
@@ -109,9 +108,6 @@ acronym-mapping:
   SSO: Sso
   URI: Uri
   Urls: Uris
-
-models-to-treat-empty-string-as-null:
-  - ArmApplicationPackageSupportUris
 
 suppress-abstract-base-class:
   - ArmDeploymentScriptData
@@ -247,10 +243,6 @@ directive:
   - remove-operation: DeploymentOperations_ListAtSubscriptionScope
   - remove-operation: DeploymentOperations_Get
   - remove-operation: DeploymentOperations_List
-  - remove-operation: Applications_GetById
-  - remove-operation: Applications_DeleteById
-  - remove-operation: Applications_CreateOrUpdateById
-  - remove-operation: Applications_UpdateById
   - remove-operation: DeploymentStacks_ExportTemplateAtSubscription
   - remove-operation: DeploymentStacks_ExportTemplateAtResourceGroup
   - remove-operation: DeploymentStacks_ExportTemplateAtManagementGroup
@@ -271,10 +263,6 @@ directive:
   - remove-operation: DeploymentStacks_DeleteAtManagementGroup
   - remove-operation: Operations_List
 
-  - from: managedapplications.json
-    where: $['x-ms-paths']
-    transform: delete $['/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}?disambiguation_dummy']
-    reason: The operations duplicate with the ones in /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}
   - rename-operation:
       from: ListOperations
       to: Operations_ListOps
@@ -300,69 +288,6 @@ directive:
       $.EnvironmentVariable['x-ms-client-name'] = 'ScriptEnvironmentVariable';
       $.StorageAccountConfiguration['x-ms-client-name'] = 'ScriptStorageConfiguration';
 
-  - from: managedapplications.json
-    where: $.definitions
-    transform: >
-      $.Identity['x-ms-client-name'] = 'ArmApplicationManagedIdentity';
-      $.Identity.properties.type['x-ms-enum']['name'] = 'ArmApplicationManagedIdentityType';
-      $.Identity.properties.principalId['format'] = 'uuid';
-      $.JitRequestProperties.properties.publisherTenantId['format'] = 'uuid';
-      $.ApplicationProperties.properties.publisherTenantId['format'] = 'uuid';
-      $.GenericResource['x-ms-client-name'] = 'ArmApplicationResourceData';
-      $.Resource['x-ms-client-name'] = 'ArmApplicationResourceBase';
-      $.Plan['x-ms-client-name'] = 'ArmApplicationPlan';
-      $.Sku['x-ms-client-name'] = 'ArmApplicationSku';
-      $.Operation['x-ms-client-name'] = 'ArmApplicationOperation';
-      $.Operation.properties.displayOfApplication = $.Operation.properties.display;
-      $.Operation.properties['display'] = undefined;
-      $.JitRequestDefinition['x-ms-client-name'] = 'JitRequest';
-      $.JitRequestDefinitionListResult['x-ms-client-name'] = 'JitRequestListResult';
-      $.Application['x-ms-client-name'] = 'ArmApplication';
-      $.ApplicationPackageLockingPolicyDefinition['x-ms-client-name'] = 'ApplicationPackageLockingPolicy';
-      $.ApplicationBillingDetailsDefinition['x-ms-client-name'] = 'ApplicationBillingDetails';
-      $.JitApproverDefinition['x-ms-client-name'] = 'JitApprover';
-      $.DeploymentMode['x-ms-enum']['name'] = 'ArmApplicationDeploymentMode';
-      $.Application['x-ms-client-name'] = 'ArmApplication';
-      $.ApplicationDefinition['x-ms-client-name'] = 'ArmApplicationDefinition';
-      $.ApplicationPackageLockingPolicyDefinition['x-ms-client-name'] = 'ArmApplicationPackageLockingPolicy';
-      $.ApplicationBillingDetailsDefinition['x-ms-client-name'] = 'ArmApplicationBillingDetails';
-      $.ApplicationArtifact['x-ms-client-name'] = 'ArmApplicationArtifact';
-      $.ApplicationAuthorization['x-ms-client-name'] = 'ArmApplicationAuthorization';
-      $.ApplicationAuthorization.properties.principalId.format = 'uuid';
-      $.JitAuthorizationPolicies.properties.principalId.format = 'uuid';
-      $.ApplicationClientDetails['x-ms-client-name'] = 'ArmApplicationDetails';
-      $.ApplicationClientDetails.properties.oid['x-ms-client-name'] = 'ObjectId';
-      $.ApplicationClientDetails.properties.oid.format = 'uuid';
-      $.ApplicationClientDetails.properties.applicationId.format = 'uuid';
-      $.ApplicationDefinitionArtifact['x-ms-client-name'] = 'ArmApplicationDefinitionArtifact';
-      $.ApplicationDefinitionListResult['x-ms-client-name'] = 'ArmApplicationDefinitionListResult';
-      $.ApplicationDeploymentPolicy['x-ms-client-name'] = 'ArmApplicationDeploymentPolicy';
-      $.ApplicationJitAccessPolicy['x-ms-client-name'] = 'ArmApplicationJitAccessPolicy';
-      $.ApplicationListResult['x-ms-client-name'] = 'ArmApplicationListResult';
-      $.ApplicationManagementPolicy['x-ms-client-name'] = 'ArmApplicationManagementPolicy';
-      $.ApplicationNotificationEndpoint['x-ms-client-name'] = 'ArmApplicationNotificationEndpoint';
-      $.ApplicationNotificationPolicy['x-ms-client-name'] = 'ArmApplicationNotificationPolicy';
-      $.ApplicationPackageContact['x-ms-client-name'] = 'ArmApplicationPackageContact';
-      $.ApplicationPackageSupportUrls['x-ms-client-name'] = 'ArmApplicationPackageSupportUrls';
-      $.ApplicationPackageSupportUrls.properties.governmentCloud['x-ms-client-name'] = 'AzureGovernmentUri';
-      $.ApplicationPackageSupportUrls.properties.publicAzure['x-ms-client-name'] = 'AzurePublicCloudUri';
-      $.ApplicationPolicy['x-ms-client-name'] = 'ArmApplicationPolicy';
-      $.ApplicationPropertiesPatchable['x-ms-client-name'] = 'ArmApplicationPropertiesPatchable';
-      $.ApplicationArtifactName['x-ms-enum'].name = 'ArmApplicationArtifactName';
-      $.ApplicationArtifactType['x-ms-enum'].name = 'ArmApplicationArtifactType';
-      $.ApplicationDefinitionArtifactName['x-ms-enum'].name = 'ArmApplicationDefinitionArtifactName';
-      $.ApplicationLockLevel['x-ms-enum'].name = 'ArmApplicationLockLevel';
-      $.ApplicationManagementMode['x-ms-enum'].name = 'ArmApplicationManagementMode';
-      $.ApplicationJitAccessPolicy.properties.maximumJitAccessDuration['format'] = 'duration';
-      $.JitSchedulingPolicy.properties.duration['format'] = 'duration';
-      $.ProvisioningState['x-ms-enum'].name = 'ResourcesProvisioningState';
-      $.ProvisioningState['x-ms-client-name'] = 'ResourcesProvisioningState';
-      $.userAssignedResourceIdentity.properties.principalId.format = 'uuid';
-      $.userAssignedResourceIdentity['x-ms-client-name'] = 'ArmApplicationUserAssignedIdentity';
-      $.ApplicationProperties.properties.applicationDefinitionId['x-ms-format'] = 'arm-id';
-      $.ApplicationProperties.properties.managedResourceGroupId['x-ms-format'] = 'arm-id';
-      $.ApplicationPropertiesPatchable.properties.applicationDefinitionId['x-ms-format'] = 'arm-id';
-      $.ApplicationPropertiesPatchable.properties.managedResourceGroupId['x-ms-format'] = 'arm-id';
   - from: resources.json
     where: $.definitions
     transform: >
@@ -485,9 +410,8 @@ These settings apply only when `--tag=package-resources-2025-04` is specified on
 
 ```yaml $(tag) == 'package-resources-2025-04'
 input-file:
-    - https://github.com/Azure/azure-rest-api-specs/blob/778b6f8c84f4d62e66f054e3876acff30e5bd4f9/specification/resources/resource-manager/Microsoft.Resources/stable/2021-05-01/templateSpecs.json
+    # Managed applications and template specs are preserved in Custom/Legacy/Resources.
     - https://github.com/Azure/azure-rest-api-specs/blob/778b6f8c84f4d62e66f054e3876acff30e5bd4f9/specification/resources/resource-manager/Microsoft.Resources/stable/2023-08-01/deploymentScripts.json
     - https://github.com/Azure/azure-rest-api-specs/blob/778b6f8c84f4d62e66f054e3876acff30e5bd4f9/specification/resources/resource-manager/Microsoft.Resources/stable/2025-04-01/resources.json
-    - https://github.com/Azure/azure-rest-api-specs/blob/778b6f8c84f4d62e66f054e3876acff30e5bd4f9/specification/resources/resource-manager/Microsoft.Solutions/stable/2019-07-01/managedapplications.json
     - https://github.com/Azure/azure-rest-api-specs/blob/778b6f8c84f4d62e66f054e3876acff30e5bd4f9/specification/resources/resource-manager/Microsoft.Resources/stable/2024-08-01/dataBoundaries.json
 ```
