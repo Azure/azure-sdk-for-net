@@ -1,0 +1,451 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Net.Sockets;
+using System.Threading;
+using System.Threading.Tasks;
+using Azure.Core;
+using Azure.Core.Pipeline;
+using Azure.Core.TestFramework;
+using Azure.Security.ConfidentialLedger.Models;
+using NUnit.Framework;
+
+namespace Azure.Security.ConfidentialLedger.Tests
+{
+    public class ConfidentialLedgerSetClientTests : ClientTestBase
+    {
+        private const string First = "first.confidential-ledger.azure.com";
+        private const string Second = "second.confidential-ledger.azure.com";
+        private const string Collection = "orders:+ &/%#";
+        private static readonly ConfidentialLedgerDestination A = ConfidentialLedgerDestination.ReadWrite(new Uri("https://" + First));
+        private static readonly ConfidentialLedgerDestination B = ConfidentialLedgerDestination.ReadWrite(new Uri("https://" + Second));
+        private static readonly ConfidentialLedgerDestination History = ConfidentialLedgerDestination.Read(new Uri("https://history.confidential-ledger.azure.com"));
+        private TimeSpan _elapsed;
+
+        public ConfidentialLedgerSetClientTests(bool isAsync) : base(isAsync) { }
+
+#if NET8_0_OR_GREATER
+        [Test]
+        public Task ConcurrentRotationAndFailedIdentityLookup() =>
+            Ledger.Tests.LedgerTlsScenarios.RefreshUnderLoadAsync(ConfidentialLedgerCertificateTrustStore.IsChainRootedIn);
+
+        [Test]
+        public Task MutualTlsReissuanceRotationAndResponseLoss() =>
+            Ledger.Tests.LedgerTlsScenarios.ExchangeAsync(IsAsync, true, ConfidentialLedgerCertificateTrustStore.IsChainRootedIn);
+#endif
+
+        private ConfidentialLedgerSetClient CreateClient(MockTransport transport, ConfidentialLedgerSetClientOptions options = null,
+            ConfidentialLedgerDestination[] destinations = null, TokenCredential credential = null)
+        {
+            options ??= new ConfidentialLedgerSetClientOptions { MaxAdditionalPasses = 0 };
+            options.Settings.TestTransport = _ => transport;
+            options.Settings.Clock = () => _elapsed;
+            options.Settings.TestDelay = delay => _elapsed += delay;
+            return new ConfidentialLedgerSetClient(destinations ?? new[] { A, B, History }, credential ?? new MockCredential(), options);
+        }
+
+        private static MockResponse Accepted(string id = "7.42") =>
+            new MockResponse(200).AddHeader("x-ms-ccf-transaction-id", id).SetContent("{\"collectionId\":\"subledger:0\"}");
+
+        private static MockResponse Status(string state, string id = "7.42") =>
+            new MockResponse(200).SetContent($"{{\"state\":\"{state}\",\"transactionId\":\"{id}\"}}");
+
+        private async Task<ConfidentialLedgerWriteOperation> WriteAsync(ConfidentialLedgerSetClient client, WaitUntil wait = WaitUntil.Started,
+            string name = null, CancellationToken cancellationToken = default)
+        {
+            var entry = new LedgerEntry("record");
+            if (name != null)
+            {
+                return IsAsync ? await client.PostLedgerEntryAsync(wait, name, entry, cancellationToken: cancellationToken)
+                    : client.PostLedgerEntry(wait, name, entry, cancellationToken: cancellationToken);
+            }
+            return IsAsync ? await client.PostLedgerEntryAsync(wait, entry, cancellationToken: cancellationToken)
+                : client.PostLedgerEntry(wait, entry, cancellationToken: cancellationToken);
+        }
+
+        [Test]
+        public async Task AuthenticatedPrimaryRedirectRetainsQueryAndBody()
+        {
+            var bodies = new List<byte[]>();
+            var transport = new MockTransport(request =>
+            {
+                using var buffer = new MemoryStream();
+                request.Content.WriteTo(buffer, default);
+                bodies.Add(buffer.ToArray());
+                return bodies.Count == 1
+                    ? new MockResponse(307).AddHeader("Location", "https://node-1." + First + "/app/transactions")
+                    : new MockResponse(200).AddHeader("x-ms-ccf-transaction-id", "3.9").SetContent($"{{\"collectionId\":\"{Collection}\"}}");
+            });
+            using var client = CreateClient(transport);
+            var entry = new LedgerEntry("record");
+            var operation = IsAsync ? await client.PostLedgerEntryAsync(WaitUntil.Started, entry, Collection, "a,b")
+                : client.PostLedgerEntry(WaitUntil.Started, entry, Collection, "a,b");
+
+            Assert.AreEqual("first", operation.Reference.LedgerName);
+            Assert.AreEqual("3.9", operation.Reference.TransactionId);
+            Assert.AreEqual(Collection, ConfidentialLedgerEntryReference.Parse(operation.Id).CollectionId);
+            Assert.AreEqual(200, operation.GetRawResponse().Status);
+            Assert.IsFalse(operation.HasCompleted);
+            Assert.AreEqual(2, transport.Requests.Count);
+            Assert.AreEqual("node-1." + First, transport.Requests[1].Uri.Host);
+            Assert.AreEqual(bodies[0], bodies[1]);
+            Assert.IsNotEmpty(bodies[0]);
+            foreach (var request in transport.Requests)
+            {
+                Assert.AreEqual(RequestMethod.Post, request.Method);
+                Assert.IsTrue(request.Headers.TryGetValue("Authorization", out var header));
+                StringAssert.StartsWith("Bearer ", header);
+                Assert.AreEqual("?api-version=2026-02-23&collectionId=" + Uri.EscapeDataString(Collection) + "&tags=a%2Cb", request.Uri.ToUri().Query);
+                Assert.AreEqual(transport.Requests[0].ClientRequestId, request.ClientRequestId);
+            }
+        }
+
+        [Test]
+        public async Task RetryOnRefusalButNotAfterUnknownExecution()
+        {
+            int n = 0;
+            var transport = new MockTransport(_ => ++n == 1 ? throw new SocketException((int)SocketError.ConnectionRefused) : Accepted());
+            using var client = CreateClient(transport);
+            Assert.AreEqual("second", (await WriteAsync(client)).Reference.LedgerName);
+            Assert.AreEqual(new[] { First, Second }, transport.Requests.Select(r => r.Uri.Host));
+
+            var lost = new MockTransport(r => r.Uri.Host == First ? throw new IOException("Response lost") : Accepted());
+            using var ordered = CreateClient(lost, new ConfidentialLedgerSetClientOptions { WriteStrategy = ConfidentialLedgerWriteStrategy.Ordered });
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(ordered));
+            Assert.AreEqual(ConfidentialLedgerWriteOutcome.Uncertain, error.Outcome);
+            Assert.AreEqual(new[] { "first" }, error.UncertainAttempts);
+            Assert.AreEqual(1, lost.Requests.Count);
+            Assert.AreEqual("second", (await WriteAsync(ordered)).Reference.LedgerName);
+        }
+
+        [Test]
+        public void ClaimsChallengeAndApplicationRejectionNeverMoveTheWrite()
+        {
+            var transport = new MockTransport(new MockResponse(401)
+                .AddHeader("WWW-Authenticate", "Bearer authorization_uri=\"https://login.microsoftonline.com/\", error=\"insufficient_claims\", claims=\"e30=\""), Accepted());
+            using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions { IsAmbiguousWriteRetryEnabled = true });
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client));
+            Assert.AreEqual(401, error.Status);
+            Assert.AreEqual(ConfidentialLedgerWriteOutcome.Rejected, error.Outcome);
+            Assert.AreEqual(First, transport.SingleRequest.Uri.Host);
+        }
+
+        [Test]
+        public void CredentialFailureIsNotClassifiedAsAConnectionFailure()
+        {
+            var credential = new MockCredential { GetTokenCallback = (_, _) => throw new IOException("Token unavailable") };
+            var transport = new MockTransport(Accepted());
+            using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions { IsAmbiguousWriteRetryEnabled = true }, credential: credential);
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client));
+            Assert.AreEqual(ConfidentialLedgerWriteOutcome.NotSubmitted, error.Outcome);
+            Assert.AreEqual("first", error.LedgerName);
+            Assert.IsEmpty(error.UncertainAttempts);
+            Assert.IsEmpty(transport.Requests);
+        }
+
+        [Test]
+        public void AttemptTimeoutDuringSendPreservesUncertaintyWithoutOverlappingAnotherSend()
+        {
+            var transport = MockTransport.FromMessageCallback(message =>
+            {
+                if (!message.CancellationToken.WaitHandle.WaitOne(TimeSpan.FromSeconds(5)))
+                {
+                    throw new InvalidOperationException("The attempt did not receive cancellation.");
+                }
+                throw new OperationCanceledException(message.CancellationToken);
+            });
+            using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions { AttemptTimeout = TimeSpan.FromMilliseconds(200) });
+            var elapsed = Stopwatch.StartNew();
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client));
+            Assert.IsInstanceOf<TimeoutException>(error.InnerException);
+            Assert.AreEqual(ConfidentialLedgerWriteOutcome.Uncertain, error.Outcome);
+            Assert.AreEqual(new[] { "first" }, error.UncertainAttempts);
+            Assert.AreEqual(First, transport.SingleRequest.Uri.Host);
+            Assert.Less(elapsed.Elapsed, TimeSpan.FromSeconds(5));
+        }
+
+        [Test]
+        public async Task ChildRetainsNativeRetriesAndNeverUsesAnotherLedger()
+        {
+            var transport = new MockTransport(new MockResponse(503), Accepted());
+            using var client = CreateClient(transport);
+            var child = client.GetLedgerClient("first");
+            var entry = new LedgerEntry("record");
+            var result = IsAsync ? await child.CreateLedgerEntryAsync(entry) : child.CreateLedgerEntry(entry);
+            Assert.AreEqual("7.42", result.Value.TransactionId);
+            Assert.AreEqual(new[] { First, First }, transport.Requests.Select(r => r.Uri.Host));
+        }
+
+        [Test]
+        public async Task ChildRequestPoliciesRunOnTheAuthenticatedPrimaryHop()
+        {
+            var transport = new MockTransport(new MockResponse(307).AddHeader("Location", "https://node." + First + "/app/transactions"), Accepted());
+            using var client = CreateClient(transport);
+            var child = client.GetLedgerClient("first");
+            var context = new RequestContext();
+            context.AddPolicy(new StampHostPolicy(), HttpPipelinePosition.PerRetry);
+            using var content = RequestContent.Create("{}");
+            using var response = IsAsync ? await child.CreateLedgerEntryAsync(content, context: context) : child.CreateLedgerEntry(content, context: context);
+            Assert.AreEqual(2, transport.Requests.Count);
+            var primary = transport.Requests.Last();
+            Assert.IsTrue(primary.Headers.Contains("Authorization"));
+            Assert.IsTrue(primary.Headers.TryGetValue("x-test-host", out string host));
+            Assert.AreEqual("node." + First, host);
+        }
+
+        private sealed class StampHostPolicy : HttpPipelineSynchronousPolicy
+        {
+            public override void OnSendingRequest(HttpMessage message) =>
+                message.Request.Headers.SetValue("x-test-host", message.Request.Uri.Host);
+        }
+
+        [TestCase(null, "subledger:0")]
+        [TestCase("other", null)]
+        public void CancellationStillReconcilesTheReturnedCollection(string collection, string expected)
+        {
+            using var source = new CancellationTokenSource();
+            var transport = new MockTransport(_ =>
+            {
+                source.Cancel();
+                return Accepted();
+            });
+            using var client = CreateClient(transport);
+            var entry = new LedgerEntry("event");
+            var error = Assert.CatchAsync<OperationCanceledException>(async () =>
+            {
+                if (IsAsync)
+                {
+                    await client.PostLedgerEntryAsync(WaitUntil.Completed, entry, collection, cancellationToken: source.Token);
+                }
+                else
+                {
+                    client.PostLedgerEntry(WaitUntil.Completed, entry, collection, cancellationToken: source.Token);
+                }
+            });
+            var context = (ConfidentialLedgerWriteException)error.InnerException;
+            Assert.AreEqual("7.42", context.TransactionId);
+            Assert.AreEqual(expected == null, context.Reference == null);
+            Assert.AreEqual(expected, context.Reference?.CollectionId);
+            Assert.AreEqual(First, transport.SingleRequest.Uri.Host);
+        }
+
+        [Test]
+        public void EarlierUncertaintySurvivesDefinitiveInvalidation()
+        {
+            var transport = new MockTransport(new MockResponse(503), Accepted(),
+                new MockResponse(404).SetContent("{\"error\":{\"code\":\"InvalidTransactionId\"}}"), Accepted());
+            using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions { IsAmbiguousWriteRetryEnabled = true });
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, WaitUntil.Completed));
+            Assert.AreEqual(ConfidentialLedgerWriteOutcome.Invalidated, error.Outcome);
+            Assert.AreEqual("second", error.Reference.LedgerName);
+            Assert.AreEqual("7.42", error.TransactionId);
+            Assert.AreEqual("InvalidTransactionId", error.ErrorCode);
+            Assert.AreEqual(new[] { "first" }, error.UncertainAttempts);
+            Assert.AreEqual(new[] { First, Second, Second }, transport.Requests.Select(r => r.Uri.Host));
+            Assert.AreEqual(RequestMethod.Get, transport.Requests.Last().Method);
+        }
+
+        [Test]
+        public async Task ResumeUsesOriginalLedgerAfterMembershipChange()
+        {
+            var transport = new MockTransport(Accepted(), new MockResponse(406),
+                new MockResponse(404).SetContent("{\"error\":{\"code\":\"UnknownLedgerEntry\"}}"),
+                Status("Pending"), Status("Committed").AddHeader("x-ms-ccf-transaction-id", "9.99"));
+            string saved;
+            using (var first = CreateClient(transport))
+            {
+                var operation = await WriteAsync(first);
+                saved = operation.Id;
+                Assert.AreEqual("subledger:0", operation.Reference.CollectionId);
+                Assert.AreEqual(1, transport.Requests.Count);
+            }
+            using var replacement = CreateClient(transport, destinations: new[] { B, ConfidentialLedgerDestination.Read(A.Endpoint) });
+            var resumed = new ConfidentialLedgerWriteOperation(replacement, saved);
+            Assert.Throws<InvalidOperationException>(() => resumed.GetRawResponse());
+            var response = IsAsync ? await resumed.WaitForCompletionAsync() : resumed.WaitForCompletion();
+            Assert.IsTrue(resumed.HasValue);
+            Assert.AreEqual("7.42", response.Value.WriteResult.TransactionId);
+            Assert.AreEqual("subledger:0", response.Value.WriteResult.CollectionId);
+            Assert.AreEqual(saved, resumed.Id);
+            Assert.AreEqual(5, transport.Requests.Count);
+            foreach (var request in transport.Requests.Skip(1))
+            {
+                Assert.AreEqual(RequestMethod.Get, request.Method);
+                Assert.AreEqual(First, request.Uri.Host);
+                Assert.AreEqual("/app/transactions/7.42/status", request.Uri.Path);
+            }
+        }
+
+        [TestCase("Unexpected", "7.42")]
+        [TestCase("Committ\\u0000ed", "7.42")]
+        [TestCase("Committed", "7.43")]
+        public void UnexpectedStatusIsNotCommitment(string state, string id)
+        {
+            var transport = new MockTransport(Accepted(), Status(state, id));
+            using var client = CreateClient(transport);
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, WaitUntil.Completed));
+            Assert.AreEqual(ConfidentialLedgerWriteOutcome.Accepted, error.Outcome);
+            Assert.AreEqual("7.42", error.Reference.TransactionId);
+            Assert.AreEqual(2, transport.Requests.Count);
+        }
+
+        [TestCase(404, "{\"error\":{\"code\":\"UnknownLedgerEntry\",\"code\":\"InvalidTransactionId\"}}")]
+        [TestCase(200, "{\"transactionId\":\"7.42\",\"state\":\"Pending\",\"state\":\"Committed\"}")]
+        public async Task ContradictoryStatusCannotFinalizeTheOperation(int status, string content)
+        {
+            var transport = new MockTransport(Accepted(), new MockResponse(status).SetContent(content), Status("Committed"));
+            using var client = CreateClient(transport);
+            var operation = await WriteAsync(client);
+            if (status == 404)
+            {
+                await operation.UpdateStatusAsync();
+            }
+            else
+            {
+                var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(async () => await operation.UpdateStatusAsync());
+                Assert.AreEqual(ConfidentialLedgerWriteOutcome.Accepted, error.Outcome);
+            }
+            Assert.IsFalse(operation.HasCompleted);
+            Assert.AreEqual("7.42", (await operation.WaitForCompletionAsync()).Value.Reference.TransactionId);
+            Assert.AreEqual(1, transport.Requests.Count(r => r.Method == RequestMethod.Post));
+        }
+
+        [Test]
+        public void PollingNotFoundIsBoundedAndNeverImpliesRollback()
+        {
+            var transport = new MockTransport(Accepted(), new MockResponse(404), new MockResponse(404), new MockResponse(404), new MockResponse(404));
+            using var client = CreateClient(transport);
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, WaitUntil.Completed));
+            Assert.AreEqual(ConfidentialLedgerWriteOutcome.Accepted, error.Outcome);
+            Assert.AreEqual(404, error.Status);
+            Assert.AreEqual(5, transport.Requests.Count);
+        }
+
+        [TestCase("FrontendNotOpen", "second")]
+        [TestCase("UnknownLedgerEntry", "first")]
+        public async Task ClosedFrontendDuringPollingOnlyMovesLaterWrites(string code, string next)
+        {
+            var failure = new MockResponse(404).SetContent($"{{\"error\":{{\"code\":\"{code}\"}}}}");
+            var transport = new MockTransport(Accepted(), failure, Accepted(), Status("Committed"));
+            using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions { WriteStrategy = ConfidentialLedgerWriteStrategy.Ordered });
+            var operation = await WriteAsync(client, name: "first");
+            var response = IsAsync ? await operation.UpdateStatusAsync() : operation.UpdateStatus();
+            Assert.AreEqual(404, response.Status);
+            Assert.IsFalse(operation.HasCompleted);
+            Assert.AreEqual(next, (await WriteAsync(client)).Reference.LedgerName);
+            var result = IsAsync ? await operation.WaitForCompletionAsync() : operation.WaitForCompletion();
+            Assert.AreEqual("first", result.Value.Reference.LedgerName);
+            Assert.AreEqual(First, transport.Requests.Last().Uri.Host);
+        }
+
+        [Test]
+        public async Task TransientFailureBreaksTheSequenceOfNotFoundResponses()
+        {
+            var transport = new MockTransport(Accepted(), new MockResponse(404), new MockResponse(404), new MockResponse(503),
+                new MockResponse(404), new MockResponse(404), Status("Committed"));
+            using var client = CreateClient(transport);
+            var operation = await WriteAsync(client, WaitUntil.Completed);
+            Assert.AreEqual("7.42", operation.Value.Reference.TransactionId);
+            Assert.AreEqual(1, transport.Requests.Count(r => r.Method == RequestMethod.Post));
+            Assert.That(transport.Requests.Select(r => r.Uri.Host), Is.All.EqualTo(First));
+        }
+
+        [TestCase(null, First)]
+        [TestCase("FrontendNotOpen", First)]
+        [TestCase("NotFound", "node-1." + First)]
+        public async Task PrimaryCacheIsPerLedgerAndClearedWhenTheNodeIsUnavailable(string code, string nextHost)
+        {
+            int request = 0;
+            var transport = new MockTransport(_ => ++request switch
+            {
+                1 => new MockResponse(308).AddHeader("Location", "https://node-1." + First + "/app/transactions"),
+                4 when code == null => throw new SocketException((int)SocketError.ConnectionRefused),
+                4 => new MockResponse(404).SetContent($"{{\"error\":{{\"code\":\"{code}\"}}}}"),
+                _ => Accepted()
+            });
+            using var client = CreateClient(transport);
+            await WriteAsync(client, name: "first");
+            await WriteAsync(client, name: "second");
+            Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, name: "first"));
+            await WriteAsync(client, name: "first");
+            Assert.AreEqual(new[] { First, "node-1." + First, Second, "node-1." + First, nextHost }, transport.Requests.Select(r => r.Uri.Host));
+        }
+
+        [TestCase(200, null, "{}")]
+        [TestCase(200, "not-an-id", "{}")]
+        [TestCase(200, "7.42", "{\"collectionId\":\"orders\",\"collectionId\":\"other\"}")]
+        [TestCase(500, "7.42", "{}")]
+        public void AcceptancePreventsReplayEvenWithMalformedOrFailedResponse(int status, string id, string body)
+        {
+            var response = new MockResponse(status).SetContent(body);
+            if (id != null)
+            {
+                response.AddHeader("x-ms-ccf-transaction-id", id);
+            }
+            var transport = new MockTransport(response, Accepted());
+            using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions { IsAmbiguousWriteRetryEnabled = true });
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client));
+            Assert.AreEqual(ConfidentialLedgerWriteOutcome.Accepted, error.Outcome);
+            Assert.AreEqual(id == "7.42" ? id : null, error.TransactionId);
+            Assert.AreEqual(status == 500 ? id : null, error.Reference?.TransactionId);
+            Assert.AreEqual(1, transport.Requests.Count);
+        }
+
+        [Test]
+        public async Task NamedCompletionOutageChangesOnlySubsequentAutomaticPlacement()
+        {
+            var transport = new MockTransport(Accepted(), new MockResponse(503).AddHeader("Retry-After", "120"), Accepted());
+            using var client = CreateClient(transport, new ConfidentialLedgerSetClientOptions { WriteStrategy = ConfidentialLedgerWriteStrategy.Ordered });
+            var error = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(() => WriteAsync(client, WaitUntil.Completed, "first"));
+            Assert.AreEqual("first", error.Reference.LedgerName);
+            var resumed = new ConfidentialLedgerWriteOperation(client, error.Reference.ToString());
+            var blocked = Assert.ThrowsAsync<ConfidentialLedgerWriteException>(async () => await resumed.UpdateStatusAsync());
+            Assert.IsInstanceOf<TimeoutException>(blocked.InnerException);
+            Assert.AreEqual(error.Reference.ToString(), blocked.Reference.ToString());
+            Assert.AreEqual("second", (await WriteAsync(client)).Reference.LedgerName);
+            Assert.AreEqual(new[] { First, First, Second }, transport.Requests.Select(r => r.Uri.Host));
+        }
+
+        [Test]
+        public async Task ReadsDoNotConsultOtherLedgersAndPagesCannotEscape()
+        {
+            var transport = new MockTransport(r => new MockResponse(200).SetContent(
+                $"{{\"state\":\"Ready\",\"entry\":{{\"contents\":\"{r.Uri.Host}\",\"transactionId\":\"7.42\"}}}}"));
+            using var client = CreateClient(transport);
+            foreach (var destination in new[] { A, B })
+            {
+                var reference = new ConfidentialLedgerEntryReference(destination.LedgerName, "7.42", Collection);
+                var response = IsAsync ? await client.GetLedgerEntryAsync(reference) : client.GetLedgerEntry(reference);
+                Assert.AreEqual(destination.Endpoint.Host, response.Value.Entry.Contents);
+                StringAssert.Contains(Uri.EscapeDataString(Collection), transport.Requests.Last().Uri.ToUri().Query);
+            }
+            var first = client.GetLedgerClient("first");
+            Assert.Throws<InvalidDataException>(() => first.GetLedgerEntries().AsPages(B.Endpoint + "app/transactions").First());
+            Assert.AreEqual(2, transport.Requests.Count);
+        }
+
+        [Test]
+        public void RejectUnknownDestinationAndHooksBeforeSending()
+        {
+            var transport = new MockTransport(Accepted());
+            using var client = CreateClient(transport);
+            Assert.Throws<ArgumentNullException>(() => client.PostLedgerEntry(WaitUntil.Started, null, new LedgerEntry("x")));
+            Assert.Throws<ArgumentException>(() => client.PostLedgerEntry(WaitUntil.Started, "missing", new LedgerEntry("x")));
+            var reference = new ConfidentialLedgerEntryReference("missing", "7.42");
+            var error = IsAsync ? Assert.ThrowsAsync<ArgumentException>(() => client.GetLedgerEntryAsync(reference))
+                : Assert.Throws<ArgumentException>(() => client.GetLedgerEntry(reference));
+            Assert.AreEqual("reference", error.ParamName);
+            Assert.Throws<ArgumentException>(() => client.PostLedgerEntry(WaitUntil.Started,
+                new LedgerEntry("x") { PostHooks = { new UserDefinedFunctionHook("example") } }));
+            Assert.Throws<FormatException>(() => ConfidentialLedgerEntryReference.Parse("7.42"));
+            Assert.Throws<FormatException>(() => ConfidentialLedgerEntryReference.Parse(
+                "{\"v\":1,\"product\":\"MST\",\"ledger\":\"first\",\"entryId\":\"7.42\"}"));
+            Assert.IsEmpty(transport.Requests);
+        }
+    }
+}
