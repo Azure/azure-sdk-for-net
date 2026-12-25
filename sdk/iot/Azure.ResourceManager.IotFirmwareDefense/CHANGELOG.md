@@ -1,14 +1,16 @@
 # Release History
 
-## 1.2.0-beta.1 (Unreleased)
+## 1.2.0-beta.1 (2026-12-24)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Updated Microsoft.IoTFirmwareDefense to API version `2026-10-01-preview`.
+- Added latest-CVE rescan results and summaries, including changes since the previous analysis, known exploited vulnerabilities, and CVE database update timestamps.
+- Added unsafe function call analysis results and summaries.
 
 ### Other Changes
+
+- Migrated SDK generation to TypeSpec in the existing package and namespace.
 
 ## 1.1.1 (2026-06-13)
 
