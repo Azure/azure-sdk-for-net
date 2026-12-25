@@ -34,9 +34,12 @@ namespace Azure.ResourceManager.Network.Models
         /// <param name="hostName"> Server name indication to be sent to the backend servers for Tls protocol. </param>
         /// <param name="pickHostNameFromBackendAddress"> Whether to pick server name indication from the host name of the backend server for Tls protocol. Default value is false. </param>
         /// <param name="isL4ClientIPPreservationEnabled"> Whether to send Proxy Protocol header to backend servers over TCP or TLS protocols. Default value is false. </param>
+        /// <param name="pickServerNameIndicationFromBackendAddress"> Whether to pick server name indication from the backend server name for Tls protocol. Default value is false. </param>
+        /// <param name="isValidateCertChainAndExpiryEnabled"> Verify or skip both chain and expiry validations of the certificate on the backend server. Default is set to true. </param>
+        /// <param name="isValidateSniEnabled"> When enabled, verifies if the Common Name of the certificate provided by the backend server matches the Server Name Indication (SNI) value. Default value is true. </param>
         /// <param name="provisioningState"> The provisioning state of the backend HTTP settings resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationGatewayBackendSettingsPropertiesFormat(int? port, ApplicationGatewayProtocol? protocol, int? timeoutInSeconds, NetworkSubResource probe, IList<WritableSubResource> trustedRootCertificates, string hostName, bool? pickHostNameFromBackendAddress, bool? isL4ClientIPPreservationEnabled, NetworkProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationGatewayBackendSettingsPropertiesFormat(int? port, ApplicationGatewayProtocol? protocol, int? timeoutInSeconds, NetworkSubResource probe, IList<WritableSubResource> trustedRootCertificates, string hostName, bool? pickHostNameFromBackendAddress, bool? isL4ClientIPPreservationEnabled, bool? pickServerNameIndicationFromBackendAddress, bool? isValidateCertChainAndExpiryEnabled, bool? isValidateSniEnabled, NetworkProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Port = port;
             Protocol = protocol;
@@ -46,6 +49,9 @@ namespace Azure.ResourceManager.Network.Models
             HostName = hostName;
             PickHostNameFromBackendAddress = pickHostNameFromBackendAddress;
             IsL4ClientIPPreservationEnabled = isL4ClientIPPreservationEnabled;
+            PickServerNameIndicationFromBackendAddress = pickServerNameIndicationFromBackendAddress;
+            IsValidateCertChainAndExpiryEnabled = isValidateCertChainAndExpiryEnabled;
+            IsValidateSniEnabled = isValidateSniEnabled;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -81,6 +87,18 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Whether to send Proxy Protocol header to backend servers over TCP or TLS protocols. Default value is false. </summary>
         [WirePath("enableL4ClientIpPreservation")]
         public bool? IsL4ClientIPPreservationEnabled { get; set; }
+
+        /// <summary> Whether to pick server name indication from the backend server name for Tls protocol. Default value is false. </summary>
+        [WirePath("pickServerNameIndicationFromBackendAddress")]
+        public bool? PickServerNameIndicationFromBackendAddress { get; set; }
+
+        /// <summary> Verify or skip both chain and expiry validations of the certificate on the backend server. Default is set to true. </summary>
+        [WirePath("validateCertChainAndExpiry")]
+        public bool? IsValidateCertChainAndExpiryEnabled { get; set; }
+
+        /// <summary> When enabled, verifies if the Common Name of the certificate provided by the backend server matches the Server Name Indication (SNI) value. Default value is true. </summary>
+        [WirePath("validateSNI")]
+        public bool? IsValidateSniEnabled { get; set; }
 
         /// <summary> The provisioning state of the backend HTTP settings resource. </summary>
         [WirePath("provisioningState")]

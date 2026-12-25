@@ -25,11 +25,15 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterProperties"/>. </summary>
         /// <param name="provisioningState"> The provisioning state of the scope assignment resource. </param>
         /// <param name="perimeterGuid"> perimeter guid of the network security perimeter. </param>
+        /// <param name="createMode"> The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation. </param>
+        /// <param name="remotePerimeterId"> The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}". </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkSecurityPerimeterProperties(NetworkSecurityPerimeterProvisioningState? provisioningState, Guid? perimeterGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetworkSecurityPerimeterProperties(NetworkSecurityPerimeterProvisioningState? provisioningState, Guid? perimeterGuid, NetworkSecurityPerimeterCreateMode? createMode, string remotePerimeterId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             PerimeterGuid = perimeterGuid;
+            CreateMode = createMode;
+            RemotePerimeterId = remotePerimeterId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -40,5 +44,13 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> perimeter guid of the network security perimeter. </summary>
         [WirePath("perimeterGuid")]
         public Guid? PerimeterGuid { get; }
+
+        /// <summary> The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation. </summary>
+        [WirePath("createMode")]
+        public NetworkSecurityPerimeterCreateMode? CreateMode { get; set; }
+
+        /// <summary> The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}". </summary>
+        [WirePath("remotePerimeterId")]
+        public string RemotePerimeterId { get; set; }
     }
 }

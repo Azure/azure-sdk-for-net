@@ -78,6 +78,24 @@ namespace Azure.ResourceManager.Network.Models
             }
         }
 
+        /// <summary> Server name indication for TLS protocol probe. </summary>
+        [WirePath("properties.serverNameIndication")]
+        public string ServerNameIndication
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ServerNameIndication;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayProbePropertiesFormat();
+                }
+                Properties.ServerNameIndication = value;
+            }
+        }
+
         /// <summary> Relative path of probe. Valid path starts from '/'. Probe is sent to &lt;Protocol&gt;://&lt;host&gt;:&lt;port&gt;&lt;path&gt;. </summary>
         [WirePath("properties.path")]
         public string Path
@@ -237,6 +255,24 @@ namespace Azure.ResourceManager.Network.Models
                     Properties = new ApplicationGatewayProbePropertiesFormat();
                 }
                 Properties.IsProbeProxyProtocolHeaderEnabled = value;
+            }
+        }
+
+        /// <summary> Whether to pick server name indication from the backend settings for Tls protocol. Default value is true. </summary>
+        [WirePath("properties.pickServerNameIndicationFromBackendSettings")]
+        public bool? PickServerNameIndicationFromBackendSettings
+        {
+            get
+            {
+                return Properties is null ? default : Properties.PickServerNameIndicationFromBackendSettings;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayProbePropertiesFormat();
+                }
+                Properties.PickServerNameIndicationFromBackendSettings = value;
             }
         }
 

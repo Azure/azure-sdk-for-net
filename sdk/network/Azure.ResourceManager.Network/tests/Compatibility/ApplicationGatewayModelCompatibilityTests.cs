@@ -17,6 +17,58 @@ namespace Azure.ResourceManager.Network.Tests
     [NUnit.Framework.Category("Compatibility")]
     public class ApplicationGatewayModelCompatibilityTests
     {
+        [Test]
+        public void OnDemandProbeFactoryPreservesReleasedPositionalAndOptionalArguments()
+        {
+            var shortProbe = ArmNetworkModelFactory.ApplicationGatewayOnDemandProbe(null, "host", "/");
+            Assert.That(shortProbe.Host, Is.EqualTo("host"));
+            Assert.That(shortProbe.Path, Is.EqualTo("/"));
+            Assert.That(shortProbe.ServerNameIndication, Is.Null);
+            var probe = ArmNetworkModelFactory.ApplicationGatewayOnDemandProbe(null, "host", "/", 30);
+            Assert.That(probe.Path, Is.EqualTo("/"));
+            Assert.That(probe.Timeout, Is.EqualTo(30));
+            var named = ArmNetworkModelFactory.ApplicationGatewayOnDemandProbe(
+                path: "/health", serverNameIndication: "tls.test", pickServerNameIndicationFromBackendSettings: true);
+            Assert.That(named.Path, Is.EqualTo("/health"));
+            Assert.That(named.ServerNameIndication, Is.EqualTo("tls.test"));
+            Assert.That(named.PickServerNameIndicationFromBackendSettings, Is.True);
+        }
+
+        [Test]
+        public void ProbeFactoryPreservesReleasedPositionalAndOptionalArguments()
+        {
+            var probe = ArmNetworkModelFactory.ApplicationGatewayProbe(null, "probe", null, ApplicationGatewayProtocol.Https, "host", "/", 30);
+            Assert.That(probe.Host, Is.EqualTo("host"));
+            Assert.That(probe.Path, Is.EqualTo("/"));
+            Assert.That(probe.IntervalInSeconds, Is.EqualTo(30));
+            Assert.That(probe.ServerNameIndication, Is.Null);
+            var named = ArmNetworkModelFactory.ApplicationGatewayProbe(
+                port: 443, serverNameIndication: "tls.test", pickServerNameIndicationFromBackendSettings: false);
+            Assert.That(named.Port, Is.EqualTo(443));
+            Assert.That(named.ServerNameIndication, Is.EqualTo("tls.test"));
+            Assert.That(named.PickServerNameIndicationFromBackendSettings, Is.False);
+        }
+
+        [Test]
+        public void BackendSettingsFactoryPreservesReleasedPositionalAndOptionalArguments()
+        {
+            var settings = ArmNetworkModelFactory.ApplicationGatewayBackendSettings(
+                null, "backend", null, 443, ApplicationGatewayProtocol.Tls, 30, null, "host", true, false, NetworkProvisioningState.Succeeded);
+            Assert.That(settings.Port, Is.EqualTo(443));
+            Assert.That(settings.TimeoutInSeconds, Is.EqualTo(30));
+            Assert.That(settings.HostName, Is.EqualTo("host"));
+            Assert.That(settings.ProvisioningState, Is.EqualTo(NetworkProvisioningState.Succeeded));
+            Assert.That(settings.TrustedRootCertificates, Is.Empty);
+            Assert.That(settings.PickServerNameIndicationFromBackendAddress, Is.Null);
+            var named = ArmNetworkModelFactory.ApplicationGatewayBackendSettings(
+                hostName: "tls.test", pickServerNameIndicationFromBackendAddress: true,
+                isValidateCertChainAndExpiryEnabled: false, isValidateSniEnabled: true);
+            Assert.That(named.HostName, Is.EqualTo("tls.test"));
+            Assert.That(named.PickServerNameIndicationFromBackendAddress, Is.True);
+            Assert.That(named.IsValidateCertChainAndExpiryEnabled, Is.False);
+            Assert.That(named.IsValidateSniEnabled, Is.True);
+        }
+
         [TestCase(true)]
         [TestCase(false)]
         [TestCase(null)]

@@ -25,11 +25,15 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Initializes a new instance of <see cref="HubIPAddresses"/>. </summary>
         /// <param name="publicIPs"> Public IP addresses associated with azure firewall. </param>
         /// <param name="privateIPAddress"> Private IP Address associated with azure firewall. </param>
+        /// <param name="publicIPv6s"> Public IPv6 addresses associated with azure firewall. This field is optional. </param>
+        /// <param name="privateIPv6Address"> Private IPv6 Address associated with azure firewall. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HubIPAddresses(HubPublicIPAddresses publicIPs, string privateIPAddress, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HubIPAddresses(HubPublicIPAddresses publicIPs, string privateIPAddress, HubPublicIPAddresses publicIPv6s, string privateIPv6Address, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PublicIPs = publicIPs;
             PrivateIPAddress = privateIPAddress;
+            PublicIPv6s = publicIPv6s;
+            PrivateIPv6Address = privateIPv6Address;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -40,5 +44,13 @@ namespace Azure.ResourceManager.Network.Models
         /// <summary> Private IP Address associated with azure firewall. </summary>
         [WirePath("privateIPAddress")]
         public string PrivateIPAddress { get; set; }
+
+        /// <summary> Public IPv6 addresses associated with azure firewall. This field is optional. </summary>
+        [WirePath("publicIPv6s")]
+        public HubPublicIPAddresses PublicIPv6s { get; set; }
+
+        /// <summary> Private IPv6 Address associated with azure firewall. </summary>
+        [WirePath("privateIPv6Address")]
+        public string PrivateIPv6Address { get; set; }
     }
 }

@@ -14,6 +14,13 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.Network.Models
 {
+    // The flattened property is customized to ResourceIdentifier, but the factory still follows its string wire storage.
+    // Suppress that new beta signature so the factory accepts the same ARM ID type as the public property.
+    [CodeGenSuppress("NetworkSecurityPerimeterData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(NetworkSecurityPerimeterProvisioningState?), typeof(Guid?), typeof(NetworkSecurityPerimeterCreateMode?), typeof(string))]
+    // Keep the 1.18.0 positional parameter order; generation inserts new TLS settings between released optional parameters (https://github.com/Azure/azure-sdk-for-net/issues/65616).
+    [CodeGenSuppress("ApplicationGatewayProbe", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(ApplicationGatewayProtocol?), typeof(string), typeof(string), typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(bool?), typeof(bool?), typeof(int?), typeof(ApplicationGatewayProbeHealthResponseMatch), typeof(bool?), typeof(bool?), typeof(NetworkProvisioningState?), typeof(int?), typeof(ETag?))]
+    [CodeGenSuppress("ApplicationGatewayBackendSettings", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(int?), typeof(ApplicationGatewayProtocol?), typeof(int?), typeof(IEnumerable<WritableSubResource>), typeof(string), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(NetworkProvisioningState?), typeof(ResourceIdentifier), typeof(ETag?))]
+    [CodeGenSuppress("ApplicationGatewayOnDemandProbe", typeof(ApplicationGatewayProtocol?), typeof(string), typeof(string), typeof(string), typeof(int?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ApplicationGatewayProbeHealthResponseMatch), typeof(ResourceIdentifier), typeof(ResourceIdentifier))]
     // The generated 1.15.0 object-valued health factory adapter otherwise discards the supplied configuration ID.
     [CodeGenSuppress("LoadBalancerHealthPerRulePerBackendAddress", typeof(string), typeof(NetworkInterfaceIPConfigurationData), typeof(string), typeof(string))]
     // The renamed numeric wire property must not consume or discard the legacy string input.
@@ -35,6 +42,120 @@ namespace Azure.ResourceManager.Network.Models
     [CodeGenSuppress("VirtualNetworkGatewayData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ExtendedLocation), typeof(ETag?), typeof(ManagedServiceIdentity), typeof(VirtualNetworkGatewayAutoScaleBounds), typeof(IEnumerable<VirtualNetworkGatewayIPConfiguration>), typeof(VirtualNetworkGatewayType?), typeof(VpnType?), typeof(VpnGatewayGeneration?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ResourceIdentifier), typeof(VirtualNetworkGatewaySku), typeof(VpnClientConfiguration), typeof(IEnumerable<VirtualNetworkGatewayPolicyGroup>), typeof(BgpSettings), typeof(VirtualNetworkAddressSpace), typeof(Guid?), typeof(NetworkProvisioningState?), typeof(bool?), typeof(string), typeof(ResourceIdentifier), typeof(IEnumerable<VirtualNetworkGatewayNatRuleData>), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ExpressRouteGatewayAdminState?), typeof(ExpressRouteGatewayResiliencyModel?))]
     public static partial class ArmNetworkModelFactory
     {
+        // Match the typed RemotePerimeterId facade while retaining string storage for empty primary-perimeter wire values.
+        // Without this replacement, generation exposes a string parameter from the internal properties model instead.
+        /// <summary> Initializes a network security perimeter for mocking. </summary>
+        /// <param name="id"> Resource ID. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"> Resource type. </param>
+        /// <param name="systemData"> Resource metadata. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="perimeterGuid"> Perimeter GUID. </param>
+        /// <param name="createMode"> Perimeter creation mode. </param>
+        /// <param name="remotePerimeterId"> Primary perimeter resource ID, or null for a primary perimeter. </param>
+        /// <returns> A network security perimeter for mocking. </returns>
+        public static NetworkSecurityPerimeterData NetworkSecurityPerimeterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkSecurityPerimeterProvisioningState? provisioningState = default, Guid? perimeterGuid = default, NetworkSecurityPerimeterCreateMode? createMode = default, ResourceIdentifier remotePerimeterId = default)
+        {
+            return new NetworkSecurityPerimeterData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                provisioningState is null && perimeterGuid is null && createMode is null && remotePerimeterId is null ? default : new NetworkSecurityPerimeterProperties(provisioningState, perimeterGuid, createMode, remotePerimeterId, default),
+                default);
+        }
+
+        // Append new options after all released parameters so omitted and positional arguments retain their meaning.
+        /// <summary> Initializes an Application Gateway probe for mocking. </summary>
+        /// <param name="id"> Resource ID. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"> Resource type. </param>
+        /// <param name="protocol"> Probe protocol. </param>
+        /// <param name="host"> Probe host. </param>
+        /// <param name="path"> Probe path. </param>
+        /// <param name="intervalInSeconds"> Probe interval in seconds. </param>
+        /// <param name="timeoutInSeconds"> Probe timeout in seconds. </param>
+        /// <param name="unhealthyThreshold"> Failed probe threshold. </param>
+        /// <param name="pickHostNameFromBackendHttpSettings"> Whether to use the backend HTTP settings host. </param>
+        /// <param name="pickHostNameFromBackendSettings"> Whether to use the backend settings host. </param>
+        /// <param name="minServers"> Minimum number of healthy servers. </param>
+        /// <param name="match"> Healthy response criteria. </param>
+        /// <param name="isProbeProxyProtocolHeaderEnabled"> Whether to send a Proxy Protocol header. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="port"> Probe port. </param>
+        /// <param name="eTag"> Resource ETag. </param>
+        /// <param name="serverNameIndication"> Server name indication for TLS probes. </param>
+        /// <param name="pickServerNameIndicationFromBackendSettings"> Whether to use the backend settings server name indication. </param>
+        /// <returns> A probe for mocking. </returns>
+        public static ApplicationGatewayProbe ApplicationGatewayProbe(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, ApplicationGatewayProtocol? protocol = default, string host = default, string path = default, int? intervalInSeconds = default, int? timeoutInSeconds = default, int? unhealthyThreshold = default, bool? pickHostNameFromBackendHttpSettings = default, bool? pickHostNameFromBackendSettings = default, int? minServers = default, ApplicationGatewayProbeHealthResponseMatch match = default, bool? isProbeProxyProtocolHeaderEnabled = default, NetworkProvisioningState? provisioningState = default, int? port = default, ETag? eTag = default, string serverNameIndication = default, bool? pickServerNameIndicationFromBackendSettings = default)
+        {
+            return new ApplicationGatewayProbe(
+                id, default, name, resourceType,
+                protocol is null && host is null && path is null && intervalInSeconds is null && timeoutInSeconds is null && unhealthyThreshold is null && pickHostNameFromBackendHttpSettings is null && pickHostNameFromBackendSettings is null && minServers is null && match is null && isProbeProxyProtocolHeaderEnabled is null && provisioningState is null && port is null && serverNameIndication is null && pickServerNameIndicationFromBackendSettings is null ? default : new ApplicationGatewayProbePropertiesFormat(
+                    protocol, host, serverNameIndication, path, intervalInSeconds, timeoutInSeconds, unhealthyThreshold,
+                    pickHostNameFromBackendHttpSettings, pickHostNameFromBackendSettings, minServers, match,
+                    isProbeProxyProtocolHeaderEnabled, pickServerNameIndicationFromBackendSettings, provisioningState, port, default),
+                eTag);
+        }
+
+        // Append TLS options rather than shifting the released provisioning state, probe ID, and ETag arguments.
+        /// <summary> Initializes Application Gateway backend settings for mocking. </summary>
+        /// <param name="id"> Resource ID. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"> Resource type. </param>
+        /// <param name="port"> Backend port. </param>
+        /// <param name="protocol"> Backend protocol. </param>
+        /// <param name="timeoutInSeconds"> Connection timeout in seconds. </param>
+        /// <param name="trustedRootCertificates"> Trusted root certificate references. </param>
+        /// <param name="hostName"> Backend host name. </param>
+        /// <param name="pickHostNameFromBackendAddress"> Whether to use the backend address host name. </param>
+        /// <param name="isL4ClientIPPreservationEnabled"> Whether to preserve the client IP using Proxy Protocol. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="probeId"> Probe resource ID. </param>
+        /// <param name="eTag"> Resource ETag. </param>
+        /// <param name="pickServerNameIndicationFromBackendAddress"> Whether to use the backend address server name indication. </param>
+        /// <param name="isValidateCertChainAndExpiryEnabled"> Whether to validate the certificate chain and expiry. </param>
+        /// <param name="isValidateSniEnabled"> Whether to validate server name indication. </param>
+        /// <returns> Backend settings for mocking. </returns>
+        public static ApplicationGatewayBackendSettings ApplicationGatewayBackendSettings(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, int? port = default, ApplicationGatewayProtocol? protocol = default, int? timeoutInSeconds = default, IEnumerable<WritableSubResource> trustedRootCertificates = default, string hostName = default, bool? pickHostNameFromBackendAddress = default, bool? isL4ClientIPPreservationEnabled = default, NetworkProvisioningState? provisioningState = default, ResourceIdentifier probeId = default, ETag? eTag = default, bool? pickServerNameIndicationFromBackendAddress = default, bool? isValidateCertChainAndExpiryEnabled = default, bool? isValidateSniEnabled = default)
+        {
+            return new ApplicationGatewayBackendSettings(
+                id, default, name, resourceType,
+                port is null && protocol is null && timeoutInSeconds is null && trustedRootCertificates is null && hostName is null && pickHostNameFromBackendAddress is null && isL4ClientIPPreservationEnabled is null && provisioningState is null && probeId is null && pickServerNameIndicationFromBackendAddress is null && isValidateCertChainAndExpiryEnabled is null && isValidateSniEnabled is null ? default : new ApplicationGatewayBackendSettingsPropertiesFormat(
+                    port, protocol, timeoutInSeconds, probeId is null ? default : new NetworkSubResource(probeId, default),
+                    (trustedRootCertificates ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                    hostName, pickHostNameFromBackendAddress, isL4ClientIPPreservationEnabled,
+                    pickServerNameIndicationFromBackendAddress, isValidateCertChainAndExpiryEnabled, isValidateSniEnabled, provisioningState, default),
+                eTag);
+        }
+
+        // Preserve the released host/path/timeout positional calls while exposing the new TLS options at the end.
+        /// <summary> Initializes an on-demand Application Gateway probe for mocking. </summary>
+        /// <param name="protocol"> Probe protocol. </param>
+        /// <param name="host"> Probe host. </param>
+        /// <param name="path"> Probe path. </param>
+        /// <param name="timeout"> Probe timeout in seconds. </param>
+        /// <param name="pickHostNameFromBackendHttpSettings"> Whether to use the backend HTTP settings host. </param>
+        /// <param name="isProbeProxyProtocolHeaderEnabled"> Whether to send a Proxy Protocol header. </param>
+        /// <param name="match"> Healthy response criteria. </param>
+        /// <param name="backendAddressPoolId"> Backend address pool resource ID. </param>
+        /// <param name="backendHttpSettingsId"> Backend HTTP settings resource ID. </param>
+        /// <param name="serverNameIndication"> Server name indication for TLS probes. </param>
+        /// <param name="pickServerNameIndicationFromBackendSettings"> Whether to use the backend settings server name indication. </param>
+        /// <returns> An on-demand probe for mocking. </returns>
+        public static ApplicationGatewayOnDemandProbe ApplicationGatewayOnDemandProbe(ApplicationGatewayProtocol? protocol = default, string host = default, string path = default, int? timeout = default, bool? pickHostNameFromBackendHttpSettings = default, bool? isProbeProxyProtocolHeaderEnabled = default, ApplicationGatewayProbeHealthResponseMatch match = default, ResourceIdentifier backendAddressPoolId = default, ResourceIdentifier backendHttpSettingsId = default, string serverNameIndication = default, bool? pickServerNameIndicationFromBackendSettings = default)
+        {
+            return new ApplicationGatewayOnDemandProbe(
+                protocol, host, serverNameIndication, path, timeout, pickHostNameFromBackendHttpSettings,
+                isProbeProxyProtocolHeaderEnabled, pickServerNameIndicationFromBackendSettings, match,
+                backendAddressPoolId is null ? default : new NetworkSubResource(backendAddressPoolId, default),
+                backendHttpSettingsId is null ? default : new NetworkSubResource(backendHttpSettingsId, default), default);
+        }
+
         /// <summary> Initializes DDoS mitigation rule properties for mocking. </summary>
         /// <param name="provisioningState"> The provisioning state of the DDoS mitigation rule. </param>
         /// <param name="trafficScope"> The traffic scope of the mitigation rule. </param>
