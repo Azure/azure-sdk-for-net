@@ -1,4 +1,4 @@
 directory: specification/servicenetworking/resource-manager/Microsoft.ServiceNetworking/ServiceNetworking
-commit: a7c8b3d5f1a3d001f72f3b1bc8f363505f238293
+commit: bbb5358cefabdd736d9eee798f0b6fa94e6f17d9
 repo: ArcturusZhang/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"
