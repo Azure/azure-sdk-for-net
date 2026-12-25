@@ -37,6 +37,7 @@ namespace Azure.Provisioning.MySql
         private MaintenancePolicy _maintenancePolicy;
         private MySqlFlexibleServerMaintenanceWindow _maintenanceWindow;
         private ImportSourceProperties _importSourceProperties;
+        private BicepValue<int> _lowerCaseTableNames;
 
         /// <summary> Creates a new ServerProperties. </summary>
         public ServerProperties()
@@ -348,6 +349,21 @@ namespace Azure.Provisioning.MySql
             }
         }
 
+        /// <summary> Gets or sets the LowerCaseTableNames. </summary>
+        public BicepValue<int> LowerCaseTableNames
+        {
+            get
+            {
+                Initialize();
+                return _lowerCaseTableNames;
+            }
+            set
+            {
+                Initialize();
+                _lowerCaseTableNames.Assign(value);
+            }
+        }
+
         /// <summary> Gets or sets the PatchStrategy. </summary>
         public BicepValue<MySqlFlexibleServerPatchStrategy> MaintenancePatchStrategy
         {
@@ -391,6 +407,7 @@ namespace Azure.Provisioning.MySql
             _maintenancePolicy = DefineModelProperty<MaintenancePolicy>(nameof(MaintenancePolicy), new string[] { "maintenancePolicy" });
             _maintenanceWindow = DefineModelProperty<MySqlFlexibleServerMaintenanceWindow>(nameof(MaintenanceWindow), new string[] { "maintenanceWindow" });
             _importSourceProperties = DefineModelProperty<ImportSourceProperties>(nameof(ImportSourceProperties), new string[] { "importSourceProperties" });
+            _lowerCaseTableNames = DefineProperty<int>(nameof(LowerCaseTableNames), new string[] { "lowerCaseTableNames" });
             DefineAdditionalProperties();
         }
 
