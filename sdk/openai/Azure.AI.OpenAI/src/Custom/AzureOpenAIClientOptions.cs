@@ -3,6 +3,7 @@
 
 using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 
 namespace Azure.AI.OpenAI;
 
@@ -112,15 +113,22 @@ public partial class AzureOpenAIClientOptions : ClientPipelineOptions
         {
             TimeSpan? TryGetTimeSpanFromHeader(string headerName, int millisecondsPerValue = 1, bool allowDateTimeOffset = false)
             {
-                if (double.TryParse(
-                    message?.Response?.Headers?.TryGetValue(headerName, out string textValue) == true ? textValue : null,
-                    out double doubleValue) == true)
+                string textValue = null;
+                if (message?.Response?.Headers?.TryGetValue(headerName, out textValue) != true)
+                {
+                    return null;
+                }
+
+                if (double.TryParse(textValue, NumberStyles.Float, CultureInfo.InvariantCulture, out double doubleValue))
                 {
                     return TimeSpan.FromMilliseconds(millisecondsPerValue * doubleValue);
                 }
-                else if (allowDateTimeOffset && DateTimeOffset.TryParse(headerName, out DateTimeOffset delayUntil))
+                else if (allowDateTimeOffset
+                    && DateTimeOffset.TryParse(textValue, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTimeOffset delayUntil))
                 {
-                    return delayUntil - DateTimeOffset.Now;
+                    // Retry-After can also be an HTTP date. A date that has already passed means no wait.
+                    TimeSpan delay = delayUntil - DateTimeOffset.UtcNow;
+                    return delay > TimeSpan.Zero ? delay : TimeSpan.Zero;
                 }
                 return null;
             }
