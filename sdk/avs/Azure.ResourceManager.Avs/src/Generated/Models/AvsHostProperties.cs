@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> The kind of host. </summary>
-        internal HostKind Kind { get; set; }
+        public HostKind Kind { get; internal set; }
 
         /// <summary> The state of the host provisioning. </summary>
         public AvsHostProvisioningState? ProvisioningState { get; }

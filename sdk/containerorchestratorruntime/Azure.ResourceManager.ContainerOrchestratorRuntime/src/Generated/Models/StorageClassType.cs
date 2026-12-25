@@ -12,7 +12,7 @@ using Azure.ResourceManager.ContainerOrchestratorRuntime;
 namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
 {
     /// <summary> Type of a storage class. </summary>
-    internal readonly partial struct StorageClassType : IEquatable<StorageClassType>
+    public readonly partial struct StorageClassType : IEquatable<StorageClassType>
     {
         private readonly string _value;
         /// <summary> Native storage class. </summary>

@@ -41,8 +41,8 @@ namespace Azure.ResourceManager.Cdn.Models
         {
         }
 
-        /// <summary> Gets or sets the TypeName. </summary>
+        /// <summary> Gets the TypeName. </summary>
         [WirePath("typeName")]
-        internal CertificateSourceParametersType TypeName { get; set; }
+        public CertificateSourceParametersType TypeName { get; internal set; }
     }
 }

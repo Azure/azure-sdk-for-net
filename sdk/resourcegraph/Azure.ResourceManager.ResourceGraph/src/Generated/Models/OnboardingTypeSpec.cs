@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.ResourceGraph.Models
         }
 
         /// <summary> Whether this entry describes a node type or an edge type. </summary>
-        internal OntologyEntryKind Kind { get; set; }
+        public OntologyEntryKind Kind { get; internal set; }
 
         /// <summary> The average notification payload size, in kilobytes. </summary>
         public float? PayloadSizeKb { get; }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.CarbonOptimization;
 namespace Azure.ResourceManager.CarbonOptimization.Models
 {
     /// <summary> The response data type of Carbon emission data. </summary>
-    internal readonly partial struct CarbonEmissionDataType : IEquatable<CarbonEmissionDataType>
+    public readonly partial struct CarbonEmissionDataType : IEquatable<CarbonEmissionDataType>
     {
         private readonly string _value;
         /// <summary> The response data type for OverallSummaryReport. </summary>

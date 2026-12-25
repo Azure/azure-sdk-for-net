@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Target lags selection modes. </summary>
-    internal readonly partial struct TargetLagsMode : IEquatable<TargetLagsMode>
+    public readonly partial struct TargetLagsMode : IEquatable<TargetLagsMode>
     {
         private readonly string _value;
         /// <summary> Target lags to be determined automatically. </summary>

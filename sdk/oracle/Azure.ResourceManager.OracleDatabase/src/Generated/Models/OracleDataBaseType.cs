@@ -12,7 +12,7 @@ using Azure.ResourceManager.OracleDatabase;
 namespace Azure.ResourceManager.OracleDatabase.Models
 {
     /// <summary> Database type enum. </summary>
-    internal readonly partial struct OracleDataBaseType : IEquatable<OracleDataBaseType>
+    public readonly partial struct OracleDataBaseType : IEquatable<OracleDataBaseType>
     {
         private readonly string _value;
         /// <summary> Regular DB. </summary>

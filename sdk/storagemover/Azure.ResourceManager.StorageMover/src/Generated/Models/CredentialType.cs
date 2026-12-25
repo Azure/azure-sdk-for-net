@@ -12,7 +12,7 @@ using Azure.ResourceManager.StorageMover;
 namespace Azure.ResourceManager.StorageMover.Models
 {
     /// <summary> The Credentials type. </summary>
-    internal readonly partial struct CredentialType : IEquatable<CredentialType>
+    public readonly partial struct CredentialType : IEquatable<CredentialType>
     {
         private readonly string _value;
         private const string AzureKeyVaultSmbValue = "AzureKeyVaultSmb";

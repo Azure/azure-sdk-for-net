@@ -12,7 +12,7 @@ using Azure.ResourceManager.CloudHealth;
 namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary> Supported kinds of authentication settings as discriminator. </summary>
-    internal readonly partial struct HealthModelAuthenticationKind : IEquatable<HealthModelAuthenticationKind>
+    public readonly partial struct HealthModelAuthenticationKind : IEquatable<HealthModelAuthenticationKind>
     {
         private readonly string _value;
         private const string ManagedIdentityValue = "ManagedIdentity";

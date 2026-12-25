@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine the webhook callback service type. </summary>
-    internal readonly partial struct WebhookType : IEquatable<WebhookType>
+    public readonly partial struct WebhookType : IEquatable<WebhookType>
     {
         private readonly string _value;
         private const string AzureDevOpsValue = "AzureDevOps";

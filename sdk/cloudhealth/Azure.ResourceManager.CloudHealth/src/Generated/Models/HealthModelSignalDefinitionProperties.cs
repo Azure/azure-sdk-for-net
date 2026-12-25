@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public string DisplayName { get; set; }
 
         /// <summary> Kind of the signal definition. </summary>
-        internal EntitySignalKind SignalKind { get; set; }
+        public EntitySignalKind SignalKind { get; internal set; }
 
         /// <summary> Interval in which the signal is being evaluated. Defaults to PT1M (1 minute). </summary>
         public EntitySignalRefreshInterval? RefreshInterval { get; set; }

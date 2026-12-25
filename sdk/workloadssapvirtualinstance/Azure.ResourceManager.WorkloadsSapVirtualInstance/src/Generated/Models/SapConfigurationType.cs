@@ -12,7 +12,7 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The configuration Type. </summary>
-    internal readonly partial struct SapConfigurationType : IEquatable<SapConfigurationType>
+    public readonly partial struct SapConfigurationType : IEquatable<SapConfigurationType>
     {
         private readonly string _value;
         /// <summary> SAP system will be deployed by service. No OS configurations will be done. </summary>

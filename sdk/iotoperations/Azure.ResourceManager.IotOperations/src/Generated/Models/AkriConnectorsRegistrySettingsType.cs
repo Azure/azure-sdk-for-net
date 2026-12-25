@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> AkriConnectorsRegistrySettings properties. </summary>
-    internal readonly partial struct AkriConnectorsRegistrySettingsType : IEquatable<AkriConnectorsRegistrySettingsType>
+    public readonly partial struct AkriConnectorsRegistrySettingsType : IEquatable<AkriConnectorsRegistrySettingsType>
     {
         private readonly string _value;
         /// <summary> A Registry Endpoint reference. </summary>

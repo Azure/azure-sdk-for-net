@@ -12,7 +12,7 @@ using Azure.ResourceManager.HybridNetwork;
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
     /// <summary> The network function type. </summary>
-    internal readonly partial struct NetworkFunctionType : IEquatable<NetworkFunctionType>
+    public readonly partial struct NetworkFunctionType : IEquatable<NetworkFunctionType>
     {
         private readonly string _value;
         private const string UnknownValue = "Unknown";

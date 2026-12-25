@@ -12,7 +12,7 @@ using Azure.ResourceManager.ResilienceManagement;
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary> Enum for Drill type object hierarchy. </summary>
-    internal readonly partial struct DrillType : IEquatable<DrillType>
+    public readonly partial struct DrillType : IEquatable<DrillType>
     {
         private readonly string _value;
         /// <summary> Zonal Drill. </summary>

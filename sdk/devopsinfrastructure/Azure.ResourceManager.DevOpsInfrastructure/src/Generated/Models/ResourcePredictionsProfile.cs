@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         }
 
         /// <summary> Determines how the stand-by scheme should be provided. </summary>
-        internal ResourcePredictionsProfileType Kind { get; set; }
+        public ResourcePredictionsProfileType Kind { get; internal set; }
     }
 }

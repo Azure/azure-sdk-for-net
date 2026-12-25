@@ -12,7 +12,7 @@ using Azure.ResourceManager.Compute.WorkloadManager;
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
     /// <summary> The provisioning mode for an execution identity. </summary>
-    internal readonly partial struct ExecutionIdentityProvisioningMode : IEquatable<ExecutionIdentityProvisioningMode>
+    public readonly partial struct ExecutionIdentityProvisioningMode : IEquatable<ExecutionIdentityProvisioningMode>
     {
         private readonly string _value;
         /// <summary> Uses a customer-provided identity. </summary>

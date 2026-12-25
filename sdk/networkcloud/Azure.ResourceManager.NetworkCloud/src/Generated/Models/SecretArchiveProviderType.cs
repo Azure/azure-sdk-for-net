@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkCloud;
 namespace Azure.ResourceManager.NetworkCloud.Models
 {
     /// <summary> The provider of the secret archive. Absence of `providerConfiguration` on `SecretArchiveSettings` implies Azure Key Vault as the default provider; this enum enumerates only the self-supplied (non-Azure Key Vault) providers. </summary>
-    internal readonly partial struct SecretArchiveProviderType : IEquatable<SecretArchiveProviderType>
+    public readonly partial struct SecretArchiveProviderType : IEquatable<SecretArchiveProviderType>
     {
         private readonly string _value;
         /// <summary> CyberArk secret archive provider. </summary>

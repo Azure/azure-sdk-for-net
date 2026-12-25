@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine which reference method to use for an asset. </summary>
-    internal readonly partial struct ReferenceType : IEquatable<ReferenceType>
+    public readonly partial struct ReferenceType : IEquatable<ReferenceType>
     {
         private readonly string _value;
         private const string IdValue = "Id";

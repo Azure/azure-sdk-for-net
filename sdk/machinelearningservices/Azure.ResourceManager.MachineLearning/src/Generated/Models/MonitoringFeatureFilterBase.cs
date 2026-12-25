@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the feature filter to leverage when selecting features to calculate metrics over. </summary>
         [WirePath("filterType")]
-        internal MonitoringFeatureFilterType FilterType { get; set; }
+        public MonitoringFeatureFilterType FilterType { get; internal set; }
     }
 }

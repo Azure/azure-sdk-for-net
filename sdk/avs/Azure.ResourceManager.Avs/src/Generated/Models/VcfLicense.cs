@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> License kind. </summary>
-        internal VcfLicenseKind Kind { get; set; }
+        public VcfLicenseKind Kind { get; internal set; }
 
         /// <summary> The state of the license provisioning. </summary>
         public AvsLicenseProvisioningState? ProvisioningState { get; }

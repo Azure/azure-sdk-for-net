@@ -12,7 +12,7 @@ using Azure.ResourceManager.RecoveryServicesBackup;
 namespace Azure.ResourceManager.RecoveryServicesBackup.Models
 {
     /// <summary> Type of the backup engine. </summary>
-    internal readonly partial struct BackupEngineType : IEquatable<BackupEngineType>
+    public readonly partial struct BackupEngineType : IEquatable<BackupEngineType>
     {
         private readonly string _value;
         private const string InvalidValue = "Invalid";

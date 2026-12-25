@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine the job distribution type. </summary>
-    internal readonly partial struct DistributionType : IEquatable<DistributionType>
+    public readonly partial struct DistributionType : IEquatable<DistributionType>
     {
         private readonly string _value;
         private const string PyTorchValue = "PyTorch";

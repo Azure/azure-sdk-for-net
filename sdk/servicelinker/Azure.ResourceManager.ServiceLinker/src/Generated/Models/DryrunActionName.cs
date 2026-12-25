@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceLinker;
 namespace Azure.ResourceManager.ServiceLinker.Models
 {
     /// <summary> The name of action for you dryrun job. </summary>
-    internal readonly partial struct DryrunActionName : IEquatable<DryrunActionName>
+    public readonly partial struct DryrunActionName : IEquatable<DryrunActionName>
     {
         private readonly string _value;
         private const string CreateOrUpdateValue = "createOrUpdate";

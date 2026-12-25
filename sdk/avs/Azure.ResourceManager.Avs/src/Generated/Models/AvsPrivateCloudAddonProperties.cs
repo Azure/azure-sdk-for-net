@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> Addon type. </summary>
-        internal AddonType AddonType { get; set; }
+        public AddonType AddonType { get; internal set; }
 
         /// <summary> The state of the addon provisioning. </summary>
         public AddonProvisioningState? ProvisioningState { get; }

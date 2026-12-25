@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Target destination. </summary>
-        internal EventDestinationTarget? Target { get; set; }
+        public EventDestinationTarget? Target { get; internal set; }
     }
 }
