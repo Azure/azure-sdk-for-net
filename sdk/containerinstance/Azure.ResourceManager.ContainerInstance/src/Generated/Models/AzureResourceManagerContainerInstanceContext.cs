@@ -112,7 +112,6 @@ namespace Azure.ResourceManager.ContainerInstance
     [ModelReaderWriterBuildable(typeof(NGroupUpdateProfile))]
     [ModelReaderWriterBuildable(typeof(PlacementProfile))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
-    [ModelReaderWriterBuildable(typeof(SandboxGroupListResult))]
     [ModelReaderWriterBuildable(typeof(SandboxGroupNetworkProfile))]
     [ModelReaderWriterBuildable(typeof(StandbyPoolProfileDefinition))]
     [ModelReaderWriterBuildable(typeof(StorageProfile))]

@@ -684,10 +684,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageMarketplaceDetails PureStorageMarketplaceDetails(string subscriptionId = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageMarketplaceSubscriptionStatus? subscriptionStatus = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageMarketplaceSubscriptionStatus?), Azure.ResourceManager.PureStorageBlock.Models.PureStorageOfferDetails offerDetails = null, Azure.Core.ResourceIdentifier saaSResourceId = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageOfferDetails PureStorageOfferDetails(string publisherId = null, string offerId = null, string planId = null, string planName = null, string termUnit = null, string termId = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.PureStoragePoolData PureStoragePoolData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolProperties properties = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolPatch PureStoragePoolPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolPatch PureStoragePoolPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity, System.Collections.Generic.IDictionary<string, string> tags, long? storagePoolUpdateProvisionedBandwidthMbPerSec) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolPatch PureStoragePoolPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity, System.Collections.Generic.IDictionary<string, string> tags, Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties properties) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolPatch PureStoragePoolPatch(Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, System.Collections.Generic.IDictionary<string, string> tags = null, long? storagePoolUpdateProvisionedBandwidthMbPerSec = default(long?)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolProperties PureStoragePoolProperties(string storagePoolInternalId, string availabilityZone, Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolVnetInjection vnetInjection, long? dataRetentionPeriod, long provisionedBandwidthMbPerSec, long? provisionedIops, Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvs avs, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState, Azure.Core.ResourceIdentifier reservationResourceId) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolProperties PureStoragePoolProperties(string storagePoolInternalId = null, string availabilityZone = null, Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolVnetInjection vnetInjection = null, long? dataRetentionPeriod = default(long?), long provisionedBandwidthMbPerSec = (long)0, long? provisionedIops = default(long?), Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvs avs = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?), Azure.Core.ResourceIdentifier reservationResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.PlatformConsoleSettings platformConsoleSettings = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties PureStoragePoolUpdateProperties(long? provisionedBandwidthMbPerSec = default(long?), Azure.ResourceManager.PureStorageBlock.Models.PlatformConsoleSettings platformConsoleSettings = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolVnetInjection PureStoragePoolVnetInjection(Azure.Core.ResourceIdentifier subnetId = null, Azure.Core.ResourceIdentifier vnetId = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData PureStorageRecoverableVolumeGroupData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties properties = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties PureStorageRecoverableVolumeGroupProperties(System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties softDeletion = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings performanceSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings protectionSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
@@ -723,7 +724,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public static Azure.ResourceManager.PureStorageBlock.Models.StoragePoolFinalizeAvsConnectionContent StoragePoolFinalizeAvsConnectionContent(string serviceInitializationDataEnc = null, Azure.ResourceManager.PureStorageBlock.Models.ServiceInitializationInfo serviceInitializationData = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.StoragePoolHealthInfo StoragePoolHealthInfo(Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthDetails health = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthAlert> alerts = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.StoragePoolLimits StoragePoolLimits(Azure.ResourceManager.PureStorageBlock.Models.PropertyValueRangeLimits provisionedBandwidthMbPerSec = null, Azure.ResourceManager.PureStorageBlock.Models.PropertyValueRangeLimits provisionedIops = null, System.Collections.Generic.IEnumerable<string> physicalAvailabilityZones = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties StoragePoolUpdateProperties(long? provisionedBandwidthMbPerSec = default(long?), Azure.ResourceManager.PureStorageBlock.Models.PlatformConsoleSettings platformConsoleSettings = null) { throw null; }
     }
     public partial class PerformancePolicyLimits : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PerformancePolicyLimits>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PerformancePolicyLimits>
     {
@@ -973,6 +973,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     {
         public PureStorageAvsStorageContainerVolumePatch() { }
         public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSoftDeletionState AvsStorageContainerVolumeUpdateSoftDeletion { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSoftDeletionState PureStorageAvsStorageContainerVolumeUpdateSoftDeletion { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsStorageContainerVolumePatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsStorageContainerVolumePatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1004,6 +1005,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     {
         public PureStorageAvsVmPatch() { }
         public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSoftDeletionState AvsVmUpdateSoftDeletion { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSoftDeletionState PureStorageAvsVmUpdateSoftDeletion { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsVmPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsVmPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1072,6 +1074,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     {
         public PureStorageAvsVmVolumePatch() { }
         public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSoftDeletionState AvsVmVolumeUpdateSoftDeletion { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSoftDeletionState PureStorageAvsVmVolumeUpdateSoftDeletion { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsVmVolumePatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsVmVolumePatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1476,7 +1479,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     {
         public PureStoragePoolPatch() { }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties Properties { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties Properties { get { throw null; } set { } }
         public long? StoragePoolUpdateProvisionedBandwidthMbPerSec { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1511,6 +1514,21 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PureStoragePoolUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties>
+    {
+        public PureStoragePoolUpdateProperties() { }
+        public Azure.ResourceManager.PureStorageBlock.Models.PlatformConsoleSettings PlatformConsoleSettings { get { throw null; } set { } }
+        public long? ProvisionedBandwidthMbPerSec { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class PureStoragePoolVnetInjection : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolVnetInjection>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolVnetInjection>
     {
@@ -1569,6 +1587,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     public partial class PureStorageReservationPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageReservationPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageReservationPatch>
     {
         public PureStorageReservationPatch() { }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageUserDetails PureStorageReservationUpdateUser { get { throw null; } set { } }
         public Azure.ResourceManager.PureStorageBlock.Models.PureStorageUserDetails ReservationUpdateUser { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageReservationPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2092,20 +2111,5 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         Azure.ResourceManager.PureStorageBlock.Models.StoragePoolLimits System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolLimits>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolLimits>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolLimits>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class StoragePoolUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>
-    {
-        public StoragePoolUpdateProperties() { }
-        public Azure.ResourceManager.PureStorageBlock.Models.PlatformConsoleSettings PlatformConsoleSettings { get { throw null; } set { } }
-        public long? ProvisionedBandwidthMbPerSec { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
 }

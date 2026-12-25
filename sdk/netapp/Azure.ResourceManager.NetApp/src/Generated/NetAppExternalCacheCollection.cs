@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.NetApp
 {
     /// <summary>
     /// A class representing a collection of <see cref="NetAppExternalCacheResource"/> and their operations.
-    /// Each <see cref="NetAppExternalCacheResource"/> in the collection will belong to the same instance of <see cref="ExternalSvmResource"/>.
-    /// To get a <see cref="NetAppExternalCacheCollection"/> instance call the GetNetAppExternalCaches method from an instance of <see cref="ExternalSvmResource"/>.
+    /// Each <see cref="NetAppExternalCacheResource"/> in the collection will belong to the same instance of <see cref="NetAppExternalSvmResource"/>.
+    /// To get a <see cref="NetAppExternalCacheCollection"/> instance call the GetNetAppExternalCaches method from an instance of <see cref="NetAppExternalSvmResource"/>.
     /// </summary>
     public partial class NetAppExternalCacheCollection : ArmCollection, IEnumerable<NetAppExternalCacheResource>, IAsyncEnumerable<NetAppExternalCacheResource>
     {
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.NetApp
         {
             TryGetApiVersion(NetAppExternalCacheResource.ResourceType, out string netAppExternalCacheApiVersion);
             _externalCachesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetApp", NetAppExternalCacheResource.ResourceType.Namespace, Diagnostics);
-            _externalCachesRestClient = new ExternalCaches(_externalCachesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, netAppExternalCacheApiVersion ?? "2026-09-15-preview");
+            _externalCachesRestClient = new ExternalCaches(_externalCachesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, netAppExternalCacheApiVersion ?? "2026-10-15-preview");
             ValidateResourceId(id);
         }
 
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.NetApp
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != ExternalSvmResource.ResourceType)
+            if (id.ResourceType != NetAppExternalSvmResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ExternalSvmResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, NetAppExternalSvmResource.ResourceType), nameof(id));
             }
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -349,7 +349,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -410,7 +410,7 @@ namespace Azure.ResourceManager.NetApp
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

@@ -105,13 +105,19 @@ namespace Azure.Generator.Management.Primitives
         /// </summary>
         protected virtual string GetTestProjectContent(string packageName)
         {
-            return $"""
-                <Project Sdk="Microsoft.NET.Sdk">
+            string testProjectProperties = IsUnderSdkDirectory(ManagementClientGenerator.Instance.Configuration.OutputDirectory)
+                ? string.Empty
+                : """
                   <PropertyGroup>
                     <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>
                     <IsTestProject>true</IsTestProject>
                   </PropertyGroup>
 
+                """;
+
+            return $"""
+                <Project Sdk="Microsoft.NET.Sdk">
+                {testProjectProperties}
                   <ItemGroup>
                     <ProjectReference Include="$(AzureCoreTestFramework)" Condition="'$(IsMgmtLibrary)' != 'true'" />
                     <ProjectReference Include="..\src\{packageName}.csproj" />

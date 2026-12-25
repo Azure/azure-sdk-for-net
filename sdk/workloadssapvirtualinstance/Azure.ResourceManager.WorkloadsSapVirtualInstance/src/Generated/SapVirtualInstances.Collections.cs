@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
                     {
                         yield break;
                     }
-                    SAPVirtualInstanceListResult result = SAPVirtualInstanceListResult.FromResponse(response);
+                    SapVirtualInstanceListResult result = SapVirtualInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapVirtualInstanceData>.FromValues((IReadOnlyList<SapVirtualInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
                     {
                         yield break;
                     }
-                    SAPVirtualInstanceListResult result = SAPVirtualInstanceListResult.FromResponse(response);
+                    SapVirtualInstanceListResult result = SapVirtualInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapVirtualInstanceData>.FromValues((IReadOnlyList<SapVirtualInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
                     {
                         yield break;
                     }
-                    SAPVirtualInstanceListResult result = SAPVirtualInstanceListResult.FromResponse(response);
+                    SapVirtualInstanceListResult result = SapVirtualInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapVirtualInstanceData>.FromValues((IReadOnlyList<SapVirtualInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
                     {
                         yield break;
                     }
-                    SAPVirtualInstanceListResult result = SAPVirtualInstanceListResult.FromResponse(response);
+                    SapVirtualInstanceListResult result = SapVirtualInstanceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SapVirtualInstanceData>.FromValues((IReadOnlyList<SapVirtualInstanceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

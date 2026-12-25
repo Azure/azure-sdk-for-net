@@ -9,10 +9,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     public partial class PureStorageVolumePatch
     {
-        // Rename the safe-flattened VolumeUpdateProvisionedSize property to ProvisionedSize to avoid
-        // the redundant "VolumeUpdate" prefix on PureStorageVolumePatch.
+        // Keep ProvisionedSize after the generator started prefixing synthesized update wrappers
+        // with PureStorage. Otherwise regeneration exposes the redundant flattened name and
+        // leaves this property disconnected from the generated wire property.
         /// <summary> Currently provisioned size of the volume, in bytes. </summary>
-        [CodeGenMember("VolumeUpdateProvisionedSize")]
+        [CodeGenMember("PureStorageVolumeUpdateProvisionedSize")]
         public long? ProvisionedSize
         {
             get => Properties is null ? default : Properties.ProvisionedSize;
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new VolumeUpdateProperties();
+                    Properties = new PureStorageVolumeUpdateProperties();
                 }
                 Properties.ProvisionedSize = value;
             }

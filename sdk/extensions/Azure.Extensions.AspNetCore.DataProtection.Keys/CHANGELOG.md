@@ -2,6 +2,12 @@
 
 ## 1.7.0-beta.1 (Unreleased)
 
+### Acknowledgments
+
+Thank you to our developer community members who helped to make the Data Protection libraries better with their contributions to this release:
+
+- Ethan Cameron _([GitHub](https://github.com/ethancameron))_
+
 ### Features Added
 
 ### Breaking Changes
@@ -9,6 +15,8 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+- Documented in the README that protecting keys with Key Vault keeps them confidential from anyone who can read the key repository, but does not stop anyone who can write to it from adding keys. _(A community contribution, courtesy of [ethancameron](https://github.com/ethancameron))_
 
 ## 1.6.5 (2026-10-21)
 

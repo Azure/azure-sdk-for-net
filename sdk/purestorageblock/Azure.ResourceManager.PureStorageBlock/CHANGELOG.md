@@ -1,6 +1,6 @@
 # Release History
 
-## 1.1.0 (Unreleased)
+## 1.1.0 (2026-12-25)
 
 ### Features Added
 
@@ -8,13 +8,11 @@
 - Added management resources and collections for Volume Groups (`PureStorageVolumeGroupResource`, `PureStorageVolumeGroupCollection`), Recoverable Volume Groups (`PureStorageRecoverableVolumeGroupResource`, `PureStorageRecoverableVolumeGroupCollection`), Volume Group Snapshots (`PureStorageVolumeGroupSnapshotResource`, `PureStorageVolumeGroupSnapshotCollection`), and PureStorage Volumes (`PureStorageVolumeResource`, `PureStorageVolumeCollection`), including POST-based snapshot listing (`PureStorageVolumeGroupResource.GetSnapshots` / `GetSnapshotsAsync` returning `PureStorageVolumeGroupSnapshotPostListResult`) and volume/volume group overwrite and recovery operations.
 - Added Platform Console settings and authentication support (`PlatformConsoleSettings`, `PlatformConsoleAuthenticationConfiguration`, `PlatformConsoleAuthenticationResult`, and `PureStoragePoolResource.ConfigurePlatformConsoleAuthentication` / `ConfigurePlatformConsoleAuthenticationAsync`), as well as iSCSI connection parameters (`PureStorageIscsiEndpoint`, `PureStorageBlockConnectionParametersResult`, and `PureStorageVolumeGroupResource.GetConnectionParameters` / `GetConnectionParametersAsync`).
 - Added SaaS resource activation and linking operations (`ActivatePureStorageSaaSResource` / `ActivatePureStorageSaaSResourceAsync`, `PureStorageReservationResource.LinkSaaS` / `LinkSaaSAsync`, and `PureStorageReservationResource.GetLatestLinkedSaaS` / `GetLatestLinkedSaaSAsync`) and associated content/result models.
-- Added `PureStoragePoolPatch.Properties` (`StoragePoolUpdateProperties`) to support updating both provisioned bandwidth and Platform Console settings, while preserving `PureStoragePoolPatch.StoragePoolUpdateProvisionedBandwidthMbPerSec` as a hidden backward-compatibility property.
-
-### Breaking Changes
-
-### Bugs Fixed
+- Added `PureStoragePoolPatch.Properties` (`PureStoragePoolUpdateProperties`) to support updating both provisioned bandwidth and Platform Console settings, while preserving `PureStoragePoolPatch.StoragePoolUpdateProvisionedBandwidthMbPerSec` as a hidden backward-compatibility property.
 
 ### Other Changes
+
+- Preserved the GA patch properties and model factory parameter names and optional defaults after the generator renamed synthesized update models.
 
 ## 1.0.1 (2026-04-28)
 

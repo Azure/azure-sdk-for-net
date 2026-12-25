@@ -10,14 +10,15 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     public static partial class ArmPureStorageBlockModelFactory
     {
-        // Align parameter name with the customized PureStorageVolumePatch.ProvisionedSize property
-        // (renamed from the safe-flattened VolumeUpdateProvisionedSize via [CodeGenMember]).
+        // Preserve the provisionedSize named argument for the customized patch property. The
+        // synthesized update wrapper now has a PureStorage prefix, but callers must not need
+        // a different factory parameter name to set the same provisionedSize wire value.
         /// <summary> Initializes a new instance of <see cref="Models.PureStorageVolumePatch"/>. </summary>
         /// <param name="provisionedSize"> Currently provisioned size of the volume, in bytes. </param>
         /// <returns> A new <see cref="Models.PureStorageVolumePatch"/> instance for mocking. </returns>
         public static PureStorageVolumePatch PureStorageVolumePatch(long? provisionedSize = default)
         {
-            return new PureStorageVolumePatch(provisionedSize is null ? default : new VolumeUpdateProperties(provisionedSize, default), default);
+            return new PureStorageVolumePatch(provisionedSize is null ? default : new PureStorageVolumeUpdateProperties(provisionedSize, default), default);
         }
 
         // Restore model factory method omitted by the generator after customizing

@@ -36,6 +36,6 @@ namespace Azure.Search.Documents.Models
         }
 
         /// <summary> Type of threshold. </summary>
-        internal VectorThresholdKind Kind { get; set; }
+        public VectorThresholdKind Kind { get; internal set; }
     }
 }

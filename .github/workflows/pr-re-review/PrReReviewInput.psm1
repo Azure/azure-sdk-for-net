@@ -104,6 +104,53 @@ function Get-PrReReviewHeadContent {
     return $content
 }
 
+function Invoke-PrReReviewGit {
+    param([Parameter(Mandatory)][string[]]$Arguments)
+
+    $output = & git @Arguments 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        throw "git $($Arguments -join ' ') failed with exit code ${LASTEXITCODE}: $($output -join "`n")"
+    }
+    return ($output -join "`n")
+}
+
+function Export-PrReReviewSource {
+    param(
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][string]$HeadSha,
+        [Parameter(Mandatory)][string]$BaseSha,
+        [Parameter(Mandatory)][string]$InputDirectory
+    )
+
+    if ($Repository -cnotmatch '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' -or $HeadSha -cnotmatch '^[0-9a-f]{40}$' -or $BaseSha -cnotmatch '^[0-9a-f]{40}$') {
+        throw 'Source export requires an owner/repository and full head and base commit SHAs.'
+    }
+    $directory = Join-Path $InputDirectory 'source.git'
+    if (Test-Path -LiteralPath $directory) {
+        throw "Source export already exists at '$directory'; refusing to reuse another snapshot."
+    }
+    # A bare, shallow repository supplies every blob without checking out PR files, running hooks, or leaving a
+    # credential or remote for the agent. Fetch both trees together so their unchanged objects are stored only once.
+    $null = Invoke-PrReReviewGit @('init', '--bare', '--template=', $directory)
+    $gitArguments = @("--git-dir=$directory", '-c', 'credential.helper=', '-c', "core.hooksPath=$directory/no-hooks")
+    $null = Invoke-PrReReviewGit ($gitArguments + @(
+        'fetch', '--depth=1', '--no-tags', '--no-recurse-submodules', '--no-write-fetch-head',
+        "https://github.com/$Repository.git", "${HeadSha}:refs/review/head", "${BaseSha}:refs/review/base"
+    ))
+    foreach ($entry in @{ head = $HeadSha; base = $BaseSha }.GetEnumerator()) {
+        $actual = Invoke-PrReReviewGit ($gitArguments + @('rev-parse', '--verify', "refs/review/$($entry.Key)^{commit}"))
+        if ($actual -cne $entry.Value) {
+            throw "Source export's $($entry.Key) does not match commit $($entry.Value)."
+        }
+    }
+    [IO.File]::WriteAllText((Join-Path $InputDirectory 'source.json'), (ConvertTo-Json -InputObject ([ordered]@{
+        repository = $Repository
+        headSha = $HeadSha
+        baseSha = $BaseSha
+        gitDirectory = 'source.git'
+    })))
+}
+
 function Get-PrReReviewLocalDiff {
     param([Parameter(Mandatory)][AllowEmptyString()][string]$Old, [Parameter(Mandatory)][AllowEmptyString()][string]$New)
 
@@ -133,6 +180,18 @@ function Get-PrReReviewLocalDiff {
     }
 }
 
+function Get-PrReReviewFrameworkRank {
+    param([Parameter(Mandatory)][string]$Framework)
+
+    # .NET 5 and later outrank .NET Standard, which outranks .NET Framework (net462, net472, net48).
+    if ($Framework -match '^net(\d+)\.(\d+)$') { return [version]::new(3, [int]$Matches[1], [int]$Matches[2], 0) }
+    if ($Framework -match '^netstandard(\d+)\.(\d+)$') { return [version]::new(2, [int]$Matches[1], [int]$Matches[2], 0) }
+    $digits = @($Framework.Substring(3).ToCharArray() | ForEach-Object { [int]"$_" }) + @(0, 0, 0)
+    return [version]::new(1, $digits[0], $digits[1], $digits[2])
+}
+
+$script:ApiListingPattern = '^(?<package>.+/api/[^/]+)\.(?<framework>net\d+\.\d+|netstandard\d+\.\d+|net\d{2,3})\.cs$'
+
 function Export-PrReReviewInput {
     param(
         [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Files,
@@ -155,6 +214,21 @@ function Export-PrReReviewInput {
 
     # Returned so the dependency report reads the same changes as the agent for files GitHub listed without a patch.
     $recovered = [hashtable]::new([StringComparer]::Ordinal)
+    # Each target framework's API listing repeats the package's public API, and generated packages carry several, so only
+    # the listing for the newest framework is exported. One that still exists wins over a removed one, so removing the
+    # newest framework's listing can't hide changes to the others.
+    $newestListings = @{}
+    foreach ($file in $Files) {
+        $listing = [regex]::Match([string]$file.filename, $script:ApiListingPattern)
+        if (!$listing.Success) { continue }
+        $rank = Get-PrReReviewFrameworkRank $listing.Groups['framework'].Value
+        $remains = [string]$file.status -cne 'removed'
+        $package = $listing.Groups['package'].Value
+        $current = $newestListings[$package]
+        if (!$current -or ($remains -and !$current.Remains) -or ($remains -eq $current.Remains -and $rank -gt $current.Rank)) {
+            $newestListings[$package] = @{ Path = [string]$file.filename; Rank = $rank; Remains = $remains }
+        }
+    }
     $total = $Files.Count
     $width = [Math]::Max(4, "$total".Length)
     $list = [System.Collections.Generic.List[object]]::new()
@@ -166,11 +240,14 @@ function Export-PrReReviewInput {
         $number = $i + 1
         $patchFile = "patches/$("$number".PadLeft($width, '0')).patch"
         $marker = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(8)).ToLowerInvariant()
+        $listing = [regex]::Match([string]$file.filename, $script:ApiListingPattern)
+        $newest = if ($listing.Success) { $newestListings[$listing.Groups['package'].Value].Path } else { '' }
+        $olderListing = $newest -and $newest -cne [string]$file.filename
 
         # Zero line counts also describe binary changes, including binary renames. Only skip
         # the full-content fallback after confirming that the old and new blobs are identical.
         $unchangedRename = $false
-        if ($null -eq $file.patch -and $file.status -ceq 'renamed' -and $file.additions -eq 0 -and $file.deletions -eq 0) {
+        if (!$olderListing -and $null -eq $file.patch -and $file.status -ceq 'renamed' -and $file.additions -eq 0 -and $file.deletions -eq 0) {
             if (!$MergeBaseSha) { throw "GitHub returned no patch for '$($file.filename)', and the merge base is unavailable." }
             if (!$file.previous_filename) { throw "GitHub returned no patch or previous path for renamed file '$($file.filename)'." }
             $previousPath = ($file.previous_filename -split '/' | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
@@ -178,7 +255,9 @@ function Export-PrReReviewInput {
             $unchangedRename = $file.sha -cmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$' -and $previousMetadata.sha -ceq $file.sha
         }
 
-        $body = if ($null -ne $file.patch) {
+        $body = if ($olderListing) {
+            "Not exported: the same package's API listing $newest is exported instead, and its listings for other target frameworks repeat the same public API."
+        } elseif ($null -ne $file.patch) {
             [string]$file.patch
         } elseif ($file.status -ceq 'removed') {
             if (!$MergeBaseSha) { throw "GitHub returned no patch for removed file '$($file.filename)', and the merge base is unavailable." }
@@ -468,14 +547,15 @@ function Export-PrReReviewHistory {
     return $firstComments.ToArray()
 }
 
-# GitHub's own bots, which the MCP gateway's integrity policy trusts whatever their author_association
-# (TRUSTED_FIRST_PARTY_BOTS in gh-aw-mcpg's github-guard).
-$script:TrustedBots = @('dependabot[bot]', 'github-actions[bot]', 'github-actions', 'app/github-actions', 'github-merge-queue[bot]', 'copilot', 'copilot-swe-agent[bot]', 'copilot-swe-agent', 'app/copilot-swe-agent')
+# The gateway's built-in bots plus this workflow's sandbox.mcp.trusted-bots, independent of author_association.
+$script:TrustedBots = @(
+    'dependabot[bot]', 'github-actions[bot]', 'github-actions', 'app/github-actions', 'github-merge-queue[bot]',
+    'copilot', 'copilot-swe-agent[bot]', 'copilot-swe-agent', 'app/copilot-swe-agent',
+    'azure-pipelines[bot]', 'copilot-pull-request-reviewer', 'copilot-pull-request-reviewer[bot]'
+)
 
-# The MCP gateway blocks a whole issue_read get_comments response when its integrity policy rejects one comment's author, and
-# most pull requests have a comment from a bot it doesn't trust, so the agent reads the conversation from this file instead.
-# Like the gateway, the file keeps the text only of comments by GitHub's own bots, owners, members, collaborators, and people
-# with write access.
+# Export-first conversation reads apply the same bot exceptions as the gateway, and otherwise keep text only for
+# owners, members, collaborators, and people with write access. Other comments are listed without their bodies.
 function Export-PrReReviewConversation {
     param(
         [Parameter(Mandatory)][string]$Repository,
@@ -610,17 +690,42 @@ function Get-PrReReviewChangedPins {
         if ($kind -cne '-') { $line++ }
     }
 
-    # A removed pin of the same package is what an added pin replaced; the same version means it only moved.
-    foreach ($pin in $added) {
-        $same = $removed | Where-Object { $_.Id -eq $pin.Id -and $_.Version -ceq $pin.Version } | Select-Object -First 1
-        if ($same) {
-            [void]$removed.Remove($same)
-            continue
+    # A removed pin of the same package is what an added pin replaced; the same version means it only moved. Removed pins are
+    # queued by package and by version within it, and each is paired once, so no added pin searches them all.
+    $removedByPackage = [System.Collections.Generic.Dictionary[string, object]]::new([StringComparer]::InvariantCultureIgnoreCase)
+    foreach ($pin in $removed) {
+        $package = $removedByPackage[$pin.Id]
+        if ($null -eq $package) {
+            $package = [pscustomobject]@{
+                Pins = [System.Collections.Generic.Queue[object]]::new()
+                Versions = [System.Collections.Generic.Dictionary[string, System.Collections.Generic.Queue[object]]]::new([StringComparer]::InvariantCulture)
+            }
+            $removedByPackage[$pin.Id] = $package
         }
-        $previous = $removed | Where-Object { $_.Id -eq $pin.Id } | Select-Object -First 1
-        if ($previous) {
-            [void]$removed.Remove($previous)
-            $pin.Previous = $previous.Version
+        $package.Pins.Enqueue($pin)
+        if (!$package.Versions.ContainsKey($pin.Version)) {
+            $package.Versions[$pin.Version] = [System.Collections.Generic.Queue[object]]::new()
+        }
+        $package.Versions[$pin.Version].Enqueue($pin)
+    }
+    # A removed pin is in both of its package's queues, so one already paired through the other is skipped.
+    $paired = [System.Collections.Generic.HashSet[object]]::new([System.Collections.Generic.ReferenceEqualityComparer]::Instance)
+    foreach ($pin in $added) {
+        $package = $removedByPackage[$pin.Id]
+        if ($null -ne $package) {
+            $same = $null
+            $sameVersion = $package.Versions[$pin.Version]
+            while ($null -eq $same -and $null -ne $sameVersion -and $sameVersion.Count -gt 0) {
+                $candidate = $sameVersion.Dequeue()
+                if ($paired.Add($candidate)) { $same = $candidate }
+            }
+            if ($null -ne $same) { continue }
+            $previous = $null
+            while ($null -eq $previous -and $package.Pins.Count -gt 0) {
+                $candidate = $package.Pins.Dequeue()
+                if ($paired.Add($candidate)) { $previous = $candidate }
+            }
+            if ($null -ne $previous) { $pin.Previous = $previous.Version }
         }
         $pin
     }
@@ -639,9 +744,11 @@ function Get-PrReReviewFilePins {
     $pins = @(foreach ($token in [regex]::Matches($uncommented, $pattern, [Text.RegularExpressions.RegexOptions]::Singleline)) {
         if ($token.Groups['open'].Success) {
             if (!$token.Groups['self'].Value) {
+                # A scope inherits its parent's condition, so a pin only checks the innermost one.
                 $scopes.Add([pscustomobject]@{
                     Kind = $token.Groups['open'].Value
-                    Conditional = $token.Groups['open'].Value -cne 'ItemGroup' -or $token.Groups['attributes'].Value -match '\sCondition\s*='
+                    Conditional = $token.Groups['open'].Value -cne 'ItemGroup' -or $token.Groups['attributes'].Value -match '\sCondition\s*=' -or
+                        ($scopes.Count -gt 0 -and $scopes[$scopes.Count - 1].Conditional)
                 })
             }
         } elseif ($token.Groups['close'].Success) {
@@ -653,14 +760,15 @@ function Get-PrReReviewFilePins {
             [pscustomobject]@{
                 Id = $token.Groups['id'].Value
                 Version = $token.Groups['version'].Value
-                Conditional = @($scopes | Where-Object Conditional).Count -gt 0 -or $token.Value -match '\sCondition\s*='
+                Conditional = ($scopes.Count -gt 0 -and $scopes[$scopes.Count - 1].Conditional) -or $token.Value -match '\sCondition\s*='
             }
         }
     })
     # A package pinned twice in one file, by two conditional Includes or by an Include and a later Update, isn't evaluated either.
-    $repeated = @($pins | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object Name)
+    $repeated = [System.Collections.Generic.HashSet[string]]::new(
+        [string[]]@($pins | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object Name), [StringComparer]::InvariantCultureIgnoreCase)
     foreach ($pin in $pins) {
-        if ($repeated -contains $pin.Id) { $pin.Conditional = $true }
+        if ($repeated.Contains($pin.Id)) { $pin.Conditional = $true }
     }
     $pins
 }
@@ -928,4 +1036,4 @@ function Export-PrReReviewDependencyReport {
     return $pins.Count
 }
 
-Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Export-PrReReviewConversation, Get-PrReReviewSdkOwners, Export-PrReReviewSdkOwners, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport
+Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewSource, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Export-PrReReviewConversation, Get-PrReReviewSdkOwners, Export-PrReReviewSdkOwners, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport

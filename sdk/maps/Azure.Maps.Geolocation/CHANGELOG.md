@@ -6,18 +6,20 @@
 
 - Added `MapsGeolocationModelFactory` to support mocking of client output models.
 
-### Breaking Changes
-
 ### Bugs Fixed
 
-### Other Changes
+- Fixed `GetCountryCode` and `GetCountryCodeAsync` to return a result with a `null` `IsoCode` instead of throwing when Azure Maps returns no country or region for an IP address.
+- Fixed `MapsGeolocationClient` to use the default Azure Maps endpoint when a shared key or SAS credential is passed with client options, including `null` options.
+- `GetCountryCode` and `GetCountryCodeAsync` now throw `ArgumentNullException` instead of `NullReferenceException` when `ipAddress` is `null`.
 
 ## 1.0.0-beta.3 (2024-11-07)
 
 ### Bugs Fixed
+
 - Various minor fixes related to AutoRest integration and code generation stability.
 
 ### Other Changes
+
 - Updated documentation
 - Removed outdated namespace analyzer for improved code quality
 - Regenerated code with the latest AutoRest input file

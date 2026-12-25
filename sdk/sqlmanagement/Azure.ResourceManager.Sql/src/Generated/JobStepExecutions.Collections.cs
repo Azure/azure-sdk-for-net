@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobExecutionListResult result = JobExecutionListResult.FromResponse(response);
+                    SqlServerJobExecutionListResult result = SqlServerJobExecutionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobExecutionData>.FromValues((IReadOnlyList<SqlServerJobExecutionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.Sql
                     {
                         yield break;
                     }
-                    JobExecutionListResult result = JobExecutionListResult.FromResponse(response);
+                    SqlServerJobExecutionListResult result = SqlServerJobExecutionListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SqlServerJobExecutionData>.FromValues((IReadOnlyList<SqlServerJobExecutionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

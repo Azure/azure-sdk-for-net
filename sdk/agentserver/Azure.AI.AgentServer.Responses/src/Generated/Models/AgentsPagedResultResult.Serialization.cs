@@ -91,7 +91,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
             writer.WritePropertyName("data"u8);
             writer.WriteStartArray();
-            foreach (ResponseObject item in Data)
+            foreach (ResponseResult item in Data)
             {
                 if (item == null)
                 {
@@ -157,7 +157,7 @@ namespace Azure.AI.AgentServer.Responses.Models
             {
                 return null;
             }
-            IList<ResponseObject> data = default;
+            IList<ResponseResult> data = default;
             string firstId = default;
             string lastId = default;
             bool hasMore = default;
@@ -166,7 +166,7 @@ namespace Azure.AI.AgentServer.Responses.Models
             {
                 if (prop.NameEquals("data"u8))
                 {
-                    List<ResponseObject> array = new List<ResponseObject>();
+                    List<ResponseResult> array = new List<ResponseResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
                         if (item.ValueKind == JsonValueKind.Null)
@@ -175,7 +175,7 @@ namespace Azure.AI.AgentServer.Responses.Models
                         }
                         else
                         {
-                            array.Add(ModelReaderWriter.Read<ResponseObject>(item.GetUtf8Bytes(), options, AzureAIAgentServerResponsesContext.Default));
+                            array.Add(ModelReaderWriter.Read<ResponseResult>(item.GetUtf8Bytes(), options, AzureAIAgentServerResponsesContext.Default));
                         }
                     }
                     data = array;
@@ -201,7 +201,7 @@ namespace Azure.AI.AgentServer.Responses.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentsPagedResultResult(data ?? new ChangeTrackingList<ResponseObject>(), firstId, lastId, hasMore, additionalBinaryDataProperties);
+            return new AgentsPagedResultResult(data ?? new ChangeTrackingList<ResponseResult>(), firstId, lastId, hasMore, additionalBinaryDataProperties);
         }
 #pragma warning restore OPENAI001 // This generated code depends on experimental functionality.
     }

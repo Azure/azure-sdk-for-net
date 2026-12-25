@@ -1,0 +1,7 @@
+directory: specification/migrate/resource-manager/Microsoft.Migrate/ContainerAppsAssessments
+commit: 081d0bbf07fc833ced4599ddf419834711509255
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+- specification/migrate/resource-manager/Microsoft.Migrate/ContainerAppsAssessments
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

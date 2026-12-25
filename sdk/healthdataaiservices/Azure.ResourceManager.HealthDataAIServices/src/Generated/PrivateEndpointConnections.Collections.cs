@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
                     {
                         yield break;
                     }
-                    PrivateEndpointConnectionResourceListResult result = PrivateEndpointConnectionResourceListResult.FromResponse(response);
+                    HealthDataAIServicesPrivateEndpointConnectionResourceListResult result = HealthDataAIServicesPrivateEndpointConnectionResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthDataAIServicesPrivateEndpointConnectionResourceData>.FromValues((IReadOnlyList<HealthDataAIServicesPrivateEndpointConnectionResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
                     {
                         yield break;
                     }
-                    PrivateEndpointConnectionResourceListResult result = PrivateEndpointConnectionResourceListResult.FromResponse(response);
+                    HealthDataAIServicesPrivateEndpointConnectionResourceListResult result = HealthDataAIServicesPrivateEndpointConnectionResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<HealthDataAIServicesPrivateEndpointConnectionResourceData>.FromValues((IReadOnlyList<HealthDataAIServicesPrivateEndpointConnectionResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

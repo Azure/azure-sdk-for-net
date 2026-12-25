@@ -314,7 +314,7 @@ namespace Azure.Generator.Management.Providers
                     var method = new MethodProvider(
                         signature,
                         // invoke on a MethodSignature would handle the async extra calls and keyword automatically
-                        Return(new InvokeMethodExpression(null, collectionGetSignature, [.. collectionGetSignature.Parameters.Select(p => (ValueExpression)p)]).Invoke(resourceGetMethod.Signature)),
+                        Return(This.Invoke(collectionGetSignature).Invoke(resourceGetMethod.Signature)),
                         enclosingType);
 
                     // Copy the enhanced XML documentation from the collection's Get method

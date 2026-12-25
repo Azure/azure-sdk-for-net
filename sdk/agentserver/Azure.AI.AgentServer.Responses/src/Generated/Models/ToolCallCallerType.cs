@@ -6,11 +6,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.AI.AgentServer.Responses;
 
 namespace Azure.AI.AgentServer.Responses.Models
 {
-    /// <summary></summary>
     internal readonly partial struct ToolCallCallerType : IEquatable<ToolCallCallerType>
     {
         private readonly string _value;
@@ -19,11 +17,8 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Initializes a new instance of <see cref="ToolCallCallerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public ToolCallCallerType(string value)
         {
-            Argument.AssertNotNull(value, nameof(value));
-
             _value = value;
         }
 
@@ -49,7 +44,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Converts a string to a <see cref="ToolCallCallerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ToolCallCallerType?(string value) => value == null ? null : new ToolCallCallerType(value);
+        public static implicit operator ToolCallCallerType?(string value) => value == null ? (ToolCallCallerType?)null : new ToolCallCallerType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

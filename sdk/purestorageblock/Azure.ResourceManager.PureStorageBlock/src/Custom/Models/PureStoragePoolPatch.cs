@@ -9,8 +9,9 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     public partial class PureStoragePoolPatch
     {
-        // Preserved for backward compatibility with 1.0.1 after StoragePoolUpdateProperties gained
-        // PlatformConsoleSettings and stopped safe-flattening ProvisionedBandwidthMbPerSec.
+        // Preserve the 1.0.1 property after the update wrapper gained PlatformConsoleSettings and
+        // stopped safe-flattening bandwidth. Forward to the renamed wrapper so existing callers
+        // continue to update the same wire property.
         /// <summary> Total bandwidth provisioned for the pool, in MB/s. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public long? StoragePoolUpdateProvisionedBandwidthMbPerSec
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new StoragePoolUpdateProperties();
+                    Properties = new PureStoragePoolUpdateProperties();
                 }
                 Properties.ProvisionedBandwidthMbPerSec = value;
             }

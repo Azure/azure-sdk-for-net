@@ -171,12 +171,12 @@ public class ResponseEventStreamTests
         var stream = new ResponseEventStream(context, new CreateResponse { Model = "gpt-4o" });
 
         var msg = stream.AddOutputItemMessage();
-        var fc = stream.AddOutputItemFunctionCall("fn", "call1");
+        var fc = stream.AddOutputItemFunctionCall("call1", "fn");
         var rs = stream.AddOutputItemReasoningItem();
         var fs = stream.AddOutputItemFileSearchCall();
         var ws = stream.AddOutputItemWebSearchCall();
         var ci = stream.AddOutputItemCodeInterpreterCall();
-        var ig = stream.AddOutputItemImageGenCall();
+        var ig = stream.AddOutputItemImageGenerationCall();
         var mcp = stream.AddOutputItemMcpCall("server", "tool");
         var mcpl = stream.AddOutputItemMcpListTools("server");
         var ctc = stream.AddOutputItemCustomToolCall("c1", "tool");

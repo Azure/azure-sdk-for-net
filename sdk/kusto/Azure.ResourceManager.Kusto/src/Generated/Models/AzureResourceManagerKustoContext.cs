@@ -30,7 +30,6 @@ namespace Azure.ResourceManager.Kusto
     [ModelReaderWriterBuildable(typeof(CosmosDBDataConnectionProperties))]
     [ModelReaderWriterBuildable(typeof(DatabaseInviteFollowerContent))]
     [ModelReaderWriterBuildable(typeof(DatabaseInviteFollowerResult))]
-    [ModelReaderWriterBuildable(typeof(DatabaseListResult))]
     [ModelReaderWriterBuildable(typeof(DatabasePrincipalAssignmentListResult))]
     [ModelReaderWriterBuildable(typeof(DatabasePrincipalList))]
     [ModelReaderWriterBuildable(typeof(DatabasePrincipalListResult))]

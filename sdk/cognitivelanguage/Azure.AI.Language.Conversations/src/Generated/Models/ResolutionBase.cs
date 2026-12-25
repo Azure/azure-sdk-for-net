@@ -36,6 +36,6 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <summary> The entity resolution object kind. </summary>
-        internal ResolutionKind ResolutionKind { get; set; }
+        public ResolutionKind ResolutionKind { get; internal set; }
     }
 }

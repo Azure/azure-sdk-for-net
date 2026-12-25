@@ -43,6 +43,12 @@
         {
           "type": "object",
           "properties": {
+            "Version": {
+              "type": "string",
+              "enum": [
+                "2026-11-01"
+              ]
+            },
             "ReverseProxyEndpoint": {
               "type": "string",
               "format": "uri"

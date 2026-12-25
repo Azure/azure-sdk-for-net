@@ -40,7 +40,7 @@ namespace Azure.AI.Language.Text.Authoring
         }
 
         /// <summary> Represents the project type that the evaluation ran on. </summary>
-        internal TextAuthoringProjectKind ProjectKind { get; set; }
+        public TextAuthoringProjectKind ProjectKind { get; internal set; }
 
         /// <summary> Represents the options used running the evaluation. </summary>
         public TextAuthoringEvaluationDetails EvaluationOptions { get; }
