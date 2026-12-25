@@ -1,4 +1,6 @@
-directory: specification/carbon/Carbon.Management
-commit: 2bf4f6034e40e4cc0a58af771b6de75d41f0ff0a
+directory: specification/carbon/resource-manager/Microsoft.Carbon/Carbon
+commit: d7eb43c05a50e5c7137f30e03b91f5a336b3a1b9
 repo: Azure/azure-rest-api-specs
-emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json"
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
