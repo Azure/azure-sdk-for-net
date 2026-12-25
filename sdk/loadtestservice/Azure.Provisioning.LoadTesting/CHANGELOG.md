@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added support for load test mappings, load test profile mappings, and maximum monthly virtual user-hours limits using API version `2024-12-01-preview`.
+
 ### Breaking Changes
 
 ### Bugs Fixed

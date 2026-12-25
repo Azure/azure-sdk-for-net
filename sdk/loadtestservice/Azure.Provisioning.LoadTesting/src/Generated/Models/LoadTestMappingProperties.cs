@@ -15,7 +15,7 @@ namespace Azure.Provisioning.LoadTesting
     public partial class LoadTestMappingProperties : ProvisionableConstruct
     {
         private BicepValue<ResourceIdentifier> _sourceResourceId;
-        private BicepValue<ResourceIdentifier> _azureLoadTestingResourceId;
+        private BicepValue<ResourceIdentifier> _loadTestingResourceId;
         private BicepValue<string> _testId;
 
         /// <summary> Creates a new LoadTestMappingProperties. </summary>
@@ -38,18 +38,18 @@ namespace Azure.Provisioning.LoadTesting
             }
         }
 
-        /// <summary> Gets or sets the AzureLoadTestingResourceId. </summary>
-        public BicepValue<ResourceIdentifier> AzureLoadTestingResourceId
+        /// <summary> Gets or sets the LoadTestingResourceId. </summary>
+        public BicepValue<ResourceIdentifier> LoadTestingResourceId
         {
             get
             {
                 Initialize();
-                return _azureLoadTestingResourceId;
+                return _loadTestingResourceId;
             }
             set
             {
                 Initialize();
-                _azureLoadTestingResourceId.Assign(value);
+                _loadTestingResourceId.Assign(value);
             }
         }
 
@@ -73,7 +73,7 @@ namespace Azure.Provisioning.LoadTesting
         {
             base.DefineProvisionableProperties();
             _sourceResourceId = DefineProperty<ResourceIdentifier>(nameof(SourceResourceId), new string[] { "sourceResourceId" });
-            _azureLoadTestingResourceId = DefineProperty<ResourceIdentifier>(nameof(AzureLoadTestingResourceId), new string[] { "azureLoadTestingResourceId" });
+            _loadTestingResourceId = DefineProperty<ResourceIdentifier>(nameof(LoadTestingResourceId), new string[] { "azureLoadTestingResourceId" });
             _testId = DefineProperty<string>(nameof(TestId), new string[] { "testId" });
             DefineAdditionalProperties();
         }

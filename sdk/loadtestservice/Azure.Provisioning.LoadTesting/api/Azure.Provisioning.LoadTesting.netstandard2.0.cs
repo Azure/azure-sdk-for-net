@@ -86,7 +86,7 @@ namespace Azure.Provisioning.LoadTesting
     public partial class LoadTestMappingProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public LoadTestMappingProperties() { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> AzureLoadTestingResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> LoadTestingResourceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SourceResourceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> TestId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
@@ -111,7 +111,7 @@ namespace Azure.Provisioning.LoadTesting
     public partial class LoadTestProfileMappingProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public LoadTestProfileMappingProperties() { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> AzureLoadTestingResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> LoadTestingResourceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SourceResourceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> TestProfileId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }

@@ -10,6 +10,8 @@
 
 ### Other Changes
 
+- Renamed `AzureLoadTestingResourceId` to `LoadTestingResourceId` on load test mapping property models.
+
 ## 1.2.0-beta.1 (2026-06-13)
 
 ### Features Added
