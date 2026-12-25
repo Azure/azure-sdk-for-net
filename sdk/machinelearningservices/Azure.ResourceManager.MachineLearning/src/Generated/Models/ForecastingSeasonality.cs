@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Seasonality mode. </summary>
         [WirePath("mode")]
-        internal SeasonalityMode Mode { get; set; }
+        public SeasonalityMode Mode { get; internal set; }
     }
 }

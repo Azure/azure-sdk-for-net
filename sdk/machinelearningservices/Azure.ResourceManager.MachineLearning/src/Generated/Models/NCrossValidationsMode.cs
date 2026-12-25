@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Determines how N-Cross validations value is determined. </summary>
-    internal readonly partial struct NCrossValidationsMode : IEquatable<NCrossValidationsMode>
+    public readonly partial struct NCrossValidationsMode : IEquatable<NCrossValidationsMode>
     {
         private readonly string _value;
         /// <summary> Determine N-Cross validations value automatically. Supported only for 'Forecasting' AutoML task. </summary>

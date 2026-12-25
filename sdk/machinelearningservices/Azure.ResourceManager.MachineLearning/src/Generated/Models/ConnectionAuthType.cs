@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Authentication type of the connection target. </summary>
-    internal readonly partial struct ConnectionAuthType : IEquatable<ConnectionAuthType>
+    public readonly partial struct ConnectionAuthType : IEquatable<ConnectionAuthType>
     {
         private readonly string _value;
         private const string PATValue = "PAT";
