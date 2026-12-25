@@ -17,6 +17,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class BackupGenericRecoveryPoint : ProvisionableConstruct
     {
         private BicepValue<string> _objectType;
+        private BicepValue<BackupThreatStatus> _threatStatus;
+        private BicepList<BackupThreatInfo> _threatInfo;
 
         /// <summary> Creates a new BackupGenericRecoveryPoint. </summary>
         public BackupGenericRecoveryPoint()
@@ -33,11 +35,33 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
+        /// <summary> Gets the ThreatStatus. </summary>
+        public BicepValue<BackupThreatStatus> ThreatStatus
+        {
+            get
+            {
+                Initialize();
+                return _threatStatus;
+            }
+        }
+
+        /// <summary> Gets the ThreatInfo. </summary>
+        public BicepList<BackupThreatInfo> ThreatInfo
+        {
+            get
+            {
+                Initialize();
+                return _threatInfo;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for BackupGenericRecoveryPoint. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _objectType = DefineProperty<string>(nameof(ObjectType), new string[] { "objectType" });
+            _threatStatus = DefineProperty<BackupThreatStatus>(nameof(ThreatStatus), new string[] { "threatStatus" });
+            _threatInfo = DefineListProperty<BackupThreatInfo>(nameof(ThreatInfo), new string[] { "threatInfo" });
             DefineAdditionalProperties();
         }
 

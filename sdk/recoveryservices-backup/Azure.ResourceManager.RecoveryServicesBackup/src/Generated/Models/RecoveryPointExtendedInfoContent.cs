@@ -64,17 +64,5 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
 
         /// <summary> GetRPExtendedInfoRequestResource properties. </summary>
         internal GetRPExtendedInfoContent Properties { get; }
-
-        /// <summary>
-        /// ARM id of the recovery point whose additional details are to be fetched. Exactly one recovery point id can be
-        /// specified.
-        /// </summary>
-        public IList<string> GetRPExtendedInfoContentRecoveryPointIds
-        {
-            get
-            {
-                return Properties is null ? default : Properties.RecoveryPointIds;
-            }
-        }
     }
 }

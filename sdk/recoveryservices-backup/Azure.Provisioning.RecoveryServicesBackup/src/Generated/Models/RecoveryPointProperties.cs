@@ -17,6 +17,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         private BicepValue<DateTimeOffset> _expiresOn;
         private BicepValue<string> _ruleName;
         private BicepValue<bool> _isSoftDeleted;
+        private RecoveryPointImmutabilityProperties _immutabilityProperties;
 
         /// <summary> Creates a new RecoveryPointProperties. </summary>
         public RecoveryPointProperties()
@@ -53,6 +54,16 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
+        /// <summary> Gets the ImmutabilityProperties. </summary>
+        public RecoveryPointImmutabilityProperties ImmutabilityProperties
+        {
+            get
+            {
+                Initialize();
+                return _immutabilityProperties;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for RecoveryPointProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -60,6 +71,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             _expiresOn = DefineProperty<DateTimeOffset>(nameof(ExpiresOn), new string[] { "expiryTime" }, format: "O");
             _ruleName = DefineProperty<string>(nameof(RuleName), new string[] { "ruleName" });
             _isSoftDeleted = DefineProperty<bool>(nameof(IsSoftDeleted), new string[] { "isSoftDeleted" });
+            _immutabilityProperties = DefineModelProperty<RecoveryPointImmutabilityProperties>(nameof(ImmutabilityProperties), new string[] { "immutabilityProperties" });
             DefineAdditionalProperties();
         }
 

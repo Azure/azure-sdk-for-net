@@ -26,6 +26,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         private BicepValue<string> _protectedItemDataId;
         private IaasVmProtectedItemExtendedInfo _extendedInfo;
         private IaasVmBackupExtendedProperties _extendedProperties;
+        private BicepValue<ExistingBasicVmProtection> _existingBasicVmProtection;
         private BicepValue<string> _policyType;
 
         /// <summary> Creates a new IaasVmProtectedItem. </summary>
@@ -189,6 +190,21 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
+        /// <summary> Gets or sets the ExistingBasicVmProtection. </summary>
+        public BicepValue<ExistingBasicVmProtection> ExistingBasicVmProtection
+        {
+            get
+            {
+                Initialize();
+                return _existingBasicVmProtection;
+            }
+            set
+            {
+                Initialize();
+                _existingBasicVmProtection.Assign(value);
+            }
+        }
+
         /// <summary> Gets the PolicyType. </summary>
         public BicepValue<string> PolicyType
         {
@@ -215,6 +231,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             _protectedItemDataId = DefineProperty<string>(nameof(ProtectedItemDataId), new string[] { "protectedItemDataId" }, isOutput: true);
             _extendedInfo = DefineModelProperty<IaasVmProtectedItemExtendedInfo>(nameof(ExtendedInfo), new string[] { "extendedInfo" });
             _extendedProperties = DefineModelProperty<IaasVmBackupExtendedProperties>(nameof(ExtendedProperties), new string[] { "extendedProperties" });
+            _existingBasicVmProtection = DefineProperty<ExistingBasicVmProtection>(nameof(ExistingBasicVmProtection), new string[] { "existingBasicVMProtection" });
             _policyType = DefineProperty<string>(nameof(PolicyType), new string[] { "policyType" }, isOutput: true);
             DefineAdditionalProperties();
         }

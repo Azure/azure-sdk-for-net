@@ -342,5 +342,35 @@ namespace Azure.ResourceManager.RecoveryServicesBackup
 
             return GetMockableRecoveryServicesBackupResourceGroupResource(resourceGroupResource).GetBackupResourceVaultConfig(vaultName, cancellationToken);
         }
+
+        /// <summary> Fetches the status of a fabric-level asynchronous backup operation. </summary>
+        /// <param name="resourceGroupResource"> The resource group the operation belongs to. </param>
+        /// <param name="vaultName"> The name of the recovery services vault. </param>
+        /// <param name="fabricName"> Fabric name associated with the operation. </param>
+        /// <param name="operationId"> Operation ID whose status is fetched. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> The backup operation status. </returns>
+        [ForwardsClientCalls]
+        public static Response<BackupOperationStatus> Get(this ResourceGroupResource resourceGroupResource, string vaultName, string fabricName, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableRecoveryServicesBackupResourceGroupResource(resourceGroupResource).Get(vaultName, fabricName, operationId, cancellationToken);
+        }
+
+        /// <summary> Fetches the status of a fabric-level asynchronous backup operation. </summary>
+        /// <param name="resourceGroupResource"> The resource group the operation belongs to. </param>
+        /// <param name="vaultName"> The name of the recovery services vault. </param>
+        /// <param name="fabricName"> Fabric name associated with the operation. </param>
+        /// <param name="operationId"> Operation ID whose status is fetched. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> The backup operation status. </returns>
+        [ForwardsClientCalls]
+        public static Task<Response<BackupOperationStatus>> GetAsync(this ResourceGroupResource resourceGroupResource, string vaultName, string fabricName, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableRecoveryServicesBackupResourceGroupResource(resourceGroupResource).GetAsync(vaultName, fabricName, operationId, cancellationToken);
+        }
     }
 }
