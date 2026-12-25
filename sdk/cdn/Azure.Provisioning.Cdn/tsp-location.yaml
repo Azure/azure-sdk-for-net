@@ -1,4 +1,4 @@
 directory: specification/cdn/resource-manager/Microsoft.Cdn/Cdn
-commit: b1e7325f0722352d57f2408b35b038e9896844a8
+commit: 7f904f0dd56efa9b07c529ce90da6b0583558335
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"

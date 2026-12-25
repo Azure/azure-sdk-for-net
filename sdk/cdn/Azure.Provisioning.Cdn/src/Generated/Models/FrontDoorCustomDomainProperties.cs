@@ -16,6 +16,7 @@ namespace Azure.Provisioning.Cdn
     {
         private BicepValue<string> _profileName;
         private FrontDoorCustomDomainHttpsContent _tlsSettings;
+        private FrontDoorCustomDomainMtlsSettings _mtlsSettings;
         private CdnResourceReference _dnsZone;
         private CdnResourceReference _preValidatedCustomDomainResource;
         private BicepValue<FrontDoorProvisioningState> _provisioningState;
@@ -52,6 +53,21 @@ namespace Azure.Provisioning.Cdn
             {
                 Initialize();
                 AssignOrReplace(ref _tlsSettings, value);
+            }
+        }
+
+        /// <summary> Gets or sets the MtlsSettings. </summary>
+        public FrontDoorCustomDomainMtlsSettings MtlsSettings
+        {
+            get
+            {
+                Initialize();
+                return _mtlsSettings;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _mtlsSettings, value);
             }
         }
 
@@ -195,6 +211,7 @@ namespace Azure.Provisioning.Cdn
             base.DefineProvisionableProperties();
             _profileName = DefineProperty<string>(nameof(ProfileName), new string[] { "profileName" }, isOutput: true);
             _tlsSettings = DefineModelProperty<FrontDoorCustomDomainHttpsContent>(nameof(TlsSettings), new string[] { "tlsSettings" });
+            _mtlsSettings = DefineModelProperty<FrontDoorCustomDomainMtlsSettings>(nameof(MtlsSettings), new string[] { "mtlsSettings" });
             _dnsZone = DefineModelProperty<CdnResourceReference>(nameof(DnsZone), new string[] { "azureDnsZone" });
             _preValidatedCustomDomainResource = DefineModelProperty<CdnResourceReference>(nameof(PreValidatedCustomDomainResource), new string[] { "preValidatedCustomDomainResourceId" });
             _provisioningState = DefineProperty<FrontDoorProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
