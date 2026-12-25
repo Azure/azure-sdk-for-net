@@ -9,67 +9,56 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
 {
-    /// <summary> The type used for updating tags in AiGateway resources. </summary>
-    public partial class AiGatewayPatch : IJsonModel<AiGatewayPatch>
+    /// <summary> AI integration configuration for the app. </summary>
+    public partial class AIIntegration : IJsonModel<AIIntegration>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiGatewayPatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual AIIntegration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIIntegration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAiGatewayPatch(document.RootElement, options);
+                        return DeserializeAIIntegration(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayPatch)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIIntegration)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIIntegration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerAppServiceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayPatch)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIIntegration)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AiGatewayPatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AIIntegration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayPatch IPersistableModel<AiGatewayPatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AIIntegration IPersistableModel<AIIntegration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AiGatewayPatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        /// <param name="aiGatewayPatch"> The <see cref="AiGatewayPatch"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(AiGatewayPatch aiGatewayPatch)
-        {
-            if (aiGatewayPatch == null)
-            {
-                return null;
-            }
-            return RequestContent.Create(aiGatewayPatch, ModelSerializationExtensions.WireOptions);
-        }
+        string IPersistableModel<AIIntegration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AiGatewayPatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<AIIntegration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -80,26 +69,25 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIIntegration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayPatch)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(AIIntegration)} does not support writing '{format}' format.");
             }
-            if (Optional.IsCollectionDefined(Tags))
+            if (Optional.IsDefined(ApiSpecificationPath))
             {
-                writer.WritePropertyName("tags"u8);
-                writer.WriteStartObject();
-                foreach (var item in Tags)
-                {
-                    writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
-                    writer.WriteStringValue(item.Value);
-                }
-                writer.WriteEndObject();
+                writer.WritePropertyName("apiSpecPath"u8);
+                writer.WriteStringValue(ApiSpecificationPath);
+            }
+            if (Optional.IsDefined(Mcp))
+            {
+                writer.WritePropertyName("mcp"u8);
+                writer.WriteObjectValue(Mcp, options);
+            }
+            if (Optional.IsDefined(SiteAuthentication))
+            {
+                writer.WritePropertyName("siteAuth"u8);
+                writer.WriteObjectValue(SiteAuthentication, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -120,52 +108,56 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayPatch IJsonModel<AiGatewayPatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AIIntegration IJsonModel<AIIntegration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiGatewayPatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual AIIntegration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIIntegration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayPatch)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(AIIntegration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAiGatewayPatch(document.RootElement, options);
+            return DeserializeAIIntegration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AiGatewayPatch DeserializeAiGatewayPatch(JsonElement element, ModelReaderWriterOptions options)
+        internal static AIIntegration DeserializeAIIntegration(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IDictionary<string, string> tags = default;
+            string apiSpecificationPath = default;
+            McpSettings mcp = default;
+            SiteAuthenticationConfiguration siteAuthentication = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("tags"u8))
+                if (prop.NameEquals("apiSpecPath"u8))
+                {
+                    apiSpecificationPath = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("mcp"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    Dictionary<string, string> dictionary = new Dictionary<string, string>();
-                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    mcp = McpSettings.DeserializeMcpSettings(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("siteAuth"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
-                        {
-                            dictionary.Add(prop0.Name, null);
-                        }
-                        else
-                        {
-                            dictionary.Add(prop0.Name, prop0.Value.GetString());
-                        }
+                        continue;
                     }
-                    tags = dictionary;
+                    siteAuthentication = SiteAuthenticationConfiguration.DeserializeSiteAuthenticationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -173,7 +165,7 @@ namespace Azure.ResourceManager.AppService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AiGatewayPatch(tags ?? new ChangeTrackingDictionary<string, string>(), additionalBinaryDataProperties);
+            return new AIIntegration(apiSpecificationPath, mcp, siteAuthentication, additionalBinaryDataProperties);
         }
     }
 }

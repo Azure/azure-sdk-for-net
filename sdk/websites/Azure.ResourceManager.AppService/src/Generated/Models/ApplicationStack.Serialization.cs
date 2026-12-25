@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 throw new FormatException($"The model {nameof(ApplicationStack)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(StackName))
+            if (Optional.IsDefined(Name))
             {
                 writer.WritePropertyName("name"u8);
-                writer.WriteStringValue(StackName);
+                writer.WriteStringValue(Name);
             }
             if (Optional.IsDefined(Display))
             {
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 return null;
             }
-            string stackName = default;
+            string name = default;
             string display = default;
             string dependency = default;
             IList<StackMajorVersion> majorVersions = default;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 if (prop.NameEquals("name"u8))
                 {
-                    stackName = prop.Value.GetString();
+                    name = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("display"u8))
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.AppService.Models
                 }
             }
             return new ApplicationStack(
-                stackName,
+                name,
                 display,
                 dependency,
                 majorVersions ?? new ChangeTrackingList<StackMajorVersion>(),

@@ -14,18 +14,18 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.AppService
 {
     /// <summary> An AI gateway resource. </summary>
-    public partial class AiGatewayData : TrackedResourceData
+    public partial class AIGatewayData : TrackedResourceData
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        public AiGatewayData(AzureLocation location) : base(location)
+        public AIGatewayData(AzureLocation location) : base(location)
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.AppService
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AiGatewayProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal AIGatewayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AIGatewayProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -42,15 +42,15 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> The resource-specific properties for this resource. </summary>
         [WirePath("properties")]
-        internal AiGatewayProperties Properties { get; set; }
+        internal AIGatewayProperties Properties { get; set; }
 
         /// <summary> The description of the resource. </summary>
         [WirePath("properties.aiGatewayId")]
-        public string AiGatewayId
+        public string AIGatewayId
         {
             get
             {
-                return Properties is null ? default : Properties.AiGatewayId;
+                return Properties is null ? default : Properties.AIGatewayId;
             }
         }
     }

@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 return null;
             }
-            string id = default;
+            ResourceIdentifier id = default;
             Guid? perimeterGuid = default;
             AzureLocation? location = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -140,7 +140,11 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 if (prop.NameEquals("id"u8))
                 {
-                    id = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    id = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("perimeterGuid"u8))

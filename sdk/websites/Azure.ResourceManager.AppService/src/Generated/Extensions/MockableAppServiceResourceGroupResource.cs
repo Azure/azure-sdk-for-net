@@ -436,11 +436,11 @@ namespace Azure.ResourceManager.AppService.Mocking
             return GetStaticSites().Get(name, cancellationToken);
         }
 
-        /// <summary> Gets a collection of AiGateways in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of AiGateways and their operations over a AiGatewayResource. </returns>
-        public virtual AiGatewayCollection GetAiGateways()
+        /// <summary> Gets a collection of AIGateways in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of AIGateways and their operations over a AIGatewayResource. </returns>
+        public virtual AIGatewayCollection GetAIGateways()
         {
-            return GetCachedClient(client => new AiGatewayCollection(client, Id));
+            return GetCachedClient(client => new AIGatewayCollection(client, Id));
         }
 
         /// <summary>
@@ -465,11 +465,11 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AiGatewayResource>> GetAiGatewayAsync(string name, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AIGatewayResource>> GetAIGatewayAsync(string name, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return await GetAiGateways().GetAsync(name, cancellationToken).ConfigureAwait(false);
+            return await GetAIGateways().GetAsync(name, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -494,11 +494,11 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AiGatewayResource> GetAiGateway(string name, CancellationToken cancellationToken = default)
+        public virtual Response<AIGatewayResource> GetAIGateway(string name, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return GetAiGateways().Get(name, cancellationToken);
+            return GetAIGateways().Get(name, cancellationToken);
         }
 
         /// <summary>

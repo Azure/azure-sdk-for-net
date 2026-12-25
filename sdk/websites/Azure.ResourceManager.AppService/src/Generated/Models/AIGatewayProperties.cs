@@ -12,27 +12,27 @@ using Azure.ResourceManager.AppService;
 namespace Azure.ResourceManager.AppService.Models
 {
     /// <summary> The properties of an AI gateway. </summary>
-    internal partial class AiGatewayProperties
+    internal partial class AIGatewayProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayProperties"/>. </summary>
-        public AiGatewayProperties()
+        /// <summary> Initializes a new instance of <see cref="AIGatewayProperties"/>. </summary>
+        public AIGatewayProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayProperties"/>. </summary>
         /// <param name="aiGatewayId"> The description of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayProperties(string aiGatewayId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIGatewayProperties(string aiGatewayId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            AiGatewayId = aiGatewayId;
+            AIGatewayId = aiGatewayId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The description of the resource. </summary>
         [WirePath("aiGatewayId")]
-        public string AiGatewayId { get; }
+        public string AIGatewayId { get; }
     }
 }

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure;
 using Azure.Core;
 using Azure.ResourceManager.AppService.Models;
 using Azure.ResourceManager.Models;
@@ -109,7 +110,7 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> List of errors. </summary>
         [WirePath("properties.errors")]
-        public IList<ErrorEntity> Errors
+        public IList<ResponseError> Errors
         {
             get
             {

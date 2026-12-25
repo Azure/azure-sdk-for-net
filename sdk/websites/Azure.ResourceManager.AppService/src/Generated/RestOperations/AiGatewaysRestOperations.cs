@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.AppService
             return message;
         }
 
-        internal HttpMessage CreateGetByResourceGroupRequest(Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> @orderby, RequestContext context)
+        internal HttpMessage CreateGetByResourceGroupRequest(Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> orderBy, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -206,9 +206,9 @@ namespace Azure.ResourceManager.AppService
                     uri.AppendQuery("expand", @param, true);
                 }
             }
-            if (@orderby != null && !(@orderby is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (orderBy != null && !(orderBy is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
             {
-                foreach (var @param in @orderby)
+                foreach (var @param in orderBy)
                 {
                     uri.AppendQuery("orderby", @param, true);
                 }
