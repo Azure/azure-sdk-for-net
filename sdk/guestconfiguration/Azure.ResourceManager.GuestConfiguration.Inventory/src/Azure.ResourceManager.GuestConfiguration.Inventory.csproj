@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Microsoft Azure Resource Manager client SDK for Azure Guest Configuration Inventory (resource provider Microsoft.GuestConfiguration).</Description>
+    <AssemblyTitle>Microsoft Azure Resource Manager Guest Configuration Inventory client library</AssemblyTitle>
+    <Version>1.0.0-beta.1</Version>
+    <PackageTags>azure;management;arm;resource manager;guestconfiguration;inventory</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(AzureCoreSharedSources)ExperimentalAttribute.cs" LinkBase="Shared/Core" />
+  </ItemGroup>
+</Project>

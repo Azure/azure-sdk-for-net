@@ -1,0 +1,5 @@
+{
+  "apiVersions": {
+    "Microsoft.GuestConfiguration": "2026-03-19-preview"
+  }
+}
