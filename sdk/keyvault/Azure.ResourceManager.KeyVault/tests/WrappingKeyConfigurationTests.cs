@@ -15,9 +15,9 @@ namespace Azure.ResourceManager.KeyVault.Tests
         public void ConstructorUsesServiceIdentityForSerialization()
         {
             var configuration = new WrappingKeyConfiguration(
-                new WrappingKeyValue(new Uri("https://example.managedhsm.azure.net/keys/protection-key")));
+                new WrappingKeyReference(new Uri("https://example.managedhsm.azure.net/keys/protection-key")));
 
-            Assert.AreEqual("ServiceIdentity", configuration.KeyAuthenticationDataAuthType);
+            Assert.AreEqual("ServiceIdentity", configuration.AuthenticationType);
 
             using JsonDocument document = JsonDocument.Parse(
                 ModelReaderWriter.Write(configuration, ModelReaderWriterOptions.Json));

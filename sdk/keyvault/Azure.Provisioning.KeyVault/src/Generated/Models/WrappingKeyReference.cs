@@ -12,13 +12,13 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.KeyVault
 {
     /// <summary> Reference to an external Managed HSM wrapping key. </summary>
-    public partial class WrappingKeyValue : ProvisionableConstruct
+    public partial class WrappingKeyReference : ProvisionableConstruct
     {
         private BicepValue<Uri> _uri;
         private BicepValue<string> _keyType;
 
-        /// <summary> Creates a new WrappingKeyValue. </summary>
-        public WrappingKeyValue()
+        /// <summary> Creates a new WrappingKeyReference. </summary>
+        public WrappingKeyReference()
         {
         }
 
@@ -52,7 +52,7 @@ namespace Azure.Provisioning.KeyVault
             }
         }
 
-        /// <summary> Define all the provisionable properties for WrappingKeyValue. </summary>
+        /// <summary> Define all the provisionable properties for WrappingKeyReference. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -61,7 +61,7 @@ namespace Azure.Provisioning.KeyVault
             DefineAdditionalProperties();
         }
 
-        /// <summary> Define additional provisionable properties for WrappingKeyValue that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for WrappingKeyReference that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
     }
 }

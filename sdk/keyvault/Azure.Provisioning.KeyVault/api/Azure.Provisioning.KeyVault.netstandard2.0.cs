@@ -755,13 +755,13 @@ namespace Azure.Provisioning.KeyVault
     public partial class WrappingKeyConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public WrappingKeyConfiguration() { }
-        public Azure.Provisioning.BicepValue<string> KeyAuthenticationDataAuthType { get { throw null; } set { } }
-        public Azure.Provisioning.KeyVault.WrappingKeyValue KeyValue { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> AuthenticationType { get { throw null; } set { } }
+        public Azure.Provisioning.KeyVault.WrappingKeyReference KeyReference { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class WrappingKeyValue : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class WrappingKeyReference : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
-        public WrappingKeyValue() { }
+        public WrappingKeyReference() { }
         public Azure.Provisioning.BicepValue<string> KeyType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.Uri> Uri { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }

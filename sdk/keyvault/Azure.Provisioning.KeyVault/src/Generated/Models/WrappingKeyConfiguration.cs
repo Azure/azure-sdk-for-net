@@ -21,58 +21,58 @@ namespace Azure.Provisioning.KeyVault
     /// </summary>
     public partial class WrappingKeyConfiguration : ProvisionableConstruct
     {
-        private WrappingKeyValue _keyValue;
-        private WrappingKeyAuthenticationData _keyAuthenticationData;
+        private WrappingKeyReference _keyReference;
+        private WrappingKeyAuthenticationData _authentication;
 
         /// <summary> Creates a new WrappingKeyConfiguration. </summary>
         public WrappingKeyConfiguration()
         {
         }
 
-        /// <summary> Gets or sets the KeyValue. </summary>
-        public WrappingKeyValue KeyValue
+        /// <summary> Gets or sets the KeyReference. </summary>
+        public WrappingKeyReference KeyReference
         {
             get
             {
                 Initialize();
-                return _keyValue;
+                return _keyReference;
             }
             set
             {
                 Initialize();
-                AssignOrReplace(ref _keyValue, value);
+                AssignOrReplace(ref _keyReference, value);
             }
         }
 
-        /// <summary> Gets or sets the KeyAuthenticationData. </summary>
-        internal WrappingKeyAuthenticationData KeyAuthenticationData
+        /// <summary> Gets or sets the Authentication. </summary>
+        internal WrappingKeyAuthenticationData Authentication
         {
             get
             {
                 Initialize();
-                return _keyAuthenticationData;
+                return _authentication;
             }
             set
             {
                 Initialize();
-                AssignOrReplace(ref _keyAuthenticationData, value);
+                AssignOrReplace(ref _authentication, value);
             }
         }
 
-        /// <summary> Gets or sets the AuthType. </summary>
-        public BicepValue<string> KeyAuthenticationDataAuthType
+        /// <summary> Gets or sets the Type. </summary>
+        public BicepValue<string> AuthenticationType
         {
             get
             {
-                return KeyAuthenticationData is null ? default : KeyAuthenticationData.AuthType;
+                return Authentication is null ? default : Authentication.Type;
             }
             set
             {
-                if (KeyAuthenticationData is null)
+                if (Authentication is null)
                 {
-                    KeyAuthenticationData = new WrappingKeyAuthenticationData();
+                    Authentication = new WrappingKeyAuthenticationData();
                 }
-                KeyAuthenticationData.AuthType = value;
+                Authentication.Type = value;
             }
         }
 
@@ -80,8 +80,8 @@ namespace Azure.Provisioning.KeyVault
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _keyValue = DefineModelProperty<WrappingKeyValue>(nameof(KeyValue), new string[] { "keyValue" }, isRequired: true);
-            _keyAuthenticationData = DefineModelProperty<WrappingKeyAuthenticationData>(nameof(KeyAuthenticationData), new string[] { "keyAuthenticationData" }, isRequired: true);
+            _keyReference = DefineModelProperty<WrappingKeyReference>(nameof(KeyReference), new string[] { "keyValue" }, isRequired: true);
+            _authentication = DefineModelProperty<WrappingKeyAuthenticationData>(nameof(Authentication), new string[] { "keyAuthenticationData" }, isRequired: true);
             DefineAdditionalProperties();
         }
 

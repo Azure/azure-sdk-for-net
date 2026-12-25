@@ -13,25 +13,25 @@ namespace Azure.Provisioning.KeyVault
     /// <summary> Authentication mechanism for accessing the external wrapping key. </summary>
     internal partial class WrappingKeyAuthenticationData : ProvisionableConstruct
     {
-        private BicepValue<string> _authType;
+        private BicepValue<string> _type;
 
         /// <summary> Creates a new WrappingKeyAuthenticationData. </summary>
         public WrappingKeyAuthenticationData()
         {
         }
 
-        /// <summary> Gets or sets the AuthType. </summary>
-        public BicepValue<string> AuthType
+        /// <summary> Gets or sets the Type. </summary>
+        public BicepValue<string> Type
         {
             get
             {
                 Initialize();
-                return _authType;
+                return _type;
             }
             set
             {
                 Initialize();
-                _authType.Assign(value);
+                _type.Assign(value);
             }
         }
 
@@ -39,7 +39,7 @@ namespace Azure.Provisioning.KeyVault
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _authType = DefineProperty<string>(nameof(AuthType), new string[] { "authType" }, isRequired: true);
+            _type = DefineProperty<string>(nameof(Type), new string[] { "authType" }, isRequired: true);
             DefineAdditionalProperties();
         }
 

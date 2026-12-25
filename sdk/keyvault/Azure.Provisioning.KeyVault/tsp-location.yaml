@@ -1,5 +1,5 @@
 directory: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault
-commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
+commit: 347b12ebf3c611f7da06088f56136cc2d68f68a9
 repo: Azure/azure-rest-api-specs
 additionalDirectories: []
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"

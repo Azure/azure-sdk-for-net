@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.KeyVault.Models
                 throw new FormatException($"The model {nameof(WrappingKeyAuthenticationData)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("authType"u8);
-            writer.WriteStringValue(AuthType);
+            writer.WriteStringValue(Type);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -118,13 +118,13 @@ namespace Azure.ResourceManager.KeyVault.Models
             {
                 return null;
             }
-            string authType = default;
+            string @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("authType"u8))
                 {
-                    authType = prop.Value.GetString();
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.KeyVault.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WrappingKeyAuthenticationData(authType, additionalBinaryDataProperties);
+            return new WrappingKeyAuthenticationData(@type, additionalBinaryDataProperties);
         }
     }
 }
