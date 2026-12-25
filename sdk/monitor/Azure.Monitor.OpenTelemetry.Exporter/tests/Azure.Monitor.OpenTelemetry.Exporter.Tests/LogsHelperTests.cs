@@ -889,6 +889,101 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             Assert.False(properties.ContainsKey("microsoft.operation_name"), "microsoft.operation_name should not appear in customDimensions");
         }
 
+        [Theory]
+        [InlineData("custom-problem-id", "custom-problem-id")]
+        [InlineData(null, "System.InvalidOperationException at ")]
+        [InlineData("", "System.InvalidOperationException at ")]
+        public void VerifyExceptionProblemId_OverridesComputedProblemId(string? problemIdAttribute, string expectedPrefix)
+        {
+            // Arrange.
+            var logRecords = new List<LogRecord>(1);
+            using var loggerFactory = LoggerFactory.Create(builder =>
+            {
+                builder.AddOpenTelemetry(options =>
+                {
+                    options.AddInMemoryExporter(logRecords);
+                });
+            });
+
+            var logger = loggerFactory.CreateLogger("Some category");
+            try
+            {
+                throw new InvalidOperationException("Test");
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "{microsoft.exception.problem_id}", problemIdAttribute);
+            }
+
+            var logResource = new AzureMonitorResource(
+                roleName: "testRoleName",
+                roleInstance: "testRoleInstance",
+                serviceVersion: null,
+                monitorBaseData: null);
+
+            // Act.
+            (var telemetryItems, _) = LogsHelper.OtelToAzureMonitorLogs(new Batch<LogRecord>(logRecords.ToArray(), logRecords.Count), logResource, "Ikey");
+
+            // Assert.
+            var exceptionData = Assert.IsType<TelemetryExceptionData>(telemetryItems[0].Data.BaseData);
+            Assert.StartsWith(expectedPrefix, exceptionData.ProblemId);
+            Assert.False(exceptionData.Properties.ContainsKey("microsoft.exception.problem_id"), "microsoft.exception.problem_id should not appear in customDimensions");
+        }
+
+        [Fact]
+        public void VerifyExceptionProblemId_OverridesComputedProblemId_WithAvailabilityAttributes()
+        {
+            // Arrange.
+            var logRecords = new List<LogRecord>(1);
+            using var loggerFactory = LoggerFactory.Create(builder =>
+            {
+                builder.AddOpenTelemetry(options =>
+                {
+                    options.AddInMemoryExporter(logRecords);
+                });
+            });
+
+            var logger = loggerFactory.CreateLogger("Some category");
+            logger.LogError(new InvalidOperationException("Test"), "{microsoft.availability.name} {microsoft.exception.problem_id}", "AvailabilityTest", "custom-problem-id");
+
+            var logResource = new AzureMonitorResource(
+                roleName: "testRoleName",
+                roleInstance: "testRoleInstance",
+                serviceVersion: null,
+                monitorBaseData: null);
+
+            // Act.
+            (var telemetryItems, _) = LogsHelper.OtelToAzureMonitorLogs(new Batch<LogRecord>(logRecords.ToArray(), logRecords.Count), logResource, "Ikey");
+
+            // Assert.
+            var exceptionData = Assert.IsType<TelemetryExceptionData>(telemetryItems[0].Data.BaseData);
+            Assert.Equal("custom-problem-id", exceptionData.ProblemId);
+            Assert.False(exceptionData.Properties.ContainsKey("microsoft.exception.problem_id"), "microsoft.exception.problem_id should not appear in customDimensions");
+        }
+
+        [Fact]
+        public void VerifyExceptionProblemId_Truncated()
+        {
+            // Arrange.
+            var logRecords = new List<LogRecord>(1);
+            using var loggerFactory = LoggerFactory.Create(builder =>
+            {
+                builder.AddOpenTelemetry(options =>
+                {
+                    options.AddInMemoryExporter(logRecords);
+                });
+            });
+
+            var logger = loggerFactory.CreateLogger("Some category");
+            logger.LogError(new InvalidOperationException("Test"), "Test");
+
+            // Act.
+            var exceptionData = new TelemetryExceptionData(2, logRecords[0], string.Empty, new ChangeTrackingDictionary<string, string>(), new string('p', SchemaConstants.ExceptionData_ProblemId_MaxLength + 10));
+
+            // Assert.
+            Assert.Equal(SchemaConstants.ExceptionData_ProblemId_MaxLength, exceptionData.ProblemId.Length);
+        }
+
         [Fact]
         public void VerifyAllContextAttributes_ExtractedTogether()
         {
