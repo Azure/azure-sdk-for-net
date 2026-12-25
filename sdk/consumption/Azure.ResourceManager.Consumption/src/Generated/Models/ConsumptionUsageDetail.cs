@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Consumption.Models
         }
 
         /// <summary> Specifies the kind of usage details. </summary>
-        internal UsageDetailsKind Kind { get; set; }
+        public UsageDetailsKind Kind { get; internal set; }
 
         /// <summary> The etag for the resource. </summary>
         public ETag? ETag { get; }

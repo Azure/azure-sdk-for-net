@@ -12,7 +12,7 @@ using Azure.ResourceManager.Consumption;
 namespace Azure.ResourceManager.Consumption.Models
 {
     /// <summary> Specifies the kind of reservation recommendation. </summary>
-    internal readonly partial struct ReservationRecommendationKind : IEquatable<ReservationRecommendationKind>
+    public readonly partial struct ReservationRecommendationKind : IEquatable<ReservationRecommendationKind>
     {
         private readonly string _value;
         private const string LegacyValue = "legacy";

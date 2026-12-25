@@ -65,6 +65,6 @@ namespace Azure.ResourceManager.Consumption.Models
         public IReadOnlyDictionary<string, string> Tags { get; }
 
         /// <summary> Specifies the kind of reservation recommendation. </summary>
-        internal ReservationRecommendationKind Kind { get; set; }
+        public ReservationRecommendationKind Kind { get; internal set; }
     }
 }
