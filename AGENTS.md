@@ -84,6 +84,7 @@ dotnet test
 dotnet test --filter TestCategory!=Live
 
 # Build and test via service.proj
+cd ../..
 dotnet build eng/service.proj /p:ServiceDirectory=eventhub
 dotnet test eng/service.proj /p:ServiceDirectory=eventhub --filter TestCategory!=Live
 ```
