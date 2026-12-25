@@ -18,6 +18,8 @@ namespace Azure.Provisioning.CognitiveServices
         private BicepValue<string> _description;
         private BicepDictionary<string> _endpoints;
         private BicepValue<bool> _isDefault;
+        private CognitiveServicesAgentCapabilitySettings _capabilitySettings;
+        private CognitiveServicesProjectToolControls _toolControls;
 
         /// <summary> Creates a new CognitiveServicesProjectProperties. </summary>
         public CognitiveServicesProjectProperties()
@@ -84,6 +86,36 @@ namespace Azure.Provisioning.CognitiveServices
             }
         }
 
+        /// <summary> Gets or sets the CapabilitySettings. </summary>
+        public CognitiveServicesAgentCapabilitySettings CapabilitySettings
+        {
+            get
+            {
+                Initialize();
+                return _capabilitySettings;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _capabilitySettings, value);
+            }
+        }
+
+        /// <summary> Gets or sets the ToolControls. </summary>
+        public CognitiveServicesProjectToolControls ToolControls
+        {
+            get
+            {
+                Initialize();
+                return _toolControls;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _toolControls, value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for CognitiveServicesProjectProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -93,6 +125,8 @@ namespace Azure.Provisioning.CognitiveServices
             _description = DefineProperty<string>(nameof(Description), new string[] { "description" });
             _endpoints = DefineDictionaryProperty<string>(nameof(Endpoints), new string[] { "endpoints" }, isOutput: true);
             _isDefault = DefineProperty<bool>(nameof(IsDefault), new string[] { "isDefault" }, isOutput: true);
+            _capabilitySettings = DefineModelProperty<CognitiveServicesAgentCapabilitySettings>(nameof(CapabilitySettings), new string[] { "capabilitySettings" });
+            _toolControls = DefineModelProperty<CognitiveServicesProjectToolControls>(nameof(ToolControls), new string[] { "toolControls" });
             DefineAdditionalProperties();
         }
 

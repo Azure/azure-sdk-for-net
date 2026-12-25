@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -31,6 +32,7 @@ namespace Azure.Provisioning.CognitiveServices
         private ServiceAccountCallRateLimit _callRateLimit;
         private BicepValue<bool> _enableDynamicThrottling;
         private BicepValue<bool> _isStoredCompletionsDisabled;
+        private BicepValue<bool> _isA365LoggingEnabled;
         private ServiceAccountQuotaLimit _quotaLimit;
         private BicepValue<bool> _restrictOutboundNetworkAccess;
         private BicepList<string> _allowedFqdnList;
@@ -44,9 +46,14 @@ namespace Azure.Provisioning.CognitiveServices
         private AbusePenalty _abusePenalty;
         private RaiMonitorConfig _raiMonitorConfig;
         private BicepList<AIFoundryNetworkInjection> _aiFoundryNetworkInjections;
+        private FoundryAutoUpgrade _foundryAutoUpgrade;
         private BicepValue<bool> _allowProjectManagement;
         private BicepValue<string> _defaultProject;
         private BicepList<string> _associatedProjects;
+        private CognitiveServicesAgentCapabilitySettings _capabilitySettings;
+        private BicepList<FoundryAgentHostingConfiguration> _agentHostingConfigurations;
+        private BicepList<CognitiveServicesTrustedCertificateSource> _trustedCertificateSources;
+        private CostControlConnections _costControlConnections;
 
         /// <summary> Creates a new CognitiveServicesAccountProperties. </summary>
         public CognitiveServicesAccountProperties()
@@ -273,6 +280,21 @@ namespace Azure.Provisioning.CognitiveServices
             }
         }
 
+        /// <summary> Gets or sets the IsA365LoggingEnabled. </summary>
+        public BicepValue<bool> IsA365LoggingEnabled
+        {
+            get
+            {
+                Initialize();
+                return _isA365LoggingEnabled;
+            }
+            set
+            {
+                Initialize();
+                _isA365LoggingEnabled.Assign(value);
+            }
+        }
+
         /// <summary> Gets the QuotaLimit. </summary>
         public ServiceAccountQuotaLimit QuotaLimit
         {
@@ -438,6 +460,21 @@ namespace Azure.Provisioning.CognitiveServices
             }
         }
 
+        /// <summary> Gets or sets the FoundryAutoUpgrade. </summary>
+        public FoundryAutoUpgrade FoundryAutoUpgrade
+        {
+            get
+            {
+                Initialize();
+                return _foundryAutoUpgrade;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _foundryAutoUpgrade, value);
+            }
+        }
+
         /// <summary> Gets or sets the AllowProjectManagement. </summary>
         public BicepValue<bool> AllowProjectManagement
         {
@@ -483,6 +520,83 @@ namespace Azure.Provisioning.CognitiveServices
             }
         }
 
+        /// <summary> Gets or sets the CapabilitySettings. </summary>
+        public CognitiveServicesAgentCapabilitySettings CapabilitySettings
+        {
+            get
+            {
+                Initialize();
+                return _capabilitySettings;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _capabilitySettings, value);
+            }
+        }
+
+        /// <summary> Gets or sets the AgentHostingConfigurations. </summary>
+        public BicepList<FoundryAgentHostingConfiguration> AgentHostingConfigurations
+        {
+            get
+            {
+                Initialize();
+                return _agentHostingConfigurations;
+            }
+            set
+            {
+                Initialize();
+                _agentHostingConfigurations.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the TrustedCertificateSources. </summary>
+        public BicepList<CognitiveServicesTrustedCertificateSource> TrustedCertificateSources
+        {
+            get
+            {
+                Initialize();
+                return _trustedCertificateSources;
+            }
+            set
+            {
+                Initialize();
+                _trustedCertificateSources.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the CostControlConnections. </summary>
+        internal CostControlConnections CostControlConnections
+        {
+            get
+            {
+                Initialize();
+                return _costControlConnections;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _costControlConnections, value);
+            }
+        }
+
+        /// <summary> Gets or sets the AppInsightsConnectionId. </summary>
+        public BicepValue<ResourceIdentifier> CostControlConnectionsAppInsightsConnectionId
+        {
+            get
+            {
+                return CostControlConnections is null ? default : CostControlConnections.AppInsightsConnectionId;
+            }
+            set
+            {
+                if (CostControlConnections is null)
+                {
+                    CostControlConnections = new CostControlConnections();
+                }
+                CostControlConnections.AppInsightsConnectionId = value;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for CognitiveServicesAccountProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -504,6 +618,7 @@ namespace Azure.Provisioning.CognitiveServices
             _callRateLimit = DefineModelProperty<ServiceAccountCallRateLimit>(nameof(CallRateLimit), new string[] { "callRateLimit" }, isOutput: true);
             _enableDynamicThrottling = DefineProperty<bool>(nameof(EnableDynamicThrottling), new string[] { "dynamicThrottlingEnabled" });
             _isStoredCompletionsDisabled = DefineProperty<bool>(nameof(IsStoredCompletionsDisabled), new string[] { "storedCompletionsDisabled" });
+            _isA365LoggingEnabled = DefineProperty<bool>(nameof(IsA365LoggingEnabled), new string[] { "a365LoggingEnabled" });
             _quotaLimit = DefineModelProperty<ServiceAccountQuotaLimit>(nameof(QuotaLimit), new string[] { "quotaLimit" }, isOutput: true);
             _restrictOutboundNetworkAccess = DefineProperty<bool>(nameof(RestrictOutboundNetworkAccess), new string[] { "restrictOutboundNetworkAccess" });
             _allowedFqdnList = DefineListProperty<string>(nameof(AllowedFqdnList), new string[] { "allowedFqdnList" });
@@ -517,9 +632,14 @@ namespace Azure.Provisioning.CognitiveServices
             _abusePenalty = DefineModelProperty<AbusePenalty>(nameof(AbusePenalty), new string[] { "abusePenalty" }, isOutput: true);
             _raiMonitorConfig = DefineModelProperty<RaiMonitorConfig>(nameof(RaiMonitorConfig), new string[] { "raiMonitorConfig" });
             _aiFoundryNetworkInjections = DefineListProperty<AIFoundryNetworkInjection>(nameof(AIFoundryNetworkInjections), new string[] { "networkInjections" });
+            _foundryAutoUpgrade = DefineModelProperty<FoundryAutoUpgrade>(nameof(FoundryAutoUpgrade), new string[] { "foundryAutoUpgrade" });
             _allowProjectManagement = DefineProperty<bool>(nameof(AllowProjectManagement), new string[] { "allowProjectManagement" });
             _defaultProject = DefineProperty<string>(nameof(DefaultProject), new string[] { "defaultProject" });
             _associatedProjects = DefineListProperty<string>(nameof(AssociatedProjects), new string[] { "associatedProjects" });
+            _capabilitySettings = DefineModelProperty<CognitiveServicesAgentCapabilitySettings>(nameof(CapabilitySettings), new string[] { "capabilitySettings" });
+            _agentHostingConfigurations = DefineListProperty<FoundryAgentHostingConfiguration>(nameof(AgentHostingConfigurations), new string[] { "agentHostingConfigurations" });
+            _trustedCertificateSources = DefineListProperty<CognitiveServicesTrustedCertificateSource>(nameof(TrustedCertificateSources), new string[] { "trustedCertificateSources" });
+            _costControlConnections = DefineModelProperty<CostControlConnections>(nameof(CostControlConnections), new string[] { "costControlConnections" });
             DefineAdditionalProperties();
         }
 
