@@ -427,15 +427,6 @@ namespace Azure.Provisioning.IotHub
             }
         }
 
-        /// <summary> Gets the GatewayVersion. </summary>
-        public BicepValue<IotHubGatewayVersion> IotHubDetailsGatewayVersion
-        {
-            get
-            {
-                return IotHubDetails is null ? default : IotHubDetails.GatewayVersion;
-            }
-        }
-
         /// <summary> Define all the provisionable properties for IotHubProperties. </summary>
         protected override void DefineProvisionableProperties()
         {

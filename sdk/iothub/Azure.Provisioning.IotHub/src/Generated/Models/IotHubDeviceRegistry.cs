@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -15,7 +16,7 @@ namespace Azure.Provisioning.IotHub
     public partial class IotHubDeviceRegistry : ProvisionableConstruct
     {
         private BicepValue<ResourceIdentifier> _namespaceResourceId;
-        private BicepValue<string> _namespaceUuid;
+        private BicepValue<Guid> _namespaceUuid;
         private BicepValue<string> _dataPlaneHostName;
         private DeviceRegistryIdentity _identity;
         private DeviceRegistryLinkingProperties _linkingProperties;
@@ -36,7 +37,7 @@ namespace Azure.Provisioning.IotHub
         }
 
         /// <summary> Gets the NamespaceUuid. </summary>
-        public BicepValue<string> NamespaceUuid
+        public BicepValue<Guid> NamespaceUuid
         {
             get
             {
@@ -80,7 +81,7 @@ namespace Azure.Provisioning.IotHub
         {
             base.DefineProvisionableProperties();
             _namespaceResourceId = DefineProperty<ResourceIdentifier>(nameof(NamespaceResourceId), new string[] { "namespaceResourceId" });
-            _namespaceUuid = DefineProperty<string>(nameof(NamespaceUuid), new string[] { "namespaceUuid" });
+            _namespaceUuid = DefineProperty<Guid>(nameof(NamespaceUuid), new string[] { "namespaceUuid" });
             _dataPlaneHostName = DefineProperty<string>(nameof(DataPlaneHostName), new string[] { "dataPlaneHostName" });
             _identity = DefineModelProperty<DeviceRegistryIdentity>(nameof(Identity), new string[] { "identity" });
             _linkingProperties = DefineModelProperty<DeviceRegistryLinkingProperties>(nameof(LinkingProperties), new string[] { "linkingProperties" }, isOutput: true);

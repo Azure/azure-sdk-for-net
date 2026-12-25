@@ -153,7 +153,7 @@ namespace Azure.Provisioning.IotHub
         public Azure.Provisioning.IotHub.DeviceRegistryIdentity Identity { get { throw null; } }
         public Azure.Provisioning.IotHub.DeviceRegistryLinkingProperties LinkingProperties { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> NamespaceResourceId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> NamespaceUuid { get { throw null; } }
+        public Azure.Provisioning.BicepValue<System.Guid> NamespaceUuid { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class IotHubEnrichmentProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -277,8 +277,8 @@ namespace Azure.Provisioning.IotHub
         public Azure.Provisioning.BicepValue<bool> EnableFileUploadNotifications { get { throw null; } set { } }
         public Azure.Provisioning.BicepDictionary<Azure.Provisioning.IotHub.EventHubCompatibleEndpointProperties> EventHubEndpoints { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.IotHub.IotHubCapability> Features { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.IotHub.IotHubGatewayVersion> GatewayVersion { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> HostName { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.IotHub.IotHubGatewayVersion> IotHubDetailsGatewayVersion { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.IotHub.IotHubIPFilterRule> IPFilterRules { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.IotHub.IotHubLocationDescription> Locations { get { throw null; } }
         public Azure.Provisioning.BicepDictionary<Azure.Provisioning.IotHub.MessagingEndpointProperties> MessagingEndpoints { get { throw null; } set { } }
@@ -442,14 +442,14 @@ namespace Azure.Provisioning.IotHub
     {
         public RoutingEventStreamProperties() { }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.IotHub.EventStreamAuthenticationType> AuthenticationType { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> EndpointUri { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.Uri> EndpointUri { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> EntityPath { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> EventStreamId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.Guid> EventStreamId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> SourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.Guid> SourceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> UserAssignedIdentity { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> WorkspaceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.Guid> WorkspaceId { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class RoutingRuleProperties : Azure.Provisioning.Primitives.ProvisionableConstruct

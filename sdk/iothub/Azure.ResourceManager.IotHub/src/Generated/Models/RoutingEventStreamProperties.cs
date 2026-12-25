@@ -65,9 +65,6 @@ namespace Azure.ResourceManager.IotHub.Models
         /// <summary> Id of the event stream endpoint. </summary>
         public string Id { get; }
 
-        /// <summary> The url of the underlying event hub namespace of the event stream endpoint. It must include the protocol sb://. </summary>
-        public string EndpointUri { get; set; }
-
         /// <summary> Event hub name on the event hub namespace. </summary>
         public string EntityPath { get; set; }
 
@@ -76,15 +73,6 @@ namespace Azure.ResourceManager.IotHub.Models
 
         /// <summary> Managed identity properties of routing event stream endpoint. </summary>
         internal ManagedIdentity Identity { get; set; }
-
-        /// <summary> The unique GUID of the target Microsoft Fabric workspace for the event stream endpoint. </summary>
-        public string WorkspaceId { get; set; }
-
-        /// <summary> The unique GUID of the target event stream under the workspace. </summary>
-        public string EventStreamId { get; set; }
-
-        /// <summary> The unique GUID of the custom source for the event stream. </summary>
-        public string SourceId { get; set; }
 
         /// <summary> The user assigned identity. </summary>
         public ResourceIdentifier UserAssignedIdentity

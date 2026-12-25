@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -16,13 +17,13 @@ namespace Azure.Provisioning.IotHub
     {
         private BicepValue<string> _name;
         private BicepValue<string> _id;
-        private BicepValue<string> _endpointUri;
+        private BicepValue<Uri> _endpointUri;
         private BicepValue<string> _entityPath;
         private BicepValue<EventStreamAuthenticationType> _authenticationType;
         private ManagedIdentity _identity;
-        private BicepValue<string> _workspaceId;
-        private BicepValue<string> _eventStreamId;
-        private BicepValue<string> _sourceId;
+        private BicepValue<Guid> _workspaceId;
+        private BicepValue<Guid> _eventStreamId;
+        private BicepValue<Guid> _sourceId;
 
         /// <summary> Creates a new RoutingEventStreamProperties. </summary>
         public RoutingEventStreamProperties()
@@ -55,7 +56,7 @@ namespace Azure.Provisioning.IotHub
         }
 
         /// <summary> Gets or sets the EndpointUri. </summary>
-        public BicepValue<string> EndpointUri
+        public BicepValue<Uri> EndpointUri
         {
             get
             {
@@ -115,7 +116,7 @@ namespace Azure.Provisioning.IotHub
         }
 
         /// <summary> Gets or sets the WorkspaceId. </summary>
-        public BicepValue<string> WorkspaceId
+        public BicepValue<Guid> WorkspaceId
         {
             get
             {
@@ -130,7 +131,7 @@ namespace Azure.Provisioning.IotHub
         }
 
         /// <summary> Gets or sets the EventStreamId. </summary>
-        public BicepValue<string> EventStreamId
+        public BicepValue<Guid> EventStreamId
         {
             get
             {
@@ -145,7 +146,7 @@ namespace Azure.Provisioning.IotHub
         }
 
         /// <summary> Gets or sets the SourceId. </summary>
-        public BicepValue<string> SourceId
+        public BicepValue<Guid> SourceId
         {
             get
             {
@@ -182,13 +183,13 @@ namespace Azure.Provisioning.IotHub
             base.DefineProvisionableProperties();
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _id = DefineProperty<string>(nameof(Id), new string[] { "id" }, isOutput: true);
-            _endpointUri = DefineProperty<string>(nameof(EndpointUri), new string[] { "endpointUri" }, isRequired: true);
+            _endpointUri = DefineProperty<Uri>(nameof(EndpointUri), new string[] { "endpointUri" }, isRequired: true);
             _entityPath = DefineProperty<string>(nameof(EntityPath), new string[] { "entityPath" }, isRequired: true);
             _authenticationType = DefineProperty<EventStreamAuthenticationType>(nameof(AuthenticationType), new string[] { "authenticationType" });
             _identity = DefineModelProperty<ManagedIdentity>(nameof(Identity), new string[] { "identity" });
-            _workspaceId = DefineProperty<string>(nameof(WorkspaceId), new string[] { "workspaceId" });
-            _eventStreamId = DefineProperty<string>(nameof(EventStreamId), new string[] { "eventStreamId" });
-            _sourceId = DefineProperty<string>(nameof(SourceId), new string[] { "sourceId" });
+            _workspaceId = DefineProperty<Guid>(nameof(WorkspaceId), new string[] { "workspaceId" });
+            _eventStreamId = DefineProperty<Guid>(nameof(EventStreamId), new string[] { "eventStreamId" });
+            _sourceId = DefineProperty<Guid>(nameof(SourceId), new string[] { "sourceId" });
             DefineAdditionalProperties();
         }
 

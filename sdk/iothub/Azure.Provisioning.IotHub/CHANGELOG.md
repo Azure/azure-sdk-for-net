@@ -6,6 +6,9 @@
 
 ### Breaking Changes
 
+- Renamed `IotHubProperties.IotHubDetailsGatewayVersion` to `GatewayVersion`.
+- Changed the Azure Device Registry namespace UUID and event stream GUID properties to `BicepValue<Guid>`, and changed `RoutingEventStreamProperties.EndpointUri` to `BicepValue<Uri>`.
+
 ### Bugs Fixed
 
 ### Other Changes

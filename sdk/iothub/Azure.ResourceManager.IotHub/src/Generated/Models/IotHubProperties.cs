@@ -176,14 +176,5 @@ namespace Azure.ResourceManager.IotHub.Models
 
         /// <summary> Set of additional read-only properties for the IoT hub. </summary>
         internal IotHubDetails IotHubDetails { get; }
-
-        /// <summary> The IoT hub Gateway version. </summary>
-        public IotHubGatewayVersion? IotHubDetailsGatewayVersion
-        {
-            get
-            {
-                return IotHubDetails is null ? default : IotHubDetails.GatewayVersion;
-            }
-        }
     }
 }

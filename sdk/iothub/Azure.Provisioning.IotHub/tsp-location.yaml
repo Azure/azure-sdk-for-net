@@ -1,4 +1,4 @@
 directory: specification/iothub/resource-manager/Microsoft.Devices/IoTHub
-commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
+commit: e94faec8f9993e2090759a76112628009d51406b
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"

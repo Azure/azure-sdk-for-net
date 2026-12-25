@@ -32,7 +32,7 @@ This example creates an IoT hub using the S1 tier.
 Infrastructure infra = new();
 
 IotHubDescription hub =
-    new(nameof(hub), IotHubDescription.ResourceVersions.V2026_03_01_PREVIEW)
+    new(nameof(hub), IotHubDescription.ResourceVersions.V2026_11_01)
     {
         Tags = { ["environment"] = "test" },
         Sku = new IotHubSkuInfo
