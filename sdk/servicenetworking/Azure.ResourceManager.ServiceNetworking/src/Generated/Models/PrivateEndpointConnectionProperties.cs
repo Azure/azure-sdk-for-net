@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.ServiceNetworking;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.ServiceNetworking.Models
 {
@@ -50,6 +51,7 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
         public ServiceNetworkingProvisioningState? ProvisioningState { get; }
 
         /// <summary> Resource ID of the private endpoint. </summary>
+        [CodeGenMember("Id")]
         public string PrivateEndpointId
         {
             get

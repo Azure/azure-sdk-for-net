@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -13,7 +14,7 @@ namespace Azure.Provisioning.ServiceNetworking
     /// <summary> Reference to a private endpoint resource. </summary>
     internal partial class PrivateEndpointReference : ProvisionableConstruct
     {
-        private BicepValue<string> _id;
+        private BicepValue<ResourceIdentifier> _id;
 
         /// <summary> Creates a new PrivateEndpointReference. </summary>
         public PrivateEndpointReference()
@@ -21,7 +22,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the Id. </summary>
-        public BicepValue<string> Id
+        public BicepValue<ResourceIdentifier> Id
         {
             get
             {
@@ -34,7 +35,7 @@ namespace Azure.Provisioning.ServiceNetworking
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _id = DefineProperty<string>(nameof(Id), new string[] { "id" }, isOutput: true);
+            _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

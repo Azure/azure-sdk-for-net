@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -58,7 +59,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the Id. </summary>
-        public BicepValue<string> PrivateEndpointId
+        public BicepValue<ResourceIdentifier> PrivateEndpointId
         {
             get
             {
