@@ -8,6 +8,8 @@ import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { expectedShardsFromMatrix, latestShardAttempts, readShardAttempts, selectSummaryResults, stageShardResults } from "../lib/shard-results.ts";
 import { getVallyShardVerdict } from "../lib/verdict.ts";
+import { registerReporters } from "../lib/selection-reporter.mjs";
+import { runShard } from "../invoke-eval-shard.ts";
 
 function setup(t) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "eval-artifacts-"));
@@ -181,8 +183,197 @@ test("Summary downloads only build-wide result data", () => {
     const block = download.match(/^          itemPattern: \|\r?\n((?: {12}[^\r\n]+\r?\n)+)/m);
     assert.ok(block);
     const patterns = block[1].trim().split(/\r?\n/).map(line => line.trim());
-    const files = ["results.jsonl", "shard.json", "**/*.junit.xml"];
+    const files = ["results.jsonl", "shard.json", "eval-selection.json", "**/*.junit.xml"];
     assert.deepEqual(patterns, files.map(file => `eval-result-*/${file}`));
+});
+
+// Exercise the real framework reporter, runner, staging and latest-attempt Summary.
+// The lifecycle input is synthetic Vally 0.19.0 plan metadata, not historical evidence.
+function filteredInvocation(t, { failed = false, allFiltered = false, tags = ["mode=forced"], mutate = (_context, _records) => {} } = {}) {
+    const root = setup(t), source = path.join(root, "source"), shard = "area_filtered";
+    const evalFiles = ["first.eval.yaml", "filtered.eval.yaml"].map(file => path.resolve(file));
+    const evals = evalFiles.map((evalFilePath, index) => ({
+        evalName: "same name", evalFilePath, variant: "default",
+        inputStimulusCount: 1, plannedStimulusCount: index === 1 || allFiltered ? 0 : 1,
+        plannedStimulusNames: index === 1 || allFiltered ? [] : ["smoke"],
+        skippedStimulusCount: 0, skippedStimulusNames: [], runs: 2,
+    }));
+    const context = { runId: "synthetic-run", evals, tagFilter: { mode: ["forced"] } };
+    const records = allFiltered ? [] : [0, 1].map(trialIndex => ({
+        type: "trial-result", runId: context.runId, itemId: `trial-${trialIndex}`,
+        evalName: evals[0].evalName, evalFilePath: evals[0].evalFilePath, variant: "default",
+        stimulus: "smoke", status: failed ? "error" : "success", trialIndex, totalTrials: 2,
+    }));
+    records.push({ type: "run-summary", runId: context.runId, passed: !failed, hadExecutionErrors: failed,
+        evals: evals.map(e => ({
+            name: e.evalName, evalFilePath: e.evalFilePath, variant: e.variant,
+            passed: !failed, stimuliRun: e.plannedStimulusCount, stimuliTotal: e.inputStimulusCount,
+            scoringApplied: e.plannedStimulusCount > 0, ...(e.plannedStimulusCount > 0 ? { overallScore: failed ? 0.5 : 1, threshold: 0.8 } : {}),
+        })) });
+    mutate(context, records);
+    const exit = runShard({ evalArgs: "-e first.eval.yaml -e filtered.eval.yaml", shardName: shard,
+        outputDir: source, vallyArguments: tags.flatMap(tag => ["--tag", tag]) }, {
+        spawn(_command, _args, options) {
+            let reporter;
+            registerReporters({ register(value) { reporter = value; } }, options.env);
+            reporter.onRunStart(context);
+            const file = path.join(source, "results.jsonl");
+            fs.writeFileSync(file, records.map(record => typeof record === "string" ? record : JSON.stringify(record)).join("\n") + "\n");
+            fs.writeFileSync(path.join(source, "eval-results.junit.xml"),
+                `<testsuites><testsuite><properties><property name="threshold" value="0.8"/></properties>${
+                    allFiltered ? "" : [1, 2].map(n => `<testcase name="smoke (trial ${n})">${
+                        failed ? '<failure message="failed"/>' : ""}</testcase>`).join("")
+                }</testsuite><testsuite tests="0"/></testsuites>`);
+            reporter.onRunComplete({}, { jsonl: file }, "completed");
+            return { status: 0 };
+        },
+    });
+    const output = path.join(root, "download", `eval-result-${shard}-1`);
+    const metadata = stageShardResults({ resultsRoot: source, outputDirectory: output, shardName: shard, attempt: 1 });
+    fs.writeFileSync(path.join(root, "job-attempts.json"), JSON.stringify({
+        schemaVersion: 1, valid: true, attempts: { [shard]: { attempt: 1, complete: true } },
+    }));
+    return { root, source, output, metadata, exit, shard };
+}
+
+test("mixed passing and tag-filtered evals agree through reporter, gate, artifacts and Summary", (t) => {
+    const run = filteredInvocation(t);
+    assert.equal(run.exit, 0);
+    assert.equal(run.metadata.complete, true);
+    const verdict = getVallyShardVerdict({ resultsDir: run.output, request: run.metadata.request });
+    assert.deepEqual(verdict.counts, { passed: 1, skipped: 1, failed: 0 });
+    assert.match(verdict.lines.join("\n"), /SKIP .*filtered.eval.yaml/);
+    const summary = runSummary(run.root, [run.shard]);
+    assert.equal(summary.child.status, 0, summary.child.stderr);
+    assert.deepEqual(summary.result.totals, { scenarios: 1, failed: 0, skipped: 0 });
+    assert.deepEqual(summary.result.evalVerdicts, [{ shard: run.shard, succeeded: true, passed: 1, skipped: 1, failed: 0 }]);
+    assert.match(summary.markdown, /results — PASSED/);
+    assert.match(summary.markdown, /\| area_filtered \| 1 \| 1 \| 0 \|/);
+    assert.deepEqual(fs.readFileSync(path.join(run.output, "junit", "0.junit.xml")),
+        fs.readFileSync(path.join(run.source, "eval-results.junit.xml")));
+});
+
+test("a real failure is not hidden by a filtered eval", (t) => {
+    const run = filteredInvocation(t, { failed: true });
+    assert.equal(run.exit, 1);
+    assert.equal(run.metadata.complete, true);
+    const summary = runSummary(run.root, [run.shard]);
+    assert.equal(summary.result.complete, true);
+    assert.deepEqual(summary.result.evalVerdicts, [{ shard: run.shard, succeeded: false, passed: 0, skipped: 1, failed: 1 }]);
+    assert.match(summary.markdown, /results — FAILED/);
+});
+
+test("all-filtered runs fail the gate and remain incomplete for publishing", (t) => {
+    const run = filteredInvocation(t, { allFiltered: true });
+    assert.equal(run.exit, 1);
+    assert.equal(run.metadata.complete, false);
+    const verdict = getVallyShardVerdict({ resultsDir: run.source, request: run.metadata.request });
+    assert.deepEqual(verdict.counts, { passed: 0, skipped: 2, failed: 0 });
+    assert.match(verdict.lines.join("\n"), /No matching stimuli were executed/);
+    const summary = runSummary(run.root, [run.shard]);
+    assert.equal(summary.child.status, 1);
+    assert.equal(summary.result.complete, false);
+    assert.match(summary.markdown, /No matching stimuli were executed/);
+    assert.doesNotMatch(summary.markdown, /results — PASSED/);
+});
+
+test("zero execution without an explicit tag request is not a skip", (t) => {
+    const run = filteredInvocation(t, { tags: [] });
+    assert.equal(run.exit, 1);
+    const verdict = getVallyShardVerdict({ resultsDir: run.source, request: run.metadata.request });
+    assert.deepEqual(verdict.counts, { passed: 1, skipped: 0, failed: 1 });
+});
+
+test("filter evidence cannot hide missing, malformed, duplicate or uncorrelated results", (t) => {
+    const mutations = [
+        (_context, records) => records.pop(),
+        (_context, records) => records.push('{"type":'),
+        (_context, records) => records.push({}),
+        (_context, records) => records.at(-1).evals.pop(),
+        (context, records) => { context.evals.pop(); records.at(-1).evals.pop(); },
+        (_context, records) => records.splice(0, 1),
+        (_context, records) => records.unshift(records[0]),
+        (_context, records) => { records[0].runId = "other-run"; },
+        (_context, records) => { records.at(-1).evals[1].stimuliTotal = 2; },
+        (_context, records) => { records.at(-1).evals[0].overallScore = "1"; },
+        (context) => { context.evals[1].plannedStimulusCount = 1; context.evals[1].plannedStimulusNames = ["missing"]; },
+    ];
+    for (const mutate of mutations) {
+        const run = filteredInvocation(t, { mutate });
+        assert.equal(run.exit, 1);
+        assert.equal(run.metadata.complete, false);
+        const summary = runSummary(run.root, [run.shard]);
+        assert.equal(summary.child.status, 1);
+        assert.equal(summary.result.complete, false);
+    }
+});
+
+test("the pinned CLI captures real tag selection with an offline mock executor when installed", (t) => {
+    const cli = fileURLToPath(new URL("../node_modules/@microsoft/vally-cli/dist/index.js", import.meta.url));
+    if (!fs.existsSync(cli)) return t.skip("Optional pinned CLI smoke check requires npm ci in the eval scripts directory.");
+    const root = setup(t);
+    for (const mode of ["mixed", "failed", "all-filtered"]) {
+        const directory = path.join(root, mode);
+        fs.mkdirSync(directory);
+        const files = ["first", "filtered"].map((name, index) => {
+            const file = path.join(directory, `${name}.eval.yaml`);
+            fs.writeFileSync(file, JSON.stringify({
+                name: "same name", version: "1.0", type: "capability", defaults: { executor: "mock", runs: 2 },
+                stimuli: [{
+                    name: "smoke", prompt: "ok", tags: { mode: index === 1 || mode === "all-filtered" ? "trigger" : "forced" },
+                    graders: [{ type: "output-contains", config: { substring: mode === "failed" ? "not-present" : "ok" } }],
+                }],
+            }));
+            return file;
+        });
+        const outputDir = path.join(directory, "raw");
+        const exit = runShard({ evalArgs: files.map(file => `-e ${file}`).join(" "), shardName: "area_cli", outputDir,
+            vallyArguments: ["--tag", "mode=forced", "--runs", 2, "--workers", 1] }, {
+            spawn(command, args, options) {
+                return spawnSync(command, args, { ...options, cwd: root, timeout: 30_000 });
+            },
+        });
+        assert.equal(exit, mode === "mixed" ? 0 : 1);
+        const output = path.join(directory, "download", "eval-result-area_cli-1");
+        const metadata = stageShardResults({ resultsRoot: outputDir, outputDirectory: output, shardName: "area_cli", attempt: 1 });
+        assert.equal(metadata.complete, mode !== "all-filtered");
+        const verdict = getVallyShardVerdict({ resultsDir: outputDir, request: metadata.request });
+        assert.equal(verdict.complete, true, verdict.lines.join("\n"));
+        assert.equal(verdict.counts.skipped, mode === "all-filtered" ? 2 : 1);
+        fs.writeFileSync(path.join(directory, "job-attempts.json"), JSON.stringify({
+            schemaVersion: 1, valid: true, attempts: { area_cli: { attempt: 1, complete: true } },
+        }));
+        const summary = runSummary(directory, ["area_cli"]);
+        assert.equal(summary.child.status, mode === "all-filtered" ? 1 : 0, summary.child.stderr);
+        assert.match(summary.markdown, new RegExp(`results — ${mode === "mixed" ? "PASSED" : mode === "failed" ? "FAILED" : "INCOMPLETE"}`));
+        if (mode === "mixed") {
+            assert.deepEqual(summary.result.totals, { scenarios: 1, failed: 0, skipped: 0 });
+            assert.deepEqual(summary.result.evalVerdicts, [{ shard: "area_cli", succeeded: true, passed: 1, skipped: 1, failed: 0 }]);
+        }
+    }
+});
+
+test("Summary refuses missing or stale selection evidence after staging", (t) => {
+    for (const mutate of [
+        output => fs.unlinkSync(path.join(output, "eval-selection.json")),
+        output => {
+            const file = path.join(output, "eval-selection.json"), evidence = readJson(file);
+            evidence.requestId = "older-request";
+            fs.writeFileSync(file, JSON.stringify(evidence));
+        },
+        output => {
+            const file = path.join(output, "eval-selection.json"), evidence = readJson(file);
+            evidence.status = "cancelled";
+            fs.writeFileSync(file, JSON.stringify(evidence));
+        },
+        output => fs.writeFileSync(path.join(output, "eval-selection.json"), "{"),
+    ]) {
+        const run = filteredInvocation(t);
+        mutate(run.output);
+        const summary = runSummary(run.root, [run.shard]);
+        assert.equal(summary.child.status, 1);
+        assert.equal(summary.result.complete, false);
+    }
 });
 
 test("completed failing evaluations stage exact raw bytes and all JUnit, but no unrelated files", (t) => {

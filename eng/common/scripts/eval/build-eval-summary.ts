@@ -7,6 +7,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { globFiles } from "./lib/glob.ts";
 import { expectedShardsFromMatrix, selectSummaryResults } from "./lib/shard-results.ts";
+import { getVallyShardVerdict } from "./lib/verdict.ts";
 
 // Maps a JUnit file path back to its shard and job attempt. Result artifacts download into
 // folders named `eval-result-<shardName>-<attempt>` (the attempt suffix keeps "Rerun failed
@@ -195,7 +196,7 @@ export function getEvalSummary(resultsRoot) {
  * @param {Record<string, object>} shards Output of getEvalSummary.
  * @returns {string} Markdown.
  */
-export function formatEvalSummaryMarkdown(shards, incompleteShards = []) {
+export function formatEvalSummaryMarkdown(shards, incompleteShards = [], evalVerdicts = []) {
   const all = Object.values(shards);
   const shardCount = all.length;
 
@@ -217,10 +218,10 @@ export function formatEvalSummaryMarkdown(shards, incompleteShards = []) {
   if (incompleteShards.length) {
     overall = "INCOMPLETE";
     overallIcon = "⚠️";
-  } else if (totalTests === 0) {
+  } else if (totalTests - totalSkipped === 0) {
     overall = "NO RESULTS";
     overallIcon = "⚠️";
-  } else if (totalFailed === 0) {
+  } else if (totalFailed === 0 && evalVerdicts.every(entry => entry.verdict.passed)) {
     overall = "PASSED";
     overallIcon = "✅";
   } else {
@@ -234,6 +235,21 @@ export function formatEvalSummaryMarkdown(shards, incompleteShards = []) {
 
   lines.push(`## ${overallIcon} Vally eval results — ${overall}`);
   lines.push("");
+
+  if (evalVerdicts.length) {
+    lines.push("### Eval verdicts", "",
+      "Tag-filtered evals are skipped, not passing scenarios or evaluated coverage. Original JUnit is unchanged.", "",
+      "| Shard | Passed evals | Skipped evals | Failed evals |",
+      "| --- | ---: | ---: | ---: |");
+    for (const { shard, verdict } of evalVerdicts) {
+      lines.push(`| ${shard} | ${verdict.counts.passed} | ${verdict.counts.skipped} | ${verdict.counts.failed} |`);
+    }
+    lines.push("");
+    for (const { shard, verdict } of evalVerdicts) {
+      for (const line of verdict.lines.filter(line => !line.startsWith("PASS "))) lines.push(`- **${shard}**: ${line}`);
+    }
+    lines.push("");
+  }
 
   if (incompleteShards.length) {
     lines.push("> Some expected shards are missing or incomplete. The available results below are **not** a complete build result; no dashboard bundle will be uploaded.");
@@ -281,15 +297,17 @@ export function formatEvalSummaryMarkdown(shards, incompleteShards = []) {
   lines.push("| --- | :---: | ---: | ---: | ---: | ---: | ---: |");
   for (const shard of ordered) {
     const passed = shard.total - shard.failed - shard.skipped;
-    const icon = shard.failed === 0 ? "✅" : "❌";
     const ran = passed + shard.failed;
+    const evalFailed = evalVerdicts.some(entry => entry.shard === shard.shardName && !entry.verdict.passed);
+    const icon = evalFailed ? "❌" : ran === 0 ? "⚠️" : shard.failed === 0 ? "✅" : "❌";
     const shardPct = ran > 0 ? formatPct(passed / ran) : "—";
     lines.push(
       `| ${shard.shardName} | ${icon} | ${shardPct} | ${passed} | ${shard.failed} | ${shard.skipped} | ${shard.durationS.toFixed(1)} |`
     );
   }
   // Totals row.
-  const totalIcon = totalFailed === 0 ? "✅" : "❌";
+  const totalIcon = nonSkipped === 0 ? "⚠️" :
+    totalFailed === 0 && evalVerdicts.every(entry => entry.verdict.passed) ? "✅" : "❌";
   let totalDuration = 0;
   for (const shard of all) {
     totalDuration += shard.durationS;
@@ -386,23 +404,36 @@ async function main(argv) {
     }
   }
   const shards = getEvalSummary(options.selectedRoot ?? options.resultsRoot);
+  const evalVerdicts = [];
   if (selection) {
     for (const entry of selection.status) {
       if (entry.complete && !shards[entry.shard]?.total) {
         entry.complete = false;
         entry.reason = "The selected JUnit contains no evaluation testcases.";
       }
+      if (entry.complete) {
+        const attempt = selection.shardInput.attempts.find(attempt => attempt.shard === entry.shard);
+        const directory = path.join(options.resultsRoot, attempt.directory);
+        const metadata = JSON.parse(fs.readFileSync(path.join(directory, "shard.json"), "utf8"));
+        if (metadata.selectionRequired) {
+          evalVerdicts.push({ shard: entry.shard,
+            verdict: getVallyShardVerdict({ resultsDir: directory, request: metadata.request }) });
+        }
+      }
     }
     selection.complete = selection.status.every((entry) => entry.complete);
     selection.shardInput.complete = selection.complete;
     fs.writeFileSync(path.join(options.resultsRoot, "shard-index.json"), JSON.stringify(selection.shardInput, null, 2) + "\n");
   }
-  let markdown = formatEvalSummaryMarkdown(shards, selection?.status.filter((entry) => !entry.complete) ?? []);
+  let markdown = formatEvalSummaryMarkdown(shards, selection?.status.filter((entry) => !entry.complete) ?? [], evalVerdicts);
   if (selection) {
     markdown += "\n### Selected shard attempts\n\n| Shard | Attempt | Result data |\n| --- | ---: | --- |\n";
     for (const entry of selection.status) markdown += `| ${entry.shard} | ${entry.attempt ?? "—"} | ${entry.complete ? "Complete" : "Incomplete"} |\n`;
     fs.writeFileSync(path.join(path.dirname(options.outputPath), "eval-summary.json"), JSON.stringify({
       schemaVersion: 1, complete: selection.complete, shards: selection.status,
+      ...(evalVerdicts.length ? {
+        evalVerdicts: evalVerdicts.map(({ shard, verdict }) => ({ shard, succeeded: verdict.passed, ...verdict.counts })),
+      } : {}),
       totals: Object.values(shards).reduce((totals, shard) => ({ scenarios: totals.scenarios + shard.total,
         failed: totals.failed + shard.failed, skipped: totals.skipped + shard.skipped }), { scenarios: 0, failed: 0, skipped: 0 }),
     }, null, 2) + "\n");
