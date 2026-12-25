@@ -464,7 +464,7 @@ namespace Azure.ResourceManager.EventHubs.Models
         /// <param name="properties"> Properties of the Microsoft Fabric shortcut. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="EventHubs.EventHubsFabricShortcutData"/> instance for mocking. </returns>
-        public static EventHubsFabricShortcutData EventHubsFabricShortcutData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EventHubsFabricShortcutProperties properties = default, string location = default)
+        public static EventHubsFabricShortcutData EventHubsFabricShortcutData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EventHubsFabricShortcutProperties properties = default, AzureLocation? location = default)
         {
             return new EventHubsFabricShortcutData(
                 id,
