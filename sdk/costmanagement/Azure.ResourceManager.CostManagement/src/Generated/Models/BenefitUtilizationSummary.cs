@@ -47,6 +47,6 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> Supported values: 'SavingsPlan'. </summary>
-        internal BillingAccountBenefitKind Kind { get; set; }
+        public BillingAccountBenefitKind Kind { get; internal set; }
     }
 }

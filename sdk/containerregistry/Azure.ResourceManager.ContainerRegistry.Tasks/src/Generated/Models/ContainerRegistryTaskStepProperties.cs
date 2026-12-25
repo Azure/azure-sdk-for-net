@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Tasks.Models
         }
 
         /// <summary> The type of the step. </summary>
-        internal StepType Type { get; set; }
+        public StepType Type { get; internal set; }
 
         /// <summary> List of base image dependencies for a step. </summary>
         public IReadOnlyList<ContainerRegistryTaskBaseImageDependency> BaseImageDependencies { get; }
