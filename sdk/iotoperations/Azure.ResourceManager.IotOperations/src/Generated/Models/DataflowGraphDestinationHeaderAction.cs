@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> The type of header operation to perform. </summary>
-        internal DataflowGraphDestinationHeaderActionType ActionType { get; set; }
+        public DataflowGraphDestinationHeaderActionType ActionType { get; internal set; }
     }
 }
