@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> Defines the source of the SSL certificate. </summary>
         [WirePath("certificateSource")]
-        internal CertificateSource CertificateSource { get; set; }
+        public CertificateSource CertificateSource { get; internal set; }
 
         /// <summary> Defines the TLS extension protocol that is used for secure delivery. </summary>
         [WirePath("protocolType")]

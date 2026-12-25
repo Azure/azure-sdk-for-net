@@ -12,7 +12,7 @@ using Azure.ResourceManager.CognitiveServices;
 namespace Azure.ResourceManager.CognitiveServices.Models
 {
     /// <summary> The type of compute resource. </summary>
-    internal readonly partial struct ComputeType : IEquatable<ComputeType>
+    public readonly partial struct ComputeType : IEquatable<ComputeType>
     {
         private readonly string _value;
         /// <summary> Cluster (AKS-backed) compute type. </summary>

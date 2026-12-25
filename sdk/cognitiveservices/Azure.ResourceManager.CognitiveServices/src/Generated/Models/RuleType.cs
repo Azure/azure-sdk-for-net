@@ -12,7 +12,7 @@ using Azure.ResourceManager.CognitiveServices;
 namespace Azure.ResourceManager.CognitiveServices.Models
 {
     /// <summary> Type of a managed network Outbound Rule of a cognitive services account. </summary>
-    internal readonly partial struct RuleType : IEquatable<RuleType>
+    public readonly partial struct RuleType : IEquatable<RuleType>
     {
         private readonly string _value;
         private const string FQDNValue = "FQDN";
