@@ -110,7 +110,9 @@ namespace SignalRServiceExtension.Tests
             var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute { HubName = HubName }, request);
 
             var json = Newtonsoft.Json.Linq.JObject.Parse(Assert.IsType<string>(await provider.GetValueAsync()));
-            Assert.Equal((int)SignalRRefreshStatus.MissingConnectionToken, (int)json["Status"]);
+            Assert.Equal(400, (int)json["statusCode"]);
+            Assert.Equal(Newtonsoft.Json.Linq.JTokenType.Null, json["connectionInfo"].Type);
+            Assert.Equal(2, json.Count);
             service.VerifyNoOtherCalls();
         }
 
@@ -127,14 +129,14 @@ namespace SignalRServiceExtension.Tests
 
             Assert.Equal(typeof(SignalRRefreshResult), provider.Type);
             var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
-            Assert.Equal(SignalRRefreshStatus.Succeeded, result.Status);
+            Assert.Equal(200, result.StatusCode);
             Assert.Equal("refreshed-token", result.ConnectionInfo.AccessToken);
         }
 
         [Theory]
-        [InlineData(SignalRRefreshStatus.Forbidden)]
-        [InlineData(SignalRRefreshStatus.ConnectionNotFound)]
-        public async Task BindAsync_ResultParameter_MapsKnownServiceRejection(SignalRRefreshStatus expected)
+        [InlineData(403)]
+        [InlineData(404)]
+        public async Task BindAsync_ResultParameter_MapsKnownServiceRejection(int expected)
         {
             var (binding, service) = CreateBinding(useResultParameter: true);
             service.Setup(c => c.RefreshConnectionAuthenticationAsync(ConnectionToken, It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
@@ -145,14 +147,14 @@ namespace SignalRServiceExtension.Tests
                 CreateRequest());
 
             var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
-            Assert.Equal(expected, result.Status);
+            Assert.Equal(expected, result.StatusCode);
             Assert.Null(result.ConnectionInfo);
         }
 
         [Theory]
-        [InlineData(true, SignalRRefreshStatus.MissingConnectionToken)]
-        [InlineData(false, SignalRRefreshStatus.Unauthorized)]
-        public async Task BindAsync_ResultParameter_ReportsLocalRejection(bool missingConnectionToken, SignalRRefreshStatus expected)
+        [InlineData(true, 400)]
+        [InlineData(false, 401)]
+        public async Task BindAsync_ResultParameter_ReportsLocalRejection(bool missingConnectionToken, int expected)
         {
             var (binding, service) = CreateBinding(useResultParameter: true);
             var request = CreateRequest();
@@ -169,7 +171,7 @@ namespace SignalRServiceExtension.Tests
             }, request);
 
             var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
-            Assert.Equal(expected, result.Status);
+            Assert.Equal(expected, result.StatusCode);
             Assert.Null(result.ConnectionInfo);
             service.VerifyNoOtherCalls();
         }
@@ -191,7 +193,7 @@ namespace SignalRServiceExtension.Tests
             }, CreateRequest());
 
             var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
-            Assert.Equal(SignalRRefreshStatus.Unauthorized, result.Status);
+            Assert.Equal(401, result.StatusCode);
             Assert.Null(result.ConnectionInfo);
             service.VerifyNoOtherCalls();
         }
@@ -278,9 +280,9 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Theory]
-        [InlineData(SignalRRefreshStatus.Forbidden)]
-        [InlineData(SignalRRefreshStatus.ConnectionNotFound)]
-        public async Task BindAsync_ConnectionInfoParameter_PropagatesKnownServiceRejection(SignalRRefreshStatus status)
+        [InlineData(403)]
+        [InlineData(404)]
+        public async Task BindAsync_ConnectionInfoParameter_PropagatesKnownServiceRejection(int status)
         {
             await AssertServiceFailurePropagatesAsync(false, CreateServiceRejection(status));
         }
@@ -292,10 +294,10 @@ namespace SignalRServiceExtension.Tests
                 new AzureSignalRException("The refreshed token resolves to a different user (ConnectionUserMismatch)."));
         }
 
-        private static AzureSignalRException CreateServiceRejection(SignalRRefreshStatus status) => status switch
+        private static AzureSignalRException CreateServiceRejection(int status) => status switch
         {
-            SignalRRefreshStatus.Forbidden => new AzureSignalRConnectionUserMismatchException("Service rejected the refresh."),
-            SignalRRefreshStatus.ConnectionNotFound => new AzureSignalRConnectionNotFoundException("Service rejected the refresh."),
+            403 => new AzureSignalRConnectionUserMismatchException("Service rejected the refresh."),
+            404 => new AzureSignalRConnectionNotFoundException("Service rejected the refresh."),
             _ => throw new ArgumentOutOfRangeException(nameof(status)),
         };
 

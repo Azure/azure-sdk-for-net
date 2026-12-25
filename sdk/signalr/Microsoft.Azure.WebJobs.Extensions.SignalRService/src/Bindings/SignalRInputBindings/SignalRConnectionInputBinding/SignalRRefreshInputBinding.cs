@@ -48,7 +48,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
 
             if (string.IsNullOrWhiteSpace(connectionToken))
             {
-                return CreateValueProvider(SignalRRefreshStatus.MissingConnectionToken);
+                return CreateValueProvider(StatusCodes.Status400BadRequest);
             }
 
             DateTimeOffset? authenticationExpiresOn;
@@ -61,7 +61,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             catch (Exception ex) when (ReturnsRefreshResult &&
                 (ex is ArgumentException || ex is FormatException || ex is InvalidOperationException || ex is SecurityTokenMalformedException))
             {
-                return CreateValueProvider(SignalRRefreshStatus.Unauthorized);
+                return CreateValueProvider(StatusCodes.Status401Unauthorized);
             }
 
             var azureSignalRClient = await Utils.GetAzureSignalRClientAsync(attrResolved.ConnectionStringSetting, attrResolved.HubName, _managerStore).ConfigureAwait(false);
@@ -70,21 +70,21 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             {
                 var info = await azureSignalRClient.RefreshConnectionInfoAsync(
                     connectionToken, attrResolved.UserId, authenticationExpiresOn, claims, attrResolved.TokenLifetimeSeconds).ConfigureAwait(false);
-                return CreateValueProvider(SignalRRefreshStatus.Succeeded, info);
+                return CreateValueProvider(StatusCodes.Status200OK, info);
             }
             catch (AzureSignalRConnectionUserMismatchException) when (ReturnsRefreshResult)
             {
-                return CreateValueProvider(SignalRRefreshStatus.Forbidden);
+                return CreateValueProvider(StatusCodes.Status403Forbidden);
             }
             catch (AzureSignalRConnectionNotFoundException) when (ReturnsRefreshResult)
             {
-                return CreateValueProvider(SignalRRefreshStatus.ConnectionNotFound);
+                return CreateValueProvider(StatusCodes.Status404NotFound);
             }
         }
 
-        private IValueProvider CreateValueProvider(SignalRRefreshStatus status, SignalRConnectionInfo info = null) =>
+        private IValueProvider CreateValueProvider(int statusCode, SignalRConnectionInfo info = null) =>
             ReturnsRefreshResult
-                ? new SignalRConnectionInfoValueProvider(new SignalRRefreshResult(status, info), _userType, "")
+                ? new SignalRConnectionInfoValueProvider(new SignalRRefreshResult(statusCode, info), _userType, "")
                 : new SignalRConnectionInfoValueProvider(info, _userType, "");
     }
 }
