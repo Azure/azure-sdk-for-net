@@ -251,6 +251,40 @@ namespace Azure.Security.ConfidentialLedger.Tests
         }
 
         [Test]
+        public async Task SampleCheckpointsBeforeWaitingAndReadsTheOriginalCollectionAfterRestart()
+        {
+            string saved = null;
+            var transport = new MockTransport(request =>
+            {
+                if (request.Method == RequestMethod.Post)
+                {
+                    return Accepted().SetContent("{\"collectionId\":\"orders\"}");
+                }
+                if (saved == null)
+                {
+                    throw new InvalidOperationException("No checkpoint before the first poll.");
+                }
+                return request.Uri.Path.EndsWith("/status", StringComparison.Ordinal)
+                    ? Status("Committed")
+                    : new MockResponse(200).SetContent("{\"state\":\"Ready\",\"entry\":{\"contents\":\"order-1\"}}");
+            });
+            using (var client = CreateClient(transport))
+            {
+                await samples.LedgerSetSamples.AppendAsync(client, "order-1", (id, _) =>
+                {
+                    saved = id;
+                    return Task.CompletedTask;
+                }, error => Assert.Fail(error.Message), default);
+            }
+            using var replacement = CreateClient(transport, destinations: new[] { B, ConfidentialLedgerDestination.Read(A.Endpoint) });
+            var result = await samples.LedgerSetSamples.ResumeAndReadAsync(replacement, saved, default);
+            Assert.AreEqual("order-1", result.Entry.Contents);
+            Assert.AreEqual(1, transport.Requests.Count(r => r.Method == RequestMethod.Post));
+            Assert.That(transport.Requests.Select(r => r.Uri.Host), Is.All.EqualTo(First));
+            StringAssert.Contains("collectionId=orders", transport.Requests.Last().Uri.ToUri().Query);
+        }
+
+        [Test]
         public async Task ResumeUsesOriginalLedgerAfterMembershipChange()
         {
             var transport = new MockTransport(Accepted(), new MockResponse(406),

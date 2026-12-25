@@ -15,3 +15,4 @@ description: Samples for the Azure.Security.ConfidentialLedger client library
 - [Tags — Create and query entries with tags](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.ConfidentialLedger/samples/Sample3_Tags.md)
 - [Users and Consortium — Manage users and view consortium info](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.ConfidentialLedger/samples/Sample4_UsersAndConsortium.md)
 - [Advanced — Custom TLS certificate validation](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.ConfidentialLedger/samples/Sample5_Advanced.md)
+- [Ledger sets (preview) — Route writes, resume a transaction and read its receipt](./Sample6_LedgerSet.md)

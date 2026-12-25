@@ -89,6 +89,12 @@ To learn more about other APIs, see the [samples](https://github.com/Azure/azure
 
 ### Key concepts
 
+#### Registering with multiple ledgers (preview)
+
+Use `CodeTransparencySetClient` to distribute independent registrations or prefer one writer and use another when it is safe to retry. The ledgers do not replicate each other. After acceptance, an outage can still delay that registration: only the original ledger can return its receipt.
+
+Save the qualified operation ID and verify the receipt against the original signed statement and expected issuer. See [Registering with a ledger set](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample5_LedgerSet.md) for recovery and offline verification examples.
+
 <!-- CLIENT COMMON BAR -->
 [Client options](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#configuring-service-clients-using-clientoptions) |
 [Accessing the response](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#accessing-http-response-details-using-responset) |

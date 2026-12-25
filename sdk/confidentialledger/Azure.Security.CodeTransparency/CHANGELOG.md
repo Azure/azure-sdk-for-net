@@ -4,11 +4,8 @@
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Added `CodeTransparencySetClient` for registering signed statements on independent customer-managed ledgers, with round-robin, ordered and explicit placement. Retries of potentially executed registrations are opt-in.
+- Added `CodeTransparencyRegistrationOperation` and `CodeTransparencyEntryReference` to checkpoint acceptance, resume receipt retrieval and read transparent statements from the original ledger. `CodeTransparencyRegistrationException` exposes the outcome and any uncertain attempts for reconciliation.
 
 ## 1.1.0-beta.1 (2026-10-07)
 

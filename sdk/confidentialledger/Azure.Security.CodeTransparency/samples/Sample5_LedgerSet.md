@@ -1,0 +1,182 @@
+# Registering with a ledger set (preview)
+
+A set can route new registrations to different Signing Transparency ledgers. It doesn't replicate statements or receipts. Once a ledger accepts a registration, an outage there can still prevent that registration from completing. Don't release an artifact until its required evidence has been obtained and verified.
+
+Install `Azure.Security.CodeTransparency` with `--prerelease`. The examples use `Azure` and `Azure.Security.CodeTransparency`. See [deployment, retries and rollover](../../ledger-sets.md) for the shared routing contract.
+
+## Create a long-lived client
+
+Start with one `ReadWrite` destination. Use the actual ledger URIs and add a writer only after validating its registration policy, authentication and verifier configuration. `Read` excludes a historical ledger from automatic registrations.
+
+```C# Snippet:CodeTransparencySet_Create
+public static CodeTransparencySetClient CreateClient(AzureKeyCredential credential)
+{
+    var destinations = new[]
+    {
+        CodeTransparencyDestination.ReadWrite(new Uri("https://sign-a.confidential-ledger.azure.com")),
+        CodeTransparencyDestination.ReadWrite(new Uri("https://sign-b.confidential-ledger.azure.com")),
+        CodeTransparencyDestination.Read(new Uri("https://sign-history.confidential-ledger.azure.com"))
+    };
+    return new CodeTransparencySetClient(destinations, credential);
+}
+```
+
+Supply an `AzureKeyCredential` containing a [valid JWT](./Sample3_UseYourCredentials.md), without the `Bearer` prefix. Renew it with `credential.Update(newToken)` before expiry. Where every ledger explicitly permits registration without a token, use the constructor without a credential. The client never switches to anonymous access on an authentication failure. You still need a signed COSE statement.
+
+## Checkpoint, wait and verify
+
+Use the **original** signed COSE_Sign1 bytes. Provide durable callbacks keyed by your application's registration record. Save the operation ID and uncertain attempts before waiting, with a separate storage cancellation budget. Keep the original statement available for verification.
+
+```C# Snippet:CodeTransparencySet_Register
+public static async Task<CodeTransparencyRegistrationResult> RegisterAndVerifyAsync(
+    CodeTransparencySetClient client, BinaryData signedStatement,
+    Func<string, IReadOnlyList<string>, Task> saveAcceptedAsync,
+    Action<CodeTransparencyRegistrationException> recordFailure,
+    CancellationToken cancellationToken)
+{
+    CodeTransparencyRegistrationResult result;
+    try
+    {
+        var operation = await client.CreateEntryAsync(WaitUntil.Started, signedStatement, cancellationToken);
+        await saveAcceptedAsync(operation.Id, operation.UncertainAttempts);
+        result = (await operation.WaitForCompletionAsync(cancellationToken)).Value;
+    }
+    catch (CodeTransparencyRegistrationException error)
+    {
+        recordFailure(error);
+        throw;
+    }
+    catch (OperationCanceledException ex) when (ex.InnerException is CodeTransparencyRegistrationException error)
+    {
+        recordFailure(error);
+        throw;
+    }
+
+    // Only the original ledger is an acceptable issuer for this result.
+    var origin = client.GetLedgerClient(result.Reference.LedgerName);
+    origin.RunTransparentStatementVerification(signedStatement.ToArray(), result.Receipt.ToArray());
+    return result;
+}
+```
+
+`WaitUntil.Started` can return after local acceptance (HTTP 303), before a receipt is ready. `WaitUntil.Completed` waits for the receipt in the original call. The operation checks the entry ID against the receipt but **does not verify** the proof. The example verifies the receipt against the original statement using the selected ledger's client. That synchronous verification can contact the ledger for keys and is separate from the operation timeout.
+
+On a `CodeTransparencyRegistrationException`, keep `LedgerName`, `Outcome`, `EntryId`, the available `Reference` and all `UncertainAttempts`. Repeated submissions can produce multiple valid receipts. A later success does not rule out another registration. If evidence retrieval or verification fails, withhold success and reconcile; don't restart the entire write. See [handling failures](../../ledger-sets.md#handling-failures).
+
+## Resume and retrieve a transparent statement
+
+After a restart, use a client that still lists the original ledger. Resuming needs only the saved operation ID; the original statement below is needed for verification, not polling.
+
+```C# Snippet:CodeTransparencySet_Resume
+public static async Task<BinaryData> ResumeAndReadAsync(
+    CodeTransparencySetClient client, string savedId, BinaryData originalStatement,
+    CancellationToken cancellationToken)
+{
+    var operation = new CodeTransparencyRegistrationOperation(client, savedId);
+    var result = (await operation.WaitForCompletionAsync(cancellationToken)).Value;
+    var origin = client.GetLedgerClient(operation.Reference.LedgerName);
+    origin.RunTransparentStatementVerification(originalStatement.ToArray(), result.Receipt.ToArray());
+    return (await client.GetEntryStatementAsync(operation.Reference, cancellationToken)).Value;
+}
+```
+
+The final GET is optional. It downloads a transparent statement, not the bytes verified in the preceding step. Verify any downloaded evidence before relying on it. To read an already completed entry directly, pass `CodeTransparencyEntryReference.Parse(savedId)` to `GetEntryStatementAsync`. A legacy bare entry ID requires its known origin.
+
+## Use strict placement
+
+Round-robin is the default. When related statements must use the same ledger, name it explicitly on every call. Checkpoint and verify as above. A named registration never switches to another ledger.
+
+```C# Snippet:CodeTransparencySet_Named
+public static CodeTransparencyRegistrationOperation RegisterOnAssignedLedger(
+    CodeTransparencySetClient client, string assignedLedger, BinaryData signedStatement)
+{
+    return client.CreateEntry(WaitUntil.Started, assignedLedger, signedStatement);
+}
+```
+
+Use `GetLedgerClient(name)` for other single-ledger operations. Registrations made directly on that client use native retries, not the set's submission safeguards.
+
+## Verify offline
+
+While online, obtain the public keys from each approved ledger using its pinned client. Store the resulting data in integrity-protected storage. Archive approved historical keys across rotations: `SetKeys` replaces an issuer's key set, it doesn't merge keys.
+
+```C# Snippet:CodeTransparencySet_SaveKeys
+public static async Task<BinaryData> GetTrustedKeysAsync(
+    CodeTransparencySetClient client, IEnumerable<CodeTransparencyDestination> approvedDestinations,
+    CancellationToken cancellationToken)
+{
+    var store = new CodeTransparencyTrustStore();
+    foreach (var destination in approvedDestinations)
+    {
+        var origin = client.GetLedgerClient(destination.LedgerName);
+        var keys = await origin.GetPublicKeysAsync(cancellationToken);
+        store.SetKeys(destination.Endpoint.Host, keys.Value);
+    }
+    return store.ToBinaryData();
+}
+```
+
+Resolve the saved `Reference.LedgerName` in the approved inventory. Pass that destination's `Endpoint.Host` as `expectedIssuer`, and `Reference.EntryId` as `expectedEntryId`. Don't take either from unverified evidence. The example uses `System.Security.Cryptography.Cose` and `System.Formats.Cbor`. It attaches just the selected receipt to the original statement. The service and native verifier exclude unprotected headers from the registered statement digest.
+
+```C# Snippet:CodeTransparencySet_VerifyOffline
+public static void VerifyOffline(string expectedIssuer, string expectedEntryId,
+    byte[] originalStatement, byte[] receipt, BinaryData savedKeys)
+{
+    if (string.IsNullOrWhiteSpace(expectedIssuer) || string.IsNullOrEmpty(expectedEntryId) ||
+        CcfReceipt.GetRegistrationTransactionId(receipt) != expectedEntryId)
+    {
+        throw new InvalidOperationException("Missing issuer or mismatched registration.");
+    }
+
+    // Build the evidence from our original statement and just this registration's receipt.
+    var statement = CoseMessage.DecodeSign1(originalStatement);
+    statement.UnprotectedHeaders.Clear();
+    var writer = new CborWriter();
+    writer.WriteStartArray(1);
+    writer.WriteByteString(receipt);
+    writer.WriteEndArray();
+    statement.UnprotectedHeaders[new CoseHeaderLabel(CcfReceipt.CoseHeaderEmbeddedReceipts)] =
+        CoseHeaderValue.FromEncodedValue(writer.Encode());
+
+    var options = new CodeTransparencyVerificationOptions
+    {
+        AuthorizedDomains = { expectedIssuer },
+        AuthorizedReceiptBehavior = AuthorizedReceiptBehavior.VerifyAllMatching,
+        UnauthorizedReceiptBehavior = UnauthorizedReceiptBehavior.FailIfPresent,
+        TrustStore = CodeTransparencyTrustStore.FromBinaryData(savedKeys),
+        KeyResolutionMode = CodeTransparencyKeyResolutionMode.TrustStoreOnly
+    };
+    CodeTransparencyClient.VerifyTransparentStatement(statement.Encode(), options);
+}
+```
+
+Use a populated trust store with `TrustStoreOnly` to prevent network fallback. For a known registration, authorize only the expected origin. For a separate policy accepting evidence from any approved writer, use an explicit, nonempty list of issuer domains with `VerifyAllMatching` or `VerifyAnyMatching` as appropriate and reject unauthorized issuers. `RequireAll` would require a receipt from **every** listed domain, not one routed registration. Registration evidence doesn't establish signer identity, artifact integrity or authorization to sign; apply those checks separately.
+
+## Configure ordered writers with dependency injection
+
+Put the reviewed `destinations` array from the [deployment example](../../ledger-sets.md#deploy-independent-ledgers) under `SigningLedgers` in trusted application configuration. This example uses `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.DependencyInjection` and `System.Linq`. The host owns the singleton.
+
+```C# Snippet:CodeTransparencySet_Configure
+public static void AddSigningLedgers(IServiceCollection services, IConfiguration configuration, AzureKeyCredential credential)
+{
+    var members = configuration.GetRequiredSection("SigningLedgers").GetChildren().Select(member =>
+    {
+        var endpoint = new Uri(member["endpoint"]);
+        return member["access"] switch
+        {
+            "readwrite" => CodeTransparencyDestination.ReadWrite(endpoint),
+            "read" => CodeTransparencyDestination.Read(endpoint),
+            _ => throw new InvalidOperationException("Expected readwrite or read.")
+        };
+    }).ToArray();
+
+    services.AddSingleton(_ => new CodeTransparencySetClient(members, credential,
+        new CodeTransparencySetClientOptions
+        {
+            WriteStrategy = CodeTransparencyWriteStrategy.Ordered,
+            MaxAdditionalPasses = 0
+        }));
+}
+```
+
+`Ordered` prefers the first available writer on each call. Zero additional passes still permits moving to another eligible writer after a proven pre-submission failure.
