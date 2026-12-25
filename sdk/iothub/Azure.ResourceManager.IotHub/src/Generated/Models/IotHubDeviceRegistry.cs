@@ -42,9 +42,6 @@ namespace Azure.ResourceManager.IotHub.Models
         /// <summary> The identifier of the Azure Device Registry namespace. </summary>
         public ResourceIdentifier NamespaceResourceId { get; }
 
-        /// <summary> The UUID of the associated Azure Device Registry namespace. </summary>
-        public string NamespaceUuid { get; }
-
         /// <summary> The host name for the data plane endpoint of the associated Azure Device Registry. </summary>
         public string DataPlaneHostName { get; }
 

@@ -18,7 +18,7 @@ public class BasicIotHubTests
                 Infrastructure infra = new();
 
                 IotHubDescription hub =
-                    new(nameof(hub), IotHubDescription.ResourceVersions.V2026_03_01_PREVIEW)
+                    new(nameof(hub), IotHubDescription.ResourceVersions.V2026_11_01)
                     {
                         Tags = { ["environment"] = "test" },
                         Sku = new IotHubSkuInfo
@@ -49,7 +49,7 @@ public class BasicIotHubTests
             @description('The location for the resource(s) to be deployed.')
             param location string = resourceGroup().location
 
-            resource hub 'Microsoft.Devices/IotHubs@2026-03-01-preview' = {
+            resource hub 'Microsoft.Devices/IotHubs@2026-11-01' = {
               name: take('hub${uniqueString(resourceGroup().id)}', 24)
               location: location
               sku: {

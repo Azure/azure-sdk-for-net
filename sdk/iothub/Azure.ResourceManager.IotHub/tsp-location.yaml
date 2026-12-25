@@ -1,5 +1,5 @@
 directory: specification/iothub/resource-manager/Microsoft.Devices/IoTHub
-commit: 5ee00f0f451f745b94e0022ec4143a39a113441a
+commit: e94faec8f9993e2090759a76112628009d51406b
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
