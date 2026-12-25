@@ -10,7 +10,7 @@ using System.Runtime.Serialization;
 namespace Azure.Provisioning.Search
 {
     /// <summary> Specifies the billing plan for agentic retrieval on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions. </summary>
-    public enum SearchKnowledgeRetrieval
+    public enum SearchKnowledgeRetrievalBillingPlan
     {
         /// <summary> Enables knowledge retrieval on a search service and indicates that it is to be used within the limits of the free plan. The free plan would cap the volume of knowledge retrieval requests and is offered at no extra charge. </summary>
         [DataMember(Name = "free")]

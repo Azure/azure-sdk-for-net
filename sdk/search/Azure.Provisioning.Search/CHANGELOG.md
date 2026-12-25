@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Updated to use API version `2026-11-01`.
+- Added the `Serverless` SKU and knowledge-retrieval billing configuration through `KnowledgeRetrievalBillingPlan` and `SearchKnowledgeRetrievalBillingPlan`.
+
 ### Breaking Changes
 
 ### Bugs Fixed

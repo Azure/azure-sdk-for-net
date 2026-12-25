@@ -65,7 +65,7 @@ namespace Azure.Provisioning.Search
         Disabled = 1,
         Enabled = 2,
     }
-    public enum SearchKnowledgeRetrieval
+    public enum SearchKnowledgeRetrievalBillingPlan
     {
         [System.Runtime.Serialization.DataMemberAttribute(Name="free")]
         Free = 0,
@@ -163,7 +163,7 @@ namespace Azure.Provisioning.Search
         public Azure.Provisioning.BicepList<Azure.Provisioning.Search.SearchServiceIPRule> IPRules { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsLocalAuthDisabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Search.SearchServiceUpgradeAvailable> IsUpgradeAvailable { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Search.SearchKnowledgeRetrieval> KnowledgeRetrieval { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Search.SearchKnowledgeRetrievalBillingPlan> KnowledgeRetrievalBillingPlan { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.Search.SearchServiceNetworkRuleSet NetworkRuleSet { get { throw null; } set { } }

@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 // NOTE: The following customization is intentionally retained for backward compatibility.
 namespace Azure.ResourceManager.Search.Models
@@ -44,6 +45,21 @@ namespace Azure.ResourceManager.Search.Models
         {
             get => SearchSkuName?.ToString().ToSearchSkuName();
             set => SearchSkuName = value.HasValue ? new SearchServiceSkuName(value.Value.ToSerialString()) : (SearchServiceSkuName?)null;
+        }
+
+        /// <summary> Specifies the billing plan for agentic retrieval on the Azure AI Search service. </summary>
+        // Preserve the GA 1.4.0 member name while future clients use the clearer billing-plan name from TypeSpec.
+        [CodeGenMember("KnowledgeRetrievalBillingPlan")]
+        [WirePath("properties.knowledgeRetrieval")]
+        public SearchKnowledgeRetrieval? KnowledgeRetrieval
+        {
+            get => Properties?.KnowledgeRetrievalBillingPlan;
+            set
+            {
+                if (Properties is null)
+                    Properties = new SearchServiceProperties();
+                Properties.KnowledgeRetrievalBillingPlan = value;
+            }
         }
 
         /// <summary> Gets the legacy status of the search service. Returns null when the status cannot be represented by <see cref="SearchServiceStatus"/>. Use <see cref="ServiceStatus"/> to read all service statuses. </summary>

@@ -289,24 +289,6 @@ namespace Azure.ResourceManager.Search
             }
         }
 
-        /// <summary> Specifies the billing plan for agentic retrieval on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions. </summary>
-        [WirePath("properties.knowledgeRetrieval")]
-        public SearchKnowledgeRetrieval? KnowledgeRetrieval
-        {
-            get
-            {
-                return Properties is null ? default : Properties.KnowledgeRetrieval;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new SearchServiceProperties();
-                }
-                Properties.KnowledgeRetrieval = value;
-            }
-        }
-
         /// <summary> The list of private endpoint connections to the Azure AI Search service. </summary>
         [WirePath("properties.privateEndpointConnections")]
         public IReadOnlyList<SearchPrivateEndpointConnectionData> PrivateEndpointConnections

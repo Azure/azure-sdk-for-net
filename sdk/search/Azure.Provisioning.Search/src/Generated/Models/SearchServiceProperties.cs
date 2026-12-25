@@ -29,7 +29,7 @@ namespace Azure.Provisioning.Search
         private BicepValue<bool> _isLocalAuthDisabled;
         private SearchAadAuthDataPlaneAuthOptions _authOptions;
         private BicepValue<SearchSemanticSearch> _semanticSearch;
-        private BicepValue<SearchKnowledgeRetrieval> _knowledgeRetrieval;
+        private BicepValue<SearchKnowledgeRetrievalBillingPlan> _knowledgeRetrievalBillingPlan;
         private BicepList<SearchPrivateEndpointConnection> _privateEndpointConnections;
         private BicepList<SharedSearchServicePrivateLink> _sharedPrivateLinkResources;
         private BicepValue<ETag> _eTag;
@@ -251,18 +251,18 @@ namespace Azure.Provisioning.Search
             }
         }
 
-        /// <summary> Gets or sets the KnowledgeRetrieval. </summary>
-        public BicepValue<SearchKnowledgeRetrieval> KnowledgeRetrieval
+        /// <summary> Gets or sets the KnowledgeRetrievalBillingPlan. </summary>
+        public BicepValue<SearchKnowledgeRetrievalBillingPlan> KnowledgeRetrievalBillingPlan
         {
             get
             {
                 Initialize();
-                return _knowledgeRetrieval;
+                return _knowledgeRetrievalBillingPlan;
             }
             set
             {
                 Initialize();
-                _knowledgeRetrieval.Assign(value);
+                _knowledgeRetrievalBillingPlan.Assign(value);
             }
         }
 
@@ -340,7 +340,7 @@ namespace Azure.Provisioning.Search
             _isLocalAuthDisabled = DefineProperty<bool>(nameof(IsLocalAuthDisabled), new string[] { "disableLocalAuth" });
             _authOptions = DefineModelProperty<SearchAadAuthDataPlaneAuthOptions>(nameof(AuthOptions), new string[] { "authOptions" });
             _semanticSearch = DefineProperty<SearchSemanticSearch>(nameof(SemanticSearch), new string[] { "semanticSearch" });
-            _knowledgeRetrieval = DefineProperty<SearchKnowledgeRetrieval>(nameof(KnowledgeRetrieval), new string[] { "knowledgeRetrieval" });
+            _knowledgeRetrievalBillingPlan = DefineProperty<SearchKnowledgeRetrievalBillingPlan>(nameof(KnowledgeRetrievalBillingPlan), new string[] { "knowledgeRetrieval" });
             _privateEndpointConnections = DefineListProperty<SearchPrivateEndpointConnection>(nameof(PrivateEndpointConnections), new string[] { "privateEndpointConnections" }, isOutput: true);
             _sharedPrivateLinkResources = DefineListProperty<SharedSearchServicePrivateLink>(nameof(SharedPrivateLinkResources), new string[] { "sharedPrivateLinkResources" }, isOutput: true);
             _eTag = DefineProperty<ETag>(nameof(ETag), new string[] { "eTag" }, isOutput: true);

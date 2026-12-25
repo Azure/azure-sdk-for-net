@@ -390,12 +390,12 @@ namespace Azure.Provisioning.Search
             }
         }
 
-        /// <summary> Gets or sets the KnowledgeRetrieval. </summary>
-        public BicepValue<SearchKnowledgeRetrieval> KnowledgeRetrieval
+        /// <summary> Gets or sets the KnowledgeRetrievalBillingPlan. </summary>
+        public BicepValue<SearchKnowledgeRetrievalBillingPlan> KnowledgeRetrievalBillingPlan
         {
             get
             {
-                return Properties is null ? default : Properties.KnowledgeRetrieval;
+                return Properties is null ? default : Properties.KnowledgeRetrievalBillingPlan;
             }
             set
             {
@@ -403,7 +403,7 @@ namespace Azure.Provisioning.Search
                 {
                     Properties = new SearchServiceProperties();
                 }
-                Properties.KnowledgeRetrieval = value;
+                Properties.KnowledgeRetrievalBillingPlan = value;
             }
         }
 
