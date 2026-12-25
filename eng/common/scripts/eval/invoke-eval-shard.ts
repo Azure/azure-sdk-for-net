@@ -2,6 +2,8 @@
 // `vally` exit code, since vally can exit non-zero on a teardown flake after a pass.
 
 import { spawnSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { assertSupportedEvalGate, getVallyShardVerdict, parseFailedTestsGate } from "./lib/verdict.ts";
@@ -80,6 +82,18 @@ export function runShard({ evalArgs, shardName, outputDir, threshold = 0.8, vall
   const evalArgList = evalArgs.split(/\s+/).filter(Boolean);
   const thresholdArg = String(threshold);
   const supplementaryArgs = validateVallyArguments(vallyArguments);
+  if (!evalArgList.length || evalArgList.length % 2 !== 0 ||
+      evalArgList.some((arg, index) => index % 2 === 0 ? arg !== "-e" : arg.startsWith("-"))) {
+    throw new Error("Shard eval arguments must be explicit -e <file> pairs.");
+  }
+  const request = {
+    id: randomUUID(),
+    evalFiles: evalArgList.filter((_, index) => index % 2 === 1).map(file => path.resolve(file)),
+    tags: supplementaryArgs.flatMap((arg, index) => arg === "--tag" ? [supplementaryArgs[index + 1]] : []),
+  };
+  if (new Set(request.evalFiles).size !== request.evalFiles.length) throw new Error("Duplicate shard eval files.");
+  fs.mkdirSync(outputDir, { recursive: true });
+  fs.writeFileSync(path.join(outputDir, "eval-request.json"), JSON.stringify(request) + "\n");
 
   console.log(
     `Running: vally eval ${evalArgs} --junit --threshold ${thresholdArg} --output-dir "${outputDir}"`
@@ -96,18 +110,21 @@ export function runShard({ evalArgs, shardName, outputDir, threshold = 0.8, vall
       "eval",
       ...evalArgList,
       ...supplementaryArgs,
+      "--reporter-plugin",
+      path.join(SCRIPT_DIR, "lib", "selection-reporter.mjs"),
       "--junit",
       "--threshold",
       thresholdArg,
       "--output-dir",
       outputDir,
     ],
-    { stdio: "inherit", shell: false }
+    { stdio: "inherit", shell: false,
+      env: { ...process.env, EVAL_SELECTION_REQUEST: JSON.stringify(request) } }
   );
   if (proc.error) throw proc.error;
   const vallyExit = proc.status ?? 1;
 
-  const verdict = getVallyShardVerdict({ resultsDir: outputDir, threshold });
+  const verdict = getVallyShardVerdict({ resultsDir: outputDir, threshold, request });
   for (const line of verdict.lines) {
     console.log(`  ${line}`);
   }
@@ -137,7 +154,7 @@ export function runShard({ evalArgs, shardName, outputDir, threshold = 0.8, vall
   }
 
   console.log(
-    `##vso[task.logissue type=error]Shard '${shardName}' FAILED - one or more evals are below the pass-rate threshold.`
+    `##vso[task.logissue type=error]Shard '${shardName}' FAILED - eval failure, incomplete results, or no matching stimuli. See verdict diagnostics above.`
   );
   return 1;
 }

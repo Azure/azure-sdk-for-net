@@ -7,12 +7,14 @@ import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { globFiles } from "./glob.ts";
+import { getVallyShardVerdict } from "./verdict.ts";
 
 // No individual result can exceed the bundle's expanded-size ceiling. Check before
 // copying/reading whole files; completion metadata should never approach this size.
 const MAX_RESULT_BYTES = 128 * 1024 * 1024;
 const MAX_METADATA_BYTES = 64 * 1024;
 const MISSING_RESULTS = "The invocation is missing trials, JUnit, or its final run-summary.";
+const NO_MATCHING_STIMULI = "No matching stimuli were executed; an entirely tag-filtered shard is incomplete.";
 
 function validShard(name) {
     return typeof name === "string" && /^[A-Za-z0-9_][A-Za-z0-9_-]{0,199}$/.test(name);
@@ -139,6 +141,10 @@ export function stageShardResults({ resultsRoot, outputDirectory, shardName, att
     const marker = path.join(outputDirectory, "shard.json");
     fs.writeFileSync(marker, JSON.stringify(metadata, null, 2) + "\n");
     try {
+        const requestFile = path.join(resultsRoot, "eval-request.json");
+        if (fs.existsSync(requestFile)) {
+            metadata.selectionRequired = true;
+        }
         // Match lib/verdict.ts exactly: globFiles sorts paths, and the last path wins
         // an mtime tie. localeCompare sorting would choose a different invocation.
         let source;
@@ -164,6 +170,18 @@ export function stageShardResults({ resultsRoot, outputDirectory, shardName, att
             copyResultFile(source, stagedResults);
             // Inspect the staged snapshot, not a source file that could still change.
             Object.assign(metadata, inspectInvocation(stagedResults));
+            if (metadata.selectionRequired) {
+                metadata.request = JSON.parse(readResultFile(requestFile, MAX_METADATA_BYTES));
+                copyResultFile(path.join(path.dirname(source), "eval-selection.json"), path.join(outputDirectory, "eval-selection.json"));
+                const verdict = getVallyShardVerdict({ resultsDir: outputDirectory, request: metadata.request });
+                if (!verdict.complete) {
+                    metadata.complete = false;
+                    metadata.reason = "The invocation is missing complete, correlated eval selection/results.";
+                } else if (metadata.trials === 0 && verdict.counts.skipped > 0 && verdict.counts.failed === 0) {
+                    metadata.complete = false;
+                    metadata.reason = NO_MATCHING_STIMULI;
+                }
+            }
             if (!junitComplete) {
                 metadata.complete = false;
                 metadata.reason ??= MISSING_RESULTS;
@@ -224,8 +242,13 @@ export function selectSummaryResults({ resultsRoot, selectedRoot, expectedShards
             if (complete) {
                 const invocation = inspectInvocation(path.join(directory, "results.jsonl"));
                 complete = invocation.complete && invocation.trials === metadata.trials;
+                if (metadata.selectionRequired) {
+                    complete &&= Boolean(metadata.request) &&
+                        getVallyShardVerdict({ resultsDir: directory, request: metadata.request }).complete;
+                }
             }
-            if (!complete && metadata.complete === false) reason = "The latest shard attempt did not produce a complete invocation.";
+            if (!complete && metadata.complete === false) reason = metadata.reason === NO_MATCHING_STIMULI ?
+                NO_MATCHING_STIMULI : "The latest shard attempt did not produce a complete invocation.";
         } catch { /* Retain available JUnit below, but do not adopt an incomplete artifact for upload. */ }
         if (timeline[shard].complete !== true) {
             complete = false;

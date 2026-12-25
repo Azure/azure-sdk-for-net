@@ -257,13 +257,27 @@ describe("supplementary Vally arguments", () => {
     fs.writeFileSync(fakeCli, `
       import fs from "node:fs";
       import path from "node:path";
+      import { pathToFileURL } from "node:url";
       const args = process.argv.slice(2);
       fs.writeFileSync(${JSON.stringify(capture)}, JSON.stringify(args));
       const output = args[args.indexOf("--output-dir") + 1];
       fs.mkdirSync(output, { recursive: true });
-      fs.writeFileSync(path.join(output, "results.jsonl"), JSON.stringify({
-        type: "run-summary", evals: [{ name: "test", passed: true, stimuliRun: 1 }]
-      }));
+      const { registerReporters } = await import(pathToFileURL(args[args.lastIndexOf("--reporter-plugin") + 1]));
+      let reporter;
+      registerReporters({ register(value) { reporter = value; } });
+      const identity = { evalName: "test", evalFilePath: path.resolve("test.eval.yaml"), variant: "default" };
+      reporter.onRunStart({ runId: "test-run", tagFilter: { label: ["selected"] }, evals: [{
+        ...identity, inputStimulusCount: 1, plannedStimulusCount: 1, plannedStimulusNames: ["smoke"],
+        skippedStimulusCount: 0, skippedStimulusNames: [], runs: 1
+      }] });
+      const file = path.join(output, "results.jsonl");
+      fs.writeFileSync(file, [
+        { type: "trial-result", runId: "test-run", ...identity, itemId: "trial", stimulus: "smoke", status: "success" },
+        { type: "run-summary", runId: "test-run", passed: true, hadExecutionErrors: false, evals: [{
+          ...identity, name: "test", passed: true, stimuliRun: 1, stimuliTotal: 1, scoringApplied: false
+        }] }
+      ].map(value => JSON.stringify(value)).join("\\n"));
+      reporter.onRunComplete({}, { jsonl: file }, "completed");
     `);
     const args = ["--verbose", "--tag", "label=a b; $(echo bad) & \"quotes\" %PATH%", "--tag", "build=$(Build.BuildId)", "--runs", 3,
       "--in-place", "--model", "example-model", "--reporter-plugin", "./reporter with spaces.js",
@@ -281,11 +295,14 @@ describe("supplementary Vally arguments", () => {
     assert.equal(exit, 0);
     const actual = JSON.parse(fs.readFileSync(capture, "utf8"));
     assert.deepEqual(actual, ["eval", "-e", "test.eval.yaml", ...validateVallyArguments(args),
+      "--reporter-plugin", fileURLToPath(new URL("../lib/selection-reporter.mjs", import.meta.url)),
       "--junit", "--threshold", "0.8", "--output-dir", outputDir]);
   });
 
-  it("surfaces process launch failures instead of reading stale results", () => {
-    assert.throws(() => runShard({ evalArgs: "-e x", shardName: "x", outputDir: "unused" },
+  it("surfaces process launch failures instead of reading stale results", (t) => {
+    const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), "vally-launch-"));
+    t.after(() => fs.rmSync(outputDir, { recursive: true, force: true }));
+    assert.throws(() => runShard({ evalArgs: "-e x", shardName: "x", outputDir },
       { spawn: () => ({ error: new Error("failed to launch") }) }), /failed to launch/);
   });
 });

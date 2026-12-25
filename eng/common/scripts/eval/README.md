@@ -61,9 +61,23 @@ failOnFailedTests: false
 
 Multiple runs require `failOnFailedTests: false`, including repetition configured
 outside `vallyArguments`. `--tag` uses keys and values defined in your eval stimuli,
-not predefined mode names. Tags filter stimuli, not the shard matrix: keep
-`evalGlobs` aligned so every selected eval has matching stimuli.
+not predefined mode names. Tags filter stimuli, not the shard matrix. The common
+runner reports an eval as **SKIP** only when its structured Vally plan proves the
+requested tag filter removed all its stimuli. A shard with no executed stimuli fails.
 Custom invoke templates must declare `vallyArguments` to receive a non-empty array.
+
+The runner's framework-owned reporter captures Vally 0.19.0's `onRunStart` selection
+metadata in `eval-selection.json`, correlated with the invocation request, run ID,
+eval file, variant and model. The gate checks every requested file and planned trial
+against the final JSONL; missing, malformed, partial or mismatched evidence cannot
+authorize a skip or a complete publication. Plan/execution errors and unexplained
+zero-run evals still fail. Diagnostic warnings and `stimuliRun: 0` alone are not evidence.
+This sidecar is retained with the selected attempt's raw results. Summary rechecks it
+and reports PASS/SKIP/FAIL eval counts separately from executed scenario coverage.
+Original JUnit and dashboard trial data are unchanged: tag-filtered evals contribute
+neither passing testcases nor executed dashboard outcomes. Legacy/custom invocations
+without this evidence retain their existing contract and never gain inferred skips;
+historical results are not reclassified.
 
 Use the existing pre/post-eval and MCP setup hooks for repository-specific work.
 Authenticated callers can pass `azureSubscription` explicitly to the stage or shard
@@ -301,6 +315,18 @@ The standalone Blob publisher uses the same execution model; it adds no compiler
    `eng/common/scripts/eval/**`, so CI re-runs against the new version automatically.
 
 ## Local use
+
+Run the dependency-free verdict, artifact-selection and Summary regressions from
+this directory:
+
+```sh
+node --experimental-strip-types --test test/verdict.test.ts test/shard-results.test.ts test/build-eval-summary.test.ts
+```
+
+These include the framework reporter lifecycle through artifact staging and Summary,
+with synthetic plan metadata; they do not call a model or reconstruct historical evidence.
+When the pinned CLI is installed, an additional smoke check uses its offline mock
+executor to verify real plugin loading and selection. Otherwise that check is skipped.
 
 Reproduce what CI does by installing from the same lockfile and invoking the local binary:
 
