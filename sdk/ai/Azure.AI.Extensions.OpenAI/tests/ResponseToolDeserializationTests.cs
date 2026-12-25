@@ -33,6 +33,7 @@ public class ResponseToolDeserializationTests
         yield return Case(ResponseToolKind.BrowserAutomationPreview, typeof(BrowserAutomationPreviewTool));
 #pragma warning restore CS0618
         yield return Case(ResponseToolKind.CaptureStructuredOutputs, typeof(CaptureStructuredOutputsTool));
+        yield return Case(ResponseToolKind.Computer, typeof(ComputerTool));
         yield return Case(ResponseToolKind.FabricIQPreview, typeof(FabricIQPreviewTool));
         yield return Case(ResponseToolKind.MemorySearchPreview, typeof(MemorySearchPreviewTool));
         yield return Case(ResponseToolKind.FabricDataAgentPreview, typeof(MicrosoftFabricPreviewTool));
@@ -73,6 +74,23 @@ public class ResponseToolDeserializationTests
             ModelReaderWriterOptions.Json,
             AzureAIExtensionsOpenAIContext.Default);
         Assert.That(tool, Is.InstanceOf(expectedType), $"'{discriminator}' should deserialize to {expectedType.Name} but was {tool?.GetType().Name}.");
+    }
+
+    [Test]
+    public void PreviewComputerToolPreservesPreviewConfiguration()
+    {
+        ResponseTool tool = ResponseTool.CreateComputerTool(
+            environment: new ComputerToolEnvironment("windows"),
+            displayWidth: 1026,
+            displayHeight: 769);
+
+        using JsonDocument document = JsonDocument.Parse(
+            ModelReaderWriter.Write(tool, ModelReaderWriterOptions.Json, AzureAIExtensionsOpenAIContext.Default));
+        JsonElement json = document.RootElement;
+        Assert.That(json.GetProperty("type").GetString(), Is.EqualTo("computer_use_preview"));
+        Assert.That(json.GetProperty("environment").GetString(), Is.EqualTo("windows"));
+        Assert.That(json.GetProperty("display_width").GetInt32(), Is.EqualTo(1026));
+        Assert.That(json.GetProperty("display_height").GetInt32(), Is.EqualTo(769));
     }
 
     #region helpers
@@ -126,6 +144,7 @@ public class ResponseToolDeserializationTests
         string sample_connectioin = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/sample-rg/providers/Microsoft.CognitiveServices/accounts/sample-account/projects/sample-project/connections/sample-connection";
         ResponseTool tool = toolType.ToString() switch
         {
+            "computer" => new ComputerTool(),
             "memory_search_preview" => new MemorySearchPreviewTool(memoryStoreName: "memory-store", scope: "sampl-scope"),
             "azure_ai_search" => new AzureAISearchTool(new AzureAISearchToolOptions(indexes: [
                 new()
