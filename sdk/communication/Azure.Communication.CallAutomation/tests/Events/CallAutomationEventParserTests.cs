@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Messaging;
 using Newtonsoft.Json.Linq;
@@ -286,11 +286,11 @@ namespace Azure.Communication.CallAutomation.Tests.Events
         //    // assert
         //    if (parsedEvent is ConnectFailed connectFailed)
         //    {
-        //        Assert.AreEqual(callConnectionId, connectFailed.CallConnectionId);
-        //        Assert.AreEqual(serverCallId, connectFailed.ServerCallId);
-        //        Assert.AreEqual(correlationId, connectFailed.CorrelationId);
-        //        Assert.IsNull(connectFailed.OperationContext);
-        //        Assert.IsNull(connectFailed.ResultInformation);
+        //        Assert.That(connectFailed.CallConnectionId, Is.EqualTo(callConnectionId));
+        //        Assert.That(connectFailed.ServerCallId, Is.EqualTo(serverCallId));
+        //        Assert.That(connectFailed.CorrelationId, Is.EqualTo(correlationId));
+        //        Assert.That(connectFailed.OperationContext, Is.Null);
+        //        Assert.That(connectFailed.ResultInformation, Is.Null);
         //    }
         //    else
         //    {
@@ -493,7 +493,7 @@ namespace Azure.Communication.CallAutomation.Tests.Events
                 Assert.That(playFailed.CorrelationId, Is.EqualTo("correlationId"));
                 Assert.That(playFailed.ServerCallId, Is.EqualTo("serverCallId"));
                 Assert.That(playFailed.ResultInformation?.Code, Is.EqualTo(400));
-                //Assert.AreEqual(MediaEventReasonCode.PlayDownloadFailed, playFailed.ResultInformation);
+                //Assert.That(playFailed.ResultInformation, Is.EqualTo(MediaEventReasonCode.PlayDownloadFailed));
                 Assert.That(playFailed.ResultInformation?.SubCode, Is.EqualTo(8536));
             }
             else
@@ -569,7 +569,7 @@ namespace Azure.Communication.CallAutomation.Tests.Events
             if (parsedEvent is RecognizeCompleted recognizeCompleted)
             {
                 var recognizeResult = recognizeCompleted.RecognizeResult;
-                Assert.That(recognizeResult is DtmfResult, Is.EqualTo(true));
+                Assert.That(true, Is.EqualTo(recognizeResult is DtmfResult));
                 Assert.That(recognizeCompleted.CorrelationId, Is.EqualTo("correlationId"));
                 Assert.That(recognizeCompleted.ServerCallId, Is.EqualTo("serverCallId"));
                 Assert.That(recognizeCompleted.ResultInformation?.Code, Is.EqualTo(200));
@@ -578,7 +578,7 @@ namespace Azure.Communication.CallAutomation.Tests.Events
                     string toneResults = dtmfResultReturned.ConvertToString();
                     Assert.That(dtmfResultReturned.Tones.Count(), Is.Not.Zero);
                     Assert.That(dtmfResultReturned.Tones.First(), Is.EqualTo(DtmfTone.Five));
-                    Assert.That(toneResults, Is.EqualTo("56#"));
+                    Assert.That("56#", Is.EqualTo(toneResults));
                 }
             }
             else
@@ -601,14 +601,16 @@ namespace Azure.Communication.CallAutomation.Tests.Events
                 resultInformation: new ResultInformation(
                     code: 200,
                     subCode: 8531,
-                    message: "Action completed, max digits received",null, null));
+                    message: "Action completed, max digits received",
+                    null,
+                    null));
             string jsonEvent = @event.Serialize();
 
             var parsedEvent = CallAutomationEventParser.Parse(jsonEvent, "Microsoft.Communication.RecognizeCompleted");
             if (parsedEvent is RecognizeCompleted recognizeCompleted)
             {
                 var recognizeResult = recognizeCompleted.RecognizeResult;
-                Assert.That(recognizeResult is DtmfResult, Is.EqualTo(true));
+                Assert.That(true, Is.EqualTo(recognizeResult is DtmfResult));
                 Assert.That(recognizeCompleted.CorrelationId, Is.EqualTo("correlationId"));
                 Assert.That(recognizeCompleted.ServerCallId, Is.EqualTo("serverCallId"));
                 Assert.That(recognizeCompleted.ResultInformation?.Code, Is.EqualTo(200));
@@ -954,7 +956,7 @@ namespace Azure.Communication.CallAutomation.Tests.Events
                 correlationId: "correlationId",
                 operationContext: "operationContext",
                 resultInformation: new ResultInformation(code: 200, subCode: 0, message: "Action completed successfully", null, null),
-                transcriptionUpdate: new TranscriptionUpdate(TranscriptionStatus.TranscriptionStarted, TranscriptionStatusDetails.SubscriptionStarted));
+                transcriptionUpdate: new TranscriptionUpdate(TranscriptionStatus.TranscriptionStarted, TranscriptionStatusDetails.SubscriptionStarted, transcriptionMessage: ""));
             JsonSerializerOptions jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
             string jsonEvent = JsonSerializer.Serialize(@event, jsonOptions);
             var parsedEvent = CallAutomationEventParser.Parse(jsonEvent, "Microsoft.Communication.TranscriptionStarted");
@@ -975,6 +977,37 @@ namespace Azure.Communication.CallAutomation.Tests.Events
         }
 
         [Test]
+        public void TranscriptionStartedEventWithMessageParsed_Test()
+        {
+            string message = "Transcription started";
+            TranscriptionStarted @event = CallAutomationModelFactory.TranscriptionStarted(
+                callConnectionId: "callConnectionId",
+                serverCallId: "serverCallId",
+                correlationId: "correlationId",
+                operationContext: "operationContext",
+                resultInformation: new ResultInformation(code: 200, subCode: 0, message: "Action completed successfully", null, null),
+                transcriptionUpdate: new TranscriptionUpdate(TranscriptionStatus.TranscriptionStarted, TranscriptionStatusDetails.SubscriptionStarted, message));
+            JsonSerializerOptions jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+            string jsonEvent = JsonSerializer.Serialize(@event, jsonOptions);
+            var parsedEvent = CallAutomationEventParser.Parse(jsonEvent, "Microsoft.Communication.TranscriptionStarted");
+            if (parsedEvent is TranscriptionStarted transcriptionStarted)
+            {
+                Assert.That(transcriptionStarted.CallConnectionId, Is.EqualTo("callConnectionId"));
+                Assert.That(transcriptionStarted.CorrelationId, Is.EqualTo("correlationId"));
+                Assert.That(transcriptionStarted.ServerCallId, Is.EqualTo("serverCallId"));
+                Assert.That(transcriptionStarted.OperationContext, Is.EqualTo("operationContext"));
+                Assert.That(transcriptionStarted.ResultInformation?.Code, Is.EqualTo(200));
+                Assert.That(transcriptionStarted.TranscriptionUpdate.TranscriptionStatus, Is.EqualTo(TranscriptionStatus.TranscriptionStarted));
+                Assert.That(transcriptionStarted.TranscriptionUpdate.TranscriptionStatusDetails, Is.EqualTo(TranscriptionStatusDetails.SubscriptionStarted));
+                Assert.That(transcriptionStarted.TranscriptionUpdate.TranscriptionMessage, Is.EqualTo(message));
+            }
+            else
+            {
+                Assert.Fail("Event parsed wrongfully");
+            }
+        }
+
+        [Test]
         public void TranscriptionUpdatedEventParsed_Test()
         {
             TranscriptionUpdated @event = CallAutomationModelFactory.TranscriptionUpdated(
@@ -983,7 +1016,7 @@ namespace Azure.Communication.CallAutomation.Tests.Events
                 correlationId: "correlationId",
                 operationContext: "operationContext",
                 resultInformation: new ResultInformation(code: 200, subCode: 0, message: "Action completed successfully", null, null),
-                transcriptionUpdate: new TranscriptionUpdate(TranscriptionStatus.TranscriptionUpdated, TranscriptionStatusDetails.StreamConnectionReestablished));
+                transcriptionUpdate: new TranscriptionUpdate(TranscriptionStatus.TranscriptionUpdated, TranscriptionStatusDetails.StreamConnectionReestablished, transcriptionMessage: ""));
             JsonSerializerOptions jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
             string jsonEvent = JsonSerializer.Serialize(@event, jsonOptions);
             var parsedEvent = CallAutomationEventParser.Parse(jsonEvent, "Microsoft.Communication.TranscriptionUpdated");
@@ -1012,7 +1045,7 @@ namespace Azure.Communication.CallAutomation.Tests.Events
                 correlationId: "correlationId",
                 operationContext: "operationContext",
                 resultInformation: new ResultInformation(code: 200, subCode: 0, message: "Action completed successfully", null, null),
-                transcriptionUpdate: new TranscriptionUpdate(transcriptionStatus: TranscriptionStatus.TranscriptionStopped, transcriptionStatusDetails: TranscriptionStatusDetails.SubscriptionStopped));
+                transcriptionUpdate: new TranscriptionUpdate(transcriptionStatus: TranscriptionStatus.TranscriptionStopped, transcriptionStatusDetails: TranscriptionStatusDetails.SubscriptionStopped, transcriptionMessage: ""));
             JsonSerializerOptions jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
             string jsonEvent = JsonSerializer.Serialize(@event, jsonOptions);
             var parsedEvent = CallAutomationEventParser.Parse(jsonEvent, "Microsoft.Communication.TranscriptionStopped");
@@ -1041,7 +1074,7 @@ namespace Azure.Communication.CallAutomation.Tests.Events
                 correlationId: "correlationId",
                 operationContext: "operationContext",
                 resultInformation: new ResultInformation(code: 200, subCode: 0, message: "Action completed successfully", null, null),
-                transcriptionUpdate: new TranscriptionUpdate(transcriptionStatus: TranscriptionStatus.TranscriptionFailed, transcriptionStatusDetails: TranscriptionStatusDetails.UnspecifiedError));
+                transcriptionUpdate: new TranscriptionUpdate(transcriptionStatus: TranscriptionStatus.TranscriptionFailed, transcriptionStatusDetails: TranscriptionStatusDetails.UnspecifiedError, transcriptionMessage: ""));
             JsonSerializerOptions jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
             string jsonEvent = JsonSerializer.Serialize(@event, jsonOptions);
             var parsedEvent = CallAutomationEventParser.Parse(jsonEvent, "Microsoft.Communication.TranscriptionFailed");

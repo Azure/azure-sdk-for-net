@@ -16,7 +16,7 @@ namespace Azure.Communication.CallAutomation
         /// <summary>
         /// The latest version of the CallAutomation service.
         /// </summary>
-        internal const ServiceVersion LatestVersion = ServiceVersion.V2026_03_12;
+        internal const ServiceVersion LatestVersion = ServiceVersion.V2026_10_05_Preview;
 
         internal string ApiVersion { get; }
 
@@ -38,7 +38,8 @@ namespace Azure.Communication.CallAutomation
                 ServiceVersion.V2024_09_15 => "2024-09-15",
                 ServiceVersion.V2025_05_15 => "2025-05-15",
                 ServiceVersion.V2025_06_15 => "2025-06-15",
-                ServiceVersion.V2026_03_12 => "2026-03-12",
+                ServiceVersion.V2025_08_15_Preview => "2025-08-15-preview",
+                ServiceVersion.V2026_10_05_Preview => "2026-10-05-preview",
                 _ => throw new ArgumentOutOfRangeException(nameof(version)),
             };
         }
@@ -80,9 +81,14 @@ namespace Azure.Communication.CallAutomation
             V2025_06_15 = 6,
 
             /// <summary>
-            /// The GA5 (1.6.0) of the CallAutomation service.
+            /// The BETA7 (1.6.0-beta) of the CallAutomation service.
             /// </summary>
-            V2026_03_12 = 7,
+            V2025_08_15_Preview = 7,
+
+            /// <summary>
+            /// The BETA8 (1.7.0-beta) of the CallAutomation service.
+            /// </summary>
+            V2026_10_05_Preview = 8
 #pragma warning restore CA1707 // Identifiers should not contain underscores
         }
     }

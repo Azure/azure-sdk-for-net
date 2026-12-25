@@ -44,6 +44,16 @@ namespace Azure.Communication.CallAutomation
                 writer.WritePropertyName("transcriptionOptions"u8);
                 writer.WriteObjectValue(TranscriptionOptions);
             }
+            if (Optional.IsDefined(EnableLoopbackAudio))
+            {
+                writer.WritePropertyName("enableLoopbackAudio"u8);
+                writer.WriteBooleanValue(EnableLoopbackAudio.Value);
+            }
+            if (Optional.IsDefined(DtmfOptions))
+            {
+                writer.WritePropertyName("dtmfOptions"u8);
+                writer.WriteObjectValue(DtmfOptions);
+            }
             writer.WriteEndObject();
         }
 

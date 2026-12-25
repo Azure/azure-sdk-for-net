@@ -18,6 +18,8 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
         private const string AddParticipantPayload = "{\"participant\":{\"identifier\":{\"rawId\":\"participantId1\",\"kind\":\"communicationUser\",\"communicationUser\":{\"id\":\"participantId1\"}},\"isMuted\":false},\"operationContext\":\"someOperationContext\"}";
 
+        private const string MoveParticipantsPayload = "{\"participants\":[{\"identifier\":{\"rawId\":\"participantId1\",\"kind\":\"communicationUser\",\"communicationUser\":{\"id\":\"participantId1\"}},\"isMuted\":false,\"isOnHold\":false}],\"operationContext\":\"someOperationContext\"}";
+
         private const string GetParticipantPayload = "{" +
             "\"identifier\":{" +
             "\"rawId\":\"participantId1\",\"kind\":\"communicationUser\",\"communicationUser\":{\"id\":\"participantId1\"}" +
@@ -71,7 +73,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () => await callConnection.GetCallConnectionPropertiesAsync().ConfigureAwait(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [Test]
@@ -81,7 +83,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(() => callConnection.GetCallConnectionProperties());
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [Test]
@@ -90,6 +92,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
             var callConnection = CreateMockCallConnection(204);
 
             var response = await callConnection.HangUpAsync(false).ConfigureAwait(false);
+            Assert.That(response, Is.Not.Null);
             Assert.That(response.Status, Is.EqualTo((int)HttpStatusCode.NoContent));
         }
 
@@ -99,6 +102,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
             var callConnection = CreateMockCallConnection(204);
 
             var response = callConnection.HangUp(false);
+            Assert.That(response, Is.Not.Null);
             Assert.That(response.Status, Is.EqualTo((int)HttpStatusCode.NoContent));
         }
 
@@ -109,7 +113,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () => await callConnection.HangUpAsync(false).ConfigureAwait(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [Test]
@@ -119,7 +123,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(() => callConnection.HangUp(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_TransferCallToParticipant))]
@@ -204,6 +208,16 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
             verifyOperationContext(response);
         }
 
+        [TestCaseSource(nameof(TestData_TransferCallToParticipant_MicrosoftTeamsAppTarget_TeamsCallContext))]
+        public async Task TransferCallToParticipantAsync_simpleMethod_MicrosoftTeamsAppAsTarget_WithTeamsCallDetails_202Accepted(CallInvite callInvite)
+        {
+            var callConnection = CreateMockCallConnection(202, OperationContextPayload);
+
+            var response = await callConnection.TransferCallToParticipantAsync(callInvite.Target).ConfigureAwait(false);
+            Assert.That(response.GetRawResponse().Status, Is.EqualTo((int)HttpStatusCode.Accepted));
+            verifyOperationContext(response);
+        }
+
         [TestCaseSource(nameof(TestData_TransferCallToParticipant))]
         public void TransferCallToParticipantAsync_404NotFound(CallInvite callInvite)
         {
@@ -211,7 +225,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () => await callConnection.TransferCallToParticipantAsync(new TransferToParticipantOptions(callInvite.Target as CommunicationUserIdentifier)).ConfigureAwait(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_TransferCallToParticipant))]
@@ -221,7 +235,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(() => callConnection.TransferCallToParticipant(new TransferToParticipantOptions(callInvite.Target as CommunicationUserIdentifier)));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_AddOrRemoveParticipant))]
@@ -367,7 +381,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () => await callConnection.AddParticipantAsync(new AddParticipantOptions(callInvite)).ConfigureAwait(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_AddParticipant_MicrosoftTeamsApp))]
@@ -377,7 +391,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(() => callConnection.AddParticipant(new AddParticipantOptions(callInvite)));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [Test]
@@ -420,7 +434,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () => await callConnection.AddParticipantAsync(new AddParticipantOptions(callInvite)).ConfigureAwait(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_AddOrRemoveParticipant))]
@@ -431,7 +445,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(() => callConnection.AddParticipant(new AddParticipantOptions(callInvite)));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_GetParticipant))]
@@ -464,7 +478,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () => await callConnection.GetParticipantAsync(participantIdentifier).ConfigureAwait(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_GetParticipant))]
@@ -475,7 +489,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(() => callConnection.GetParticipant(participantIdentifier));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [Test]
@@ -505,7 +519,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () => await callConnection.GetParticipantsAsync().ConfigureAwait(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [Test]
@@ -515,7 +529,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(() => callConnection.GetParticipants());
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_AddOrRemoveParticipant))]
@@ -545,7 +559,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () => await callConnection.RemoveParticipantAsync(participantToRemove).ConfigureAwait(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_AddOrRemoveParticipant))]
@@ -555,7 +569,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(() => callConnection.RemoveParticipant(participantToRemove));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [Test]
@@ -643,6 +657,170 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
             var response = await callConnection.CancelAddParticipantOperationAsync(invitationId).ConfigureAwait(false);
             Assert.That(response.GetRawResponse().Status, Is.EqualTo((int)HttpStatusCode.Accepted));
             Assert.That(response.Value.InvitationId, Is.EqualTo(invitationId));
+        }
+
+        [TestCaseSource(nameof(TestData_MoveParticipants))]
+        public async Task MoveParticipantsAsync_202Accepted(CommunicationIdentifier participantToMove, string fromCallId)
+        {
+            // Create source call connection
+            var sourceCallConnection = CreateMockCallConnection(200, null, fromCallId);
+
+            // Create target call connection
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(202, MoveParticipantsPayload, targetCallId);
+
+            var response = await targetCallConnection.MoveParticipantsAsync(new[] { participantToMove }, fromCallId).ConfigureAwait(false);
+            Assert.That(response.GetRawResponse().Status, Is.EqualTo((int)HttpStatusCode.Accepted));
+            verifyMoveParticipantsResult(response);
+        }
+
+        [TestCaseSource(nameof(TestData_MoveParticipants))]
+        public void MoveParticipants_202Accepted(CommunicationIdentifier participantToMove, string fromCallId)
+        {
+            // Create source call connection
+            var sourceCallConnection = CreateMockCallConnection(200, null, fromCallId);
+
+            // Create target call connection
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(202, MoveParticipantsPayload, targetCallId);
+
+            var response = targetCallConnection.MoveParticipants(new[] { participantToMove }, fromCallId);
+            Assert.That(response.GetRawResponse().Status, Is.EqualTo((int)HttpStatusCode.Accepted));
+            verifyMoveParticipantsResult(response);
+        }
+
+        [TestCaseSource(nameof(TestData_MoveParticipants))]
+        public async Task MoveParticipantsWithOptionsAsync_202Accepted(CommunicationIdentifier participantToMove, string fromCallId)
+        {
+            // Create source call connection
+            var sourceCallConnection = CreateMockCallConnection(200, null, fromCallId);
+
+            // Create target call connection
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(202, MoveParticipantsPayload, targetCallId);
+
+            var options = new MoveParticipantsOptions(new[] { participantToMove }, fromCallId);
+
+            var response = await targetCallConnection.MoveParticipantsAsync(options).ConfigureAwait(false);
+            Assert.That(response.GetRawResponse().Status, Is.EqualTo((int)HttpStatusCode.Accepted));
+            verifyMoveParticipantsResult(response);
+        }
+
+        [TestCaseSource(nameof(TestData_MoveParticipants))]
+        public void MoveParticipantsWithOptions_202Accepted(CommunicationIdentifier participantToMove, string fromCallId)
+        {
+            // Create source call connection
+            var sourceCallConnection = CreateMockCallConnection(200, null, fromCallId);
+
+            // Create target call connection
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(202, MoveParticipantsPayload, targetCallId);
+
+            var options = new MoveParticipantsOptions(new[] { participantToMove }, fromCallId);
+
+            var response = targetCallConnection.MoveParticipants(options);
+            Assert.That(response.GetRawResponse().Status, Is.EqualTo((int)HttpStatusCode.Accepted));
+            verifyMoveParticipantsResult(response);
+        }
+
+        [TestCaseSource(nameof(TestData_MoveParticipants))]
+        public void MoveParticipantsAsync_404NotFound(CommunicationIdentifier participantToMove, string fromCallId)
+        {
+            // Create source call connection
+            var sourceCallConnection = CreateMockCallConnection(200, null, fromCallId);
+
+            // Create target call connection that returns 404
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(404, null, targetCallId);
+
+            RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () =>
+                await targetCallConnection.MoveParticipantsAsync(new[] { participantToMove }, fromCallId).ConfigureAwait(false));
+            Assert.That(ex, Is.Not.Null);
+            Assert.That(ex!.Status, Is.EqualTo(404));
+        }
+
+        [TestCaseSource(nameof(TestData_MoveParticipants))]
+        public void MoveParticipants_404NotFound(CommunicationIdentifier participantToMove, string fromCallId)
+        {
+            // Create source call connection
+            var sourceCallConnection = CreateMockCallConnection(200, null, fromCallId);
+
+            // Create target call connection that returns 404
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(404, null, targetCallId);
+
+            RequestFailedException? ex = Assert.Throws<RequestFailedException>(() =>
+                targetCallConnection.MoveParticipants(new[] { participantToMove }, fromCallId));
+            Assert.That(ex, Is.Not.Null);
+            Assert.That(ex!.Status, Is.EqualTo(404));
+        }
+
+        [TestCaseSource(nameof(TestData_MoveParticipants))]
+        public void MoveParticipantsWithOptionsAsync_404NotFound(CommunicationIdentifier participantToMove, string fromCallId)
+        {
+            // Create source call connection
+            var sourceCallConnection = CreateMockCallConnection(200, null, fromCallId);
+
+            // Create target call connection that returns 404
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(404, null, targetCallId);
+
+            var options = new MoveParticipantsOptions(new[] { participantToMove }, fromCallId);
+
+            RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () =>
+                await targetCallConnection.MoveParticipantsAsync(options).ConfigureAwait(false));
+            Assert.That(ex, Is.Not.Null);
+            Assert.That(ex!.Status, Is.EqualTo(404));
+        }
+
+        [TestCaseSource(nameof(TestData_MoveParticipants))]
+        public void MoveParticipantsWithOptions_404NotFound(CommunicationIdentifier participantToMove, string fromCallId)
+        {
+            // Create source call connection
+            var sourceCallConnection = CreateMockCallConnection(200, null, fromCallId);
+
+            // Create target call connection that returns 404
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(404, null, targetCallId);
+
+            var options = new MoveParticipantsOptions(new[] { participantToMove }, fromCallId);
+
+            RequestFailedException? ex = Assert.Throws<RequestFailedException>(() =>
+                targetCallConnection.MoveParticipants(options));
+            Assert.That(ex, Is.Not.Null);
+            Assert.That(ex!.Status, Is.EqualTo(404));
+        }
+
+        [Test]
+        public void MoveParticipantsAsync_NullParticipantToMove()
+        {
+            // Create source call connection
+            string fromCallId = "source-call-id";
+            var sourceCallConnection = CreateMockCallConnection(200, null, fromCallId);
+
+            // Create target call connection
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(202, MoveParticipantsPayload, targetCallId);
+
+            ArgumentNullException? ex = Assert.ThrowsAsync<ArgumentNullException>(async () =>
+                await targetCallConnection.MoveParticipantsAsync(null, fromCallId).ConfigureAwait(false));
+            Assert.That(ex, Is.Not.Null);
+            Assert.That(ex?.Message.Contains("Value cannot be null."), Is.True);
+        }
+
+        [Test]
+        public void MoveParticipantsAsync_NullFromCallId()
+        {
+            // Create target call connection
+            string targetCallId = "8db6ca25-49f2-5b83-b932-196afc4bffa7";
+            var targetCallConnection = CreateMockCallConnection(202, MoveParticipantsPayload, targetCallId);
+
+            var participant = new CommunicationUserIdentifier("userId");
+
+            ArgumentNullException? ex = Assert.ThrowsAsync<ArgumentNullException>(async () =>
+                await targetCallConnection.MoveParticipantsAsync(new[] { participant }, null).ConfigureAwait(false));
+            Assert.That(ex, Is.Not.Null);
+            Assert.That(ex?.Message.Contains("Value cannot be null."), Is.True);
         }
 
         [TestCaseSource(nameof(TestData_TransferCallToParticipant_MicrosoftTeamsApp))]
@@ -800,7 +978,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.ThrowsAsync<RequestFailedException>(async () => await callConnection.TransferCallToParticipantAsync(new TransferToParticipantOptions(callInvite.Target as MicrosoftTeamsAppIdentifier)).ConfigureAwait(false));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [TestCaseSource(nameof(TestData_TransferCallToParticipant_MicrosoftTeamsApp))]
@@ -810,7 +988,7 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
 
             RequestFailedException? ex = Assert.Throws<RequestFailedException>(() => callConnection.TransferCallToParticipant(new TransferToParticipantOptions(callInvite.Target as MicrosoftTeamsAppIdentifier)));
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex?.Status, Is.EqualTo(404));
+            Assert.That(ex!.Status, Is.EqualTo(404));
         }
 
         [Test]
@@ -838,44 +1016,6 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
         private CallConnection CreateMockCallConnection(int responseCode, string? responseContent = null, string callConnectionId = "9ec7da16-30be-4e74-a941-285cfc4bffc5")
         {
             return CreateMockCallAutomationClient(responseCode, responseContent).GetCallConnection(callConnectionId);
-        }
-
-        private static IEnumerable<object?[]> TestData_TransferCallToParticipant_PhoneNumberIdentifier_MS()
-        {
-            var callInvite = new CallInvite(new PhoneNumberIdentifier(PhoneNumber), new PhoneNumberIdentifier("+17654321"));
-            callInvite.CustomCallingContext.AddSipX("key1", "value1", SipHeaderPrefix.X);
-            return new[]
-            {
-                new object?[]
-                {
-                    callInvite
-    },
-            };
-        }
-        private static IEnumerable<object?[]> TestData_TransferCallToParticipant_PhoneNumberIdentifier()
-        {
-            var callInvite = new CallInvite(new PhoneNumberIdentifier(PhoneNumber), new PhoneNumberIdentifier("+17654321"));
-            callInvite.CustomCallingContext.AddSipX("key1", "value1");
-            return new[]
-            {
-                new object?[]
-                {
-                    callInvite
-                },
-            };
-        }
-
-        private static IEnumerable<object?[]> TestData_TransferCallToParticipant()
-        {
-            var callInvite = new CallInvite(new CommunicationUserIdentifier("userId"));
-            callInvite.CustomCallingContext.AddVoip("key1", "value1");
-            return new[]
-            {
-                new object?[]
-                {
-                    callInvite
-                },
-            };
         }
 
         private static IEnumerable<object?[]> TestData_TransferCallToParticipant_MicrosoftTeamsApp()
@@ -910,24 +1050,40 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
             };
         }
 
-        private static IEnumerable<object?[]> TestData_GetParticipant()
+        private static IEnumerable<object?[]> TestData_TransferCallToParticipant_MicrosoftTeamsAppTarget_TeamsCallContext()
         {
-            return new[]
-            {
-                new object?[]
-                {
-                    "somemri"
-                },
-            };
-        }
+            var callInvite = new CallInvite(new MicrosoftTeamsUserIdentifier("teamsUserId123"));
+            callInvite.CustomCallingContext.AddVoip("teamsKey", "teamsValue");
 
-        private static IEnumerable<object?[]> TestData_AddOrRemoveParticipant()
-        {
+            // Create TeamsPhoneCallerDetails
+            var teamsPhoneCallerDetails = new TeamsPhoneCallerDetails((new MicrosoftTeamsUserIdentifier("teamsUserId123")), name: "John Doe", phoneNumber: "+14255551234");
+            teamsPhoneCallerDetails.AdditionalCallerInformation.Add("Department", "Sales");
+            teamsPhoneCallerDetails.AdditionalCallerInformation.Add("Priority", "High");
+
+            // Create TeamsPhoneSourceDetails
+            var teamsPhoneSourceDetails = new TeamsPhoneSourceDetails((new MicrosoftTeamsUserIdentifier("teamsUserId123")), language: "en-US", status: "Active");
+
+            // Create TeamsPhoneCallDetails
+            var teamsPhoneCallDetails = new TeamsPhoneCallDetails()
+            {
+                TeamsPhoneCallerDetails = teamsPhoneCallerDetails,
+                TeamsPhoneSourceDetails = teamsPhoneSourceDetails,
+                SessionId = "session-123-abc",
+                Intent = "Sales Inquiry",
+                CallTopic = "New Product Information",
+                CallContext = "Customer is interested in our latest product line",
+                TranscriptUrl = "https://transcripts.example.com/call/123",
+                CallSentiment = "Positive",
+                SuggestedActions = "Offer product demo, Schedule follow-up"
+            };
+
+            callInvite.CustomCallingContext.SetTeamsPhoneCallDetails(teamsPhoneCallDetails);
+
             return new[]
             {
                 new object?[]
                 {
-                    new CommunicationUserIdentifier("userId")
+                    callInvite
                 },
             };
         }
@@ -964,6 +1120,66 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
             };
         }
 
+        private static IEnumerable<object?[]> TestData_TransferCallToParticipant_PhoneNumberIdentifier_MS()
+        {
+            var callInvite = new CallInvite(new PhoneNumberIdentifier(PhoneNumber), new PhoneNumberIdentifier("+17654321"));
+            callInvite.CustomCallingContext.AddSipX("key1", "value1", SipHeaderPrefix.XmsCustom);
+            return new[]
+            {
+                new object?[]
+                {
+                    callInvite
+    },
+            };
+        }
+        private static IEnumerable<object?[]> TestData_TransferCallToParticipant_PhoneNumberIdentifier()
+        {
+            var callInvite = new CallInvite(new PhoneNumberIdentifier(PhoneNumber), new PhoneNumberIdentifier("+17654321"));
+            callInvite.CustomCallingContext.AddSipX("key1", "value1", SipHeaderPrefix.X);
+            return new[]
+            {
+                new object?[]
+                {
+                    callInvite
+                },
+            };
+        }
+
+        private static IEnumerable<object?[]> TestData_TransferCallToParticipant()
+        {
+            var callInvite = new CallInvite(new CommunicationUserIdentifier("userId"));
+            callInvite.CustomCallingContext.AddVoip("key1", "value1");
+            return new[]
+            {
+                new object?[]
+                {
+                    callInvite
+                },
+            };
+        }
+
+        private static IEnumerable<object?[]> TestData_GetParticipant()
+        {
+            return new[]
+            {
+                new object?[]
+                {
+                    "somemri"
+                },
+            };
+        }
+
+        private static IEnumerable<object?[]> TestData_AddOrRemoveParticipant()
+        {
+            return new[]
+            {
+                new object?[]
+                {
+                    new CommunicationUserIdentifier("userId")
+                },
+            };
+        }
+
         private static IEnumerable<object?[]> TestData_MuteParticipant()
         {
             return new[]
@@ -971,6 +1187,18 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
                 new object?[]
                 {
                     new CommunicationUserIdentifier("userId")
+                },
+            };
+        }
+
+        private static IEnumerable<object?[]> TestData_MoveParticipants()
+        {
+            return new[]
+            {
+                new object?[]
+                {
+                    new CommunicationUserIdentifier("userId"),
+                    "fromCallId"
                 },
             };
         }
@@ -1004,6 +1232,18 @@ namespace Azure.Communication.CallAutomation.Tests.CallConnections
             var identifier2 = (PhoneNumberIdentifier)participants[1].Identifier;
             Assert.That(identifier2.PhoneNumber, Is.EqualTo(PhoneNumber));
             Assert.That(participants[1].IsMuted, Is.True);
+        }
+
+        private void verifyMoveParticipantsResult(MoveParticipantsResult result)
+        {
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.TargetParticipants, Is.Not.Null);
+            Assert.That(result.TargetParticipants.Count, Is.EqualTo(1));
+            var participant = result.TargetParticipants[0];
+            var identifier = (CommunicationUserIdentifier)participant.Identifier;
+            Assert.That(identifier.Id, Is.EqualTo(ParticipantUserId));
+            Assert.That(participant.IsMuted, Is.False);
+            Assert.That(result.OperationContext, Is.EqualTo(OperationContext));
         }
     }
 }

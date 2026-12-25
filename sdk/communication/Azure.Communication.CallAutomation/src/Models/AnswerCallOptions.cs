@@ -56,5 +56,13 @@ namespace Azure.Communication.CallAutomation
         /// The operation context.
         /// </summary>
         public string OperationContext { get; set; }
+
+        /// <summary> Enables loopback audio functionality for the call. </summary>
+        public bool? IsLoopbackAudioEnabled { get; set; }
+
+        /// <summary>
+        /// Enabling DTMF broadcast allows DTMF tones to be transmitted during group calls.
+        /// </summary>
+        public DtmfConfigurationOptions DtmfConfigurationOptions { get; set; }
     }
 }
