@@ -1087,17 +1087,17 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <summary> Fault simulation object with status. </summary>
         /// <param name="simulationId"> unique identifier for the fault simulation. </param>
         /// <param name="status"> Fault simulation status. </param>
-        /// <param name="startsOn"> The start time of the fault simulation. </param>
-        /// <param name="endsOn"> The end time of the fault simulation. </param>
+        /// <param name="startedOn"> The start time of the fault simulation. </param>
+        /// <param name="endedOn"> The end time of the fault simulation. </param>
         /// <param name="details"> Fault simulation details. </param>
         /// <returns> A new <see cref="Models.FaultSimulation"/> instance for mocking. </returns>
-        public static FaultSimulation FaultSimulation(string simulationId = default, FaultSimulationStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, FaultSimulationDetails details = default)
+        public static FaultSimulation FaultSimulation(string simulationId = default, FaultSimulationStatus? status = default, DateTimeOffset? startedOn = default, DateTimeOffset? endedOn = default, FaultSimulationDetails details = default)
         {
             return new FaultSimulation(
                 simulationId,
                 status,
-                startsOn,
-                endsOn,
+                startedOn,
+                endedOn,
                 details,
                 default);
         }

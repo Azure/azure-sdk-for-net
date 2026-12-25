@@ -750,20 +750,20 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="FaultSimulation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<FaultSimulation> ListFaultSimulationAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<FaultSimulation> GetFaultSimulationsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypes.ListFaultSimulationAsyncCollectionResultOfT(
+            return new NodeTypes.GetFaultSimulationsAsyncCollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ServiceFabricManagedNodeTypeResource.ListFaultSimulation");
+                "ServiceFabricManagedNodeTypeResource.GetFaultSimulations");
         }
 
         /// <summary>
@@ -789,20 +789,20 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="FaultSimulation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<FaultSimulation> ListFaultSimulation(CancellationToken cancellationToken = default)
+        public virtual Pageable<FaultSimulation> GetFaultSimulations(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypes.ListFaultSimulationCollectionResultOfT(
+            return new NodeTypes.GetFaultSimulationsCollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ServiceFabricManagedNodeTypeResource.ListFaultSimulation");
+                "ServiceFabricManagedNodeTypeResource.GetFaultSimulations");
         }
 
         /// <summary>

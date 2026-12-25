@@ -92,15 +92,15 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status.Value.ToString());
             }
-            if (Optional.IsDefined(StartsOn))
+            if (Optional.IsDefined(StartedOn))
             {
                 writer.WritePropertyName("startTime"u8);
-                writer.WriteStringValue(StartsOn.Value, "O");
+                writer.WriteStringValue(StartedOn.Value, "O");
             }
-            if (Optional.IsDefined(EndsOn))
+            if (Optional.IsDefined(EndedOn))
             {
                 writer.WritePropertyName("endTime"u8);
-                writer.WriteStringValue(EndsOn.Value, "O");
+                writer.WriteStringValue(EndedOn.Value, "O");
             }
             if (Optional.IsDefined(Details))
             {
@@ -151,8 +151,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             }
             string simulationId = default;
             FaultSimulationStatus? status = default;
-            DateTimeOffset? startsOn = default;
-            DateTimeOffset? endsOn = default;
+            DateTimeOffset? startedOn = default;
+            DateTimeOffset? endedOn = default;
             FaultSimulationDetails details = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    startsOn = prop.Value.GetDateTimeOffset("O");
+                    startedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("endTime"u8))
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    endsOn = prop.Value.GetDateTimeOffset("O");
+                    endedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("details"u8))
@@ -206,8 +206,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             return new FaultSimulation(
                 simulationId,
                 status,
-                startsOn,
-                endsOn,
+                startedOn,
+                endedOn,
                 details,
                 additionalBinaryDataProperties);
         }

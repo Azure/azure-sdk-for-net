@@ -466,7 +466,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             return message;
         }
 
-        internal HttpMessage CreateListFaultSimulationRequest(string subscriptionId, string resourceGroupName, string clusterName, string nodeTypeName, RequestContext context)
+        internal HttpMessage CreateGetFaultSimulationsRequest(string subscriptionId, string resourceGroupName, string clusterName, string nodeTypeName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -492,7 +492,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             return message;
         }
 
-        internal HttpMessage CreateNextListFaultSimulationRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string clusterName, string nodeTypeName, RequestContext context)
+        internal HttpMessage CreateNextGetFaultSimulationsRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string clusterName, string nodeTypeName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

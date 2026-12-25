@@ -6,6 +6,9 @@
 
 - Renamed `ProxyAgentSettings.Enabled` to `IsEnabled`.
 - Renamed `ProxyAgentHostEndpointSettings.InVMAccessControlProfileReferenceId` to `InVmAccessControlProfileReferenceId` and changed its type from `string` to `ResourceIdentifier`.
+- Renamed `ListFaultSimulation` to `GetFaultSimulations` on managed clusters and node types.
+- Renamed `FaultSimulation.StartsOn` and `EndsOn` to `StartedOn` and `EndedOn`.
+- Renamed `FaultSimulationContent.ConstraintsExpiresOn` to `ConstraintsExpireOn`.
 
 ## 1.4.0-beta.2 (2026-12-16)
 
