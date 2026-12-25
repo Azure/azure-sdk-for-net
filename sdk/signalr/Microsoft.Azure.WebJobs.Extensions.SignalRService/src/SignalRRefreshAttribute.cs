@@ -19,7 +19,8 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     {
         /// <summary>
         /// Gets or sets the connection token of the live client connection to refresh.
-        /// When omitted, the binding reads the X-SignalR-Connection-Token request header.
+        /// When omitted, the binding reads the X-SignalR-Connection-Token request header if an HTTP request is available.
+        /// Set this property when refreshing from a non-HTTP-triggered function.
         /// </summary>
         [AutoResolve]
         public string ConnectionToken { get; set; }

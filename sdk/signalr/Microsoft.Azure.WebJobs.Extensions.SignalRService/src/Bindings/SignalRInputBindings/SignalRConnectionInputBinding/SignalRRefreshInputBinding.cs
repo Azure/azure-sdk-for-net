@@ -35,13 +35,11 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         protected override async Task<IValueProvider> BuildAsync(SignalRRefreshAttribute attrResolved,
             IReadOnlyDictionary<string, object> bindingData)
         {
-            if (!bindingData.TryGetValue(HttpRequestName, out var requestObj) || requestObj is not HttpRequest request)
-            {
-                throw new InvalidOperationException("[SignalRRefresh] requires an HTTP-triggered function.");
-            }
+            bindingData.TryGetValue(HttpRequestName, out var requestObj);
+            var request = requestObj as HttpRequest;
 
             var connectionToken = attrResolved.ConnectionToken;
-            if (connectionToken is null && request.Headers.TryGetValue(ConnectionTokenHeaderName, out var headerToken))
+            if (connectionToken is null && request?.Headers.TryGetValue(ConnectionTokenHeaderName, out var headerToken) == true)
             {
                 connectionToken = headerToken.ToString();
             }

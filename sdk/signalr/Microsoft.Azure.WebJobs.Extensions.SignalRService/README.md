@@ -112,7 +112,7 @@ public static SignalRConnectionInfo Negotiate(
 
 Set `EnableAuthenticationRefresh = true` on the negotiate binding for the same hub. Negotiate and refresh both decode `IdToken` without validating it again. Supply only an ID token that your function app or trusted upstream authentication layer has already validated; don't bind an untrusted client token directly to `IdToken`.
 
-The client sends its connection token in `X-SignalR-Connection-Token` by default. This token identifies the connection, not the user. For non-anonymous connections, configure both negotiate and refresh with the same explicit `UserId` derived from the authenticated identity for each request. SignalR rejects a refresh if the submitted claims do not identify the same user as the existing connection.
+For HTTP-triggered functions, the client sends its connection token in `X-SignalR-Connection-Token` by default. A refresh binding can also be used from a non-HTTP-triggered function by setting `ConnectionToken` explicitly. This token identifies the connection, not the user. For non-anonymous connections, configure both negotiate and refresh with the same explicit `UserId` derived from the authenticated identity for each request. SignalR rejects a refresh if the submitted claims do not identify the same user as the existing connection.
 
 `ClaimTypeList` selects application claims from `IdToken`. If the connection was negotiated with an explicit `UserId`, supplying the same `UserId` on refresh without projecting any application claims clears the existing application claims.
 

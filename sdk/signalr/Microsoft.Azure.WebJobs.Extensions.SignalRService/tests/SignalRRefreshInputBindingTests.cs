@@ -315,15 +315,38 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Fact]
-        public async Task BindAsync_WithoutHttpRequest_ThrowsConfigurationError()
+        public async Task BindAsync_WithoutHttpRequestOrConnectionToken_ReturnsBadRequest()
         {
-            var (binding, service) = CreateBinding();
+            var (binding, service) = CreateBinding(useResultParameter: true);
 
-            var failure = await Assert.ThrowsAsync<InvalidOperationException>(() =>
-                binding.BuildForTestAsync(new SignalRRefreshAttribute { HubName = HubName }, null));
+            var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute { HubName = HubName }, null);
 
-            Assert.Contains("HTTP-triggered", failure.Message);
+            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
+            Assert.Equal(400, result.StatusCode);
+            Assert.Null(result.ConnectionInfo);
             service.VerifyNoOtherCalls();
+        }
+
+        [Fact]
+        public async Task BindAsync_WithExplicitConnectionToken_WithoutHttpRequest_Refreshes()
+        {
+            var (binding, service) = CreateBinding(useResultParameter: true);
+            service.Setup(c => c.RefreshConnectionAuthenticationAsync(
+                    "explicit-token",
+                    It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(CreateResult());
+
+            var provider = await binding.BuildForTestAsync(new SignalRRefreshAttribute
+            {
+                HubName = HubName,
+                ConnectionToken = "explicit-token",
+            }, null);
+
+            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
+            Assert.Equal(200, result.StatusCode);
+            Assert.Equal("refreshed-token", result.ConnectionInfo.AccessToken);
+            service.Verify(c => c.RefreshConnectionAuthenticationAsync(
+                "explicit-token", It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()), Times.Once);
         }
 
         private static string CreateToken(DateTimeOffset expiration, params Claim[] claims) =>
@@ -371,8 +394,16 @@ namespace SignalRServiceExtension.Tests
             public TestableRefreshBinding(BindingProviderContext context, IConfiguration configuration, INameResolver nameResolver)
                 : base(context, configuration, nameResolver) { }
 
-            public Task<IValueProvider> BuildForTestAsync(SignalRRefreshAttribute attribute, HttpRequest request) =>
-                BuildAsync(attribute, new Dictionary<string, object> { ["$request"] = request });
+            public Task<IValueProvider> BuildForTestAsync(SignalRRefreshAttribute attribute, HttpRequest request)
+            {
+                var bindingData = new Dictionary<string, object>();
+                if (request != null)
+                {
+                    bindingData["$request"] = request;
+                }
+
+                return BuildAsync(attribute, bindingData);
+            }
         }
     }
 }
