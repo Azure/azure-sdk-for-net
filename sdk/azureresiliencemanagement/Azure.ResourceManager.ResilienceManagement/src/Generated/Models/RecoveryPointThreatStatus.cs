@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> The recovery point is healthy. </summary>
         private const string HealthyValue = "Healthy";
         /// <summary> The recovery point is unhealthy. </summary>
-        private const string UnHealthyValue = "UnHealthy";
+        private const string UnhealthyValue = "UnHealthy";
         /// <summary> The recovery point has warning-level threats. </summary>
         private const string WarningValue = "Warning";
         /// <summary> The threat status is not available. </summary>
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public static RecoveryPointThreatStatus Healthy { get; } = new RecoveryPointThreatStatus(HealthyValue);
 
         /// <summary> The recovery point is unhealthy. </summary>
-        public static RecoveryPointThreatStatus UnHealthy { get; } = new RecoveryPointThreatStatus(UnHealthyValue);
+        public static RecoveryPointThreatStatus Unhealthy { get; } = new RecoveryPointThreatStatus(UnhealthyValue);
 
         /// <summary> The recovery point has warning-level threats. </summary>
         public static RecoveryPointThreatStatus Warning { get; } = new RecoveryPointThreatStatus(WarningValue);

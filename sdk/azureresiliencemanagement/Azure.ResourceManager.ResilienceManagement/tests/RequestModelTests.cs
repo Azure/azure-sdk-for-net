@@ -555,7 +555,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             var point = ModelReaderWriter.Read<RecoveryPointDetails>(
                 data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
 
-            Assert.That(point.ThreatStatus, Is.EqualTo(new RecoveryPointThreatStatus(threatStatus)));
+            Assert.That(point.ThreatStatus, Is.EqualTo(threatStatus == "UnHealthy"
+                ? RecoveryPointThreatStatus.Unhealthy
+                : new RecoveryPointThreatStatus(threatStatus)));
             using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(
                 point, new ModelReaderWriterOptions("J"), AzureResourceManagerResilienceManagementContext.Default));
             Assert.That(json.RootElement.GetProperty("threatStatus").GetString(), Is.EqualTo(threatStatus));

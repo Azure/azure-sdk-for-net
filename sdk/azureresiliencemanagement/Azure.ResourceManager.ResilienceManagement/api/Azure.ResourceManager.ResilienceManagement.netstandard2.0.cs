@@ -3092,7 +3092,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public RecoveryPointThreatStatus(string value) { throw null; }
         public static Azure.ResourceManager.ResilienceManagement.Models.RecoveryPointThreatStatus Healthy { get { throw null; } }
         public static Azure.ResourceManager.ResilienceManagement.Models.RecoveryPointThreatStatus NotAvailable { get { throw null; } }
-        public static Azure.ResourceManager.ResilienceManagement.Models.RecoveryPointThreatStatus UnHealthy { get { throw null; } }
+        public static Azure.ResourceManager.ResilienceManagement.Models.RecoveryPointThreatStatus Unhealthy { get { throw null; } }
         public static Azure.ResourceManager.ResilienceManagement.Models.RecoveryPointThreatStatus Unknown { get { throw null; } }
         public static Azure.ResourceManager.ResilienceManagement.Models.RecoveryPointThreatStatus Warning { get { throw null; } }
         public bool Equals(Azure.ResourceManager.ResilienceManagement.Models.RecoveryPointThreatStatus other) { throw null; }
