@@ -26,5 +26,16 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 Properties.ProvisionedBandwidthMbPerSec = value;
             }
         }
+
+        // Main also exposed this prefixed spelling before the update wrapper gained console
+        // settings and stopped safe-flattening bandwidth. Keep those source callers working by
+        // forwarding both spellings to the same wire property; 1.0.1 used the unprefixed spelling.
+        /// <summary> Total bandwidth provisioned for the pool, in MB/s. </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public long? PureStoragePoolUpdateProvisionedBandwidthMbPerSec
+        {
+            get => StoragePoolUpdateProvisionedBandwidthMbPerSec;
+            set => StoragePoolUpdateProvisionedBandwidthMbPerSec = value;
+        }
     }
 }

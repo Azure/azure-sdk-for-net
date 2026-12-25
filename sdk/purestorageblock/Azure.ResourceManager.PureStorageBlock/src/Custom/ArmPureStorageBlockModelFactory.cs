@@ -14,9 +14,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     // 1.0.1 signatures and optional defaults so positional and named-argument callers still compile.
     [CodeGenSuppress("PureStorageReservationPatch", typeof(IDictionary<string, string>), typeof(PureStorageUserDetails))]
     [CodeGenSuppress("PureStoragePoolPatch", typeof(ManagedServiceIdentity), typeof(IDictionary<string, string>), typeof(long?))]
-    [CodeGenSuppress("PureStorageAvsVmPatch", typeof(PureStorageSoftDeletionState))]
-    [CodeGenSuppress("PureStorageAvsVmVolumePatch", typeof(PureStorageSoftDeletionState))]
-    [CodeGenSuppress("PureStorageAvsStorageContainerVolumePatch", typeof(PureStorageSoftDeletionState))]
     public static partial class ArmPureStorageBlockModelFactory
     {
         // Preserve the provisionedSize named argument for the customized patch property. The
@@ -72,33 +69,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 storagePoolUpdateProvisionedBandwidthMbPerSec.HasValue ? new PureStoragePoolUpdateProperties(storagePoolUpdateProvisionedBandwidthMbPerSec, default, default) : default,
                 default);
-        }
-
-        // Preserve the GA named argument after the synthesized VM update wrapper gained a prefix.
-        /// <summary> Initializes a new instance of <see cref="Models.PureStorageAvsVmPatch"/>. </summary>
-        /// <param name="avsVmUpdateSoftDeletion"> AVS VM's soft-deletion state. </param>
-        /// <returns> A new <see cref="Models.PureStorageAvsVmPatch"/> instance for mocking. </returns>
-        public static PureStorageAvsVmPatch PureStorageAvsVmPatch(PureStorageSoftDeletionState avsVmUpdateSoftDeletion = default)
-        {
-            return new PureStorageAvsVmPatch(avsVmUpdateSoftDeletion is null ? default : new PureStorageAvsVmUpdateProperties(avsVmUpdateSoftDeletion, default), default);
-        }
-
-        // Preserve the GA named argument after the synthesized VM volume update wrapper gained a prefix.
-        /// <summary> Initializes a new instance of <see cref="Models.PureStorageAvsVmVolumePatch"/>. </summary>
-        /// <param name="avsVmVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
-        /// <returns> A new <see cref="Models.PureStorageAvsVmVolumePatch"/> instance for mocking. </returns>
-        public static PureStorageAvsVmVolumePatch PureStorageAvsVmVolumePatch(PureStorageSoftDeletionState avsVmVolumeUpdateSoftDeletion = default)
-        {
-            return new PureStorageAvsVmVolumePatch(avsVmVolumeUpdateSoftDeletion is null ? default : new PureStorageAvsVmVolumeUpdateProperties(avsVmVolumeUpdateSoftDeletion, default), default);
-        }
-
-        // Preserve the GA named argument after the storage container volume update wrapper gained a prefix.
-        /// <summary> Initializes a new instance of <see cref="Models.PureStorageAvsStorageContainerVolumePatch"/>. </summary>
-        /// <param name="avsStorageContainerVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
-        /// <returns> A new <see cref="Models.PureStorageAvsStorageContainerVolumePatch"/> instance for mocking. </returns>
-        public static PureStorageAvsStorageContainerVolumePatch PureStorageAvsStorageContainerVolumePatch(PureStorageSoftDeletionState avsStorageContainerVolumeUpdateSoftDeletion = default)
-        {
-            return new PureStorageAvsStorageContainerVolumePatch(avsStorageContainerVolumeUpdateSoftDeletion is null ? default : new PureStorageAvsStorageContainerVolumeUpdateProperties(avsStorageContainerVolumeUpdateSoftDeletion, default), default);
         }
     }
 }

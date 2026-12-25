@@ -17,7 +17,7 @@
 ### Other Changes
 
 - Additional service/live/recorded scenario tests are not a prerequisite for this stable release, and the release does not wait for service-team test coverage. The SDK continues to follow the published `Azure-AsyncOperation` response contract for `LinkSaaS`; its live completion response remains unverified.
-- Preserved the GA patch properties and model factory parameter names and optional defaults after the generator renamed synthesized update models.
+- Preserved the GA patch properties and model factory parameter names and optional defaults after the generator renamed synthesized update models. Also preserved the prefixed `PureStoragePoolPatch.PureStoragePoolUpdateProvisionedBandwidthMbPerSec` property and the `pureStorageAvs*UpdateSoftDeletion` factory parameter names from the unreleased main-branch API.
 
 ## 1.0.1 (2026-04-28)
 

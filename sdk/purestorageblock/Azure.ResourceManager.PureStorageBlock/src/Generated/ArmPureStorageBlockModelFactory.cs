@@ -613,6 +613,13 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 default);
         }
 
+        /// <param name="pureStorageAvsStorageContainerVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
+        /// <returns> A new <see cref="Models.PureStorageAvsStorageContainerVolumePatch"/> instance for mocking. </returns>
+        public static PureStorageAvsStorageContainerVolumePatch PureStorageAvsStorageContainerVolumePatch(PureStorageSoftDeletionState pureStorageAvsStorageContainerVolumeUpdateSoftDeletion = default)
+        {
+            return new PureStorageAvsStorageContainerVolumePatch(pureStorageAvsStorageContainerVolumeUpdateSoftDeletion is null ? default : new PureStorageAvsStorageContainerVolumeUpdateProperties(pureStorageAvsStorageContainerVolumeUpdateSoftDeletion, default), default);
+        }
+
         /// <summary> Soft-deletion state. </summary>
         /// <param name="isDestroyed"> If false, the resource is active; if true, the resource has been destroyed; resources can be soft-deleted by setting destroyed to true, and recovered by setting it to false. </param>
         /// <param name="eradicatedOn"> Date at which the resource will be eradicated and impossible to recover, as an RFC 3339 timestamp; invalid if destroyed is false;. </param>
@@ -692,6 +699,13 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 default);
         }
 
+        /// <param name="pureStorageAvsVmUpdateSoftDeletion"> AVS VM's soft-deletion state. </param>
+        /// <returns> A new <see cref="Models.PureStorageAvsVmPatch"/> instance for mocking. </returns>
+        public static PureStorageAvsVmPatch PureStorageAvsVmPatch(PureStorageSoftDeletionState pureStorageAvsVmUpdateSoftDeletion = default)
+        {
+            return new PureStorageAvsVmPatch(pureStorageAvsVmUpdateSoftDeletion is null ? default : new PureStorageAvsVmUpdateProperties(pureStorageAvsVmUpdateSoftDeletion, default), default);
+        }
+
         /// <summary> AVS VM resource type, representing all the volumes associated to an AVS VM as defined by VMware. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -745,6 +759,13 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public static PureStorageAvsVmDetails PureStorageAvsVmDetails(string vmId = default, string vmName = default, PureStorageAvsVmType vmType = default, string avsVmInternalId = default)
         {
             return new PureStorageAvsVmDetails(vmId, vmName, vmType, avsVmInternalId, default);
+        }
+
+        /// <param name="pureStorageAvsVmVolumeUpdateSoftDeletion"> Volume's soft-deletion state. </param>
+        /// <returns> A new <see cref="Models.PureStorageAvsVmVolumePatch"/> instance for mocking. </returns>
+        public static PureStorageAvsVmVolumePatch PureStorageAvsVmVolumePatch(PureStorageSoftDeletionState pureStorageAvsVmVolumeUpdateSoftDeletion = default)
+        {
+            return new PureStorageAvsVmVolumePatch(pureStorageAvsVmVolumeUpdateSoftDeletion is null ? default : new PureStorageAvsVmVolumeUpdateProperties(pureStorageAvsVmVolumeUpdateSoftDeletion, default), default);
         }
 
         /// <summary> Any volume associated to a particular AVS VM. </summary>

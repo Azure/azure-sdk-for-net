@@ -63,6 +63,30 @@ namespace Azure.ResourceManager.PureStorageBlock.Tests
         }
 
         [Test]
+        public void PoolBandwidthSpellingsShareStateAndWireProperty()
+        {
+            var patch = new PureStoragePoolPatch();
+            Assert.That(patch.PureStoragePoolUpdateProvisionedBandwidthMbPerSec, Is.Null);
+            Assert.That(patch.Properties, Is.Null);
+
+            patch.PureStoragePoolUpdateProvisionedBandwidthMbPerSec = 0;
+            Assert.That(patch.StoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(0));
+            patch.StoragePoolUpdateProvisionedBandwidthMbPerSec = 512;
+            Assert.That(patch.PureStoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(512));
+
+            BinaryData data = ModelReaderWriter.Write(patch, Wire, AzureResourceManagerPureStorageBlockContext.Default);
+            using JsonDocument doc = JsonDocument.Parse(data);
+            Assert.That(doc.RootElement.GetProperty("properties").GetProperty("provisionedBandwidthMbPerSec").GetInt64(), Is.EqualTo(512));
+            var roundTrip = ModelReaderWriter.Read<PureStoragePoolPatch>(data, Wire, AzureResourceManagerPureStorageBlockContext.Default);
+            Assert.That(roundTrip.PureStoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(512));
+            Assert.That(roundTrip.StoragePoolUpdateProvisionedBandwidthMbPerSec, Is.EqualTo(512));
+
+            roundTrip.PureStoragePoolUpdateProvisionedBandwidthMbPerSec = null;
+            Assert.That(roundTrip.StoragePoolUpdateProvisionedBandwidthMbPerSec, Is.Null);
+            Assert.That(roundTrip.Properties.ProvisionedBandwidthMbPerSec, Is.Null);
+        }
+
+        [Test]
         public void AvsPatchPropertiesPreserveSoftDeletionWirePayload()
         {
             var state = new PureStorageSoftDeletionState(true);
@@ -88,15 +112,15 @@ namespace Azure.ResourceManager.PureStorageBlock.Tests
         }
 
         [Test]
-        public void AvsPatchFactoriesPreserveGaArgumentsAndDefaults()
+        public void AvsPatchFactoriesPreserveArgumentsAndDefaults()
         {
             var state = new PureStorageSoftDeletionState(true);
             Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmPatch(state).AvsVmUpdateSoftDeletion, Is.SameAs(state));
-            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmPatch(avsVmUpdateSoftDeletion: state).AvsVmUpdateSoftDeletion, Is.SameAs(state));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmPatch(pureStorageAvsVmUpdateSoftDeletion: state).AvsVmUpdateSoftDeletion, Is.SameAs(state));
             Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmVolumePatch(state).AvsVmVolumeUpdateSoftDeletion, Is.SameAs(state));
-            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmVolumePatch(avsVmVolumeUpdateSoftDeletion: state).AvsVmVolumeUpdateSoftDeletion, Is.SameAs(state));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsVmVolumePatch(pureStorageAvsVmVolumeUpdateSoftDeletion: state).AvsVmVolumeUpdateSoftDeletion, Is.SameAs(state));
             Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsStorageContainerVolumePatch(state).AvsStorageContainerVolumeUpdateSoftDeletion, Is.SameAs(state));
-            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsStorageContainerVolumePatch(avsStorageContainerVolumeUpdateSoftDeletion: state).AvsStorageContainerVolumeUpdateSoftDeletion, Is.SameAs(state));
+            Assert.That(ArmPureStorageBlockModelFactory.PureStorageAvsStorageContainerVolumePatch(pureStorageAvsStorageContainerVolumeUpdateSoftDeletion: state).AvsStorageContainerVolumeUpdateSoftDeletion, Is.SameAs(state));
 
             foreach (object patch in new object[]
             {
