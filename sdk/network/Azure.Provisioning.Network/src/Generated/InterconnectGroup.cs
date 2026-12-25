@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using System.ComponentModel;
 using Azure.Core;
 using Azure.Provisioning;
@@ -25,7 +26,7 @@ namespace Azure.Provisioning.Network
         /// <summary> Creates a new InterconnectGroup. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public InterconnectGroup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/interconnectGroups", resourceVersion ?? "2026-03-01")
+        public InterconnectGroup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/interconnectGroups", resourceVersion ?? "2026-07-01")
         {
         }
 
@@ -85,7 +86,7 @@ namespace Azure.Provisioning.Network
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        public InterconnectGroupPropertiesFormat Properties
+        internal InterconnectGroupPropertiesFormat Properties
         {
             get
             {
@@ -106,6 +107,79 @@ namespace Azure.Provisioning.Network
             {
                 Initialize();
                 return _eTag;
+            }
+        }
+
+        /// <summary> Gets or sets the Scope. </summary>
+        public BicepValue<InterconnectGroupScope> Scope
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Scope;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new InterconnectGroupPropertiesFormat();
+                }
+                Properties.Scope = value;
+            }
+        }
+
+        /// <summary> Gets the Subgroups. </summary>
+        public BicepList<InterconnectGroupSubgroup> Subgroups
+        {
+            get
+            {
+                if (Properties is null)
+                {
+                    Properties = new InterconnectGroupPropertiesFormat();
+                }
+                return Properties.Subgroups;
+            }
+        }
+
+        /// <summary> Gets the ProvisioningState. </summary>
+        public BicepValue<NetworkProvisioningState> ProvisioningState
+        {
+            get
+            {
+                if (Properties is null)
+                {
+                    Properties = new InterconnectGroupPropertiesFormat();
+                }
+                return Properties.ProvisioningState;
+            }
+        }
+
+        /// <summary> Gets the ResourceGuid. </summary>
+        public BicepValue<Guid> ResourceGuid
+        {
+            get
+            {
+                if (Properties is null)
+                {
+                    Properties = new InterconnectGroupPropertiesFormat();
+                }
+                return Properties.ResourceGuid;
+            }
+        }
+
+        /// <summary> Gets or sets the SubgroupProfile. </summary>
+        public SubgroupProfile SubgroupProfile
+        {
+            get
+            {
+                return Properties is null ? default : Properties.SubgroupProfile;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new InterconnectGroupPropertiesFormat();
+                }
+                Properties.SubgroupProfile = value;
             }
         }
 
@@ -143,6 +217,10 @@ namespace Azure.Provisioning.Network
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
+            /// <summary> API version "2026-05-01". </summary>
+            public static readonly string V2026_05_01 = "2026-05-01";
             /// <summary> API version "2026-03-01". </summary>
             public static readonly string V2026_03_01 = "2026-03-01";
             /// <summary> API version "2026-01-01". </summary>

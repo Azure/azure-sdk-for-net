@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 
 namespace Azure.Provisioning.Network
@@ -14,7 +13,7 @@ namespace Azure.Provisioning.Network
     internal partial class NetworkResourceData : NetworkSubResource
     {
         private BicepValue<string> _name;
-        private BicepValue<ResourceType> _resourceType;
+        private BicepValue<string> _resourceType;
 
         /// <summary> Creates a new NetworkResourceData. </summary>
         public NetworkResourceData()
@@ -37,7 +36,7 @@ namespace Azure.Provisioning.Network
         }
 
         /// <summary> Gets the ResourceType. </summary>
-        public BicepValue<ResourceType> ResourceType
+        public BicepValue<string> ResourceType
         {
             get
             {
@@ -51,7 +50,7 @@ namespace Azure.Provisioning.Network
         {
             base.DefineProvisionableProperties();
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" });
-            _resourceType = DefineProperty<ResourceType>(nameof(ResourceType), new string[] { "type" }, isOutput: true);
+            _resourceType = DefineProperty<string>(nameof(ResourceType), new string[] { "type" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

@@ -29,7 +29,7 @@ namespace Azure.Provisioning.Network
         /// <summary> Creates a new NetworkVirtualAppliance. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public NetworkVirtualAppliance(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/networkVirtualAppliances", resourceVersion ?? "2026-03-01")
+        public NetworkVirtualAppliance(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/networkVirtualAppliances", resourceVersion ?? "2026-07-01")
         {
         }
 
@@ -160,6 +160,23 @@ namespace Azure.Provisioning.Network
                     Properties = new NetworkVirtualAppliancePropertiesFormat();
                 }
                 Properties.NvaSku = value;
+            }
+        }
+
+        /// <summary> Gets or sets the LoadBalancerConfiguration. </summary>
+        public NetworkVirtualApplianceLoadBalancerConfiguration LoadBalancerConfiguration
+        {
+            get
+            {
+                return Properties is null ? default : Properties.LoadBalancerConfiguration;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new NetworkVirtualAppliancePropertiesFormat();
+                }
+                Properties.LoadBalancerConfiguration = value;
             }
         }
 
@@ -536,6 +553,10 @@ namespace Azure.Provisioning.Network
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
+            /// <summary> API version "2026-05-01". </summary>
+            public static readonly string V2026_05_01 = "2026-05-01";
             /// <summary> API version "2026-03-01". </summary>
             public static readonly string V2026_03_01 = "2026-03-01";
             /// <summary> API version "2026-01-01". </summary>

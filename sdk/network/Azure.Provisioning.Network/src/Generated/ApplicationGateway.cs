@@ -29,7 +29,7 @@ namespace Azure.Provisioning.Network
         /// <summary> Creates a new ApplicationGateway. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public ApplicationGateway(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/applicationGateways", resourceVersion ?? "2026-03-01")
+        public ApplicationGateway(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/applicationGateways", resourceVersion ?? "2026-07-01")
         {
         }
 
@@ -157,6 +157,23 @@ namespace Azure.Provisioning.Network
                     Properties = new ApplicationGatewayPropertiesFormat();
                 }
                 Properties.Sku = value;
+            }
+        }
+
+        /// <summary> Gets or sets the DeploymentTier. </summary>
+        public BicepValue<ApplicationGatewayDeploymentTier> DeploymentTier
+        {
+            get
+            {
+                return Properties is null ? default : Properties.DeploymentTier;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayPropertiesFormat();
+                }
+                Properties.DeploymentTier = value;
             }
         }
 
@@ -598,6 +615,23 @@ namespace Azure.Provisioning.Network
             }
         }
 
+        /// <summary> Gets or sets the EnableConfidentialCompute. </summary>
+        public BicepValue<bool> EnableConfidentialCompute
+        {
+            get
+            {
+                return Properties is null ? default : Properties.EnableConfidentialCompute;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationGatewayPropertiesFormat();
+                }
+                Properties.EnableConfidentialCompute = value;
+            }
+        }
+
         /// <summary> Gets or sets the AutoscaleConfiguration. </summary>
         public ApplicationGatewayAutoscaleConfiguration AutoscaleConfiguration
         {
@@ -834,6 +868,10 @@ namespace Azure.Provisioning.Network
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-07-01". </summary>
+            public static readonly string V2026_07_01 = "2026-07-01";
+            /// <summary> API version "2026-05-01". </summary>
+            public static readonly string V2026_05_01 = "2026-05-01";
             /// <summary> API version "2026-03-01". </summary>
             public static readonly string V2026_03_01 = "2026-03-01";
             /// <summary> API version "2026-01-01". </summary>
