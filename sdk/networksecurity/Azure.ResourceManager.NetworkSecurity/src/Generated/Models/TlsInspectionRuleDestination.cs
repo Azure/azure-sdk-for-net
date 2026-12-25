@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The type of destination selector. </summary>
-        internal TlsInspectionRuleDestinationType Type { get; set; }
+        public TlsInspectionRuleDestinationType Type { get; internal set; }
     }
 }
