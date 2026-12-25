@@ -37,8 +37,9 @@ namespace Azure.ResourceManager.Quota.Models
         /// </param>
         /// <param name="isQuotaApplicable"> States if quota can be requested for this resource. </param>
         /// <param name="properties"> Additional properties for the specific resource provider. </param>
+        /// <param name="comment"> Optional reason for the quota request. Echoed in a synchronous (200) quota update response and returned in the quota request details. Not returned when reading current quota limits, so it's absent from the final result of a quota update that completes asynchronously. Don't include personal or confidential information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QuotaProperties(QuotaLimitJsonObject limit, string unit, QuotaRequestResourceName name, string resourceTypeName, TimeSpan? quotaPeriod, bool? isQuotaApplicable, BinaryData properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QuotaProperties(QuotaLimitJsonObject limit, string unit, QuotaRequestResourceName name, string resourceTypeName, TimeSpan? quotaPeriod, bool? isQuotaApplicable, BinaryData properties, string comment, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Limit = limit;
             Unit = unit;
@@ -47,6 +48,7 @@ namespace Azure.ResourceManager.Quota.Models
             QuotaPeriod = quotaPeriod;
             IsQuotaApplicable = isQuotaApplicable;
             Properties = properties;
+            Comment = comment;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -108,5 +110,9 @@ namespace Azure.ResourceManager.Quota.Models
         /// </summary>
         [WirePath("properties")]
         public BinaryData Properties { get; set; }
+
+        /// <summary> Optional reason for the quota request. Echoed in a synchronous (200) quota update response and returned in the quota request details. Not returned when reading current quota limits, so it's absent from the final result of a quota update that completes asynchronously. Don't include personal or confidential information. </summary>
+        [WirePath("comment")]
+        public string Comment { get; set; }
     }
 }

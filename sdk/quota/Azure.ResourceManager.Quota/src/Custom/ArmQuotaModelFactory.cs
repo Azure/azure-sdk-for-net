@@ -1,14 +1,92 @@
-﻿// Copyright (c) Microsoft Corporation. All rights reserved.
+// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
 #nullable disable
 
+using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
+using Azure.Core;
+using Azure.ResourceManager.Models;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.Quota.Models
 {
+    // Generation retains these flattened GA factories only as hidden overloads without
+    // defaults and without a replacement optional overload. Preserve their GA source calls.
+    [CodeGenSuppress("GroupQuotaDetails", typeof(string), typeof(long?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(long?), typeof(IEnumerable<SubscriptionAllocatedQuota>))]
+    [CodeGenSuppress("GroupQuotaLimitProperties", typeof(string), typeof(long?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(long?), typeof(IEnumerable<SubscriptionAllocatedQuota>))]
+    [CodeGenSuppress("QuotaRequestDetailData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(QuotaRequestState?), typeof(string), typeof(ServiceErrorDetail), typeof(DateTimeOffset?), typeof(IEnumerable<QuotaSubRequestDetail>))]
     public static partial class ArmQuotaModelFactory
     {
+        // Reshaping the flattened name and allocation models produced a hidden GA copy
+        // without defaults. Rebuild that shape while retaining GA's visible optional signature.
+        /// <summary> Initializes group quota details for mocking. </summary>
+        /// <param name="resourceName"> Resource name. </param>
+        /// <param name="limit"> Group quota limit. </param>
+        /// <param name="comment"> Quota request comment. </param>
+        /// <param name="unit"> Usage units. </param>
+        /// <param name="value"> Resource name value. </param>
+        /// <param name="localizedValue"> Resource display name. </param>
+        /// <param name="availableLimit"> Available group quota. </param>
+        /// <param name="allocatedToSubscriptionsValue"> Quota allocated to subscriptions. </param>
+        /// <returns> Group quota details for mocking. </returns>
+        public static GroupQuotaDetails GroupQuotaDetails(string resourceName = default, long? limit = default, string comment = default, string unit = default, string value = default, string localizedValue = default, long? availableLimit = default, IEnumerable<SubscriptionAllocatedQuota> allocatedToSubscriptionsValue = default)
+        {
+            return new GroupQuotaDetails(
+                resourceName, limit, comment, unit,
+                value is null && localizedValue is null ? default : new GroupQuotaDetailsName(value, localizedValue, default),
+                availableLimit,
+                allocatedToSubscriptionsValue is null ? default : new AllocatedQuotaToSubscriptionList(allocatedToSubscriptionsValue.ToList(), default),
+                default);
+        }
+
+        // The generator also drops defaults and hides the derived flattened factory;
+        // restore its GA order rather than exposing the nested implementation models.
+        /// <summary> Initializes group quota limit properties for mocking. </summary>
+        /// <param name="resourceName"> Resource name. </param>
+        /// <param name="limit"> Group quota limit. </param>
+        /// <param name="comment"> Quota request comment. </param>
+        /// <param name="unit"> Usage units. </param>
+        /// <param name="value"> Resource name value. </param>
+        /// <param name="localizedValue"> Resource display name. </param>
+        /// <param name="availableLimit"> Available group quota. </param>
+        /// <param name="allocatedToSubscriptionsValue"> Quota allocated to subscriptions. </param>
+        /// <returns> Group quota limit properties for mocking. </returns>
+        public static GroupQuotaLimitProperties GroupQuotaLimitProperties(string resourceName = default, long? limit = default, string comment = default, string unit = default, string value = default, string localizedValue = default, long? availableLimit = default, IEnumerable<SubscriptionAllocatedQuota> allocatedToSubscriptionsValue = default)
+        {
+            return new GroupQuotaLimitProperties(
+                resourceName, limit, comment, unit,
+                value is null && localizedValue is null ? default : new GroupQuotaDetailsName(value, localizedValue, default),
+                availableLimit,
+                allocatedToSubscriptionsValue is null ? default : new AllocatedQuotaToSubscriptionList(allocatedToSubscriptionsValue.ToList(), default),
+                default);
+        }
+
+        // The properties wrapper is now internal, so generation keeps only a hidden
+        // flattened compatibility method. Preserve GA's optional factory and field mapping.
+        /// <summary> Initializes quota request details for mocking. </summary>
+        /// <param name="id"> Resource ID. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"> Resource type. </param>
+        /// <param name="systemData"> Resource system metadata. </param>
+        /// <param name="provisioningState"> Quota request status. </param>
+        /// <param name="message"> Status message. </param>
+        /// <param name="error"> Request error details. </param>
+        /// <param name="requestSubmitOn"> Request submission time. </param>
+        /// <param name="value"> Quota subrequests. </param>
+        /// <returns> Quota request details for mocking. </returns>
+        public static QuotaRequestDetailData QuotaRequestDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QuotaRequestState? provisioningState = default, string message = default, ServiceErrorDetail error = default, DateTimeOffset? requestSubmitOn = default, IEnumerable<QuotaSubRequestDetail> value = default)
+        {
+            return new QuotaRequestDetailData(
+                id, name, resourceType, systemData,
+                provisioningState is null && message is null && error is null && requestSubmitOn is null && value is null
+                    ? default
+                    : new QuotaRequestProperties(provisioningState, message, error, requestSubmitOn, value?.ToList() ?? new List<QuotaSubRequestDetail>(), default),
+                default);
+        }
+
         /// <summary> Initializes a new instance of <see cref="Models.GroupQuotaDetails"/>. </summary>
         /// <param name="resourceName"> The resource name, such as SKU name. </param>
         /// <param name="limit"> The current Group Quota Limit at the parentId level. </param>

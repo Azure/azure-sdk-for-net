@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Quota;
@@ -498,8 +499,9 @@ namespace Azure.ResourceManager.Quota.Models
         /// </param>
         /// <param name="isQuotaApplicable"> States if quota can be requested for this resource. </param>
         /// <param name="properties"> Additional properties for the specific resource provider. </param>
+        /// <param name="comment"> Optional reason for the quota request. Echoed in a synchronous (200) quota update response and returned in the quota request details. Not returned when reading current quota limits, so it's absent from the final result of a quota update that completes asynchronously. Don't include personal or confidential information. </param>
         /// <returns> A new <see cref="Models.QuotaProperties"/> instance for mocking. </returns>
-        public static QuotaProperties QuotaProperties(QuotaLimitJsonObject limit = default, string unit = default, QuotaRequestResourceName name = default, string resourceTypeName = default, TimeSpan? quotaPeriod = default, bool? isQuotaApplicable = default, BinaryData properties = default)
+        public static QuotaProperties QuotaProperties(QuotaLimitJsonObject limit = default, string unit = default, QuotaRequestResourceName name = default, string resourceTypeName = default, TimeSpan? quotaPeriod = default, bool? isQuotaApplicable = default, BinaryData properties = default, string comment = default)
         {
             return new QuotaProperties(
                 limit,
@@ -509,6 +511,7 @@ namespace Azure.ResourceManager.Quota.Models
                 quotaPeriod,
                 isQuotaApplicable,
                 properties,
+                comment,
                 default);
         }
 
@@ -540,8 +543,9 @@ namespace Azure.ResourceManager.Quota.Models
         /// <param name="message"> User-friendly status message. </param>
         /// <param name="subRequestId"> Quota request ID. </param>
         /// <param name="limit"> Resource quota limit properties. </param>
+        /// <param name="comment"> Reason submitted with the quota request. Don't include personal or confidential information. </param>
         /// <returns> A new <see cref="Models.QuotaSubRequestDetail"/> instance for mocking. </returns>
-        public static QuotaSubRequestDetail QuotaSubRequestDetail(QuotaRequestResourceName name = default, string resourceTypeName = default, string unit = default, QuotaRequestState? provisioningState = default, string message = default, Guid? subRequestId = default, QuotaLimitJsonObject limit = default)
+        public static QuotaSubRequestDetail QuotaSubRequestDetail(QuotaRequestResourceName name = default, string resourceTypeName = default, string unit = default, QuotaRequestState? provisioningState = default, string message = default, Guid? subRequestId = default, QuotaLimitJsonObject limit = default, string comment = default)
         {
             return new QuotaSubRequestDetail(
                 name,
@@ -551,83 +555,263 @@ namespace Azure.ResourceManager.Quota.Models
                 message,
                 subRequestId,
                 limit,
-                default);
-        }
-
-        /// <summary> Group Quota properties for the specified resource. </summary>
-        /// <param name="resourceName"> The resource name, such as SKU name. </param>
-        /// <param name="limit"> The current Group Quota Limit at the parentId level. </param>
-        /// <param name="comment"> Any comment related to quota request. </param>
-        /// <param name="unit"> The usages units, such as Count and Bytes. When requesting quota, use the <b>unit</b> value returned in the GET response in the request body of your PUT operation. </param>
-        /// <param name="value"> Resource name. </param>
-        /// <param name="localizedValue"> Resource display name. </param>
-        /// <param name="availableLimit"> The available Group Quota Limit at the MG level. This Group quota can be allocated to subscription(s). </param>
-        /// <param name="allocatedToSubscriptionsValue"> List of Group Quota Limit allocated to subscriptions. </param>
-        /// <returns> A new <see cref="Models.GroupQuotaLimitProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static GroupQuotaLimitProperties GroupQuotaLimitProperties(string resourceName, long? limit, string comment, string unit, string value, string localizedValue, long? availableLimit, IEnumerable<SubscriptionAllocatedQuota> allocatedToSubscriptionsValue)
-        {
-            return new GroupQuotaLimitProperties(
-                resourceName,
-                limit,
                 comment,
-                unit,
-                value is null && localizedValue is null ? default : new GroupQuotaDetailsName(value, localizedValue, default),
-                availableLimit,
-                allocatedToSubscriptionsValue is null ? default : new AllocatedQuotaToSubscriptionList((allocatedToSubscriptionsValue ?? new ChangeTrackingList<SubscriptionAllocatedQuota>()).ToList(), default),
                 default);
         }
 
-        /// <summary> Group Quota details. </summary>
-        /// <param name="resourceName"> The resource name, such as SKU name. </param>
-        /// <param name="limit"> The current Group Quota Limit at the parentId level. </param>
-        /// <param name="comment"> Any comment related to quota request. </param>
-        /// <param name="unit"> The usages units, such as Count and Bytes. When requesting quota, use the <b>unit</b> value returned in the GET response in the request body of your PUT operation. </param>
-        /// <param name="value"> Resource name. </param>
-        /// <param name="localizedValue"> Resource display name. </param>
-        /// <param name="availableLimit"> The available Group Quota Limit at the MG level. This Group quota can be allocated to subscription(s). </param>
-        /// <param name="allocatedToSubscriptionsValue"> List of Group Quota Limit allocated to subscriptions. </param>
-        /// <returns> A new <see cref="Models.GroupQuotaDetails"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static GroupQuotaDetails GroupQuotaDetails(string resourceName, long? limit, string comment, string unit, string value, string localizedValue, long? availableLimit, IEnumerable<SubscriptionAllocatedQuota> allocatedToSubscriptionsValue)
-        {
-            return new GroupQuotaDetails(
-                resourceName,
-                limit,
-                comment,
-                unit,
-                value is null && localizedValue is null ? default : new GroupQuotaDetailsName(value, localizedValue, default),
-                availableLimit,
-                allocatedToSubscriptionsValue is null ? default : new AllocatedQuotaToSubscriptionList((allocatedToSubscriptionsValue ?? new ChangeTrackingList<SubscriptionAllocatedQuota>()).ToList(), default),
-                default);
-        }
-
-        /// <summary> List of quota requests with details. </summary>
+        /// <summary>
+        /// A quota transfer authored on the donor side. The donor selects the URI segment
+        /// `{transferName}`; the recipient addresses the same logical transfer via the
+        /// server-generated `properties.transferId` GUID on the `incomingQuotaTransfers` URI.
+        /// </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="provisioningState"> The quota request status. </param>
-        /// <param name="message"> User-friendly status message. </param>
-        /// <param name="error"> Error details of the quota request. </param>
-        /// <param name="requestSubmitOn"> The quota request submission time. The date conforms to the following format specified by the ISO 8601 standard: yyyy-MM-ddTHH:mm:ssZ. </param>
-        /// <param name="value"> Quota request details. </param>
-        /// <returns> A new <see cref="Quota.QuotaRequestDetailData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static QuotaRequestDetailData QuotaRequestDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, QuotaRequestState? provisioningState, string message, ServiceErrorDetail error, DateTimeOffset? requestSubmitOn, IEnumerable<QuotaSubRequestDetail> value)
+        /// <param name="properties"> Properties of the quota transfer. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="Quota.QuotaTransferData"/> instance for mocking. </returns>
+        public static QuotaTransferData QuotaTransferData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QuotaTransferProperties properties = default, ETag? eTag = default)
         {
-            return new QuotaRequestDetailData(
+            return new QuotaTransferData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                provisioningState is null && message is null && error is null && requestSubmitOn is null && value is null ? default : new QuotaRequestProperties(
-                    provisioningState,
-                    message,
-                    error,
-                    requestSubmitOn,
-                    (value ?? new ChangeTrackingList<QuotaSubRequestDetail>()).ToList(),
-                    default),
+                properties,
+                eTag,
+                default);
+        }
+
+        /// <summary> Donor-side properties of a quota transfer. </summary>
+        /// <param name="provisioningState"> The status of the underlying ARM resource operation. </param>
+        /// <param name="transferStatus"> The business status of the transfer. </param>
+        /// <param name="transferId">
+        /// Server-generated identifier the recipient uses to address the transfer on the
+        /// incomingQuotaTransfers URI.
+        /// </param>
+        /// <param name="displayName"> Human-friendly label surfaced on customer GET responses and recipient inbox listings. </param>
+        /// <param name="comment"> Donor-supplied free-text rationale captured at submit time. </param>
+        /// <param name="destinationSubscriptionId"> Recipient subscription id. Must differ from the donor subscription. </param>
+        /// <param name="destinationTenantId"> Recipient tenant id, resolved by the service from the recipient subscription. </param>
+        /// <param name="billingAccountId"> Billing account id both donor and recipient subscriptions must roll up to. </param>
+        /// <param name="resourceName">
+        /// The quota dimension being moved, scoped by the URI's target provider
+        /// (for example, `standardDv5Family` under Microsoft.Compute).
+        /// </param>
+        /// <param name="amount"> Amount to transfer in the resource's native unit (e.g. vCPU count). </param>
+        /// <param name="isAutoApproveEnabled">
+        /// Same-tenant one-shot opt-in. When true, the donor PUT admission-checks recipient-side
+        /// RBAC and cap at submit time and drives the transfer to terminal Completed within the
+        /// same LRO, with no recipient approve required. The outcome is reflected by
+        /// `transferStatus`: `Completed` means the auto path committed; `Pending` means it did
+        /// not (e.g. cross-tenant, missing RBAC, cap exceeded) and the recipient must approve.
+        /// </param>
+        /// <param name="createdOn"> Time the transfer was created. </param>
+        /// <param name="expiresOn"> Time at which a Pending transfer expires if the recipient has not approved or rejected it. </param>
+        /// <param name="createdBy"> Principal that created the transfer. </param>
+        /// <param name="approval">
+        /// Approval record. Populated when `transferStatus` is `Accepted` or `Completed`.
+        /// Mutually exclusive with `cancellation`.
+        /// </param>
+        /// <param name="cancellation">
+        /// Cancellation record. Populated when `transferStatus` is `Cancelled`.
+        /// Mutually exclusive with `approval`.
+        /// </param>
+        /// <returns> A new <see cref="Models.QuotaTransferProperties"/> instance for mocking. </returns>
+        public static QuotaTransferProperties QuotaTransferProperties(QuotaTransferProvisioningState? provisioningState = default, QuotaTransferStatus? transferStatus = default, Guid? transferId = default, string displayName = default, string comment = default, string destinationSubscriptionId = default, string destinationTenantId = default, string billingAccountId = default, string resourceName = default, long amount = default, bool? isAutoApproveEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? expiresOn = default, string createdBy = default, QuotaTransferApprovalRecord approval = default, QuotaTransferCancellationRecord cancellation = default)
+        {
+            return new QuotaTransferProperties(
+                provisioningState,
+                transferStatus,
+                transferId,
+                displayName,
+                comment,
+                destinationSubscriptionId,
+                destinationTenantId,
+                billingAccountId,
+                resourceName,
+                amount,
+                isAutoApproveEnabled,
+                createdOn,
+                expiresOn,
+                createdBy,
+                approval,
+                cancellation,
+                default);
+        }
+
+        /// <summary> Record of an approval action on a transfer. </summary>
+        /// <param name="comment"> Optional free-text comment supplied by the approver. </param>
+        /// <param name="actor"> Principal that performed the approval (typically a UPN or service principal id). </param>
+        /// <param name="occurredOn"> Timestamp at which the approval was recorded. </param>
+        /// <returns> A new <see cref="Models.QuotaTransferApprovalRecord"/> instance for mocking. </returns>
+        public static QuotaTransferApprovalRecord QuotaTransferApprovalRecord(string comment = default, string actor = default, DateTimeOffset occurredOn = default)
+        {
+            return new QuotaTransferApprovalRecord(comment, actor, occurredOn, default);
+        }
+
+        /// <summary> Record of a cancellation action on a transfer. </summary>
+        /// <param name="reason"> Optional free-text reason supplied by the donor when cancelling. </param>
+        /// <param name="actor"> Principal that performed the cancellation. </param>
+        /// <param name="occurredOn"> Timestamp at which the cancellation was recorded. </param>
+        /// <returns> A new <see cref="Models.QuotaTransferCancellationRecord"/> instance for mocking. </returns>
+        public static QuotaTransferCancellationRecord QuotaTransferCancellationRecord(string reason = default, string actor = default, DateTimeOffset occurredOn = default)
+        {
+            return new QuotaTransferCancellationRecord(reason, actor, occurredOn, default);
+        }
+
+        /// <summary> Request body for the donor cancel action. </summary>
+        /// <param name="reason"> Optional free-text reason recorded on the transfer. </param>
+        /// <returns> A new <see cref="Models.QuotaTransferCancelContent"/> instance for mocking. </returns>
+        public static QuotaTransferCancelContent QuotaTransferCancelContent(string reason = default)
+        {
+            return new QuotaTransferCancelContent(reason, default);
+        }
+
+        /// <summary>
+        /// Recipient-side projection of a quota transfer. The URI key `{transferId}` is the
+        /// server-generated GUID returned to the donor in the PUT response under
+        /// `properties.transferId`. The resource is read-only from the recipient side; state
+        /// changes occur through the approve and reject actions.
+        /// </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> Properties of the incoming quota transfer. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="Quota.IncomingQuotaTransferData"/> instance for mocking. </returns>
+        public static IncomingQuotaTransferData IncomingQuotaTransferData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IncomingQuotaTransferProperties properties = default, ETag? eTag = default)
+        {
+            return new IncomingQuotaTransferData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                eTag,
+                default);
+        }
+
+        /// <summary> Recipient-side projection properties of a quota transfer. </summary>
+        /// <param name="provisioningState"> The status of the underlying ARM resource operation. </param>
+        /// <param name="transferStatus"> The business status of the transfer. </param>
+        /// <param name="transferId"> Server-generated identifier of the transfer (matches the URI key). </param>
+        /// <param name="transferResourceId"> Fully qualified ARM resource id of the donor-side quotaTransfers resource. </param>
+        /// <param name="sourceSubscriptionId"> Donor subscription id. The recipient subscription is the one in the request URI. </param>
+        /// <param name="sourceTenantId"> Donor tenant id, resolved by the service from the donor subscription. </param>
+        /// <param name="billingAccountId"> Billing account id both donor and recipient subscriptions roll up to. </param>
+        /// <param name="resourceName"> The quota dimension being moved. </param>
+        /// <param name="amount"> Amount being transferred in the resource's native unit. </param>
+        /// <param name="sourceETag">
+        /// ETag of the donor-side source document at the time the inbox entry was projected. Used
+        /// as the If-Match value on approve and reject requests.
+        /// </param>
+        /// <param name="approval">
+        /// Approval record. Populated when `transferStatus` is `Accepted` or `Completed`.
+        /// Mutually exclusive with `rejection`.
+        /// </param>
+        /// <param name="rejection">
+        /// Rejection record. Populated when `transferStatus` is `Rejected`.
+        /// Mutually exclusive with `approval`.
+        /// </param>
+        /// <returns> A new <see cref="Models.IncomingQuotaTransferProperties"/> instance for mocking. </returns>
+        public static IncomingQuotaTransferProperties IncomingQuotaTransferProperties(QuotaTransferProvisioningState? provisioningState = default, QuotaTransferStatus? transferStatus = default, Guid? transferId = default, ResourceIdentifier transferResourceId = default, string sourceSubscriptionId = default, string sourceTenantId = default, string billingAccountId = default, string resourceName = default, long? amount = default, ETag? sourceETag = default, QuotaTransferApprovalRecord approval = default, QuotaTransferRejectionRecord rejection = default)
+        {
+            return new IncomingQuotaTransferProperties(
+                provisioningState,
+                transferStatus,
+                transferId,
+                transferResourceId,
+                sourceSubscriptionId,
+                sourceTenantId,
+                billingAccountId,
+                resourceName,
+                amount,
+                sourceETag,
+                approval,
+                rejection,
+                default);
+        }
+
+        /// <summary> Record of a rejection action on a transfer. </summary>
+        /// <param name="reason"> Optional free-text reason supplied by the recipient when rejecting. </param>
+        /// <param name="actor"> Principal that performed the rejection. </param>
+        /// <param name="occurredOn"> Timestamp at which the rejection was recorded. </param>
+        /// <returns> A new <see cref="Models.QuotaTransferRejectionRecord"/> instance for mocking. </returns>
+        public static QuotaTransferRejectionRecord QuotaTransferRejectionRecord(string reason = default, string actor = default, DateTimeOffset occurredOn = default)
+        {
+            return new QuotaTransferRejectionRecord(reason, actor, occurredOn, default);
+        }
+
+        /// <summary> Request body for the recipient approve action. </summary>
+        /// <param name="comment"> Optional free-text comment recorded on the transfer. </param>
+        /// <returns> A new <see cref="Models.IncomingQuotaTransferApproveContent"/> instance for mocking. </returns>
+        public static IncomingQuotaTransferApproveContent IncomingQuotaTransferApproveContent(string comment = default)
+        {
+            return new IncomingQuotaTransferApproveContent(comment, default);
+        }
+
+        /// <summary> Request body for the recipient reject action. </summary>
+        /// <param name="reason"> Optional free-text reason recorded on the transfer. </param>
+        /// <returns> A new <see cref="Models.IncomingQuotaTransferRejectContent"/> instance for mocking. </returns>
+        public static IncomingQuotaTransferRejectContent IncomingQuotaTransferRejectContent(string reason = default)
+        {
+            return new IncomingQuotaTransferRejectContent(reason, default);
+        }
+
+        /// <summary> Quota properties for the specified resource. </summary>
+        /// <param name="limit"> Resource quota limit properties. </param>
+        /// <param name="unit"> The quota units, such as Count and Bytes. When requesting quota, use the <b>unit</b> value returned in the GET response in the request body of your PUT operation. </param>
+        /// <param name="name"> Resource name provided by the resource provider. Use this property name when requesting quota. </param>
+        /// <param name="resourceTypeName"> The name of the resource type. Optional field. </param>
+        /// <param name="quotaPeriod">
+        /// The time period over which the quota usage values are summarized. For example:
+        /// *P1D (per one day)
+        /// *PT1M (per one minute)
+        /// *PT1S (per one second).
+        /// This parameter is optional because, for some resources like compute, the period is irrelevant.
+        /// </param>
+        /// <param name="isQuotaApplicable"> States if quota can be requested for this resource. </param>
+        /// <param name="properties"> Additional properties for the specific resource provider. </param>
+        /// <returns> A new <see cref="Models.QuotaProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static QuotaProperties QuotaProperties(QuotaLimitJsonObject limit, string unit, QuotaRequestResourceName name, string resourceTypeName, TimeSpan? quotaPeriod, bool? isQuotaApplicable, BinaryData properties)
+        {
+            return new QuotaProperties(
+                limit,
+                unit,
+                name,
+                resourceTypeName,
+                quotaPeriod,
+                isQuotaApplicable,
+                properties,
+                default,
+                default);
+        }
+
+        /// <summary> Request property. </summary>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceTypeName"> Resource type for which the quota properties were requested. </param>
+        /// <param name="unit"> Quota limit units, such as Count and Bytes. When requesting quota, use the <b>unit</b> value returned in the GET response in the request body of your PUT operation. </param>
+        /// <param name="provisioningState"> The quota request status. </param>
+        /// <param name="message"> User-friendly status message. </param>
+        /// <param name="subRequestId"> Quota request ID. </param>
+        /// <param name="limit"> Resource quota limit properties. </param>
+        /// <returns> A new <see cref="Models.QuotaSubRequestDetail"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static QuotaSubRequestDetail QuotaSubRequestDetail(QuotaRequestResourceName name, string resourceTypeName, string unit, QuotaRequestState? provisioningState, string message, Guid? subRequestId, QuotaLimitJsonObject limit)
+        {
+            return new QuotaSubRequestDetail(
+                name,
+                resourceTypeName,
+                unit,
+                provisioningState,
+                message,
+                subRequestId,
+                limit,
+                default,
                 default);
         }
     }
