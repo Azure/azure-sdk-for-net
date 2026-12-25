@@ -18,7 +18,6 @@ using Microsoft.TypeSpec.Generator.Statements;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
@@ -177,6 +176,10 @@ namespace Azure.Generator.Provisioning.Providers
 
         protected override TypeSignatureModifiers BuildDeclarationModifiers()
             => TypeSignatureModifiers.Public | TypeSignatureModifiers.Partial | TypeSignatureModifiers.Class;
+
+        protected override IReadOnlyList<MethodBodyStatement> BuildAttributes()
+            => ApiVersionHelpers.BuildTypeAttributes(this, base.BuildAttributes(),
+                _resourceProjection?.ApiVersions ?? _inputModel.ApiVersions);
 
         protected override CSharpType? BuildBaseType()
         {
@@ -397,9 +400,9 @@ namespace Azure.Generator.Provisioning.Providers
 
             // When the current (default) API version is GA, exclude preview versions.
             // Preview versions are only included when the current version is itself a preview.
-            if (!IsPreviewApiVersion(apiVersions[^1]))
+            if (!ApiVersionHelpers.IsPreviewApiVersion(apiVersions[^1]))
             {
-                var gaVersions = apiVersions.Where(v => !IsPreviewApiVersion(v)).ToList();
+                var gaVersions = apiVersions.Where(v => !ApiVersionHelpers.IsPreviewApiVersion(v)).ToList();
                 if (gaVersions.Count == 0)
                     return [];
                 apiVersions = gaVersions;
@@ -969,11 +972,10 @@ namespace Azure.Generator.Provisioning.Providers
                 {
                     var fieldName = "V" + version.Replace('.', '_').Replace('-', '_').ToUpperInvariant();
 
-                    // Preview API versions are marked with [Experimental] to signal they may change or be removed.
-                    var isPreview = IsPreviewApiVersion(version);
-                    var attributes = isPreview
-                        ? [new AttributeStatement(typeof(ExperimentalAttribute), [Literal("AZPROVISION001")])]
-                        : Array.Empty<AttributeStatement>();
+                    // Preview API versions are marked with [Experimental] in stable packages unless the parent resource is already experimental.
+                    var attributes = ApiVersionHelpers.HasExperimentalAttribute(_parent)
+                        ? Array.Empty<AttributeStatement>()
+                        : ApiVersionHelpers.BuildExperimentalAttributes([version]);
 
                     fields.Add(new FieldProvider(
                         FieldModifiers.Public | FieldModifiers.Static | FieldModifiers.ReadOnly,
@@ -988,8 +990,5 @@ namespace Azure.Generator.Provisioning.Providers
                 return [.. fields];
             }
         }
-
-        internal static bool IsPreviewApiVersion(string version)
-            => version.Contains("preview", StringComparison.OrdinalIgnoreCase);
     }
 }
