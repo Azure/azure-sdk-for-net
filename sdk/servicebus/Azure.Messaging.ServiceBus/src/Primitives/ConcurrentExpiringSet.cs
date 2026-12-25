@@ -21,12 +21,23 @@ namespace Azure.Messaging.ServiceBus.Primitives
 
         private int _disposeSignaled;
 
-        public bool IsDisposed { get; private set; }
+        public bool IsDisposed => Volatile.Read(ref _disposeSignaled) != 0;
 
-        private static readonly TimeSpan DelayBetweenCleanups = TimeSpan.FromSeconds(30);
+        private static readonly TimeSpan DefaultDelayBetweenCleanups = TimeSpan.FromSeconds(30);
 
-        public ConcurrentExpiringSet()
+        private readonly TimeSpan _delayBetweenCleanups;
+
+        internal Action OnBeforeAddInsert { get; set; }
+
+        internal Action OnBeforeCleanupReset { get; set; }
+
+        public ConcurrentExpiringSet() : this(DefaultDelayBetweenCleanups)
         {
+        }
+
+        internal ConcurrentExpiringSet(TimeSpan delayBetweenCleanups)
+        {
+            _delayBetweenCleanups = delayBetweenCleanups;
             _dictionary = new ConcurrentDictionary<TKey, DateTimeOffset>();
             _dictionaryAsCollection = _dictionary;
             _ = CollectExpiredEntriesAsync(_tokenSource.Token);
@@ -36,7 +47,15 @@ namespace Azure.Messaging.ServiceBus.Primitives
         {
             ThrowIfDisposed();
 
+            OnBeforeAddInsert?.Invoke();
+
             _dictionary[key] = expiration;
+            if (IsDisposed)
+            {
+                _dictionary.TryRemove(key, out _);
+                ThrowIfDisposed();
+            }
+
             _cleanupTaskCompletionSource.TrySetResult(true);
         }
 
@@ -54,8 +73,6 @@ namespace Azure.Messaging.ServiceBus.Primitives
                 return;
             }
 
-            IsDisposed = true;
-
             _tokenSource.Cancel();
             _cleanupTaskCompletionSource.TrySetCanceled();
             _dictionary.Clear();
@@ -69,28 +86,31 @@ namespace Azure.Messaging.ServiceBus.Primitives
                 try
                 {
                     await _cleanupTaskCompletionSource.Task.ConfigureAwait(false);
-                    await Task.Delay(DelayBetweenCleanups, token).ConfigureAwait(false);
+                    await Task.Delay(_delayBetweenCleanups, token).ConfigureAwait(false);
                 }
                 catch (OperationCanceledException)
                 {
                     return;
                 }
 
-                var isEmpty = true;
                 var utcNow = DateTimeOffset.UtcNow;
                 foreach (var kvp in _dictionary)
                 {
-                    isEmpty = false;
-                    var expiration = kvp.Value;
-                    if (utcNow > expiration)
+                    if (utcNow > kvp.Value)
                     {
                         _dictionaryAsCollection.Remove(kvp);
                     }
                 }
 
-                if (isEmpty)
+                if (_dictionary.IsEmpty)
                 {
-                    _cleanupTaskCompletionSource = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    var newTcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    OnBeforeCleanupReset?.Invoke();
+                    _cleanupTaskCompletionSource = newTcs;
+                    if (!_dictionary.IsEmpty || _disposeSignaled != 0)
+                    {
+                        newTcs.TrySetResult(true);
+                    }
                 }
             }
         }
