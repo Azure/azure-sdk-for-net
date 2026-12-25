@@ -13,20 +13,20 @@ using Azure.ResourceManager.PrivateDns;
 namespace Azure.ResourceManager.PrivateDns.Models
 {
     /// <summary> Reference to another subresource. </summary>
-    public partial class PrivateDnsSubResourceInfo
+    public partial class PrivateDnsSubResourceReference
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PrivateDnsSubResourceInfo"/>. </summary>
-        public PrivateDnsSubResourceInfo()
+        /// <summary> Initializes a new instance of <see cref="PrivateDnsSubResourceReference"/>. </summary>
+        public PrivateDnsSubResourceReference()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="PrivateDnsSubResourceInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PrivateDnsSubResourceReference"/>. </summary>
         /// <param name="id"> Resource ID. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PrivateDnsSubResourceInfo(ResourceIdentifier id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PrivateDnsSubResourceReference(ResourceIdentifier id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

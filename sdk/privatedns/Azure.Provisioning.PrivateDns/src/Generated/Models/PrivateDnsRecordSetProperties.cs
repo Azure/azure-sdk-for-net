@@ -26,7 +26,7 @@ namespace Azure.Provisioning.PrivateDns
         private PrivateDnsSoaRecordInfo _privateDnsSoaRecord;
         private BicepList<PrivateDnsSrvRecordInfo> _privateDnsSrvRecords;
         private BicepList<PrivateDnsTxtRecordInfo> _privateDnsTxtRecords;
-        private PrivateDnsSubResourceInfo _trafficManagementProfile;
+        private PrivateDnsSubResourceReference _trafficManagementProfile;
         private BicepValue<PrivateDnsProvisioningState> _provisioningState;
 
         /// <summary> Creates a new PrivateDnsRecordSetProperties. </summary>
@@ -205,7 +205,7 @@ namespace Azure.Provisioning.PrivateDns
         }
 
         /// <summary> Gets or sets the TrafficManagementProfile. </summary>
-        internal PrivateDnsSubResourceInfo TrafficManagementProfile
+        internal PrivateDnsSubResourceReference TrafficManagementProfile
         {
             get
             {
@@ -257,7 +257,7 @@ namespace Azure.Provisioning.PrivateDns
             {
                 if (TrafficManagementProfile is null)
                 {
-                    TrafficManagementProfile = new PrivateDnsSubResourceInfo();
+                    TrafficManagementProfile = new PrivateDnsSubResourceReference();
                 }
                 TrafficManagementProfile.Id = value;
             }
@@ -279,7 +279,7 @@ namespace Azure.Provisioning.PrivateDns
             _privateDnsSoaRecord = DefineModelProperty<PrivateDnsSoaRecordInfo>(nameof(PrivateDnsSoaRecord), new string[] { "soaRecord" });
             _privateDnsSrvRecords = DefineListProperty<PrivateDnsSrvRecordInfo>(nameof(PrivateDnsSrvRecords), new string[] { "srvRecords" });
             _privateDnsTxtRecords = DefineListProperty<PrivateDnsTxtRecordInfo>(nameof(PrivateDnsTxtRecords), new string[] { "txtRecords" });
-            _trafficManagementProfile = DefineModelProperty<PrivateDnsSubResourceInfo>(nameof(TrafficManagementProfile), new string[] { "trafficManagementProfile" });
+            _trafficManagementProfile = DefineModelProperty<PrivateDnsSubResourceReference>(nameof(TrafficManagementProfile), new string[] { "trafficManagementProfile" });
             _provisioningState = DefineProperty<PrivateDnsProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }

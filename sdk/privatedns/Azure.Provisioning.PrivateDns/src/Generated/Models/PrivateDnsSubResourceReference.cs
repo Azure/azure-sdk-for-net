@@ -12,12 +12,12 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.PrivateDns
 {
     /// <summary> Reference to another subresource. </summary>
-    internal partial class PrivateDnsSubResourceInfo : ProvisionableConstruct
+    internal partial class PrivateDnsSubResourceReference : ProvisionableConstruct
     {
         private BicepValue<ResourceIdentifier> _id;
 
-        /// <summary> Creates a new PrivateDnsSubResourceInfo. </summary>
-        public PrivateDnsSubResourceInfo()
+        /// <summary> Creates a new PrivateDnsSubResourceReference. </summary>
+        public PrivateDnsSubResourceReference()
         {
         }
 
@@ -36,7 +36,7 @@ namespace Azure.Provisioning.PrivateDns
             }
         }
 
-        /// <summary> Define all the provisionable properties for PrivateDnsSubResourceInfo. </summary>
+        /// <summary> Define all the provisionable properties for PrivateDnsSubResourceReference. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -44,7 +44,7 @@ namespace Azure.Provisioning.PrivateDns
             DefineAdditionalProperties();
         }
 
-        /// <summary> Define additional provisionable properties for PrivateDnsSubResourceInfo that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for PrivateDnsSubResourceReference that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
     }
 }

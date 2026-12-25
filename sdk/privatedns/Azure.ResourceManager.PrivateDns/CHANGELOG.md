@@ -2,13 +2,9 @@
 
 ## 1.3.0-beta.2 (Unreleased)
 
-### Features Added
-
-### Breaking Changes
-
-### Bugs Fixed
-
 ### Other Changes
+
+- Renamed preview resource-reference APIs to `PrivateDnsSubResourceReference`, `TargetResourceReferences`, and `PrivateDnsRecordReferences`.
 
 ## 1.3.0-beta.1 (2026-10-19)
 
