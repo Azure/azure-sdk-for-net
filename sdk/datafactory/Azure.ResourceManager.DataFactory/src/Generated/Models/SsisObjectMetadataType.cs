@@ -12,7 +12,7 @@ using Azure.ResourceManager.DataFactory;
 namespace Azure.ResourceManager.DataFactory.Models
 {
     /// <summary> The type of SSIS object metadata. </summary>
-    internal readonly partial struct SsisObjectMetadataType : IEquatable<SsisObjectMetadataType>
+    public readonly partial struct SsisObjectMetadataType : IEquatable<SsisObjectMetadataType>
     {
         private readonly string _value;
         /// <summary> Folder. </summary>

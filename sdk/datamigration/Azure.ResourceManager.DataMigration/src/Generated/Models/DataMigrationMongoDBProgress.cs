@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.DataMigration.Models
         public string QualifiedName { get; }
 
         /// <summary> The type of progress object. </summary>
-        internal DataMigrationMongoDBProgressResultType ResultType { get; set; }
+        public DataMigrationMongoDBProgressResultType ResultType { get; internal set; }
 
         /// <summary> Gets the State. </summary>
         public DataMigrationMongoDBMigrationState State { get; }

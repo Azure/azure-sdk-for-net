@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Type of metadata. </summary>
-        internal SsisObjectMetadataType MetadataType { get; set; }
+        public SsisObjectMetadataType MetadataType { get; internal set; }
 
         /// <summary> Metadata id. </summary>
         public long? Id { get; }
