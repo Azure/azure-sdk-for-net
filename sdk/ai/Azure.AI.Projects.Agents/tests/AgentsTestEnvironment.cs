@@ -6,18 +6,12 @@ using System.ClientModel;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Azure.AI.Tests.Shared;
-using Azure.Identity;
 using Microsoft.ClientModel.TestFramework;
 
 namespace Azure.AI.Projects.Agents.Tests
 {
     public class AgentsTestEnvironment : TestEnvironment
     {
-        public AgentsTestEnvironment()
-        {
-            PathToTestResourceBootstrappingScript = AiTestEnvironmentBootstrap.BootstrappingScriptPath;
-        }
-
         public string FOUNDRY_PROJECT_ENDPOINT => GetRecordedVariable(nameof(FOUNDRY_PROJECT_ENDPOINT), options => options.IsSecret("https://sanitized-host.services.ai.azure.com/api/projects/sanitized-project"));
         public string FOUNDRY_MODEL_NAME => GetRecordedVariable(nameof(FOUNDRY_MODEL_NAME));
         public string FOUNDRY_REALTIME_MODEL_NAME => GetRecordedVariable(nameof(FOUNDRY_REALTIME_MODEL_NAME));
@@ -43,6 +37,7 @@ namespace Azure.AI.Projects.Agents.Tests
         public string WORKIQ_CONNECTION_ID => GetRecordedVariable(nameof(WORKIQ_CONNECTION_ID));
         public string WEBIQ_CONNECTION_ID => GetRecordedVariable(nameof(WEBIQ_CONNECTION_ID));
         public string FABRIC_IQ_CONNECTION_ID => GetRecordedVariable(nameof(FABRIC_IQ_CONNECTION_ID));
+
         public override Dictionary<string, string> ParseEnvironmentFile()
         {
             var values = AiTestEnvironmentBootstrap.ReadEnvironmentFile(
@@ -52,24 +47,8 @@ namespace Azure.AI.Projects.Agents.Tests
                 },
                 out bool environmentFileFound);
 
-            ConfigureBootstrapping(environmentFileFound);
+            AiTestEnvironmentBootstrap.ConfigureResourceBootstrapping(this, environmentFileFound);
             return values;
-        }
-
-        private void ConfigureBootstrapping(bool environmentFileFound)
-        {
-            if (environmentFileFound)
-            {
-                // A test environment is already provisioned. The AI Foundry suites need far more
-                // settings than the deployment template/scripts pre-create, so don't launch resource
-                // creation for a missing setting; let the test fail with a clear "missing environment
-                // variable" error instead.
-                AiTestEnvironmentBootstrap.DisableResourceBootstrapping();
-            }
-            else
-            {
-                PathToTestResourceBootstrappingScript = AiTestEnvironmentBootstrap.BootstrappingScriptPath;
-            }
         }
 
         public override Task WaitForEnvironmentAsync()
@@ -79,7 +58,7 @@ namespace Azure.AI.Projects.Agents.Tests
 
         public override AuthenticationTokenProvider Credential => Mode switch
         {
-            RecordedTestMode.Live or RecordedTestMode.Record => new DefaultAzureCredential(),
+            RecordedTestMode.Live or RecordedTestMode.Record => AiTestEnvironmentBootstrap.CreateCredential(),
             _ => base.Credential
         };
     }

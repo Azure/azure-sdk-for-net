@@ -6,18 +6,12 @@ using System.ClientModel;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Azure.AI.Tests.Shared;
-using Azure.Identity;
 using Microsoft.ClientModel.TestFramework;
 
 namespace Azure.AI.Projects.Tests
 {
     public class AIProjectsTestEnvironment : TestEnvironment
     {
-        public AIProjectsTestEnvironment()
-        {
-            PathToTestResourceBootstrappingScript = AiTestEnvironmentBootstrap.BootstrappingScriptPath;
-        }
-
         public string FOUNDRY_PROJECT_ENDPOINT => GetRecordedVariable(nameof(FOUNDRY_PROJECT_ENDPOINT), options => options.IsSecret("https://sanitized-host.services.ai.azure.com/api/projects/sanitized-project"));
         public string DATASETNAME => GetRecordedVariable("DATASET_NAME");
         public string DATASETVERSION1 => GetRecordedVariable("DATASET_VERSION_1");
@@ -102,24 +96,8 @@ namespace Azure.AI.Projects.Tests
                 },
                 out bool environmentFileFound);
 
-            ConfigureBootstrapping(environmentFileFound);
+            AiTestEnvironmentBootstrap.ConfigureResourceBootstrapping(this, environmentFileFound);
             return values;
-        }
-
-        private void ConfigureBootstrapping(bool environmentFileFound)
-        {
-            if (environmentFileFound)
-            {
-                // A test environment is already provisioned. The AI Foundry suites need far more
-                // settings than the deployment template/scripts pre-create, so don't launch resource
-                // creation for a missing setting; let the test fail with a clear "missing environment
-                // variable" error instead.
-                AiTestEnvironmentBootstrap.DisableResourceBootstrapping();
-            }
-            else
-            {
-                PathToTestResourceBootstrappingScript = AiTestEnvironmentBootstrap.BootstrappingScriptPath;
-            }
         }
 
         public override Task WaitForEnvironmentAsync()
@@ -129,7 +107,7 @@ namespace Azure.AI.Projects.Tests
 
         public override AuthenticationTokenProvider Credential => Mode switch
         {
-            RecordedTestMode.Live or RecordedTestMode.Record => new DefaultAzureCredential(),
+            RecordedTestMode.Live or RecordedTestMode.Record => AiTestEnvironmentBootstrap.CreateCredential(),
             _ => base.Credential
         };
     }
