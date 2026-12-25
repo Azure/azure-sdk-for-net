@@ -1,5 +1,5 @@
 directory: specification/search/resource-manager/Microsoft.Search/Search
-commit: b339d04156b39ad2275e44d78ce2b035acd8a19d
+commit: 84f4a78870a5c5be4596decc1510bca0ac10a3a7
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
