@@ -8,7 +8,7 @@
 namespace Azure.Provisioning.RecoveryServicesBackup
 {
     /// <summary> Specifies how existing Basic VM protection is handled when configuring protection. </summary>
-    public enum ExistingBasicVMProtection
+    public enum ExistingBasicVmProtection
     {
         /// <summary> Disables existing Basic VM protection and immediately deletes its recovery points. </summary>
         DisableWithDeleteRPsNow = 0

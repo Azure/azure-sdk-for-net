@@ -121,9 +121,6 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         /// <summary> Extended Properties for Azure IaasVM Backup. </summary>
         public IaasVmBackupExtendedProperties ExtendedProperties { get; set; }
 
-        /// <summary> Specifies how existing Basic VM protection is handled when configuring protection. </summary>
-        public ExistingBasicVMProtection? ExistingBasicVMProtection { get; set; }
-
         /// <summary> Type of the policy used for protection. </summary>
         public string PolicyType { get; }
     }

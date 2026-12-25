@@ -14,7 +14,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class SnapshotRecoveryPointInfo : ProvisionableConstruct
     {
         private BicepValue<string> _snapshotResourceGroup;
-        private BicepList<RecoveryPointFilesystemInfo> _sourceFilesystemInfo;
+        private BicepList<RecoveryPointFileSystemInfo> _sourceFileSystemInfo;
 
         /// <summary> Creates a new SnapshotRecoveryPointInfo. </summary>
         public SnapshotRecoveryPointInfo()
@@ -31,13 +31,13 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
-        /// <summary> Gets the SourceFilesystemInfo. </summary>
-        public BicepList<RecoveryPointFilesystemInfo> SourceFilesystemInfo
+        /// <summary> Gets the SourceFileSystemInfo. </summary>
+        public BicepList<RecoveryPointFileSystemInfo> SourceFileSystemInfo
         {
             get
             {
                 Initialize();
-                return _sourceFilesystemInfo;
+                return _sourceFileSystemInfo;
             }
         }
 
@@ -46,7 +46,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         {
             base.DefineProvisionableProperties();
             _snapshotResourceGroup = DefineProperty<string>(nameof(SnapshotResourceGroup), new string[] { "snapshotResourceGroup" });
-            _sourceFilesystemInfo = DefineListProperty<RecoveryPointFilesystemInfo>(nameof(SourceFilesystemInfo), new string[] { "sourceFilesystemInfo" });
+            _sourceFileSystemInfo = DefineListProperty<RecoveryPointFileSystemInfo>(nameof(SourceFileSystemInfo), new string[] { "sourceFilesystemInfo" });
             DefineAdditionalProperties();
         }
 

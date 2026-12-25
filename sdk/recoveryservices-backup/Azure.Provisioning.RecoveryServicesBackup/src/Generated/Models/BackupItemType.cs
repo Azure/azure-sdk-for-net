@@ -53,6 +53,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         [DataMember(Name = "SAPHanaDBInstance")]
         SapHanaDBInstance = 15,
         /// <summary> A SQL Server instance. </summary>
-        SQLInstance = 16
+        [DataMember(Name = "SQLInstance")]
+        SqlInstance = 16
     }
 }

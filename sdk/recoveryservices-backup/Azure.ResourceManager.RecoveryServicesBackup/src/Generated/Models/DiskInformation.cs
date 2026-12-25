@@ -42,9 +42,6 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         /// <summary> Gets or sets the Name. </summary>
         public string Name { get; set; }
 
-        /// <summary> Size of the disk in GB. </summary>
-        public int? DiskSizeInGb { get; set; }
-
         /// <summary> Storage type of the disk. </summary>
         public string StorageType { get; set; }
     }

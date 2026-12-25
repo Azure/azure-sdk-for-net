@@ -36,8 +36,5 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
 
         /// <summary> Resource Group of snapshot restore point. </summary>
         public string SnapshotResourceGroup { get; set; }
-
-        /// <summary> Per volume filesystem metadata captured on the VM. </summary>
-        public IList<RecoveryPointFilesystemInfo> SourceFilesystemInfo { get; }
     }
 }

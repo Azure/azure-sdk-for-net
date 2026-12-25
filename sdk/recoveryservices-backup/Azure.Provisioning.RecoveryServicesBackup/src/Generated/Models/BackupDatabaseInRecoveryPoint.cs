@@ -13,31 +13,31 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     /// <summary> Database included in RP. </summary>
     public partial class BackupDatabaseInRecoveryPoint : ProvisionableConstruct
     {
-        private BicepValue<string> _datasourceId;
-        private BicepValue<string> _datasourceName;
+        private BicepValue<string> _dataSourceId;
+        private BicepValue<string> _dataSourceName;
 
         /// <summary> Creates a new BackupDatabaseInRecoveryPoint. </summary>
         public BackupDatabaseInRecoveryPoint()
         {
         }
 
-        /// <summary> Gets the DatasourceId. </summary>
-        public BicepValue<string> DatasourceId
+        /// <summary> Gets the DataSourceId. </summary>
+        public BicepValue<string> DataSourceId
         {
             get
             {
                 Initialize();
-                return _datasourceId;
+                return _dataSourceId;
             }
         }
 
-        /// <summary> Gets the DatasourceName. </summary>
-        public BicepValue<string> DatasourceName
+        /// <summary> Gets the DataSourceName. </summary>
+        public BicepValue<string> DataSourceName
         {
             get
             {
                 Initialize();
-                return _datasourceName;
+                return _dataSourceName;
             }
         }
 
@@ -45,8 +45,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _datasourceId = DefineProperty<string>(nameof(DatasourceId), new string[] { "datasourceId" });
-            _datasourceName = DefineProperty<string>(nameof(DatasourceName), new string[] { "datasourceName" });
+            _dataSourceId = DefineProperty<string>(nameof(DataSourceId), new string[] { "datasourceId" });
+            _dataSourceName = DefineProperty<string>(nameof(DataSourceName), new string[] { "datasourceName" });
             DefineAdditionalProperties();
         }
 

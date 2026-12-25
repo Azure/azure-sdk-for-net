@@ -27,8 +27,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class BackupDatabaseInRecoveryPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public BackupDatabaseInRecoveryPoint() { }
-        public Azure.Provisioning.BicepValue<string> DatasourceId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> DatasourceName { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> DataSourceId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> DataSourceName { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public enum BackupDataSourceType
@@ -57,7 +57,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         SapAseDatabase = 14,
         [System.Runtime.Serialization.DataMemberAttribute(Name="SAPHanaDBInstance")]
         SapHanaDBInstance = 15,
-        SQLInstance = 16,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="SQLInstance")]
+        SqlInstance = 16,
     }
     public partial class BackupDay : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -266,7 +267,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         SapAseDatabase = 14,
         [System.Runtime.Serialization.DataMemberAttribute(Name="SAPHanaDBInstance")]
         SapHanaDBInstance = 15,
-        SQLInstance = 16,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="SQLInstance")]
+        SqlInstance = 16,
     }
     public partial class BackupJob : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -772,7 +774,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         SapAseDatabase = 14,
         [System.Runtime.Serialization.DataMemberAttribute(Name="SAPHanaDBInstance")]
         SapHanaDBInstance = 15,
-        SQLInstance = 16,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="SQLInstance")]
+        SqlInstance = 16,
     }
     public partial class BekDetails : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -815,7 +818,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class DiskInformation : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public DiskInformation() { }
-        public Azure.Provisioning.BicepValue<int> DiskSizeInGb { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> DiskSizeInGB { get { throw null; } }
         public Azure.Provisioning.BicepValue<int> Lun { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> StorageType { get { throw null; } }
@@ -920,7 +923,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         Enabled = 1,
         Disabled = 2,
     }
-    public enum ExistingBasicVMProtection
+    public enum ExistingBasicVmProtection
     {
         DisableWithDeleteRPsNow = 0,
     }
@@ -1116,7 +1119,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class IaasVmProtectedItem : Azure.Provisioning.RecoveryServicesBackup.BackupGenericProtectedItem
     {
         public IaasVmProtectedItem() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.ExistingBasicVMProtection> ExistingBasicVMProtection { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.ExistingBasicVmProtection> ExistingBasicVmProtection { get { throw null; } set { } }
         public Azure.Provisioning.RecoveryServicesBackup.IaasVmProtectedItemExtendedInfo ExtendedInfo { get { throw null; } set { } }
         public Azure.Provisioning.RecoveryServicesBackup.IaasVmBackupExtendedProperties ExtendedProperties { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> FriendlyName { get { throw null; } }
@@ -1454,13 +1457,13 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public Azure.Provisioning.BicepValue<string> DiskUniqueId { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> FriendlyName { get { throw null; } }
         public Azure.Provisioning.BicepValue<int> Lun { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> ManagedDiskId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ManagedDiskId { get { throw null; } }
         public Azure.Provisioning.BicepValue<long> SizeInBytes { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class RecoveryPointFilesystemInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class RecoveryPointFileSystemInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
-        public RecoveryPointFilesystemInfo() { }
+        public RecoveryPointFileSystemInfo() { }
         public Azure.Provisioning.BicepList<string> AccessPaths { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.RecoveryPointDiskInfo> DiskInfoList { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> FileSystemType { get { throw null; } }
@@ -1686,7 +1689,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     {
         public SnapshotRecoveryPointInfo() { }
         public Azure.Provisioning.BicepValue<string> SnapshotResourceGroup { get { throw null; } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.RecoveryPointFilesystemInfo> SourceFilesystemInfo { get { throw null; } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.RecoveryPointFileSystemInfo> SourceFileSystemInfo { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public enum SoftDeleteFeatureState

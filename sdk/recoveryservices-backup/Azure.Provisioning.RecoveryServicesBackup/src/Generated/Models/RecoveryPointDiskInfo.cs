@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -23,7 +24,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         private BicepValue<long> _sizeInBytes;
         private BicepValue<string> _friendlyName;
         private BicepValue<int> _lun;
-        private BicepValue<string> _managedDiskId;
+        private BicepValue<ResourceIdentifier> _managedDiskId;
 
         /// <summary> Creates a new RecoveryPointDiskInfo. </summary>
         public RecoveryPointDiskInfo()
@@ -101,7 +102,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         }
 
         /// <summary> Gets the ManagedDiskId. </summary>
-        public BicepValue<string> ManagedDiskId
+        public BicepValue<ResourceIdentifier> ManagedDiskId
         {
             get
             {
@@ -121,7 +122,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             _sizeInBytes = DefineProperty<long>(nameof(SizeInBytes), new string[] { "sizeInBytes" });
             _friendlyName = DefineProperty<string>(nameof(FriendlyName), new string[] { "friendlyName" });
             _lun = DefineProperty<int>(nameof(Lun), new string[] { "lun" });
-            _managedDiskId = DefineProperty<string>(nameof(ManagedDiskId), new string[] { "managedDiskId" });
+            _managedDiskId = DefineProperty<ResourceIdentifier>(nameof(ManagedDiskId), new string[] { "managedDiskId" });
             DefineAdditionalProperties();
         }
 

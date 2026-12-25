@@ -67,8 +67,5 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
 
         /// <summary> LUN of the disk. </summary>
         public int? Lun { get; set; }
-
-        /// <summary> ARM ID of the managed disk. </summary>
-        public string ManagedDiskId { get; set; }
     }
 }

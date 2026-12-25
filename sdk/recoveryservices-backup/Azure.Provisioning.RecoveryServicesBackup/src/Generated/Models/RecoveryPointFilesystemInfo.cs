@@ -11,7 +11,7 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.RecoveryServicesBackup
 {
     /// <summary> Per volume filesystem metadata captured on the VM. </summary>
-    public partial class RecoveryPointFilesystemInfo : ProvisionableConstruct
+    public partial class RecoveryPointFileSystemInfo : ProvisionableConstruct
     {
         private BicepValue<string> _volumeGuid;
         private BicepValue<string> _fileSystemType;
@@ -21,8 +21,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         private RecoveryPointStorageSpaceInfo _storageSpaceInfo;
         private BicepList<RecoveryPointDiskInfo> _diskInfoList;
 
-        /// <summary> Creates a new RecoveryPointFilesystemInfo. </summary>
-        public RecoveryPointFilesystemInfo()
+        /// <summary> Creates a new RecoveryPointFileSystemInfo. </summary>
+        public RecoveryPointFileSystemInfo()
         {
         }
 
@@ -96,7 +96,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
-        /// <summary> Define all the provisionable properties for RecoveryPointFilesystemInfo. </summary>
+        /// <summary> Define all the provisionable properties for RecoveryPointFileSystemInfo. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -110,7 +110,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             DefineAdditionalProperties();
         }
 
-        /// <summary> Define additional provisionable properties for RecoveryPointFilesystemInfo that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for RecoveryPointFileSystemInfo that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
     }
 }

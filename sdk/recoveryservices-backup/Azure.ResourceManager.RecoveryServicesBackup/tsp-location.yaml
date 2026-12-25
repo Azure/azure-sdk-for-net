@@ -1,5 +1,5 @@
 directory: specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup
-commit: b135236f3e24d398a970405a9f29509bd7dc9aa4
+commit: dba0b64cf0066e330d4f17c67d246a112fa7422b
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
