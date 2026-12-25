@@ -9,61 +9,62 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.SecurityCenter;
 
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> Pricing properties for the relevant scope. </summary>
-    internal partial class PricingProperties : IJsonModel<PricingProperties>
+    public partial class SecurityCenterPricingConfiguration : IJsonModel<SecurityCenterPricingConfiguration>
     {
-        /// <summary> Initializes a new instance of <see cref="PricingProperties"/> for deserialization. </summary>
-        internal PricingProperties()
+        /// <summary> Initializes a new instance of <see cref="SecurityCenterPricingConfiguration"/> for deserialization. </summary>
+        internal SecurityCenterPricingConfiguration()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PricingProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual SecurityCenterPricingConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PricingProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SecurityCenterPricingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePricingProperties(document.RootElement, options);
+                        return DeserializeSecurityCenterPricingConfiguration(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PricingProperties)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SecurityCenterPricingConfiguration)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PricingProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SecurityCenterPricingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerSecurityCenterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PricingProperties)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SecurityCenterPricingConfiguration)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PricingProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SecurityCenterPricingConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PricingProperties IPersistableModel<PricingProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SecurityCenterPricingConfiguration IPersistableModel<SecurityCenterPricingConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PricingProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<SecurityCenterPricingConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PricingProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<SecurityCenterPricingConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,10 +75,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PricingProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SecurityCenterPricingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PricingProperties)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(SecurityCenterPricingConfiguration)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("pricingTier"u8);
             writer.WriteStringValue(PricingTier.ToString());
@@ -146,6 +147,21 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 }
                 writer.WriteEndArray();
             }
+            if (Optional.IsDefined(SecurityOperatorResourceId))
+            {
+                writer.WritePropertyName("securityOperatorResourceId"u8);
+                writer.WriteStringValue(SecurityOperatorResourceId);
+            }
+            if (options.Format != "W" && Optional.IsDefined(OriginatedFrom))
+            {
+                writer.WritePropertyName("originatedFrom"u8);
+                writer.WriteStringValue(OriginatedFrom.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(ManagedBy))
+            {
+                writer.WritePropertyName("managedBy"u8);
+                writer.WriteStringValue(ManagedBy);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -165,24 +181,24 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PricingProperties IJsonModel<PricingProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SecurityCenterPricingConfiguration IJsonModel<SecurityCenterPricingConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PricingProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual SecurityCenterPricingConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PricingProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SecurityCenterPricingConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PricingProperties)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(SecurityCenterPricingConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePricingProperties(document.RootElement, options);
+            return DeserializeSecurityCenterPricingConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PricingProperties DeserializePricingProperties(JsonElement element, ModelReaderWriterOptions options)
+        internal static SecurityCenterPricingConfiguration DeserializeSecurityCenterPricingConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -199,6 +215,9 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             IList<SecurityConnectorExtension> extensions = default;
             bool? isDeprecated = default;
             IReadOnlyList<string> replacedBy = default;
+            ResourceIdentifier securityOperatorResourceId = default;
+            SecurityCenterPricingChangeOrigin? originatedFrom = default;
+            string managedBy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -306,12 +325,35 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     replacedBy = array;
                     continue;
                 }
+                if (prop.NameEquals("securityOperatorResourceId"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    securityOperatorResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("originatedFrom"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    originatedFrom = new SecurityCenterPricingChangeOrigin(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("managedBy"u8))
+                {
+                    managedBy = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PricingProperties(
+            return new SecurityCenterPricingConfiguration(
                 pricingTier,
                 subPlan,
                 freeTrialRemainingTime,
@@ -323,6 +365,9 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 extensions ?? new ChangeTrackingList<SecurityConnectorExtension>(),
                 isDeprecated,
                 replacedBy ?? new ChangeTrackingList<string>(),
+                securityOperatorResourceId,
+                originatedFrom,
+                managedBy,
                 additionalBinaryDataProperties);
         }
     }
