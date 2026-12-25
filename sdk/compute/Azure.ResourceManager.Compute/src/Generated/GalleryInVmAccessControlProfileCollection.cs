@@ -25,8 +25,8 @@ namespace Azure.ResourceManager.Compute
     /// </summary>
     public partial class GalleryInVmAccessControlProfileCollection : ArmCollection, IEnumerable<GalleryInVmAccessControlProfileResource>, IAsyncEnumerable<GalleryInVmAccessControlProfileResource>
     {
-        private readonly ClientDiagnostics _galleryInVMAccessControlProfilesClientDiagnostics;
-        private readonly GalleryInVMAccessControlProfiles _galleryInVMAccessControlProfilesRestClient;
+        private readonly ClientDiagnostics _galleryInVmAccessControlProfilesClientDiagnostics;
+        private readonly GalleryInVmAccessControlProfiles _galleryInVmAccessControlProfilesRestClient;
 
         /// <summary> Initializes a new instance of GalleryInVmAccessControlProfileCollection for mocking. </summary>
         protected GalleryInVmAccessControlProfileCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.Compute
         internal GalleryInVmAccessControlProfileCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(GalleryInVmAccessControlProfileResource.ResourceType, out string galleryInVmAccessControlProfileApiVersion);
-            _galleryInVMAccessControlProfilesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Compute", GalleryInVmAccessControlProfileResource.ResourceType.Namespace, Diagnostics);
-            _galleryInVMAccessControlProfilesRestClient = new GalleryInVMAccessControlProfiles(_galleryInVMAccessControlProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, galleryInVmAccessControlProfileApiVersion ?? "2026-03-03");
+            _galleryInVmAccessControlProfilesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Compute", GalleryInVmAccessControlProfileResource.ResourceType.Namespace, Diagnostics);
+            _galleryInVmAccessControlProfilesRestClient = new GalleryInVmAccessControlProfiles(_galleryInVmAccessControlProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, galleryInVmAccessControlProfileApiVersion ?? "2026-03-03");
             ValidateResourceId(id);
         }
 
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.Compute
             Argument.AssertNotNullOrEmpty(inVMAccessControlProfileName, nameof(inVMAccessControlProfileName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _galleryInVMAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _galleryInVmAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -90,11 +90,11 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _galleryInVMAccessControlProfilesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, GalleryInVmAccessControlProfileData.ToRequestContent(data), context);
+                HttpMessage message = _galleryInVmAccessControlProfilesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, GalleryInVmAccessControlProfileData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ComputeArmOperation<GalleryInVmAccessControlProfileResource> operation = new ComputeArmOperation<GalleryInVmAccessControlProfileResource>(
                     new GalleryInVmAccessControlProfileResourceOperationSource(Client),
-                    _galleryInVMAccessControlProfilesClientDiagnostics,
+                    _galleryInVmAccessControlProfilesClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.Compute
             Argument.AssertNotNullOrEmpty(inVMAccessControlProfileName, nameof(inVMAccessControlProfileName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _galleryInVMAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _galleryInVmAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -148,11 +148,11 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _galleryInVMAccessControlProfilesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, GalleryInVmAccessControlProfileData.ToRequestContent(data), context);
+                HttpMessage message = _galleryInVmAccessControlProfilesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, GalleryInVmAccessControlProfileData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ComputeArmOperation<GalleryInVmAccessControlProfileResource> operation = new ComputeArmOperation<GalleryInVmAccessControlProfileResource>(
                     new GalleryInVmAccessControlProfileResourceOperationSource(Client),
-                    _galleryInVMAccessControlProfilesClientDiagnostics,
+                    _galleryInVmAccessControlProfilesClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.Compute
         {
             Argument.AssertNotNullOrEmpty(inVMAccessControlProfileName, nameof(inVMAccessControlProfileName));
 
-            using DiagnosticScope scope = _galleryInVMAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.Get");
+            using DiagnosticScope scope = _galleryInVmAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.Get");
             scope.Start();
             try
             {
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _galleryInVMAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
+                HttpMessage message = _galleryInVmAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<GalleryInVmAccessControlProfileData> response = Response.FromValue(GalleryInVmAccessControlProfileData.FromResponse(result), result);
                 if (response.Value == null)
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.Compute
         {
             Argument.AssertNotNullOrEmpty(inVMAccessControlProfileName, nameof(inVMAccessControlProfileName));
 
-            using DiagnosticScope scope = _galleryInVMAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.Get");
+            using DiagnosticScope scope = _galleryInVmAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.Get");
             scope.Start();
             try
             {
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _galleryInVMAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
+                HttpMessage message = _galleryInVmAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<GalleryInVmAccessControlProfileData> response = Response.FromValue(GalleryInVmAccessControlProfileData.FromResponse(result), result);
                 if (response.Value == null)
@@ -293,8 +293,8 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GalleryInVmAccessControlProfileData, GalleryInVmAccessControlProfileResource>(new GalleryInVMAccessControlProfiles.GetByGalleryAsyncCollectionResultOfT(
-                _galleryInVMAccessControlProfilesRestClient,
+            return new AsyncPageableWrapper<GalleryInVmAccessControlProfileData, GalleryInVmAccessControlProfileResource>(new GalleryInVmAccessControlProfiles.GetByGalleryAsyncCollectionResultOfT(
+                _galleryInVmAccessControlProfilesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Name,
@@ -327,8 +327,8 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GalleryInVmAccessControlProfileData, GalleryInVmAccessControlProfileResource>(new GalleryInVMAccessControlProfiles.GetByGalleryCollectionResultOfT(
-                _galleryInVMAccessControlProfilesRestClient,
+            return new PageableWrapper<GalleryInVmAccessControlProfileData, GalleryInVmAccessControlProfileResource>(new GalleryInVmAccessControlProfiles.GetByGalleryCollectionResultOfT(
+                _galleryInVmAccessControlProfilesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Name,
@@ -361,7 +361,7 @@ namespace Azure.ResourceManager.Compute
         {
             Argument.AssertNotNullOrEmpty(inVMAccessControlProfileName, nameof(inVMAccessControlProfileName));
 
-            using DiagnosticScope scope = _galleryInVMAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.Exists");
+            using DiagnosticScope scope = _galleryInVmAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.Exists");
             scope.Start();
             try
             {
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _galleryInVMAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
+                HttpMessage message = _galleryInVmAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<GalleryInVmAccessControlProfileData> response = default;
@@ -418,7 +418,7 @@ namespace Azure.ResourceManager.Compute
         {
             Argument.AssertNotNullOrEmpty(inVMAccessControlProfileName, nameof(inVMAccessControlProfileName));
 
-            using DiagnosticScope scope = _galleryInVMAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.Exists");
+            using DiagnosticScope scope = _galleryInVmAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.Exists");
             scope.Start();
             try
             {
@@ -426,7 +426,7 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _galleryInVMAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
+                HttpMessage message = _galleryInVmAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<GalleryInVmAccessControlProfileData> response = default;
@@ -475,7 +475,7 @@ namespace Azure.ResourceManager.Compute
         {
             Argument.AssertNotNullOrEmpty(inVMAccessControlProfileName, nameof(inVMAccessControlProfileName));
 
-            using DiagnosticScope scope = _galleryInVMAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.GetIfExists");
+            using DiagnosticScope scope = _galleryInVmAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -483,7 +483,7 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _galleryInVMAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
+                HttpMessage message = _galleryInVmAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<GalleryInVmAccessControlProfileData> response = default;
@@ -536,7 +536,7 @@ namespace Azure.ResourceManager.Compute
         {
             Argument.AssertNotNullOrEmpty(inVMAccessControlProfileName, nameof(inVMAccessControlProfileName));
 
-            using DiagnosticScope scope = _galleryInVMAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.GetIfExists");
+            using DiagnosticScope scope = _galleryInVmAccessControlProfilesClientDiagnostics.CreateScope("GalleryInVmAccessControlProfileCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -544,7 +544,7 @@ namespace Azure.ResourceManager.Compute
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _galleryInVMAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
+                HttpMessage message = _galleryInVmAccessControlProfilesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, inVMAccessControlProfileName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<GalleryInVmAccessControlProfileData> response = default;

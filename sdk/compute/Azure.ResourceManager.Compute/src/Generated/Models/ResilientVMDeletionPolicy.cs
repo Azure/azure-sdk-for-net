@@ -11,20 +11,20 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Compute.Models
 {
     /// <summary> The configuration parameters used while performing resilient VM deletion. </summary>
-    internal partial class ResilientVMDeletionPolicy
+    internal partial class ResilientVmDeletionPolicy
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ResilientVMDeletionPolicy"/>. </summary>
-        public ResilientVMDeletionPolicy()
+        /// <summary> Initializes a new instance of <see cref="ResilientVmDeletionPolicy"/>. </summary>
+        public ResilientVmDeletionPolicy()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ResilientVMDeletionPolicy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ResilientVmDeletionPolicy"/>. </summary>
         /// <param name="enabled"> Specifies whether resilient VM deletion should be enabled on the virtual machine scale set. The default value is false. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResilientVMDeletionPolicy(bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResilientVmDeletionPolicy(bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Enabled = enabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

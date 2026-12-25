@@ -11,20 +11,20 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Compute.Models
 {
     /// <summary> The configuration parameters used while performing resilient VM creation. </summary>
-    internal partial class ResilientVMCreationPolicy
+    internal partial class ResilientVmCreationPolicy
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ResilientVMCreationPolicy"/>. </summary>
-        public ResilientVMCreationPolicy()
+        /// <summary> Initializes a new instance of <see cref="ResilientVmCreationPolicy"/>. </summary>
+        public ResilientVmCreationPolicy()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ResilientVMCreationPolicy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ResilientVmCreationPolicy"/>. </summary>
         /// <param name="enabled"> Specifies whether resilient VM creation should be enabled on the virtual machine scale set. The default value is false. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResilientVMCreationPolicy(bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResilientVmCreationPolicy(bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Enabled = enabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

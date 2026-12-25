@@ -11,7 +11,7 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.PostgreSql.FlexibleServers
 {
-    internal partial class DBforPostgreSQLClient
+    internal partial class DBforPostgreSqlClient
     {
         private readonly string _apiVersion;
         private readonly Uri _endpoint;
@@ -22,17 +22,17 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"> The API version to use for this client. </param>
-        public DBforPostgreSQLClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        public DBforPostgreSqlClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(DBforPostgreSQLClient).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(DBforPostgreSqlClient).Assembly, applicationId);
         }
 
-        /// <summary> Initializes a new instance of DBforPostgreSQLClient for mocking. </summary>
-        protected DBforPostgreSQLClient()
+        /// <summary> Initializes a new instance of DBforPostgreSqlClient for mocking. </summary>
+        protected DBforPostgreSqlClient()
         {
         }
 

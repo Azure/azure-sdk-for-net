@@ -11,7 +11,7 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.MySql.FlexibleServers
 {
-    internal partial class DBforMySQLClient
+    internal partial class DBforMySqlClient
     {
         private readonly string _apiVersion;
         private readonly Uri _endpoint;
@@ -22,17 +22,17 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"> The API version to use for this client. </param>
-        public DBforMySQLClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        public DBforMySqlClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(DBforMySQLClient).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(DBforMySqlClient).Assembly, applicationId);
         }
 
-        /// <summary> Initializes a new instance of DBforMySQLClient for mocking. </summary>
-        protected DBforMySQLClient()
+        /// <summary> Initializes a new instance of DBforMySqlClient for mocking. </summary>
+        protected DBforMySqlClient()
         {
         }
 

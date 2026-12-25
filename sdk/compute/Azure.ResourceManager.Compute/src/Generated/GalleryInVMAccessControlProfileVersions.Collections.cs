@@ -17,41 +17,41 @@ using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute
 {
-    internal partial class GalleryInVMAccessControlProfileVersions
+    internal partial class GalleryInVmAccessControlProfileVersions
     {
-        internal partial class GetByGalleryInVMAccessControlProfileCollectionResultOfT : Pageable<GalleryInVmAccessControlProfileVersionData>
+        internal partial class GetByGalleryInVmAccessControlProfileCollectionResultOfT : Pageable<GalleryInVmAccessControlProfileVersionData>
         {
-            private readonly GalleryInVMAccessControlProfileVersions _client;
+            private readonly GalleryInVmAccessControlProfileVersions _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _galleryName;
-            private readonly string _inVMAccessControlProfileName;
+            private readonly string _inVmAccessControlProfileName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetByGalleryInVMAccessControlProfileCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The GalleryInVMAccessControlProfileVersions client used to send requests. </param>
+            /// <summary> Initializes a new instance of GetByGalleryInVmAccessControlProfileCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The GalleryInVmAccessControlProfileVersions client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="galleryName"> The name of the Shared Image Gallery. </param>
-            /// <param name="inVMAccessControlProfileName"> The name of the gallery inVMAccessControlProfile to be retrieved. </param>
+            /// <param name="inVmAccessControlProfileName"> The name of the gallery inVMAccessControlProfile to be retrieved. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByGalleryInVMAccessControlProfileCollectionResultOfT(GalleryInVMAccessControlProfileVersions client, string subscriptionId, string resourceGroupName, string galleryName, string inVMAccessControlProfileName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByGalleryInVmAccessControlProfileCollectionResultOfT(GalleryInVmAccessControlProfileVersions client, string subscriptionId, string resourceGroupName, string galleryName, string inVmAccessControlProfileName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
                 _resourceGroupName = resourceGroupName;
                 _galleryName = galleryName;
-                _inVMAccessControlProfileName = inVMAccessControlProfileName;
+                _inVmAccessControlProfileName = inVmAccessControlProfileName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetByGalleryInVMAccessControlProfileCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByGalleryInVmAccessControlProfileCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetByGalleryInVMAccessControlProfileCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByGalleryInVmAccessControlProfileCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<GalleryInVmAccessControlProfileVersionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Compute
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetByGalleryInVMAccessControlProfileRequest(nextLink, _subscriptionId, _resourceGroupName, _galleryName, _inVMAccessControlProfileName, _context) : _client.CreateGetByGalleryInVMAccessControlProfileRequest(_subscriptionId, _resourceGroupName, _galleryName, _inVMAccessControlProfileName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByGalleryInVMAccessControlProfileRequest(nextLink, _subscriptionId, _resourceGroupName, _galleryName, _inVmAccessControlProfileName, _context) : _client.CreateGetByGalleryInVMAccessControlProfileRequest(_subscriptionId, _resourceGroupName, _galleryName, _inVmAccessControlProfileName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -92,39 +92,39 @@ namespace Azure.ResourceManager.Compute
             }
         }
 
-        internal partial class GetByGalleryInVMAccessControlProfileAsyncCollectionResultOfT : AsyncPageable<GalleryInVmAccessControlProfileVersionData>
+        internal partial class GetByGalleryInVmAccessControlProfileAsyncCollectionResultOfT : AsyncPageable<GalleryInVmAccessControlProfileVersionData>
         {
-            private readonly GalleryInVMAccessControlProfileVersions _client;
+            private readonly GalleryInVmAccessControlProfileVersions _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _galleryName;
-            private readonly string _inVMAccessControlProfileName;
+            private readonly string _inVmAccessControlProfileName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetByGalleryInVMAccessControlProfileAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The GalleryInVMAccessControlProfileVersions client used to send requests. </param>
+            /// <summary> Initializes a new instance of GetByGalleryInVmAccessControlProfileAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The GalleryInVmAccessControlProfileVersions client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="galleryName"> The name of the Shared Image Gallery. </param>
-            /// <param name="inVMAccessControlProfileName"> The name of the gallery inVMAccessControlProfile to be retrieved. </param>
+            /// <param name="inVmAccessControlProfileName"> The name of the gallery inVMAccessControlProfile to be retrieved. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByGalleryInVMAccessControlProfileAsyncCollectionResultOfT(GalleryInVMAccessControlProfileVersions client, string subscriptionId, string resourceGroupName, string galleryName, string inVMAccessControlProfileName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByGalleryInVmAccessControlProfileAsyncCollectionResultOfT(GalleryInVmAccessControlProfileVersions client, string subscriptionId, string resourceGroupName, string galleryName, string inVmAccessControlProfileName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
                 _resourceGroupName = resourceGroupName;
                 _galleryName = galleryName;
-                _inVMAccessControlProfileName = inVMAccessControlProfileName;
+                _inVmAccessControlProfileName = inVmAccessControlProfileName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetByGalleryInVMAccessControlProfileAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByGalleryInVmAccessControlProfileAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetByGalleryInVMAccessControlProfileAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByGalleryInVmAccessControlProfileAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<GalleryInVmAccessControlProfileVersionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Compute
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetByGalleryInVMAccessControlProfileRequest(nextLink, _subscriptionId, _resourceGroupName, _galleryName, _inVMAccessControlProfileName, _context) : _client.CreateGetByGalleryInVMAccessControlProfileRequest(_subscriptionId, _resourceGroupName, _galleryName, _inVMAccessControlProfileName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByGalleryInVMAccessControlProfileRequest(nextLink, _subscriptionId, _resourceGroupName, _galleryName, _inVmAccessControlProfileName, _context) : _client.CreateGetByGalleryInVMAccessControlProfileRequest(_subscriptionId, _resourceGroupName, _galleryName, _inVmAccessControlProfileName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

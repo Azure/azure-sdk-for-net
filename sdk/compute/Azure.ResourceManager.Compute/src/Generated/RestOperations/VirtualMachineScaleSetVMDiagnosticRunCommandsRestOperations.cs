@@ -12,30 +12,30 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.Compute
 {
-    internal partial class VirtualMachineScaleSetVMDiagnosticRunCommands
+    internal partial class VirtualMachineScaleSetVmDiagnosticRunCommands
     {
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
         private readonly TelemetryDetails _userAgent;
 
-        /// <summary> Initializes a new instance of VirtualMachineScaleSetVMDiagnosticRunCommands for mocking. </summary>
-        protected VirtualMachineScaleSetVMDiagnosticRunCommands()
+        /// <summary> Initializes a new instance of VirtualMachineScaleSetVmDiagnosticRunCommands for mocking. </summary>
+        protected VirtualMachineScaleSetVmDiagnosticRunCommands()
         {
         }
 
-        /// <summary> Initializes a new instance of VirtualMachineScaleSetVMDiagnosticRunCommands. </summary>
+        /// <summary> Initializes a new instance of VirtualMachineScaleSetVmDiagnosticRunCommands. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal VirtualMachineScaleSetVMDiagnosticRunCommands(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        internal VirtualMachineScaleSetVmDiagnosticRunCommands(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(VirtualMachineScaleSetVMDiagnosticRunCommands).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(VirtualMachineScaleSetVmDiagnosticRunCommands).Assembly, applicationId);
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>

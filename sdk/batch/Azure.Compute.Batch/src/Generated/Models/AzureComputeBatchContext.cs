@@ -80,7 +80,6 @@ namespace Azure.Compute.Batch
     [ModelReaderWriterBuildable(typeof(BatchNodeUserCreateOptions))]
     [ModelReaderWriterBuildable(typeof(BatchNodeUserUpdateOptions))]
     [ModelReaderWriterBuildable(typeof(BatchNodeVMExtension))]
-    [ModelReaderWriterBuildable(typeof(BatchNodeVMExtensionListResult))]
     [ModelReaderWriterBuildable(typeof(BatchOsDisk))]
     [ModelReaderWriterBuildable(typeof(BatchPool))]
     [ModelReaderWriterBuildable(typeof(BatchPoolCreateOptions))]

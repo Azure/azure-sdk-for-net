@@ -11,22 +11,22 @@ using System.Collections.Generic;
 namespace Azure.Compute.Batch
 {
     /// <summary> The result of listing the Compute Node extensions in a Node. </summary>
-    internal partial class BatchNodeVMExtensionListResult
+    internal partial class BatchNodeVmExtensionListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BatchNodeVMExtensionListResult"/>. </summary>
-        internal BatchNodeVMExtensionListResult()
+        /// <summary> Initializes a new instance of <see cref="BatchNodeVmExtensionListResult"/>. </summary>
+        internal BatchNodeVmExtensionListResult()
         {
             Value = new ChangeTrackingList<BatchNodeVMExtension>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchNodeVMExtensionListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="BatchNodeVmExtensionListResult"/>. </summary>
         /// <param name="value"> The list of Compute Node extensions. </param>
         /// <param name="odataNextLink"> The URL to get the next set of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BatchNodeVMExtensionListResult(IList<BatchNodeVMExtension> value, Uri odataNextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BatchNodeVmExtensionListResult(IList<BatchNodeVMExtension> value, Uri odataNextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             OdataNextLink = odataNextLink;

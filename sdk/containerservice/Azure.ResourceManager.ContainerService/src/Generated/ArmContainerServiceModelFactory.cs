@@ -546,13 +546,13 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <summary> Public IP configuration applied to a secondary NIC on an agent pool. `ipTags` and `publicIPPrefixID` are mutually exclusive, matching the primary NIC's behavior. For more information, see https://aka.ms/aks/multi-nic. </summary>
         /// <param name="publicIPAddressVersion"> IP version of the public IP provisioned for this NIC. Required: its presence is what enables public IP provisioning, so an empty configuration allocates nothing. `IPv4` is the only accepted value. </param>
         /// <param name="ipTags"> IP tags to attach to the public IP allocated for this NIC. Each tag's `ipTagType` must be `FirstPartyUsage`, `NetworkDomain`, or `RoutingPreference`. Mutually exclusive with `publicIPPrefixID`. </param>
-        /// <param name="publicIPPrefixID"> The resource ID of a public IP prefix to draw this NIC's public IP from. Mutually exclusive with `ipTags`. </param>
+        /// <param name="publicIPPrefixId"> The resource ID of a public IP prefix to draw this NIC's public IP from. Mutually exclusive with `ipTags`. </param>
         /// <returns> A new <see cref="Models.AgentPoolNicPublicIPAddressConfiguration"/> instance for mocking. </returns>
-        public static AgentPoolNicPublicIPAddressConfiguration AgentPoolNicPublicIPAddressConfiguration(AgentPoolNicPublicIPAddressVersion publicIPAddressVersion = default, IEnumerable<ContainerServiceIPTag> ipTags = default, ResourceIdentifier publicIPPrefixID = default)
+        public static AgentPoolNicPublicIPAddressConfiguration AgentPoolNicPublicIPAddressConfiguration(AgentPoolNicPublicIPAddressVersion publicIPAddressVersion = default, IEnumerable<ContainerServiceIPTag> ipTags = default, ResourceIdentifier publicIPPrefixId = default)
         {
             ipTags ??= new ChangeTrackingList<ContainerServiceIPTag>();
 
-            return new AgentPoolNicPublicIPAddressConfiguration(publicIPAddressVersion, (ipTags ?? new ChangeTrackingList<ContainerServiceIPTag>()).ToList(), publicIPPrefixID, default);
+            return new AgentPoolNicPublicIPAddressConfiguration(publicIPAddressVersion, (ipTags ?? new ChangeTrackingList<ContainerServiceIPTag>()).ToList(), publicIPPrefixId, default);
         }
 
         /// <summary> The security settings of an agent pool. </summary>

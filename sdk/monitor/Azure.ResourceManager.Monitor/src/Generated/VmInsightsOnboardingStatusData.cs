@@ -31,14 +31,14 @@ namespace Azure.ResourceManager.Monitor
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VmInsightsOnboardingStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, VMInsightsOnboardingStatusProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal VmInsightsOnboardingStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, VmInsightsOnboardingStatusProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Resource properties. </summary>
-        internal VMInsightsOnboardingStatusProperties Properties { get; }
+        internal VmInsightsOnboardingStatusProperties Properties { get; }
 
         /// <summary> Azure Resource Manager identifier of the resource whose onboarding status is being represented. </summary>
         public ResourceIdentifier ResourceId

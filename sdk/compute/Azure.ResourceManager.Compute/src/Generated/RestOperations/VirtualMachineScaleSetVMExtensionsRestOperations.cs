@@ -12,30 +12,30 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.Compute
 {
-    internal partial class VirtualMachineScaleSetVMExtensions
+    internal partial class VirtualMachineScaleSetVmExtensions
     {
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
         private readonly TelemetryDetails _userAgent;
 
-        /// <summary> Initializes a new instance of VirtualMachineScaleSetVMExtensions for mocking. </summary>
-        protected VirtualMachineScaleSetVMExtensions()
+        /// <summary> Initializes a new instance of VirtualMachineScaleSetVmExtensions for mocking. </summary>
+        protected VirtualMachineScaleSetVmExtensions()
         {
         }
 
-        /// <summary> Initializes a new instance of VirtualMachineScaleSetVMExtensions. </summary>
+        /// <summary> Initializes a new instance of VirtualMachineScaleSetVmExtensions. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal VirtualMachineScaleSetVMExtensions(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        internal VirtualMachineScaleSetVmExtensions(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(VirtualMachineScaleSetVMExtensions).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(VirtualMachineScaleSetVmExtensions).Assembly, applicationId);
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>

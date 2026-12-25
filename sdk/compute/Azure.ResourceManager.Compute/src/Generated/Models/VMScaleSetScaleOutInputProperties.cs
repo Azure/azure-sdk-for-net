@@ -11,20 +11,20 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Compute.Models
 {
     /// <summary> The input properties for ScaleOut. </summary>
-    internal partial class VMScaleSetScaleOutInputProperties
+    internal partial class VmScaleSetScaleOutInputProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="VMScaleSetScaleOutInputProperties"/>. </summary>
-        public VMScaleSetScaleOutInputProperties()
+        /// <summary> Initializes a new instance of <see cref="VmScaleSetScaleOutInputProperties"/>. </summary>
+        public VmScaleSetScaleOutInputProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="VMScaleSetScaleOutInputProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="VmScaleSetScaleOutInputProperties"/>. </summary>
         /// <param name="vmScaleSetScaleOutInputZone"> The zone in which the scale out is requested for the virtual machine scale set. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VMScaleSetScaleOutInputProperties(string vmScaleSetScaleOutInputZone, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VmScaleSetScaleOutInputProperties(string vmScaleSetScaleOutInputZone, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VmScaleSetScaleOutInputZone = vmScaleSetScaleOutInputZone;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

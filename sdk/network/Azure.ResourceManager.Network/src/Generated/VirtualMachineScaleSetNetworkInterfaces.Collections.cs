@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Network
 {
     internal partial class VirtualMachineScaleSetNetworkInterfaces
     {
-        internal partial class GetVirtualMachineScaleSetVMNetworkInterfacesCollectionResultOfT : Pageable<NetworkInterfaceData>
+        internal partial class GetVirtualMachineScaleSetVmNetworkInterfacesCollectionResultOfT : Pageable<NetworkInterfaceData>
         {
             private readonly VirtualMachineScaleSetNetworkInterfaces _client;
             private readonly Guid _subscriptionId;
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Network
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetVirtualMachineScaleSetVMNetworkInterfacesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetVirtualMachineScaleSetVmNetworkInterfacesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The VirtualMachineScaleSetNetworkInterfaces client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Network
             /// <param name="virtualmachineIndex"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVirtualMachineScaleSetVMNetworkInterfacesCollectionResultOfT(VirtualMachineScaleSetNetworkInterfaces client, Guid subscriptionId, string resourceGroupName, string virtualMachineScaleSetName, string virtualmachineIndex, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVirtualMachineScaleSetVmNetworkInterfacesCollectionResultOfT(VirtualMachineScaleSetNetworkInterfaces client, Guid subscriptionId, string resourceGroupName, string virtualMachineScaleSetName, string virtualmachineIndex, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -48,10 +48,10 @@ namespace Azure.ResourceManager.Network
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetVirtualMachineScaleSetVMNetworkInterfacesCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetVirtualMachineScaleSetVmNetworkInterfacesCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetVirtualMachineScaleSetVMNetworkInterfacesCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetVirtualMachineScaleSetVmNetworkInterfacesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<NetworkInterfaceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.Network
             }
         }
 
-        internal partial class GetVirtualMachineScaleSetVMNetworkInterfacesAsyncCollectionResultOfT : AsyncPageable<NetworkInterfaceData>
+        internal partial class GetVirtualMachineScaleSetVmNetworkInterfacesAsyncCollectionResultOfT : AsyncPageable<NetworkInterfaceData>
         {
             private readonly VirtualMachineScaleSetNetworkInterfaces _client;
             private readonly Guid _subscriptionId;
@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.Network
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetVirtualMachineScaleSetVMNetworkInterfacesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetVirtualMachineScaleSetVmNetworkInterfacesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The VirtualMachineScaleSetNetworkInterfaces client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.Network
             /// <param name="virtualmachineIndex"></param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVirtualMachineScaleSetVMNetworkInterfacesAsyncCollectionResultOfT(VirtualMachineScaleSetNetworkInterfaces client, Guid subscriptionId, string resourceGroupName, string virtualMachineScaleSetName, string virtualmachineIndex, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetVirtualMachineScaleSetVmNetworkInterfacesAsyncCollectionResultOfT(VirtualMachineScaleSetNetworkInterfaces client, Guid subscriptionId, string resourceGroupName, string virtualMachineScaleSetName, string virtualmachineIndex, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -121,10 +121,10 @@ namespace Azure.ResourceManager.Network
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetVirtualMachineScaleSetVMNetworkInterfacesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetVirtualMachineScaleSetVmNetworkInterfacesAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetVirtualMachineScaleSetVMNetworkInterfacesAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetVirtualMachineScaleSetVmNetworkInterfacesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<NetworkInterfaceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);

@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <summary> Initializes a new instance of <see cref="AgentPoolNicPublicIPAddressConfiguration"/>. </summary>
         /// <param name="publicIPAddressVersion"> IP version of the public IP provisioned for this NIC. Required: its presence is what enables public IP provisioning, so an empty configuration allocates nothing. `IPv4` is the only accepted value. </param>
         /// <param name="ipTags"> IP tags to attach to the public IP allocated for this NIC. Each tag's `ipTagType` must be `FirstPartyUsage`, `NetworkDomain`, or `RoutingPreference`. Mutually exclusive with `publicIPPrefixID`. </param>
-        /// <param name="publicIPPrefixID"> The resource ID of a public IP prefix to draw this NIC's public IP from. Mutually exclusive with `ipTags`. </param>
+        /// <param name="publicIPPrefixId"> The resource ID of a public IP prefix to draw this NIC's public IP from. Mutually exclusive with `ipTags`. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentPoolNicPublicIPAddressConfiguration(AgentPoolNicPublicIPAddressVersion publicIPAddressVersion, IList<ContainerServiceIPTag> ipTags, ResourceIdentifier publicIPPrefixID, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentPoolNicPublicIPAddressConfiguration(AgentPoolNicPublicIPAddressVersion publicIPAddressVersion, IList<ContainerServiceIPTag> ipTags, ResourceIdentifier publicIPPrefixId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PublicIPAddressVersion = publicIPAddressVersion;
             IPTags = ipTags;
-            PublicIPPrefixID = publicIPPrefixID;
+            PublicIPPrefixId = publicIPPrefixId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -49,6 +49,6 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> The resource ID of a public IP prefix to draw this NIC's public IP from. Mutually exclusive with `ipTags`. </summary>
         [WirePath("publicIPPrefixID")]
-        public ResourceIdentifier PublicIPPrefixID { get; set; }
+        public ResourceIdentifier PublicIPPrefixId { get; set; }
     }
 }

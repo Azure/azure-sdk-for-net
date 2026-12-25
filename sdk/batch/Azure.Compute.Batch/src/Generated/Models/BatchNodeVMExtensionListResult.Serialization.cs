@@ -14,58 +14,58 @@ using Azure;
 namespace Azure.Compute.Batch
 {
     /// <summary> The result of listing the Compute Node extensions in a Node. </summary>
-    internal partial class BatchNodeVMExtensionListResult : IJsonModel<BatchNodeVMExtensionListResult>
+    internal partial class BatchNodeVmExtensionListResult : IJsonModel<BatchNodeVmExtensionListResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual BatchNodeVMExtensionListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual BatchNodeVmExtensionListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchNodeVMExtensionListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BatchNodeVmExtensionListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeBatchNodeVMExtensionListResult(document.RootElement, options);
+                        return DeserializeBatchNodeVmExtensionListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BatchNodeVMExtensionListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(BatchNodeVmExtensionListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchNodeVMExtensionListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BatchNodeVmExtensionListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureComputeBatchContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(BatchNodeVMExtensionListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(BatchNodeVmExtensionListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BatchNodeVMExtensionListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BatchNodeVmExtensionListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BatchNodeVMExtensionListResult IPersistableModel<BatchNodeVMExtensionListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BatchNodeVmExtensionListResult IPersistableModel<BatchNodeVmExtensionListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<BatchNodeVMExtensionListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<BatchNodeVmExtensionListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchNodeVMExtensionListResult"/> from. </param>
-        public static explicit operator BatchNodeVMExtensionListResult(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="BatchNodeVmExtensionListResult"/> from. </param>
+        public static explicit operator BatchNodeVmExtensionListResult(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeBatchNodeVMExtensionListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeBatchNodeVmExtensionListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<BatchNodeVMExtensionListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<BatchNodeVmExtensionListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -76,10 +76,10 @@ namespace Azure.Compute.Batch
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchNodeVMExtensionListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BatchNodeVmExtensionListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(BatchNodeVMExtensionListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(BatchNodeVmExtensionListResult)} does not support writing '{format}' format.");
             }
             if (Optional.IsCollectionDefined(Value))
             {
@@ -115,24 +115,24 @@ namespace Azure.Compute.Batch
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BatchNodeVMExtensionListResult IJsonModel<BatchNodeVMExtensionListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        BatchNodeVmExtensionListResult IJsonModel<BatchNodeVmExtensionListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual BatchNodeVMExtensionListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual BatchNodeVmExtensionListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BatchNodeVMExtensionListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BatchNodeVmExtensionListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(BatchNodeVMExtensionListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(BatchNodeVmExtensionListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeBatchNodeVMExtensionListResult(document.RootElement, options);
+            return DeserializeBatchNodeVmExtensionListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static BatchNodeVMExtensionListResult DeserializeBatchNodeVMExtensionListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static BatchNodeVmExtensionListResult DeserializeBatchNodeVmExtensionListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -171,7 +171,7 @@ namespace Azure.Compute.Batch
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BatchNodeVMExtensionListResult(value ?? new ChangeTrackingList<BatchNodeVMExtension>(), odataNextLink, additionalBinaryDataProperties);
+            return new BatchNodeVmExtensionListResult(value ?? new ChangeTrackingList<BatchNodeVMExtension>(), odataNextLink, additionalBinaryDataProperties);
         }
     }
 }

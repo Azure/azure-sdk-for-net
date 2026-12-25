@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="zoneAllocationPolicy"> The configuration parameters used while performing zone allocation. </param>
         /// <param name="operationRecoverySettings"> The configuration parameters used for operation recovery settings. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResiliencyPolicy(ResilientVMCreationPolicy resilientVmCreationPolicy, ResilientVMDeletionPolicy resilientVmDeletionPolicy, AutomaticZoneRebalancingPolicy automaticZoneRebalancingPolicy, ZoneAllocationPolicy zoneAllocationPolicy, OperationRecoverySettings operationRecoverySettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResiliencyPolicy(ResilientVmCreationPolicy resilientVmCreationPolicy, ResilientVmDeletionPolicy resilientVmDeletionPolicy, AutomaticZoneRebalancingPolicy automaticZoneRebalancingPolicy, ZoneAllocationPolicy zoneAllocationPolicy, OperationRecoverySettings operationRecoverySettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ResilientVmCreationPolicy = resilientVmCreationPolicy;
             ResilientVmDeletionPolicy = resilientVmDeletionPolicy;
@@ -39,10 +39,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> The configuration parameters used while performing resilient VM creation. </summary>
-        internal ResilientVMCreationPolicy ResilientVmCreationPolicy { get; set; }
+        internal ResilientVmCreationPolicy ResilientVmCreationPolicy { get; set; }
 
         /// <summary> The configuration parameters used while performing resilient VM deletion. </summary>
-        internal ResilientVMDeletionPolicy ResilientVmDeletionPolicy { get; set; }
+        internal ResilientVmDeletionPolicy ResilientVmDeletionPolicy { get; set; }
 
         /// <summary> The configuration parameters used while performing automatic AZ balancing. </summary>
         public AutomaticZoneRebalancingPolicy AutomaticZoneRebalancingPolicy { get; set; }
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.Compute.Models
             {
                 if (ResilientVmCreationPolicy is null)
                 {
-                    ResilientVmCreationPolicy = new ResilientVMCreationPolicy();
+                    ResilientVmCreationPolicy = new ResilientVmCreationPolicy();
                 }
                 ResilientVmCreationPolicy.Enabled = value;
             }
@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.Compute.Models
             {
                 if (ResilientVmDeletionPolicy is null)
                 {
-                    ResilientVmDeletionPolicy = new ResilientVMDeletionPolicy();
+                    ResilientVmDeletionPolicy = new ResilientVmDeletionPolicy();
                 }
                 ResilientVmDeletionPolicy.Enabled = value;
             }

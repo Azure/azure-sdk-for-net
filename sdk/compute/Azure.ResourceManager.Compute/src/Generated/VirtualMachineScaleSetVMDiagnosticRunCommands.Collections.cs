@@ -17,11 +17,11 @@ using Azure.ResourceManager.Compute.Models;
 
 namespace Azure.ResourceManager.Compute
 {
-    internal partial class VirtualMachineScaleSetVMDiagnosticRunCommands
+    internal partial class VirtualMachineScaleSetVmDiagnosticRunCommands
     {
         internal partial class DiagnosticListCollectionResultOfT : Pageable<VirtualMachineDiagnosticRunCommandData>
         {
-            private readonly VirtualMachineScaleSetVMDiagnosticRunCommands _client;
+            private readonly VirtualMachineScaleSetVmDiagnosticRunCommands _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _vmScaleSetName;
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.Compute
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of DiagnosticListCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The VirtualMachineScaleSetVMDiagnosticRunCommands client used to send requests. </param>
+            /// <param name="client"> The VirtualMachineScaleSetVmDiagnosticRunCommands client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="vmScaleSetName"> The name of the VirtualMachineScaleSet. </param>
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.Compute
             /// <param name="expand"> The expand expression to apply on the operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DiagnosticListCollectionResultOfT(VirtualMachineScaleSetVMDiagnosticRunCommands client, string subscriptionId, string resourceGroupName, string vmScaleSetName, string instanceId, string expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DiagnosticListCollectionResultOfT(VirtualMachineScaleSetVmDiagnosticRunCommands client, string subscriptionId, string resourceGroupName, string vmScaleSetName, string instanceId, string expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.Compute
 
         internal partial class DiagnosticListAsyncCollectionResultOfT : AsyncPageable<VirtualMachineDiagnosticRunCommandData>
         {
-            private readonly VirtualMachineScaleSetVMDiagnosticRunCommands _client;
+            private readonly VirtualMachineScaleSetVmDiagnosticRunCommands _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _vmScaleSetName;
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.Compute
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of DiagnosticListAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The VirtualMachineScaleSetVMDiagnosticRunCommands client used to send requests. </param>
+            /// <param name="client"> The VirtualMachineScaleSetVmDiagnosticRunCommands client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="vmScaleSetName"> The name of the VirtualMachineScaleSet. </param>
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.Compute
             /// <param name="expand"> The expand expression to apply on the operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public DiagnosticListAsyncCollectionResultOfT(VirtualMachineScaleSetVMDiagnosticRunCommands client, string subscriptionId, string resourceGroupName, string vmScaleSetName, string instanceId, string expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public DiagnosticListAsyncCollectionResultOfT(VirtualMachineScaleSetVmDiagnosticRunCommands client, string subscriptionId, string resourceGroupName, string vmScaleSetName, string instanceId, string expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;

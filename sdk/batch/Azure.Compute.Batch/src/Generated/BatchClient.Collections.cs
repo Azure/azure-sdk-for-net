@@ -4792,7 +4792,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVmExtensionListResult result = (BatchNodeVmExtensionListResult)response;
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -4891,7 +4891,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVmExtensionListResult result = (BatchNodeVmExtensionListResult)response;
                     nextPage = result.OdataNextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
@@ -4991,7 +4991,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVmExtensionListResult result = (BatchNodeVmExtensionListResult)response;
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNodeVMExtension>.FromValues((IReadOnlyList<BatchNodeVMExtension>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -5085,7 +5085,7 @@ namespace Azure.Compute.Batch
                     {
                         yield break;
                     }
-                    BatchNodeVMExtensionListResult result = (BatchNodeVMExtensionListResult)response;
+                    BatchNodeVmExtensionListResult result = (BatchNodeVmExtensionListResult)response;
                     nextPage = result.OdataNextLink;
                     yield return Page<BatchNodeVMExtension>.FromValues((IReadOnlyList<BatchNodeVMExtension>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -12,20 +12,20 @@ using Azure.ResourceManager.Network;
 namespace Azure.ResourceManager.Network.Models
 {
     /// <summary> SQL Settings in Firewall Policy. </summary>
-    internal partial class FirewallPolicySQL
+    internal partial class FirewallPolicySql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="FirewallPolicySQL"/>. </summary>
-        public FirewallPolicySQL()
+        /// <summary> Initializes a new instance of <see cref="FirewallPolicySql"/>. </summary>
+        public FirewallPolicySql()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="FirewallPolicySQL"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FirewallPolicySql"/>. </summary>
         /// <param name="allowSqlRedirect"> A flag to indicate if SQL Redirect traffic filtering is enabled. Turning on the flag requires no rule using port 11000-11999. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FirewallPolicySQL(bool? allowSqlRedirect, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FirewallPolicySql(bool? allowSqlRedirect, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AllowSqlRedirect = allowSqlRedirect;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

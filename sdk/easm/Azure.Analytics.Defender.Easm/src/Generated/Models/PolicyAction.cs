@@ -21,7 +21,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <summary> Set inventory state to a given supported state value. </summary>
         private const string SetStateValue = "setState";
         /// <summary> Set an external id. </summary>
-        private const string SetExternalIDValue = "setExternalID";
+        private const string SetExternalIdValue = "setExternalID";
         /// <summary> Remove from inventory. </summary>
         private const string RemoveFromInventoryValue = "removeFromInventory";
 
@@ -45,7 +45,7 @@ namespace Azure.Analytics.Defender.Easm
         public static PolicyAction SetState { get; } = new PolicyAction(SetStateValue);
 
         /// <summary> Set an external id. </summary>
-        public static PolicyAction SetExternalID { get; } = new PolicyAction(SetExternalIDValue);
+        public static PolicyAction SetExternalId { get; } = new PolicyAction(SetExternalIdValue);
 
         /// <summary> Remove from inventory. </summary>
         public static PolicyAction RemoveFromInventory { get; } = new PolicyAction(RemoveFromInventoryValue);
