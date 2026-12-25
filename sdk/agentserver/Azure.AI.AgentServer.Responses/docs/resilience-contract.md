@@ -167,7 +167,10 @@ no `response.*` stream events, no terminal write, and the task is settled so the
 recovery scan does not re-select it. This applies to **both `stream=false` and
 `stream=true`** resilient background recovery — the gate runs before the
 stream-vs-non-stream dispatch. A transient/ambiguous store error is NOT a
-definitive absence and MUST NOT trigger a drop.
+definitive absence and MUST NOT trigger a drop. Likewise, if the persisted
+response is already terminal (`completed`, `failed`, `incomplete`, `cancelled`),
+the framework MUST settle the task without re-invoking the handler or overwriting
+the stored terminal (see R5).
 
 **Recovered-input parity (recovery == fresh entry).** A recovered handler MUST
 observe the **identical request-scoped inputs** it would on fresh entry:
@@ -440,11 +443,17 @@ With `IsSteeringEnabled = true`:
 ### R5 — Recovery-drop precondition (pre-dispatch) (`recovery drop`)
 
 Before a recovered turn is dispatched, the recovery layer checks whether the
-response still exists in the store:
+response still exists in the store and whether it is already settled:
 
 - **Definitive not-found** → the recovery entry is **dropped**: the handler is
   NOT re-invoked and a subsequent GET returns 404. (A response deleted or never
-  durably created must not be resurrected.)
+  durably created must not be resurrected.) A provider that returns no record
+  instead of a typed not-found is handled the same way.
+- **Already terminal** (`completed`, `failed`, `incomplete`, `cancelled`) → the
+  recovery entry is **dropped** for both dispositions: the handler is NOT
+  re-invoked, the stored response is NOT rewritten, and the task is settled. This
+  covers a crash that lands after the terminal was persisted, and stale or
+  duplicate recovery entries.
 - **Transient store error** (the store is momentarily unavailable, not a
   definitive miss) → the entry is **NOT dropped** and the handler is **NOT**
   re-invoked with a null snapshot: the recovery layer defers the turn (exits the
@@ -452,6 +461,21 @@ response still exists in the store:
   once the durable record can be read. A transient blip must never cause silent
   data loss of an in-flight resilient turn, and must never dispatch the handler
   against an unread snapshot.
+
+**Replay stream settlement (best effort).** When recovery drops an already-terminal
+response, or marks an interrupted one failed, and an earlier attempt left its
+replay stream open, the framework ends that stream with the terminal event for the
+stored response, so a client that reconnects with `GET ?stream=true` does not reach
+end of stream without one:
+
+- The event is `response.completed`, `response.incomplete`, or `response.failed`.
+  A `cancelled` response uses `response.failed` and keeps
+  `response.status == "cancelled"`.
+- Its `sequence_number` follows the last event on the stream.
+- A stream that already has its terminal event keeps it and gets no second one.
+- No stream is left behind when none existed.
+- A failure to settle the stream never changes how the task or the stored response
+  settles.
 
 This precondition is evaluated **before** dispatch selection so a dropped entry
 never reaches Core task dispatch.
@@ -553,6 +577,8 @@ non-durable, connection-scoped task.
   empty — never re-append it on a recovered entry.
 - Drop recovery when the response was never resiliently created — on a definitive
   store not-found, do not re-invoke the handler; settle the task.
+- Drop recovery when the stored response is already terminal — do not re-invoke the
+  handler or rewrite the stored response; settle the task and any open replay stream.
 - Strip `internal_metadata` (item-level and the response-level reserved key) from
   every client egress; never persist client-injected internal metadata.
 - Classify rows and choose dispositions only through
