@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> Enum. Indicates the action type. </summary>
-    internal readonly partial struct ActionType : IEquatable<ActionType>
+    public readonly partial struct ActionType : IEquatable<ActionType>
     {
         private readonly string _value;
         /// <summary> LogicApp. </summary>

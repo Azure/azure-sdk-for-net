@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceLinker;
 namespace Azure.ResourceManager.ServiceLinker.Models
 {
     /// <summary> The type of dryrun result. </summary>
-    internal readonly partial struct DryrunPrerequisiteResultType : IEquatable<DryrunPrerequisiteResultType>
+    public readonly partial struct DryrunPrerequisiteResultType : IEquatable<DryrunPrerequisiteResultType>
     {
         private readonly string _value;
         private const string BasicErrorValue = "basicError";

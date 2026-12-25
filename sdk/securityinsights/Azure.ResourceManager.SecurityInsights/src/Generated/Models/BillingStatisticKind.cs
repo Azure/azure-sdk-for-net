@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> The kind of the billing statistic. </summary>
-    internal readonly partial struct BillingStatisticKind : IEquatable<BillingStatisticKind>
+    public readonly partial struct BillingStatisticKind : IEquatable<BillingStatisticKind>
     {
         private readonly string _value;
         /// <summary> SapSolutionUsage. </summary>
