@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="backupType"> The backup mechanism of the selected recovery point for database workloads. </param>
         /// <param name="threatStatus"> The optional threat status reported by the backup service. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryPointDetails(Guid? recoveryResourceId, Guid? recoveryGroupId, string recoveryPointId, DateTimeOffset? recoveryPointOn, RecoveryPointType? recoveryPointType, RecoveryPointBackupType? backupType, string threatStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryPointDetails(Guid? recoveryResourceId, Guid? recoveryGroupId, string recoveryPointId, DateTimeOffset? recoveryPointOn, RecoveryPointType? recoveryPointType, RecoveryPointBackupType? backupType, RecoveryPointThreatStatus? threatStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RecoveryResourceId = recoveryResourceId;
             RecoveryGroupId = recoveryGroupId;
@@ -61,6 +61,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public RecoveryPointBackupType? BackupType { get; }
 
         /// <summary> The optional threat status reported by the backup service. </summary>
-        public string ThreatStatus { get; }
+        public RecoveryPointThreatStatus? ThreatStatus { get; }
     }
 }

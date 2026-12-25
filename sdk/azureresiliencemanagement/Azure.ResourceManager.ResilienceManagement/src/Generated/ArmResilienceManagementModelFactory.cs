@@ -887,7 +887,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="backupType"> The backup mechanism of the selected recovery point for database workloads. </param>
         /// <param name="threatStatus"> The optional threat status reported by the backup service. </param>
         /// <returns> A new <see cref="Models.RecoveryPointDetails"/> instance for mocking. </returns>
-        public static RecoveryPointDetails RecoveryPointDetails(Guid? recoveryResourceId = default, Guid? recoveryGroupId = default, string recoveryPointId = default, DateTimeOffset? recoveryPointOn = default, RecoveryPointType? recoveryPointType = default, RecoveryPointBackupType? backupType = default, string threatStatus = default)
+        public static RecoveryPointDetails RecoveryPointDetails(Guid? recoveryResourceId = default, Guid? recoveryGroupId = default, string recoveryPointId = default, DateTimeOffset? recoveryPointOn = default, RecoveryPointType? recoveryPointType = default, RecoveryPointBackupType? backupType = default, RecoveryPointThreatStatus? threatStatus = default)
         {
             return new RecoveryPointDetails(
                 recoveryResourceId,

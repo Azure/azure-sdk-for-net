@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             if (Optional.IsDefined(ThreatStatus))
             {
                 writer.WritePropertyName("threatStatus"u8);
-                writer.WriteStringValue(ThreatStatus);
+                writer.WriteStringValue(ThreatStatus.Value.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             DateTimeOffset? recoveryPointOn = default;
             RecoveryPointType? recoveryPointType = default;
             RecoveryPointBackupType? backupType = default;
-            string threatStatus = default;
+            RecoveryPointThreatStatus? threatStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -213,7 +213,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("threatStatus"u8))
                 {
-                    threatStatus = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    threatStatus = new RecoveryPointThreatStatus(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

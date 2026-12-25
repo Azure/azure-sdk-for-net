@@ -530,7 +530,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             initial.AddHeader("Retry-After", "0");
             var transport = new MockTransport(initial,
                 new MockResponse(200).SetContent("{\"status\":\"Succeeded\"}"),
-                new MockResponse(200).SetContent("{\"recoveryPoints\":[{\"recoveryResourceId\":\"00000000-0000-0000-0000-000000000000\",\"recoveryPointId\":\"123\",\"recoveryPointTime\":\"2026-12-24T01:02:03Z\"}]}"));
+                new MockResponse(200).SetContent("{\"recoveryPoints\":[{\"recoveryResourceId\":\"00000000-0000-0000-0000-000000000000\",\"recoveryPointId\":\"123\",\"recoveryPointTime\":\"2026-12-24T01:02:03Z\",\"threatStatus\":\"Healthy\"}]}"));
             var client = new ArmClient(new MockCredential(), Guid.Empty.ToString(), new ArmClientOptions { Transport = transport });
             RecoveryPlanResource resource = client.GetRecoveryPlanResource(RecoveryPlanResource.CreateResourceIdentifier("group", "plan"));
 
@@ -543,6 +543,22 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(operation.Value.RecoveryPoints[0].RecoveryResourceId, Is.EqualTo(Guid.Empty));
             Assert.That(operation.Value.RecoveryPoints[0].RecoveryPointId, Is.EqualTo("123"));
             Assert.That(operation.Value.RecoveryPoints[0].RecoveryPointOn, Is.EqualTo(new DateTimeOffset(2026, 12, 24, 1, 2, 3, TimeSpan.Zero)));
+            Assert.That(operation.Value.RecoveryPoints[0].ThreatStatus, Is.EqualTo(RecoveryPointThreatStatus.Healthy));
+        }
+
+        [TestCase("UnHealthy")]
+        [TestCase("FutureThreatStatus")]
+        public void RecoveryPointThreatStatusesPreserveKnownAndUnknownWireValues(string threatStatus)
+        {
+            var data = BinaryData.FromString(
+                "{\"recoveryResourceId\":\"00000000-0000-0000-0000-000000000000\",\"threatStatus\":\"" + threatStatus + "\"}");
+            var point = ModelReaderWriter.Read<RecoveryPointDetails>(
+                data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+
+            Assert.That(point.ThreatStatus, Is.EqualTo(new RecoveryPointThreatStatus(threatStatus)));
+            using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(
+                point, new ModelReaderWriterOptions("J"), AzureResourceManagerResilienceManagementContext.Default));
+            Assert.That(json.RootElement.GetProperty("threatStatus").GetString(), Is.EqualTo(threatStatus));
         }
 
         [TestCase(false, false)]
