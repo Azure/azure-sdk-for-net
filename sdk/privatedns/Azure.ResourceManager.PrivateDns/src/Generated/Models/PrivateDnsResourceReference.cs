@@ -21,27 +21,27 @@ namespace Azure.ResourceManager.PrivateDns.Models
         /// <summary> Initializes a new instance of <see cref="PrivateDnsResourceReference"/>. </summary>
         internal PrivateDnsResourceReference()
         {
-            PrivateDnsResources = new ChangeTrackingList<PrivateDnsSubResourceInfo>();
+            PrivateDnsRecordReferences = new ChangeTrackingList<PrivateDnsSubResourceReference>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PrivateDnsResourceReference"/>. </summary>
-        /// <param name="privateDnsResources"> A list of private DNS record sets that reference the target resource. </param>
+        /// <param name="privateDnsRecordReferences"> A list of private DNS record sets that reference the target resource. </param>
         /// <param name="targetResource"> A reference to an azure resource from where the private DNS resource value is taken. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PrivateDnsResourceReference(IList<PrivateDnsSubResourceInfo> privateDnsResources, PrivateDnsSubResourceInfo targetResource, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PrivateDnsResourceReference(IList<PrivateDnsSubResourceReference> privateDnsRecordReferences, PrivateDnsSubResourceReference targetResource, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            PrivateDnsResources = privateDnsResources;
+            PrivateDnsRecordReferences = privateDnsRecordReferences;
             TargetResource = targetResource;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> A list of private DNS record sets that reference the target resource. </summary>
         [WirePath("privateDnsResources")]
-        public IList<PrivateDnsSubResourceInfo> PrivateDnsResources { get; }
+        public IList<PrivateDnsSubResourceReference> PrivateDnsRecordReferences { get; }
 
         /// <summary> A reference to an azure resource from where the private DNS resource value is taken. </summary>
         [WirePath("targetResource")]
-        internal PrivateDnsSubResourceInfo TargetResource { get; }
+        internal PrivateDnsSubResourceReference TargetResource { get; }
 
         /// <summary> Resource ID. </summary>
         [WirePath("targetResource.id")]

@@ -74,11 +74,11 @@ namespace Azure.ResourceManager.PrivateDns.Models
             {
                 throw new FormatException($"The model {nameof(PrivateDnsResourceReferenceRequestProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsCollectionDefined(TargetResources))
+            if (Optional.IsCollectionDefined(TargetResourceReferences))
             {
                 writer.WritePropertyName("targetResources"u8);
                 writer.WriteStartArray();
-                foreach (PrivateDnsSubResourceInfo item in TargetResources)
+                foreach (PrivateDnsSubResourceReference item in TargetResourceReferences)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.PrivateDns.Models
             {
                 return null;
             }
-            IList<PrivateDnsSubResourceInfo> targetResources = default;
+            IList<PrivateDnsSubResourceReference> targetResourceReferences = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,12 +136,12 @@ namespace Azure.ResourceManager.PrivateDns.Models
                     {
                         continue;
                     }
-                    List<PrivateDnsSubResourceInfo> array = new List<PrivateDnsSubResourceInfo>();
+                    List<PrivateDnsSubResourceReference> array = new List<PrivateDnsSubResourceReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PrivateDnsSubResourceInfo.DeserializePrivateDnsSubResourceInfo(item, options));
+                        array.Add(PrivateDnsSubResourceReference.DeserializePrivateDnsSubResourceReference(item, options));
                     }
-                    targetResources = array;
+                    targetResourceReferences = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.PrivateDns.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PrivateDnsResourceReferenceRequestProperties(targetResources ?? new ChangeTrackingList<PrivateDnsSubResourceInfo>(), additionalBinaryDataProperties);
+            return new PrivateDnsResourceReferenceRequestProperties(targetResourceReferences ?? new ChangeTrackingList<PrivateDnsSubResourceReference>(), additionalBinaryDataProperties);
         }
     }
 }

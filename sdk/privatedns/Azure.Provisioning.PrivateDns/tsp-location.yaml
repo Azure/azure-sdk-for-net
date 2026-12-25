@@ -1,4 +1,4 @@
 directory: specification/privatedns/resource-manager/Microsoft.Network/PrivateDns
-commit: cdd0511bccea050e3030e3851bcddc7c69a3769b
+commit: e62e7751af7d24afb273978ede91caa1c64f6b4d
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"
