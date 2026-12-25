@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Sql
             }
         }
 
-        /// <summary> Whether or not this is a GPv2 variant of General Purpose edition. </summary>
+        /// <summary> Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot be used to create a GPv1 instance or change an existing instance to GPv1. </summary>
         [WirePath("properties.isGeneralPurposeV2")]
         public bool? IsGeneralPurposeV2
         {

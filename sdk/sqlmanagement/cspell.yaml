@@ -10,6 +10,7 @@ overrides:
       - nchar
       - ntext
       - nvarchar
+      - pitr
       - stdev
       - unrestorable
       - vcores

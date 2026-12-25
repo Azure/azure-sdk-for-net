@@ -12,7 +12,7 @@ using Azure.ResourceManager.Sql;
 namespace Azure.ResourceManager.Sql.Models
 {
     /// <summary> The restorable dropped managed database's properties. </summary>
-    internal partial class RestorableDroppedManagedDatabaseProperties
+    public partial class RestorableDroppedManagedDatabaseProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -27,13 +27,15 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="createdOn"> The creation date of the database (ISO8601 format). </param>
         /// <param name="deletedOn"> The deletion date of the database (ISO8601 format). </param>
         /// <param name="earliestRestoreOn"> The earliest restore date of the database (ISO8601 format). </param>
+        /// <param name="resourceGroupName"> The name of the resource group that contained the source managed instance. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RestorableDroppedManagedDatabaseProperties(string databaseName, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, DateTimeOffset? earliestRestoreOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RestorableDroppedManagedDatabaseProperties(string databaseName, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, DateTimeOffset? earliestRestoreOn, string resourceGroupName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DatabaseName = databaseName;
             CreatedOn = createdOn;
             DeletedOn = deletedOn;
             EarliestRestoreOn = earliestRestoreOn;
+            ResourceGroupName = resourceGroupName;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -52,5 +54,9 @@ namespace Azure.ResourceManager.Sql.Models
         /// <summary> The earliest restore date of the database (ISO8601 format). </summary>
         [WirePath("earliestRestoreDate")]
         public DateTimeOffset? EarliestRestoreOn { get; }
+
+        /// <summary> The name of the resource group that contained the source managed instance. </summary>
+        [WirePath("resourceGroupName")]
+        public string ResourceGroupName { get; }
     }
 }

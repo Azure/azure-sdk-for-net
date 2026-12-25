@@ -77,5 +77,15 @@ namespace Azure.ResourceManager.Sql
                 return Properties is null ? default : Properties.EarliestRestoreOn;
             }
         }
+
+        /// <summary> The name of the resource group that contained the source managed instance. </summary>
+        [WirePath("properties.resourceGroupName")]
+        public string ResourceGroupName
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ResourceGroupName;
+            }
+        }
     }
 }
