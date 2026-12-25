@@ -4,6 +4,11 @@
 
 ### Features Added
 
+- Added serverless authentication refresh support through the `[SignalRRefresh]` input binding so a Function App can extend a live SignalR client connection's authentication and application claims without reconnecting.
+- Added authentication-refresh options to negotiation bindings, including refresh opt-in, close-on-expiration, and the maximum service access-token lifetime.
+- Added `AuthenticationExpiresOnClaimType` so negotiate and refresh can derive the authentication deadline from `IdToken`. Refresh uses the same `UserId`, `IdToken`, and `ClaimTypeList` projection rules as negotiate. Deadlines are capped at the ID token's `exp`.
+- Added `SignalRRefreshResult` with a suggested HTTP status code for known refresh outcomes.
+
 ### Breaking Changes
 
 ### Bugs Fixed
@@ -12,7 +17,7 @@
 
 ### Other Changes
 
-- Upgraded `Microsoft.Azure.SignalR.Management`, `Microsoft.Azure.SignalR`, and `Microsoft.Azure.SignalR.Protocols` from 1.32.0 to 1.34.0, and `Microsoft.Azure.SignalR.Serverless.Protocols` from 1.11.1 to 1.11.2.
+- Upgraded `Microsoft.Azure.SignalR.Management`, `Microsoft.Azure.SignalR`, and `Microsoft.Azure.SignalR.Protocols` from 1.32.0 to 1.34.2, and `Microsoft.Azure.SignalR.Serverless.Protocols` from 1.11.1 to 1.11.2.
 
 ## 2.4.0 (2026-11-20)
 

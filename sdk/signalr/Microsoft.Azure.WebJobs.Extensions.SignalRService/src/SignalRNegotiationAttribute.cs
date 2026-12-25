@@ -14,5 +14,14 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     [Binding]
     public class SignalRNegotiationAttribute : NegotiationBaseAttribute
     {
+        /// <summary>
+        /// Gets or sets whether negotiated connections support authentication refresh.
+        /// </summary>
+        public bool EnableAuthenticationRefresh { get; set; }
+
+        /// <summary>
+        /// Gets or sets whether negotiated connections close when application authentication expires.
+        /// </summary>
+        public bool CloseOnAuthenticationExpiration { get; set; }
     }
 }

@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs.Host.Bindings;
 using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
 {
@@ -34,33 +35,52 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         protected override async Task<IValueProvider> BuildAsync(SignalRConnectionInfoAttribute attrResolved,
             IReadOnlyDictionary<string, object> bindingData)
         {
-            var azureSignalRClient = await Utils.GetAzureSignalRClientAsync(attrResolved.ConnectionStringSetting, attrResolved.HubName, _managerStore).ConfigureAwait(false);
-            bindingData.TryGetValue(HttpRequestName, out var requestObj);
+            var hasRequest = bindingData.TryGetValue(HttpRequestName, out var requestObj);
             var request = requestObj as HttpRequest;
             var httpContext = request?.HttpContext;
-
-            if (bindingData.ContainsKey(HttpRequestName) && _securityTokenValidator != null)
+            SecurityTokenResult tokenResult = null;
+            if (hasRequest && _securityTokenValidator != null)
             {
-                var tokenResult = _securityTokenValidator.ValidateToken(request);
-
+                tokenResult = _securityTokenValidator.ValidateToken(request);
                 if (tokenResult.Status != SecurityTokenStatus.Valid)
                 {
                     return new SignalRConnectionInfoValueProvider(null, _userType, "");
                 }
+            }
 
+            DateTimeOffset? authenticationExpiresOn;
+            try
+            {
+                authenticationExpiresOn = attrResolved.ResolveAuthenticationExpiresOn();
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is FormatException ||
+                ex is InvalidOperationException || ex is SecurityTokenMalformedException)
+            {
+                return new SignalRConnectionInfoValueProvider(null, _userType, "");
+            }
+
+            var azureSignalRClient = await Utils.GetAzureSignalRClientAsync(attrResolved.ConnectionStringSetting, attrResolved.HubName, _managerStore).ConfigureAwait(false);
+
+            if (tokenResult != null)
+            {
                 var signalRConnectionDetail = new SignalRConnectionDetail
                 {
                     UserId = attrResolved.UserId,
-                    Claims = azureSignalRClient.GetCustomClaims(attrResolved.IdToken, attrResolved.ClaimTypeList),
+                    Claims = AzureSignalRClient.GetCustomClaims(attrResolved.IdToken, attrResolved.ClaimTypeList),
                 };
                 _signalRConnectionInfoConfigurer?.Configure(tokenResult, request, signalRConnectionDetail);
+
                 var customizedInfo = await azureSignalRClient.GetClientConnectionInfoAsync(signalRConnectionDetail.UserId,
-                    signalRConnectionDetail.Claims, httpContext).ConfigureAwait(false);
+                    signalRConnectionDetail.Claims, httpContext, attrResolved.EnableAuthenticationRefresh,
+                    attrResolved.TokenLifetimeSeconds, authenticationExpiresOn,
+                    attrResolved.CloseOnAuthenticationExpiration).ConfigureAwait(false);
                 return new SignalRConnectionInfoValueProvider(customizedInfo, _userType, "");
             }
 
             var info = await azureSignalRClient.GetClientConnectionInfoAsync(attrResolved.UserId, attrResolved.IdToken,
-                attrResolved.ClaimTypeList, httpContext).ConfigureAwait(false);
+                attrResolved.ClaimTypeList, httpContext, attrResolved.EnableAuthenticationRefresh,
+                attrResolved.TokenLifetimeSeconds, authenticationExpiresOn,
+                attrResolved.CloseOnAuthenticationExpiration).ConfigureAwait(false);
             return new SignalRConnectionInfoValueProvider(info, _userType, "");
         }
     }

@@ -87,6 +87,7 @@ Please follow the [Azure SignalR trigger](https://learn.microsoft.com/azure/azur
 
 ## Supported scenarios
 - Negotiate for a SignalR client.
+- Refresh authentication for a live SignalR client connection.
 - Manage group like add/remove a single user/connection in a group.
 - Send messages to a single user/connection, to a group, to all users/connections.
 - Use multiple Azure SignalR Service instances for resiliency and disaster recovery in Azure Functions. See details in [Multiple Azure SignalR Service Instances Support in Azure Functions](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/signalr/Microsoft.Azure.WebJobs.Extensions.SignalRService/docs/sharding.md).
@@ -104,6 +105,30 @@ public static SignalRConnectionInfo Negotiate(
     [SignalRConnectionInfo(HubName = "<hub_name>", UserId = "<user_id>")] SignalRConnectionInfo connectionInfo)
 {
     return connectionInfo;
+}
+```
+
+### Authentication refresh
+
+Set `EnableAuthenticationRefresh = true` on the negotiate binding for the same hub. Negotiate and refresh both decode `IdToken` without validating it again. Supply only an ID token that your function app or trusted upstream authentication layer has already validated; don't bind an untrusted client token directly to `IdToken`.
+
+For HTTP-triggered functions, the client sends its connection token in `X-SignalR-Connection-Token` by default. A refresh binding can also be used from a non-HTTP-triggered function by setting `ConnectionToken` explicitly. This token identifies the connection, not the user. For non-anonymous connections, configure both negotiate and refresh with the same explicit `UserId` derived from the authenticated identity for each request. SignalR rejects a refresh if the submitted claims do not identify the same user as the existing connection.
+
+`ClaimTypeList` selects application claims from `IdToken`. If the connection was negotiated with an explicit `UserId`, supplying the same `UserId` on refresh without projecting any application claims clears the existing application claims.
+
+Bind to `SignalRRefreshResult` for a suggested HTTP `StatusCode`: 200 on success, 400 for a missing connection token, 401 for invalid authentication input, 403 for a missing or mismatched connection identity, and 404 for a missing, disconnected, or unsupported connection. `ConnectionInfo` contains the refreshed token on success and is `null` otherwise. The JSON fields are `statusCode` and `connectionInfo`. The function still decides what HTTP response to send.
+
+
+On negotiate, `EnableAuthenticationRefresh = true` returns `tokenLifetimeSeconds`. `AuthenticationExpiresOnClaimType` defaults to `null`. Negotiate does not derive an application authentication deadline from the token by default, and refresh leaves the existing deadline unchanged. To set the initial deadline from the ID token and update it on refresh, set `AuthenticationExpiresOnClaimType = "exp"` on both bindings. You can also select another Unix-seconds claim in a validated `IdToken`; the resulting deadline is capped at the token's `exp`.
+
+When `AuthenticationExpiresOnClaimType` is configured, both negotiate bindings return `null` if the ID token or its deadline is missing, malformed, or expired. The function can turn that result into an HTTP 401 response.
+
+On success, return `accessToken` and `tokenLifetimeSeconds` from the binding result. Refresh renews the existing connection, so the response does not need a new URL:
+
+```json
+{
+  "accessToken": "<refreshed-access-token>",
+  "tokenLifetimeSeconds": 300
 }
 ```
 
