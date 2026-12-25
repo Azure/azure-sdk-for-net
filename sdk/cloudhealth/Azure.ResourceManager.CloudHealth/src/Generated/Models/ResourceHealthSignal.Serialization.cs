@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.CloudHealth.Models
             {
                 throw new FormatException($"The model {nameof(ResourceHealthSignal)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Enabled))
+            if (Optional.IsDefined(Configuration))
             {
-                writer.WritePropertyName("enabled"u8);
-                writer.WriteStringValue(Enabled.Value.ToString());
+                writer.WritePropertyName("configuration"u8);
+                SerializeConfiguration(writer, options);
             }
             if (options.Format != "W" && Optional.IsDefined(SignalName))
             {
@@ -131,19 +131,19 @@ namespace Azure.ResourceManager.CloudHealth.Models
             {
                 return null;
             }
-            ResourceHealthAvailabilityStateSignalBehavior? enabled = default;
+            ResourceHealthAvailabilityStateSignalBehavior? configuration = default;
             string signalName = default;
             ResourceHealthSignalStatus status = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("enabled"u8))
+                if (prop.NameEquals("configuration"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    enabled = new ResourceHealthAvailabilityStateSignalBehavior(prop.Value.GetString());
+                    configuration = new ResourceHealthAvailabilityStateSignalBehavior(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("signalName"u8))
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ResourceHealthSignal(enabled, signalName, status, additionalBinaryDataProperties);
+            return new ResourceHealthSignal(configuration, signalName, status, additionalBinaryDataProperties);
         }
     }
 }

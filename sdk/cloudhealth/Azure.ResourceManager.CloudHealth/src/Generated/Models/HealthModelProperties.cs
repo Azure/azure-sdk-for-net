@@ -7,11 +7,12 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.CloudHealth;
 
 namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary> HealthModel properties. </summary>
-    internal partial class HealthModelProperties
+    public partial class HealthModelProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -19,18 +20,34 @@ namespace Azure.ResourceManager.CloudHealth.Models
         /// <summary> Initializes a new instance of <see cref="HealthModelProperties"/>. </summary>
         public HealthModelProperties()
         {
+            DataPlaneIPAllowList = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="HealthModelProperties"/>. </summary>
         /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="dataPlaneUri"> The data plane endpoint URL for interacting with the health model's data. </param>
+        /// <param name="publicNetworkAccess"> Controls public-network access to the data plane only; never gates control-plane operations. Defaults to `Enabled`. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. </param>
+        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. An empty array allows all public IPs. On PUT an omitted list defaults to empty. Supplied values must be non-null. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HealthModelProperties(HealthModelProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HealthModelProperties(HealthModelProvisioningState? provisioningState, Uri dataPlaneUri, HealthModelPublicNetworkAccess? publicNetworkAccess, IList<string> dataPlaneIPAllowList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
+            DataPlaneUri = dataPlaneUri;
+            PublicNetworkAccess = publicNetworkAccess;
+            DataPlaneIPAllowList = dataPlaneIPAllowList;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The status of the last operation. </summary>
         public HealthModelProvisioningState? ProvisioningState { get; }
+
+        /// <summary> The data plane endpoint URL for interacting with the health model's data. </summary>
+        public Uri DataPlaneUri { get; }
+
+        /// <summary> Controls public-network access to the data plane only; never gates control-plane operations. Defaults to `Enabled`. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. </summary>
+        public HealthModelPublicNetworkAccess? PublicNetworkAccess { get; set; }
+
+        /// <summary> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. An empty array allows all public IPs. On PUT an omitted list defaults to empty. Supplied values must be non-null. </summary>
+        public IList<string> DataPlaneIPAllowList { get; }
     }
 }

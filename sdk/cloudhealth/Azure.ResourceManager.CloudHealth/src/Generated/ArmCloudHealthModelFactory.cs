@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.CloudHealth;
@@ -18,40 +19,40 @@ namespace Azure.ResourceManager.CloudHealth.Models
     public static partial class ArmCloudHealthModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="healthModelProvisioningState"> The status of the last operation. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="CloudHealth.HealthModelData"/> instance for mocking. </returns>
-        public static HealthModelData HealthModelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, HealthModelProvisioningState? healthModelProvisioningState = default, ManagedServiceIdentity identity = default)
+        /// <summary> HealthModel properties. </summary>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="dataPlaneUri"> The data plane endpoint URL for interacting with the health model's data. </param>
+        /// <param name="publicNetworkAccess"> Controls public-network access to the data plane only; never gates control-plane operations. Defaults to `Enabled`. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. </param>
+        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. An empty array allows all public IPs. On PUT an omitted list defaults to empty. Supplied values must be non-null. </param>
+        /// <returns> A new <see cref="Models.HealthModelProperties"/> instance for mocking. </returns>
+        public static HealthModelProperties HealthModelProperties(HealthModelProvisioningState? provisioningState = default, Uri dataPlaneUri = default, HealthModelPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<string> dataPlaneIPAllowList = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
+            dataPlaneIPAllowList ??= new ChangeTrackingList<string>();
 
-            return new HealthModelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                healthModelProvisioningState is null ? default : new HealthModelProperties(healthModelProvisioningState, default),
-                identity,
-                default);
+            return new HealthModelProperties(provisioningState, dataPlaneUri, publicNetworkAccess, (dataPlaneIPAllowList ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> The type used for update operations of the HealthModel. </summary>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.HealthModelPatch"/> instance for mocking. </returns>
-        public static HealthModelPatch HealthModelPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default)
+        public static HealthModelPatch HealthModelPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, HealthModelUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new HealthModelPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new HealthModelPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+        }
+
+        /// <summary> The updatable properties of the HealthModel. </summary>
+        /// <param name="publicNetworkAccess"> Controls public-network access to the data plane only; never gates control-plane operations. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. Omitting this property leaves the stored value unchanged. </param>
+        /// <param name="dataPlaneIPAllowList"> IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. Omitting the property preserves the stored list. A supplied array replaces the stored list; an empty array clears it and allows all public IPs. Supplied values must be non-null. </param>
+        /// <returns> A new <see cref="Models.HealthModelUpdateProperties"/> instance for mocking. </returns>
+        public static HealthModelUpdateProperties HealthModelUpdateProperties(HealthModelPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<string> dataPlaneIPAllowList = default)
+        {
+            dataPlaneIPAllowList ??= new ChangeTrackingList<string>();
+
+            return new HealthModelUpdateProperties(publicNetworkAccess, (dataPlaneIPAllowList ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> A signal definition in a health model. </summary>
@@ -336,26 +337,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 default);
         }
 
-        /// <summary> A grouping of Azure resource signals. </summary>
-        /// <param name="authenticationSetting"> Reference to the name of the authentication setting which is used for querying the data source. </param>
-        /// <param name="azureResourceId"> Azure resource ID. </param>
-        /// <param name="azureResourceKind"> Azure resource kind (e.g., 'functionapp'). Populated by the UI for icon rendering. Can be null if not populated. </param>
-        /// <param name="signals"> Signals assigned to this group. </param>
-        /// <param name="resourceHealth"> Optional configuration for automatically adding a signal based on the resource's availability state in Azure Resource Health. </param>
-        /// <returns> A new <see cref="Models.HealthModelResourceSignals"/> instance for mocking. </returns>
-        public static HealthModelResourceSignals HealthModelResourceSignals(string authenticationSetting = default, ResourceIdentifier azureResourceId = default, string azureResourceKind = default, IEnumerable<HealthModelResourceMetricSignal> signals = default, ResourceHealthSignal resourceHealth = default)
-        {
-            signals ??= new ChangeTrackingList<HealthModelResourceMetricSignal>();
-
-            return new HealthModelResourceSignals(
-                authenticationSetting,
-                azureResourceId,
-                azureResourceKind,
-                (signals ?? new ChangeTrackingList<HealthModelResourceMetricSignal>()).ToList(),
-                resourceHealth,
-                default);
-        }
-
         /// <summary> An Azure Resource Metric signal instance assigned to an entity. </summary>
         /// <param name="name"> Unique name of the signal within the entity. </param>
         /// <param name="signalDefinitionName"> Optional reference to a signal definition that provides default values. </param>
@@ -494,14 +475,12 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 evaluationRules);
         }
 
-        /// <summary> Azure resource health signal configuration. </summary>
-        /// <param name="enabled"> Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health. Defaults to Enabled. </param>
-        /// <param name="signalName"> The unique name of the Azure resource health signal. System assigned. </param>
-        /// <param name="status"> Current status of the Azure resource health signal. </param>
-        /// <returns> A new <see cref="Models.ResourceHealthSignal"/> instance for mocking. </returns>
-        public static ResourceHealthSignal ResourceHealthSignal(ResourceHealthAvailabilityStateSignalBehavior? enabled = default, string signalName = default, ResourceHealthSignalStatus status = default)
+        /// <summary> Configuration and system-managed details for platform signals. </summary>
+        /// <param name="azureResourceHealth"> Azure Resource Health policy and read-only signal details. Omission uses Automatic. </param>
+        /// <returns> A new <see cref="Models.PlatformSignals"/> instance for mocking. </returns>
+        public static PlatformSignals PlatformSignals(ResourceHealthSignal azureResourceHealth = default)
         {
-            return new ResourceHealthSignal(enabled, signalName, status, default);
+            return new PlatformSignals(azureResourceHealth, default);
         }
 
         /// <summary> Status of an Azure Resource Health signal, including availability information reported by Azure Resource Health. </summary>
@@ -628,6 +607,54 @@ namespace Azure.ResourceManager.CloudHealth.Models
             actionGroupIds ??= new ChangeTrackingList<ResourceIdentifier>();
 
             return new EntityAlertConfiguration(severity, description, (actionGroupIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
+        }
+
+        /// <summary> Updates an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted properties preserve their stored values. Explicit null values are not accepted. Canvas position and icon properties merge recursively. A supplied tags dictionary replaces the stored dictionary; an empty dictionary clears it. Signal groups, signal aggregation groups, and alerts can only be changed through PUT. Use PUT for removals that cannot be represented by this update. </summary>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Models.HealthModelEntityPatch"/> instance for mocking. </returns>
+        public static HealthModelEntityPatch HealthModelEntityPatch(HealthModelEntityUpdateProperties properties = default)
+        {
+            return new HealthModelEntityPatch(properties, default);
+        }
+
+        /// <summary> The updatable properties of the Entity. </summary>
+        /// <param name="displayName"> Display name. </param>
+        /// <param name="healthObjective"> Health objective as a percentage of time the entity should be healthy. </param>
+        /// <param name="impact"> Impact of the entity in health state propagation. </param>
+        /// <param name="tags"> Optional set of tags (key-value pairs). </param>
+        /// <param name="canvasPosition"> Positioning properties to merge into the entity's model canvas position. </param>
+        /// <param name="icon"> Icon properties to merge into the entity's visual icon definition. </param>
+        /// <returns> A new <see cref="Models.HealthModelEntityUpdateProperties"/> instance for mocking. </returns>
+        public static HealthModelEntityUpdateProperties HealthModelEntityUpdateProperties(string displayName = default, float? healthObjective = default, HealthModelEntityImpact? impact = default, IDictionary<string, string> tags = default, HealthModelEntityCoordinatesPatch canvasPosition = default, HealthModelEntityIconPatch icon = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new HealthModelEntityUpdateProperties(
+                displayName,
+                healthObjective,
+                impact,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                canvasPosition,
+                icon,
+                default);
+        }
+
+        /// <summary> Positioning properties to update. </summary>
+        /// <param name="x"> X Coordinate. </param>
+        /// <param name="y"> Y Coordinate. </param>
+        /// <returns> A new <see cref="Models.HealthModelEntityCoordinatesPatch"/> instance for mocking. </returns>
+        public static HealthModelEntityCoordinatesPatch HealthModelEntityCoordinatesPatch(float? x = default, float? y = default)
+        {
+            return new HealthModelEntityCoordinatesPatch(x, y, default);
+        }
+
+        /// <summary> Visual icon properties to update. </summary>
+        /// <param name="iconName"> Name of the built-in icon, or 'Custom' to use customData. </param>
+        /// <param name="customData"> Custom data. Base64-encoded SVG data. If set, this overrides the built-in icon. </param>
+        /// <returns> A new <see cref="Models.HealthModelEntityIconPatch"/> instance for mocking. </returns>
+        public static HealthModelEntityIconPatch HealthModelEntityIconPatch(string iconName = default, string customData = default)
+        {
+            return new HealthModelEntityIconPatch(iconName, customData, default);
         }
 
         /// <summary> Request body for getting entity health history. </summary>
@@ -950,32 +977,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
                 default);
         }
 
-        /// <summary> Discovery rule properties. </summary>
-        /// <param name="provisioningState"> The status of the last operation. </param>
-        /// <param name="displayName"> Display name. </param>
-        /// <param name="authenticationSetting"> Reference to the name of the authentication setting which is used for querying Azure Resource Graph. The same authentication setting will also be assigned to any discovered entities. </param>
-        /// <param name="discoverRelationships"> Whether to create relationships between the discovered entities based on a set of built-in rules. These relationships cannot be manually deleted. </param>
-        /// <param name="addRecommendedSignals"> Whether to add all recommended signals to the discovered entities. </param>
-        /// <param name="specification"> Specification of the discovery rule defining how entities are discovered. </param>
-        /// <param name="addResourceHealthSignal"> Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health to the discovered entities. Defaults to `Enabled`: discovery rules updated via this API version without setting this field will begin emitting a Resource Health availability signal. Pass `Disabled` to preserve pre-`2026-05-01-preview` behavior. </param>
-        /// <param name="error"> Error details if the last discovery operation failed. </param>
-        /// <param name="entityName"> Name of the entity which represents the discovery rule. Note: It might take a few minutes after creating the discovery rule until the entity is created. </param>
-        /// <returns> A new <see cref="Models.HealthModelDiscoveryRuleProperties"/> instance for mocking. </returns>
-        public static HealthModelDiscoveryRuleProperties HealthModelDiscoveryRuleProperties(HealthModelProvisioningState? provisioningState = default, string displayName = default, string authenticationSetting = default, HealthModelDiscoveryRuleRelationshipDiscoveryBehavior discoverRelationships = default, HealthModelDiscoveryRuleRecommendedSignalsBehavior addRecommendedSignals = default, HealthModelDiscoveryRuleSpecification specification = default, ResourceHealthAvailabilityStateSignalBehavior? addResourceHealthSignal = default, HealthModelDiscoveryError error = default, string entityName = default)
-        {
-            return new HealthModelDiscoveryRuleProperties(
-                provisioningState,
-                displayName,
-                authenticationSetting,
-                discoverRelationships,
-                addRecommendedSignals,
-                specification,
-                addResourceHealthSignal,
-                error,
-                entityName,
-                default);
-        }
-
         /// <summary>
         /// Base model for discovery rule specifications
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ApplicationInsightsTopologySpecification"/> and <see cref="Models.ResourceGraphQuerySpecification"/>.
@@ -1012,6 +1013,16 @@ namespace Azure.ResourceManager.CloudHealth.Models
             context ??= new ChangeTrackingList<string>();
 
             return new HealthModelDiscoveryError(message, (context ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> The type used for update operations of the HealthModel. </summary>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.HealthModelPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HealthModelPatch HealthModelPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags)
+        {
+            return new HealthModelPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), default, default);
         }
     }
 }
