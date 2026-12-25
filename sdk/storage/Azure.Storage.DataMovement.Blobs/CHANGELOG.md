@@ -10,6 +10,7 @@
 - Block IDs generated during partitioned uploads are now randomly generated instead of based on sequential integers. This ensures uniqueness across concurrent uploads to the same blob but means block IDs are no longer predictable or ordered.
 
 ### Bugs Fixed
+- `TransferQueued` and `ResumeTransfer` diagnostics now retain only the `snapshot`, `versionid`, and `sharesnapshot` URI query parameters and omit fragments so they do not log embedded SAS tokens.
 - Fixed an issue where corrupted or truncated checkpoint files could cause unexpected errors during transfer resume.
 - Fixed known issue where passing a `AzureSasCredential` to authenticate the source resource will not properly pass the credential for blob copy operations.
 - Fixed bug where pausing and resuming a transfer multiple times could cause a transfer item to be reported as completed successfully before it had finished transferring.

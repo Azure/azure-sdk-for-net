@@ -7,6 +7,7 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+- `TransferQueued` and `ResumeTransfer` diagnostics now retain only the `snapshot`, `versionid`, and `sharesnapshot` URI query parameters and omit fragments so they do not log embedded SAS tokens.
 - Fixed bug where `StorageResourceCreationMode.SkipIfExists` failed on existing destination directories during container transfers. Existing directories are now skipped without error.
 - Fixed file handle leaks in local checkpointer that prevented checkpoint files from being accessed after transfer pause or completion by replacing MemoryMappedFiles with direct file access.
 - Fixed an issue where corrupted or truncated checkpoint files could cause unexpected errors during transfer resume.
