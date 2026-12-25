@@ -17,6 +17,7 @@ namespace Azure.Provisioning.WebPubSub
         private BicepValue<string> _userEventPattern;
         private BicepList<string> _systemEvents;
         private UpstreamAuthSettings _auth;
+        private WebPubSubGroupPresenceEventFilters _groupPresenceEvents;
 
         /// <summary> Creates a new WebPubSubEventHandler. </summary>
         public WebPubSubEventHandler()
@@ -83,6 +84,21 @@ namespace Azure.Provisioning.WebPubSub
             }
         }
 
+        /// <summary> Gets or sets the GroupPresenceEvents. </summary>
+        public WebPubSubGroupPresenceEventFilters GroupPresenceEvents
+        {
+            get
+            {
+                Initialize();
+                return _groupPresenceEvents;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _groupPresenceEvents, value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for WebPubSubEventHandler. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -91,6 +107,7 @@ namespace Azure.Provisioning.WebPubSub
             _userEventPattern = DefineProperty<string>(nameof(UserEventPattern), new string[] { "userEventPattern" });
             _systemEvents = DefineListProperty<string>(nameof(SystemEvents), new string[] { "systemEvents" });
             _auth = DefineModelProperty<UpstreamAuthSettings>(nameof(Auth), new string[] { "auth" });
+            _groupPresenceEvents = DefineModelProperty<WebPubSubGroupPresenceEventFilters>(nameof(GroupPresenceEvents), new string[] { "groupPresenceEvents" });
             DefineAdditionalProperties();
         }
 
