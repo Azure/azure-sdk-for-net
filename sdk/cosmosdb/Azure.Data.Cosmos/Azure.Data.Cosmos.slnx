@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Azure.Data.Cosmos.csproj" />
+  <Project Path="tests/Azure.Data.Cosmos.Tests/Azure.Data.Cosmos.Tests.csproj" />
+  <Project Path="tests/Azure.Data.Cosmos.NativePoc/Azure.Data.Cosmos.NativePoc.csproj" />
+</Solution>

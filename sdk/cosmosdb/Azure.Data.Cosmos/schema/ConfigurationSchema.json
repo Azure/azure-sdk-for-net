@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "properties": {
+    "AzureClients": {
+      "type": "object",
+      "properties": {
+        "CosmosClient": {
+          "type": "object",
+          "description": "Settings for a lazy Azure.Data.Cosmos account client.",
+          "properties": {
+            "Endpoint": { "type": "string", "format": "uri", "pattern": "^https?://" },
+            "Credential": { "$ref": "#/definitions/credential" },
+            "Options": { "$ref": "#/definitions/cosmosClientOptions" }
+          }
+        }
+      },
+      "additionalProperties": { "type": "object", "description": "Configuration for a named client instance." }
+    }
+  },
+  "definitions": {
+    "cosmosClientOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ResourceNameValidation": { "type": "boolean" },
+        "DiagnosticsVerbosity": { "enum": ["Default", "Summary", "Detailed"] },
+        "Routing": {
+          "type": "object",
+          "additionalProperties": false,
+          "oneOf": [{ "required": ["PreferredRegions"] }, { "required": ["ProximityTo"] }],
+          "properties": {
+            "PreferredRegions": { "$ref": "#/definitions/cosmosRegions" },
+            "ProximityTo": { "type": "string", "minLength": 1 }
+          }
+        },
+        "Operation": { "$ref": "#/definitions/cosmosOperationOptions" }
+      }
+    },
+    "cosmosRegions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "cosmosUInt32": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "cosmosDuration": { "type": "string", "description": "Nonnegative invariant TimeSpan, for example 00:00:05." },
+    "cosmosOperationOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ConsistencyStrategy": { "enum": ["Unset", "Default", "Eventual", "Session", "GlobalStrong", "LatestCommitted"] },
+        "EnableContentResponseOnWrite": { "type": "boolean" },
+        "ExcludedRegions": { "$ref": "#/definitions/cosmosRegions" },
+        "EndToEndTimeout": { "$ref": "#/definitions/cosmosDuration" },
+        "PatchStrategy": { "enum": ["Unset", "Auto", "ClientSide", "ServerSide"] },
+        "SessionCapturingDisabled": { "type": "boolean" },
+        "MaxFailoverRetryCount": { "$ref": "#/definitions/cosmosUInt32" },
+        "MaxSessionRetryCount": { "$ref": "#/definitions/cosmosUInt32" },
+        "EndpointUnavailabilityTtl": { "$ref": "#/definitions/cosmosDuration" },
+        "CustomHeaders": { "type": "object", "additionalProperties": { "type": "string" } },
+        "BinaryEncoding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["Disabled"],
+          "properties": { "Disabled": { "type": "boolean" } }
+        },
+        "ThroughputControl": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ThroughputBucket": { "$ref": "#/definitions/cosmosUInt32" },
+            "PriorityLevel": { "enum": ["Unset", "High", "Low"] }
+          }
+        },
+        "ThrottlingRetry": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "MaxRetryCount": { "$ref": "#/definitions/cosmosUInt32" },
+            "MaxRetryWaitTime": { "$ref": "#/definitions/cosmosDuration" }
+          }
+        },
+        "HedgingEnabled": { "type": "boolean" },
+        "AvailabilityStrategy": {
+          "type": "object",
+          "additionalProperties": false,
+          "oneOf": [{ "required": ["Disabled"] }, { "required": ["HedgeThreshold"] }],
+          "properties": {
+            "Disabled": { "enum": [true] },
+            "HedgeThreshold": { "type": "string", "description": "Strictly positive invariant TimeSpan." }
+          }
+        }
+      }
+    }
+  }
+}
