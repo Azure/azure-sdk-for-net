@@ -10,7 +10,7 @@ The extension method extracts the username from the Entra ID token and configure
 
 ```C# Snippet:PostgreSqlAuth_Sample01_Sync
 var credential = new DefaultAzureCredential();
-var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require";
+var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull";
 
 var builder = new NpgsqlDataSourceBuilder(connectionString);
 builder.UseEntraAuthentication(credential);
@@ -24,7 +24,7 @@ For applications that prefer asynchronous initialization, use `UseEntraAuthentic
 
 ```C# Snippet:PostgreSqlAuth_Sample01_Async
 var credential = new DefaultAzureCredential();
-var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=Require";
+var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;SSL Mode=VerifyFull";
 
 var builder = new NpgsqlDataSourceBuilder(connectionString);
 await builder.UseEntraAuthenticationAsync(credential);
@@ -48,7 +48,7 @@ If your connection string already includes a `Username`, the extension method wi
 
 ```C# Snippet:PostgreSqlAuth_Sample01_ExplicitUsername
 var credential = new DefaultAzureCredential();
-var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;Username=my-db-role;SSL Mode=Require";
+var connectionString = "Host=<< YOUR SERVER >>.postgres.database.azure.com;Database=<< YOUR DATABASE >>;Username=my-db-role;SSL Mode=VerifyFull";
 
 var builder = new NpgsqlDataSourceBuilder(connectionString);
 builder.UseEntraAuthentication(credential);

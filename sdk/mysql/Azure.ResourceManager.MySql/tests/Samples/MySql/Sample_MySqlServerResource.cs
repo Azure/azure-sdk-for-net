@@ -94,7 +94,8 @@ namespace Azure.ResourceManager.MySql.Samples
             MySqlServerPatch patch = new MySqlServerPatch
             {
                 AdministratorLoginPassword = "<administratorLoginPassword>",
-                SslEnforcement = MySqlSslEnforcementEnum.Disabled,
+                // Keep SSL enforcement enabled so credentials and access tokens are never sent over plaintext connections.
+                SslEnforcement = MySqlSslEnforcementEnum.Enabled,
             };
             ArmOperation<MySqlServerResource> lro = await mySqlServer.UpdateAsync(WaitUntil.Completed, patch);
             MySqlServerResource result = lro.Value;

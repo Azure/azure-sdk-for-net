@@ -28,15 +28,18 @@ public static class EntraIdExtension
 
     /// <summary>
     /// Configures the NpgsqlDataSourceBuilder to use Entra ID authentication synchronously.
+    /// The connection string must use <c>SSL Mode=VerifyFull</c> so the access token is only sent to a verified server.
     /// </summary>
     /// <param name="dataSourceBuilder">The NpgsqlDataSourceBuilder to configure.</param>
     /// <param name="credential">The TokenCredential to use for authentication.</param>
     /// <param name="cancellationToken">A cancellation token that can be used to cancel the operation.</param>
     /// <returns>The configured NpgsqlDataSourceBuilder.</returns>
+    /// <exception cref="InvalidOperationException">The SSL mode is not <see cref="SslMode.VerifyFull"/>.</exception>
     public static NpgsqlDataSourceBuilder UseEntraAuthentication(this NpgsqlDataSourceBuilder dataSourceBuilder, TokenCredential credential, CancellationToken cancellationToken = default)
     {
         Argument.AssertNotNull(dataSourceBuilder, nameof(dataSourceBuilder));
         Argument.AssertNotNull(credential, nameof(credential));
+        EnsureVerifiedTls(dataSourceBuilder.ConnectionStringBuilder);
 
         if (dataSourceBuilder.ConnectionStringBuilder.Username == null)
         {
@@ -63,15 +66,18 @@ public static class EntraIdExtension
 
     /// <summary>
     /// Configures the NpgsqlDataSourceBuilder to use Entra ID authentication asynchronously.
+    /// The connection string must use <c>SSL Mode=VerifyFull</c> so the access token is only sent to a verified server.
     /// </summary>
     /// <param name="dataSourceBuilder">The NpgsqlDataSourceBuilder to configure.</param>
     /// <param name="credential">The TokenCredential to use for authentication.</param>
     /// <param name="cancellationToken">A cancellation token that can be used to cancel the operation.</param>
     /// <returns>A task that represents the asynchronous operation. The task result contains the configured NpgsqlDataSourceBuilder.</returns>
+    /// <exception cref="InvalidOperationException">The SSL mode is not <see cref="SslMode.VerifyFull"/>.</exception>
     public static async Task<NpgsqlDataSourceBuilder> UseEntraAuthenticationAsync(this NpgsqlDataSourceBuilder dataSourceBuilder, TokenCredential credential, CancellationToken cancellationToken = default)
     {
         Argument.AssertNotNull(dataSourceBuilder, nameof(dataSourceBuilder));
         Argument.AssertNotNull(credential, nameof(credential));
+        EnsureVerifiedTls(dataSourceBuilder.ConnectionStringBuilder);
 
         if (dataSourceBuilder.ConnectionStringBuilder.Username == null)
         {
@@ -98,16 +104,31 @@ public static class EntraIdExtension
 
     private static void SetPasswordProvider(NpgsqlDataSourceBuilder dataSourceBuilder, TokenCredential credential, TokenRequestContext tokenRequestContext)
     {
-        dataSourceBuilder.UsePasswordProvider(_ =>
+        // The Entra access token is a bearer credential; it must only be released over a TLS
+        // connection whose server identity has been verified. The check is repeated per connection
+        // because the connection string may be modified after this method is called.
+        dataSourceBuilder.UsePasswordProvider(settings =>
         {
+            EnsureVerifiedTls(settings);
             var token = credential.GetToken(tokenRequestContext, default);
             return token.Token;
-        }, async (_, ct) =>
+        }, async (settings, ct) =>
         {
+            EnsureVerifiedTls(settings);
             // Use the cancellation token provided by Npgsql for async operations
             var token = await credential.GetTokenAsync(tokenRequestContext, ct).ConfigureAwait(false);
             return token.Token;
         });
+    }
+
+    private static void EnsureVerifiedTls(NpgsqlConnectionStringBuilder settings)
+    {
+        if (settings.SslMode != SslMode.VerifyFull)
+        {
+            throw new InvalidOperationException(
+                $"Entra ID authentication requires 'SSL Mode=VerifyFull' so the access token is only sent to a verified server, but the connection uses 'SSL Mode={settings.SslMode}'. " +
+                "Set 'SSL Mode=VerifyFull' in the connection string.");
+        }
     }
 
     private static void SetUsernameFromToken(NpgsqlDataSourceBuilder dataSourceBuilder, string token)
