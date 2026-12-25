@@ -86,10 +86,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 writer.WritePropertyName("recoveryPointId"u8);
                 writer.WriteStringValue(RecoveryPointId);
             }
-            if (Optional.IsDefined(RecoveryPointOn))
+            if (Optional.IsDefined(PointInTimeOn))
             {
                 writer.WritePropertyName("pointInTime"u8);
-                writer.WriteStringValue(RecoveryPointOn.Value, "O");
+                writer.WriteStringValue(PointInTimeOn.Value, "O");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             Guid recoveryResourceId = default;
             string recoveryPointId = default;
-            DateTimeOffset? recoveryPointOn = default;
+            DateTimeOffset? pointInTimeOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    recoveryPointOn = prop.Value.GetDateTimeOffset("O");
+                    pointInTimeOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecoveryResourceSelection(recoveryResourceId, recoveryPointId, recoveryPointOn, additionalBinaryDataProperties);
+            return new RecoveryResourceSelection(recoveryResourceId, recoveryPointId, pointInTimeOn, additionalBinaryDataProperties);
         }
     }
 }

@@ -26,13 +26,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Initializes a new instance of <see cref="RecoveryResourceSelection"/>. </summary>
         /// <param name="recoveryResourceId"> The GUID identifying the recovery resource within the selected recovery plan. This is not an Azure resource ID or a backup protected item ID. </param>
         /// <param name="recoveryPointId"> An optional recovery point name or full recovery point Azure resource ID. The service verifies ownership against the selected resource's backup protected items. Mutually exclusive with pointInTime and not allowed in Exclude filters. </param>
-        /// <param name="recoveryPointOn"> An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the timestamp is recoverable. </param>
+        /// <param name="pointInTimeOn"> An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the timestamp is recoverable. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryResourceSelection(Guid recoveryResourceId, string recoveryPointId, DateTimeOffset? recoveryPointOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryResourceSelection(Guid recoveryResourceId, string recoveryPointId, DateTimeOffset? pointInTimeOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RecoveryResourceId = recoveryResourceId;
             RecoveryPointId = recoveryPointId;
-            RecoveryPointOn = recoveryPointOn;
+            PointInTimeOn = pointInTimeOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public string RecoveryPointId { get; set; }
 
         /// <summary> An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the timestamp is recoverable. </summary>
-        public DateTimeOffset? RecoveryPointOn { get; set; }
+        public DateTimeOffset? PointInTimeOn { get; set; }
     }
 }
