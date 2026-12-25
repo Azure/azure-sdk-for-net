@@ -185,5 +185,18 @@ namespace Azure.Messaging.ServiceBus.Tests.Management
             Assert.AreEqual(string.Empty, rule.PrimaryKey);
             Assert.AreEqual(string.Empty, rule.SecondaryKey);
         }
+
+        [Test]
+        public void CreateTopicOptionsEqualsObjectDoesNotStackOverflow()
+        {
+            var a = new CreateTopicOptions("topic-a");
+            var b = new CreateTopicOptions("topic-a");
+            var c = new CreateTopicOptions("topic-b");
+
+            Assert.IsTrue(a.Equals((object)b));
+            Assert.IsFalse(a.Equals((object)c));
+            Assert.IsFalse(a.Equals((object)null));
+            Assert.IsFalse(a.Equals("not-options"));
+        }
     }
 }
