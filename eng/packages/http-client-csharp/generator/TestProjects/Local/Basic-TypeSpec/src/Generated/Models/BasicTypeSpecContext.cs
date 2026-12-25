@@ -14,7 +14,10 @@ namespace BasicTypeSpec
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(DataFactoryElementModel))]
+    [ModelReaderWriterBuildable(typeof(ExportStatus))]
     [ModelReaderWriterBuildable(typeof(FriendModel))]
+    [ModelReaderWriterBuildable(typeof(JobResult))]
+    [ModelReaderWriterBuildable(typeof(JobStatus))]
     [ModelReaderWriterBuildable(typeof(ModelWithRequiredNullableProperties))]
     [ModelReaderWriterBuildable(typeof(Plant))]
     [ModelReaderWriterBuildable(typeof(RenamedModel))]

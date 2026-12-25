@@ -14,6 +14,7 @@ using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
+using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.Statements;
 using System;
@@ -80,6 +81,53 @@ namespace Azure.Generator
         private static bool HasStreamingOperation(InputClient client)
             => client.Methods.Any(method => method.Response.Type is InputStreamingType)
                 || client.Children.Any(HasStreamingOperation);
+
+        private Dictionary<OperationTypeCacheKey, TypeProvider?> OperationTypeCache { get; } = [];
+
+        /// <summary>
+        /// Creates the operation type that the protocol methods of <paramref name="method"/> return in place of the protocol
+        /// operation, or returns null when they return the protocol operation unchanged.
+        /// </summary>
+        internal TypeProvider? CreateOperationType(InputServiceMethod method, ClientProvider client)
+        {
+            var cacheKey = new OperationTypeCacheKey(method, client);
+            if (OperationTypeCache.TryGetValue(cacheKey, out var operationType))
+            {
+                return operationType;
+            }
+
+            operationType = CreateOperationTypeCore(method, client);
+            OperationTypeCache.Add(cacheKey, operationType);
+            return operationType;
+        }
+
+        /// <summary>
+        /// Factory method for creating the operation type that the protocol methods of <paramref name="method"/> return in place
+        /// of the protocol operation. By default, a long-running method that selects an operation ID with <c>@lroOperationId</c>
+        /// gets an <see cref="LroOperationProvider"/> that exposes it through <see cref="Operation.Id"/>.
+        /// </summary>
+        /// <param name="method">The service method.</param>
+        /// <param name="client">The client that contains the method's protocol methods.</param>
+        /// <returns>The operation type, or null to return the protocol operation unchanged.</returns>
+        protected virtual TypeProvider? CreateOperationTypeCore(InputServiceMethod method, ClientProvider client)
+            => method is InputLongRunningServiceMethod lro && lro.LongRunningServiceMetadata.OperationIds.Count > 0
+                ? new LroOperationProvider(lro, client)
+                : null;
+
+        private readonly struct OperationTypeCacheKey : IEquatable<OperationTypeCacheKey>
+        {
+            public InputServiceMethod Method { get; }
+            public ClientProvider Client { get; }
+            public OperationTypeCacheKey(InputServiceMethod method, ClientProvider client)
+            {
+                Method = method;
+                Client = client;
+            }
+
+            public bool Equals(OperationTypeCacheKey other) => Method == other.Method && Client == other.Client;
+            public override bool Equals(object? obj) => obj is OperationTypeCacheKey other && Equals(other);
+            public override int GetHashCode() => HashCode.Combine(Method, Client);
+        }
 
         /// <inheritdoc/>
         protected override string BuildServiceName()
