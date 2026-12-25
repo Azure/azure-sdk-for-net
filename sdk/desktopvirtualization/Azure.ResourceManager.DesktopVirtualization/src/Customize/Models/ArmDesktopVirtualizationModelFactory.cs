@@ -61,6 +61,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         /// <param name="iconIndex"></param>
         /// <param name="iconHash"></param>
         /// <param name="iconContent"></param>
+        // Preserve the factory overload shipped in 1.3.2 after the generated overload gained shouldPutShortcutOnDesktop.
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static VirtualApplicationData VirtualApplicationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string objectId, string description, string friendlyName, string filePath, string msixPackageFamilyName, string msixPackageApplicationId, RemoteApplicationType? applicationType, VirtualApplicationCommandLineSetting commandLineSetting, string commandLineArguments, bool? showInPortal, string iconPath, int? iconIndex, string iconHash, BinaryData iconContent)
         {

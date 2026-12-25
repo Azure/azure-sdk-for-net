@@ -32,7 +32,7 @@ This example creates an Azure Virtual Desktop workspace.
 Infrastructure infra = new();
 
 VirtualWorkspace workspace =
-    new(nameof(workspace), VirtualWorkspace.ResourceVersions.V2026_04_01_PREVIEW)
+    new(nameof(workspace), VirtualWorkspace.ResourceVersions.V2026_04_16)
     {
         Description = "Example virtual desktop workspace",
         FriendlyName = "Example workspace",

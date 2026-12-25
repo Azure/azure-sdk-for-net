@@ -23,7 +23,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         private BicepValue<bool> _isCloudPCResource;
         private BicepValue<bool> _showInFeed;
         private BicepValue<string> _oboTenantId;
-        private BicepValue<DesktopVirtualizationDeploymentScope> _deploymentScope;
+        private BicepValue<ReadOnlyDeploymentScope> _deploymentScope;
 
         /// <summary> Creates a new ApplicationGroupProperties. </summary>
         public ApplicationGroupProperties()
@@ -151,7 +151,7 @@ namespace Azure.Provisioning.DesktopVirtualization
         }
 
         /// <summary> Gets the DeploymentScope. </summary>
-        public BicepValue<DesktopVirtualizationDeploymentScope> DeploymentScope
+        public BicepValue<ReadOnlyDeploymentScope> DeploymentScope
         {
             get
             {
@@ -173,7 +173,7 @@ namespace Azure.Provisioning.DesktopVirtualization
             _isCloudPCResource = DefineProperty<bool>(nameof(IsCloudPCResource), new string[] { "cloudPcResource" }, isOutput: true);
             _showInFeed = DefineProperty<bool>(nameof(ShowInFeed), new string[] { "showInFeed" });
             _oboTenantId = DefineProperty<string>(nameof(OboTenantId), new string[] { "oboTenantId" });
-            _deploymentScope = DefineProperty<DesktopVirtualizationDeploymentScope>(nameof(DeploymentScope), new string[] { "deploymentScope" }, isOutput: true);
+            _deploymentScope = DefineProperty<ReadOnlyDeploymentScope>(nameof(DeploymentScope), new string[] { "deploymentScope" }, isOutput: true);
             DefineAdditionalProperties();
         }
 
