@@ -43,7 +43,20 @@ export async function emitManagementCodeModel(
   context.options["emitter-extension-path"] ??= import.meta.url;
   context.options["sdk-context-options"] ??= azureSDKContextOptions;
   context.options["model-namespace"] ??= true;
-  const [, diagnostics] = await emitAzureCodeModel(context, updateCodeModel);
+  // Preserve ARM template names and existing CodeGenType bindings. TCGC's
+  // newer friendly-name substitution uses scoped client names by default;
+  // management keeps source-based template names, not a second naming pass.
+  const emitContext = {
+    ...context,
+    options: {
+      ...context.options,
+      "use-client-name-for-friendly-name-source": false
+    }
+  };
+  const [, diagnostics] = await emitAzureCodeModel(
+    emitContext,
+    updateCodeModel
+  );
   context.program.reportDiagnostics(filterSuppressedDiagnostics(diagnostics));
 
   function updateCodeModel(
