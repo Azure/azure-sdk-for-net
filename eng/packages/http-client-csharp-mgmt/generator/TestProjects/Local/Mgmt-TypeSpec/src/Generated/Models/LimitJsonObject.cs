@@ -35,6 +35,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
         /// <summary> The limit object type. </summary>
         [WirePath("limitObjectType")]
-        public LimitType LimitObjectType { get; internal set; }
+        internal LimitType LimitObjectType { get; set; }
     }
 }
