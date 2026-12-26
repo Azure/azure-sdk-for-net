@@ -41,6 +41,7 @@ namespace Azure.AI.VoiceLive.Tests.Infrastructure
         internal string? ReceivedCommand { get; private set; }
         internal WebSocketCloseStatus? CloseStatus { get; private set; }
         internal bool AcceptProxyTunnels { get; set; }
+        internal Func<string, string>? TransformTextResponse { get; set; }
 
         internal Func<Request, Stream, CancellationToken, Task> Handler { get; set; }
             = (request, stream, cancellationToken) => WriteResponseAsync(stream, 400, null, cancellationToken);
@@ -119,6 +120,10 @@ namespace Azure.AI.VoiceLive.Tests.Infrastructure
                 {
                     case 1:
                         ReceivedCommand = Encoding.UTF8.GetString(payload);
+                        if (TransformTextResponse is { } transform)
+                        {
+                            payload = Encoding.UTF8.GetBytes(transform(ReceivedCommand));
+                        }
                         await WriteFrameAsync(stream, 1, payload, cancellationToken).ConfigureAwait(false);
                         break;
                     case 8:

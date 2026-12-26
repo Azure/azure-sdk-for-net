@@ -136,6 +136,23 @@ namespace Azure.AI.AgentServer.Responses.Models
                     writer.WriteNull("instructions"u8);
                 }
             }
+            if (Optional.IsDefined(SafetyIdentifier, _safetyIdentifierIsDefined))
+            {
+                if (SafetyIdentifier != null)
+                {
+                    writer.WritePropertyName("safety_identifier"u8);
+                    writer.WriteStringValue(SafetyIdentifier);
+                }
+                else
+                {
+                    writer.WriteNull("safety_identifier"u8);
+                }
+            }
+            if (Optional.IsDefined(Image))
+            {
+                writer.WritePropertyName("image"u8);
+                writer.WriteObjectValue(Image, options);
+            }
             if (Optional.IsDefined(PromptCacheKey, _promptCacheKeyIsDefined))
             {
                 if (PromptCacheKey != null)
@@ -234,6 +251,9 @@ namespace Azure.AI.AgentServer.Responses.Models
             string previousResponseId = default;
             bool instructionsIsDefined = false;
             string instructions = default;
+            bool safetyIdentifierIsDefined = false;
+            string safetyIdentifier = default;
+            ImageOptionsParam image = default;
             bool promptCacheKeyIsDefined = false;
             string promptCacheKey = default;
             bool promptCacheRetentionIsDefined = false;
@@ -281,6 +301,26 @@ namespace Azure.AI.AgentServer.Responses.Models
                         continue;
                     }
                     instructions = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("safety_identifier"u8))
+                {
+                    safetyIdentifierIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        safetyIdentifier = null;
+                        continue;
+                    }
+                    safetyIdentifier = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("image"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    image = ImageOptionsParam.DeserializeImageOptionsParam(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("prompt_cache_key"u8))
@@ -337,6 +377,8 @@ namespace Azure.AI.AgentServer.Responses.Models
                 input,
                 previousResponseId,
                 instructions,
+                safetyIdentifier,
+                image,
                 promptCacheKey,
                 promptCacheRetention,
                 promptCacheOptions,
@@ -346,6 +388,7 @@ namespace Azure.AI.AgentServer.Responses.Models
                 _inputIsDefined = inputIsDefined,
                 _previousResponseIdIsDefined = previousResponseIdIsDefined,
                 _instructionsIsDefined = instructionsIsDefined,
+                _safetyIdentifierIsDefined = safetyIdentifierIsDefined,
                 _promptCacheKeyIsDefined = promptCacheKeyIsDefined,
                 _promptCacheRetentionIsDefined = promptCacheRetentionIsDefined,
                 _promptCacheOptionsIsDefined = promptCacheOptionsIsDefined,

@@ -12,7 +12,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary>
     /// Base Job Parameter
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DeployJobContent"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DeployJobContent"/>, <see cref="PublishJobContent"/>, and <see cref="UninstallJobContent"/>.
     /// </summary>
     public abstract partial class EdgeJobContent
     {
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         }
 
         /// <summary> Job type discriminator value. </summary>
-        public EdgeJobType JobType { get; internal set; }
+        internal EdgeJobType JobType { get; set; }
     }
 }

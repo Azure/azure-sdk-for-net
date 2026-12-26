@@ -143,7 +143,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="egressPolicy"> Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`. </param>
         /// <returns> A new <see cref="Agents.HostedAgentDefinition"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static HostedAgentDefinition HostedAgentDefinition(ContentFilterConfiguration contentFilterConfiguration = default, string cpu = default, string memory = default, IDictionary<string, string> environmentVariables = default, ContainerConfiguration containerConfiguration = default, IEnumerable<ProtocolVersionRecord> versions = default, CodeConfiguration codeConfiguration = default, TelemetryConfiguration telemetryConfig = default, SessionConfiguration sessionConfiguration = default, bool? enableMemorySnapshot = default, EgressPolicy egressPolicy = default)
+        public static HostedAgentDefinition HostedAgentDefinition(ContentFilterConfiguration contentFilterConfiguration, string cpu, string memory, IDictionary<string, string> environmentVariables, ContainerConfiguration containerConfiguration, IEnumerable<ProtocolVersionRecord> versions, CodeConfiguration codeConfiguration, TelemetryConfiguration telemetryConfig, SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot, EgressPolicy egressPolicy)
         {
             environmentVariables ??= new ChangeTrackingDictionary<string, string>();
             versions ??= new ChangeTrackingList<ProtocolVersionRecord>();
@@ -6961,10 +6961,10 @@ namespace Azure.AI.Projects.Agents
         /// <summary> The ProjectsAgentVersion. </summary>
         /// <param name="metadata">
         /// Set of 16 key-value pairs that can be attached to an object. This can be
-        ///                         useful for storing additional information about the object in a structured
-        ///                         format, and querying for objects via API or the dashboard.
-        ///                         Keys are strings with a maximum length of 64 characters. Values are strings
-        ///                         with a maximum length of 512 characters.
+        ///                                     useful for storing additional information about the object in a structured
+        ///                                     format, and querying for objects via API or the dashboard.
+        ///                                     Keys are strings with a maximum length of 64 characters. Values are strings
+        ///                                     with a maximum length of 512 characters.
         /// </param>
         /// <param name="id"> The unique identifier of the agent version. </param>
         /// <param name="name"> The name of the agent. Name can be used to retrieve/update/delete the agent. </param>
@@ -6991,10 +6991,10 @@ namespace Azure.AI.Projects.Agents
         /// <summary> The ProjectsAgentVersionCreationOptions. </summary>
         /// <param name="metadata">
         /// Set of 16 key-value pairs that can be attached to an object. This can be
-        ///                         useful for storing additional information about the object in a structured
-        ///                         format, and querying for objects via API or the dashboard.
-        ///                         Keys are strings with a maximum length of 64 characters. Values are strings
-        ///                         with a maximum length of 512 characters.
+        ///                                     useful for storing additional information about the object in a structured
+        ///                                     format, and querying for objects via API or the dashboard.
+        ///                                     Keys are strings with a maximum length of 64 characters. Values are strings
+        ///                                     with a maximum length of 512 characters.
         /// </param>
         /// <param name="description"> A human-readable description of the agent. </param>
         /// <param name="definition"> The agent definition. This can be a workflow, hosted agent, or a simple agent definition. </param>

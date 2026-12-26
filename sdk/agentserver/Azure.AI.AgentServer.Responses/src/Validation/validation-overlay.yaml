@@ -56,7 +56,10 @@ schemas:
 
   # GAP-04 & GAP-05: OpenAI spec FunctionToolParam only requires [name, type].
   # Both "strict" and "parameters" are nullable/optional.
-  FunctionTool:
+  # The OpenAI spec emits the function tool as separate Tool and ToolSearchOutputTool variants.
+  ToolFunctionTool:
+    not_required: ["strict", "parameters"]
+  ToolSearchOutputToolFunctionTool:
     not_required: ["strict", "parameters"]
 
   # GAP-06: "id" is server-assigned for input items. The TypeSpec merged view marks

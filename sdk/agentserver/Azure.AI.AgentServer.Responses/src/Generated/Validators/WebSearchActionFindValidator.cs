@@ -51,10 +51,8 @@ internal static partial class WebSearchActionFindValidator
                 errors.Add(new ValidationError("$.type", $"Value '{typeValProp.GetString()}' is not valid. Allowed: find_in_page"));
         }
 
-        // Required: url
-        if (!element.TryGetProperty("url", out var urlProp))
-            errors.Add(new ValidationError("$.url", "Required property 'url' is missing"));
-        else
+        // Optional: url
+        if (element.TryGetProperty("url", out var urlProp) && urlProp.ValueKind != JsonValueKind.Null)
         {
             if (urlProp.ValueKind != JsonValueKind.String)
                 errors.Add(new ValidationError("$.url", $"Expected string, got {urlProp.ValueKind}"));

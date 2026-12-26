@@ -16,7 +16,7 @@ public class OutputItemFileSearchCallBuilder : OutputItemBuilder<OutputItemFileS
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemFileSearchCallBuilder"/>.
     /// </summary>
-    internal OutputItemFileSearchCallBuilder(ResponseEventStream stream, long outputIndex, string itemId)
+    internal OutputItemFileSearchCallBuilder(ResponseEventStream stream, int outputIndex, string itemId)
         : base(stream, outputIndex, itemId)
     {
     }
@@ -49,7 +49,7 @@ public class OutputItemFileSearchCallBuilder : OutputItemBuilder<OutputItemFileS
     /// <returns>A <see cref="ResponseFileSearchCallInProgressEvent"/>.</returns>
     public virtual ResponseFileSearchCallInProgressEvent EmitInProgress()
     {
-        return new ResponseFileSearchCallInProgressEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseFileSearchCallInProgressEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
@@ -58,7 +58,7 @@ public class OutputItemFileSearchCallBuilder : OutputItemBuilder<OutputItemFileS
     /// <returns>A <see cref="ResponseFileSearchCallSearchingEvent"/>.</returns>
     public virtual ResponseFileSearchCallSearchingEvent EmitSearching()
     {
-        return new ResponseFileSearchCallSearchingEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseFileSearchCallSearchingEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
@@ -67,7 +67,7 @@ public class OutputItemFileSearchCallBuilder : OutputItemBuilder<OutputItemFileS
     /// <returns>A <see cref="ResponseFileSearchCallCompletedEvent"/>.</returns>
     public virtual ResponseFileSearchCallCompletedEvent EmitCompleted()
     {
-        return new ResponseFileSearchCallCompletedEvent { SequenceNumber = (int)(_stream.NextSequenceNumber()), OutputIndex = (int)(_outputIndex), ItemId = _itemId };
+        return new ResponseFileSearchCallCompletedEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>

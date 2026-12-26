@@ -49,7 +49,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Converts a string to a <see cref="ModerationEntryType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ModerationEntryType?(string value) => value == null ? null : new ModerationEntryType(value);
+        public static implicit operator ModerationEntryType?(string value) => value == null ? (ModerationEntryType?)null : new ModerationEntryType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

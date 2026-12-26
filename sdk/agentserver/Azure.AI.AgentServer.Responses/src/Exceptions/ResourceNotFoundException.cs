@@ -24,12 +24,12 @@ public class ResourceNotFoundException : Exception
     /// </summary>
     /// <param name="message">A description of the missing resource.</param>
     /// <param name="code">An error code identifying the kind of failure, or <c>null</c>.</param>
-    /// <param name="param">The name of the parameter that identifies the missing resource, or <c>null</c>.</param>
-    public ResourceNotFoundException(string message, string? code, string? param)
+    /// <param name="paramName">The name of the parameter that identifies the missing resource, or <c>null</c>.</param>
+    public ResourceNotFoundException(string message, string? code, string? paramName)
         : base(message)
     {
         Code = code;
-        Param = param;
+        ParamName = paramName;
     }
 
     /// <summary>
@@ -51,5 +51,5 @@ public class ResourceNotFoundException : Exception
     /// <summary>
     /// Gets the name of the parameter that identifies the missing resource, if applicable.
     /// </summary>
-    public string? Param { get; }
+    public string? ParamName { get; }
 }

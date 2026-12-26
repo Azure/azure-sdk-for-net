@@ -75,14 +75,48 @@ namespace Azure.Generator.Management.Tests.Providers
         public void GetTestProjectFileContentPreservesTestSettingsAndSourceReference()
         {
             var scaffolding = new TestableNewManagementProjectScaffolding();
-            var project = XElement.Parse(scaffolding.TestGetTestProjectFileContent());
+            string originalOutputDir = ManagementClientGenerator.Instance.Configuration.OutputDirectory;
             string packageName = ManagementClientGenerator.Instance.Configuration.PackageName;
 
-            Assert.That(project.Descendants("TargetFrameworks").Single().Value, Is.EqualTo("$(RequiredTargetFrameworks)"));
-            Assert.That(project.Descendants("IsTestProject").Single().Value, Is.EqualTo("true"));
-            var sourceReference = project.Descendants("ProjectReference")
-                .Single(reference => (string?)reference.Attribute("Include") == $@"..\src\{packageName}.csproj");
-            Assert.That(sourceReference.Attribute("Condition"), Is.Null);
+            try
+            {
+                SetOutputDirectory(@"C:\repo\eng\test\" + packageName);
+                var project = XElement.Parse(scaffolding.TestGetTestProjectFileContent());
+
+                Assert.That(project.Descendants("TargetFrameworks").Single().Value, Is.EqualTo("$(RequiredTargetFrameworks)"));
+                Assert.That(project.Descendants("IsTestProject").Single().Value, Is.EqualTo("true"));
+                var sourceReference = project.Descendants("ProjectReference")
+                    .Single(reference => (string?)reference.Attribute("Include") == $@"..\src\{packageName}.csproj");
+                Assert.That(sourceReference.Attribute("Condition"), Is.Null);
+            }
+            finally
+            {
+                SetOutputDirectory(originalOutputDir);
+            }
+        }
+
+        [Test]
+        public void GetTestProjectFileContentOmitsTestSettingsForSdkOutput()
+        {
+            var scaffolding = new TestableNewManagementProjectScaffolding();
+            string originalOutputDir = ManagementClientGenerator.Instance.Configuration.OutputDirectory;
+            string packageName = ManagementClientGenerator.Instance.Configuration.PackageName;
+
+            try
+            {
+                SetOutputDirectory(@"C:\repo\sdk\test\" + packageName);
+                var project = XElement.Parse(scaffolding.TestGetTestProjectFileContent());
+
+                Assert.That(project.Elements("PropertyGroup"), Is.Empty);
+                Assert.That(project.Descendants("TargetFrameworks"), Is.Empty);
+                Assert.That(project.Descendants("IsTestProject"), Is.Empty);
+                Assert.That(project.Descendants("ProjectReference").Any(reference =>
+                    (string?)reference.Attribute("Include") == $@"..\src\{packageName}.csproj"), Is.True);
+            }
+            finally
+            {
+                SetOutputDirectory(originalOutputDir);
+            }
         }
 
         [Test]

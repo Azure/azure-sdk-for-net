@@ -57,7 +57,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Converts a string to a <see cref="PromptCacheDiagnosticsType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PromptCacheDiagnosticsType?(string value) => value == null ? null : new PromptCacheDiagnosticsType(value);
+        public static implicit operator PromptCacheDiagnosticsType?(string value) => value == null ? (PromptCacheDiagnosticsType?)null : new PromptCacheDiagnosticsType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

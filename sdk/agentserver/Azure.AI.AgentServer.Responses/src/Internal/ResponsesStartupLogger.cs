@@ -39,11 +39,11 @@ internal sealed class ResponsesStartupLogger : IHostedService
 
         _logger.LogInformation(
             "Responses protocol configuration: StorageProvider={StorageProvider} DefaultModel={DefaultModel} " +
-            "DefaultFetchHistoryCount={DefaultFetchHistoryCount} EventStreamTtl={EventStreamTtl}",
+            "DefaultFetchHistoryCount={DefaultFetchHistoryCount} EventStreamTimeToLive={EventStreamTimeToLive}",
             _provider.GetType().Name,
             opts.DefaultModel ?? "(not set)",
             opts.DefaultFetchHistoryCount,
-            providerOpts.EventStreamTtl);
+            providerOpts.EventStreamTimeToLive);
 
         if (_credentialFallback is { } fallback)
         {
@@ -67,7 +67,7 @@ internal sealed class ResponsesStartupLogger : IHostedService
             }
         }
 
-        if (opts.ResilientBackground || opts.SteerableConversations)
+        if (opts.IsResilientBackgroundEnabled || opts.IsSteeringEnabled)
         {
             _logger.LogInformation(
                 "Responses resilience is enabled; stored responses use durable tasks and startup recovery.");
@@ -76,7 +76,7 @@ internal sealed class ResponsesStartupLogger : IHostedService
         {
             _logger.LogWarning(
                 "Responses resilience is disabled; stored responses run in-process and are not recovered after an ungraceful crash. " +
-                "Enable ResilientBackground or SteerableConversations to opt in.");
+                "Enable IsResilientBackgroundEnabled or IsSteeringEnabled to opt in.");
         }
 
         return Task.CompletedTask;

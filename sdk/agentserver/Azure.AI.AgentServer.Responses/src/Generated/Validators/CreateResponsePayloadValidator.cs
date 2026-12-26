@@ -31,6 +31,11 @@ internal static partial class CreateResponsePayloadValidator
             return ValidationResult.Failure(errors);
         }
 
+        // Optional: access_programs
+        if (element.TryGetProperty("access_programs", out var accessProgramsProp))
+        {
+        }
+
         // Optional: agent
         if (element.TryGetProperty("agent", out var agentProp))
         {
@@ -67,6 +72,13 @@ internal static partial class CreateResponsePayloadValidator
                 errors.Add(new ValidationError("$.background", $"Expected boolean, got {backgroundProp.ValueKind}"));
         }
 
+        // Optional: background_options
+        if (element.TryGetProperty("background_options", out var backgroundOptionsProp))
+        {
+            if (backgroundOptionsProp.ValueKind != JsonValueKind.Object)
+                errors.Add(new ValidationError("$.background_options", $"Expected object, got {backgroundOptionsProp.ValueKind}"));
+        }
+
         // Optional: context_management
         if (element.TryGetProperty("context_management", out var contextManagementProp) && contextManagementProp.ValueKind != JsonValueKind.Null)
         {
@@ -79,6 +91,11 @@ internal static partial class CreateResponsePayloadValidator
         {
             if (conversationProp.ValueKind != JsonValueKind.String && conversationProp.ValueKind != JsonValueKind.Object)
                 errors.Add(new ValidationError("$.conversation", $"Expected string or object, got {conversationProp.ValueKind}"));
+        }
+
+        // Optional: image
+        if (element.TryGetProperty("image", out var imageProp))
+        {
         }
 
         // Optional: include
@@ -342,7 +359,7 @@ internal static partial class CreateResponsePayloadValidator
         }
 
         // Optional: user
-        if (element.TryGetProperty("user", out var userProp))
+        if (element.TryGetProperty("user", out var userProp) && userProp.ValueKind != JsonValueKind.Null)
         {
             if (userProp.ValueKind != JsonValueKind.String)
                 errors.Add(new ValidationError("$.user", $"Expected string, got {userProp.ValueKind}"));

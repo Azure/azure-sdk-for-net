@@ -4,11 +4,11 @@ A steerable resilient handler with **no** upstream framework. It demonstrates ho
 the cancellation policy and the crash-recovery contract compose when steering,
 client cancel, and shutdown interleave with crash recovery.
 
-Options: `ResilientBackground = true`, `SteerableConversations = true`.
+Options: `IsResilientBackgroundEnabled = true`, `IsSteeringEnabled = true`.
 
 Differences from Sample 19:
 
-- `SteerableConversations = true` — each new turn supersedes the prior one; the
+- `IsSteeringEnabled = true` — each new turn supersedes the prior one; the
   prior turn's handler observes its cancellation token set with **no** cause flag
   (steering pressure — neither `IsClientCancelled` nor `IsShutdownRequested` is set).
 - A single message item per turn (no phases). Recovery within a turn does not try
@@ -121,7 +121,7 @@ public class ResilientSteeringHandler : ResponseHandler
 
                 // Steering pressure: end this turn cleanly with partial content so it is
                 // valid context for the superseding turn.
-                foreach (var evt in stream.OutputItemMessage(partial.ToString()))
+                foreach (var evt in stream.EmitOutputItemMessage(partial.ToString()))
                 {
                     yield return evt;
                 }
@@ -133,7 +133,7 @@ public class ResilientSteeringHandler : ResponseHandler
             partial.Append(word).Append(' ');
         }
 
-        foreach (var evt in stream.OutputItemMessage(partial.ToString()))
+        foreach (var evt in stream.EmitOutputItemMessage(partial.ToString()))
         {
             yield return evt;
         }
@@ -149,8 +149,8 @@ public class ResilientSteeringHandler : ResponseHandler
 AgentHost.CreateBuilder()
     .AddResponses<ResilientSteeringHandler>(o =>
     {
-        o.ResilientBackground = true;
-        o.SteerableConversations = true;
+        o.IsResilientBackgroundEnabled = true;
+        o.IsSteeringEnabled = true;
     })
     .Build()
     .Run();
@@ -158,7 +158,7 @@ AgentHost.CreateBuilder()
 
 ## Steering without crash re-invocation
 
-Steering can run without `ResilientBackground` or a separate Core task opt-in.
+Steering can run without `IsResilientBackgroundEnabled` or a separate Core task opt-in.
 The Core task runtime still persists queued turns and performs mark-failed recovery
 for an interrupted background response, but does **not** re-invoke its handler.
 The resilient configuration above remains appropriate when an interrupted
@@ -166,7 +166,7 @@ handler must resume. To enable steering only:
 
 ```C# Snippet:Responses_Sample20_SteeringOnly_StartServer
 AgentHost.CreateBuilder()
-    .AddResponses<ResilientSteeringHandler>(o => o.SteerableConversations = true)
+    .AddResponses<ResilientSteeringHandler>(o => o.IsSteeringEnabled = true)
     .Build()
     .Run();
 ```

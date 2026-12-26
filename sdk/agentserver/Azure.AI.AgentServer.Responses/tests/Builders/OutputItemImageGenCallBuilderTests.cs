@@ -18,16 +18,16 @@ public class OutputItemImageGenCallBuilderTests
     public void AddImageGenCall_ReturnsOutputItemImageGenCallBuilder()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         Assert.That(builder, Is.Not.Null);
-        XAssert.IsType<OutputItemImageGenCallBuilder>(builder);
+        XAssert.IsType<OutputItemImageGenerationCallBuilder>(builder);
     }
 
     [Test]
     public void AddImageGenCall_GeneratesItemIdWithIgPrefix()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         XAssert.StartsWith("ig_", builder.ItemId);
     }
 
@@ -35,7 +35,7 @@ public class OutputItemImageGenCallBuilderTests
     public void EmitAdded_ContainsInProgressImageGenItem()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         var evt = builder.EmitAdded();
         var item = XAssert.IsType<OutputItemImageGenToolCall>(evt.Item);
         Assert.That(item.Id, Is.EqualTo(builder.ItemId));
@@ -46,7 +46,7 @@ public class OutputItemImageGenCallBuilderTests
     public void EmitInProgress_ReturnsCorrectEventType()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         var evt = builder.EmitInProgress();
         XAssert.IsType<ResponseImageGenCallInProgressEvent>(evt);
         Assert.That(evt.ItemId, Is.EqualTo(builder.ItemId));
@@ -57,7 +57,7 @@ public class OutputItemImageGenCallBuilderTests
     public void EmitGenerating_ReturnsCorrectEventType()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         var evt = builder.EmitGenerating();
         XAssert.IsType<ResponseImageGenCallGeneratingEvent>(evt);
         Assert.That(evt.ItemId, Is.EqualTo(builder.ItemId));
@@ -68,7 +68,7 @@ public class OutputItemImageGenCallBuilderTests
     public void EmitPartialImage_ReturnsPartialImageEvent()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         var evt = builder.EmitPartialImage("YmFzZTY0ZGF0YQ==");
         XAssert.IsType<ResponseImageGenCallPartialImageEvent>(evt);
         Assert.That(Convert.ToBase64String(evt.PartialImageBytes.ToArray()), Is.EqualTo("YmFzZTY0ZGF0YQ=="));
@@ -80,7 +80,7 @@ public class OutputItemImageGenCallBuilderTests
     public void EmitPartialImage_FirstIndexIsZero()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         var evt = builder.EmitPartialImage("ZGF0YTE=");
         Assert.That(evt.PartialImageIndex, Is.EqualTo(0));
     }
@@ -89,7 +89,7 @@ public class OutputItemImageGenCallBuilderTests
     public void EmitPartialImage_IncrementsPartialImageIndex()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         var p0 = builder.EmitPartialImage("ZGF0YTA=");
         var p1 = builder.EmitPartialImage("ZGF0YTE=");
         var p2 = builder.EmitPartialImage("ZGF0YTI=");
@@ -102,7 +102,7 @@ public class OutputItemImageGenCallBuilderTests
     public void EmitCompleted_ReturnsCorrectEventType()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         var evt = builder.EmitCompleted();
         XAssert.IsType<ResponseImageGenCallCompletedEvent>(evt);
         Assert.That(evt.ItemId, Is.EqualTo(builder.ItemId));
@@ -112,7 +112,7 @@ public class OutputItemImageGenCallBuilderTests
     public void EmitDone_ContainsCompletedImageGenItemWithResult()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         builder.EmitAdded();
         builder.EmitCompleted();
         var evt = builder.EmitDone("dGVzdC1pbWFnZS1kYXRh");
@@ -126,7 +126,7 @@ public class OutputItemImageGenCallBuilderTests
     public void AllMethods_ShareMonotonicSequenceNumbers()
     {
         var stream = CreateStream();
-        var builder = stream.AddOutputItemImageGenCall();
+        var builder = stream.AddOutputItemImageGenerationCall();
         var added = builder.EmitAdded();              // 0
         var inProg = builder.EmitInProgress();        // 1
         var generating = builder.EmitGenerating();    // 2

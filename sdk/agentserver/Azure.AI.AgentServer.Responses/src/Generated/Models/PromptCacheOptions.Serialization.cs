@@ -136,7 +136,7 @@ namespace Azure.AI.AgentServer.Responses.Models
             {
                 return null;
             }
-            PromptCacheTTLEnum ttl = default;
+            PromptCacheOptionsTtl ttl = default;
             PromptCacheModeEnum mode = default;
             bool comparisonResponseIdIsDefined = false;
             string comparisonResponseId = default;
@@ -145,7 +145,7 @@ namespace Azure.AI.AgentServer.Responses.Models
             {
                 if (prop.NameEquals("ttl"u8))
                 {
-                    ttl = prop.Value.GetString().ToPromptCacheTTLEnum();
+                    ttl = prop.Value.GetString().ToPromptCacheOptionsTtl();
                     continue;
                 }
                 if (prop.NameEquals("mode"u8))

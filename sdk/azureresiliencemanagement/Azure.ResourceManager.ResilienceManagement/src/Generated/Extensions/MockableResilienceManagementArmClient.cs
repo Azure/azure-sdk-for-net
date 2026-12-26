@@ -162,6 +162,50 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
             return await GetRecoveryPlans(scope).GetAsync(recoveryPlanName, cancellationToken).ConfigureAwait(false);
         }
 
+        /// <summary> Gets an object representing a <see cref="RecoveryConfigurationProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="RecoveryConfigurationProfileResource"/> object. </returns>
+        public virtual RecoveryConfigurationProfileResource GetRecoveryConfigurationProfileResource(ResourceIdentifier id)
+        {
+            return new RecoveryConfigurationProfileResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="RecoveryConfigurationProfileCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="RecoveryConfigurationProfileResource"/> objects. </returns>
+        public virtual RecoveryConfigurationProfileCollection GetRecoveryConfigurationProfiles(ResourceIdentifier scope)
+        {
+            return new RecoveryConfigurationProfileCollection(Client, scope);
+        }
+
+        /// <summary> Gets a recovery configuration profile. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
+
+            return GetRecoveryConfigurationProfiles(scope).Get(recoveryConfigurationProfileName, cancellationToken);
+        }
+
+        /// <summary> Gets a recovery configuration profile. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
+
+            return await GetRecoveryConfigurationProfiles(scope).GetAsync(recoveryConfigurationProfileName, cancellationToken).ConfigureAwait(false);
+        }
+
         /// <summary> Gets an object representing a <see cref="RecoveryMembersResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="RecoveryMembersResource"/> object. </returns>

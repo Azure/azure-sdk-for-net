@@ -15,21 +15,79 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Tests
         [TestCase('\uFFFD')]
         [TestCase('\uD800')]
         [TestCase('\uDC00')]
-        public void ValidateRoomJoinIdentifierRejectsInvalidCharacters(char character)
+        public void ValidateIdentifierRejectsInvalidCharacters(char character)
         {
             var exception = Assert.Throws<ArgumentException>(() =>
-                Utilities.ValidateRoomJoinIdentifier("room-" + character + "-suffix", "Room"));
+                Utilities.ValidateIdentifier("room-" + character + "-suffix", "Room"));
 
             Assert.AreEqual("Room", exception.ParamName);
+        }
+
+        // Some test values cannot be expressed as attribute arguments.
+        private static readonly string[] InvalidCharacterSequences = { "room\uD800", "\uDC00\uD800", "\uD800\uD800\uDC00" };
+
+        [TestCaseSource(nameof(InvalidCharacterSequences))]
+        public void ValidateIdentifierRejectsInvalidSequences(string name)
+        {
+            Assert.Throws<ArgumentException>(() => Utilities.ValidateIdentifier(name, "Room"));
         }
 
         [TestCase("房间\U0001F600")]
         [TestCase(@"literal-\ud800")]
         [TestCase(null)]
         [TestCase("")]
-        public void ValidateRoomJoinIdentifierAllowsValidNames(string name)
+        public void ValidateIdentifierAllowsValidNames(string name)
         {
-            Assert.DoesNotThrow(() => Utilities.ValidateRoomJoinIdentifier(name, "Room"));
+            Assert.DoesNotThrow(() => Utilities.ValidateIdentifier(name, "Room"));
+        }
+
+        [TestCase('\uFFFD')]
+        [TestCase('\uD800')]
+        [TestCase('\uDC00')]
+        public void GetGroupNameRejectsInvalidNamespace(char invalid)
+        {
+            var exception = Assert.Throws<ArgumentException>(() => Utilities.GetGroupNameByNamespace("/" + invalid));
+            Assert.AreEqual("Namespace", exception.ParamName);
+
+            exception = Assert.Throws<ArgumentException>(() => Utilities.GetGroupNameByNamespaceRoom("/" + invalid, "rm"));
+            Assert.AreEqual("Namespace", exception.ParamName);
+        }
+
+        [TestCase('\uFFFD')]
+        [TestCase('\uD800')]
+        [TestCase('\uDC00')]
+        public void GetGroupNameRejectsInvalidRoom(char character)
+        {
+            var invalid = character.ToString();
+            var exception = Assert.Throws<ArgumentException>(() => Utilities.GetGroupNameByNamespaceRoom("/ns", "rm" + invalid));
+            Assert.AreEqual("Room", exception.ParamName);
+
+            exception = Assert.Throws<ArgumentException>(() => Utilities.GetGroupNameByNamespaceRoom("/ns", invalid, "SocketId"));
+            Assert.AreEqual("SocketId", exception.ParamName);
+        }
+
+        [Test]
+        public void GetGroupNameKeepsValidNamesUnchanged()
+        {
+            Assert.AreEqual("0~L25z~", Utilities.GetGroupNameByNamespace("/ns"));
+            Assert.AreEqual("0~L25z~cm0x", Utilities.GetGroupNameByNamespaceRoom("/ns", "rm1"));
+            Assert.AreEqual("0~L25z~5oi_6Ze08J-YgA", Utilities.GetGroupNameByNamespaceRoom("/ns", "房间\U0001F600"));
+        }
+
+        [TestCase('\uFFFD')]
+        [TestCase('\uD800')]
+        [TestCase('\uDC00')]
+        public void GenerateRoomFilterRejectsInvalidRoomLists(char character)
+        {
+            var invalid = character.ToString();
+            var exception = Assert.Throws<ArgumentException>(() => Utilities.GenerateRoomFilter("/ns", new[] { "rm1", invalid }, null, false));
+            Assert.AreEqual("Rooms", exception.ParamName);
+
+            exception = Assert.Throws<ArgumentException>(() => Utilities.GenerateRoomFilter("/ns", new[] { "rm1" }, new[] { "ex1", invalid }, false));
+            Assert.AreEqual("ExceptRooms", exception.ParamName);
+
+            exception = Assert.Throws<ArgumentException>(() => Utilities.GenerateRoomFilter("/" + invalid, null, null, true));
+            Assert.AreEqual("Namespace", exception.ParamName);
         }
 
         public static IEnumerable<TestCaseData> GenerateRoomFilterTestCases()

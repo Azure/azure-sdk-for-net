@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Samples
             string schemaVersionName = "1.0.0";
             EdgeSchemaVersionData data = new EdgeSchemaVersionData
             {
-                Properties = new EdgeSchemaVersionProperties("uiaqdwsi"),
+                Properties = EdgeSchemaVersionProperties.FromValueData(BinaryData.FromObjectAsJson("uiaqdwsi")),
             };
             ArmOperation<EdgeSchemaVersionResource> lro = await collection.CreateOrUpdateAsync(WaitUntil.Completed, schemaVersionName, data);
             EdgeSchemaVersionResource result = lro.Value;

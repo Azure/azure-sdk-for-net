@@ -9,6 +9,7 @@
 ### Bugs Fixed
 
 - Improved validation of upstream requests.
+- Strengthened identifier validation for room names, namespaces, and socket IDs across all Socket.IO output actions.
 
 ### Other Changes
 

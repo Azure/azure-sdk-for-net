@@ -72,7 +72,7 @@ internal sealed class InMemoryResponsesProvider : ResponsesProvider, IDisposable
     /// <param name="timeProvider">Time provider for clock and timer operations.</param>
     public InMemoryResponsesProvider(IOptions<InMemoryProviderOptions> options, TimeProvider timeProvider)
     {
-        _eventStreamTtl = options.Value.EventStreamTtl;
+        _eventStreamTtl = options.Value.EventStreamTimeToLive;
         _timeProvider = timeProvider;
 
         var evictionInterval = TimeSpan.FromSeconds(Math.Max(Math.Min(_eventStreamTtl.TotalSeconds / 4, 30), 1));
@@ -82,16 +82,16 @@ internal sealed class InMemoryResponsesProvider : ResponsesProvider, IDisposable
 
     /// <inheritdoc/>
     public override Task CreateResponseAsync(
-        CreateResponsePersistRequest request,
+        ResponseCreationContent content,
         PlatformContext context,
         CancellationToken cancellationToken = default)
     {
         var store = GetStore(context, cancellationToken);
         lock (store)
         {
-            var response = request.Response;
-            var inputItems = request.InputItems;
-            var historyItemIds = request.HistoryItemIds;
+            var response = content.Response;
+            var inputItems = content.InputItems;
+            var historyItemIds = content.HistoryItemIds;
 
             if (store.DeletedResponseIds.Contains(response.Id) || !store.Responses.TryAdd(response.Id, response))
             {

@@ -60,7 +60,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
             // Resilient background responses are composed on the Core durable-task /
             // event-stream primitives; enabling the option is all the handler needs.
             AgentHost.CreateBuilder()
-                .AddResponses<ResilientStreamingHandler>(o => o.ResilientBackground = true)
+                .AddResponses<ResilientStreamingHandler>(o => o.IsResilientBackgroundEnabled = true)
                 .Build()
                 .Run();
 
@@ -76,8 +76,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
             AgentHost.CreateBuilder()
                 .AddResponses<ResilientSteeringHandler>(o =>
                 {
-                    o.ResilientBackground = true;
-                    o.SteerableConversations = true;
+                    o.IsResilientBackgroundEnabled = true;
+                    o.IsSteeringEnabled = true;
                 })
                 .Build()
                 .Run();
@@ -92,7 +92,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
             #region Snippet:Responses_Sample20_SteeringOnly_StartServer
 
             AgentHost.CreateBuilder()
-                .AddResponses<ResilientSteeringHandler>(o => o.SteerableConversations = true)
+                .AddResponses<ResilientSteeringHandler>(o => o.IsSteeringEnabled = true)
                 .Build()
                 .Run();
 
@@ -110,8 +110,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
             AgentHost.CreateBuilder()
                 .AddResponses<ResilientMultiTurnHandler>(o =>
                 {
-                    o.ResilientBackground = true;
-                    o.SteerableConversations = false;
+                    o.IsResilientBackgroundEnabled = true;
+                    o.IsSteeringEnabled = false;
                 })
                 .Build()
                 .Run();
@@ -171,7 +171,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     };
 
                     // Emit one complete message output item for this phase.
-                    foreach (var evt in stream.OutputItemMessage(text))
+                    foreach (var evt in stream.EmitOutputItemMessage(text))
                     {
                         yield return evt;
                     }
@@ -280,7 +280,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
                         // Steering pressure: end this turn cleanly with partial content so it is
                         // valid context for the superseding turn.
-                        foreach (var evt in stream.OutputItemMessage(partial.ToString()))
+                        foreach (var evt in stream.EmitOutputItemMessage(partial.ToString()))
                         {
                             yield return evt;
                         }
@@ -292,7 +292,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     partial.Append(word).Append(' ');
                 }
 
-                foreach (var evt in stream.OutputItemMessage(partial.ToString()))
+                foreach (var evt in stream.EmitOutputItemMessage(partial.ToString()))
                 {
                     yield return evt;
                 }

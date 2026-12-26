@@ -80,7 +80,7 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <summary> Converts a string to a <see cref="IncludeEnum"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IncludeEnum?(string value) => value == null ? null : new IncludeEnum(value);
+        public static implicit operator IncludeEnum?(string value) => value == null ? (IncludeEnum?)null : new IncludeEnum(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
