@@ -131,9 +131,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 return null;
             }
-            ComputeBulkActionsLinuxVMGuestPatchMode? patchMode = default;
+            ComputeBulkActionsLinuxVmGuestPatchMode? patchMode = default;
             ComputeBulkActionsLinuxPatchAssessmentMode? assessmentMode = default;
-            ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default;
+            ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    patchMode = new ComputeBulkActionsLinuxVMGuestPatchMode(prop.Value.GetString());
+                    patchMode = new ComputeBulkActionsLinuxVmGuestPatchMode(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("assessmentMode"u8))
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    automaticByPlatformSettings = ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings.DeserializeComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformSettings(prop.Value, options);
+                    automaticByPlatformSettings = ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings.DeserializeComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformSettings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

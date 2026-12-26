@@ -12,7 +12,7 @@ using Azure.ResourceManager.Cdn;
 namespace Azure.ResourceManager.Cdn.Models
 {
     /// <summary></summary>
-    internal readonly partial struct DeliveryRuleConditionParametersType : IEquatable<DeliveryRuleConditionParametersType>
+    public readonly partial struct DeliveryRuleConditionParametersType : IEquatable<DeliveryRuleConditionParametersType>
     {
         private readonly string _value;
         private const string DeliveryRuleRemoteAddressConditionParametersValue = "DeliveryRuleRemoteAddressConditionParameters";

@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     public partial class CodelessApiPollingDataConnector : SecurityInsightsDataConnectorData
     {
         /// <summary> Initializes a new instance of <see cref="CodelessApiPollingDataConnector"/>. </summary>
-        public CodelessApiPollingDataConnector() : base(DataConnectorKind.APIPolling)
+        public CodelessApiPollingDataConnector() : base(DataConnectorKind.ApiPolling)
         {
         }
 

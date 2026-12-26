@@ -346,7 +346,7 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         public static EasyAuthMicrosoftEntraIdAuthInfo EasyAuthMicrosoftEntraIdAuthInfo(LinkerAuthMode? authMode = default, string clientId = default, string secret = default, LinkerDeleteOrUpdateBehavior? deleteOrUpdateBehavior = default)
         {
             return new EasyAuthMicrosoftEntraIdAuthInfo(
-                LinkerAuthType.EasyAuthMicrosoftEntraID,
+                LinkerAuthType.EasyAuthMicrosoftEntraId,
                 authMode,
                 default,
                 clientId,

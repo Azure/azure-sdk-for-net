@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> The enumerated property types for batch deployments. </summary>
-    internal readonly partial struct BatchDeploymentConfigurationType : IEquatable<BatchDeploymentConfigurationType>
+    public readonly partial struct BatchDeploymentConfigurationType : IEquatable<BatchDeploymentConfigurationType>
     {
         private readonly string _value;
         private const string ModelValue = "Model";

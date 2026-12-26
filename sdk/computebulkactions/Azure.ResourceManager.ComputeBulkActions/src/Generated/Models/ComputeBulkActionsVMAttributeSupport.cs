@@ -12,7 +12,7 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> VMSizes supported by Azure VMs. Included is a union of Excluded and Required. </summary>
-    public readonly partial struct ComputeBulkActionsVMAttributeSupport : IEquatable<ComputeBulkActionsVMAttributeSupport>
+    public readonly partial struct ComputeBulkActionsVmAttributeSupport : IEquatable<ComputeBulkActionsVmAttributeSupport>
     {
         private readonly string _value;
         /// <summary> All VMSizes having the feature support will be excluded. </summary>
@@ -22,10 +22,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> Only the VMSizes having the feature support will be used. </summary>
         private const string RequiredValue = "Required";
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMAttributeSupport"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmAttributeSupport"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ComputeBulkActionsVMAttributeSupport(string value)
+        public ComputeBulkActionsVmAttributeSupport(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -33,38 +33,38 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> All VMSizes having the feature support will be excluded. </summary>
-        public static ComputeBulkActionsVMAttributeSupport Excluded { get; } = new ComputeBulkActionsVMAttributeSupport(ExcludedValue);
+        public static ComputeBulkActionsVmAttributeSupport Excluded { get; } = new ComputeBulkActionsVmAttributeSupport(ExcludedValue);
 
         /// <summary>  VMSizes that have the feature support and that do not have the feature support will be used. Included is a union of Excluded and Required. </summary>
-        public static ComputeBulkActionsVMAttributeSupport Included { get; } = new ComputeBulkActionsVMAttributeSupport(IncludedValue);
+        public static ComputeBulkActionsVmAttributeSupport Included { get; } = new ComputeBulkActionsVmAttributeSupport(IncludedValue);
 
         /// <summary> Only the VMSizes having the feature support will be used. </summary>
-        public static ComputeBulkActionsVMAttributeSupport Required { get; } = new ComputeBulkActionsVMAttributeSupport(RequiredValue);
+        public static ComputeBulkActionsVmAttributeSupport Required { get; } = new ComputeBulkActionsVmAttributeSupport(RequiredValue);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsVMAttributeSupport"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsVmAttributeSupport"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ComputeBulkActionsVMAttributeSupport left, ComputeBulkActionsVMAttributeSupport right) => left.Equals(right);
+        public static bool operator ==(ComputeBulkActionsVmAttributeSupport left, ComputeBulkActionsVmAttributeSupport right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsVMAttributeSupport"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsVmAttributeSupport"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ComputeBulkActionsVMAttributeSupport left, ComputeBulkActionsVMAttributeSupport right) => !left.Equals(right);
+        public static bool operator !=(ComputeBulkActionsVmAttributeSupport left, ComputeBulkActionsVmAttributeSupport right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsVMAttributeSupport"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsVmAttributeSupport"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsVMAttributeSupport(string value) => new ComputeBulkActionsVMAttributeSupport(value);
+        public static implicit operator ComputeBulkActionsVmAttributeSupport(string value) => new ComputeBulkActionsVmAttributeSupport(value);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsVMAttributeSupport"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsVmAttributeSupport"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsVMAttributeSupport?(string value) => value == null ? (ComputeBulkActionsVMAttributeSupport?)null : new ComputeBulkActionsVMAttributeSupport(value);
+        public static implicit operator ComputeBulkActionsVmAttributeSupport?(string value) => value == null ? (ComputeBulkActionsVmAttributeSupport?)null : new ComputeBulkActionsVmAttributeSupport(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ComputeBulkActionsVMAttributeSupport other && Equals(other);
+        public override bool Equals(object obj) => obj is ComputeBulkActionsVmAttributeSupport other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ComputeBulkActionsVMAttributeSupport other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(ComputeBulkActionsVmAttributeSupport other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

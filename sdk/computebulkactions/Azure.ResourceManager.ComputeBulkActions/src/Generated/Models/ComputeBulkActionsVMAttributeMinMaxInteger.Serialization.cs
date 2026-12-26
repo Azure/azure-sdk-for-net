@@ -14,51 +14,51 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> While retrieving VMSizes from CRS, Min = 0 (uint.MinValue) if not specified, Max = 4294967295 (uint.MaxValue) if not specified. This allows to filter VMAttributes on all available VMSizes. </summary>
-    public partial class ComputeBulkActionsVMAttributeMinMaxInteger : IJsonModel<ComputeBulkActionsVMAttributeMinMaxInteger>
+    public partial class ComputeBulkActionsVmAttributeMinMaxInteger : IJsonModel<ComputeBulkActionsVmAttributeMinMaxInteger>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ComputeBulkActionsVMAttributeMinMaxInteger PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ComputeBulkActionsVmAttributeMinMaxInteger PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVMAttributeMinMaxInteger>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVmAttributeMinMaxInteger>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeComputeBulkActionsVMAttributeMinMaxInteger(document.RootElement, options);
+                        return DeserializeComputeBulkActionsVmAttributeMinMaxInteger(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ComputeBulkActionsVMAttributeMinMaxInteger)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ComputeBulkActionsVmAttributeMinMaxInteger)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVMAttributeMinMaxInteger>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVmAttributeMinMaxInteger>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerComputeBulkActionsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ComputeBulkActionsVMAttributeMinMaxInteger)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ComputeBulkActionsVmAttributeMinMaxInteger)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ComputeBulkActionsVMAttributeMinMaxInteger>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ComputeBulkActionsVmAttributeMinMaxInteger>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ComputeBulkActionsVMAttributeMinMaxInteger IPersistableModel<ComputeBulkActionsVMAttributeMinMaxInteger>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ComputeBulkActionsVmAttributeMinMaxInteger IPersistableModel<ComputeBulkActionsVmAttributeMinMaxInteger>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ComputeBulkActionsVMAttributeMinMaxInteger>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ComputeBulkActionsVmAttributeMinMaxInteger>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ComputeBulkActionsVMAttributeMinMaxInteger>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ComputeBulkActionsVmAttributeMinMaxInteger>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVMAttributeMinMaxInteger>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVmAttributeMinMaxInteger>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ComputeBulkActionsVMAttributeMinMaxInteger)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ComputeBulkActionsVmAttributeMinMaxInteger)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Min))
             {
@@ -103,24 +103,24 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ComputeBulkActionsVMAttributeMinMaxInteger IJsonModel<ComputeBulkActionsVMAttributeMinMaxInteger>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ComputeBulkActionsVmAttributeMinMaxInteger IJsonModel<ComputeBulkActionsVmAttributeMinMaxInteger>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ComputeBulkActionsVMAttributeMinMaxInteger JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ComputeBulkActionsVmAttributeMinMaxInteger JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVMAttributeMinMaxInteger>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ComputeBulkActionsVmAttributeMinMaxInteger>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ComputeBulkActionsVMAttributeMinMaxInteger)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ComputeBulkActionsVmAttributeMinMaxInteger)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeComputeBulkActionsVMAttributeMinMaxInteger(document.RootElement, options);
+            return DeserializeComputeBulkActionsVmAttributeMinMaxInteger(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ComputeBulkActionsVMAttributeMinMaxInteger DeserializeComputeBulkActionsVMAttributeMinMaxInteger(JsonElement element, ModelReaderWriterOptions options)
+        internal static ComputeBulkActionsVmAttributeMinMaxInteger DeserializeComputeBulkActionsVmAttributeMinMaxInteger(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputeBulkActionsVMAttributeMinMaxInteger(min, max, additionalBinaryDataProperties);
+            return new ComputeBulkActionsVmAttributeMinMaxInteger(min, max, additionalBinaryDataProperties);
         }
     }
 }

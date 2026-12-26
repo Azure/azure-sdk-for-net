@@ -522,7 +522,7 @@ namespace Azure.ResourceManager.NewRelicObservability
                     {
                         yield break;
                     }
-                    VMHostsListResult result = VMHostsListResult.FromResponse(response);
+                    VmHostsListResult result = VmHostsListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NewRelicObservabilityVmInfo>.FromValues((IReadOnlyList<NewRelicObservabilityVmInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -603,7 +603,7 @@ namespace Azure.ResourceManager.NewRelicObservability
                     {
                         yield break;
                     }
-                    VMHostsListResult result = VMHostsListResult.FromResponse(response);
+                    VmHostsListResult result = VmHostsListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<NewRelicObservabilityVmInfo>.FromValues((IReadOnlyList<NewRelicObservabilityVmInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

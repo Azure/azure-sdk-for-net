@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Confluent
     [ModelReaderWriterBuildable(typeof(AccessUserRecord))]
     [ModelReaderWriterBuildable(typeof(ActivateSaaSParameterContent))]
     [ModelReaderWriterBuildable(typeof(ApiKeyOwnerEntity))]
-    [ModelReaderWriterBuildable(typeof(APIKeyProperties))]
+    [ModelReaderWriterBuildable(typeof(ApiKeyProperties))]
     [ModelReaderWriterBuildable(typeof(ApiKeyResourceEntity))]
     [ModelReaderWriterBuildable(typeof(ApiKeySpecEntity))]
     [ModelReaderWriterBuildable(typeof(AzureBlobStorageSinkConnectorServiceInfo))]

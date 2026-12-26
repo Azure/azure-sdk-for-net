@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.Confluent.Models
             }
             string kind = default;
             string id = default;
-            APIKeyProperties properties = default;
+            ApiKeyProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         continue;
                     }
-                    properties = APIKeyProperties.DeserializeAPIKeyProperties(prop.Value, options);
+                    properties = ApiKeyProperties.DeserializeApiKeyProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

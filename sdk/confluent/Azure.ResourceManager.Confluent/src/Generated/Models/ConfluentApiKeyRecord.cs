@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="id"> Id of the api key. </param>
         /// <param name="properties"> API Key Properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfluentApiKeyRecord(string kind, string id, APIKeyProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentApiKeyRecord(string kind, string id, ApiKeyProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Kind = kind;
             Id = id;
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Confluent.Models
         public string Id { get; }
 
         /// <summary> API Key Properties. </summary>
-        internal APIKeyProperties Properties { get; }
+        internal ApiKeyProperties Properties { get; }
 
         /// <summary> Metadata of the record. </summary>
         public SCMetadataEntity Metadata

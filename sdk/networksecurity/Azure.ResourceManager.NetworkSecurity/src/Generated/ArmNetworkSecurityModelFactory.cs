@@ -646,7 +646,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
             endpoints ??= new ChangeTrackingList<AksWorkloadPortMapping>();
 
             return new AksWorkload(
-                WorkloadType.AKS,
+                WorkloadType.Aks,
                 memberGuid,
                 default,
                 clusterAssociationId,

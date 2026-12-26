@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap.Models
         /// <summary> The type of Database- SAPASE. </summary>
         private const string SapAseValue = "SAPASE";
         /// <summary> The type of Database- SQLServer. </summary>
-        private const string SQLServerValue = "SQLServer";
+        private const string SqlServerValue = "SQLServer";
         /// <summary> The type of Database- Informix. </summary>
         private const string InformixValue = "Informix";
         /// <summary> The type of Database- SAPDB. </summary>
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.MigrationDiscoverySap.Models
         public static SapDiscoveryDatabaseType SapAse { get; } = new SapDiscoveryDatabaseType(SapAseValue);
 
         /// <summary> The type of Database- SQLServer. </summary>
-        public static SapDiscoveryDatabaseType SQLServer { get; } = new SapDiscoveryDatabaseType(SQLServerValue);
+        public static SapDiscoveryDatabaseType SqlServer { get; } = new SapDiscoveryDatabaseType(SqlServerValue);
 
         /// <summary> The type of Database- Informix. </summary>
         public static SapDiscoveryDatabaseType Informix { get; } = new SapDiscoveryDatabaseType(InformixValue);

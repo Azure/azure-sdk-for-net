@@ -81,11 +81,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                 writer.WritePropertyName("preCopyScript"u8);
                 writer.WriteObjectValue<DataFactoryElement<string>>(PreCopyScript, options);
             }
-            if (Optional.IsDefined(ImportSettings))
-            {
-                writer.WritePropertyName("importSettings"u8);
-                writer.WriteObjectValue(ImportSettings, options);
-            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -122,7 +117,6 @@ namespace Azure.ResourceManager.DataFactory.Models
             DataFactoryElement<bool> disableMetricsCollection = default;
             IDictionary<string, BinaryData> additionalProperties = new ChangeTrackingDictionary<string, BinaryData>();
             DataFactoryElement<string> preCopyScript = default;
-            AzureDatabricksDeltaLakeImportCommand importSettings = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -165,15 +159,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                     ReadPreCopyScript(prop, ref preCopyScript);
                     continue;
                 }
-                if (prop.NameEquals("importSettings"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    importSettings = AzureDatabricksDeltaLakeImportCommand.DeserializeAzureDatabricksDeltaLakeImportCommand(prop.Value, options);
-                    continue;
-                }
                 additionalProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
             }
             return new AzureDatabricksDeltaLakeSink(
@@ -185,8 +170,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties,
-                preCopyScript,
-                importSettings);
+                preCopyScript);
         }
     }
 }

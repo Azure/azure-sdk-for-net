@@ -15,8 +15,8 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         private readonly string _value;
         private const string InvalidValue = "Invalid";
         private const string UnknownValue = "Unknown";
-        private const string IaasVMContainerValue = "IaasVMContainer";
-        private const string IaasVMServiceContainerValue = "IaasVMServiceContainer";
+        private const string IaasVmContainerValue = "IaasVMContainer";
+        private const string IaasVmServiceContainerValue = "IaasVMServiceContainer";
         private const string DPMContainerValue = "DPMContainer";
         private const string AzureBackupServerContainerValue = "AzureBackupServerContainer";
         private const string MABContainerValue = "MABContainer";
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         private const string AzureSqlContainerValue = "AzureSqlContainer";
         private const string WindowsValue = "Windows";
         private const string VCenterValue = "VCenter";
-        private const string VMAppContainerValue = "VMAppContainer";
+        private const string VmAppContainerValue = "VMAppContainer";
         private const string SQLAGWorkLoadContainerValue = "SQLAGWorkLoadContainer";
         private const string StorageContainerValue = "StorageContainer";
         private const string GenericContainerValue = "GenericContainer";
@@ -45,11 +45,11 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         /// <summary> Gets the Unknown. </summary>
         public static ProtectableContainerType Unknown { get; } = new ProtectableContainerType(UnknownValue);
 
-        /// <summary> Gets the IaasVMContainer. </summary>
-        public static ProtectableContainerType IaasVMContainer { get; } = new ProtectableContainerType(IaasVMContainerValue);
+        /// <summary> Gets the IaasVmContainer. </summary>
+        public static ProtectableContainerType IaasVmContainer { get; } = new ProtectableContainerType(IaasVmContainerValue);
 
-        /// <summary> Gets the IaasVMServiceContainer. </summary>
-        public static ProtectableContainerType IaasVMServiceContainer { get; } = new ProtectableContainerType(IaasVMServiceContainerValue);
+        /// <summary> Gets the IaasVmServiceContainer. </summary>
+        public static ProtectableContainerType IaasVmServiceContainer { get; } = new ProtectableContainerType(IaasVmServiceContainerValue);
 
         /// <summary> Gets the DPMContainer. </summary>
         public static ProtectableContainerType DPMContainer { get; } = new ProtectableContainerType(DPMContainerValue);
@@ -72,8 +72,8 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         /// <summary> Gets the VCenter. </summary>
         public static ProtectableContainerType VCenter { get; } = new ProtectableContainerType(VCenterValue);
 
-        /// <summary> Gets the VMAppContainer. </summary>
-        public static ProtectableContainerType VMAppContainer { get; } = new ProtectableContainerType(VMAppContainerValue);
+        /// <summary> Gets the VmAppContainer. </summary>
+        public static ProtectableContainerType VmAppContainer { get; } = new ProtectableContainerType(VmAppContainerValue);
 
         /// <summary> Gets the SQLAGWorkLoadContainer. </summary>
         public static ProtectableContainerType SQLAGWorkLoadContainer { get; } = new ProtectableContainerType(SQLAGWorkLoadContainerValue);

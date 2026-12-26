@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Credential type used to authentication with storage. </summary>
         [WirePath("credentialType")]
-        internal PendingUploadCredentialType CredentialType { get; set; }
+        public PendingUploadCredentialType CredentialType { get; internal set; }
     }
 }

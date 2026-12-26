@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ResourceSyncRuleData, ResourceSyncRuleResource>(new ResourceSyncRules.GetByCustomLocationIDAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ResourceSyncRuleData, ResourceSyncRuleResource>(new ResourceSyncRules.GetByCustomLocationIdAsyncCollectionResultOfT(
                 _resourceSyncRulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ResourceSyncRuleData, ResourceSyncRuleResource>(new ResourceSyncRules.GetByCustomLocationIDCollectionResultOfT(
+            return new PageableWrapper<ResourceSyncRuleData, ResourceSyncRuleResource>(new ResourceSyncRules.GetByCustomLocationIdCollectionResultOfT(
                 _resourceSyncRulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

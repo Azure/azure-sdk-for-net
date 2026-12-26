@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> API Key Properties. </summary>
-    internal partial class APIKeyProperties
+    internal partial class ApiKeyProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="APIKeyProperties"/>. </summary>
-        internal APIKeyProperties()
+        /// <summary> Initializes a new instance of <see cref="ApiKeyProperties"/>. </summary>
+        internal ApiKeyProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="APIKeyProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApiKeyProperties"/>. </summary>
         /// <param name="metadata"> Metadata of the record. </param>
         /// <param name="spec"> Specification of the API Key. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal APIKeyProperties(SCMetadataEntity metadata, ApiKeySpecEntity spec, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApiKeyProperties(SCMetadataEntity metadata, ApiKeySpecEntity spec, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Metadata = metadata;
             Spec = spec;

@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> TrustedLaunch security type. </summary>
         private const string TrustedLaunchValue = "TrustedLaunch";
         /// <summary> ConfidentialVM security type. </summary>
-        private const string ConfidentialVMValue = "ConfidentialVM";
+        private const string ConfidentialVmValue = "ConfidentialVM";
 
         /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsSecurityType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         public static ComputeBulkActionsSecurityType TrustedLaunch { get; } = new ComputeBulkActionsSecurityType(TrustedLaunchValue);
 
         /// <summary> ConfidentialVM security type. </summary>
-        public static ComputeBulkActionsSecurityType ConfidentialVM { get; } = new ComputeBulkActionsSecurityType(ConfidentialVMValue);
+        public static ComputeBulkActionsSecurityType ConfidentialVm { get; } = new ComputeBulkActionsSecurityType(ConfidentialVmValue);
 
         /// <summary> Determines if two <see cref="ComputeBulkActionsSecurityType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -2800,7 +2800,7 @@ namespace Azure.ResourceManager.CognitiveServices.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new SASAuthTypeConnectionProperties(
-                ConnectionAuthType.SAS,
+                ConnectionAuthType.Sas,
                 category,
                 createdByWorkspaceArmId,
                 error,

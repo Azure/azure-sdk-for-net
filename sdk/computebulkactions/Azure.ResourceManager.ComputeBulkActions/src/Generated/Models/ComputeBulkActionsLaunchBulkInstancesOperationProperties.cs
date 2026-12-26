@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <param name="zoneAllocationPolicy"> Zone Allocation Policy for launching instances. </param>
         /// <param name="retryPolicy"> Retry policy the user can pass. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeBulkActionsLaunchBulkInstancesOperationProperties(BulkActionProvisioningState? provisioningState, int capacity, ComputeBulkActionsCapacityType? capacityType, ComputeBulkActionsPriorityProfile priorityProfile, IList<ComputeBulkActionsVmSizeProfile> vmSizesProfile, ComputeBulkActionsVMAttributes vmAttributes, BulkActionComputeProfile computeProfile, ComputeBulkActionsZoneAllocationPolicy zoneAllocationPolicy, BulkActionRetryPolicy retryPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeBulkActionsLaunchBulkInstancesOperationProperties(BulkActionProvisioningState? provisioningState, int capacity, ComputeBulkActionsCapacityType? capacityType, ComputeBulkActionsPriorityProfile priorityProfile, IList<ComputeBulkActionsVmSizeProfile> vmSizesProfile, ComputeBulkActionsVmAttributes vmAttributes, BulkActionComputeProfile computeProfile, ComputeBulkActionsZoneAllocationPolicy zoneAllocationPolicy, BulkActionRetryPolicy retryPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Capacity = capacity;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         public IList<ComputeBulkActionsVmSizeProfile> VmSizesProfile { get; }
 
         /// <summary> Attributes to launch instances. </summary>
-        public ComputeBulkActionsVMAttributes VmAttributes { get; set; }
+        public ComputeBulkActionsVmAttributes VmAttributes { get; set; }
 
         /// <summary> Compute Profile to configure the Virtual Machines. </summary>
         public BulkActionComputeProfile ComputeProfile { get; set; }

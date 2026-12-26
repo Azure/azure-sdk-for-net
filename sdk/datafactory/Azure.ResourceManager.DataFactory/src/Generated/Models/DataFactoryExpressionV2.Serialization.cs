@@ -89,9 +89,14 @@ namespace Azure.ResourceManager.DataFactory.Models
             {
                 writer.WritePropertyName("operators"u8);
                 writer.WriteStartArray();
-                foreach (DataFactoryElement<string> item in Operators)
+                foreach (string item in Operators)
                 {
-                    writer.WriteObjectValue<DataFactoryElement<string>>(item, options);
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item);
                 }
                 writer.WriteEndArray();
             }
@@ -149,7 +154,7 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             DataFactoryExpressionV2Type? v2Type = default;
             DataFactoryElement<string> v2Value = default;
-            IList<DataFactoryElement<string>> operators = default;
+            IList<string> operators = default;
             IList<DataFactoryExpressionV2> operands = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -192,7 +197,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DataFactoryExpressionV2(v2Type, v2Value, operators ?? new ChangeTrackingList<DataFactoryElement<string>>(), operands ?? new ChangeTrackingList<DataFactoryExpressionV2>(), additionalBinaryDataProperties);
+            return new DataFactoryExpressionV2(v2Type, v2Value, operators ?? new ChangeTrackingList<string>(), operands ?? new ChangeTrackingList<DataFactoryExpressionV2>(), additionalBinaryDataProperties);
         }
     }
 }

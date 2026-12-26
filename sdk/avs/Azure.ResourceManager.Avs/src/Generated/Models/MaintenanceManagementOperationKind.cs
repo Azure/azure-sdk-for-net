@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> Defines the type of operation. </summary>
-    internal readonly partial struct MaintenanceManagementOperationKind : IEquatable<MaintenanceManagementOperationKind>
+    public readonly partial struct MaintenanceManagementOperationKind : IEquatable<MaintenanceManagementOperationKind>
     {
         private readonly string _value;
         /// <summary> Represents a scheduling operation. </summary>

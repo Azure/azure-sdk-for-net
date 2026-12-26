@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.SecurityCenter
     public partial class ApiCollectionCollection : ArmCollection, IEnumerable<ApiCollectionResource>, IAsyncEnumerable<ApiCollectionResource>
     {
         private readonly ClientDiagnostics _apiCollectionsClientDiagnostics;
-        private readonly APICollections _apiCollectionsRestClient;
+        private readonly ApiCollections _apiCollectionsRestClient;
 
         /// <summary> Initializes a new instance of ApiCollectionCollection for mocking. </summary>
         protected ApiCollectionCollection()
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             TryGetApiVersion(ApiCollectionResource.ResourceType, out string apiCollectionApiVersion);
             _apiCollectionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.SecurityCenter", ApiCollectionResource.ResourceType.Namespace, Diagnostics);
-            _apiCollectionsRestClient = new APICollections(_apiCollectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, apiCollectionApiVersion ?? "2023-11-15");
+            _apiCollectionsRestClient = new ApiCollections(_apiCollectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, apiCollectionApiVersion ?? "2023-11-15");
             ValidateResourceId(id);
         }
 
@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiCollectionData, ApiCollectionResource>(new APICollections.ListByAzureApiManagementServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiCollectionData, ApiCollectionResource>(new ApiCollections.ListByAzureApiManagementServiceAsyncCollectionResultOfT(
                 _apiCollectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiCollectionData, ApiCollectionResource>(new APICollections.ListByAzureApiManagementServiceCollectionResultOfT(
+            return new PageableWrapper<ApiCollectionData, ApiCollectionResource>(new ApiCollections.ListByAzureApiManagementServiceCollectionResultOfT(
                 _apiCollectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

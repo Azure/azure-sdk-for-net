@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> The type of placement policy for a service fabric service. Following are the possible values. </summary>
-    internal readonly partial struct ServicePlacementPolicyType : IEquatable<ServicePlacementPolicyType>
+    public readonly partial struct ServicePlacementPolicyType : IEquatable<ServicePlacementPolicyType>
     {
         private readonly string _value;
         /// <summary> Indicates that the ServicePlacementPolicyDescription is of type ServicePlacementInvalidDomainPolicyDescription, which indicates that a particular fault or upgrade domain cannot be used for placement of this service. The value is 0. </summary>

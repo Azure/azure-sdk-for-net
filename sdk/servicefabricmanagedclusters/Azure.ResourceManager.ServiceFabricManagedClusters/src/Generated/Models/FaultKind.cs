@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> The kind of fault simulation. </summary>
-    internal readonly partial struct FaultKind : IEquatable<FaultKind>
+    public readonly partial struct FaultKind : IEquatable<FaultKind>
     {
         private readonly string _value;
         /// <summary> Simulates an availability zone down. </summary>

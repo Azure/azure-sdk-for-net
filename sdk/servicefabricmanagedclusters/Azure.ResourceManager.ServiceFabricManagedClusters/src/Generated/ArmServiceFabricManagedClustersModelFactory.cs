@@ -1362,11 +1362,11 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <summary> Specifies particular host endpoint settings. </summary>
         /// <param name="mode"> Specifies the execution mode. In Audit mode, the system acts as if it is enforcing the access control policy, including emitting access denial entries in the logs but it does not actually deny any requests to host endpoints. In Enforce mode, the system will enforce the access control and it is the recommended mode of operation. </param>
-        /// <param name="inVMAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
+        /// <param name="inVmAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
         /// <returns> A new <see cref="Models.ProxyAgentHostEndpointSettings"/> instance for mocking. </returns>
-        public static ProxyAgentHostEndpointSettings ProxyAgentHostEndpointSettings(string mode = default, string inVMAccessControlProfileReferenceId = default)
+        public static ProxyAgentHostEndpointSettings ProxyAgentHostEndpointSettings(string mode = default, string inVmAccessControlProfileReferenceId = default)
         {
-            return new ProxyAgentHostEndpointSettings(mode, inVMAccessControlProfileReferenceId, default);
+            return new ProxyAgentHostEndpointSettings(mode, inVmAccessControlProfileReferenceId, default);
         }
 
         /// <summary> Specifies the sku profile for Instance Mix scenarios on a node type. </summary>

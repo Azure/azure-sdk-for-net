@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.ServiceLinker.Models
     public partial class EasyAuthMicrosoftEntraIdAuthInfo : AuthBaseInfo
     {
         /// <summary> Initializes a new instance of <see cref="EasyAuthMicrosoftEntraIdAuthInfo"/>. </summary>
-        public EasyAuthMicrosoftEntraIdAuthInfo() : base(LinkerAuthType.EasyAuthMicrosoftEntraID)
+        public EasyAuthMicrosoftEntraIdAuthInfo() : base(LinkerAuthType.EasyAuthMicrosoftEntraId)
         {
         }
 

@@ -12,10 +12,10 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> The type of compute. </summary>
-    internal readonly partial struct ComputeType : IEquatable<ComputeType>
+    public readonly partial struct ComputeType : IEquatable<ComputeType>
     {
         private readonly string _value;
-        private const string AKSValue = "AKS";
+        private const string AksValue = "AKS";
         private const string KubernetesValue = "Kubernetes";
         private const string AmlComputeValue = "AmlCompute";
         private const string ComputeInstanceValue = "ComputeInstance";
@@ -36,8 +36,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
             _value = value;
         }
 
-        /// <summary> Gets the AKS. </summary>
-        public static ComputeType AKS { get; } = new ComputeType(AKSValue);
+        /// <summary> Gets the Aks. </summary>
+        public static ComputeType Aks { get; } = new ComputeType(AksValue);
 
         /// <summary> Gets the Kubernetes. </summary>
         public static ComputeType Kubernetes { get; } = new ComputeType(KubernetesValue);

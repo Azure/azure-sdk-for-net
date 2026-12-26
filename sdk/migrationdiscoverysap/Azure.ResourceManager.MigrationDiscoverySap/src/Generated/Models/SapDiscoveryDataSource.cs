@@ -12,7 +12,7 @@ using Azure.ResourceManager.MigrationDiscoverySap;
 namespace Azure.ResourceManager.MigrationDiscoverySap.Models
 {
     /// <summary> The data source for this resource. </summary>
-    internal readonly partial struct SapDiscoveryDataSource : IEquatable<SapDiscoveryDataSource>
+    public readonly partial struct SapDiscoveryDataSource : IEquatable<SapDiscoveryDataSource>
     {
         private readonly string _value;
         /// <summary> The type of DataSource- Excel. </summary>

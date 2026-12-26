@@ -1066,7 +1066,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.SasCredentialDto"/> instance for mocking. </returns>
         public static SasCredentialDto SasCredentialDto(Uri sasUri = default)
         {
-            return new SasCredentialDto(PendingUploadCredentialType.SAS, default, sasUri);
+            return new SasCredentialDto(PendingUploadCredentialType.Sas, default, sasUri);
         }
 
         /// <summary> Azure Resource Manager resource envelope. </summary>
@@ -7019,7 +7019,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningAksComputeSecrets"/> instance for mocking. </returns>
         public static MachineLearningAksComputeSecrets MachineLearningAksComputeSecrets(string userKubeConfig = default, string adminKubeConfig = default, string imagePullSecretName = default)
         {
-            return new MachineLearningAksComputeSecrets(ComputeType.AKS, default, userKubeConfig, adminKubeConfig, imagePullSecretName);
+            return new MachineLearningAksComputeSecrets(ComputeType.Aks, default, userKubeConfig, adminKubeConfig, imagePullSecretName);
         }
 
         /// <summary> Secrets related to a Machine Learning compute based on AKS. </summary>
@@ -7163,7 +7163,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.SasCredential"/> instance for mocking. </returns>
         public static SasCredential SasCredential(Uri sasUri = default)
         {
-            return new SasCredential(DataReferenceCredentialType.SAS, default, sasUri);
+            return new SasCredential(DataReferenceCredentialType.Sas, default, sasUri);
         }
 
         /// <summary> Azure Resource Manager resource envelope. </summary>
@@ -7647,7 +7647,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new MachineLearningSasAuthTypeWorkspaceConnection(
-                ConnectionAuthType.SAS,
+                ConnectionAuthType.Sas,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -9093,7 +9093,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static MachineLearningSasAuthTypeWorkspaceConnection MachineLearningSasAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, string credentialsSas)
         {
             return new MachineLearningSasAuthTypeWorkspaceConnection(
-                ConnectionAuthType.SAS,
+                ConnectionAuthType.Sas,
                 category,
                 createdByWorkspaceArmId,
                 default,

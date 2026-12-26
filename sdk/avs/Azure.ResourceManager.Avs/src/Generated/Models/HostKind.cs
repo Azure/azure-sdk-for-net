@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> The kind of host. </summary>
-    internal readonly partial struct HostKind : IEquatable<HostKind>
+    public readonly partial struct HostKind : IEquatable<HostKind>
     {
         private readonly string _value;
         private const string GeneralValue = "General";

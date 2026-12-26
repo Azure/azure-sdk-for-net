@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine the Job Output Type. </summary>
-    internal readonly partial struct JobOutputType : IEquatable<JobOutputType>
+    public readonly partial struct JobOutputType : IEquatable<JobOutputType>
     {
         private readonly string _value;
         private const string UriFileValue = "uri_file";

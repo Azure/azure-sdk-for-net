@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> Specifies additional settings to be applied when patch mode AutomaticByPlatform is selected in Windows patch settings. </summary>
-    public partial class ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings
+    public partial class ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings"/>. </summary>
-        public ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings()
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings"/>. </summary>
+        public ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings"/>. </summary>
         /// <param name="rebootSetting"> Specifies the reboot setting for all AutomaticByPlatform patch installation operations. </param>
         /// <param name="isBypassPlatformSafetyChecksOnUserSchedule"> Enables customer to schedule patching without accidental upgrades. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformSettings(ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting, bool? isBypassPlatformSafetyChecksOnUserSchedule, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformSettings(ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformRebootSetting? rebootSetting, bool? isBypassPlatformSafetyChecksOnUserSchedule, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RebootSetting = rebootSetting;
             IsBypassPlatformSafetyChecksOnUserSchedule = isBypassPlatformSafetyChecksOnUserSchedule;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> Specifies the reboot setting for all AutomaticByPlatform patch installation operations. </summary>
-        public ComputeBulkActionsWindowsVMGuestPatchAutomaticByPlatformRebootSetting? RebootSetting { get; set; }
+        public ComputeBulkActionsWindowsVmGuestPatchAutomaticByPlatformRebootSetting? RebootSetting { get; set; }
 
         /// <summary> Enables customer to schedule patching without accidental upgrades. </summary>
         public bool? IsBypassPlatformSafetyChecksOnUserSchedule { get; set; }

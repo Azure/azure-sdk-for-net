@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> Type of a managed network Outbound Rule of a machine learning workspace. </summary>
         [WirePath("type")]
-        internal RuleType Type { get; set; }
+        public RuleType Type { get; internal set; }
 
         /// <summary> Error information about an outbound rule of a machine learning workspace if RuleStatus is failed. </summary>
         [WirePath("errorInformation")]

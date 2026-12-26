@@ -14,23 +14,23 @@ namespace Azure.ResourceManager.ImageBuilder.Models
     /// Describes a unit of in-VM validation of image
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ImageTemplateFileValidator"/>, <see cref="ImageTemplatePowerShellValidator"/>, and <see cref="ImageTemplateShellValidator"/>.
     /// </summary>
-    public abstract partial class ImageTemplateInVMValidator
+    public abstract partial class ImageTemplateInVmValidator
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ImageTemplateInVMValidator"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ImageTemplateInVmValidator"/>. </summary>
         /// <param name="type"> The type of validation you want to use on the Image. For example, "Shell" can be shell validation. </param>
-        private protected ImageTemplateInVMValidator(string @type)
+        private protected ImageTemplateInVmValidator(string @type)
         {
             Type = @type;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ImageTemplateInVMValidator"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ImageTemplateInVmValidator"/>. </summary>
         /// <param name="type"> The type of validation you want to use on the Image. For example, "Shell" can be shell validation. </param>
         /// <param name="name"> Friendly Name to provide context on what this validation step does. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImageTemplateInVMValidator(string @type, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImageTemplateInVmValidator(string @type, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             Name = name;

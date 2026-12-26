@@ -9,28 +9,28 @@ using System;
 
 namespace Azure.ResourceManager.ImageBuilder.Models
 {
-    internal static partial class ImageTemplateVMBootOptimizationStateExtensions
+    internal static partial class ImageTemplateVmBootOptimizationStateExtensions
     {
         /// <param name="value"> The value to serialize. </param>
-        public static string ToSerialString(this ImageTemplateVMBootOptimizationState value) => value switch
+        public static string ToSerialString(this ImageTemplateVmBootOptimizationState value) => value switch
         {
-            ImageTemplateVMBootOptimizationState.Enabled => "Enabled",
-            ImageTemplateVMBootOptimizationState.Disabled => "Disabled",
-            _ => throw new ArgumentOutOfRangeException(nameof(value), value, "Unknown ImageTemplateVMBootOptimizationState value.")
+            ImageTemplateVmBootOptimizationState.Enabled => "Enabled",
+            ImageTemplateVmBootOptimizationState.Disabled => "Disabled",
+            _ => throw new ArgumentOutOfRangeException(nameof(value), value, "Unknown ImageTemplateVmBootOptimizationState value.")
         };
 
         /// <param name="value"> The value to deserialize. </param>
-        public static ImageTemplateVMBootOptimizationState ToImageTemplateVMBootOptimizationState(this string value)
+        public static ImageTemplateVmBootOptimizationState ToImageTemplateVmBootOptimizationState(this string value)
         {
             if (StringComparer.OrdinalIgnoreCase.Equals(value, "Enabled"))
             {
-                return ImageTemplateVMBootOptimizationState.Enabled;
+                return ImageTemplateVmBootOptimizationState.Enabled;
             }
             if (StringComparer.OrdinalIgnoreCase.Equals(value, "Disabled"))
             {
-                return ImageTemplateVMBootOptimizationState.Disabled;
+                return ImageTemplateVmBootOptimizationState.Disabled;
             }
-            throw new ArgumentOutOfRangeException(nameof(value), value, "Unknown ImageTemplateVMBootOptimizationState value.");
+            throw new ArgumentOutOfRangeException(nameof(value), value, "Unknown ImageTemplateVmBootOptimizationState value.");
         }
     }
 }

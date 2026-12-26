@@ -13,23 +13,23 @@ using Azure.ResourceManager.NewRelicObservability;
 namespace Azure.ResourceManager.NewRelicObservability.Models
 {
     /// <summary> Response of a list VM Host Operation. </summary>
-    internal partial class VMHostsListResult
+    internal partial class VmHostsListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="VMHostsListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="VmHostsListResult"/>. </summary>
         /// <param name="value"> The VMInfo items on this page. </param>
-        internal VMHostsListResult(IEnumerable<NewRelicObservabilityVmInfo> value)
+        internal VmHostsListResult(IEnumerable<NewRelicObservabilityVmInfo> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="VMHostsListResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="VmHostsListResult"/>. </summary>
         /// <param name="value"> The VMInfo items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VMHostsListResult(IList<NewRelicObservabilityVmInfo> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VmHostsListResult(IList<NewRelicObservabilityVmInfo> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;

@@ -12,7 +12,7 @@ using Azure.ResourceManager.EventGrid;
 namespace Azure.ResourceManager.EventGrid.Models
 {
     /// <summary> Type of the endpoint for the partner destination. </summary>
-    internal readonly partial struct PartnerEndpointType : IEquatable<PartnerEndpointType>
+    public readonly partial struct PartnerEndpointType : IEquatable<PartnerEndpointType>
     {
         private readonly string _value;
         /// <summary> WebHook. </summary>

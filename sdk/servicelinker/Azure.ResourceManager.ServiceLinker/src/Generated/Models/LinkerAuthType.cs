@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         private const string SecretValue = "secret";
         private const string AccessKeyValue = "accessKey";
         private const string UserAccountValue = "userAccount";
-        private const string EasyAuthMicrosoftEntraIDValue = "easyAuthMicrosoftEntraID";
+        private const string EasyAuthMicrosoftEntraIdValue = "easyAuthMicrosoftEntraID";
 
         /// <summary> Initializes a new instance of <see cref="LinkerAuthType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -55,8 +55,8 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         /// <summary> Gets the UserAccount. </summary>
         public static LinkerAuthType UserAccount { get; } = new LinkerAuthType(UserAccountValue);
 
-        /// <summary> Gets the EasyAuthMicrosoftEntraID. </summary>
-        public static LinkerAuthType EasyAuthMicrosoftEntraID { get; } = new LinkerAuthType(EasyAuthMicrosoftEntraIDValue);
+        /// <summary> Gets the EasyAuthMicrosoftEntraId. </summary>
+        public static LinkerAuthType EasyAuthMicrosoftEntraId { get; } = new LinkerAuthType(EasyAuthMicrosoftEntraIdValue);
 
         /// <summary> Determines if two <see cref="LinkerAuthType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

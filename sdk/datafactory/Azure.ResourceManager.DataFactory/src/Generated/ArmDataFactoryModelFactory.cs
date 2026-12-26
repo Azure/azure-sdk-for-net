@@ -8188,10 +8188,9 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="storeSettings"> DelimitedText store settings. </param>
-        /// <param name="formatSettings"> DelimitedText format settings. </param>
         /// <param name="additionalColumns"> Specifies the additional columns to be added to source data. Type: array of objects(AdditionalColumns) (or Expression with resultType array of objects). </param>
         /// <returns> A new <see cref="Models.DelimitedTextSource"/> instance for mocking. </returns>
-        public static DelimitedTextSource DelimitedTextSource(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreReadSettings storeSettings = default, DelimitedTextReadSettings formatSettings = default, BinaryData additionalColumns = default)
+        public static DelimitedTextSource DelimitedTextSource(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreReadSettings storeSettings = default, BinaryData additionalColumns = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -8203,7 +8202,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 storeSettings,
-                formatSettings,
                 additionalColumns);
         }
 
@@ -8240,10 +8238,9 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="storeSettings"> Xml store settings. </param>
-        /// <param name="formatSettings"> Xml format settings. </param>
         /// <param name="additionalColumns"> Specifies the additional columns to be added to source data. Type: array of objects(AdditionalColumns) (or Expression with resultType array of objects). </param>
         /// <returns> A new <see cref="Models.XmlSource"/> instance for mocking. </returns>
-        public static XmlSource XmlSource(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreReadSettings storeSettings = default, XmlReadSettings formatSettings = default, BinaryData additionalColumns = default)
+        public static XmlSource XmlSource(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreReadSettings storeSettings = default, BinaryData additionalColumns = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -8255,7 +8252,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 storeSettings,
-                formatSettings,
                 additionalColumns);
         }
 
@@ -10202,12 +10198,12 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="operators"> Expression operator value Type: list of strings. </param>
         /// <param name="operands"> List of nested expressions. </param>
         /// <returns> A new <see cref="Models.DataFactoryExpressionV2"/> instance for mocking. </returns>
-        public static DataFactoryExpressionV2 DataFactoryExpressionV2(DataFactoryExpressionV2Type? v2Type = default, DataFactoryElement<string> v2Value = default, IEnumerable<DataFactoryElement<string>> operators = default, IEnumerable<DataFactoryExpressionV2> operands = default)
+        public static DataFactoryExpressionV2 DataFactoryExpressionV2(DataFactoryExpressionV2Type? v2Type = default, DataFactoryElement<string> v2Value = default, IEnumerable<string> operators = default, IEnumerable<DataFactoryExpressionV2> operands = default)
         {
-            operators ??= new ChangeTrackingList<DataFactoryElement<string>>();
+            operators ??= new ChangeTrackingList<string>();
             operands ??= new ChangeTrackingList<DataFactoryExpressionV2>();
 
-            return new DataFactoryExpressionV2(v2Type, v2Value, (operators ?? new ChangeTrackingList<DataFactoryElement<string>>()).ToList(), (operands ?? new ChangeTrackingList<DataFactoryExpressionV2>()).ToList(), default);
+            return new DataFactoryExpressionV2(v2Type, v2Value, (operators ?? new ChangeTrackingList<string>()).ToList(), (operands ?? new ChangeTrackingList<DataFactoryExpressionV2>()).ToList(), default);
         }
 
         /// <summary> A copy activity Azure Blob source. </summary>
@@ -10959,9 +10955,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="query"> Snowflake Sql query. Type: string (or Expression with resultType string). </param>
-        /// <param name="exportSettings"> Snowflake export settings. </param>
         /// <returns> A new <see cref="Models.SnowflakeSource"/> instance for mocking. </returns>
-        public static SnowflakeSource SnowflakeSource(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> query = default, SnowflakeExportCopyCommand exportSettings = default)
+        public static SnowflakeSource SnowflakeSource(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> query = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -10972,8 +10967,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                query,
-                exportSettings);
+                query);
         }
 
         /// <summary> Snowflake export command settings. </summary>
@@ -11024,9 +11018,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="query"> Snowflake Sql query. Type: string (or Expression with resultType string). </param>
-        /// <param name="exportSettings"> Snowflake export settings. </param>
         /// <returns> A new <see cref="Models.SnowflakeV2Source"/> instance for mocking. </returns>
-        public static SnowflakeV2Source SnowflakeV2Source(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> query = default, SnowflakeExportCopyCommand exportSettings = default)
+        public static SnowflakeV2Source SnowflakeV2Source(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> query = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -11037,8 +11030,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                query,
-                exportSettings);
+                query);
         }
 
         /// <summary> A copy activity Azure Databricks Delta Lake source. </summary>
@@ -11048,9 +11040,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="query"> Azure Databricks Delta Lake Sql query. Type: string (or Expression with resultType string). </param>
-        /// <param name="exportSettings"> Azure Databricks Delta Lake export settings. </param>
         /// <returns> A new <see cref="Models.AzureDatabricksDeltaLakeSource"/> instance for mocking. </returns>
-        public static AzureDatabricksDeltaLakeSource AzureDatabricksDeltaLakeSource(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> query = default, AzureDatabricksDeltaLakeExportCommand exportSettings = default)
+        public static AzureDatabricksDeltaLakeSource AzureDatabricksDeltaLakeSource(DataFactoryElement<int> sourceRetryCount = default, DataFactoryElement<string> sourceRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> query = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -11061,8 +11052,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                query,
-                exportSettings);
+                query);
         }
 
         /// <summary> A copy activity source for sharePoint online list source. </summary>
@@ -11472,9 +11462,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="storeSettings"> Json store settings. </param>
-        /// <param name="formatSettings"> Json format settings. </param>
         /// <returns> A new <see cref="Models.JsonSink"/> instance for mocking. </returns>
-        public static JsonSink JsonSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreWriteSettings storeSettings = default, JsonWriteSettings formatSettings = default)
+        public static JsonSink JsonSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreWriteSettings storeSettings = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -11487,8 +11476,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                storeSettings,
-                formatSettings);
+                storeSettings);
         }
 
         /// <summary> A copy activity ORC sink. </summary>
@@ -11500,9 +11488,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="storeSettings"> ORC store settings. </param>
-        /// <param name="formatSettings"> ORC format settings. </param>
         /// <returns> A new <see cref="Models.OrcSink"/> instance for mocking. </returns>
-        public static OrcSink OrcSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreWriteSettings storeSettings = default, OrcWriteSettings formatSettings = default)
+        public static OrcSink OrcSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreWriteSettings storeSettings = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -11515,8 +11502,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                storeSettings,
-                formatSettings);
+                storeSettings);
         }
 
         /// <summary> A copy activity Rest service Sink. </summary>
@@ -11703,9 +11689,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="preCopyScript"> SQL pre-copy script. Type: string (or Expression with resultType string). </param>
-        /// <param name="importSettings"> Azure Databricks Delta Lake import settings. </param>
         /// <returns> A new <see cref="Models.AzureDatabricksDeltaLakeSink"/> instance for mocking. </returns>
-        public static AzureDatabricksDeltaLakeSink AzureDatabricksDeltaLakeSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> preCopyScript = default, AzureDatabricksDeltaLakeImportCommand importSettings = default)
+        public static AzureDatabricksDeltaLakeSink AzureDatabricksDeltaLakeSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> preCopyScript = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -11718,8 +11703,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                preCopyScript,
-                importSettings);
+                preCopyScript);
         }
 
         /// <summary> A copy activity Microsoft Fabric Warehouse sink. </summary>
@@ -11870,9 +11854,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="storeSettings"> Avro store settings. </param>
-        /// <param name="formatSettings"> Avro format settings. </param>
         /// <returns> A new <see cref="Models.AvroSink"/> instance for mocking. </returns>
-        public static AvroSink AvroSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreWriteSettings storeSettings = default, AvroWriteSettings formatSettings = default)
+        public static AvroSink AvroSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreWriteSettings storeSettings = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -11885,8 +11868,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                storeSettings,
-                formatSettings);
+                storeSettings);
         }
 
         /// <summary> A copy activity Parquet sink. </summary>
@@ -11898,9 +11880,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="storeSettings"> Parquet store settings. </param>
-        /// <param name="formatSettings"> Parquet format settings. </param>
         /// <returns> A new <see cref="Models.ParquetSink"/> instance for mocking. </returns>
-        public static ParquetSink ParquetSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreWriteSettings storeSettings = default, ParquetWriteSettings formatSettings = default)
+        public static ParquetSink ParquetSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, StoreWriteSettings storeSettings = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -11913,8 +11894,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                storeSettings,
-                formatSettings);
+                storeSettings);
         }
 
         /// <summary> A copy activity Binary sink. </summary>
@@ -12338,9 +12318,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="preCopyScript"> SQL pre-copy script. Type: string (or Expression with resultType string). </param>
-        /// <param name="importSettings"> Snowflake import settings. </param>
         /// <returns> A new <see cref="Models.SnowflakeSink"/> instance for mocking. </returns>
-        public static SnowflakeSink SnowflakeSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> preCopyScript = default, SnowflakeImportCopyCommand importSettings = default)
+        public static SnowflakeSink SnowflakeSink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> preCopyScript = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -12353,8 +12332,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                preCopyScript,
-                importSettings);
+                preCopyScript);
         }
 
         /// <summary> A copy activity snowflake sink. </summary>
@@ -12366,9 +12344,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="preCopyScript"> SQL pre-copy script. Type: string (or Expression with resultType string). </param>
-        /// <param name="importSettings"> Snowflake import settings. </param>
         /// <returns> A new <see cref="Models.SnowflakeV2Sink"/> instance for mocking. </returns>
-        public static SnowflakeV2Sink SnowflakeV2Sink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> preCopyScript = default, SnowflakeImportCopyCommand importSettings = default)
+        public static SnowflakeV2Sink SnowflakeV2Sink(DataFactoryElement<int> writeBatchSize = default, DataFactoryElement<string> writeBatchTimeout = default, DataFactoryElement<int> sinkRetryCount = default, DataFactoryElement<string> sinkRetryWait = default, DataFactoryElement<int> maxConcurrentConnections = default, DataFactoryElement<bool> disableMetricsCollection = default, IDictionary<string, BinaryData> additionalProperties = default, DataFactoryElement<string> preCopyScript = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -12381,8 +12358,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                preCopyScript,
-                importSettings);
+                preCopyScript);
         }
 
         /// <summary> A copy activity Oracle sink. </summary>

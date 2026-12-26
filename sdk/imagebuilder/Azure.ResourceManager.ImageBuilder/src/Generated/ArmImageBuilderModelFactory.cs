@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.ImageBuilder.Models
         /// <param name="vmBootState"> Enabling this field will improve VM boot time by optimizing the final customized image output. </param>
         /// <param name="workload"> Optimization is applied on the image for specific workloads. </param>
         /// <returns> A new <see cref="Models.ImageTemplateOptimizeConfig"/> instance for mocking. </returns>
-        public static ImageTemplateOptimizeConfig ImageTemplateOptimizeConfig(ImageTemplateVMBootOptimizationState? vmBootState = default, ImageTemplateWorkloadOptimization workload = default)
+        public static ImageTemplateOptimizeConfig ImageTemplateOptimizeConfig(ImageTemplateVmBootOptimizationState? vmBootState = default, ImageTemplateWorkloadOptimization workload = default)
         {
             return new ImageTemplateOptimizeConfig(vmBootState is null ? default : new ImageTemplatePropertiesOptimizeVmBoot(vmBootState, default), workload, default);
         }
@@ -315,13 +315,13 @@ namespace Azure.ResourceManager.ImageBuilder.Models
         /// <summary> Configuration options and list of validations to be performed on the resulting image. </summary>
         /// <param name="shouldContinueDistributeOnFailure"> If validation fails and this field is set to false, output image(s) will not be distributed. This is the default behavior. If validation fails and this field is set to true, output image(s) will still be distributed. Please use this option with caution as it may result in bad images being distributed for use. In either case (true or false), the end to end image run will be reported as having failed in case of a validation failure. [Note: This field has no effect if validation succeeds.]. </param>
         /// <param name="isSourceValidationOnly"> If this field is set to true, the image specified in the 'source' section will directly be validated. No separate build will be run to generate and then validate a customized image. </param>
-        /// <param name="inVMValidations"> List of validations to be performed. </param>
+        /// <param name="inVmValidations"> List of validations to be performed. </param>
         /// <returns> A new <see cref="Models.ImageTemplateValidationConfig"/> instance for mocking. </returns>
-        public static ImageTemplateValidationConfig ImageTemplateValidationConfig(bool? shouldContinueDistributeOnFailure = default, bool? isSourceValidationOnly = default, IEnumerable<ImageTemplateInVMValidator> inVMValidations = default)
+        public static ImageTemplateValidationConfig ImageTemplateValidationConfig(bool? shouldContinueDistributeOnFailure = default, bool? isSourceValidationOnly = default, IEnumerable<ImageTemplateInVmValidator> inVmValidations = default)
         {
-            inVMValidations ??= new ChangeTrackingList<ImageTemplateInVMValidator>();
+            inVmValidations ??= new ChangeTrackingList<ImageTemplateInVmValidator>();
 
-            return new ImageTemplateValidationConfig(shouldContinueDistributeOnFailure, isSourceValidationOnly, (inVMValidations ?? new ChangeTrackingList<ImageTemplateInVMValidator>()).ToList(), default);
+            return new ImageTemplateValidationConfig(shouldContinueDistributeOnFailure, isSourceValidationOnly, (inVmValidations ?? new ChangeTrackingList<ImageTemplateInVmValidator>()).ToList(), default);
         }
 
         /// <summary>
@@ -330,10 +330,10 @@ namespace Azure.ResourceManager.ImageBuilder.Models
         /// </summary>
         /// <param name="type"> The type of validation you want to use on the Image. For example, "Shell" can be shell validation. </param>
         /// <param name="name"> Friendly Name to provide context on what this validation step does. </param>
-        /// <returns> A new <see cref="Models.ImageTemplateInVMValidator"/> instance for mocking. </returns>
-        public static ImageTemplateInVMValidator ImageTemplateInVMValidator(string @type = default, string name = default)
+        /// <returns> A new <see cref="Models.ImageTemplateInVmValidator"/> instance for mocking. </returns>
+        public static ImageTemplateInVmValidator ImageTemplateInVmValidator(string @type = default, string name = default)
         {
-            return new UnknownImageTemplateInVMValidator(@type, name, default);
+            return new UnknownImageTemplateInVmValidator(@type, name, default);
         }
 
         /// <summary> Runs the specified shell script during the validation phase (Linux). Corresponds to Packer shell provisioner. Exactly one of 'scriptUri' or 'inline' can be specified. </summary>

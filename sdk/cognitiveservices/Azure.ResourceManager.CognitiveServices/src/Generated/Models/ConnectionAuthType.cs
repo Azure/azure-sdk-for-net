@@ -12,14 +12,14 @@ using Azure.ResourceManager.CognitiveServices;
 namespace Azure.ResourceManager.CognitiveServices.Models
 {
     /// <summary> Authentication type of the connection target. </summary>
-    internal readonly partial struct ConnectionAuthType : IEquatable<ConnectionAuthType>
+    public readonly partial struct ConnectionAuthType : IEquatable<ConnectionAuthType>
     {
         private readonly string _value;
         private const string PATValue = "PAT";
         private const string ManagedIdentityValue = "ManagedIdentity";
         private const string UsernamePasswordValue = "UsernamePassword";
         private const string NoneValue = "None";
-        private const string SASValue = "SAS";
+        private const string SasValue = "SAS";
         private const string AccountKeyValue = "AccountKey";
         private const string ServicePrincipalValue = "ServicePrincipal";
         private const string AccessKeyValue = "AccessKey";
@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         private const string CustomKeysValue = "CustomKeys";
         private const string OAuth2Value = "OAuth2";
         private const string AADValue = "AAD";
-        private const string DelegatedSASValue = "DelegatedSAS";
+        private const string DelegatedSasValue = "DelegatedSAS";
         private const string ProjectManagedIdentityValue = "ProjectManagedIdentity";
         private const string AccountManagedIdentityValue = "AccountManagedIdentity";
         private const string UserEntraTokenValue = "UserEntraToken";
@@ -57,8 +57,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         /// <summary> Gets the None. </summary>
         public static ConnectionAuthType None { get; } = new ConnectionAuthType(NoneValue);
 
-        /// <summary> Gets the SAS. </summary>
-        public static ConnectionAuthType SAS { get; } = new ConnectionAuthType(SASValue);
+        /// <summary> Gets the Sas. </summary>
+        public static ConnectionAuthType Sas { get; } = new ConnectionAuthType(SasValue);
 
         /// <summary> Gets the AccountKey. </summary>
         public static ConnectionAuthType AccountKey { get; } = new ConnectionAuthType(AccountKeyValue);
@@ -81,8 +81,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         /// <summary> Gets the AAD. </summary>
         public static ConnectionAuthType AAD { get; } = new ConnectionAuthType(AADValue);
 
-        /// <summary> Gets the DelegatedSAS. </summary>
-        public static ConnectionAuthType DelegatedSAS { get; } = new ConnectionAuthType(DelegatedSASValue);
+        /// <summary> Gets the DelegatedSas. </summary>
+        public static ConnectionAuthType DelegatedSas { get; } = new ConnectionAuthType(DelegatedSasValue);
 
         /// <summary> Gets the ProjectManagedIdentity. </summary>
         public static ConnectionAuthType ProjectManagedIdentity { get; } = new ConnectionAuthType(ProjectManagedIdentityValue);

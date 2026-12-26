@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The artifact type. </summary>
-        internal AzureCoreArtifactType ArtifactType { get; set; }
+        public AzureCoreArtifactType ArtifactType { get; internal set; }
     }
 }

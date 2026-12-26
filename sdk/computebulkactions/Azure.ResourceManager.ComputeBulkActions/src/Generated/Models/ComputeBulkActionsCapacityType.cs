@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
     {
         private readonly string _value;
         /// <summary> Default. VM is the default capacity type for LaunchBulkInstancesOperation where capacity is provisioned in terms of VMs. </summary>
-        private const string VMValue = "VM";
+        private const string VmValue = "VM";
         /// <summary> VCpu is the capacity type for LaunchBulkInstancesOperation where capacity is provisioned in terms of VCpus. If VCpu capacity is not exactly divisible by VCpu count in VMSizes, capacity in VCpus will be overprovisioned by default. </summary>
         private const string VCpuValue = "VCpu";
 
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> Default. VM is the default capacity type for LaunchBulkInstancesOperation where capacity is provisioned in terms of VMs. </summary>
-        public static ComputeBulkActionsCapacityType VM { get; } = new ComputeBulkActionsCapacityType(VMValue);
+        public static ComputeBulkActionsCapacityType Vm { get; } = new ComputeBulkActionsCapacityType(VmValue);
 
         /// <summary> VCpu is the capacity type for LaunchBulkInstancesOperation where capacity is provisioned in terms of VCpus. If VCpu capacity is not exactly divisible by VCpu count in VMSizes, capacity in VCpus will be overprovisioned by default. </summary>
         public static ComputeBulkActionsCapacityType VCpu { get; } = new ComputeBulkActionsCapacityType(VCpuValue);

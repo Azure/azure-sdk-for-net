@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ExtendedLocations
 {
     internal partial class ResourceSyncRules
     {
-        internal partial class GetByCustomLocationIDCollectionResultOfT : Pageable<ResourceSyncRuleData>
+        internal partial class GetByCustomLocationIdCollectionResultOfT : Pageable<ResourceSyncRuleData>
         {
             private readonly ResourceSyncRules _client;
             private readonly string _subscriptionId;
@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.ExtendedLocations
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetByCustomLocationIDCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByCustomLocationIdCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ResourceSyncRules client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="resourceName"> Custom Locations name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByCustomLocationIDCollectionResultOfT(ResourceSyncRules client, string subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByCustomLocationIdCollectionResultOfT(ResourceSyncRules client, string subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -45,10 +45,10 @@ namespace Azure.ResourceManager.ExtendedLocations
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetByCustomLocationIDCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByCustomLocationIdCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetByCustomLocationIDCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByCustomLocationIdCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ResourceSyncRuleData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             }
         }
 
-        internal partial class GetByCustomLocationIDAsyncCollectionResultOfT : AsyncPageable<ResourceSyncRuleData>
+        internal partial class GetByCustomLocationIdAsyncCollectionResultOfT : AsyncPageable<ResourceSyncRuleData>
         {
             private readonly ResourceSyncRules _client;
             private readonly string _subscriptionId;
@@ -99,14 +99,14 @@ namespace Azure.ResourceManager.ExtendedLocations
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetByCustomLocationIDAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByCustomLocationIdAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ResourceSyncRules client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="resourceName"> Custom Locations name. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByCustomLocationIDAsyncCollectionResultOfT(ResourceSyncRules client, string subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByCustomLocationIdAsyncCollectionResultOfT(ResourceSyncRules client, string subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -116,10 +116,10 @@ namespace Azure.ResourceManager.ExtendedLocations
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetByCustomLocationIDAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByCustomLocationIdAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetByCustomLocationIDAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByCustomLocationIdAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ResourceSyncRuleData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);

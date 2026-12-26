@@ -29,8 +29,8 @@ namespace Azure.ResourceManager.Confluent
     {
         private readonly ClientDiagnostics _confluentOrganizationClientDiagnostics;
         private readonly ConfluentOrganization _confluentOrganizationRestClient;
-        private readonly ClientDiagnostics _organizationResourceAPIKeyActionsClientDiagnostics;
-        private readonly OrganizationResourceAPIKeyActions _organizationResourceAPIKeyActionsRestClient;
+        private readonly ClientDiagnostics _organizationResourceApiKeyActionsClientDiagnostics;
+        private readonly OrganizationResourceApiKeyActions _organizationResourceApiKeyActionsRestClient;
         private readonly ClientDiagnostics _organizationResourceRoleBindingIdActionsClientDiagnostics;
         private readonly OrganizationResourceRoleBindingIdActions _organizationResourceRoleBindingIdActionsRestClient;
         private readonly ConfluentOrganizationData _data;
@@ -59,8 +59,8 @@ namespace Azure.ResourceManager.Confluent
             TryGetApiVersion(ResourceType, out string confluentOrganizationApiVersion);
             _confluentOrganizationClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ResourceType.Namespace, Diagnostics);
             _confluentOrganizationRestClient = new ConfluentOrganization(_confluentOrganizationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Confluent/organizations", out string confluentOrganizationApiVersionOverride) ? confluentOrganizationApiVersionOverride : "2026-12-10-preview");
-            _organizationResourceAPIKeyActionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ResourceType.Namespace, Diagnostics);
-            _organizationResourceAPIKeyActionsRestClient = new OrganizationResourceAPIKeyActions(_organizationResourceAPIKeyActionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, confluentOrganizationApiVersion ?? "2026-12-10-preview");
+            _organizationResourceApiKeyActionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ResourceType.Namespace, Diagnostics);
+            _organizationResourceApiKeyActionsRestClient = new OrganizationResourceApiKeyActions(_organizationResourceApiKeyActionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, confluentOrganizationApiVersion ?? "2026-12-10-preview");
             _organizationResourceRoleBindingIdActionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ResourceType.Namespace, Diagnostics);
             _organizationResourceRoleBindingIdActionsRestClient = new OrganizationResourceRoleBindingIdActions(_organizationResourceRoleBindingIdActionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, confluentOrganizationApiVersion ?? "2026-12-10-preview");
             ValidateResourceId(id);
@@ -423,7 +423,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNullOrEmpty(apiKeyId, nameof(apiKeyId));
 
-            using DiagnosticScope scope = _organizationResourceAPIKeyActionsClientDiagnostics.CreateScope("ConfluentOrganizationResource.DeleteClusterApiKey");
+            using DiagnosticScope scope = _organizationResourceApiKeyActionsClientDiagnostics.CreateScope("ConfluentOrganizationResource.DeleteClusterApiKey");
             scope.Start();
             try
             {
@@ -431,7 +431,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _organizationResourceAPIKeyActionsRestClient.CreateDeleteClusterApiKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, apiKeyId, context);
+                HttpMessage message = _organizationResourceApiKeyActionsRestClient.CreateDeleteClusterApiKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, apiKeyId, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 return response;
             }
@@ -471,7 +471,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNullOrEmpty(apiKeyId, nameof(apiKeyId));
 
-            using DiagnosticScope scope = _organizationResourceAPIKeyActionsClientDiagnostics.CreateScope("ConfluentOrganizationResource.DeleteClusterApiKey");
+            using DiagnosticScope scope = _organizationResourceApiKeyActionsClientDiagnostics.CreateScope("ConfluentOrganizationResource.DeleteClusterApiKey");
             scope.Start();
             try
             {
@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _organizationResourceAPIKeyActionsRestClient.CreateDeleteClusterApiKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, apiKeyId, context);
+                HttpMessage message = _organizationResourceApiKeyActionsRestClient.CreateDeleteClusterApiKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, apiKeyId, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 return response;
             }
@@ -519,7 +519,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNullOrEmpty(apiKeyId, nameof(apiKeyId));
 
-            using DiagnosticScope scope = _organizationResourceAPIKeyActionsClientDiagnostics.CreateScope("ConfluentOrganizationResource.GetClusterApiKey");
+            using DiagnosticScope scope = _organizationResourceApiKeyActionsClientDiagnostics.CreateScope("ConfluentOrganizationResource.GetClusterApiKey");
             scope.Start();
             try
             {
@@ -527,7 +527,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _organizationResourceAPIKeyActionsRestClient.CreateGetClusterApiKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, apiKeyId, context);
+                HttpMessage message = _organizationResourceApiKeyActionsRestClient.CreateGetClusterApiKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, apiKeyId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ConfluentApiKeyRecord> response = Response.FromValue(ConfluentApiKeyRecord.FromResponse(result), result);
                 if (response.Value == null)
@@ -572,7 +572,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNullOrEmpty(apiKeyId, nameof(apiKeyId));
 
-            using DiagnosticScope scope = _organizationResourceAPIKeyActionsClientDiagnostics.CreateScope("ConfluentOrganizationResource.GetClusterApiKey");
+            using DiagnosticScope scope = _organizationResourceApiKeyActionsClientDiagnostics.CreateScope("ConfluentOrganizationResource.GetClusterApiKey");
             scope.Start();
             try
             {
@@ -580,7 +580,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _organizationResourceAPIKeyActionsRestClient.CreateGetClusterApiKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, apiKeyId, context);
+                HttpMessage message = _organizationResourceApiKeyActionsRestClient.CreateGetClusterApiKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, apiKeyId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ConfluentApiKeyRecord> response = Response.FromValue(ConfluentApiKeyRecord.FromResponse(result), result);
                 if (response.Value == null)

@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The type of source selector. </summary>
-        internal UrlFilteringSourceType Type { get; set; }
+        public UrlFilteringSourceType Type { get; internal set; }
     }
 }

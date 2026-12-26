@@ -11,7 +11,7 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.NapsterOmniagentApi
 {
-    internal partial class CompanionAPIClient
+    internal partial class CompanionApiClient
     {
         private readonly string _apiVersion;
         private readonly Uri _endpoint;
@@ -22,17 +22,17 @@ namespace Azure.ResourceManager.NapsterOmniagentApi
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"> The API version to use for this client. </param>
-        public CompanionAPIClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        public CompanionApiClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(CompanionAPIClient).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(CompanionApiClient).Assembly, applicationId);
         }
 
-        /// <summary> Initializes a new instance of CompanionAPIClient for mocking. </summary>
-        protected CompanionAPIClient()
+        /// <summary> Initializes a new instance of CompanionApiClient for mocking. </summary>
+        protected CompanionApiClient()
         {
         }
 

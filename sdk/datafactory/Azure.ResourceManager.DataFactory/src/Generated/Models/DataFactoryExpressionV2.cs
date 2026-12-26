@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <summary> Initializes a new instance of <see cref="DataFactoryExpressionV2"/>. </summary>
         public DataFactoryExpressionV2()
         {
-            Operators = new ChangeTrackingList<DataFactoryElement<string>>();
+            Operators = new ChangeTrackingList<string>();
             Operands = new ChangeTrackingList<DataFactoryExpressionV2>();
         }
 
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="operators"> Expression operator value Type: list of strings. </param>
         /// <param name="operands"> List of nested expressions. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DataFactoryExpressionV2(DataFactoryExpressionV2Type? v2Type, DataFactoryElement<string> v2Value, IList<DataFactoryElement<string>> operators, IList<DataFactoryExpressionV2> operands, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DataFactoryExpressionV2(DataFactoryExpressionV2Type? v2Type, DataFactoryElement<string> v2Value, IList<string> operators, IList<DataFactoryExpressionV2> operands, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             V2Type = v2Type;
             V2Value = v2Value;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.DataFactory.Models
         public DataFactoryElement<string> V2Value { get; set; }
 
         /// <summary> Expression operator value Type: list of strings. </summary>
-        public IList<DataFactoryElement<string>> Operators { get; }
+        public IList<string> Operators { get; }
 
         /// <summary> List of nested expressions. </summary>
         public IList<DataFactoryExpressionV2> Operands { get; }

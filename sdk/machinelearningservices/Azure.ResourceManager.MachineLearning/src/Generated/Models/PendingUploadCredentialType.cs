@@ -12,10 +12,10 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine the PendingUpload credentials type. </summary>
-    internal readonly partial struct PendingUploadCredentialType : IEquatable<PendingUploadCredentialType>
+    public readonly partial struct PendingUploadCredentialType : IEquatable<PendingUploadCredentialType>
     {
         private readonly string _value;
-        private const string SASValue = "SAS";
+        private const string SasValue = "SAS";
 
         /// <summary> Initializes a new instance of <see cref="PendingUploadCredentialType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -27,8 +27,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
             _value = value;
         }
 
-        /// <summary> Gets the SAS. </summary>
-        public static PendingUploadCredentialType SAS { get; } = new PendingUploadCredentialType(SASValue);
+        /// <summary> Gets the Sas. </summary>
+        public static PendingUploadCredentialType Sas { get; } = new PendingUploadCredentialType(SasValue);
 
         /// <summary> Determines if two <see cref="PendingUploadCredentialType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         /// <param name="networkProfile"> The network configuration profile for the provisioned cluster. </param>
         /// <param name="storageProfile"> The storage configuration profile for the provisioned cluster. </param>
         /// <param name="securityProfile"> The security configuration profile for the provisioned cluster. </param>
-        /// <param name="clusterVMAccessProfile"> The SSH restricted access profile for the VMs in the provisioned cluster. </param>
+        /// <param name="clusterVmAccessProfile"> The SSH restricted access profile for the VMs in the provisioned cluster. </param>
         /// <param name="agentPoolProfiles"> The agent pool properties for the provisioned cluster. </param>
         /// <param name="cloudProviderProfile"> The profile for the underlying cloud infrastructure provider for the provisioned cluster. </param>
         /// <param name="provisioningState"> The status of the latest long running operation for the provisioned cluster. </param>
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         /// <param name="licenseProfile"> The license profile of the provisioned cluster. </param>
         /// <param name="autoScalerProfile"> Parameters to be applied to the cluster-autoscaler when auto scaling is enabled for the provisioned cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProvisionedClusterProperties(LinuxProfileProperties linuxProfile, ProvisionedClusterControlPlaneProfile controlPlane, string kubernetesVersion, ProvisionedClusterNetworkProfile networkProfile, StorageProfile storageProfile, ProvisionedClusterSecurityProfile securityProfile, ClusterVMAccessProfile clusterVMAccessProfile, IList<HybridContainerServiceNamedAgentPoolProfile> agentPoolProfiles, ProvisionedClusterCloudProviderProfile cloudProviderProfile, HybridContainerServiceResourceProvisioningState? provisioningState, ProvisionedClusterStatus status, ProvisionedClusterLicenseProfile licenseProfile, ProvisionedClusterPropertiesAutoScalerProfile autoScalerProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProvisionedClusterProperties(LinuxProfileProperties linuxProfile, ProvisionedClusterControlPlaneProfile controlPlane, string kubernetesVersion, ProvisionedClusterNetworkProfile networkProfile, StorageProfile storageProfile, ProvisionedClusterSecurityProfile securityProfile, ClusterVmAccessProfile clusterVmAccessProfile, IList<HybridContainerServiceNamedAgentPoolProfile> agentPoolProfiles, ProvisionedClusterCloudProviderProfile cloudProviderProfile, HybridContainerServiceResourceProvisioningState? provisioningState, ProvisionedClusterStatus status, ProvisionedClusterLicenseProfile licenseProfile, ProvisionedClusterPropertiesAutoScalerProfile autoScalerProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LinuxProfile = linuxProfile;
             ControlPlane = controlPlane;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.HybridContainerService.Models
             NetworkProfile = networkProfile;
             StorageProfile = storageProfile;
             SecurityProfile = securityProfile;
-            ClusterVMAccessProfile = clusterVMAccessProfile;
+            ClusterVmAccessProfile = clusterVmAccessProfile;
             AgentPoolProfiles = agentPoolProfiles;
             CloudProviderProfile = cloudProviderProfile;
             ProvisioningState = provisioningState;
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         public ProvisionedClusterSecurityProfile SecurityProfile { get; set; }
 
         /// <summary> The SSH restricted access profile for the VMs in the provisioned cluster. </summary>
-        internal ClusterVMAccessProfile ClusterVMAccessProfile { get; set; }
+        internal ClusterVmAccessProfile ClusterVmAccessProfile { get; set; }
 
         /// <summary> The agent pool properties for the provisioned cluster. </summary>
         public IList<HybridContainerServiceNamedAgentPoolProfile> AgentPoolProfiles { get; }
@@ -114,15 +114,15 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         {
             get
             {
-                return ClusterVMAccessProfile is null ? default : ClusterVMAccessProfile.ClusterVmAccessAuthorizedIPRanges;
+                return ClusterVmAccessProfile is null ? default : ClusterVmAccessProfile.ClusterVmAccessAuthorizedIPRanges;
             }
             set
             {
-                if (ClusterVMAccessProfile is null)
+                if (ClusterVmAccessProfile is null)
                 {
-                    ClusterVMAccessProfile = new ClusterVMAccessProfile();
+                    ClusterVmAccessProfile = new ClusterVmAccessProfile();
                 }
-                ClusterVMAccessProfile.ClusterVmAccessAuthorizedIPRanges = value;
+                ClusterVmAccessProfile.ClusterVmAccessAuthorizedIPRanges = value;
             }
         }
 

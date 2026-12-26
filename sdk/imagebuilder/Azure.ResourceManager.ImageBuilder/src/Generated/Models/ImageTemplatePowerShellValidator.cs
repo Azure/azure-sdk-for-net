@@ -12,7 +12,7 @@ using Azure.ResourceManager.ImageBuilder;
 namespace Azure.ResourceManager.ImageBuilder.Models
 {
     /// <summary> Runs the specified PowerShell script during the validation phase (Windows). Corresponds to Packer powershell provisioner. Exactly one of 'scriptUri' or 'inline' can be specified. </summary>
-    public partial class ImageTemplatePowerShellValidator : ImageTemplateInVMValidator
+    public partial class ImageTemplatePowerShellValidator : ImageTemplateInVmValidator
     {
         /// <summary> Initializes a new instance of <see cref="ImageTemplatePowerShellValidator"/>. </summary>
         public ImageTemplatePowerShellValidator() : base("PowerShell")

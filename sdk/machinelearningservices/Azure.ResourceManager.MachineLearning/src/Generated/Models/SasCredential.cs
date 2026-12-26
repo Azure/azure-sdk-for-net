@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         private bool _sasUriIsDefined;
 
         /// <summary> Initializes a new instance of <see cref="SasCredential"/>. </summary>
-        internal SasCredential() : base(DataReferenceCredentialType.SAS)
+        internal SasCredential() : base(DataReferenceCredentialType.Sas)
         {
         }
 

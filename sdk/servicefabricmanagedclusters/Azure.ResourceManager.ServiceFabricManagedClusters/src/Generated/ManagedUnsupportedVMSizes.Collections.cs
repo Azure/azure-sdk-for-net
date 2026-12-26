@@ -17,23 +17,23 @@ using Azure.ResourceManager.ServiceFabricManagedClusters.Models;
 
 namespace Azure.ResourceManager.ServiceFabricManagedClusters
 {
-    internal partial class ManagedUnsupportedVMSizes
+    internal partial class ManagedUnsupportedVmSizes
     {
         internal partial class GetManagedUnsupportedVmSizesCollectionResultOfT : Pageable<ServiceFabricManagedUnsupportedVmSize>
         {
-            private readonly ManagedUnsupportedVMSizes _client;
+            private readonly ManagedUnsupportedVmSizes _client;
             private readonly string _subscriptionId;
             private readonly AzureLocation _location;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetManagedUnsupportedVmSizesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The ManagedUnsupportedVMSizes client used to send requests. </param>
+            /// <param name="client"> The ManagedUnsupportedVmSizes client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="location"> The location for the unsupported VM sizes. This is different from cluster location. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetManagedUnsupportedVmSizesCollectionResultOfT(ManagedUnsupportedVMSizes client, string subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetManagedUnsupportedVmSizesCollectionResultOfT(ManagedUnsupportedVmSizes client, string subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -88,19 +88,19 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
 
         internal partial class GetManagedUnsupportedVmSizesAsyncCollectionResultOfT : AsyncPageable<ServiceFabricManagedUnsupportedVmSize>
         {
-            private readonly ManagedUnsupportedVMSizes _client;
+            private readonly ManagedUnsupportedVmSizes _client;
             private readonly string _subscriptionId;
             private readonly AzureLocation _location;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetManagedUnsupportedVmSizesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The ManagedUnsupportedVMSizes client used to send requests. </param>
+            /// <param name="client"> The ManagedUnsupportedVmSizes client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="location"> The location for the unsupported VM sizes. This is different from cluster location. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetManagedUnsupportedVmSizesAsyncCollectionResultOfT(ManagedUnsupportedVMSizes client, string subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetManagedUnsupportedVmSizesAsyncCollectionResultOfT(ManagedUnsupportedVmSizes client, string subscriptionId, AzureLocation location, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;

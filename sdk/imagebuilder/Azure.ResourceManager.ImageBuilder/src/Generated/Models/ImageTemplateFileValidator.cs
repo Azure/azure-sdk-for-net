@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ImageBuilder.Models
 {
     /// <summary> Uploads files required for validation to VMs (Linux, Windows). Corresponds to Packer file provisioner. </summary>
-    public partial class ImageTemplateFileValidator : ImageTemplateInVMValidator
+    public partial class ImageTemplateFileValidator : ImageTemplateInVmValidator
     {
         /// <summary> Initializes a new instance of <see cref="ImageTemplateFileValidator"/>. </summary>
         public ImageTemplateFileValidator() : base("File")

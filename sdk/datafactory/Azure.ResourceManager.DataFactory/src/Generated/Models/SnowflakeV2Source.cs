@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core.Expressions.DataFactory;
-using Azure.ResourceManager.DataFactory;
 
 namespace Azure.ResourceManager.DataFactory.Models
 {
@@ -16,13 +15,8 @@ namespace Azure.ResourceManager.DataFactory.Models
     public partial class SnowflakeV2Source : CopyActivitySource
     {
         /// <summary> Initializes a new instance of <see cref="SnowflakeV2Source"/>. </summary>
-        /// <param name="exportSettings"> Snowflake export settings. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="exportSettings"/> is null. </exception>
-        public SnowflakeV2Source(SnowflakeExportCopyCommand exportSettings) : base("SnowflakeV2Source")
+        public SnowflakeV2Source() : base("SnowflakeV2Source")
         {
-            Argument.AssertNotNull(exportSettings, nameof(exportSettings));
-
-            ExportSettings = exportSettings;
         }
 
         /// <summary> Initializes a new instance of <see cref="SnowflakeV2Source"/>. </summary>
@@ -33,17 +27,12 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="disableMetricsCollection"> If true, disable data store metrics collection. Default is false. Type: boolean (or Expression with resultType boolean). </param>
         /// <param name="additionalProperties"></param>
         /// <param name="query"> Snowflake Sql query. Type: string (or Expression with resultType string). </param>
-        /// <param name="exportSettings"> Snowflake export settings. </param>
-        internal SnowflakeV2Source(string copySourceType, DataFactoryElement<int> sourceRetryCount, DataFactoryElement<string> sourceRetryWait, DataFactoryElement<int> maxConcurrentConnections, DataFactoryElement<bool> disableMetricsCollection, IDictionary<string, BinaryData> additionalProperties, DataFactoryElement<string> query, SnowflakeExportCopyCommand exportSettings) : base(copySourceType, sourceRetryCount, sourceRetryWait, maxConcurrentConnections, disableMetricsCollection, additionalProperties)
+        internal SnowflakeV2Source(string copySourceType, DataFactoryElement<int> sourceRetryCount, DataFactoryElement<string> sourceRetryWait, DataFactoryElement<int> maxConcurrentConnections, DataFactoryElement<bool> disableMetricsCollection, IDictionary<string, BinaryData> additionalProperties, DataFactoryElement<string> query) : base(copySourceType, sourceRetryCount, sourceRetryWait, maxConcurrentConnections, disableMetricsCollection, additionalProperties)
         {
             Query = query;
-            ExportSettings = exportSettings;
         }
 
         /// <summary> Snowflake Sql query. Type: string (or Expression with resultType string). </summary>
         public DataFactoryElement<string> Query { get; set; }
-
-        /// <summary> Snowflake export settings. </summary>
-        public SnowflakeExportCopyCommand ExportSettings { get; set; }
     }
 }

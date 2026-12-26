@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         }
 
         /// <summary> The kind of fault to be simulated. </summary>
-        internal FaultKind FaultKind { get; set; }
+        public FaultKind FaultKind { get; internal set; }
 
         /// <summary> Force the action to go through without any check on the cluster. </summary>
         public bool? IsForced { get; set; }

@@ -104,10 +104,10 @@ namespace Azure.ResourceManager.HybridContainerService.Models
                 writer.WritePropertyName("securityProfile"u8);
                 writer.WriteObjectValue(SecurityProfile, options);
             }
-            if (Optional.IsDefined(ClusterVMAccessProfile))
+            if (Optional.IsDefined(ClusterVmAccessProfile))
             {
                 writer.WritePropertyName("clusterVMAccessProfile"u8);
-                writer.WriteObjectValue(ClusterVMAccessProfile, options);
+                writer.WriteObjectValue(ClusterVmAccessProfile, options);
             }
             if (Optional.IsCollectionDefined(AgentPoolProfiles))
             {
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.HybridContainerService.Models
             ProvisionedClusterNetworkProfile networkProfile = default;
             StorageProfile storageProfile = default;
             ProvisionedClusterSecurityProfile securityProfile = default;
-            ClusterVMAccessProfile clusterVMAccessProfile = default;
+            ClusterVmAccessProfile clusterVmAccessProfile = default;
             IList<HybridContainerServiceNamedAgentPoolProfile> agentPoolProfiles = default;
             ProvisionedClusterCloudProviderProfile cloudProviderProfile = default;
             HybridContainerServiceResourceProvisioningState? provisioningState = default;
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.HybridContainerService.Models
                     {
                         continue;
                     }
-                    clusterVMAccessProfile = ClusterVMAccessProfile.DeserializeClusterVMAccessProfile(prop.Value, options);
+                    clusterVmAccessProfile = ClusterVmAccessProfile.DeserializeClusterVmAccessProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("agentPoolProfiles"u8))
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.HybridContainerService.Models
                 networkProfile,
                 storageProfile,
                 securityProfile,
-                clusterVMAccessProfile,
+                clusterVmAccessProfile,
                 agentPoolProfiles ?? new ChangeTrackingList<HybridContainerServiceNamedAgentPoolProfile>(),
                 cloudProviderProfile,
                 provisioningState,

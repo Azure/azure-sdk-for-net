@@ -23,14 +23,14 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
 
         /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsPriorityProfile"/>. </summary>
         /// <param name="type"> Specifies the type of Virtual Machine. </param>
-        /// <param name="maxPricePerVM"> Price per hour of each Spot VM will never exceed this. </param>
+        /// <param name="maxPricePerVm"> Price per hour of each Spot VM will never exceed this. </param>
         /// <param name="evictionPolicy"> Eviction Policy to follow when evicting Spot VMs. </param>
         /// <param name="allocationStrategy"> Allocation strategy to follow when determining the VM sizes distribution. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeBulkActionsPriorityProfile(ComputeBulkActionsVirtualMachineType? @type, float? maxPricePerVM, ComputeBulkActionsEvictionPolicy? evictionPolicy, ComputeBulkActionsAllocationStrategy? allocationStrategy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeBulkActionsPriorityProfile(ComputeBulkActionsVirtualMachineType? @type, float? maxPricePerVm, ComputeBulkActionsEvictionPolicy? evictionPolicy, ComputeBulkActionsAllocationStrategy? allocationStrategy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
-            MaxPricePerVM = maxPricePerVM;
+            MaxPricePerVm = maxPricePerVm;
             EvictionPolicy = evictionPolicy;
             AllocationStrategy = allocationStrategy;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         public ComputeBulkActionsVirtualMachineType? Type { get; set; }
 
         /// <summary> Price per hour of each Spot VM will never exceed this. </summary>
-        public float? MaxPricePerVM { get; set; }
+        public float? MaxPricePerVm { get; set; }
 
         /// <summary> Eviction Policy to follow when evicting Spot VMs. </summary>
         public ComputeBulkActionsEvictionPolicy? EvictionPolicy { get; set; }

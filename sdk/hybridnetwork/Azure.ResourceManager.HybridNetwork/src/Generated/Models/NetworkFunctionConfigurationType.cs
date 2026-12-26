@@ -12,7 +12,7 @@ using Azure.ResourceManager.HybridNetwork;
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
     /// <summary> The secret type which indicates if secret or not. </summary>
-    internal readonly partial struct NetworkFunctionConfigurationType : IEquatable<NetworkFunctionConfigurationType>
+    public readonly partial struct NetworkFunctionConfigurationType : IEquatable<NetworkFunctionConfigurationType>
     {
         private readonly string _value;
         private const string UnknownValue = "Unknown";

@@ -80,10 +80,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 writer.WritePropertyName("mode"u8);
                 writer.WriteStringValue(Mode.Value.ToString());
             }
-            if (Optional.IsDefined(InVMAccessControlProfileReferenceId))
+            if (Optional.IsDefined(InVmAccessControlProfileReferenceId))
             {
                 writer.WritePropertyName("inVMAccessControlProfileReferenceId"u8);
-                writer.WriteStringValue(InVMAccessControlProfileReferenceId);
+                writer.WriteStringValue(InVmAccessControlProfileReferenceId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 return null;
             }
             ComputeBulkActionsHostEndpointMode? mode = default;
-            ResourceIdentifier inVMAccessControlProfileReferenceId = default;
+            ResourceIdentifier inVmAccessControlProfileReferenceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    inVMAccessControlProfileReferenceId = new ResourceIdentifier(prop.Value.GetString());
+                    inVmAccessControlProfileReferenceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputeBulkActionsHostEndpointSettings(mode, inVMAccessControlProfileReferenceId, additionalBinaryDataProperties);
+            return new ComputeBulkActionsHostEndpointSettings(mode, inVmAccessControlProfileReferenceId, additionalBinaryDataProperties);
         }
     }
 }

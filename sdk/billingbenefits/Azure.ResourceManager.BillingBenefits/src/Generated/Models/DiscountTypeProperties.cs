@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Defines the type of discount. Supported values are ProductFamily, Product, Sku, CustomPrice, and CustomPriceMultiCurrency. </summary>
-        internal DiscountType DiscountType { get; set; }
+        public DiscountType DiscountType { get; internal set; }
 
         /// <summary> The customer action on which the discount is applied. Supported values are Purchase, Consume, and Renew. Validation: Required, one of supported values. </summary>
         public ApplyDiscountOn ApplyDiscountOn { get; set; }

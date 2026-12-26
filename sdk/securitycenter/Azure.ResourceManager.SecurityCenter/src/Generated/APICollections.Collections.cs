@@ -17,11 +17,11 @@ using Azure.ResourceManager.SecurityCenter.Models;
 
 namespace Azure.ResourceManager.SecurityCenter
 {
-    internal partial class APICollections
+    internal partial class ApiCollections
     {
         internal partial class ListByAzureApiManagementServiceCollectionResultOfT : Pageable<ApiCollectionData>
         {
-            private readonly APICollections _client;
+            private readonly ApiCollections _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _serviceName;
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.SecurityCenter
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of ListByAzureApiManagementServiceCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The APICollections client used to send requests. </param>
+            /// <param name="client"> The ApiCollections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="serviceName"> The name of the API Management service. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public ListByAzureApiManagementServiceCollectionResultOfT(APICollections client, Guid subscriptionId, string resourceGroupName, string serviceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ListByAzureApiManagementServiceCollectionResultOfT(ApiCollections client, Guid subscriptionId, string resourceGroupName, string serviceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.SecurityCenter
 
         internal partial class ListByAzureApiManagementServiceAsyncCollectionResultOfT : AsyncPageable<ApiCollectionData>
         {
-            private readonly APICollections _client;
+            private readonly ApiCollections _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _serviceName;
@@ -100,13 +100,13 @@ namespace Azure.ResourceManager.SecurityCenter
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of ListByAzureApiManagementServiceAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The APICollections client used to send requests. </param>
+            /// <param name="client"> The ApiCollections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="serviceName"> The name of the API Management service. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public ListByAzureApiManagementServiceAsyncCollectionResultOfT(APICollections client, Guid subscriptionId, string resourceGroupName, string serviceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ListByAzureApiManagementServiceAsyncCollectionResultOfT(ApiCollections client, Guid subscriptionId, string resourceGroupName, string serviceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -180,17 +180,17 @@ namespace Azure.ResourceManager.SecurityCenter
 
         internal partial class GetSecurityCenterApiCollectionsCollectionResultOfT : Pageable<ApiCollectionData>
         {
-            private readonly APICollections _client;
+            private readonly ApiCollections _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSecurityCenterApiCollectionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The APICollections client used to send requests. </param>
+            /// <param name="client"> The ApiCollections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecurityCenterApiCollectionsCollectionResultOfT(APICollections client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecurityCenterApiCollectionsCollectionResultOfT(ApiCollections client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -245,17 +245,17 @@ namespace Azure.ResourceManager.SecurityCenter
 
         internal partial class GetSecurityCenterApiCollectionsAsyncCollectionResultOfT : AsyncPageable<ApiCollectionData>
         {
-            private readonly APICollections _client;
+            private readonly ApiCollections _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSecurityCenterApiCollectionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The APICollections client used to send requests. </param>
+            /// <param name="client"> The ApiCollections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSecurityCenterApiCollectionsAsyncCollectionResultOfT(APICollections client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSecurityCenterApiCollectionsAsyncCollectionResultOfT(ApiCollections client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -327,19 +327,19 @@ namespace Azure.ResourceManager.SecurityCenter
 
         internal partial class GetApiCollectionsCollectionResultOfT : Pageable<ApiCollectionData>
         {
-            private readonly APICollections _client;
+            private readonly ApiCollections _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetApiCollectionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The APICollections client used to send requests. </param>
+            /// <param name="client"> The ApiCollections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApiCollectionsCollectionResultOfT(APICollections client, Guid subscriptionId, string resourceGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetApiCollectionsCollectionResultOfT(ApiCollections client, Guid subscriptionId, string resourceGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -395,19 +395,19 @@ namespace Azure.ResourceManager.SecurityCenter
 
         internal partial class GetApiCollectionsAsyncCollectionResultOfT : AsyncPageable<ApiCollectionData>
         {
-            private readonly APICollections _client;
+            private readonly ApiCollections _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetApiCollectionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The APICollections client used to send requests. </param>
+            /// <param name="client"> The ApiCollections client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetApiCollectionsAsyncCollectionResultOfT(APICollections client, Guid subscriptionId, string resourceGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetApiCollectionsAsyncCollectionResultOfT(ApiCollections client, Guid subscriptionId, string resourceGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;

@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> The type of the automation rule action. </summary>
-    internal readonly partial struct ActionType : IEquatable<ActionType>
+    public readonly partial struct ActionType : IEquatable<ActionType>
     {
         private readonly string _value;
         /// <summary> Modify an object's properties. </summary>

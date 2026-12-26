@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
     ///       VMCategories defined for Azure VMs.
     ///       See: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist#general-purpose
     /// </summary>
-    public readonly partial struct ComputeBulkActionsVMCategory : IEquatable<ComputeBulkActionsVMCategory>
+    public readonly partial struct ComputeBulkActionsVmCategory : IEquatable<ComputeBulkActionsVmCategory>
     {
         private readonly string _value;
         /// <summary>     General purpose VM sizes provide balanced CPU-to-memory ratio. Ideal for testing and development, small to medium databases, and low to medium traffic web servers. </summary>
@@ -46,10 +46,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// </summary>
         private const string HighPerformanceComputeValue = "HighPerformanceCompute";
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMCategory"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmCategory"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ComputeBulkActionsVMCategory(string value)
+        public ComputeBulkActionsVmCategory(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -57,63 +57,63 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary>     General purpose VM sizes provide balanced CPU-to-memory ratio. Ideal for testing and development, small to medium databases, and low to medium traffic web servers. </summary>
-        public static ComputeBulkActionsVMCategory GeneralPurpose { get; } = new ComputeBulkActionsVMCategory(GeneralPurposeValue);
+        public static ComputeBulkActionsVmCategory GeneralPurpose { get; } = new ComputeBulkActionsVmCategory(GeneralPurposeValue);
 
         /// <summary>     Compute optimized VM sizes have a high CPU-to-memory ratio. These sizes are good for medium traffic web servers, network appliances, batch processes, and application servers. </summary>
-        public static ComputeBulkActionsVMCategory ComputeOptimized { get; } = new ComputeBulkActionsVMCategory(ComputeOptimizedValue);
+        public static ComputeBulkActionsVmCategory ComputeOptimized { get; } = new ComputeBulkActionsVmCategory(ComputeOptimizedValue);
 
         /// <summary>     Memory optimized VM sizes offer a high memory-to-CPU ratio that is great for relational database servers, medium to large caches, and in-memory analytics. </summary>
-        public static ComputeBulkActionsVMCategory MemoryOptimized { get; } = new ComputeBulkActionsVMCategory(MemoryOptimizedValue);
+        public static ComputeBulkActionsVmCategory MemoryOptimized { get; } = new ComputeBulkActionsVmCategory(MemoryOptimizedValue);
 
         /// <summary>
         ///     Storage optimized virtual machine (VM) sizes offer high disk throughput and IO, and are ideal for Big Data, SQL, NoSQL databases, data warehousing, and large transactional databases. 
         ///     Examples include Cassandra, MongoDB, Cloudera, and Redis.
         /// </summary>
-        public static ComputeBulkActionsVMCategory StorageOptimized { get; } = new ComputeBulkActionsVMCategory(StorageOptimizedValue);
+        public static ComputeBulkActionsVmCategory StorageOptimized { get; } = new ComputeBulkActionsVmCategory(StorageOptimizedValue);
 
         /// <summary>
         ///     GPU optimized VM sizes are specialized virtual machines available with single, multiple, or fractional GPUs. 
         ///     These sizes are designed for compute-intensive, graphics-intensive, and visualization workloads.
         /// </summary>
-        public static ComputeBulkActionsVMCategory GpuAccelerated { get; } = new ComputeBulkActionsVMCategory(GpuAcceleratedValue);
+        public static ComputeBulkActionsVmCategory GpuAccelerated { get; } = new ComputeBulkActionsVmCategory(GpuAcceleratedValue);
 
         /// <summary>
         ///     FPGA optimized VM sizes are specialized virtual machines available with single or multiple FPGA. 
         ///     These sizes are designed for compute-intensive workloads. This article provides information about the number and type of FPGA, vCPUs, data disks, and NICs. 
         ///     Storage throughput and network bandwidth are also included for each size in this grouping.
         /// </summary>
-        public static ComputeBulkActionsVMCategory FpgaAccelerated { get; } = new ComputeBulkActionsVMCategory(FpgaAcceleratedValue);
+        public static ComputeBulkActionsVmCategory FpgaAccelerated { get; } = new ComputeBulkActionsVmCategory(FpgaAcceleratedValue);
 
         /// <summary>
         ///     Azure High Performance Compute VMs are optimized for various HPC workloads such as computational fluid dynamics, finite element analysis, frontend and backend EDA, 
         ///     rendering, molecular dynamics, computational geo science, weather simulation, and financial risk analysis.
         /// </summary>
-        public static ComputeBulkActionsVMCategory HighPerformanceCompute { get; } = new ComputeBulkActionsVMCategory(HighPerformanceComputeValue);
+        public static ComputeBulkActionsVmCategory HighPerformanceCompute { get; } = new ComputeBulkActionsVmCategory(HighPerformanceComputeValue);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsVMCategory"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsVmCategory"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ComputeBulkActionsVMCategory left, ComputeBulkActionsVMCategory right) => left.Equals(right);
+        public static bool operator ==(ComputeBulkActionsVmCategory left, ComputeBulkActionsVmCategory right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsVMCategory"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsVmCategory"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ComputeBulkActionsVMCategory left, ComputeBulkActionsVMCategory right) => !left.Equals(right);
+        public static bool operator !=(ComputeBulkActionsVmCategory left, ComputeBulkActionsVmCategory right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsVMCategory"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsVmCategory"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsVMCategory(string value) => new ComputeBulkActionsVMCategory(value);
+        public static implicit operator ComputeBulkActionsVmCategory(string value) => new ComputeBulkActionsVmCategory(value);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsVMCategory"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsVmCategory"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsVMCategory?(string value) => value == null ? (ComputeBulkActionsVMCategory?)null : new ComputeBulkActionsVMCategory(value);
+        public static implicit operator ComputeBulkActionsVmCategory?(string value) => value == null ? (ComputeBulkActionsVmCategory?)null : new ComputeBulkActionsVmCategory(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ComputeBulkActionsVMCategory other && Equals(other);
+        public override bool Equals(object obj) => obj is ComputeBulkActionsVmCategory other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ComputeBulkActionsVMCategory other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(ComputeBulkActionsVmCategory other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -101,6 +101,6 @@ namespace Azure.ResourceManager.CostManagement.Models
         public AllSavingsList AllRecommendationDetails { get; }
 
         /// <summary> Benefit scope. For example, Single or Shared. </summary>
-        internal BenefitRecommendationScope Scope { get; set; }
+        public BenefitRecommendationScope Scope { get; internal set; }
     }
 }

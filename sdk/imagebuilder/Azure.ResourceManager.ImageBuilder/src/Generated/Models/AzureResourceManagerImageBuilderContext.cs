@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ImageBuilder
     [ModelReaderWriterBuildable(typeof(ImageTemplateFileCustomizer))]
     [ModelReaderWriterBuildable(typeof(ImageTemplateFileValidator))]
     [ModelReaderWriterBuildable(typeof(ImageTemplateIdentity))]
-    [ModelReaderWriterBuildable(typeof(ImageTemplateInVMValidator))]
+    [ModelReaderWriterBuildable(typeof(ImageTemplateInVmValidator))]
     [ModelReaderWriterBuildable(typeof(ImageTemplateLastRunStatus))]
     [ModelReaderWriterBuildable(typeof(ImageTemplateManagedImageDistributor))]
     [ModelReaderWriterBuildable(typeof(ImageTemplateManagedImageSource))]

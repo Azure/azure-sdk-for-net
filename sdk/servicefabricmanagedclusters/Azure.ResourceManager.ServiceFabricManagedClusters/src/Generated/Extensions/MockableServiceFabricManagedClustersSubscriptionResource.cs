@@ -25,8 +25,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Mocking
         private ManagedClusters _managedClustersRestClient;
         private ClientDiagnostics _managedClusterVersionClientDiagnostics;
         private ManagedClusterVersion _managedClusterVersionRestClient;
-        private ClientDiagnostics _managedUnsupportedVMSizesClientDiagnostics;
-        private ManagedUnsupportedVMSizes _managedUnsupportedVMSizesRestClient;
+        private ClientDiagnostics _managedUnsupportedVmSizesClientDiagnostics;
+        private ManagedUnsupportedVmSizes _managedUnsupportedVmSizesRestClient;
 
         /// <summary> Initializes a new instance of MockableServiceFabricManagedClustersSubscriptionResource for mocking. </summary>
         protected MockableServiceFabricManagedClustersSubscriptionResource()
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Mocking
 
         private ManagedClusterVersion ManagedClusterVersionRestClient => _managedClusterVersionRestClient ??= new ManagedClusterVersion(ManagedClusterVersionClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-01-preview");
 
-        private ClientDiagnostics ManagedUnsupportedVMSizesClientDiagnostics => _managedUnsupportedVMSizesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ServiceFabricManagedClusters.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics ManagedUnsupportedVmSizesClientDiagnostics => _managedUnsupportedVmSizesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ServiceFabricManagedClusters.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ManagedUnsupportedVMSizes ManagedUnsupportedVMSizesRestClient => _managedUnsupportedVMSizesRestClient ??= new ManagedUnsupportedVMSizes(ManagedUnsupportedVMSizesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-01-preview");
+        private ManagedUnsupportedVmSizes ManagedUnsupportedVmSizesRestClient => _managedUnsupportedVmSizesRestClient ??= new ManagedUnsupportedVmSizes(ManagedUnsupportedVmSizesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-01-preview");
 
         /// <summary>
         /// Gets all Service Fabric cluster resources created or in the process of being created in the subscription.
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Mocking
         {
             Argument.AssertNotNullOrEmpty(vmSize, nameof(vmSize));
 
-            using DiagnosticScope scope = ManagedUnsupportedVMSizesClientDiagnostics.CreateScope("MockableServiceFabricManagedClustersSubscriptionResource.GetManagedUnsupportedVmSize");
+            using DiagnosticScope scope = ManagedUnsupportedVmSizesClientDiagnostics.CreateScope("MockableServiceFabricManagedClustersSubscriptionResource.GetManagedUnsupportedVmSize");
             scope.Start();
             try
             {
@@ -344,7 +344,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ManagedUnsupportedVMSizesRestClient.CreateGetManagedUnsupportedVmSizeRequest(Id.SubscriptionId, location, vmSize, context);
+                HttpMessage message = ManagedUnsupportedVmSizesRestClient.CreateGetManagedUnsupportedVmSizeRequest(Id.SubscriptionId, location, vmSize, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ServiceFabricManagedUnsupportedVmSize> response = Response.FromValue(ServiceFabricManagedUnsupportedVmSize.FromResponse(result), result);
                 if (response.Value == null)
@@ -386,7 +386,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Mocking
         {
             Argument.AssertNotNullOrEmpty(vmSize, nameof(vmSize));
 
-            using DiagnosticScope scope = ManagedUnsupportedVMSizesClientDiagnostics.CreateScope("MockableServiceFabricManagedClustersSubscriptionResource.GetManagedUnsupportedVmSize");
+            using DiagnosticScope scope = ManagedUnsupportedVmSizesClientDiagnostics.CreateScope("MockableServiceFabricManagedClustersSubscriptionResource.GetManagedUnsupportedVmSize");
             scope.Start();
             try
             {
@@ -394,7 +394,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ManagedUnsupportedVMSizesRestClient.CreateGetManagedUnsupportedVmSizeRequest(Id.SubscriptionId, location, vmSize, context);
+                HttpMessage message = ManagedUnsupportedVmSizesRestClient.CreateGetManagedUnsupportedVmSizeRequest(Id.SubscriptionId, location, vmSize, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ServiceFabricManagedUnsupportedVmSize> response = Response.FromValue(ServiceFabricManagedUnsupportedVmSize.FromResponse(result), result);
                 if (response.Value == null)
@@ -436,7 +436,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedUnsupportedVMSizes.GetManagedUnsupportedVmSizesAsyncCollectionResultOfT(ManagedUnsupportedVMSizesRestClient, Id.SubscriptionId, location, context, "MockableServiceFabricManagedClustersSubscriptionResource.GetManagedUnsupportedVmSizes");
+            return new ManagedUnsupportedVmSizes.GetManagedUnsupportedVmSizesAsyncCollectionResultOfT(ManagedUnsupportedVmSizesRestClient, Id.SubscriptionId, location, context, "MockableServiceFabricManagedClustersSubscriptionResource.GetManagedUnsupportedVmSizes");
         }
 
         /// <summary>
@@ -465,7 +465,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedUnsupportedVMSizes.GetManagedUnsupportedVmSizesCollectionResultOfT(ManagedUnsupportedVMSizesRestClient, Id.SubscriptionId, location, context, "MockableServiceFabricManagedClustersSubscriptionResource.GetManagedUnsupportedVmSizes");
+            return new ManagedUnsupportedVmSizes.GetManagedUnsupportedVmSizesCollectionResultOfT(ManagedUnsupportedVmSizesRestClient, Id.SubscriptionId, location, context, "MockableServiceFabricManagedClustersSubscriptionResource.GetManagedUnsupportedVmSizes");
         }
     }
 }

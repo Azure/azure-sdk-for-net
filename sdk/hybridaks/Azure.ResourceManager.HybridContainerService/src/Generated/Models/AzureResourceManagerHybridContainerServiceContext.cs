@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.HybridContainerService
     [ModelReaderWriterBuildable(typeof(AgentPoolProperties))]
     [ModelReaderWriterBuildable(typeof(AgentPoolProvisioningStatus))]
     [ModelReaderWriterBuildable(typeof(AgentPoolUpdateProfile))]
-    [ModelReaderWriterBuildable(typeof(ClusterVMAccessProfile))]
+    [ModelReaderWriterBuildable(typeof(ClusterVmAccessProfile))]
     [ModelReaderWriterBuildable(typeof(FeaturesStatus))]
     [ModelReaderWriterBuildable(typeof(HciInfraVnetProfile))]
     [ModelReaderWriterBuildable(typeof(HybridContainerServiceAgentPoolData))]

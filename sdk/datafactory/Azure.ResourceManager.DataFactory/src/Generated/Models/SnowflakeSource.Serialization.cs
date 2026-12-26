@@ -17,11 +17,6 @@ namespace Azure.ResourceManager.DataFactory.Models
     /// <summary> A copy activity snowflake source. </summary>
     public partial class SnowflakeSource : CopyActivitySource, IJsonModel<SnowflakeSource>
     {
-        /// <summary> Initializes a new instance of <see cref="SnowflakeSource"/> for deserialization. </summary>
-        internal SnowflakeSource()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override CopyActivitySource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -86,8 +81,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                 writer.WritePropertyName("query"u8);
                 writer.WriteObjectValue<DataFactoryElement<string>>(Query, options);
             }
-            writer.WritePropertyName("exportSettings"u8);
-            writer.WriteObjectValue(ExportSettings, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -122,7 +115,6 @@ namespace Azure.ResourceManager.DataFactory.Models
             DataFactoryElement<bool> disableMetricsCollection = default;
             IDictionary<string, BinaryData> additionalProperties = new ChangeTrackingDictionary<string, BinaryData>();
             DataFactoryElement<string> query = default;
-            SnowflakeExportCopyCommand exportSettings = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -155,11 +147,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                     ReadQuery(prop, ref query);
                     continue;
                 }
-                if (prop.NameEquals("exportSettings"u8))
-                {
-                    exportSettings = SnowflakeExportCopyCommand.DeserializeSnowflakeExportCopyCommand(prop.Value, options);
-                    continue;
-                }
                 additionalProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
             }
             return new SnowflakeSource(
@@ -169,8 +156,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties,
-                query,
-                exportSettings);
+                query);
         }
     }
 }

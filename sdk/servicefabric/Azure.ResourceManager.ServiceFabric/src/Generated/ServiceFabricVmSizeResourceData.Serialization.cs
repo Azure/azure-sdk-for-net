@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ServiceFabric
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            VMSize properties = default;
+            VmSize properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.ServiceFabric
                     {
                         continue;
                     }
-                    properties = VMSize.DeserializeVMSize(prop.Value, options);
+                    properties = VmSize.DeserializeVmSize(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -81,11 +81,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                 writer.WritePropertyName("query"u8);
                 writer.WriteObjectValue<DataFactoryElement<string>>(Query, options);
             }
-            if (Optional.IsDefined(ExportSettings))
-            {
-                writer.WritePropertyName("exportSettings"u8);
-                writer.WriteObjectValue(ExportSettings, options);
-            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -120,7 +115,6 @@ namespace Azure.ResourceManager.DataFactory.Models
             DataFactoryElement<bool> disableMetricsCollection = default;
             IDictionary<string, BinaryData> additionalProperties = new ChangeTrackingDictionary<string, BinaryData>();
             DataFactoryElement<string> query = default;
-            AzureDatabricksDeltaLakeExportCommand exportSettings = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -153,15 +147,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                     ReadQuery(prop, ref query);
                     continue;
                 }
-                if (prop.NameEquals("exportSettings"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    exportSettings = AzureDatabricksDeltaLakeExportCommand.DeserializeAzureDatabricksDeltaLakeExportCommand(prop.Value, options);
-                    continue;
-                }
                 additionalProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
             }
             return new AzureDatabricksDeltaLakeSource(
@@ -171,8 +156,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties,
-                query,
-                exportSettings);
+                query);
         }
     }
 }

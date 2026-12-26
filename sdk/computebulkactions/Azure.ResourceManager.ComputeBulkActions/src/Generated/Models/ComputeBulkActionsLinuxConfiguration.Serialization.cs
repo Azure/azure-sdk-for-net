@@ -84,20 +84,20 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                 writer.WritePropertyName("ssh"u8);
                 writer.WriteObjectValue(Ssh, options);
             }
-            if (Optional.IsDefined(IsVMAgentProvisioned))
+            if (Optional.IsDefined(IsVmAgentProvisioned))
             {
                 writer.WritePropertyName("provisionVMAgent"u8);
-                writer.WriteBooleanValue(IsVMAgentProvisioned.Value);
+                writer.WriteBooleanValue(IsVmAgentProvisioned.Value);
             }
             if (Optional.IsDefined(PatchSettings))
             {
                 writer.WritePropertyName("patchSettings"u8);
                 writer.WriteObjectValue(PatchSettings, options);
             }
-            if (Optional.IsDefined(IsVMAgentPlatformUpdatesEnabled))
+            if (Optional.IsDefined(IsVmAgentPlatformUpdatesEnabled))
             {
                 writer.WritePropertyName("enableVMAgentPlatformUpdates"u8);
-                writer.WriteBooleanValue(IsVMAgentPlatformUpdatesEnabled.Value);
+                writer.WriteBooleanValue(IsVmAgentPlatformUpdatesEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -143,9 +143,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             }
             bool? isPasswordAuthenticationDisabled = default;
             SshConfiguration ssh = default;
-            bool? isVMAgentProvisioned = default;
+            bool? isVmAgentProvisioned = default;
             ComputeBulkActionsLinuxPatchSettings patchSettings = default;
-            bool? isVMAgentPlatformUpdatesEnabled = default;
+            bool? isVmAgentPlatformUpdatesEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    isVMAgentProvisioned = prop.Value.GetBoolean();
+                    isVmAgentProvisioned = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("patchSettings"u8))
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    isVMAgentPlatformUpdatesEnabled = prop.Value.GetBoolean();
+                    isVmAgentPlatformUpdatesEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -202,9 +202,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             return new ComputeBulkActionsLinuxConfiguration(
                 isPasswordAuthenticationDisabled,
                 ssh,
-                isVMAgentProvisioned,
+                isVmAgentProvisioned,
                 patchSettings,
-                isVMAgentPlatformUpdatesEnabled,
+                isVmAgentPlatformUpdatesEnabled,
                 additionalBinaryDataProperties);
         }
     }

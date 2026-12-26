@@ -12,7 +12,7 @@ using Azure.ResourceManager.ComputeBulkActions;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> Specifies the reboot setting for all AutomaticByPlatform patch installation operations. </summary>
-    public readonly partial struct ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting : IEquatable<ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting>
+    public readonly partial struct ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting : IEquatable<ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting>
     {
         private readonly string _value;
         /// <summary> Unknown reboot setting. </summary>
@@ -24,10 +24,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> Always reboot. </summary>
         private const string AlwaysValue = "Always";
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting(string value)
+        public ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -35,41 +35,41 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> Unknown reboot setting. </summary>
-        public static ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting Unknown { get; } = new ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting(UnknownValue);
+        public static ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting Unknown { get; } = new ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting(UnknownValue);
 
         /// <summary> Reboot if required. </summary>
-        public static ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting IfRequired { get; } = new ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting(IfRequiredValue);
+        public static ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting IfRequired { get; } = new ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting(IfRequiredValue);
 
         /// <summary> Never reboot. </summary>
-        public static ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting Never { get; } = new ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting(NeverValue);
+        public static ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting Never { get; } = new ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting(NeverValue);
 
         /// <summary> Always reboot. </summary>
-        public static ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting Always { get; } = new ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting(AlwaysValue);
+        public static ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting Always { get; } = new ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting(AlwaysValue);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting left, ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting right) => left.Equals(right);
+        public static bool operator ==(ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting left, ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting left, ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting right) => !left.Equals(right);
+        public static bool operator !=(ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting left, ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting(string value) => new ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting(value);
+        public static implicit operator ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting(string value) => new ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting(value);
 
-        /// <summary> Converts a string to a <see cref="ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting?(string value) => value == null ? (ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting?)null : new ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting(value);
+        public static implicit operator ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting?(string value) => value == null ? (ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting?)null : new ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting other && Equals(other);
+        public override bool Equals(object obj) => obj is ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ComputeBulkActionsLinuxVMGuestPatchAutomaticByPlatformRebootSetting other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(ComputeBulkActionsLinuxVmGuestPatchAutomaticByPlatformRebootSetting other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

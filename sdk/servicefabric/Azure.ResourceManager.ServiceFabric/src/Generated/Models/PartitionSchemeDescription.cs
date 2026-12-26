@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         }
 
         /// <summary> Specifies how the service is partitioned. </summary>
-        internal ApplicationPartitionScheme PartitionScheme { get; set; }
+        public ApplicationPartitionScheme PartitionScheme { get; internal set; }
     }
 }

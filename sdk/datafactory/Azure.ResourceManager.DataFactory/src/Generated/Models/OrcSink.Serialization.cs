@@ -81,11 +81,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                 writer.WritePropertyName("storeSettings"u8);
                 writer.WriteObjectValue(StoreSettings, options);
             }
-            if (Optional.IsDefined(FormatSettings))
-            {
-                writer.WritePropertyName("formatSettings"u8);
-                writer.WriteObjectValue(FormatSettings, options);
-            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -122,7 +117,6 @@ namespace Azure.ResourceManager.DataFactory.Models
             DataFactoryElement<bool> disableMetricsCollection = default;
             IDictionary<string, BinaryData> additionalProperties = new ChangeTrackingDictionary<string, BinaryData>();
             StoreWriteSettings storeSettings = default;
-            OrcWriteSettings formatSettings = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -169,15 +163,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                     storeSettings = StoreWriteSettings.DeserializeStoreWriteSettings(prop.Value, options);
                     continue;
                 }
-                if (prop.NameEquals("formatSettings"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    formatSettings = OrcWriteSettings.DeserializeOrcWriteSettings(prop.Value, options);
-                    continue;
-                }
                 additionalProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
             }
             return new OrcSink(
@@ -189,8 +174,7 @@ namespace Azure.ResourceManager.DataFactory.Models
                 maxConcurrentConnections,
                 disableMetricsCollection,
                 additionalProperties,
-                storeSettings,
-                formatSettings);
+                storeSettings);
         }
     }
 }

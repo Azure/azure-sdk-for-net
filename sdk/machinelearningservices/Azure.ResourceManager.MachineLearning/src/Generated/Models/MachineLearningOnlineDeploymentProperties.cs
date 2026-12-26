@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] The compute type of the endpoint. </summary>
         [WirePath("endpointComputeType")]
-        internal MachineLearningEndpointComputeType EndpointComputeType { get; set; }
+        public MachineLearningEndpointComputeType EndpointComputeType { get; internal set; }
 
         /// <summary> Compute instance type. Default: Standard_F4s_v2. </summary>
         [WirePath("instanceType")]

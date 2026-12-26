@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
     /// <summary> VMAttributes using double values. </summary>
-    public partial class ComputeBulkActionsVMAttributeMinMaxDouble
+    public partial class ComputeBulkActionsVmAttributeMinMaxDouble
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMAttributeMinMaxDouble"/>. </summary>
-        public ComputeBulkActionsVMAttributeMinMaxDouble()
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmAttributeMinMaxDouble"/>. </summary>
+        public ComputeBulkActionsVmAttributeMinMaxDouble()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVMAttributeMinMaxDouble"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVmAttributeMinMaxDouble"/>. </summary>
         /// <param name="min"> Minimum value. If not specified, no minimum filter is applied. </param>
         /// <param name="max"> Maximum value. Must be greater than zero. Double.MaxValue(1.7976931348623157E+308). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeBulkActionsVMAttributeMinMaxDouble(double? min, double? max, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeBulkActionsVmAttributeMinMaxDouble(double? min, double? max, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Min = min;
             Max = max;

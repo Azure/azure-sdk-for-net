@@ -12,10 +12,10 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine the DataReference credentials type. </summary>
-    internal readonly partial struct DataReferenceCredentialType : IEquatable<DataReferenceCredentialType>
+    public readonly partial struct DataReferenceCredentialType : IEquatable<DataReferenceCredentialType>
     {
         private readonly string _value;
-        private const string SASValue = "SAS";
+        private const string SasValue = "SAS";
         private const string DockerCredentialsValue = "DockerCredentials";
         private const string ManagedIdentityValue = "ManagedIdentity";
         private const string NoCredentialsValue = "NoCredentials";
@@ -30,8 +30,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
             _value = value;
         }
 
-        /// <summary> Gets the SAS. </summary>
-        public static DataReferenceCredentialType SAS { get; } = new DataReferenceCredentialType(SASValue);
+        /// <summary> Gets the Sas. </summary>
+        public static DataReferenceCredentialType Sas { get; } = new DataReferenceCredentialType(SasValue);
 
         /// <summary> Gets the DockerCredentials. </summary>
         public static DataReferenceCredentialType DockerCredentials { get; } = new DataReferenceCredentialType(DockerCredentialsValue);

@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.SecurityCenter
     public partial class ApiCollectionResource : ArmResource
     {
         private readonly ClientDiagnostics _apiCollectionsClientDiagnostics;
-        private readonly APICollections _apiCollectionsRestClient;
+        private readonly ApiCollections _apiCollectionsRestClient;
         private readonly ApiCollectionData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Security/apiCollections";
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             TryGetApiVersion(ResourceType, out string apiCollectionApiVersion);
             _apiCollectionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.SecurityCenter", ResourceType.Namespace, Diagnostics);
-            _apiCollectionsRestClient = new APICollections(_apiCollectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, apiCollectionApiVersion ?? "2023-11-15");
+            _apiCollectionsRestClient = new ApiCollections(_apiCollectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, apiCollectionApiVersion ?? "2023-11-15");
             ValidateResourceId(id);
         }
 

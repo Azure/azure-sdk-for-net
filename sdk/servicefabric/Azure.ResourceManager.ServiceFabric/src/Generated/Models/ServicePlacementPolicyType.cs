@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceFabric;
 namespace Azure.ResourceManager.ServiceFabric.Models
 {
     /// <summary> The type of placement policy for a service fabric service. Following are the possible values. </summary>
-    internal readonly partial struct ServicePlacementPolicyType : IEquatable<ServicePlacementPolicyType>
+    public readonly partial struct ServicePlacementPolicyType : IEquatable<ServicePlacementPolicyType>
     {
         private readonly string _value;
         /// <summary> Indicates the type of the placement policy is invalid. All Service Fabric enumerations have the invalid type. The value is zero. </summary>

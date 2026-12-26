@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         }
 
         /// <summary> The secret type. </summary>
-        internal LinkerSecretType SecretType { get; set; }
+        public LinkerSecretType SecretType { get; internal set; }
     }
 }

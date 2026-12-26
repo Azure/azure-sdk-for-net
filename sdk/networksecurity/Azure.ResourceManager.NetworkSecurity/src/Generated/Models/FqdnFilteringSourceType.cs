@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of source selector for an FQDN filtering policy. </summary>
-    internal readonly partial struct FqdnFilteringSourceType : IEquatable<FqdnFilteringSourceType>
+    public readonly partial struct FqdnFilteringSourceType : IEquatable<FqdnFilteringSourceType>
     {
         private readonly string _value;
         /// <summary> Select sources by workload ID patterns. </summary>

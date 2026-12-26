@@ -81,11 +81,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                 writer.WritePropertyName("storeSettings"u8);
                 writer.WriteObjectValue(StoreSettings, options);
             }
-            if (Optional.IsDefined(FormatSettings))
-            {
-                writer.WritePropertyName("formatSettings"u8);
-                writer.WriteObjectValue(FormatSettings, options);
-            }
             if (Optional.IsDefined(AdditionalColumns))
             {
                 writer.WritePropertyName("additionalColumns"u8);
@@ -132,7 +127,6 @@ namespace Azure.ResourceManager.DataFactory.Models
             DataFactoryElement<bool> disableMetricsCollection = default;
             IDictionary<string, BinaryData> additionalProperties = new ChangeTrackingDictionary<string, BinaryData>();
             StoreReadSettings storeSettings = default;
-            DelimitedTextReadSettings formatSettings = default;
             BinaryData additionalColumns = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -170,15 +164,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                     storeSettings = StoreReadSettings.DeserializeStoreReadSettings(prop.Value, options);
                     continue;
                 }
-                if (prop.NameEquals("formatSettings"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    formatSettings = DelimitedTextReadSettings.DeserializeDelimitedTextReadSettings(prop.Value, options);
-                    continue;
-                }
                 if (prop.NameEquals("additionalColumns"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -198,7 +183,6 @@ namespace Azure.ResourceManager.DataFactory.Models
                 disableMetricsCollection,
                 additionalProperties,
                 storeSettings,
-                formatSettings,
                 additionalColumns);
         }
     }

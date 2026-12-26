@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> Specifies the gallery applications that should be made available to the VM. </summary>
-        public IList<ComputeBulkActionsVMGalleryApplication> GalleryApplications
+        public IList<ComputeBulkActionsVmGalleryApplication> GalleryApplications
         {
             get
             {

@@ -12,7 +12,7 @@ using Azure.ResourceManager.ImageBuilder;
 namespace Azure.ResourceManager.ImageBuilder.Models
 {
     /// <summary> Runs the specified shell script during the validation phase (Linux). Corresponds to Packer shell provisioner. Exactly one of 'scriptUri' or 'inline' can be specified. </summary>
-    public partial class ImageTemplateShellValidator : ImageTemplateInVMValidator
+    public partial class ImageTemplateShellValidator : ImageTemplateInVmValidator
     {
         /// <summary> Initializes a new instance of <see cref="ImageTemplateShellValidator"/>. </summary>
         public ImageTemplateShellValidator() : base("Shell")

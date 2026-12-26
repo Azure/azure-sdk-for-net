@@ -31,21 +31,21 @@ namespace Azure.ResourceManager.ServiceFabric
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> VM Size properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServiceFabricVmSizeResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, VMSize properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ServiceFabricVmSizeResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, VmSize properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> VM Size properties. </summary>
-        internal VMSize Properties { get; }
+        internal VmSize Properties { get; }
 
         /// <summary> VM Size name. </summary>
-        public string VmSize
+        public string VmSizeProperty
         {
             get
             {
-                return Properties is null ? default : Properties.VmSize;
+                return Properties is null ? default : Properties.VmSizeProperty;
             }
         }
     }

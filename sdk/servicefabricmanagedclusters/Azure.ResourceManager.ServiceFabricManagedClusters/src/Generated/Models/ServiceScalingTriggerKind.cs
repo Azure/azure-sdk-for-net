@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Enumerates the ways that a service can be partitioned. </summary>
-    internal readonly partial struct ServiceScalingTriggerKind : IEquatable<ServiceScalingTriggerKind>
+    public readonly partial struct ServiceScalingTriggerKind : IEquatable<ServiceScalingTriggerKind>
     {
         private readonly string _value;
         /// <summary> Represents a scaling trigger related to an average load of a metric/resource of a partition. The value is 0. </summary>

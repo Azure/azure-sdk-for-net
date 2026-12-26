@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         /// <param name="clusterResourceId"> The Azure Resource Manager resource ID of the managed cluster that hosts the workload. </param>
         /// <param name="workload"> The Kubernetes workload enrolled as this member. Reported when the workload is discovered in the enrolled cluster; member identity derives from the fabric and member name alone. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="clusterAssociationId"/>, <paramref name="clusterResourceId"/> or <paramref name="workload"/> is null. </exception>
-        public AksWorkload(ResourceIdentifier clusterAssociationId, ResourceIdentifier clusterResourceId, AksWorkloadReference workload) : base(WorkloadType.AKS)
+        public AksWorkload(ResourceIdentifier clusterAssociationId, ResourceIdentifier clusterResourceId, AksWorkloadReference workload) : base(WorkloadType.Aks)
         {
             Argument.AssertNotNull(clusterAssociationId, nameof(clusterAssociationId));
             Argument.AssertNotNull(clusterResourceId, nameof(clusterResourceId));

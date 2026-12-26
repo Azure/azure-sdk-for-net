@@ -10,13 +10,13 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.ImageBuilder.Models
 {
-    internal partial class UnknownImageTemplateInVMValidator : ImageTemplateInVMValidator
+    internal partial class UnknownImageTemplateInVmValidator : ImageTemplateInVmValidator
     {
-        /// <summary> Initializes a new instance of <see cref="UnknownImageTemplateInVMValidator"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="UnknownImageTemplateInVmValidator"/>. </summary>
         /// <param name="type"> The type of validation you want to use on the Image. For example, "Shell" can be shell validation. </param>
         /// <param name="name"> Friendly Name to provide context on what this validation step does. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownImageTemplateInVMValidator(string @type, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type ?? "unknown", name, additionalBinaryDataProperties)
+        internal UnknownImageTemplateInVmValidator(string @type, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type ?? "unknown", name, additionalBinaryDataProperties)
         {
         }
     }

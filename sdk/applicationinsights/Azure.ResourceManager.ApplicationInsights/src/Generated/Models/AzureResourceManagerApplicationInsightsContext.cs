@@ -21,6 +21,7 @@ namespace Azure.ResourceManager.ApplicationInsights
     [ModelReaderWriterBuildable(typeof(ApplicationInsightsComponentAnalyticsItem))]
     [ModelReaderWriterBuildable(typeof(ApplicationInsightsComponentAnalyticsItemProperties))]
     [ModelReaderWriterBuildable(typeof(ApplicationInsightsComponentApiKey))]
+    [ModelReaderWriterBuildable(typeof(ApplicationInsightsComponentApiKeyListResult))]
     [ModelReaderWriterBuildable(typeof(ApplicationInsightsComponentAvailableFeatures))]
     [ModelReaderWriterBuildable(typeof(ApplicationInsightsComponentBillingFeatures))]
     [ModelReaderWriterBuildable(typeof(ApplicationInsightsComponentData))]

@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         private bool _imagePullSecretNameIsDefined;
 
         /// <summary> Initializes a new instance of <see cref="MachineLearningAksComputeSecrets"/>. </summary>
-        internal MachineLearningAksComputeSecrets() : base(ComputeType.AKS)
+        internal MachineLearningAksComputeSecrets() : base(ComputeType.Aks)
         {
         }
 

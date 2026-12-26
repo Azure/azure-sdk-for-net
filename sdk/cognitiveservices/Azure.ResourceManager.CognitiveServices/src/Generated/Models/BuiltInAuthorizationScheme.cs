@@ -12,7 +12,7 @@ using Azure.ResourceManager.CognitiveServices;
 namespace Azure.ResourceManager.CognitiveServices.Models
 {
     /// <summary> Authorization scheme type. </summary>
-    internal readonly partial struct BuiltInAuthorizationScheme : IEquatable<BuiltInAuthorizationScheme>
+    public readonly partial struct BuiltInAuthorizationScheme : IEquatable<BuiltInAuthorizationScheme>
     {
         private readonly string _value;
         /// <summary> Standard AzureML RBAC. </summary>

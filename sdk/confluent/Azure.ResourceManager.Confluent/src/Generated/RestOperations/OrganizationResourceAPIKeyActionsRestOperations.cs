@@ -12,30 +12,30 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.Confluent
 {
-    internal partial class OrganizationResourceAPIKeyActions
+    internal partial class OrganizationResourceApiKeyActions
     {
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
         private readonly TelemetryDetails _userAgent;
 
-        /// <summary> Initializes a new instance of OrganizationResourceAPIKeyActions for mocking. </summary>
-        protected OrganizationResourceAPIKeyActions()
+        /// <summary> Initializes a new instance of OrganizationResourceApiKeyActions for mocking. </summary>
+        protected OrganizationResourceApiKeyActions()
         {
         }
 
-        /// <summary> Initializes a new instance of OrganizationResourceAPIKeyActions. </summary>
+        /// <summary> Initializes a new instance of OrganizationResourceApiKeyActions. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal OrganizationResourceAPIKeyActions(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        internal OrganizationResourceApiKeyActions(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(OrganizationResourceAPIKeyActions).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(OrganizationResourceApiKeyActions).Assembly, applicationId);
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>

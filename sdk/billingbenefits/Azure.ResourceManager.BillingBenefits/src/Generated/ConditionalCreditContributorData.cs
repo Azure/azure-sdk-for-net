@@ -40,6 +40,15 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <summary> Conditional credit contributor properties. </summary>
         internal ContributorConditionalCreditProperties Properties { get; }
 
+        /// <summary> Type of conditional credit entity. </summary>
+        public ConditionalCreditEntityType? EntityType
+        {
+            get
+            {
+                return Properties is null ? (ConditionalCreditEntityType?)default : Properties.EntityType;
+            }
+        }
+
         /// <summary> Display name for the conditional credit. </summary>
         public string DisplayName
         {
