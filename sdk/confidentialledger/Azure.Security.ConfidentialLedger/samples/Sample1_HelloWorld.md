@@ -17,7 +17,7 @@ var ledgerClient = new ConfidentialLedgerClient(new Uri("https://my-ledger-url.c
 Use `PostLedgerEntry` to write an entry. The operation returns a transaction ID that you can use to check status and retrieve a receipt.
 
 ```C# Snippet:ConfidentialLedger_AppendToLedger
-Operation<LedgerWriteResult> postOperation = ledgerClient.PostLedgerEntry(
+PostLedgerEntryOperation postOperation = ledgerClient.PostLedgerEntry(
     waitUntil: WaitUntil.Completed,
     new LedgerEntry("Hello world!"));
 

@@ -66,7 +66,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="entry"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code, or the operation failed. </exception>
-        public virtual Operation<LedgerWriteResult> PostLedgerEntry(
+        public virtual PostLedgerEntryOperation PostLedgerEntry(
             WaitUntil waitUntil,
             LedgerEntry entry,
             string collectionId = null,
@@ -75,8 +75,8 @@ namespace Azure.Security.ConfidentialLedger
         {
             Argument.AssertNotNull(entry, nameof(entry));
 
-            var operation = (PostLedgerEntryOperation)PostLedgerEntryImpl(waitUntil, entry, collectionId, tags, cancellationToken.ToRequestContext());
-            return new PostLedgerEntryResultOperation(operation, collectionId);
+            var operation = (LedgerEntryPollingOperation)PostLedgerEntryImpl(waitUntil, entry, collectionId, tags, cancellationToken.ToRequestContext());
+            return new PostLedgerEntryOperation(operation, collectionId);
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="entry"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code, or the operation failed. </exception>
-        public virtual async Task<Operation<LedgerWriteResult>> PostLedgerEntryAsync(
+        public virtual async Task<PostLedgerEntryOperation> PostLedgerEntryAsync(
             WaitUntil waitUntil,
             LedgerEntry entry,
             string collectionId = null,
@@ -100,8 +100,8 @@ namespace Azure.Security.ConfidentialLedger
         {
             Argument.AssertNotNull(entry, nameof(entry));
 
-            var operation = (PostLedgerEntryOperation)await PostLedgerEntryImplAsync(waitUntil, entry, collectionId, tags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return new PostLedgerEntryResultOperation(operation, collectionId);
+            var operation = (LedgerEntryPollingOperation)await PostLedgerEntryImplAsync(waitUntil, entry, collectionId, tags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return new PostLedgerEntryOperation(operation, collectionId);
         }
 
         /// <summary> Adds a user or updates a user's fields using merge-patch semantics; properties left unset are not changed. </summary>

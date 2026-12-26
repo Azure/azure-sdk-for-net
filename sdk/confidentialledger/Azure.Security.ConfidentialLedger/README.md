@@ -62,7 +62,7 @@ Every write to Azure confidential ledger generates an immutable ledger entry in 
 Most operations have two forms: a typed overload that accepts and returns models (for example `LedgerEntry`, `LedgerWriteResult` and `TransactionStatus`), and a protocol overload that takes `RequestContent`/`RequestContext` and returns the raw `Response`. The examples below use the typed overloads, so you don't need to parse JSON yourself.
 
 ```C# Snippet:ConfidentialLedger_AppendToLedger
-Operation<LedgerWriteResult> postOperation = ledgerClient.PostLedgerEntry(
+PostLedgerEntryOperation postOperation = ledgerClient.PostLedgerEntry(
     waitUntil: WaitUntil.Completed,
     new LedgerEntry("Hello world!"));
 
@@ -189,13 +189,13 @@ Console.WriteLine($"{collectionId} == {collectionId2}");
 Ledger entries are retrieved from collections. When a transaction id is specified, the returned value is the value contained in the specified collection at the point in time identified by the transaction id. If no transaction id is specified, the latest available value is returned.
 
 ```C# Snippet:ConfidentialLedger_GetEnteryWithNoTransactionId
-Operation<LedgerWriteResult> firstPostOperation = ledgerClient.PostLedgerEntry(
+PostLedgerEntryOperation firstPostOperation = ledgerClient.PostLedgerEntry(
     waitUntil: WaitUntil.Completed,
     new LedgerEntry("Hello world 0"));
 ledgerClient.PostLedgerEntry(
     waitUntil: WaitUntil.Completed,
     new LedgerEntry("Hello world 1"));
-Operation<LedgerWriteResult> collectionPostOperation = ledgerClient.PostLedgerEntry(
+PostLedgerEntryOperation collectionPostOperation = ledgerClient.PostLedgerEntry(
     waitUntil: WaitUntil.Completed,
     new LedgerEntry("Hello world collection 0"),
     collectionId: "my collection");
@@ -344,7 +344,7 @@ Later — in a different process or after a restart — resume polling with the 
 ```C# Snippet:RehydratePostLedgerEntryOperation
 // Later, in a different process or after a restart, resume polling with the saved
 // operation Id. Rehydration performs no I/O until you start polling.
-Operation resumed = ledgerClient.RehydratePostLedgerEntryOperation(operationId);
+PostLedgerEntryOperation resumed = ledgerClient.RehydratePostLedgerEntryOperation(operationId);
 
 // The Ledger Gateway write queue can stay pending for an extended period during an outage.
 // Always bound the wait with a CancellationToken so the call cannot hang indefinitely.

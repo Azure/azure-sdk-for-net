@@ -344,18 +344,64 @@ namespace Azure.Security.ConfidentialLedger.Tests
             });
 
             var client = CreateClient(transport);
-            var operation = client.RehydratePostLedgerEntryOperation(OperationId);
+            PostLedgerEntryOperation operation = client.RehydratePostLedgerEntryOperation(OperationId);
 
             // Construction is local — no requests yet.
             Assert.AreEqual(0, transport.Requests.Count);
             Assert.AreEqual(OperationId, operation.Id);
             Assert.IsFalse(operation.HasCompleted);
+            Assert.IsFalse(operation.HasValue);
 
-            await operation.WaitForCompletionResponseAsync();
+            Response<LedgerWriteResult> result = await operation.WaitForCompletionAsync();
 
             Assert.AreEqual(1, transport.Requests.Count);
             Assert.AreEqual(TransactionId, operation.Id);
             Assert.IsTrue(operation.HasCompleted);
+            Assert.AreEqual(TransactionId, result.Value.TransactionId);
+        }
+
+        [TestCase(TransactionId, "/app/transactions/" + TransactionId + "/status")]
+        [TestCase(OperationId, "/app/operations/" + OperationId)]
+        public async Task PostLedgerEntryOperation_Constructor_SelectsPollingEndpointFromId(string id, string expectedPath)
+        {
+            var transport = new MockTransport(req =>
+            {
+                Assert.That(req.Uri.Path, Does.EndWith(expectedPath));
+                var r = new MockResponse(200);
+                r.SetContent(req.Uri.Path.Contains("/app/operations/")
+                    ? "{\"operationId\":\"" + OperationId + "\",\"status\":\"committed\",\"transactionId\":\"" + TransactionId + "\"}"
+                    : "{\"state\":\"Committed\",\"transactionId\":\"" + TransactionId + "\"}");
+                return r;
+            });
+
+            var operation = new PostLedgerEntryOperation(GetOriginal(CreateClient(transport)), id);
+
+            Assert.AreEqual(0, transport.Requests.Count);
+            Response<LedgerWriteResult> result = await operation.WaitForCompletionAsync();
+
+            Assert.AreEqual(1, transport.Requests.Count);
+            Assert.AreEqual(TransactionId, result.Value.TransactionId);
+        }
+
+        [Test]
+        public async Task PostLedgerEntryOperation_MockingConstructor_UsesOverriddenMembers()
+        {
+            var operation = new CompletedPostLedgerEntryOperation();
+
+            Assert.AreSame(operation.Response, operation.UpdateStatus());
+            Assert.AreSame(operation.Response, await operation.UpdateStatusAsync());
+            Assert.AreEqual(TransactionId, operation.WaitForCompletion().Value.TransactionId);
+            Assert.AreEqual(TransactionId, (await operation.WaitForCompletionAsync()).Value.TransactionId);
+        }
+
+        private class CompletedPostLedgerEntryOperation : PostLedgerEntryOperation
+        {
+            public Response Response { get; } = new MockResponse(200);
+            public override string Id => TransactionId;
+            public override bool HasCompleted => true;
+            public override bool HasValue => true;
+            public override LedgerWriteResult Value => ConfidentialLedgerModelFactory.LedgerWriteResult(transactionId: TransactionId);
+            public override Response GetRawResponse() => Response;
         }
 
         // W11 (bonus): GetOperationStatus protocol method round-trips a queued response.
