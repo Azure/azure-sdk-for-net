@@ -11,6 +11,25 @@ namespace Azure.ResourceManager.Playwright.Tests
 {
     public class WorkspaceSettingsTests
     {
+        [TestCase(false)]
+        [TestCase(true)]
+        public void FactorySubnetNullIsOmittedUntilPropertyIsExplicitlySet(bool passNull)
+        {
+            var properties = passNull
+                ? ArmPlaywrightModelFactory.PlaywrightWorkspaceUpdateProperties(subnetId: null)
+                : ArmPlaywrightModelFactory.PlaywrightWorkspaceUpdateProperties();
+            var patch = new PlaywrightWorkspacePatch { Properties = properties };
+
+            using (var omitted = JsonDocument.Parse(ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W"))))
+            {
+                Assert.IsFalse(omitted.RootElement.GetProperty("properties").TryGetProperty("subnetId", out _));
+            }
+
+            properties.SubnetId = null;
+            using var explicitNull = JsonDocument.Parse(ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W")));
+            Assert.AreEqual(JsonValueKind.Null, explicitNull.RootElement.GetProperty("properties").GetProperty("subnetId").ValueKind);
+        }
+
         [Test]
         public void WorkspaceAuthenticationPreservesWireNames()
         {
