@@ -393,9 +393,15 @@ Describe 'Export-PrReReviewInput' {
         $text.Count | Should -Be 6
         $text["$api.net10.0.cs"] | Should -Match 'net10\.0 surface'
         $text['sdk/gadgets/Azure.Gadgets/api/Azure.Gadgets.netstandard2.0.cs'] | Should -Match 'gadgets surface'
+        $markersByPath = @{}
+        foreach ($entry in $export.Markers) { $markersByPath[$entry.path] = $entry }
+        $markersByPath["$api.net10.0.cs"].optional | Should -BeNullOrEmpty
+        $markersByPath['sdk/gadgets/Azure.Gadgets/api/Azure.Gadgets.netstandard2.0.cs'].optional | Should -BeNullOrEmpty
+        $markersByPath['sdk/widgets/Azure.Widgets/src/WidgetClient.cs'].optional | Should -BeNullOrEmpty
         foreach ($older in 'netstandard2.0', 'net8.0', 'net472') {
             $text["$api.$older.cs"] | Should -Not -Match 'surface'
             $text["$api.$older.cs"] | Should -Match ([regex]::Escape("$api.net10.0.cs"))
+            $markersByPath["$api.$older.cs"].optional | Should -BeTrue
         }
     }
 
