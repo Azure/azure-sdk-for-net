@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.Playwright.Tests.Scenario
                 LocalAuth = PlaywrightEnablementStatus.Enabled
             };
 
-            Response<PlaywrightWorkspaceResource> updateResponse = await _workspaceResource.UpdateAsync(patchPayload);
+            ArmOperation<PlaywrightWorkspaceResource> updateResponse = await _workspaceResource.UpdateAsync(WaitUntil.Completed, patchPayload);
             PlaywrightWorkspaceResource updatedResource = updateResponse.Value;
 
             Assert.IsNotNull(updatedResource);

@@ -18,6 +18,7 @@ namespace Azure.ResourceManager.Playwright
     /// </summary>
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(PlaywrightFreeTrialProperties))]
+    [ModelReaderWriterBuildable(typeof(PlaywrightManagedIdentity))]
     [ModelReaderWriterBuildable(typeof(PlaywrightNameAvailabilityContent))]
     [ModelReaderWriterBuildable(typeof(PlaywrightNameAvailabilityResult))]
     [ModelReaderWriterBuildable(typeof(PlaywrightQuotaData))]
@@ -38,6 +39,8 @@ namespace Azure.ResourceManager.Playwright
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
+    [ModelReaderWriterBuildable(typeof(WebBotAuthenticationSettings))]
+    [ModelReaderWriterBuildable(typeof(WebBotAuthenticationSettingsPatch))]
     public partial class AzureResourceManagerPlaywrightContext : ModelReaderWriterContext
     {
     }
