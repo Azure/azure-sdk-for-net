@@ -12,7 +12,7 @@ using Azure.ResourceManager.ResilienceManagement;
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary> A job type indicates the kind of job. </summary>
-    internal readonly partial struct JobType : IEquatable<JobType>
+    public readonly partial struct JobType : IEquatable<JobType>
     {
         private readonly string _value;
         /// <summary> Abstract job - invalid. </summary>

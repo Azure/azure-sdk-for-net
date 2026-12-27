@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public IReadOnlyList<ResilienceManagementJobUserComment> UserComments { get; }
 
         /// <summary> The type of job. </summary>
-        internal JobType? JobType { get; set; }
+        public JobType? JobType { get; internal set; }
 
         /// <summary> Execution configurations for the job. </summary>
         internal ExecutionConfigurations ExecutionConfigurations { get; }

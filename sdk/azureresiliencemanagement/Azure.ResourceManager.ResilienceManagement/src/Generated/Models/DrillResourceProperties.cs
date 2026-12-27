@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public ResilienceManagementProvisioningState? ProvisioningState { get; }
 
         /// <summary> The discriminator for the Drill Resource object hierarchy. Matches the parent Drill type. </summary>
-        internal DrillType DrillType { get; set; }
+        public DrillType DrillType { get; internal set; }
 
         /// <summary>
         /// Normal fault eligibility for a drill resource. Currently populated for regional resources only.

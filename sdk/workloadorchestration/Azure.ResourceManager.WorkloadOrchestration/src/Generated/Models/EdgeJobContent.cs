@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         }
 
         /// <summary> Job type discriminator value. </summary>
-        internal EdgeJobType JobType { get; set; }
+        public EdgeJobType JobType { get; internal set; }
     }
 }
