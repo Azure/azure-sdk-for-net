@@ -32854,7 +32854,6 @@
                   "scopeIdPattern": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}",
                   "scopeResourceType": "Microsoft.Resources/resourceGroups"
                 },
-                "singletonResourceName": "{applicationDefinitionName}?disambiguation_dummy",
                 "resourceName": "SolutionsApplicationDefinition",
                 "resourceNameIsExplicit": false,
                 "nameConstraints": {
