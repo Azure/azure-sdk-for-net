@@ -12,7 +12,7 @@ using Azure.ResourceManager.CostManagement;
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> Specifies the kind of settings. </summary>
-    public readonly partial struct SettingsKind : IEquatable<SettingsKind>
+    internal readonly partial struct SettingsKind : IEquatable<SettingsKind>
     {
         private readonly string _value;
         private const string TaginheritanceValue = "taginheritance";

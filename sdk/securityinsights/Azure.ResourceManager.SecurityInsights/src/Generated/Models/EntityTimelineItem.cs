@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The entity query kind type. </summary>
         [WirePath("kind")]
-        public EntityTimelineKind Kind { get; internal set; }
+        internal EntityTimelineKind Kind { get; set; }
     }
 }

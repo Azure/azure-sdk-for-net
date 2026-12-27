@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Discovery.Models
         }
 
         /// <summary> The storage store kind. </summary>
-        public StorageStoreType Kind { get; internal set; }
+        internal StorageStoreType Kind { get; set; }
     }
 }

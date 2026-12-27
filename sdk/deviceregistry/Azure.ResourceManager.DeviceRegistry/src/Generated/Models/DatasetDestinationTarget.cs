@@ -12,7 +12,7 @@ using Azure.ResourceManager.DeviceRegistry;
 namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary> The set of supported dataset destinations for an asset. </summary>
-    public readonly partial struct DatasetDestinationTarget : IEquatable<DatasetDestinationTarget>
+    internal readonly partial struct DatasetDestinationTarget : IEquatable<DatasetDestinationTarget>
     {
         private readonly string _value;
         /// <summary> MQTT target. </summary>

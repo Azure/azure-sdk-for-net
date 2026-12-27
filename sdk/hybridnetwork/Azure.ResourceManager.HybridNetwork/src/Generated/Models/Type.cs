@@ -12,7 +12,7 @@ using Azure.ResourceManager.HybridNetwork;
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
     /// <summary> The resource element template type. </summary>
-    public readonly partial struct Type : IEquatable<Type>
+    internal readonly partial struct Type : IEquatable<Type>
     {
         private readonly string _value;
         private const string UnknownValue = "Unknown";

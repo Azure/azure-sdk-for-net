@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> Dataflow OpenTelemetry authentication method values. </summary>
-    public readonly partial struct DataflowOpenTelemetryAuthenticationMethod : IEquatable<DataflowOpenTelemetryAuthenticationMethod>
+    internal readonly partial struct DataflowOpenTelemetryAuthenticationMethod : IEquatable<DataflowOpenTelemetryAuthenticationMethod>
     {
         private readonly string _value;
         /// <summary> Uses serviceaccount token. </summary>

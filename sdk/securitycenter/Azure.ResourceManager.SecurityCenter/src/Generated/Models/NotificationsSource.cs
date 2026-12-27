@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> The source type that will trigger the notification. </summary>
-        public SourceType SourceType { get; internal set; }
+        internal SourceType SourceType { get; set; }
     }
 }

@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> The pattern type to be used for resource naming. </summary>
-        public SapNamingPatternType NamingPatternType { get; internal set; }
+        internal SapNamingPatternType NamingPatternType { get; set; }
     }
 }

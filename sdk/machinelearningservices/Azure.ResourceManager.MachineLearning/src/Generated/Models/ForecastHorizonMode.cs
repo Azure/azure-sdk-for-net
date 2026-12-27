@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Enum to determine forecast horizon selection mode. </summary>
-    public readonly partial struct ForecastHorizonMode : IEquatable<ForecastHorizonMode>
+    internal readonly partial struct ForecastHorizonMode : IEquatable<ForecastHorizonMode>
     {
         private readonly string _value;
         /// <summary> Forecast horizon to be determined automatically. </summary>

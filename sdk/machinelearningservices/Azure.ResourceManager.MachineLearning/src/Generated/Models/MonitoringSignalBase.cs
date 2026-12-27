@@ -52,6 +52,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of signal to monitor. </summary>
         [WirePath("signalType")]
-        public MonitoringSignalType SignalType { get; internal set; }
+        internal MonitoringSignalType SignalType { get; set; }
     }
 }

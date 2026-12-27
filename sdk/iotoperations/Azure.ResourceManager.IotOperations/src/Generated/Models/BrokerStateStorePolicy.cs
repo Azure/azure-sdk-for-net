@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> 'All' to persist all keys, 'None' to not persist any, 'Custom' to persist only the specified keys. </summary>
-        public BrokerPersistencePolicyMode Mode { get; internal set; }
+        internal BrokerPersistencePolicyMode Mode { get; set; }
     }
 }

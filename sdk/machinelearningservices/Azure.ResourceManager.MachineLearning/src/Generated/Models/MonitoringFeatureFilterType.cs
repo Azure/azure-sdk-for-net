@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary></summary>
-    public readonly partial struct MonitoringFeatureFilterType : IEquatable<MonitoringFeatureFilterType>
+    internal readonly partial struct MonitoringFeatureFilterType : IEquatable<MonitoringFeatureFilterType>
     {
         private readonly string _value;
         /// <summary> Includes all features. </summary>

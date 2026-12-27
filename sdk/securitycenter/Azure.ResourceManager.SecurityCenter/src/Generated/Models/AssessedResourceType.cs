@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> Sub-assessment resource type. </summary>
-    public readonly partial struct AssessedResourceType : IEquatable<AssessedResourceType>
+    internal readonly partial struct AssessedResourceType : IEquatable<AssessedResourceType>
     {
         private readonly string _value;
         /// <summary> SqlServerVulnerability. </summary>

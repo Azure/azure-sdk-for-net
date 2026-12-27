@@ -12,7 +12,7 @@ using Azure.ResourceManager.HybridNetwork;
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
     /// <summary> The credential type. </summary>
-    public readonly partial struct CredentialType : IEquatable<CredentialType>
+    internal readonly partial struct CredentialType : IEquatable<CredentialType>
     {
         private readonly string _value;
         private const string UnknownValue = "Unknown";

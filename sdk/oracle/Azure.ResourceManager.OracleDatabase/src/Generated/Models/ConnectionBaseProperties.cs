@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> The connection type to be created. </summary>
-        public ConnectionType ConnectionType { get; internal set; }
+        internal ConnectionType ConnectionType { get; set; }
 
         /// <summary> The connection display name. </summary>
         public string DisplayName { get; set; }

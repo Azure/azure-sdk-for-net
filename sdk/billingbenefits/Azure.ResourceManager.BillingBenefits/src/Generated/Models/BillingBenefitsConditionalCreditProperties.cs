@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Type of conditional credit entity. </summary>
-        public ConditionalCreditEntityType EntityType { get; internal set; }
+        internal ConditionalCreditEntityType EntityType { get; set; }
 
         /// <summary> Display name for the conditional credit. </summary>
         public string DisplayName { get; set; }

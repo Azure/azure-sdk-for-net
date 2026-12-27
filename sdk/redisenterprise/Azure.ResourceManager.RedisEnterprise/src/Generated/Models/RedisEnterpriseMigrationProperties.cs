@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
 
         /// <summary> Describes the source of the migration operation. </summary>
         [WirePath("sourceType")]
-        public SourceType SourceType { get; internal set; }
+        internal SourceType SourceType { get; set; }
 
         /// <summary> The Azure resource ID of the Azure Managed Redis destination cache to migrate. </summary>
         [WirePath("targetResourceId")]

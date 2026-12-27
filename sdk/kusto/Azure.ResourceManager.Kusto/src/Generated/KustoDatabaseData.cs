@@ -55,6 +55,6 @@ namespace Azure.ResourceManager.Kusto
 
         /// <summary> Kind of the database. </summary>
         [WirePath("kind")]
-        public KustoKind Kind { get; internal set; }
+        internal KustoKind Kind { get; set; }
     }
 }

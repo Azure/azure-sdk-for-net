@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The network function type. </summary>
-        public VirtualNetworkFunctionNfviType NfviType { get; internal set; }
+        internal VirtualNetworkFunctionNfviType NfviType { get; set; }
     }
 }

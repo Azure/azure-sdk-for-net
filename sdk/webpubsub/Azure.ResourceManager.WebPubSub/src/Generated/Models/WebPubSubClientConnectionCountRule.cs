@@ -36,8 +36,8 @@ namespace Azure.ResourceManager.WebPubSub.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets the Type. </summary>
+        /// <summary> Gets or sets the Type. </summary>
         [WirePath("type")]
-        public ClientConnectionCountRuleDiscriminator Type { get; internal set; }
+        internal ClientConnectionCountRuleDiscriminator Type { get; set; }
     }
 }

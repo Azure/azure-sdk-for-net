@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> The authentication method. </summary>
-        public RegistryEndpointAuthenticationMethod Method { get; internal set; }
+        internal RegistryEndpointAuthenticationMethod Method { get; set; }
     }
 }

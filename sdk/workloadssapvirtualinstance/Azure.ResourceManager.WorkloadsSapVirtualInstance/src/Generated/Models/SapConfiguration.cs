@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> The configuration type. Eg: Deployment/Discovery. </summary>
-        public SapConfigurationType ConfigurationType { get; internal set; }
+        internal SapConfigurationType ConfigurationType { get; set; }
     }
 }

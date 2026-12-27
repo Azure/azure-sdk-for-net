@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> Sub-assessment resource type. </summary>
-        public AssessedResourceType AssessedResourceType { get; internal set; }
+        internal AssessedResourceType AssessedResourceType { get; set; }
     }
 }

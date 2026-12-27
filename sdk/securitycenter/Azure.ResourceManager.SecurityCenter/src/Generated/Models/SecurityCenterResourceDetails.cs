@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> The platform where the assessed resource resides. </summary>
-        public SecurityCenterResourceSource Source { get; internal set; }
+        internal SecurityCenterResourceSource Source { get; set; }
     }
 }

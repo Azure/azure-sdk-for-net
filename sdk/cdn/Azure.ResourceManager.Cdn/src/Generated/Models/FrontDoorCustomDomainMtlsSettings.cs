@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> Supported scenarios for establishing mTLS connection. </summary>
         [WirePath("scenario")]
-        public MtlsScenarioType Scenario { get; internal set; }
+        internal MtlsScenarioType Scenario { get; set; }
     }
 }

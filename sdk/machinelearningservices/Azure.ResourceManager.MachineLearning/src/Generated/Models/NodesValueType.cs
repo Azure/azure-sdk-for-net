@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> The enumerated types for the nodes value. </summary>
-    public readonly partial struct NodesValueType : IEquatable<NodesValueType>
+    internal readonly partial struct NodesValueType : IEquatable<NodesValueType>
     {
         private readonly string _value;
         private const string AllValue = "All";

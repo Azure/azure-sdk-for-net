@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> There can be multiple identifiers of different type per alert, this field specify the identifier type. </summary>
-        public ResourceIdentifierType Type { get; internal set; }
+        internal ResourceIdentifierType Type { get; set; }
     }
 }

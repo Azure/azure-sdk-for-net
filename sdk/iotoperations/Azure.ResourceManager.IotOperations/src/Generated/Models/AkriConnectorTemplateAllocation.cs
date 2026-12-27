@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> The allocation policy type. </summary>
-        public AkriConnectorTemplateAllocationPolicy Policy { get; internal set; }
+        internal AkriConnectorTemplateAllocationPolicy Policy { get; set; }
     }
 }

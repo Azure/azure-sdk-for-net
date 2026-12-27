@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> script execution parameter type. </summary>
-    public readonly partial struct ScriptExecutionParameterType : IEquatable<ScriptExecutionParameterType>
+    internal readonly partial struct ScriptExecutionParameterType : IEquatable<ScriptExecutionParameterType>
     {
         private readonly string _value;
         private const string ValueValue = "Value";

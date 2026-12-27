@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> The kind of the entity query. </summary>
-    public readonly partial struct EntityQueryKind : IEquatable<EntityQueryKind>
+    internal readonly partial struct EntityQueryKind : IEquatable<EntityQueryKind>
     {
         private readonly string _value;
         /// <summary> Expansion. </summary>

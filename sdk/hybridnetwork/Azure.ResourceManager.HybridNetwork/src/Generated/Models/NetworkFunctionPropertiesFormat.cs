@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public bool? AllowSoftwareUpdate { get; set; }
 
         /// <summary> The value which indicates if NF  values are secrets. </summary>
-        public NetworkFunctionConfigurationType ConfigurationType { get; internal set; }
+        internal NetworkFunctionConfigurationType ConfigurationType { get; set; }
 
         /// <summary> The role configuration override values from the user. </summary>
         public IList<string> RoleOverrideValues { get; }

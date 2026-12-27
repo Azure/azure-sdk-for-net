@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> script execution parameter type. </summary>
-        public ScriptExecutionParameterType Type { get; internal set; }
+        internal ScriptExecutionParameterType Type { get; set; }
 
         /// <summary> The parameter name. </summary>
         public string Name { get; set; }

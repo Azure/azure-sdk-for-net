@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> The type of the rule collection. </summary>
         [WirePath("ruleCollectionType")]
-        public FirewallPolicyRuleCollectionType RuleCollectionType { get; internal set; }
+        internal FirewallPolicyRuleCollectionType RuleCollectionType { get; set; }
 
         /// <summary> The name of the rule collection. </summary>
         [WirePath("name")]

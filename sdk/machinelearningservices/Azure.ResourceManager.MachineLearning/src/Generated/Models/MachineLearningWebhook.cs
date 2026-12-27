@@ -57,6 +57,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of service to send a callback. </summary>
         [WirePath("webhookType")]
-        public WebhookType WebhookType { get; internal set; }
+        internal WebhookType WebhookType { get; set; }
     }
 }

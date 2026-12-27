@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.CloudHealth.Models
         }
 
         /// <summary> Kind of the signal instance. </summary>
-        public EntitySignalKind SignalKind { get; internal set; }
+        internal EntitySignalKind SignalKind { get; set; }
 
         /// <summary> Unique name of the signal within the entity. </summary>
         public string Name { get; set; }

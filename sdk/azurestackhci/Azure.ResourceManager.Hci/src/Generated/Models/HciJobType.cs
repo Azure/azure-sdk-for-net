@@ -12,7 +12,7 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> ClusterJob Type supported. </summary>
-    public readonly partial struct HciJobType : IEquatable<HciJobType>
+    internal readonly partial struct HciJobType : IEquatable<HciJobType>
     {
         private readonly string _value;
         /// <summary> Job to add a server to the cluster. </summary>

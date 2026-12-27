@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> DataflowGraph Destination Header Action Types. </summary>
-    public readonly partial struct DataflowGraphDestinationHeaderActionType : IEquatable<DataflowGraphDestinationHeaderActionType>
+    internal readonly partial struct DataflowGraphDestinationHeaderActionType : IEquatable<DataflowGraphDestinationHeaderActionType>
     {
         private readonly string _value;
         /// <summary> Add if not present type. </summary>

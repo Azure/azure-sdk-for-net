@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public DateTimeOffset? LastResyncReadinessCheckOn { get; }
 
         /// <summary> The discriminator for the Drill object hierarchy. </summary>
-        public DrillType DrillType { get; internal set; }
+        internal DrillType DrillType { get; set; }
 
         /// <summary> Monitoring properties of the Drill. </summary>
         public MonitoringPropertiesOfDrill MonitoringProperties { get; set; }

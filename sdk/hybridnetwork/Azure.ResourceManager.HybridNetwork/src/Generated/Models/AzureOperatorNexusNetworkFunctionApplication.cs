@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The artifact type. </summary>
-        public AzureOperatorNexusArtifactType ArtifactType { get; internal set; }
+        internal AzureOperatorNexusArtifactType ArtifactType { get; set; }
     }
 }

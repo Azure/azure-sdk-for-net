@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> The OS Type. </summary>
-        public SapOSType OSType { get; internal set; }
+        internal SapOSType OSType { get; set; }
     }
 }

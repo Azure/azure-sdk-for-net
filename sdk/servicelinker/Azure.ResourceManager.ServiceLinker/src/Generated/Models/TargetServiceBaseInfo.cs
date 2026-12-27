@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         }
 
         /// <summary> The target service type. </summary>
-        public TargetServiceType Type { get; internal set; }
+        internal TargetServiceType Type { get; set; }
     }
 }

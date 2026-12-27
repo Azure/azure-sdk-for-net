@@ -12,7 +12,7 @@ using Azure.ResourceManager.Cdn;
 namespace Azure.ResourceManager.Cdn.Models
 {
     /// <summary></summary>
-    public readonly partial struct CertificateSourceParametersType : IEquatable<CertificateSourceParametersType>
+    internal readonly partial struct CertificateSourceParametersType : IEquatable<CertificateSourceParametersType>
     {
         private readonly string _value;
         private const string CdnCertificateSourceParametersValue = "CdnCertificateSourceParameters";

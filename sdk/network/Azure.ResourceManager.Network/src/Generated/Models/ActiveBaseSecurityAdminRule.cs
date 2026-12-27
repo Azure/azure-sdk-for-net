@@ -82,6 +82,6 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Whether the rule is custom or default. </summary>
         [WirePath("kind")]
-        public EffectiveAdminRuleKind Kind { get; internal set; }
+        internal EffectiveAdminRuleKind Kind { get; set; }
     }
 }

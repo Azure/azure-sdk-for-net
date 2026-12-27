@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Monitoring input data type enum. </summary>
-    public readonly partial struct MonitoringInputDataType : IEquatable<MonitoringInputDataType>
+    internal readonly partial struct MonitoringInputDataType : IEquatable<MonitoringInputDataType>
     {
         private readonly string _value;
         /// <summary> An input data with a fixed window size. </summary>

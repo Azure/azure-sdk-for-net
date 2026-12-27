@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> A setting that indicates the resource protected with which recovery solution. </summary>
-        public ResourceProtectionSolutionType ProtectionSolutionType { get; internal set; }
+        internal ResourceProtectionSolutionType ProtectionSolutionType { get; set; }
     }
 }

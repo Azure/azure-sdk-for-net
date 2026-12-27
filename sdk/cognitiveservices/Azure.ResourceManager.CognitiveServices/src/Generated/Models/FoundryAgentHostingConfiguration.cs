@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.CognitiveServices.Models
 
         /// <summary> Type of infrastructure used to host Foundry agents. </summary>
         [WirePath("hostingType")]
-        public AgentHostingType HostingType { get; internal set; }
+        internal AgentHostingType HostingType { get; set; }
     }
 }

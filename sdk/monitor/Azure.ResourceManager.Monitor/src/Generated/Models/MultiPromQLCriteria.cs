@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Monitor.Models
         }
 
         /// <summary> Specifies the type of threshold criteria. Previously undocumented values might be returned. </summary>
-        public ScheduledQueryRuleCriterionType CriterionType { get; internal set; }
+        internal ScheduledQueryRuleCriterionType CriterionType { get; set; }
 
         /// <summary> Name of the criteria. </summary>
         public string Name { get; set; }

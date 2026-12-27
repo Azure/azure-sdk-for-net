@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of destination selector for a URL filtering policy. </summary>
-    public readonly partial struct UrlFilteringDestinationType : IEquatable<UrlFilteringDestinationType>
+    internal readonly partial struct UrlFilteringDestinationType : IEquatable<UrlFilteringDestinationType>
     {
         private readonly string _value;
         /// <summary> Select destinations by workload ID patterns. </summary>

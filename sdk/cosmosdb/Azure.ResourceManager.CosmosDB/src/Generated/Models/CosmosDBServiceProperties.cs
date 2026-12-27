@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> ServiceType for the service. </summary>
         [WirePath("serviceType")]
-        public CosmosDBServiceType ServiceType { get; internal set; }
+        internal CosmosDBServiceType ServiceType { get; set; }
 
         /// <summary> Describes the status of a service. </summary>
         [WirePath("status")]

@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.ScVmm.Models
         }
 
         /// <summary> They inventory type. </summary>
-        public ScVmmInventoryType InventoryType { get; internal set; }
+        internal ScVmmInventoryType InventoryType { get; set; }
 
         /// <summary> Gets the tracked resource id corresponding to the inventory resource. </summary>
         public string ManagedResourceId { get; }

@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Privileged Job Type to support polymorphic resource. </summary>
         [WirePath("jobType")]
-        public PrivilegedJobType JobType { get; internal set; }
+        internal PrivilegedJobType JobType { get; set; }
 
         /// <summary> Deployment mode to trigger job. </summary>
         [WirePath("deploymentMode")]

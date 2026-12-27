@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary></summary>
-    public readonly partial struct ScaleType : IEquatable<ScaleType>
+    internal readonly partial struct ScaleType : IEquatable<ScaleType>
     {
         private readonly string _value;
         private const string DefaultValue = "Default";

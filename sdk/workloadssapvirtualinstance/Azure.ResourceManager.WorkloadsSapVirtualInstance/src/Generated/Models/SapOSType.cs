@@ -12,7 +12,7 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The OS Type. </summary>
-    public readonly partial struct SapOSType : IEquatable<SapOSType>
+    internal readonly partial struct SapOSType : IEquatable<SapOSType>
     {
         private readonly string _value;
         /// <summary> Linux OS Type. </summary>

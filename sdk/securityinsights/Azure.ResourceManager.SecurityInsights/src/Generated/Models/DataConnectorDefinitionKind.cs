@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary> The kind of the data connector definitions. </summary>
-    public readonly partial struct DataConnectorDefinitionKind : IEquatable<DataConnectorDefinitionKind>
+    internal readonly partial struct DataConnectorDefinitionKind : IEquatable<DataConnectorDefinitionKind>
     {
         private readonly string _value;
         /// <summary> Customizable. </summary>

@@ -12,7 +12,7 @@ using Azure.ResourceManager.NetworkSecurity;
 namespace Azure.ResourceManager.NetworkSecurity.Models
 {
     /// <summary> The type of network security policy. </summary>
-    public readonly partial struct NetworkSecurityPolicyType : IEquatable<NetworkSecurityPolicyType>
+    internal readonly partial struct NetworkSecurityPolicyType : IEquatable<NetworkSecurityPolicyType>
     {
         private readonly string _value;
         /// <summary> FQDN filtering policy type. </summary>

@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> The type of the action that will be triggered by the Automation. </summary>
-        public ActionType ActionType { get; internal set; }
+        internal ActionType ActionType { get; set; }
     }
 }

@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> The workload type represented by this configuration. </summary>
-        public WorkloadType WorkloadType { get; internal set; }
+        internal WorkloadType WorkloadType { get; set; }
     }
 }

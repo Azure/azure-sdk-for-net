@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         }
 
         /// <summary> Action that should be applied. </summary>
-        public ActionType ActionType { get; internal set; }
+        internal ActionType ActionType { get; set; }
     }
 }

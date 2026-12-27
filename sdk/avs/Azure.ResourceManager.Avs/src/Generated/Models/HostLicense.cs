@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> License kind. </summary>
-        public HostLicenseKind Kind { get; internal set; }
+        internal HostLicenseKind Kind { get; set; }
     }
 }

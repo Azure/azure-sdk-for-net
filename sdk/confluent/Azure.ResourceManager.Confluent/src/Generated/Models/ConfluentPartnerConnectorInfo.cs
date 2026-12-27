@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> The partner connector type. </summary>
-        public PartnerConnectorType PartnerConnectorType { get; internal set; }
+        internal PartnerConnectorType PartnerConnectorType { get; set; }
     }
 }

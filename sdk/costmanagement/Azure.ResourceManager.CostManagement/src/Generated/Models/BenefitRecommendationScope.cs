@@ -12,7 +12,7 @@ using Azure.ResourceManager.CostManagement;
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> Kind of the recommendation scope. </summary>
-    public readonly partial struct BenefitRecommendationScope : IEquatable<BenefitRecommendationScope>
+    internal readonly partial struct BenefitRecommendationScope : IEquatable<BenefitRecommendationScope>
     {
         private readonly string _value;
         /// <summary> Single scope recommendation. </summary>

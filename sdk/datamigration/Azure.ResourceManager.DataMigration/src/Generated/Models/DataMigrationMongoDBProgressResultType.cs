@@ -12,7 +12,7 @@ using Azure.ResourceManager.DataMigration;
 namespace Azure.ResourceManager.DataMigration.Models
 {
     /// <summary> The type of progress object. </summary>
-    public readonly partial struct DataMigrationMongoDBProgressResultType : IEquatable<DataMigrationMongoDBProgressResultType>
+    internal readonly partial struct DataMigrationMongoDBProgressResultType : IEquatable<DataMigrationMongoDBProgressResultType>
     {
         private readonly string _value;
         /// <summary> Migration. </summary>

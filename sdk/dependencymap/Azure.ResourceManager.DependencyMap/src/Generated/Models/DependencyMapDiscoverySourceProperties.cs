@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         public DependencyMapProvisioningState? ProvisioningState { get; }
 
         /// <summary> Source type of Discovery Source resource. </summary>
-        public SourceType SourceType { get; internal set; }
+        internal SourceType SourceType { get; set; }
 
         /// <summary> Source ArmId of Discovery Source resource. </summary>
         public ResourceIdentifier SourceId { get; set; }

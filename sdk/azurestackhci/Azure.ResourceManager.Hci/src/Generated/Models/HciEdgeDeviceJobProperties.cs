@@ -74,6 +74,6 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Job Type to support polymorphic resource. </summary>
         [WirePath("jobType")]
-        public HciEdgeDeviceJobType JobType { get; internal set; }
+        internal HciEdgeDeviceJobType JobType { get; set; }
     }
 }

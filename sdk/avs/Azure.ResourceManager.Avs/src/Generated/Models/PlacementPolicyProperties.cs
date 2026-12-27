@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> Placement Policy type. </summary>
-        public PlacementPolicyType Type { get; internal set; }
+        internal PlacementPolicyType Type { get; set; }
 
         /// <summary> Whether the placement policy is enabled or disabled. </summary>
         public PlacementPolicyState? State { get; set; }

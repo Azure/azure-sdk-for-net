@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> The authentication type. </summary>
-    public readonly partial struct AuthenticationType : IEquatable<AuthenticationType>
+    internal readonly partial struct AuthenticationType : IEquatable<AuthenticationType>
     {
         private readonly string _value;
         /// <summary> AccessToken. </summary>

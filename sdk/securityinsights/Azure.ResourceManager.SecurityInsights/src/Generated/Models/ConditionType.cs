@@ -12,7 +12,7 @@ using Azure.ResourceManager.SecurityInsights;
 namespace Azure.ResourceManager.SecurityInsights.Models
 {
     /// <summary></summary>
-    public readonly partial struct ConditionType : IEquatable<ConditionType>
+    internal readonly partial struct ConditionType : IEquatable<ConditionType>
     {
         private readonly string _value;
         /// <summary> Evaluate an object property value. </summary>

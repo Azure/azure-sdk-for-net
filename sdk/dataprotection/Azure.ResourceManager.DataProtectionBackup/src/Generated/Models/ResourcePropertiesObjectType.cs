@@ -12,7 +12,7 @@ using Azure.ResourceManager.DataProtectionBackup;
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
     /// <summary> Type of the specific object - used for deserializing. </summary>
-    public readonly partial struct ResourcePropertiesObjectType : IEquatable<ResourcePropertiesObjectType>
+    internal readonly partial struct ResourcePropertiesObjectType : IEquatable<ResourcePropertiesObjectType>
     {
         private readonly string _value;
         private const string DefaultResourcePropertiesValue = "DefaultResourceProperties";

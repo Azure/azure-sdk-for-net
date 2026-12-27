@@ -12,7 +12,7 @@ using Azure.ResourceManager.Consumption;
 namespace Azure.ResourceManager.Consumption.Models
 {
     /// <summary> Specifies the kind of charge summary. </summary>
-    public readonly partial struct ChargeSummaryKind : IEquatable<ChargeSummaryKind>
+    internal readonly partial struct ChargeSummaryKind : IEquatable<ChargeSummaryKind>
     {
         private readonly string _value;
         private const string LegacyValue = "legacy";

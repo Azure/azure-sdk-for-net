@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Job Type to support polymorphic resource. </summary>
         [WirePath("jobType")]
-        public EdgeMachineJobType JobType { get; internal set; }
+        internal EdgeMachineJobType JobType { get; set; }
 
         /// <summary> Deployment mode to trigger job. </summary>
         [WirePath("deploymentMode")]

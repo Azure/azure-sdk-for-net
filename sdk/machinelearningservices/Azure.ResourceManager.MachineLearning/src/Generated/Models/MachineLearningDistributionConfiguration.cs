@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of distribution framework. </summary>
         [WirePath("distributionType")]
-        public DistributionType DistributionType { get; internal set; }
+        internal DistributionType DistributionType { get; set; }
     }
 }

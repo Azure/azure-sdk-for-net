@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         }
 
         /// <summary> The name of action for you dryrun job. </summary>
-        public DryrunActionName ActionName { get; internal set; }
+        internal DryrunActionName ActionName { get; set; }
     }
 }

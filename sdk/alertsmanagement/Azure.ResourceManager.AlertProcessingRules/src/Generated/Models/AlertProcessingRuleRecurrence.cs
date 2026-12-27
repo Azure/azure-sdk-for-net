@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         }
 
         /// <summary> Specifies when the recurrence should be applied. </summary>
-        public RecurrenceType RecurrenceType { get; internal set; }
+        internal RecurrenceType RecurrenceType { get; set; }
 
         /// <summary> Start time for recurrence. </summary>
         public TimeSpan? StartOn { get; set; }

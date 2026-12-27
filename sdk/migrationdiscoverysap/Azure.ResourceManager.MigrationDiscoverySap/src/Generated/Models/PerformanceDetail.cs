@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.MigrationDiscoverySap.Models
         }
 
         /// <summary> The data source of the performance data. </summary>
-        public SapDiscoveryDataSource DataSource { get; internal set; }
+        internal SapDiscoveryDataSource DataSource { get; set; }
     }
 }

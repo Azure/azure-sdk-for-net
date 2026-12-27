@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         public string Name { get; set; }
 
         /// <summary> Type of the node. </summary>
-        public DataflowGraphNodeType NodeType { get; internal set; }
+        internal DataflowGraphNodeType NodeType { get; set; }
     }
 }

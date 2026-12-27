@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public string DisplayName { get; set; }
 
         /// <summary> Kind of the authentication setting. </summary>
-        public HealthModelAuthenticationKind AuthenticationKind { get; internal set; }
+        internal HealthModelAuthenticationKind AuthenticationKind { get; set; }
     }
 }

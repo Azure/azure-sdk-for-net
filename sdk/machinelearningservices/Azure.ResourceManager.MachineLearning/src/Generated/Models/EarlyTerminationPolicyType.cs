@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary></summary>
-    public readonly partial struct EarlyTerminationPolicyType : IEquatable<EarlyTerminationPolicyType>
+    internal readonly partial struct EarlyTerminationPolicyType : IEquatable<EarlyTerminationPolicyType>
     {
         private readonly string _value;
         private const string BanditValue = "Bandit";

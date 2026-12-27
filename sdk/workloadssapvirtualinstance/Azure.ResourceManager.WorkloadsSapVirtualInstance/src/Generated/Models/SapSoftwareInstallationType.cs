@@ -12,7 +12,7 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The SAP software installation Type. </summary>
-    public readonly partial struct SapSoftwareInstallationType : IEquatable<SapSoftwareInstallationType>
+    internal readonly partial struct SapSoftwareInstallationType : IEquatable<SapSoftwareInstallationType>
     {
         private readonly string _value;
         /// <summary> SAP Install managed by service. </summary>

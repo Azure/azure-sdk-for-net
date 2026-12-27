@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         public string AppResourceGroup { get; set; }
 
         /// <summary> The SAP deployment type. Eg: SingleServer/ThreeTier. </summary>
-        public SapDeploymentType DeploymentType { get; internal set; }
+        internal SapDeploymentType DeploymentType { get; set; }
     }
 }

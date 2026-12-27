@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> AkriConnectorsMqttAuthenticationMethod properties. </summary>
-    public readonly partial struct AkriConnectorsMqttAuthenticationMethod : IEquatable<AkriConnectorsMqttAuthenticationMethod>
+    internal readonly partial struct AkriConnectorsMqttAuthenticationMethod : IEquatable<AkriConnectorsMqttAuthenticationMethod>
     {
         private readonly string _value;
         /// <summary> Service Account Token authentication. </summary>

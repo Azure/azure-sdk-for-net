@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.DataBoxEdge
         }
 
         /// <summary> Role type. </summary>
-        public DataBoxEdgeRoleType Kind { get; internal set; }
+        internal DataBoxEdgeRoleType Kind { get; set; }
     }
 }

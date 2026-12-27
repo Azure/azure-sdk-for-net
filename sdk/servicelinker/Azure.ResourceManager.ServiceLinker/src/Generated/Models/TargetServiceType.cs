@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceLinker;
 namespace Azure.ResourceManager.ServiceLinker.Models
 {
     /// <summary> The target service type. </summary>
-    public readonly partial struct TargetServiceType : IEquatable<TargetServiceType>
+    internal readonly partial struct TargetServiceType : IEquatable<TargetServiceType>
     {
         private readonly string _value;
         private const string AzureResourceValue = "AzureResource";

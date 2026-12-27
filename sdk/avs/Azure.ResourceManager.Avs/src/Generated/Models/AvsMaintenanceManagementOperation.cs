@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> The kind of operation. </summary>
-        public MaintenanceManagementOperationKind Kind { get; internal set; }
+        internal MaintenanceManagementOperationKind Kind { get; set; }
     }
 }

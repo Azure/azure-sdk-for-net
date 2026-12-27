@@ -12,7 +12,7 @@ using Azure.ResourceManager.Authorization;
 namespace Azure.ResourceManager.Authorization.Models
 {
     /// <summary> The type of rule. </summary>
-    public readonly partial struct RoleManagementPolicyRuleType : IEquatable<RoleManagementPolicyRuleType>
+    internal readonly partial struct RoleManagementPolicyRuleType : IEquatable<RoleManagementPolicyRuleType>
     {
         private readonly string _value;
         /// <summary> RoleManagementPolicyApprovalRule. </summary>

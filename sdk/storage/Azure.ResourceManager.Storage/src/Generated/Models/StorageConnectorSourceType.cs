@@ -12,7 +12,7 @@ using Azure.ResourceManager.Storage;
 namespace Azure.ResourceManager.Storage.Models
 {
     /// <summary> The type of the backing data source for storage connector. </summary>
-    public readonly partial struct StorageConnectorSourceType : IEquatable<StorageConnectorSourceType>
+    internal readonly partial struct StorageConnectorSourceType : IEquatable<StorageConnectorSourceType>
     {
         private readonly string _value;
         /// <summary> Source type - DataShare. </summary>

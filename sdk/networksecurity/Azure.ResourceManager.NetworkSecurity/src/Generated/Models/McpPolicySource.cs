@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The type of source selector. </summary>
-        public McpPolicySourceType Type { get; internal set; }
+        internal McpPolicySourceType Type { get; set; }
     }
 }

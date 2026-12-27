@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> Type of the specific object - used for deserializing. </summary>
-        public ResourcePropertiesObjectType ObjectType { get; internal set; }
+        internal ResourcePropertiesObjectType ObjectType { get; set; }
     }
 }

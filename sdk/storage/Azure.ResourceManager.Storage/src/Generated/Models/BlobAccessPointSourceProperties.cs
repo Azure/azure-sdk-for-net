@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.Storage.Models
 
         /// <summary> The source type. This value determines the remaining shape of the source object. </summary>
         [WirePath("sourceType")]
-        public BlobAccessPointSourceType SourceType { get; internal set; }
+        internal BlobAccessPointSourceType SourceType { get; set; }
     }
 }

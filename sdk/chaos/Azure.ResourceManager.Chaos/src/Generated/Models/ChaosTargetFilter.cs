@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> Chaos target filter discriminator type. </summary>
-        public FilterType Type { get; internal set; }
+        internal FilterType Type { get; set; }
     }
 }

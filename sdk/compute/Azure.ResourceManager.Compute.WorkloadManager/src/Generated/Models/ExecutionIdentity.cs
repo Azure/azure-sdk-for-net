@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         }
 
         /// <summary> Indicates whether the identity is managed by the service or supplied by the customer. </summary>
-        public ExecutionIdentityProvisioningMode ProvisioningMode { get; internal set; }
+        internal ExecutionIdentityProvisioningMode ProvisioningMode { get; set; }
 
         /// <summary> The execution boundary across which the identity is shared. </summary>
         public ExecutionIdentityScope Scope { get; set; }

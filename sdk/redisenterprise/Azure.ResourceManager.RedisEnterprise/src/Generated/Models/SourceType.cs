@@ -12,7 +12,7 @@ using Azure.ResourceManager.RedisEnterprise;
 namespace Azure.ResourceManager.RedisEnterprise.Models
 {
     /// <summary> Describes the source of the migration operation. </summary>
-    public readonly partial struct SourceType : IEquatable<SourceType>
+    internal readonly partial struct SourceType : IEquatable<SourceType>
     {
         private readonly string _value;
         /// <summary> Migration from Azure Cache for Redis to Redis Enterprise. </summary>

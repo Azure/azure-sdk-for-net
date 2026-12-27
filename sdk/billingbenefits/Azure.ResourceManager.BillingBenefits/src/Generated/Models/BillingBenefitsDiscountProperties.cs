@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> This defines whether the entity being created is primary or affiliate. Supported values: primary, affiliate. Validation: Required, must match one of the 2 values. </summary>
-        public DiscountEntityType EntityType { get; internal set; }
+        internal DiscountEntityType EntityType { get; set; }
 
         /// <summary> This is the catalog UPN for the product. </summary>
         public string ProductCode { get; set; }

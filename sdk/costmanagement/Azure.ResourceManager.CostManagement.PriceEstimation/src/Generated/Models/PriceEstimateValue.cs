@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.CostManagement.PriceEstimation.Models
         }
 
         /// <summary> Exact discriminator selecting a supported typed variant. </summary>
-        public EstimateValueKind Kind { get; internal set; }
+        internal EstimateValueKind Kind { get; set; }
     }
 }

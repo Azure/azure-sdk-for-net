@@ -56,6 +56,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The kind of the entity query. </summary>
         [WirePath("kind")]
-        public EntityQueryKind Kind { get; internal set; }
+        internal EntityQueryKind Kind { get; set; }
     }
 }

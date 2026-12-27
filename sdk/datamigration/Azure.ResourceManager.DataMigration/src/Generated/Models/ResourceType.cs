@@ -12,7 +12,7 @@ using Azure.ResourceManager.DataMigration;
 namespace Azure.ResourceManager.DataMigration.Models
 {
     /// <summary></summary>
-    public readonly partial struct ResourceType : IEquatable<ResourceType>
+    internal readonly partial struct ResourceType : IEquatable<ResourceType>
     {
         private readonly string _value;
         /// <summary> SqlMi. </summary>

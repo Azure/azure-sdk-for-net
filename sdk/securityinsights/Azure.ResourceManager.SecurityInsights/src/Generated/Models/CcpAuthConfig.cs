@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The auth type. </summary>
         [WirePath("type")]
-        public CcpAuthType Type { get; internal set; }
+        internal CcpAuthType Type { get; set; }
     }
 }

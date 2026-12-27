@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         }
 
         /// <summary> The type of placement policy for a service fabric service. Following are the possible values. </summary>
-        public ServicePlacementPolicyType Type { get; internal set; }
+        internal ServicePlacementPolicyType Type { get; set; }
     }
 }

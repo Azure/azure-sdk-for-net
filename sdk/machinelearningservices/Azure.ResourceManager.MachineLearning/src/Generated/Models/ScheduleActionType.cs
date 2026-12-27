@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary></summary>
-    public readonly partial struct ScheduleActionType : IEquatable<ScheduleActionType>
+    internal readonly partial struct ScheduleActionType : IEquatable<ScheduleActionType>
     {
         private readonly string _value;
         private const string CreateJobValue = "CreateJob";

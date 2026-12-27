@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         }
 
         /// <summary> Type of the storage class. </summary>
-        public StorageClassType Type { get; internal set; }
+        internal StorageClassType Type { get; set; }
     }
 }

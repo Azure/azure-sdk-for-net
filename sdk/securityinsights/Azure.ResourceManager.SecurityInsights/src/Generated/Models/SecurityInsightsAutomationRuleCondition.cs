@@ -36,8 +36,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets the ConditionType. </summary>
+        /// <summary> Gets or sets the ConditionType. </summary>
         [WirePath("conditionType")]
-        public ConditionType ConditionType { get; internal set; }
+        internal ConditionType ConditionType { get; set; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.MachineLearning;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Type of a managed network Outbound Rule of a machine learning workspace. </summary>
-    public readonly partial struct RuleType : IEquatable<RuleType>
+    internal readonly partial struct RuleType : IEquatable<RuleType>
     {
         private readonly string _value;
         private const string FQDNValue = "FQDN";

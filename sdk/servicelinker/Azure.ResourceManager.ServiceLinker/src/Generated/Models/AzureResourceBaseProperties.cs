@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         }
 
         /// <summary> The azure resource type. </summary>
-        public AzureResourceType Type { get; internal set; }
+        internal AzureResourceType Type { get; set; }
     }
 }

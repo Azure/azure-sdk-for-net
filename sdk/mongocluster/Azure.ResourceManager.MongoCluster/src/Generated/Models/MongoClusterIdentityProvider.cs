@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.MongoCluster.Models
         }
 
         /// <summary> The type of identity provider that the user belongs to. </summary>
-        public IdentityProviderType Type { get; internal set; }
+        internal IdentityProviderType Type { get; set; }
     }
 }

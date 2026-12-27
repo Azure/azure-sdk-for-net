@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.StorageMover.Models
         }
 
         /// <summary> The Credentials type. </summary>
-        public CredentialType Type { get; internal set; }
+        internal CredentialType Type { get; set; }
     }
 }

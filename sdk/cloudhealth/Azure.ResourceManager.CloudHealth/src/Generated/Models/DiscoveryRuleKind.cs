@@ -12,7 +12,7 @@ using Azure.ResourceManager.CloudHealth;
 namespace Azure.ResourceManager.CloudHealth.Models
 {
     /// <summary> Discovery rule specification kind discriminator. </summary>
-    public readonly partial struct DiscoveryRuleKind : IEquatable<DiscoveryRuleKind>
+    internal readonly partial struct DiscoveryRuleKind : IEquatable<DiscoveryRuleKind>
     {
         private readonly string _value;
         /// <summary> Azure Resource Graph query based discovery. </summary>

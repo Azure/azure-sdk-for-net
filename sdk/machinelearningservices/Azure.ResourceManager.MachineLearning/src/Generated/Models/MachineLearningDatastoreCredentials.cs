@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Credential type used to authentication with storage. </summary>
         [WirePath("credentialsType")]
-        public CredentialsType CredentialsType { get; internal set; }
+        internal CredentialsType CredentialsType { get; set; }
     }
 }

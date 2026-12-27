@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> The type of compute. </summary>
         [WirePath("computeType")]
-        public ComputeType ComputeType { get; internal set; }
+        internal ComputeType ComputeType { get; set; }
     }
 }

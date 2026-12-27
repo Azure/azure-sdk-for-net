@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The type of source selector. </summary>
-        public ContentInspectionPolicySourceType Type { get; internal set; }
+        internal ContentInspectionPolicySourceType Type { get; set; }
     }
 }

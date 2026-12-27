@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> The authentication type. </summary>
-        public AuthenticationType AuthenticationType { get; internal set; }
+        internal AuthenticationType AuthenticationType { get; set; }
     }
 }

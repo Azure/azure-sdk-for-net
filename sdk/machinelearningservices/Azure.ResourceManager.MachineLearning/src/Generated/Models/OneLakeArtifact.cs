@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] OneLake artifact type. </summary>
         [WirePath("artifactType")]
-        public OneLakeArtifactType ArtifactType { get; internal set; }
+        internal OneLakeArtifactType ArtifactType { get; set; }
     }
 }

@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Represents billing type. </summary>
-        public BillingType BillingType { get; internal set; }
+        internal BillingType BillingType { get; set; }
 
         /// <summary> Billing unit applicable for Pav2 billing. </summary>
         public double? Multiplier { get; }

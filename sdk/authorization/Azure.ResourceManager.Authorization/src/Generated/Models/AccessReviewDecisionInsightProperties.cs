@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Authorization.Models
 
         /// <summary> The type of insight. </summary>
         [WirePath("type")]
-        public AccessReviewDecisionInsightType Type { get; internal set; }
+        internal AccessReviewDecisionInsightType Type { get; set; }
 
         /// <summary> Date Time when the insight was created. </summary>
         [WirePath("insightCreatedDateTime")]

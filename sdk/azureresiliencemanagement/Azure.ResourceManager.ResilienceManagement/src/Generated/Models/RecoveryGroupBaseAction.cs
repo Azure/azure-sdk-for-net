@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public string Description { get; set; }
 
         /// <summary> The type of the recovery orchestration group action. </summary>
-        public RecoveryGroupActionType Type { get; internal set; }
+        internal RecoveryGroupActionType Type { get; set; }
 
         /// <summary> The maximum amount of time, in minutes, allowed for the action to complete before it times out. </summary>
         public int TimeoutInMinutes { get; set; }

@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         }
 
         /// <summary> Statistics type discriminator value. </summary>
-        public EdgeJobType StatisticsType { get; internal set; }
+        internal EdgeJobType StatisticsType { get; set; }
     }
 }

@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Type of operation. </summary>
         [WirePath("jobType")]
-        public NetworkAdapterJobType JobType { get; internal set; }
+        internal NetworkAdapterJobType JobType { get; set; }
 
         /// <summary> Deployment mode to trigger job. </summary>
         [WirePath("deploymentMode")]

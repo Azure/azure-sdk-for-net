@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Specifies the type of identity to use within the monitoring jobs. </summary>
         [WirePath("computeIdentityType")]
-        public MonitorComputeIdentityType ComputeIdentityType { get; internal set; }
+        internal MonitorComputeIdentityType ComputeIdentityType { get; set; }
     }
 }

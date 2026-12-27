@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> AkriConnectorsTagDigestType values. </summary>
-    public readonly partial struct AkriConnectorsTagDigestType : IEquatable<AkriConnectorsTagDigestType>
+    internal readonly partial struct AkriConnectorsTagDigestType : IEquatable<AkriConnectorsTagDigestType>
     {
         private readonly string _value;
         /// <summary> Indicates that a tag should be specified. </summary>

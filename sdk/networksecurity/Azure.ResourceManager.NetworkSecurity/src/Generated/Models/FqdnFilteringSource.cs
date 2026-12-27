@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> The type of source selector. </summary>
-        public FqdnFilteringSourceType Type { get; internal set; }
+        internal FqdnFilteringSourceType Type { get; set; }
     }
 }

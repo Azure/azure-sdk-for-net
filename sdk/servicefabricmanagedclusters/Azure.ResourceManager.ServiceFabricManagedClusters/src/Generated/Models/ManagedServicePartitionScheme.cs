@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets the PartitionScheme. </summary>
-        public PartitionScheme PartitionScheme { get; internal set; }
+        /// <summary> Gets or sets the PartitionScheme. </summary>
+        internal PartitionScheme PartitionScheme { get; set; }
     }
 }

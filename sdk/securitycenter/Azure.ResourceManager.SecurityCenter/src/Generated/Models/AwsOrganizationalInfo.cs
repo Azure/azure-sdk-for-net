@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> The multi cloud account's membership type in the organization. </summary>
-        public OrganizationMembershipType OrganizationMembershipType { get; internal set; }
+        internal OrganizationMembershipType OrganizationMembershipType { get; set; }
     }
 }

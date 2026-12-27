@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> Enum to determine the datastore contents type. </summary>
         [WirePath("datastoreType")]
-        public DatastoreType DatastoreType { get; internal set; }
+        internal DatastoreType DatastoreType { get; set; }
 
         /// <summary> Readonly property to indicate if datastore is the workspace default datastore. </summary>
         [WirePath("isDefault")]

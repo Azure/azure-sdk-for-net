@@ -12,7 +12,7 @@ using Azure.ResourceManager.AlertsManagement;
 namespace Azure.ResourceManager.AlertsManagement.Models
 {
     /// <summary> Type of modification details. </summary>
-    public readonly partial struct AlertModificationType : IEquatable<AlertModificationType>
+    internal readonly partial struct AlertModificationType : IEquatable<AlertModificationType>
     {
         private readonly string _value;
         /// <summary> PropertyChange. </summary>

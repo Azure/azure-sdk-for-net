@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.DataBoxEdge
         }
 
         /// <summary> Addon type. </summary>
-        public AddonType Kind { get; internal set; }
+        internal AddonType Kind { get; set; }
     }
 }

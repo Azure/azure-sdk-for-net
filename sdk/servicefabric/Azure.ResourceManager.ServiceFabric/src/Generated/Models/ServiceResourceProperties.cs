@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         public string ProvisioningState { get; }
 
         /// <summary> The kind of service (Stateless or Stateful). </summary>
-        public ApplicationServiceKind ServiceKind { get; internal set; }
+        internal ApplicationServiceKind ServiceKind { get; set; }
 
         /// <summary> The name of the service type. </summary>
         public string ServiceTypeName { get; set; }

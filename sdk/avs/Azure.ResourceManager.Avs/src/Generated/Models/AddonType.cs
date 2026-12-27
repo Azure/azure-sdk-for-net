@@ -12,7 +12,7 @@ using Azure.ResourceManager.Avs;
 namespace Azure.ResourceManager.Avs.Models
 {
     /// <summary> Addon type. </summary>
-    public readonly partial struct AddonType : IEquatable<AddonType>
+    internal readonly partial struct AddonType : IEquatable<AddonType>
     {
         private readonly string _value;
         private const string SRMValue = "SRM";

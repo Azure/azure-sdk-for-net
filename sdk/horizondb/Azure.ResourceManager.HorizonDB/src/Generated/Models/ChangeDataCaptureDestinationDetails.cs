@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         }
 
         /// <summary> The destination family. </summary>
-        public ChangeDataCaptureDestinationType DestinationType { get; internal set; }
+        internal ChangeDataCaptureDestinationType DestinationType { get; set; }
 
         /// <summary> The protocol used to communicate with the destination. </summary>
         public ChangeDataCaptureProtocol Protocol { get; set; }

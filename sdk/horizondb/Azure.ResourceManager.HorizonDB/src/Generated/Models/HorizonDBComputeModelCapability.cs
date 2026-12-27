@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.HorizonDB.Models
         }
 
         /// <summary> The compute model represented by these capabilities. </summary>
-        public PoolComputeModelType Type { get; internal set; }
+        internal PoolComputeModelType Type { get; set; }
     }
 }

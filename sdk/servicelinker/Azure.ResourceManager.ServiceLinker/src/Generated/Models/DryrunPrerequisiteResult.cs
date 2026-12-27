@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         }
 
         /// <summary> The type of dryrun result. </summary>
-        public DryrunPrerequisiteResultType Type { get; internal set; }
+        internal DryrunPrerequisiteResultType Type { get; set; }
     }
 }

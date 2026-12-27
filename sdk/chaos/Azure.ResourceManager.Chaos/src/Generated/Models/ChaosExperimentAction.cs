@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.Chaos.Models
         public string Name { get; set; }
 
         /// <summary> Chaos experiment action discriminator type. </summary>
-        public ExperimentActionType Type { get; internal set; }
+        internal ExperimentActionType Type { get; set; }
     }
 }

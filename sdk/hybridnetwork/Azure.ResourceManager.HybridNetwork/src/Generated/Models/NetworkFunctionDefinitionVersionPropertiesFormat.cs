@@ -56,6 +56,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public string DeployParameters { get; set; }
 
         /// <summary> The network function type. </summary>
-        public NetworkFunctionType NetworkFunctionType { get; internal set; }
+        internal NetworkFunctionType NetworkFunctionType { get; set; }
     }
 }

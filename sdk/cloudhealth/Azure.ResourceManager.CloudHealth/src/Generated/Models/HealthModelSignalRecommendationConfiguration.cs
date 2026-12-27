@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.CloudHealth.Models
         }
 
         /// <summary> Kind of the recommended signal. </summary>
-        public SignalRecommendationKind SignalKind { get; internal set; }
+        internal SignalRecommendationKind SignalKind { get; set; }
     }
 }

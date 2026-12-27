@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> The name of the condition for the delivery rule. </summary>
         [WirePath("name")]
-        public DeliveryRuleMatchVariable Name { get; internal set; }
+        internal DeliveryRuleMatchVariable Name { get; set; }
     }
 }

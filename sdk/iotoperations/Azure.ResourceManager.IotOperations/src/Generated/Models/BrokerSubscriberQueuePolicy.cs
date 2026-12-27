@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> 'All' to persist all subscriber queues, 'None' to not persist any, 'Custom' to persist only the specified queues. </summary>
-        public BrokerPersistencePolicyMode Mode { get; internal set; }
+        internal BrokerPersistencePolicyMode Mode { get; set; }
     }
 }

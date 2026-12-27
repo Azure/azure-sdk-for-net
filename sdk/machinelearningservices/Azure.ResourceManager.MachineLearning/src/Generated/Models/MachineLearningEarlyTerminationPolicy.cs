@@ -50,6 +50,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> [Required] Name of policy configuration. </summary>
         [WirePath("policyType")]
-        public EarlyTerminationPolicyType PolicyType { get; internal set; }
+        internal EarlyTerminationPolicyType PolicyType { get; set; }
     }
 }
