@@ -6,7 +6,7 @@ Install `Azure.Security.CodeTransparency` with `--prerelease`. The examples use 
 
 ## Create a long-lived client
 
-Start with one `ReadWrite` destination. Use the actual ledger URIs and add a writer only after validating its registration policy, authentication and verifier configuration. `Read` excludes a historical ledger from automatic registrations.
+Start with one `ReadWrite` destination. You need authorization to register directly with each writer. Installing the SDK or being able to read a ledger doesn't grant that access. Use the actual ledger URIs and add a writer only after validating its registration policy, authentication and verifier configuration. The example shows two enabled writers and a `Read` destination excluded from automatic registrations.
 
 ```C# Snippet:CodeTransparencySet_Create
 public static CodeTransparencySetClient CreateClient(AzureKeyCredential credential)
@@ -25,7 +25,7 @@ Supply an `AzureKeyCredential` containing a [valid JWT](./Sample3_UseYourCredent
 
 ## Checkpoint, wait and verify
 
-Use the **original** signed COSE_Sign1 bytes. Provide durable callbacks keyed by your application's registration record. Save the operation ID and uncertain attempts before waiting, with a separate storage cancellation budget. Keep the original statement available for verification.
+Use the **original** signed COSE_Sign1 bytes and retain them for verification. In `saveAcceptedAsync`, copy the operation ID and uncertain attempts into the caller's registration record before saving it with a separate storage cancellation budget. `recordFailure` only copies the recovery fields into that record and must not throw. Persist them in the caller's error handler. If storage also fails, retain both errors and retry saving the record, not registering again.
 
 ```C# Snippet:CodeTransparencySet_Register
 public static async Task<CodeTransparencyRegistrationResult> RegisterAndVerifyAsync(
@@ -161,7 +161,7 @@ public static void AddSigningLedgers(IServiceCollection services, IConfiguration
 {
     var members = configuration.GetRequiredSection("SigningLedgers").GetChildren().Select(member =>
     {
-        var endpoint = new Uri(member["endpoint"]);
+        var endpoint = new Uri(member["endpoint"] ?? throw new InvalidOperationException("Missing endpoint."));
         return member["access"] switch
         {
             "readwrite" => CodeTransparencyDestination.ReadWrite(endpoint),

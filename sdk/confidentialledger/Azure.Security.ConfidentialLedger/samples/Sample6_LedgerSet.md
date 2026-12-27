@@ -6,7 +6,7 @@ Install `Azure.Security.ConfidentialLedger` with `--prerelease`. The examples us
 
 ## Create a long-lived client
 
-Start with just the first `ReadWrite` destination. Replace the example URLs with your ledger URIs. Add a second writer only after the application can resolve saved references. `Read` keeps an old ledger accessible without giving it new automatic writes.
+Start with just the first `ReadWrite` destination. Replace the example URLs with your ledger URIs. The example shows a second writer enabled after the application can resolve saved references. `Read` keeps an old ledger accessible without giving it new automatic writes.
 
 ```C# Snippet:ConfidentialLedgerSet_Create
 public static ConfidentialLedgerSetClient CreateClient(TokenCredential credential)
@@ -25,7 +25,7 @@ Use one credential with the required permissions on every destination, for examp
 
 ## Save acceptance before waiting for commitment
 
-Include a stable business event ID in `eventJson`. Supply callbacks that durably save the operation ID and uncertain attempts against that event, and record the recovery fields described below on failure. Don't serialize the whole exception or log its service response.
+Include a stable business event ID in `eventJson`. In `saveAcceptedAsync`, copy the operation ID and uncertain attempts into the caller's event record before saving it. `recordFailure` only copies the recovery fields described below into that record and must not throw. Persist them in the caller's error handler. If storage also fails, retain both errors and retry saving the record, not appending again. Don't serialize the whole exception or log its service response.
 
 ```C# Snippet:ConfidentialLedgerSet_Append
 public static async Task<ConfidentialLedgerWriteResult> AppendAsync(
@@ -134,7 +134,7 @@ public static void AddAuditLedgers(IServiceCollection services, IConfiguration c
 {
     var members = configuration.GetRequiredSection("AuditLedgers").GetChildren().Select(member =>
     {
-        var endpoint = new Uri(member["endpoint"]);
+        var endpoint = new Uri(member["endpoint"] ?? throw new InvalidOperationException("Missing endpoint."));
         return member["access"] switch
         {
             "readwrite" => ConfidentialLedgerDestination.ReadWrite(endpoint),

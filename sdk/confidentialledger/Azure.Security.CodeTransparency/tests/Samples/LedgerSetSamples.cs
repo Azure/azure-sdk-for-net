@@ -134,7 +134,7 @@ namespace Azure.Security.CodeTransparency.Tests.Samples
         {
             var members = configuration.GetRequiredSection("SigningLedgers").GetChildren().Select(member =>
             {
-                var endpoint = new Uri(member["endpoint"]);
+                var endpoint = new Uri(member["endpoint"] ?? throw new InvalidOperationException("Missing endpoint."));
                 return member["access"] switch
                 {
                     "readwrite" => CodeTransparencyDestination.ReadWrite(endpoint),

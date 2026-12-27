@@ -26,7 +26,7 @@ dotnet add package Azure.Security.CodeTransparency --prerelease
 
 ### Prerequisites
 
-- A running, accessible Signing Transparency service
+- A running, accessible Signing Transparency service. Registration requires permission to submit to that service. Access to public audit data doesn't grant this permission.
 - Ability to create `COSE_Sign1` envelopes (see [example script][CTS_claim_generator_script])
 - Your signer details (CA certificate) must be configured in the running service (see [configuration options][CTS_configuration_doc])
 - Obtain a valid bearer token if service authentication requires one (see [example](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/confidentialledger/Azure.Security.CodeTransparency/samples/Sample3_UseYourCredentials.md))

@@ -107,7 +107,7 @@ namespace Azure.Security.ConfidentialLedger.Tests.samples
         {
             var members = configuration.GetRequiredSection("AuditLedgers").GetChildren().Select(member =>
             {
-                var endpoint = new Uri(member["endpoint"]);
+                var endpoint = new Uri(member["endpoint"] ?? throw new InvalidOperationException("Missing endpoint."));
                 return member["access"] switch
                 {
                     "readwrite" => ConfidentialLedgerDestination.ReadWrite(endpoint),
