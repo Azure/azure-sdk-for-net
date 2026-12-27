@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Grafana
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedDashboardData, ManagedDashboardResource>(new ManagedDashboardDataAsyncCollectionResultOfT(_managedDashboardsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ManagedDashboardCollection.GetAll"), data => new ManagedDashboardResource(Client, data));
+            return new AsyncPageableWrapper<ManagedDashboardData, ManagedDashboardResource>(new ManagedDashboards.GetAllAsyncCollectionResultOfT(_managedDashboardsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ManagedDashboardCollection.GetAll"), data => new ManagedDashboardResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Grafana
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedDashboardData, ManagedDashboardResource>(new ManagedDashboardDataCollectionResultOfT(_managedDashboardsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ManagedDashboardCollection.GetAll"), data => new ManagedDashboardResource(Client, data));
+            return new PageableWrapper<ManagedDashboardData, ManagedDashboardResource>(new ManagedDashboards.GetAllCollectionResultOfT(_managedDashboardsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ManagedDashboardCollection.GetAll"), data => new ManagedDashboardResource(Client, data));
         }
 
         /// <summary>

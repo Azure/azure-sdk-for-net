@@ -48,7 +48,7 @@ public class InMemoryProviderOptionsTests
     {
         var options = new InMemoryProviderOptions();
 
-        Assert.That(options.EventStreamTtl, Is.EqualTo(TimeSpan.FromMinutes(10)));
+        Assert.That(options.EventStreamTimeToLive, Is.EqualTo(TimeSpan.FromMinutes(10)));
     }
 
     [Test]
@@ -56,9 +56,9 @@ public class InMemoryProviderOptionsTests
     {
         var options = new InMemoryProviderOptions
         {
-            EventStreamTtl = TimeSpan.FromMinutes(5),
+            EventStreamTimeToLive = TimeSpan.FromMinutes(5),
         };
 
-        Assert.That(options.EventStreamTtl, Is.EqualTo(TimeSpan.FromMinutes(5)));
+        Assert.That(options.EventStreamTimeToLive, Is.EqualTo(TimeSpan.FromMinutes(5)));
     }
 }

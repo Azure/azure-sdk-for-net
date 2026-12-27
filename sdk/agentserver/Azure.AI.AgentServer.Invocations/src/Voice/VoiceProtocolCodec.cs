@@ -27,7 +27,7 @@ internal static partial class VoiceProtocolCodec
 {
     internal const int MaxFrameBytes = 1024 * 1024;
     internal const int MaxJsonDepth = 256;
-    private const int MaxAdmissionTimeoutMs = 60000;
+    private const long MaxAdmissionTimeoutMs = 60000;
 
     private static readonly HashSet<string> KnownExcludedInbound = new(StringComparer.Ordinal)
     {
@@ -53,6 +53,7 @@ internal static partial class VoiceProtocolCodec
         "response.created",
         "response.done",
         "response.none",
+        "response.output_data.done",
         "response.output_text.delta",
         "response.output_text.done",
         "session.ready",
@@ -123,7 +124,7 @@ internal static partial class VoiceProtocolCodec
                     PrefixedIdentifier(root, "item_id", "in_"),
                     PositiveInteger(root, "count")),
                 "user.speech_started" => new VoiceUserSpeechStartedEvent(id, timestamp),
-                "barge_in" => new VoiceBargeInEvent(
+                "user.barge_in" => new VoiceUserBargeInEvent(
                     id,
                     timestamp,
                     PrefixedIdentifier(root, "response_id", "r_"),
@@ -208,9 +209,9 @@ internal static partial class VoiceProtocolCodec
         }
 
         var timeoutElement = RequiredObject(root, "response_timeouts");
-        var noInputTimeoutMs = root.TryGetProperty("no_input_timeout_ms", out _)
-            ? PositiveInteger(root, "no_input_timeout_ms")
-            : (int?)null;
+        var noInputTimeout = root.TryGetProperty("no_input_timeout_ms", out _)
+            ? TimeSpan.FromMilliseconds(PositiveInteger(root, "no_input_timeout_ms"))
+            : (TimeSpan?)null;
         BinaryData? caller = null;
         if (root.TryGetProperty("caller", out var callerElement))
         {
@@ -229,11 +230,11 @@ internal static partial class VoiceProtocolCodec
             RequiredString(root, "protocol_version", nonEmpty: true),
             reconnect,
             new VoiceResponseTimeouts(
-                PositiveInteger(timeoutElement, "first_output_ms"),
-                PositiveInteger(timeoutElement, "idle_ms"),
-                PositiveInteger(timeoutElement, "max_duration_ms")),
+                TimeSpan.FromMilliseconds(PositiveInteger(timeoutElement, "first_output_ms")),
+                TimeSpan.FromMilliseconds(PositiveInteger(timeoutElement, "idle_ms")),
+                TimeSpan.FromMilliseconds(PositiveInteger(timeoutElement, "max_duration_ms"))),
             greeting,
-            noInputTimeoutMs,
+            noInputTimeout,
             caller);
     }
 
@@ -249,7 +250,7 @@ internal static partial class VoiceProtocolCodec
             throw new VoiceProtocolException("user.message content must be a non-empty array.");
         }
 
-        var content = new List<VoiceInputTextPart>();
+        var content = new List<VoiceInputPart>();
         foreach (var part in contentElement.EnumerateArray())
         {
             if (part.ValueKind != JsonValueKind.Object)
@@ -261,6 +262,14 @@ internal static partial class VoiceProtocolCodec
             if (partType == "input_text")
             {
                 content.Add(new VoiceInputTextPart(RequiredString(part, "text")));
+            }
+            else if (partType == "input_data")
+            {
+                if (!part.TryGetProperty("data", out var data) || data.ValueKind != JsonValueKind.Object)
+                {
+                    throw new VoiceProtocolException("input_data.data must be a JSON object.");
+                }
+                content.Add(new VoiceInputDataPart(BinaryData.FromString(data.GetRawText())));
             }
             else if (partType == "input_image")
             {
@@ -325,7 +334,7 @@ internal static partial class VoiceProtocolCodec
                 return;
             case VoiceSessionRejectedMessage rejected:
                 writer.WriteString("code", ValidateString(rejected.Code, nameof(rejected.Code), nonEmpty: true));
-                writer.WriteBoolean("retriable", rejected.Retriable);
+                writer.WriteBoolean("retriable", rejected.IsRetriable);
                 WriteOptionalString(writer, "message", rejected.Message);
                 return;
             case VoiceResponseCreatedMessage created:
@@ -334,7 +343,7 @@ internal static partial class VoiceProtocolCodec
                     ValidatePrefixedIdentifier(created.ResponseId, nameof(created.ResponseId), "r_"));
                 if (created.InReplyTo is not null)
                 {
-                    if (created.AdmissionTimeoutMs is not null || created.SupersedeKey is not null)
+                    if (created.AdmissionTimeout is not null || created.SupersedeKey is not null)
                     {
                         throw new ArgumentException(
                             "A reply response.created cannot contain proactive admission controls.",
@@ -344,15 +353,17 @@ internal static partial class VoiceProtocolCodec
                 }
                 else
                 {
-                    if (created.AdmissionTimeoutMs is not null)
+                    if (created.AdmissionTimeout is { } admissionTimeout)
                     {
-                        if (created.AdmissionTimeoutMs is <= 0 or > MaxAdmissionTimeoutMs)
+                        // The wire carries whole milliseconds; sub-millisecond precision is truncated.
+                        var admissionTimeoutMs = (long)admissionTimeout.TotalMilliseconds;
+                        if (admissionTimeoutMs is < 1 or > MaxAdmissionTimeoutMs)
                         {
                             throw new ArgumentOutOfRangeException(
-                                nameof(created.AdmissionTimeoutMs),
-                                $"admission_timeout_ms must be between 1 and {MaxAdmissionTimeoutMs}.");
+                                nameof(created.AdmissionTimeout),
+                                $"AdmissionTimeout must be between 1 and {MaxAdmissionTimeoutMs} milliseconds.");
                         }
-                        writer.WriteNumber("admission_timeout_ms", created.AdmissionTimeoutMs.Value);
+                        writer.WriteNumber("admission_timeout_ms", admissionTimeoutMs);
                     }
                     WriteOptionalString(writer, "supersede_key", created.SupersedeKey, nonEmpty: true);
                 }
@@ -370,6 +381,10 @@ internal static partial class VoiceProtocolCodec
                 WriteResponseItem(writer, done.ResponseId, done.ItemId);
                 writer.WriteString("text", ValidateString(done.Text, nameof(done.Text)));
                 WriteVoice(writer, done.Voice);
+                return;
+            case VoiceResponseOutputDataDoneMessage dataDone:
+                WriteResponseItem(writer, dataDone.ResponseId, dataDone.ItemId);
+                WriteData(writer, dataDone.Data);
                 return;
             case VoiceResponseDoneMessage responseDone:
                 writer.WriteString(
@@ -414,6 +429,18 @@ internal static partial class VoiceProtocolCodec
             default:
                 throw new ArgumentException("message must be a selected outbound Voice message.", nameof(message));
         }
+    }
+
+    private static void WriteData(Utf8JsonWriter writer, BinaryData data)
+    {
+        using var document = JsonDocument.Parse(data, new JsonDocumentOptions { MaxDepth = MaxJsonDepth });
+        if (document.RootElement.ValueKind != JsonValueKind.Object)
+        {
+            throw new ArgumentException("Output data must be a JSON object.", nameof(data));
+        }
+        ValidateJsonTree(document.RootElement, outbound: true);
+        writer.WritePropertyName("data");
+        document.RootElement.WriteTo(writer);
     }
 
     private static void WriteInputPrefix(Utf8JsonWriter writer, IReadOnlyList<string> inputIds)

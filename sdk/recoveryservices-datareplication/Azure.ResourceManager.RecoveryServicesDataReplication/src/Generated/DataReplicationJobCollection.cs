@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataReplicationJobData, DataReplicationJobResource>(new DataReplicationJobDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataReplicationJobData, DataReplicationJobResource>(new Job.GetAllAsyncCollectionResultOfT(
                 _jobRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataReplicationJobData, DataReplicationJobResource>(new DataReplicationJobDataCollectionResultOfT(
+            return new PageableWrapper<DataReplicationJobData, DataReplicationJobResource>(new Job.GetAllCollectionResultOfT(
                 _jobRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

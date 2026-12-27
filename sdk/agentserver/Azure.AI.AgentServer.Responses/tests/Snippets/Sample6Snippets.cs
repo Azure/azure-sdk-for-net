@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using Azure.AI.AgentServer.Responses;
 using Azure.AI.AgentServer.Responses.Models;
 using NUnit.Framework;
+using OpenAI.Responses;
 
 namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 {
@@ -43,8 +44,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
         public class MathSolverHandler : ResponseHandler
         {
-            public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-                CreateResponse request,
+            public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+                CreateResponseOptions request,
                 ResponseContext context,
                 [EnumeratorCancellation] CancellationToken cancellationToken)
             {
@@ -59,13 +60,13 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 var thought = $"The user asked: \"{question}\". " +
                               "I need to identify the mathematical operation, " +
                               "compute the result, and explain the steps.";
-                foreach (var evt in stream.OutputItemReasoningItem(thought))
+                foreach (var evt in stream.EmitOutputItemReasoningItem(thought))
                     yield return evt;
 
                 // Output item 1: Message — the final answer.
                 var answer = "The answer is 42. Here's how: " +
                              "6 × 7 = 42. The multiplication of 6 and 7 gives 42.";
-                foreach (var evt in stream.OutputItemMessage(answer))
+                foreach (var evt in stream.EmitOutputItemMessage(answer))
                     yield return evt;
 
                 yield return stream.EmitCompleted();
@@ -78,8 +79,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
         public class MathSolverHandlerFullControl : ResponseHandler
         {
-            public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-                CreateResponse request,
+            public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+                CreateResponseOptions request,
                 ResponseContext context,
                 [EnumeratorCancellation] CancellationToken cancellationToken)
             {

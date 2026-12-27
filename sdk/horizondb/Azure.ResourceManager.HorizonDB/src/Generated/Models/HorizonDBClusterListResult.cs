@@ -12,21 +12,21 @@ using Azure.ResourceManager.HorizonDB;
 
 namespace Azure.ResourceManager.HorizonDB.Models
 {
-    /// <summary> The response of a HorizonDbCluster list operation. </summary>
+    /// <summary> The response of a Cluster list operation. </summary>
     internal partial class HorizonDBClusterListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="HorizonDBClusterListResult"/>. </summary>
-        /// <param name="value"> The HorizonDbCluster items on this page. </param>
+        /// <param name="value"> The Cluster items on this page. </param>
         internal HorizonDBClusterListResult(IEnumerable<HorizonDBClusterData> value)
         {
             Value = value.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="HorizonDBClusterListResult"/>. </summary>
-        /// <param name="value"> The HorizonDbCluster items on this page. </param>
+        /// <param name="value"> The Cluster items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal HorizonDBClusterListResult(IList<HorizonDBClusterData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The HorizonDbCluster items on this page. </summary>
+        /// <summary> The Cluster items on this page. </summary>
         public IList<HorizonDBClusterData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>

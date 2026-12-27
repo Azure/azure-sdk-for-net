@@ -36,6 +36,6 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <summary> The kind of knowledge source. </summary>
-        internal KnowledgeSourceKind Kind { get; set; }
+        public KnowledgeSourceKind Kind { get; internal set; }
     }
 }

@@ -35,7 +35,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="GoalAssignmentResource"/> object. </returns>
         public virtual GoalAssignmentResource GetGoalAssignmentResource(ResourceIdentifier id)
         {
-            GoalAssignmentResource.ValidateResourceId(id);
             return new GoalAssignmentResource(Client, id);
         }
 
@@ -80,7 +79,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="GoalMembersResource"/> object. </returns>
         public virtual GoalMembersResource GetGoalMembersResource(ResourceIdentifier id)
         {
-            GoalMembersResource.ValidateResourceId(id);
             return new GoalMembersResource(Client, id);
         }
 
@@ -125,7 +123,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="RecoveryPlanResource"/> object. </returns>
         public virtual RecoveryPlanResource GetRecoveryPlanResource(ResourceIdentifier id)
         {
-            RecoveryPlanResource.ValidateResourceId(id);
             return new RecoveryPlanResource(Client, id);
         }
 
@@ -165,12 +162,55 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
             return await GetRecoveryPlans(scope).GetAsync(recoveryPlanName, cancellationToken).ConfigureAwait(false);
         }
 
+        /// <summary> Gets an object representing a <see cref="RecoveryConfigurationProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="RecoveryConfigurationProfileResource"/> object. </returns>
+        public virtual RecoveryConfigurationProfileResource GetRecoveryConfigurationProfileResource(ResourceIdentifier id)
+        {
+            return new RecoveryConfigurationProfileResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="RecoveryConfigurationProfileCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="RecoveryConfigurationProfileResource"/> objects. </returns>
+        public virtual RecoveryConfigurationProfileCollection GetRecoveryConfigurationProfiles(ResourceIdentifier scope)
+        {
+            return new RecoveryConfigurationProfileCollection(Client, scope);
+        }
+
+        /// <summary> Gets a recovery configuration profile. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<RecoveryConfigurationProfileResource> GetRecoveryConfigurationProfile(ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
+
+            return GetRecoveryConfigurationProfiles(scope).Get(recoveryConfigurationProfileName, cancellationToken);
+        }
+
+        /// <summary> Gets a recovery configuration profile. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="recoveryConfigurationProfileName"> The name of the recovery configuration profile. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryConfigurationProfileName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryConfigurationProfileName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<RecoveryConfigurationProfileResource>> GetRecoveryConfigurationProfileAsync(ResourceIdentifier scope, string recoveryConfigurationProfileName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(recoveryConfigurationProfileName, nameof(recoveryConfigurationProfileName));
+
+            return await GetRecoveryConfigurationProfiles(scope).GetAsync(recoveryConfigurationProfileName, cancellationToken).ConfigureAwait(false);
+        }
+
         /// <summary> Gets an object representing a <see cref="RecoveryMembersResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="RecoveryMembersResource"/> object. </returns>
         public virtual RecoveryMembersResource GetRecoveryMembersResource(ResourceIdentifier id)
         {
-            RecoveryMembersResource.ValidateResourceId(id);
             return new RecoveryMembersResource(Client, id);
         }
 
@@ -215,7 +255,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="RecoveryJobResource"/> object. </returns>
         public virtual RecoveryJobResource GetRecoveryJobResource(ResourceIdentifier id)
         {
-            RecoveryJobResource.ValidateResourceId(id);
             return new RecoveryJobResource(Client, id);
         }
 
@@ -260,7 +299,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="RecoveryJobTargetResource"/> object. </returns>
         public virtual RecoveryJobTargetResource GetRecoveryJobTargetResource(ResourceIdentifier id)
         {
-            RecoveryJobTargetResource.ValidateResourceId(id);
             return new RecoveryJobTargetResource(Client, id);
         }
 
@@ -305,7 +343,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="ResilienceManagementDrillResource"/> object. </returns>
         public virtual ResilienceManagementDrillResource GetResilienceManagementDrillResource(ResourceIdentifier id)
         {
-            ResilienceManagementDrillResource.ValidateResourceId(id);
             return new ResilienceManagementDrillResource(Client, id);
         }
 
@@ -350,7 +387,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="DrillTargetResource"/> object. </returns>
         public virtual DrillTargetResource GetDrillTargetResource(ResourceIdentifier id)
         {
-            DrillTargetResource.ValidateResourceId(id);
             return new DrillTargetResource(Client, id);
         }
 
@@ -395,7 +431,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="DrillRunResource"/> object. </returns>
         public virtual DrillRunResource GetDrillRunResource(ResourceIdentifier id)
         {
-            DrillRunResource.ValidateResourceId(id);
             return new DrillRunResource(Client, id);
         }
 
@@ -440,7 +475,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="DrillRunTargetResource"/> object. </returns>
         public virtual DrillRunTargetResource GetDrillRunTargetResource(ResourceIdentifier id)
         {
-            DrillRunTargetResource.ValidateResourceId(id);
             return new DrillRunTargetResource(Client, id);
         }
 
@@ -485,7 +519,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="UnifiedResilienceItemResource"/> object. </returns>
         public virtual UnifiedResilienceItemResource GetUnifiedResilienceItemResource(ResourceIdentifier id)
         {
-            UnifiedResilienceItemResource.ValidateResourceId(id);
             return new UnifiedResilienceItemResource(Client, id);
         }
 
@@ -530,7 +563,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="UsagePlanResource"/> object. </returns>
         public virtual UsagePlanResource GetUsagePlanResource(ResourceIdentifier id)
         {
-            UsagePlanResource.ValidateResourceId(id);
             return new UsagePlanResource(Client, id);
         }
 
@@ -539,7 +571,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="UsagePlanEnrollmentResource"/> object. </returns>
         public virtual UsagePlanEnrollmentResource GetUsagePlanEnrollmentResource(ResourceIdentifier id)
         {
-            UsagePlanEnrollmentResource.ValidateResourceId(id);
             return new UsagePlanEnrollmentResource(Client, id);
         }
     }

@@ -168,7 +168,7 @@ string comparisons like `$(TargetFramework) != 'net462'`.
 |---|---|---|
 | `[assembly: SuppressMessage]` in `Suppression.cs` | Type-scoped rules (AZC0012) | `Responses/src/Suppression.cs` |
 | `#pragma warning disable` in file header | Generated file rules (AZC0014) | Emitted by `generate-validators.py` |
-| `<DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>` | Projects that are 90%+ generated code | `Responses` csproj |
+| `<DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>` | Projects that are 90%+ generated code | `Activity` csproj |
 | `Generated/Directory.Build.props` | Suppress rules for entire `Generated/` folder | StyleCop, CS1591 in generated code |
 
 **Test `.csproj` NoWarn** — match the repo template exactly: `<NoWarn>$(NoWarn);CS1591</NoWarn>`. No extra codes. If a test triggers an analyzer, fix the code rather than suppressing.

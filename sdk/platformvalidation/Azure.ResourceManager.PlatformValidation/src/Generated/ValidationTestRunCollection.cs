@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.PlatformValidation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ValidationTestRunData, ValidationTestRunResource>(new ValidationTestRunDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ValidationTestRunData, ValidationTestRunResource>(new ValidationTestRuns.GetByExecutionPlanRunAsyncCollectionResultOfT(
                 _validationTestRunsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.PlatformValidation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ValidationTestRunData, ValidationTestRunResource>(new ValidationTestRunDataCollectionResultOfT(
+            return new PageableWrapper<ValidationTestRunData, ValidationTestRunResource>(new ValidationTestRuns.GetByExecutionPlanRunCollectionResultOfT(
                 _validationTestRunsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

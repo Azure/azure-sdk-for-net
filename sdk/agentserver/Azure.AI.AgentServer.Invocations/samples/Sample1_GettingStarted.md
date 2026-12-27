@@ -5,7 +5,7 @@ The simplest possible invocation handler: read plain text in, write plain text o
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## Implement the handler

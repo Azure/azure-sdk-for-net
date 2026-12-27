@@ -13,18 +13,18 @@ The `structured_outputs` item carries a single `output` property, which is an ar
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Implement the handler
 
-Use the `OutputItemStructuredOutputs()` convenience method to emit a complete structured output item in one call. The method takes a `BinaryData` parameter — serialize your object with `BinaryData.FromObjectAsJson()`. The payload shape is entirely up to you — analytics, file references, classification labels, or any combination:
+Use the `EmitOutputItemStructuredOutputs()` convenience method to emit a complete structured output item in one call. The method takes a `BinaryData` parameter — serialize your object with `BinaryData.FromObjectAsJson()`. The payload shape is entirely up to you — analytics, file references, classification labels, or any combination:
 
 ```C# Snippet:Responses_Sample16_StructuredOutputHandler
 public class StructuredOutputHandler : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -49,7 +49,7 @@ public class StructuredOutputHandler : ResponseHandler
         };
 
         // Emit as a structured outputs item.
-        foreach (var evt in stream.OutputItemStructuredOutputs(
+        foreach (var evt in stream.EmitOutputItemStructuredOutputs(
             BinaryData.FromObjectAsJson(result)))
         {
             yield return evt;
@@ -68,8 +68,8 @@ For more control, use `AddOutputItemStructuredOutputs()` to get a builder, then 
 ```C# Snippet:Responses_Sample16_StructuredOutputFullControl
 public class StructuredOutputFullControlHandler : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -91,7 +91,7 @@ public class StructuredOutputFullControlHandler : ResponseHandler
             },
         });
 
-        var item = new StructuredOutputsOutputItem(payload, builder.ItemId);
+        var item = new AgentStructuredOutputsResponseItem(payload) { Id = builder.ItemId };
         yield return builder.EmitAdded(item);
         yield return builder.EmitDone(item);
 

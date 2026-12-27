@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new DatabaseColumnsGetDatabaseColumnsAsyncCollectionResultOfT(
+            var source = new DatabaseColumns.GetDatabaseColumnsAsyncCollectionResultOfT(
                 _databaseColumnsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new DatabaseColumnsGetDatabaseColumnsCollectionResultOfT(
+            var source = new DatabaseColumns.GetDatabaseColumnsCollectionResultOfT(
                 _databaseColumnsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new SensitivityLabelsGetCurrentSensitivityLabelsAsyncCollectionResultOfT(
+            var source = new SensitivityLabels.GetCurrentSensitivityLabelsAsyncCollectionResultOfT(
                 _sensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -208,7 +208,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new SensitivityLabelsGetCurrentSensitivityLabelsCollectionResultOfT(
+            var source = new SensitivityLabels.GetCurrentSensitivityLabelsCollectionResultOfT(
                 _sensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -254,7 +254,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new SensitivityLabelsGetRecommendedSensitivityLabelsAsyncCollectionResultOfT(
+            var source = new SensitivityLabels.GetRecommendedSensitivityLabelsAsyncCollectionResultOfT(
                 _sensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new SensitivityLabelsGetRecommendedSensitivityLabelsCollectionResultOfT(
+            var source = new SensitivityLabels.GetRecommendedSensitivityLabelsCollectionResultOfT(
                 _sensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -344,7 +344,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new SensitivityLabelsGetSensitivityLabelsAsyncCollectionResultOfT(
+            var source = new SensitivityLabels.GetSensitivityLabelsAsyncCollectionResultOfT(
                 _sensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -386,7 +386,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            var source = new SensitivityLabelsGetSensitivityLabelsCollectionResultOfT(
+            var source = new SensitivityLabels.GetSensitivityLabelsCollectionResultOfT(
                 _sensitivityLabelsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

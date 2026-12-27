@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PrivateLinkGroupData, PrivateLinkGroupResource>(new PrivateLinkGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PrivateLinkGroupData, PrivateLinkGroupResource>(new PrivateLinkResources.GetAllAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PrivateLinkGroupData, PrivateLinkGroupResource>(new PrivateLinkGroupDataCollectionResultOfT(
+            return new PageableWrapper<PrivateLinkGroupData, PrivateLinkGroupResource>(new PrivateLinkResources.GetAllCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

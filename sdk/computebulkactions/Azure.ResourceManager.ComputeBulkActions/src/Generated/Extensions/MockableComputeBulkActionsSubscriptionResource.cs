@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BulkActionData, BulkActionResource>(new BulkActionDataAsync0CollectionResultOfT(BulkActionsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetBulkActions"), data => new BulkActionResource(Client, data));
+            return new AsyncPageableWrapper<BulkActionData, BulkActionResource>(new BulkActions.GetBySubscriptionAsyncCollectionResultOfT(BulkActionsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetBulkActions"), data => new BulkActionResource(Client, data));
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BulkActionData, BulkActionResource>(new BulkActionData0CollectionResultOfT(BulkActionsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetBulkActions"), data => new BulkActionResource(Client, data));
+            return new PageableWrapper<BulkActionData, BulkActionResource>(new BulkActions.GetBySubscriptionCollectionResultOfT(BulkActionsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetBulkActions"), data => new BulkActionResource(Client, data));
         }
 
         /// <summary>

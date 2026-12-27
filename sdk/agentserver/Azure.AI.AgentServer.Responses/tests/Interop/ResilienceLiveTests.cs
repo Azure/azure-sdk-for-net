@@ -94,7 +94,7 @@ public class ResilienceLiveTests
         // store override and accept a resilient background POST.
         using var factory = new TestWebApplicationFactory(
             new TestHandler { EventFactory = SimpleCompletedHandler },
-            configureOptions: o => o.ResilientBackground = true);
+            configureOptions: o => o.IsResilientBackgroundEnabled = true);
         using var client = factory.CreateClient();
 
         var response = await client.PostAsync(
@@ -115,7 +115,7 @@ public class ResilienceLiveTests
 
         using var factory = new TestWebApplicationFactory(
             new TestHandler { EventFactory = SimpleCompletedHandler },
-            configureOptions: o => o.ResilientBackground = true);
+            configureOptions: o => o.IsResilientBackgroundEnabled = true);
         using var client = factory.CreateClient();
 
         var create = await client.PostAsync(
@@ -141,7 +141,7 @@ public class ResilienceLiveTests
 
         using var factory = new TestWebApplicationFactory(
             new TestHandler { EventFactory = SimpleStreamingHandler },
-            configureOptions: o => o.ResilientBackground = true);
+            configureOptions: o => o.IsResilientBackgroundEnabled = true);
         using var client = factory.CreateClient();
 
         using var request = new HttpRequestMessage(HttpMethod.Post, "/responses")
@@ -232,7 +232,7 @@ public class ResilienceLiveTests
         {
             using var factory = new TestWebApplicationFactory(
                 new TestHandler { EventFactory = SimpleCompletedHandler },
-                configureOptions: o => o.ResilientBackground = true);
+                configureOptions: o => o.IsResilientBackgroundEnabled = true);
             using var client = factory.CreateClient();
         });
 
@@ -251,10 +251,10 @@ public class ResilienceLiveTests
         [EnumeratorCancellation] CancellationToken ct)
     {
         await Task.CompletedTask;
-        var response = new ResponseObject(context.ResponseId, request.Model ?? "test");
-        yield return new ResponseCreatedEvent(0, response);
+        var response = new ResponseObject { Id = context.ResponseId, Model = request.Model ?? "test" };
+        yield return new ResponseCreatedEvent { SequenceNumber = (int)(0), Response = response };
         response.SetCompleted();
-        yield return new ResponseCompletedEvent(0, response);
+        yield return new ResponseCompletedEvent { SequenceNumber = (int)(0), Response = response };
     }
 
     private static async IAsyncEnumerable<ResponseStreamEvent> SimpleStreamingHandler(
@@ -265,7 +265,7 @@ public class ResilienceLiveTests
         var stream = new ResponseEventStream(context, request);
         yield return stream.EmitCreated();
         yield return stream.EmitInProgress();
-        foreach (var evt in stream.OutputItemMessage("Live stream token."))
+        foreach (var evt in stream.EmitOutputItemMessage("Live stream token."))
         {
             yield return evt;
         }

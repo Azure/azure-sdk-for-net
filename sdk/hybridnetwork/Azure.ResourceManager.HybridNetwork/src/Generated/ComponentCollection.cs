@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ComponentData, ComponentResource>(new ComponentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ComponentData, ComponentResource>(new Components.GetByNetworkFunctionAsyncCollectionResultOfT(
                 _componentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ComponentData, ComponentResource>(new ComponentDataCollectionResultOfT(
+            return new PageableWrapper<ComponentData, ComponentResource>(new Components.GetByNetworkFunctionCollectionResultOfT(
                 _componentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

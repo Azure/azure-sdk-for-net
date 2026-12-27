@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.DnsResolver
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DnsResolverData, DnsResolverResource>(new DnsResolverDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DnsResolverData, DnsResolverResource>(new DnsResolvers.GetByResourceGroupAsyncCollectionResultOfT(
                 _dnsResolversRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -338,7 +338,7 @@ namespace Azure.ResourceManager.DnsResolver
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DnsResolverData, DnsResolverResource>(new DnsResolverDataCollectionResultOfT(
+            return new PageableWrapper<DnsResolverData, DnsResolverResource>(new DnsResolvers.GetByResourceGroupCollectionResultOfT(
                 _dnsResolversRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

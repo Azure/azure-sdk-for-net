@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeviceRegistrySchemaRegistryData, DeviceRegistrySchemaRegistryResource>(new DeviceRegistrySchemaRegistryDataAsyncCollectionResultOfT(_schemaRegistriesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DeviceRegistrySchemaRegistryCollection.GetAll"), data => new DeviceRegistrySchemaRegistryResource(Client, data));
+            return new AsyncPageableWrapper<DeviceRegistrySchemaRegistryData, DeviceRegistrySchemaRegistryResource>(new SchemaRegistries.GetByResourceGroupAsyncCollectionResultOfT(_schemaRegistriesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DeviceRegistrySchemaRegistryCollection.GetAll"), data => new DeviceRegistrySchemaRegistryResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeviceRegistrySchemaRegistryData, DeviceRegistrySchemaRegistryResource>(new DeviceRegistrySchemaRegistryDataCollectionResultOfT(_schemaRegistriesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DeviceRegistrySchemaRegistryCollection.GetAll"), data => new DeviceRegistrySchemaRegistryResource(Client, data));
+            return new PageableWrapper<DeviceRegistrySchemaRegistryData, DeviceRegistrySchemaRegistryResource>(new SchemaRegistries.GetByResourceGroupCollectionResultOfT(_schemaRegistriesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DeviceRegistrySchemaRegistryCollection.GetAll"), data => new DeviceRegistrySchemaRegistryResource(Client, data));
         }
 
         /// <summary>

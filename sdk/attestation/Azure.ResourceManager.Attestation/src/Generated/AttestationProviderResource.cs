@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.Attestation
             {
                 CancellationToken = cancellationToken
             };
-            return new AttestationPrivateLinkResourceAsyncCollectionResultOfT(
+            return new PrivateLinkResources.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -473,7 +473,7 @@ namespace Azure.ResourceManager.Attestation
             {
                 CancellationToken = cancellationToken
             };
-            return new AttestationPrivateLinkResourceCollectionResultOfT(
+            return new PrivateLinkResources.GetPrivateLinkResourcesCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -3,6 +3,7 @@
 
 parameters:
   ServiceDirectory: ''
+  TestResourcesDirectory: ''
   SubscriptionConfiguration: $(SubscriptionConfiguration)
   ServiceConnection: not-specified
   ResourceType: test
@@ -48,6 +49,7 @@ steps:
             @subscriptionConfiguration `
             -ResourceType '${{ parameters.ResourceType }}' `
             -ServiceDirectory "${{ parameters.ServiceDirectory }}" `
+            -TestResourcesDirectory "${{ parameters.TestResourcesDirectory }}" `
             -AllowIpRanges ('$(azsdk-corp-net-ip-ranges)' -split ',') `
             -CI `
             -Force `
@@ -65,6 +67,7 @@ steps:
           @subscriptionConfiguration `
           -ResourceType '${{ parameters.ResourceType }}' `
           -ServiceDirectory "${{ parameters.ServiceDirectory }}" `
+          -TestResourcesDirectory "${{ parameters.TestResourcesDirectory }}" `
           -ServicePrincipalAuth `
           -AllowIpRanges ('$(azsdk-corp-net-ip-ranges)' -split ',') `
           -CI `

@@ -24,6 +24,7 @@ The client library uses version `v1` of the AI Foundry [data plane REST APIs](ht
 - [Key concepts](#key-concepts)
   - [Create and authenticate the client](#create-and-authenticate-the-client)
 - [Examples](#examples)
+  - [Native GPT Live Voice Agents](#native-gpt-live-voice-agents)
   - [Voice Agent realtime transport](#voice-agent-realtime-transport)
   - [Performing Agent operations](#performing-agent-operations)
   - [Get an authenticated AzureOpenAI client](#get-an-authenticated-azureopenai-client)
@@ -53,6 +54,7 @@ The client library uses version `v1` of the AI Foundry [data plane REST APIs](ht
   - [Toolboxes](#toolboxes)
   - [Routines](#routines)
 - [Tracing](#tracing)
+    - [Voice Agent REST and realtime tracing](#voice-agent-rest-and-realtime-tracing)
     - [Azure Monitor Tracing](#tracing-to-azure-monitor)
     - [Console Tracing](#tracing-to-console)
     - [Enabling content recording](#enabling-content-recording)
@@ -67,9 +69,18 @@ The client library uses version `v1` of the AI Foundry [data plane REST APIs](ht
 
 To use Azure AI Projects capabilities, you must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/). This will allow you to create an Azure AI resource and get a connection URL.
 
+* A [project in Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/create-projects).
+* An [Application Insights resource connected to your Foundry project](https://learn.microsoft.com/azure/foundry/observability/how-to/trace-agent-setup) for agent tracing.
+
 ### Install the package
 
 Install the client library for .NET with [NuGet](https://www.nuget.org/ ):
+
+```dotnetcli
+dotnet add package Azure.AI.Projects
+```
+
+To install latest beta version please run:
 
 ```dotnetcli
 dotnet add package Azure.AI.Projects --prerelease
@@ -100,13 +111,22 @@ Once the `AIProjectClient` is created, you can use properties such as `.Datasets
 
 ## Examples
 
+### Native GPT Live Voice Agents
+
+Use `AIProjectClient.ProjectsLiveClient` for GPT Live voice agents. Realtime agents use
+`ProjectsRealtimeClient` instead.
+
+- [GPT Live guide](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_Live.md): connect, send text or audio, call functions,
+  and manage sessions.
+- [Saved conversations and recordings](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_Live_Conversations.md): read
+  history and download audio using synchronous or asynchronous REST methods.
+
 ### Voice Agent realtime transport
 
 To select a transport for a Voice Agent connection, pass `ProjectsRealtimeSessionClientOptions`
 to `AIProjectClient.ProjectsRealtimeClient.StartSessionAsync`:
 
 ```C#
-#pragma warning disable AAIP001 // VoiceAgentTransport is experimental.
 #pragma warning disable AAIP002 // The realtime client is experimental.
 #pragma warning disable OPENAI002 // OpenAI realtime types are experimental.
 ProjectsRealtimeSessionClientOptions options = new()
@@ -118,18 +138,28 @@ using RealtimeSessionClient session = await projectClient.ProjectsRealtimeClient
     "my-voice-agent", intent: null, options: options);
 ```
 
-Use `Transport` to select the connection transport; the SDK handles the connection details.
-Setting `VoiceAgentTransport.Webrtc` selects WebRTC signaling over the WebSocket; your application
-must also handle the peer connection, media, and SDP exchange.
+`Websocket` sends Realtime events over a WebSocket. `Webrtc` provides signaling only; your
+application must handle the peer connection, audio transport, and SDP exchange.
 
-See the [runnable WebSocket transport sample](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_WebSocketTransport.md)
-for a complete text exchange using the typed transport with `store=true` and a REST read of the
-persisted conversation. The [WebSocket audio sample](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_WebSocketAudio.md)
-demonstrates streaming PCM input and output while logging actual byte counts.
+Ordinary Realtime connections do not require a Voice Agents preview opt-in. When an agent uses
+inline/Handoff, SIP transfer destinations, or post-call delivery, explicitly supply
+`VoiceAgents=V1Preview` through `options.Headers["Foundry-Features"]` or the
+`foundry_features` query parameter, but not both. Native GPT Live remains preview and adds its
+required opt-in by default. `AAIP002` and `OPENAI002` are separate SDK experimental diagnostics,
+not the Foundry service's feature stages.
+
+For runnable examples, see [text and function calls](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent.md),
+[WebSocket transport and saved history](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_ReadConversation.md),
+and [audio streaming](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_WebSocketAudio.md).
+Two additional examples cover
+[audio retained after an interruption](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_DownloadGeneratedAudio.md) and
+[delegation to a Foundry-managed agent](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_LiveManagedDelegation.md).
 
 ### Performing Agent operations
 
 Azure.AI.Projects can be used to create, update and delete Agents.
+
+For setup, see [Quickstart: Set up Microsoft Foundry resources](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources).
 
 Create Agent
 
@@ -888,14 +918,18 @@ if (runStatus == "failed")
 Get the results using `GetResultsListAsync` method. It calls `GetEvaluationRunOutputItemsAsync` on the `EvaluationClient` returning the object representing `ClientResult`, which contains binary encoded JSON response that can be retrieved using `GetRawResponse()`.
 
 ```C# Snippet:Sample_GetResultsListAsync_EvaluationSampleBase
-protected static async Task<List<string>> GetResultsListAsync(EvaluationClient client, string evaluationId, string evaluationRunId)
+protected static async Task<List<string>> GetResultsListAsync(
+    EvaluationClient client, string evaluationId, string evaluationRunId, CancellationToken cancellationToken = default)
 {
+    RequestOptions options = new() { CancellationToken = cancellationToken };
     List<string> resultJsons = [];
     bool hasMore = false;
     string after = default;
     do
     {
-        ClientResult resultList = await client.GetEvaluationRunOutputItemsAsync(evaluationId: evaluationId, evaluationRunId: evaluationRunId, limit: null, order: "asc", after: after, outputItemStatus: default, options: new());
+        cancellationToken.ThrowIfCancellationRequested();
+        ClientResult resultList = await client.GetEvaluationRunOutputItemsAsync(evaluationId: evaluationId, evaluationRunId: evaluationRunId, limit: null, order: "asc", after: after, outputItemStatus: default, options: options);
+        cancellationToken.ThrowIfCancellationRequested();
         Utf8JsonReader reader = new(resultList.GetRawResponse().Content.ToMemory().ToArray());
         using JsonDocument document = JsonDocument.ParseValue(ref reader);
 
@@ -1500,11 +1534,23 @@ ProjectsAgentVersion agentVersion = await projectClient.AgentAdministrationClien
     agentName: "evalAgent",
     options: new(agentDefinition));
 Console.WriteLine($"Agent created (id: {agentVersion.Id}, name: {agentVersion.Name}, version: {agentVersion.Version})");
+// Quality generation requires a model deployment. Setting Scoring opts in to Likert or
+// Boolean rubric scoring. Omitting Scoring keeps the legacy behavior.
 EvaluatorGenerationInputs job = new(
     sources: [new AgentEvaluatorGenerationJobSource(agentName: agentVersion.Name)],
-    model: modelDeploymentName,
-    evaluatorName: "coherence"
-);
+    evaluatorName: "coherence")
+{
+    Model = modelDeploymentName,
+    Category = EvaluatorGenerationCategory.Quality,
+    Scoring = new RubricScoring { Mode = RubricScoringMode.Likert },
+    PassThreshold = 0.6f,
+};
+// Optional: pin dimensions. When Dimensions is empty, regenerating an existing evaluator
+// preserves its previously approved dimensions. An explicit list replaces them.
+job.Dimensions.Add(new EvaluationsDimension(
+    id: "answers_question",
+    description: "The response directly answers the user's question.")
+{ Weight = 3 });
 ```
 
 To generate the evaluator, we need to start the job:
@@ -1720,9 +1766,14 @@ over evaluators set up in the evaluation.
 
 ```C# Snippet:Sample_AgentTaxonomy_ScheduledEvaluations_Async
 AzureAIAgentTarget agentTarget = GetAgentTarget(agentVersion);
-AgentTaxonomyInput agentTaxonomyInput = new(target: agentTarget, riskCategories: [RiskCategory.ProhibitedActions]);
-EvaluationTaxonomy evalTaxonomyInput = new(agentTaxonomyInput)
+AgentTaxonomyInput agentTaxonomyInput = new()
 {
+    Target = agentTarget,
+    RiskCategories = { RiskCategory.ProhibitedActions }
+};
+EvaluationTaxonomy evalTaxonomyInput = new()
+{
+    TaxonomyInput = agentTaxonomyInput,
     Description = "Taxonomy for red teaming evaluation"
 };
 EvaluationTaxonomy taxonomy = await projectClient.EvaluationTaxonomies.CreateAsync(agentVersion.Name, body: evalTaxonomyInput);
@@ -1778,7 +1829,7 @@ the `AAIP001` warning.
 
 In the example below we create two versions of MCP tool and save it to Azure.
 ```C# Snippet:Sample_CreateToolbox_ToolboxesCRUD_Async
-MCPToolboxTool tool = new(serverLabel: "api-specs")
+McpToolboxTool tool = new(serverLabel: "api-specs")
 {
     ServerUri = new Uri("https://gitmcp.io/Azure/azure-rest-api-specs"),
     ToolCallApprovalPolicy = new McpToolCallApprovalPolicy(DefaultMcpToolCallApprovalPolicy.AlwaysRequireApproval)
@@ -1985,6 +2036,36 @@ var tracerProvider = Sdk.CreateTracerProviderBuilder()
                 .AddConsoleExporter() // Export traces to the console
                 .Build();
 ```
+
+### Voice Agent REST and realtime tracing
+
+Voice Agents use the GenAI tracing and content-recording settings described above. Register an
+`ActivityListener` or an OpenTelemetry provider for `Azure.AI.Projects.*` before creating clients.
+
+- Agent creation adds Voice Agent details to the existing GenAI traces. Other REST operations,
+  including telephony and conversation history, keep their normal SDK diagnostic scopes.
+- Realtime uses `Azure.AI.Projects.ProjectsRealtimeClient`. Connection and session spans are
+  named `voice_agents.realtime.connect` and `voice_agents.realtime.session`; each response
+  has an `invoke_agent` span within its session.
+- Spans record IDs, model, status, token usage, audio formats and byte counts, and time to first
+  output when available. Session spans total input/output audio bytes; response spans count
+  their own output audio. Realtime spans identify the agent type as `voice`.
+- Lifecycle, tool, cancellation, and error notifications are events on these spans. The SDK
+  does not trace application-side tool execution.
+
+Keep reading session updates to observe events, and dispose sessions to finish their spans.
+Set `AIProjectClientOptions.EnableDistributedTracing = false` to disable tracing.
+For connection logs without message payloads, use an `AzureEventSourceListener` for
+`Azure-AI-Projects-Realtime`. The client's logging options control these logs.
+
+Realtime instrumentation does not record raw audio, credentials, authentication headers, query
+strings, exception messages, or close reasons. Content recording is opt-in and may export
+instructions, transcripts, and tool arguments/results; keep it disabled for sensitive content.
+Voice Agent creation traces do not record request/response bodies. Other REST diagnostics
+follow their existing settings.
+
+See the [REST tracing sample](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_Telemetry_Rest.md) and
+[Realtime tracing sample](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects/samples/Sample_VoiceAgent_Telemetry_Realtime.md) for console-export examples.
 
 ### Enabling content recording
 

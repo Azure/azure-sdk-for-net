@@ -38,17 +38,23 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
             {
                 case AddSocketToRoomAction addToRoom:
                     {
-                        AssertNotNullOrEmpty(addToRoom.Room, nameof(addToRoom.Room));
-                        AssertNotNullOrEmpty(addToRoom.Namespace, nameof(addToRoom.Namespace));
-                        AssertNotNullOrEmpty(addToRoom.SocketId, nameof(addToRoom.SocketId));
+                        // Direct .NET callers skip the converter, and converted actions can be modified.
+                        // Capture the routing values so validation and the service request use the same values.
+                        var room = addToRoom.Room;
+                        var socketNamespace = addToRoom.Namespace;
+                        var socketId = addToRoom.SocketId;
+                        AssertNotNullOrEmpty(room, nameof(addToRoom.Room));
+                        AssertNotNullOrEmpty(socketNamespace, nameof(addToRoom.Namespace));
+                        AssertNotNullOrEmpty(socketId, nameof(addToRoom.SocketId));
+                        Utilities.ValidateSocketRoomIdentifiers(room, socketNamespace, socketId);
 
-                        if (!_socketLifetimeStore.TryFindConnectionIdBySocketId(addToRoom.SocketId, out var connId, out var @namespace))
+                        if (!_socketLifetimeStore.TryFindConnectionIdBySocketId(socketId, out var connId, out var cachedNamespace))
                         {
                             await SendToService(new AddConnectionsToGroupsAction
                             {
-                                Groups = new string[] { Utilities.GetGroupNameByNamespaceRoom(addToRoom.Namespace, addToRoom.Room) },
+                                Groups = new string[] { Utilities.GetGroupNameByNamespaceRoom(socketNamespace, room) },
                                 // SocketId is also a room name.
-                                Filter = Utilities.GenerateRoomFilter(addToRoom.Namespace, addToRoom.SocketId, false),
+                                Filter = Utilities.GenerateRoomFilter(socketNamespace, socketId, false, nameof(addToRoom.SocketId)),
                             }, cancellationToken).ConfigureAwait(false);
                         }
                         else
@@ -57,7 +63,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                             await SendToService(new AddConnectionToGroupAction
                             {
                                 ConnectionId = connId,
-                                Group = Utilities.GetGroupNameByNamespaceRoom(@namespace, addToRoom.Room),
+                                Group = GetGroupNameByCachedNamespaceRoom(cachedNamespace, room),
                             }, cancellationToken).ConfigureAwait(false);
                         }
                         break;
@@ -67,6 +73,8 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                         AssertNotNullOrEmpty(removeFromRoom.Room, nameof(removeFromRoom.Room));
                         AssertNotNullOrEmpty(removeFromRoom.Namespace, nameof(removeFromRoom.Namespace));
                         AssertNotNullOrEmpty(removeFromRoom.SocketId, nameof(removeFromRoom.SocketId));
+                        // Validate up front so the result does not depend on whether the socket is cached locally.
+                        Utilities.ValidateSocketRoomIdentifiers(removeFromRoom.Room, removeFromRoom.Namespace, removeFromRoom.SocketId);
 
                         if (!_socketLifetimeStore.TryFindConnectionIdBySocketId(removeFromRoom.SocketId, out var connId, out var @namespace))
                         {
@@ -74,7 +82,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                             {
                                 Groups = new string[] { Utilities.GetGroupNameByNamespaceRoom(removeFromRoom.Namespace, removeFromRoom.Room) },
                                 // SocketId is also a room name.
-                                Filter = Utilities.GenerateRoomFilter(removeFromRoom.Namespace, removeFromRoom.SocketId, false),
+                                Filter = Utilities.GenerateRoomFilter(removeFromRoom.Namespace, removeFromRoom.SocketId, false, nameof(removeFromRoom.SocketId)),
                             }, cancellationToken).ConfigureAwait(false);
                         }
                         else
@@ -82,7 +90,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                             await SendToService(new RemoveConnectionFromGroupAction
                             {
                                 ConnectionId = connId,
-                                Group = Utilities.GetGroupNameByNamespaceRoom(@namespace, removeFromRoom.Room),
+                                Group = GetGroupNameByCachedNamespaceRoom(@namespace, removeFromRoom.Room),
                             }, cancellationToken).ConfigureAwait(false);
                         }
                         break;
@@ -140,7 +148,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                             {
                                 Data = BinaryData.FromBytes(data),
                                 DataType = WebPubSubDataType.Text,
-                                Group = Utilities.GetGroupNameByNamespaceRoom(sendToRoom.Namespace, sendToRoom.Rooms[0]),
+                                Group = Utilities.GetGroupNameByNamespaceRoom(sendToRoom.Namespace, sendToRoom.Rooms[0], nameof(sendToRoom.Rooms)),
                                 Filter = Utilities.GenerateRoomFilter(sendToRoom.Namespace, null, sendToRoom.ExceptRooms, false),
                             }, cancellationToken).ConfigureAwait(false);
                             break;
@@ -161,6 +169,9 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                         AssertNotNullOrEmpty(sendToSocket.Namespace, nameof(sendToSocket.Namespace));
                         AssertNotNullOrEmpty(sendToSocket.EventName, nameof(sendToSocket.EventName));
                         AssertNotNullOrEmpty(sendToSocket.SocketId, nameof(sendToSocket.SocketId));
+                        // Validate up front so the result does not depend on whether the socket is cached locally.
+                        Utilities.ValidateIdentifier(sendToSocket.Namespace, Utilities.NamespaceParameterName);
+                        Utilities.ValidateIdentifier(sendToSocket.SocketId, Utilities.SocketIdParameterName);
 
                         var dataList = GetData(sendToSocket.EventName, sendToSocket.Parameters);
                         var data = EngineIOProtocol.EncodePacket(new SocketIOPacket(SocketIOPacketType.Event,
@@ -174,7 +185,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                             {
                                 Data = BinaryData.FromBytes(data),
                                 DataType = WebPubSubDataType.Text,
-                                Group = Utilities.GetGroupNameByNamespaceRoom(sendToSocket.Namespace, sendToSocket.SocketId),
+                                Group = Utilities.GetGroupNameByNamespaceRoom(sendToSocket.Namespace, sendToSocket.SocketId, nameof(sendToSocket.SocketId)),
                             }, cancellationToken).ConfigureAwait(false);
                             break;
                         }
@@ -188,7 +199,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                             break;
                         }
                     }
-                 default:
+                default:
                     throw new ArgumentException($"Not supported WebPubSubOperation: {item.GetType().Name}.");
             }
         }
@@ -196,6 +207,19 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
         public Task FlushAsync(CancellationToken cancellationToken = default)
         {
             return Task.CompletedTask;
+        }
+
+        // The cached namespace is not supplied by the caller, so a rejected value is invalid cache state.
+        private static string GetGroupNameByCachedNamespaceRoom(string cachedNamespace, string room)
+        {
+            try
+            {
+                return Utilities.GetGroupNameByNamespaceRoom(cachedNamespace, room);
+            }
+            catch (ArgumentException ex) when (ex.ParamName == Utilities.NamespaceParameterName)
+            {
+                throw new InvalidOperationException("The cached namespace is invalid.", ex);
+            }
         }
 
         private async Task SendToService(WebPubSubAction action, CancellationToken cancellationToken)

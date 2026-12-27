@@ -219,12 +219,12 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 default);
         }
 
-        /// <summary> The FooActionRequest. </summary>
+        /// <summary> The FooActionContent. </summary>
         /// <param name="id"></param>
-        /// <returns> A new <see cref="Models.FooActionRequest"/> instance for mocking. </returns>
-        public static FooActionRequest FooActionRequest(string id = default)
+        /// <returns> A new <see cref="Models.FooActionContent"/> instance for mocking. </returns>
+        public static FooActionContent FooActionContent(string id = default)
         {
-            return new FooActionRequest(id, default);
+            return new FooActionContent(id, default);
         }
 
         /// <summary> The FooActionResult. </summary>
@@ -377,8 +377,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="boolValue"> boolean value. </param>
         /// <param name="floatValue"> float value. </param>
         /// <param name="doubleValue"> double value. </param>
+        /// <param name="trackedResource"> Common ARM types used as properties must use framework deserialization. </param>
         /// <returns> A new <see cref="Models.BarProperties"/> instance for mocking. </returns>
-        public static BarProperties BarProperties(Uri serviceUri = default, string something = default, bool? boolValue = default, float? floatValue = default, double? doubleValue = default)
+        public static BarProperties BarProperties(Uri serviceUri = default, string something = default, bool? boolValue = default, float? floatValue = default, double? doubleValue = default, TrackedResourceData trackedResource = default)
         {
             return new BarProperties(
                 serviceUri,
@@ -386,6 +387,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 boolValue,
                 floatValue,
                 doubleValue,
+                trackedResource,
                 default);
         }
 
@@ -680,10 +682,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
         /// <param name="type"> The resource type. </param>
-        /// <returns> A new <see cref="Models.CheckNameAvailabilityRequest"/> instance for mocking. </returns>
-        public static CheckNameAvailabilityRequest CheckNameAvailabilityRequest(string name = default, string @type = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new CheckNameAvailabilityRequest(name, @type, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The CheckNameAvailabilityResult. </summary>
@@ -870,10 +872,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <summary> Request for querying network sibling set. </summary>
         /// <param name="location"> Location to query. </param>
         /// <param name="subscriptionId"> Subscription ID to query. </param>
-        /// <returns> A new <see cref="Models.QueryNetworkSiblingSetRequest"/> instance for mocking. </returns>
-        public static QueryNetworkSiblingSetRequest QueryNetworkSiblingSetRequest(string location = default, string subscriptionId = default)
+        /// <returns> A new <see cref="Models.QueryNetworkSiblingSetContent"/> instance for mocking. </returns>
+        public static QueryNetworkSiblingSetContent QueryNetworkSiblingSetContent(string location = default, string subscriptionId = default)
         {
-            return new QueryNetworkSiblingSetRequest(location, subscriptionId, default);
+            return new QueryNetworkSiblingSetContent(location, subscriptionId, default);
         }
 
         /// <summary>
@@ -966,12 +968,12 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 default);
         }
 
-        /// <summary> The SAPAvailabilityZoneDetailsRequest. </summary>
+        /// <summary> The SAPAvailabilityZoneDetailsContent. </summary>
         /// <param name="preferredAvailabilityZone"> The preferred availability zone. </param>
-        /// <returns> A new <see cref="Models.SAPAvailabilityZoneDetailsRequest"/> instance for mocking. </returns>
-        public static SAPAvailabilityZoneDetailsRequest SAPAvailabilityZoneDetailsRequest(string preferredAvailabilityZone = default)
+        /// <returns> A new <see cref="Models.SAPAvailabilityZoneDetailsContent"/> instance for mocking. </returns>
+        public static SAPAvailabilityZoneDetailsContent SAPAvailabilityZoneDetailsContent(string preferredAvailabilityZone = default)
         {
-            return new SAPAvailabilityZoneDetailsRequest(preferredAvailabilityZone, default);
+            return new SAPAvailabilityZoneDetailsContent(preferredAvailabilityZone, default);
         }
 
         /// <summary> The SAPAvailabilityZoneDetailsResult. </summary>
@@ -1567,6 +1569,14 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             return new HcrpConfigurationAssignmentProperties(configurationName, machineComplianceStatus, default);
         }
 
+        /// <summary> A public wire property plus independent internal state supplied by customization. </summary>
+        /// <param name="value"> Public value that must remain nested when the model has independent internal state. </param>
+        /// <returns> A new <see cref="Models.IndependentInternalPropertyModel"/> instance for mocking. </returns>
+        public static IndependentInternalPropertyModel IndependentInternalPropertyModel(string value = default)
+        {
+            return new IndependentInternalPropertyModel(value, default);
+        }
+
         /// <summary>
         /// Test resource for verifying explicit ResourceName on ExtensionOperations.
         /// Same model used by two different extension interfaces with different parent paths.
@@ -2136,6 +2146,80 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new SolutionsApplicationDefinitionPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="ipAddress"> The address value. </param>
+        /// <returns> A new <see cref="Tests.IPAddressData"/> instance for mocking. </returns>
+        public static IPAddressData IPAddressData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string ipAddress = default)
+        {
+            return new IPAddressData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                ipAddress is null ? default : new IPAddressProperties(ipAddress, default),
+                default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="acronymWidgetDescription"> Gets the Description. </param>
+        /// <returns> A new <see cref="Tests.AcronymWidgetData"/> instance for mocking. </returns>
+        public static AcronymWidgetData AcronymWidgetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string acronymWidgetDescription = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new AcronymWidgetData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                acronymWidgetDescription is null ? default : new AcronymWidgetProperties(acronymWidgetDescription, default),
+                default);
+        }
+
+        /// <summary> An action body without a conventional ARM suffix. </summary>
+        /// <param name="address"></param>
+        /// <returns> A new <see cref="Models.IPAddress"/> instance for mocking. </returns>
+        public static IPAddress IPAddress(string address = default)
+        {
+            return new IPAddress(address, default);
+        }
+
+        /// <summary> An IPv4 action body without a conventional ARM suffix. </summary>
+        /// <param name="address"></param>
+        /// <returns> A new <see cref="Models.IPv4Address"/> instance for mocking. </returns>
+        public static IPv4Address IPv4Address(string address = default)
+        {
+            return new IPv4Address(address, default);
+        }
+
+        /// <summary> A fixed singleton under a variable subscription location. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Tests.LocationSingletonData"/> instance for mocking. </returns>
+        public static LocationSingletonData LocationSingletonData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PlaywrightQuotaProperties properties = default)
+        {
+            return new LocationSingletonData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
         }
     }
 }

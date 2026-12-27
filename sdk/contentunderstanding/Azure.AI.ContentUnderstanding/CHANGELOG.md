@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Exposed `AnalysisContent.Kind` (`AnalysisContentKind`), `ChunkingStrategy.Kind` (`ChunkingStrategyKind`), `ContentField.Type` (`ContentFieldType`), `DocumentFigure.Kind` (`DocumentFigureKind`), and `KnowledgeSource.Kind` (`KnowledgeSourceKind`).
+
 ### Breaking Changes
 
 ### Bugs Fixed

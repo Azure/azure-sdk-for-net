@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.HybridConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PublicCloudConnectorSolutionConfigurationData, PublicCloudConnectorSolutionConfigurationResource>(new PublicCloudConnectorSolutionConfigurationDataAsyncCollectionResultOfT(_solutionConfigurationsRestClient, Id.ToString(), context, "PublicCloudConnectorSolutionConfigurationCollection.GetAll"), data => new PublicCloudConnectorSolutionConfigurationResource(Client, data));
+            return new AsyncPageableWrapper<PublicCloudConnectorSolutionConfigurationData, PublicCloudConnectorSolutionConfigurationResource>(new SolutionConfigurations.GetAllAsyncCollectionResultOfT(_solutionConfigurationsRestClient, Id.ToString(), context, "PublicCloudConnectorSolutionConfigurationCollection.GetAll"), data => new PublicCloudConnectorSolutionConfigurationResource(Client, data));
         }
 
         /// <summary>
@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.HybridConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PublicCloudConnectorSolutionConfigurationData, PublicCloudConnectorSolutionConfigurationResource>(new PublicCloudConnectorSolutionConfigurationDataCollectionResultOfT(_solutionConfigurationsRestClient, Id.ToString(), context, "PublicCloudConnectorSolutionConfigurationCollection.GetAll"), data => new PublicCloudConnectorSolutionConfigurationResource(Client, data));
+            return new PageableWrapper<PublicCloudConnectorSolutionConfigurationData, PublicCloudConnectorSolutionConfigurationResource>(new SolutionConfigurations.GetAllCollectionResultOfT(_solutionConfigurationsRestClient, Id.ToString(), context, "PublicCloudConnectorSolutionConfigurationCollection.GetAll"), data => new PublicCloudConnectorSolutionConfigurationResource(Client, data));
         }
 
         /// <summary>

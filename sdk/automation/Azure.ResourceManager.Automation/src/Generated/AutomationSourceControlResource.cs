@@ -539,7 +539,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new SourceControlSyncJobStreamAsyncCollectionResultOfT(
+            return new SourceControlSyncJobStreams.GetSourceControlSyncJobStreamsAsyncCollectionResultOfT(
                 _sourceControlSyncJobStreamsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -582,7 +582,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new SourceControlSyncJobStreamCollectionResultOfT(
+            return new SourceControlSyncJobStreams.GetSourceControlSyncJobStreamsCollectionResultOfT(
                 _sourceControlSyncJobStreamsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -722,7 +722,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new SourceControlSyncJobAsyncCollectionResultOfT(
+            return new SourceControlSyncJobOperations.GetSourceControlSyncJobsAsyncCollectionResultOfT(
                 _sourceControlSyncJobOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -763,7 +763,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new SourceControlSyncJobCollectionResultOfT(
+            return new SourceControlSyncJobOperations.GetSourceControlSyncJobsCollectionResultOfT(
                 _sourceControlSyncJobOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

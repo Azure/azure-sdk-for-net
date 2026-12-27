@@ -36,6 +36,6 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <summary> The extra information object kind. </summary>
-        internal ExtraInformationKind ExtraInformationKind { get; set; }
+        public ExtraInformationKind ExtraInformationKind { get; internal set; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> The type of the project. </summary>
-    internal readonly partial struct ProjectKind : IEquatable<ProjectKind>
+    public readonly partial struct ProjectKind : IEquatable<ProjectKind>
     {
         private readonly string _value;
         /// <summary> Conversation type. </summary>
@@ -57,7 +57,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Converts a string to a <see cref="ProjectKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProjectKind?(string value) => value == null ? null : new ProjectKind(value);
+        public static implicit operator ProjectKind?(string value) => value == null ? (ProjectKind?)null : new ProjectKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

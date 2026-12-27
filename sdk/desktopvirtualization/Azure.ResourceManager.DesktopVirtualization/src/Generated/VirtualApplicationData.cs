@@ -271,5 +271,23 @@ namespace Azure.ResourceManager.DesktopVirtualization
                 return Properties is null ? default : Properties.IconContent;
             }
         }
+
+        /// <summary> Indicates whether to create a desktop shortcut for the remote application. </summary>
+        [WirePath("properties.shortcutsExtension.putShortcutOnDesktop")]
+        public bool? ShouldPutShortcutOnDesktop
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ShouldPutShortcutOnDesktop;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ApplicationProperties();
+                }
+                Properties.ShouldPutShortcutOnDesktop = value;
+            }
+        }
     }
 }

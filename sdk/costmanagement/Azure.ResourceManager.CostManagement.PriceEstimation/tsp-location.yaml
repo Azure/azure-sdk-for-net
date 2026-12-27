@@ -1,0 +1,6 @@
+directory: specification/cost-management/resource-manager/Microsoft.CostManagement/PriceEstimation
+commit: 38bf5750b5e53023c072780e61cd8c04f202ed3f
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

@@ -9,7 +9,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Azure.AI.AgentServer.Core.Storage
+namespace Azure.AI.AgentServer.Core
 {
     internal static partial class PipelineRequestHeadersExtensions
     {

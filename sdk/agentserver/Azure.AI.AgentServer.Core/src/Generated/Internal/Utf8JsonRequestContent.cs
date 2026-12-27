@@ -11,7 +11,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
 
-namespace Azure.AI.AgentServer.Core.Storage
+namespace Azure.AI.AgentServer.Core
 {
     internal partial class Utf8JsonRequestContent : RequestContent
     {

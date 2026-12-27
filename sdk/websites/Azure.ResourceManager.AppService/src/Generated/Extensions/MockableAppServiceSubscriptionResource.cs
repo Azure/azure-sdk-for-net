@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <returns> An object representing collection of DeletedSiteAtLocations and their operations over a DeletedSiteAtLocationResource. </returns>
         public virtual DeletedSiteAtLocationCollection GetDeletedSiteAtLocations(AzureLocation location)
         {
-            return GetCachedClient(client => new DeletedSiteAtLocationCollection(client, Id, location));
+            return new DeletedSiteAtLocationCollection(Client, Id, location);
         }
 
         /// <summary>
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceEnvironmentData, AppServiceEnvironmentResource>(new AppServiceEnvironmentDataAsync0CollectionResultOfT(AppServiceEnvironmentResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAppServiceEnvironments"), data => new AppServiceEnvironmentResource(Client, data));
+            return new AsyncPageableWrapper<AppServiceEnvironmentData, AppServiceEnvironmentResource>(new AppServiceEnvironmentResources.GetAllAsyncCollectionResultOfT(AppServiceEnvironmentResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAppServiceEnvironments"), data => new AppServiceEnvironmentResource(Client, data));
         }
 
         /// <summary>
@@ -310,7 +310,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceEnvironmentData, AppServiceEnvironmentResource>(new AppServiceEnvironmentData0CollectionResultOfT(AppServiceEnvironmentResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAppServiceEnvironments"), data => new AppServiceEnvironmentResource(Client, data));
+            return new PageableWrapper<AppServiceEnvironmentData, AppServiceEnvironmentResource>(new AppServiceEnvironmentResources.GetAllCollectionResultOfT(AppServiceEnvironmentResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAppServiceEnvironments"), data => new AppServiceEnvironmentResource(Client, data));
         }
 
         /// <summary>
@@ -342,7 +342,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlanDataAsync1CollectionResultOfT(AppServicePlansRestClient, Guid.Parse(Id.SubscriptionId), detailed, context, "MockableAppServiceSubscriptionResource.GetAppServicePlans"), data => new AppServicePlanResource(Client, data));
+            return new AsyncPageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlans.GetAllAsyncCollectionResultOfT(AppServicePlansRestClient, Guid.Parse(Id.SubscriptionId), detailed, context, "MockableAppServiceSubscriptionResource.GetAppServicePlans"), data => new AppServicePlanResource(Client, data));
         }
 
         /// <summary>
@@ -374,7 +374,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlanData1CollectionResultOfT(AppServicePlansRestClient, Guid.Parse(Id.SubscriptionId), detailed, context, "MockableAppServiceSubscriptionResource.GetAppServicePlans"), data => new AppServicePlanResource(Client, data));
+            return new PageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlans.GetAllCollectionResultOfT(AppServicePlansRestClient, Guid.Parse(Id.SubscriptionId), detailed, context, "MockableAppServiceSubscriptionResource.GetAppServicePlans"), data => new AppServicePlanResource(Client, data));
         }
 
         /// <summary>
@@ -403,7 +403,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppCertificateData, AppCertificateResource>(new AppCertificateDataAsync1CollectionResultOfT(CertificatesRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableAppServiceSubscriptionResource.GetAppCertificates"), data => new AppCertificateResource(Client, data));
+            return new AsyncPageableWrapper<AppCertificateData, AppCertificateResource>(new Certificates.GetAllAsyncCollectionResultOfT(CertificatesRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableAppServiceSubscriptionResource.GetAppCertificates"), data => new AppCertificateResource(Client, data));
         }
 
         /// <summary>
@@ -432,7 +432,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppCertificateData, AppCertificateResource>(new AppCertificateData1CollectionResultOfT(CertificatesRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableAppServiceSubscriptionResource.GetAppCertificates"), data => new AppCertificateResource(Client, data));
+            return new PageableWrapper<AppCertificateData, AppCertificateResource>(new Certificates.GetAllCollectionResultOfT(CertificatesRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableAppServiceSubscriptionResource.GetAppCertificates"), data => new AppCertificateResource(Client, data));
         }
 
         /// <summary>
@@ -460,7 +460,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KubeEnvironmentData, KubeEnvironmentResource>(new KubeEnvironmentDataAsync0CollectionResultOfT(KubeEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetKubeEnvironments"), data => new KubeEnvironmentResource(Client, data));
+            return new AsyncPageableWrapper<KubeEnvironmentData, KubeEnvironmentResource>(new KubeEnvironments.GetBySubscriptionAsyncCollectionResultOfT(KubeEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetKubeEnvironments"), data => new KubeEnvironmentResource(Client, data));
         }
 
         /// <summary>
@@ -488,7 +488,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KubeEnvironmentData, KubeEnvironmentResource>(new KubeEnvironmentData0CollectionResultOfT(KubeEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetKubeEnvironments"), data => new KubeEnvironmentResource(Client, data));
+            return new PageableWrapper<KubeEnvironmentData, KubeEnvironmentResource>(new KubeEnvironments.GetBySubscriptionCollectionResultOfT(KubeEnvironmentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetKubeEnvironments"), data => new KubeEnvironmentResource(Client, data));
         }
 
         /// <summary>
@@ -516,7 +516,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WebSiteData, WebSiteResource>(new WebSiteDataAsync3CollectionResultOfT(SitesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetWebSites"), data => new WebSiteResource(Client, data));
+            return new AsyncPageableWrapper<WebSiteData, WebSiteResource>(new Sites.GetAllAsyncCollectionResultOfT(SitesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetWebSites"), data => new WebSiteResource(Client, data));
         }
 
         /// <summary>
@@ -544,7 +544,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WebSiteData, WebSiteResource>(new WebSiteData3CollectionResultOfT(SitesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetWebSites"), data => new WebSiteResource(Client, data));
+            return new PageableWrapper<WebSiteData, WebSiteResource>(new Sites.GetAllCollectionResultOfT(SitesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetWebSites"), data => new WebSiteResource(Client, data));
         }
 
         /// <summary>
@@ -572,7 +572,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StaticSiteData, StaticSiteResource>(new StaticSiteDataAsync0CollectionResultOfT(StaticSiteARMResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetStaticSites"), data => new StaticSiteResource(Client, data));
+            return new AsyncPageableWrapper<StaticSiteData, StaticSiteResource>(new StaticSiteARMResources.GetAllAsyncCollectionResultOfT(StaticSiteARMResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetStaticSites"), data => new StaticSiteResource(Client, data));
         }
 
         /// <summary>
@@ -600,7 +600,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StaticSiteData, StaticSiteResource>(new StaticSiteData0CollectionResultOfT(StaticSiteARMResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetStaticSites"), data => new StaticSiteResource(Client, data));
+            return new PageableWrapper<StaticSiteData, StaticSiteResource>(new StaticSiteARMResources.GetAllCollectionResultOfT(StaticSiteARMResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetStaticSites"), data => new StaticSiteResource(Client, data));
         }
 
         /// <summary>
@@ -628,7 +628,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AiGatewayData, AiGatewayResource>(new AiGatewayDataAsyncCollectionResultOfT(AiGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAiGateways"), data => new AiGatewayResource(Client, data));
+            return new AsyncPageableWrapper<AiGatewayData, AiGatewayResource>(new AiGateways.GetBySubscriptionAsyncCollectionResultOfT(AiGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAiGateways"), data => new AiGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -656,7 +656,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AiGatewayData, AiGatewayResource>(new AiGatewayDataCollectionResultOfT(AiGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAiGateways"), data => new AiGatewayResource(Client, data));
+            return new PageableWrapper<AiGatewayData, AiGatewayResource>(new AiGateways.GetBySubscriptionCollectionResultOfT(AiGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAiGateways"), data => new AiGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -772,7 +772,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceAseRegionAsyncCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAseRegions");
+            return new WebClient.GetAseRegionsAsyncCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAseRegions");
         }
 
         /// <summary>
@@ -800,7 +800,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceAseRegionCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAseRegions");
+            return new WebClient.GetAseRegionsCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAseRegions");
         }
 
         /// <summary>
@@ -830,7 +830,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceBillingMeterAsyncCollectionResultOfT(
+            return new WebClient.GetBillingMetersAsyncCollectionResultOfT(
                 WebClientRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 billingLocation,
@@ -866,7 +866,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceBillingMeterCollectionResultOfT(
+            return new WebClient.GetBillingMetersCollectionResultOfT(
                 WebClientRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 billingLocation,
@@ -997,7 +997,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CustomHostnameSitesAsyncCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), hostname, context, "MockableAppServiceSubscriptionResource.GetCustomHostNameSites");
+            return new WebClient.GetCustomHostNameSitesAsyncCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), hostname, context, "MockableAppServiceSubscriptionResource.GetCustomHostNameSites");
         }
 
         /// <summary>
@@ -1026,7 +1026,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CustomHostnameSitesCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), hostname, context, "MockableAppServiceSubscriptionResource.GetCustomHostNameSites");
+            return new WebClient.GetCustomHostNameSitesCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), hostname, context, "MockableAppServiceSubscriptionResource.GetCustomHostNameSites");
         }
 
         /// <summary>
@@ -1059,7 +1059,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceGeoRegionAsyncCollectionResultOfT(
+            return new WebClient.GetGeoRegionsAsyncCollectionResultOfT(
                 WebClientRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 sku?.ToString(),
@@ -1101,7 +1101,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceGeoRegionCollectionResultOfT(
+            return new WebClient.GetGeoRegionsCollectionResultOfT(
                 WebClientRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 sku?.ToString(),
@@ -1138,7 +1138,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PremierAddOnOfferAsyncCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetPremierAddOnOffers");
+            return new WebClient.GetPremierAddOnOffersAsyncCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetPremierAddOnOffers");
         }
 
         /// <summary>
@@ -1166,7 +1166,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PremierAddOnOfferCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetPremierAddOnOffers");
+            return new WebClient.GetPremierAddOnOffersCollectionResultOfT(WebClientRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetPremierAddOnOffers");
         }
 
         /// <summary>
@@ -1671,7 +1671,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationStackResourceAsync0CollectionResultOfT(ProviderOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), osTypeSelected?.ToString(), context, "MockableAppServiceSubscriptionResource.GetAvailableStacksOnPremProviders");
+            return new ProviderOperationGroup.GetAvailableStacksOnPremProvidersAsyncCollectionResultOfT(ProviderOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), osTypeSelected?.ToString(), context, "MockableAppServiceSubscriptionResource.GetAvailableStacksOnPremProviders");
         }
 
         /// <summary>
@@ -1700,7 +1700,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationStackResource0CollectionResultOfT(ProviderOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), osTypeSelected?.ToString(), context, "MockableAppServiceSubscriptionResource.GetAvailableStacksOnPremProviders");
+            return new ProviderOperationGroup.GetAvailableStacksOnPremProvidersCollectionResultOfT(ProviderOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), osTypeSelected?.ToString(), context, "MockableAppServiceSubscriptionResource.GetAvailableStacksOnPremProviders");
         }
 
         /// <summary>
@@ -1730,7 +1730,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendationAsync3CollectionResultOfT(
+            return new RecommendationsOperationGroup.GetRecommendationsAsyncCollectionResultOfT(
                 RecommendationsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 featured,
@@ -1766,7 +1766,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendation3CollectionResultOfT(
+            return new RecommendationsOperationGroup.GetRecommendationsCollectionResultOfT(
                 RecommendationsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 featured,
@@ -1966,7 +1966,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthMetadataDataAsync1CollectionResultOfT(ResourceHealthMetadataNonResourceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAllResourceHealthMetadata");
+            return new ResourceHealthMetadataNonResourceOperationGroup.GetAllResourceHealthMetadataAsyncCollectionResultOfT(ResourceHealthMetadataNonResourceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAllResourceHealthMetadata");
         }
 
         /// <summary>
@@ -1994,7 +1994,7 @@ namespace Azure.ResourceManager.AppService.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceHealthMetadataData1CollectionResultOfT(ResourceHealthMetadataNonResourceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAllResourceHealthMetadata");
+            return new ResourceHealthMetadataNonResourceOperationGroup.GetAllResourceHealthMetadataCollectionResultOfT(ResourceHealthMetadataNonResourceOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSubscriptionResource.GetAllResourceHealthMetadata");
         }
     }
 }

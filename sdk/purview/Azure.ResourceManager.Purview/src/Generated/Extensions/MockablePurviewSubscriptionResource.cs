@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.Purview.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PurviewAccountData, PurviewAccountResource>(new PurviewAccountDataAsync0CollectionResultOfT(AccountsRestClient, Id.SubscriptionId, skipToken, context, "MockablePurviewSubscriptionResource.GetPurviewAccounts"), data => new PurviewAccountResource(Client, data));
+            return new AsyncPageableWrapper<PurviewAccountData, PurviewAccountResource>(new Accounts.GetBySubscriptionAsyncCollectionResultOfT(AccountsRestClient, Id.SubscriptionId, skipToken, context, "MockablePurviewSubscriptionResource.GetPurviewAccounts"), data => new PurviewAccountResource(Client, data));
         }
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.Purview.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PurviewAccountData, PurviewAccountResource>(new PurviewAccountData0CollectionResultOfT(AccountsRestClient, Id.SubscriptionId, skipToken, context, "MockablePurviewSubscriptionResource.GetPurviewAccounts"), data => new PurviewAccountResource(Client, data));
+            return new PageableWrapper<PurviewAccountData, PurviewAccountResource>(new Accounts.GetBySubscriptionCollectionResultOfT(AccountsRestClient, Id.SubscriptionId, skipToken, context, "MockablePurviewSubscriptionResource.GetPurviewAccounts"), data => new PurviewAccountResource(Client, data));
         }
 
         /// <summary>
@@ -341,7 +341,7 @@ namespace Azure.ResourceManager.Purview.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PurviewUsageAsyncCollectionResultOfT(
+            return new Usages.GetUsagesAsyncCollectionResultOfT(
                 UsagesRestClient,
                 Id.SubscriptionId,
                 location,
@@ -377,7 +377,7 @@ namespace Azure.ResourceManager.Purview.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PurviewUsageCollectionResultOfT(
+            return new Usages.GetUsagesCollectionResultOfT(
                 UsagesRestClient,
                 Id.SubscriptionId,
                 location,

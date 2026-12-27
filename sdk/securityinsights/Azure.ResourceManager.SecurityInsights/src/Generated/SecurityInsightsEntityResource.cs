@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new EntityTimelineItemAsyncCollectionResultOfT(
+            return new EntitiesGetTimeline.GetAllAsyncCollectionResultOfT(
                 _entitiesGetTimelineRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -269,7 +269,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new EntityTimelineItemCollectionResultOfT(
+            return new EntitiesGetTimeline.GetAllCollectionResultOfT(
                 _entitiesGetTimelineRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -417,7 +417,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new EntityInsightItemAsyncCollectionResultOfT(
+            return new Entities.GetInsightsAsyncCollectionResultOfT(
                 _entitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -461,7 +461,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new EntityInsightItemCollectionResultOfT(
+            return new Entities.GetInsightsCollectionResultOfT(
                 _entitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -502,7 +502,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new EntityQueryItemAsyncCollectionResultOfT(
+            return new Entities.QueriesAsyncCollectionResultOfT(
                 _entitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -543,7 +543,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new EntityQueryItemCollectionResultOfT(
+            return new Entities.QueriesCollectionResultOfT(
                 _entitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

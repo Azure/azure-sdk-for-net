@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.ContentUnderstanding
 {
     /// <summary> The kind of chunking strategy. </summary>
-    internal readonly partial struct ChunkingStrategyKind : IEquatable<ChunkingStrategyKind>
+    public readonly partial struct ChunkingStrategyKind : IEquatable<ChunkingStrategyKind>
     {
         private readonly string _value;
         /// <summary> Semantic chunking strategy. </summary>
@@ -46,7 +46,7 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary> Converts a string to a <see cref="ChunkingStrategyKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChunkingStrategyKind?(string value) => value == null ? null : new ChunkingStrategyKind(value);
+        public static implicit operator ChunkingStrategyKind?(string value) => value == null ? (ChunkingStrategyKind?)null : new ChunkingStrategyKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -520,7 +520,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new BotServicePrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new Bots.GetPrivateLinkResourcesByBotResourceAsyncCollectionResultOfT(
                 _botsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -558,7 +558,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new BotServicePrivateLinkResourceDataCollectionResultOfT(
+            return new Bots.GetPrivateLinkResourcesByBotResourceCollectionResultOfT(
                 _botsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

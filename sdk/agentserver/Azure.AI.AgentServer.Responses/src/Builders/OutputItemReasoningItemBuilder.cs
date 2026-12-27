@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Azure.AI.AgentServer.Responses.Models;
 
@@ -12,15 +13,16 @@ namespace Azure.AI.AgentServer.Responses;
 /// Child summary builders are auto-tracked so <see cref="EmitDone"/> can build
 /// the final reasoning item from their accumulated state.
 /// </summary>
+[Experimental("OPENAI001")]
 public class OutputItemReasoningItemBuilder : OutputItemBuilder<OutputItemReasoningItem>
 {
-    private long _summaryIndex;
+    private int _summaryIndex;
     private readonly List<ReasoningSummaryPartBuilder> _summaryBuilders = new();
 
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemReasoningItemBuilder"/>.
     /// </summary>
-    internal OutputItemReasoningItemBuilder(ResponseEventStream stream, long outputIndex, string itemId)
+    internal OutputItemReasoningItemBuilder(ResponseEventStream stream, int outputIndex, string itemId)
         : base(stream, outputIndex, itemId)
     {
     }
@@ -40,10 +42,11 @@ public class OutputItemReasoningItemBuilder : OutputItemBuilder<OutputItemReason
     /// <returns>A <see cref="ResponseOutputItemAddedEvent"/> for this reasoning item.</returns>
     public virtual ResponseOutputItemAddedEvent EmitAdded()
     {
-        var item = new OutputItemReasoningItem(
-            id: _itemId,
-            summary: Array.Empty<SummaryTextContent>());
-        item.Status = ItemReasoningItemStatus.InProgress;
+        var item = new OutputItemReasoningItem(Array.Empty<ReasoningSummaryPart>())
+        {
+            Id = _itemId,
+            Status = ReasoningStatus.InProgress,
+        };
         return EmitAdded(item);
     }
 
@@ -68,7 +71,7 @@ public class OutputItemReasoningItemBuilder : OutputItemBuilder<OutputItemReason
     /// </summary>
     /// <param name="text">The complete summary text.</param>
     /// <returns>An enumerable of events: <c>reasoning_summary_part.added</c> → <c>reasoning_summary_text.delta</c> → <c>reasoning_summary_text.done</c> → <c>reasoning_summary_part.done</c>.</returns>
-    public virtual IEnumerable<ResponseStreamEvent> SummaryPart(string text)
+    public virtual IEnumerable<ResponseStreamEvent> EmitSummaryPart(string text)
     {
         var builder = AddSummaryPart();
         yield return builder.EmitAdded();
@@ -85,7 +88,7 @@ public class OutputItemReasoningItemBuilder : OutputItemBuilder<OutputItemReason
     /// <param name="chunks">An async enumerable of summary text chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: <c>reasoning_summary_part.added</c> → N × <c>reasoning_summary_text.delta</c> → <c>reasoning_summary_text.done</c> → <c>reasoning_summary_part.done</c>.</returns>
-    public virtual async IAsyncEnumerable<ResponseStreamEvent> SummaryPart(
+    public virtual async IAsyncEnumerable<ResponseStreamEvent> EmitSummaryPart(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
@@ -112,7 +115,7 @@ public class OutputItemReasoningItemBuilder : OutputItemBuilder<OutputItemReason
     /// <returns>A <see cref="ResponseOutputItemDoneEvent"/> for this reasoning item.</returns>
     public virtual ResponseOutputItemDoneEvent EmitDone()
     {
-        var completedSummaries = new List<SummaryTextContent>();
+        var completedSummaries = new List<ReasoningSummaryPart>();
         for (int i = 0; i < _summaryBuilders.Count; i++)
         {
             var builder = _summaryBuilders[i];
@@ -124,14 +127,14 @@ public class OutputItemReasoningItemBuilder : OutputItemBuilder<OutputItemReason
                 ]);
             }
 
-            completedSummaries.Add(new SummaryTextContent(
-                text: builder.FinalText));
+            completedSummaries.Add(new ReasoningSummaryTextPart(builder.FinalText));
         }
 
-        var item = new OutputItemReasoningItem(
-            id: _itemId,
-            summary: completedSummaries);
-        item.Status = ItemReasoningItemStatus.Completed;
+        var item = new OutputItemReasoningItem(completedSummaries)
+        {
+            Id = _itemId,
+            Status = ReasoningStatus.Completed,
+        };
         return EmitDone(item);
     }
 }

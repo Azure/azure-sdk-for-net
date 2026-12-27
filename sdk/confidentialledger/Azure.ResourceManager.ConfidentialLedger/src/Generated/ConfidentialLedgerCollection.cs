@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.ConfidentialLedger
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConfidentialLedgerData, ConfidentialLedgerResource>(new ConfidentialLedgerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ConfidentialLedgerData, ConfidentialLedgerResource>(new Ledger.GetByResourceGroupAsyncCollectionResultOfT(
                 _ledgerRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.ConfidentialLedger
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConfidentialLedgerData, ConfidentialLedgerResource>(new ConfidentialLedgerDataCollectionResultOfT(
+            return new PageableWrapper<ConfidentialLedgerData, ConfidentialLedgerResource>(new Ledger.GetByResourceGroupCollectionResultOfT(
                 _ledgerRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

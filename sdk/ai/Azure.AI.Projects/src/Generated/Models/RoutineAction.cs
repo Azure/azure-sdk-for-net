@@ -35,6 +35,6 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> The action type. </summary>
-        internal RoutineActionKind Type { get; set; }
+        public RoutineActionKind Type { get; internal set; }
     }
 }

@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.ManagedApplications.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedApplicationData, ManagedApplicationResource>(new ManagedApplicationDataAsync0CollectionResultOfT(ApplicationsRestClient, Id.SubscriptionId, context, "MockableManagedApplicationsSubscriptionResource.GetManagedApplications"), data => new ManagedApplicationResource(Client, data));
+            return new AsyncPageableWrapper<ManagedApplicationData, ManagedApplicationResource>(new Applications.GetBySubscriptionAsyncCollectionResultOfT(ApplicationsRestClient, Id.SubscriptionId, context, "MockableManagedApplicationsSubscriptionResource.GetManagedApplications"), data => new ManagedApplicationResource(Client, data));
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.ManagedApplications.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedApplicationData, ManagedApplicationResource>(new ManagedApplicationData0CollectionResultOfT(ApplicationsRestClient, Id.SubscriptionId, context, "MockableManagedApplicationsSubscriptionResource.GetManagedApplications"), data => new ManagedApplicationResource(Client, data));
+            return new PageableWrapper<ManagedApplicationData, ManagedApplicationResource>(new Applications.GetBySubscriptionCollectionResultOfT(ApplicationsRestClient, Id.SubscriptionId, context, "MockableManagedApplicationsSubscriptionResource.GetManagedApplications"), data => new ManagedApplicationResource(Client, data));
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ManagedApplications.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApplicationDefinitionData, ApplicationDefinitionResource>(new ApplicationDefinitionDataAsync0CollectionResultOfT(ApplicationDefinitionsRestClient, Id.SubscriptionId, context, "MockableManagedApplicationsSubscriptionResource.GetApplicationDefinitions"), data => new ApplicationDefinitionResource(Client, data));
+            return new AsyncPageableWrapper<ApplicationDefinitionData, ApplicationDefinitionResource>(new ApplicationDefinitions.GetBySubscriptionAsyncCollectionResultOfT(ApplicationDefinitionsRestClient, Id.SubscriptionId, context, "MockableManagedApplicationsSubscriptionResource.GetApplicationDefinitions"), data => new ApplicationDefinitionResource(Client, data));
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.ManagedApplications.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApplicationDefinitionData, ApplicationDefinitionResource>(new ApplicationDefinitionData0CollectionResultOfT(ApplicationDefinitionsRestClient, Id.SubscriptionId, context, "MockableManagedApplicationsSubscriptionResource.GetApplicationDefinitions"), data => new ApplicationDefinitionResource(Client, data));
+            return new PageableWrapper<ApplicationDefinitionData, ApplicationDefinitionResource>(new ApplicationDefinitions.GetBySubscriptionCollectionResultOfT(ApplicationDefinitionsRestClient, Id.SubscriptionId, context, "MockableManagedApplicationsSubscriptionResource.GetApplicationDefinitions"), data => new ApplicationDefinitionResource(Client, data));
         }
 
         /// <summary>

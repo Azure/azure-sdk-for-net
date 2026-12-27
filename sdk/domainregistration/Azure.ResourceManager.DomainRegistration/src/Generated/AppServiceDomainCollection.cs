@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DomainRegistration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceDomainData, AppServiceDomainResource>(new AppServiceDomainDataAsyncCollectionResultOfT(_domainsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AppServiceDomainCollection.GetAll"), data => new AppServiceDomainResource(Client, data));
+            return new AsyncPageableWrapper<AppServiceDomainData, AppServiceDomainResource>(new Domains.GetByResourceGroupAsyncCollectionResultOfT(_domainsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AppServiceDomainCollection.GetAll"), data => new AppServiceDomainResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DomainRegistration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceDomainData, AppServiceDomainResource>(new AppServiceDomainDataCollectionResultOfT(_domainsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AppServiceDomainCollection.GetAll"), data => new AppServiceDomainResource(Client, data));
+            return new PageableWrapper<AppServiceDomainData, AppServiceDomainResource>(new Domains.GetByResourceGroupCollectionResultOfT(_domainsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AppServiceDomainCollection.GetAll"), data => new AppServiceDomainResource(Client, data));
         }
 
         /// <summary>

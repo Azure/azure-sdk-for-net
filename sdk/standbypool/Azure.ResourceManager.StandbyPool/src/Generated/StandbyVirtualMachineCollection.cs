@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.StandbyPool
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StandbyVirtualMachineData, StandbyVirtualMachineResource>(new StandbyVirtualMachineDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StandbyVirtualMachineData, StandbyVirtualMachineResource>(new StandbyVirtualMachines.GetByStandbyVirtualMachinePoolResourceAsyncCollectionResultOfT(
                 _standbyVirtualMachinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.StandbyPool
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StandbyVirtualMachineData, StandbyVirtualMachineResource>(new StandbyVirtualMachineDataCollectionResultOfT(
+            return new PageableWrapper<StandbyVirtualMachineData, StandbyVirtualMachineResource>(new StandbyVirtualMachines.GetByStandbyVirtualMachinePoolResourceCollectionResultOfT(
                 _standbyVirtualMachinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

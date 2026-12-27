@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// <returns> An object representing collection of LoadTestingQuota and their operations over a LoadTestingQuotaResource. </returns>
         public virtual LoadTestingQuotaCollection GetAllLoadTestingQuota(AzureLocation location)
         {
-            return GetCachedClient(client => new LoadTestingQuotaCollection(client, Id, location));
+            return new LoadTestingQuotaCollection(Client, Id, location);
         }
 
         /// <summary>
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LoadTestingResourceData, LoadTestingResource>(new LoadTestingResourceDataAsyncCollectionResultOfT(LoadTestsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLoadTestingSubscriptionResource.GetLoadTestingResources"), data => new LoadTestingResource(Client, data));
+            return new AsyncPageableWrapper<LoadTestingResourceData, LoadTestingResource>(new LoadTests.GetBySubscriptionAsyncCollectionResultOfT(LoadTestsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLoadTestingSubscriptionResource.GetLoadTestingResources"), data => new LoadTestingResource(Client, data));
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LoadTestingResourceData, LoadTestingResource>(new LoadTestingResourceDataCollectionResultOfT(LoadTestsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLoadTestingSubscriptionResource.GetLoadTestingResources"), data => new LoadTestingResource(Client, data));
+            return new PageableWrapper<LoadTestingResourceData, LoadTestingResource>(new LoadTests.GetBySubscriptionCollectionResultOfT(LoadTestsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLoadTestingSubscriptionResource.GetLoadTestingResources"), data => new LoadTestingResource(Client, data));
         }
     }
 }

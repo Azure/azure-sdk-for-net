@@ -4,11 +4,11 @@ A steerable resilient handler with **no** upstream framework. It demonstrates ho
 the cancellation policy and the crash-recovery contract compose when steering,
 client cancel, and shutdown interleave with crash recovery.
 
-Options: `ResilientBackground = true`, `SteerableConversations = true`.
+Options: `IsResilientBackgroundEnabled = true`, `IsSteeringEnabled = true`.
 
 Differences from Sample 19:
 
-- `SteerableConversations = true` — each new turn supersedes the prior one; the
+- `IsSteeringEnabled = true` — each new turn supersedes the prior one; the
   prior turn's handler observes its cancellation token set with **no** cause flag
   (steering pressure — neither `IsClientCancelled` nor `IsShutdownRequested` is set).
 - A single message item per turn (no phases). Recovery within a turn does not try
@@ -31,6 +31,12 @@ When the cancellation token is signaled, inspect the context to find the cause:
 
 ## Handler
 
+`FoundryStateStore` is experimental and may change or be removed. Its `AAAS004` diagnostic is a compile-time error unless suppressed:
+
+```C#
+#pragma warning disable AAAS004
+```
+
 ```C# Snippet:Responses_Sample20_ResilientSteeringHandler
 // Sample 20 — steering composed with cancellation × recovery. A superseded turn
 // observes IsSteeredTurn on the re-entry and drains the enqueued input.
@@ -38,8 +44,8 @@ public class ResilientSteeringHandler : ResponseHandler
 {
     private static readonly DefaultAzureCredential s_credential = new();
 
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -115,7 +121,7 @@ public class ResilientSteeringHandler : ResponseHandler
 
                 // Steering pressure: end this turn cleanly with partial content so it is
                 // valid context for the superseding turn.
-                foreach (var evt in stream.OutputItemMessage(partial.ToString()))
+                foreach (var evt in stream.EmitOutputItemMessage(partial.ToString()))
                 {
                     yield return evt;
                 }
@@ -127,7 +133,7 @@ public class ResilientSteeringHandler : ResponseHandler
             partial.Append(word).Append(' ');
         }
 
-        foreach (var evt in stream.OutputItemMessage(partial.ToString()))
+        foreach (var evt in stream.EmitOutputItemMessage(partial.ToString()))
         {
             yield return evt;
         }
@@ -143,9 +149,24 @@ public class ResilientSteeringHandler : ResponseHandler
 AgentHost.CreateBuilder()
     .AddResponses<ResilientSteeringHandler>(o =>
     {
-        o.ResilientBackground = true;
-        o.SteerableConversations = true;
+        o.IsResilientBackgroundEnabled = true;
+        o.IsSteeringEnabled = true;
     })
+    .Build()
+    .Run();
+```
+
+## Steering without crash re-invocation
+
+Steering can run without `IsResilientBackgroundEnabled` or a separate Core task opt-in.
+The Core task runtime still persists queued turns and performs mark-failed recovery
+for an interrupted background response, but does **not** re-invoke its handler.
+The resilient configuration above remains appropriate when an interrupted
+handler must resume. To enable steering only:
+
+```C# Snippet:Responses_Sample20_SteeringOnly_StartServer
+AgentHost.CreateBuilder()
+    .AddResponses<ResilientSteeringHandler>(o => o.IsSteeringEnabled = true)
     .Build()
     .Run();
 ```
@@ -166,6 +187,8 @@ curl -X POST http://localhost:8088/responses \
 
 ## Recovery behavior
 
+With both options enabled, as in the main configuration above:
+
 - On steering, the superseded turn's handler ends cleanly (`completed` with
   partial content) so it is valid context for the superseding turn, which sees
   `IsSteeredTurn = true`.
@@ -180,4 +203,5 @@ curl -X POST http://localhost:8088/responses \
 > active steerable chain enqueues (`queued`) then drains as a steered re-entry
 > (`IsSteeredTurn`) — is exercised end-to-end against the real Core-composed
 > engine by
-> `ResilienceSampleParityEndToEndTests.Sample20_ResilientSteering_EnqueuesThenDrainsSteeredTurn`.
+> `ResilienceSampleParityEndToEndTests.Sample20_Steering_EnqueuesThenDrainsSteeredTurn`
+> covers both resilient and steering-only configurations.

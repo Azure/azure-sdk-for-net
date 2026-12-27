@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MigrationServiceData, MigrationServiceResource>(new MigrationServiceDataAsyncCollectionResultOfT(_migrationServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MigrationServiceCollection.GetAll"), data => new MigrationServiceResource(Client, data));
+            return new AsyncPageableWrapper<MigrationServiceData, MigrationServiceResource>(new MigrationServices.GetByResourceGroupAsyncCollectionResultOfT(_migrationServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MigrationServiceCollection.GetAll"), data => new MigrationServiceResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DataMigration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MigrationServiceData, MigrationServiceResource>(new MigrationServiceDataCollectionResultOfT(_migrationServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MigrationServiceCollection.GetAll"), data => new MigrationServiceResource(Client, data));
+            return new PageableWrapper<MigrationServiceData, MigrationServiceResource>(new MigrationServices.GetByResourceGroupCollectionResultOfT(_migrationServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MigrationServiceCollection.GetAll"), data => new MigrationServiceResource(Client, data));
         }
 
         /// <summary>

@@ -23,6 +23,78 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
     [CodeGenSuppress("PostgreSqlFlexibleServersPrivateEndpointConnectionData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IEnumerable<string>), typeof(PostgreSqlFlexibleServersPrivateLinkServiceConnectionState), typeof(PostgreSqlFlexibleServersPrivateEndpointConnectionProvisioningState?), typeof(ResourceIdentifier))]
     public static partial class ArmPostgreSqlFlexibleServersModelFactory
     {
+        // Keep the GA factory's optional parameters; the generated compatibility overload requires every argument.
+        /// <summary> Initializes a new instance of <see cref="FlexibleServers.PostgreSqlFlexibleServerData"/>. </summary>
+        /// <param name="id"> The resource identifier. </param>
+        /// <param name="name"> The resource name. </param>
+        /// <param name="resourceType"> The resource type. </param>
+        /// <param name="systemData"> Resource metadata. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The resource location. </param>
+        /// <param name="sku"> Compute tier and size. </param>
+        /// <param name="identity"> User assigned managed identities. </param>
+        /// <param name="administratorLogin"> Administrator login name. </param>
+        /// <param name="administratorLoginPassword"> Administrator password. </param>
+        /// <param name="version"> Major PostgreSQL version. </param>
+        /// <param name="minorVersion"> Minor PostgreSQL version. </param>
+        /// <param name="state"> Server state. </param>
+        /// <param name="fullyQualifiedDomainName"> Fully qualified server domain name. </param>
+        /// <param name="storage"> Storage properties. </param>
+        /// <param name="authConfig"> Authentication configuration. </param>
+        /// <param name="dataEncryption"> Data encryption properties. </param>
+        /// <param name="backup"> Backup properties. </param>
+        /// <param name="network"> Network properties. </param>
+        /// <param name="highAvailability"> High availability properties. </param>
+        /// <param name="maintenanceWindow"> Maintenance window properties. </param>
+        /// <param name="sourceServerResourceId"> Source server identifier. </param>
+        /// <param name="pointInTimeUtc"> Restore point in time. </param>
+        /// <param name="availabilityZone"> Availability zone. </param>
+        /// <param name="replicationRole"> Replication role. </param>
+        /// <param name="replicaCapacity"> Maximum number of read replicas. </param>
+        /// <param name="replica"> Replica properties. </param>
+        /// <param name="createMode"> Server creation mode. </param>
+        /// <param name="privateEndpointConnections"> Private endpoint connections. </param>
+        /// <param name="cluster"> Cluster properties. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerData"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerData PostgreSqlFlexibleServerData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, PostgreSqlFlexibleServerSku sku = null, PostgreSqlFlexibleServerUserAssignedIdentity identity = null, string administratorLogin = null, string administratorLoginPassword = null, PostgreSqlFlexibleServerVersion? version = default, string minorVersion = null, PostgreSqlFlexibleServerState? state = default, string fullyQualifiedDomainName = null, PostgreSqlFlexibleServerStorage storage = null, PostgreSqlFlexibleServerAuthConfig authConfig = null, PostgreSqlFlexibleServerDataEncryption dataEncryption = null, PostgreSqlFlexibleServerBackupProperties backup = null, PostgreSqlFlexibleServerNetwork network = null, PostgreSqlFlexibleServerHighAvailability highAvailability = null, PostgreSqlFlexibleServerMaintenanceWindow maintenanceWindow = null, ResourceIdentifier sourceServerResourceId = null, DateTimeOffset? pointInTimeUtc = default, string availabilityZone = null, PostgreSqlFlexibleServerReplicationRole? replicationRole = default, int? replicaCapacity = default, PostgreSqlFlexibleServersReplica replica = null, PostgreSqlFlexibleServerCreateMode? createMode = default, IEnumerable<PostgreSqlFlexibleServersPrivateEndpointConnectionData> privateEndpointConnections = null, PostgreSqlFlexibleServerClusterProperties cluster = null)
+        {
+            return new PostgreSqlFlexibleServerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                administratorLogin is null && administratorLoginPassword is null && version is null && minorVersion is null && state is null && fullyQualifiedDomainName is null && storage is null && authConfig is null && dataEncryption is null && backup is null && network is null && highAvailability is null && maintenanceWindow is null && sourceServerResourceId is null && pointInTimeUtc is null && availabilityZone is null && replicationRole is null && replicaCapacity is null && replica is null && createMode is null && privateEndpointConnections is null && cluster is null ? default : new ServerProperties(
+                    administratorLogin,
+                    administratorLoginPassword,
+                    version,
+                    minorVersion,
+                    state,
+                    fullyQualifiedDomainName,
+                    storage,
+                    authConfig,
+                    dataEncryption,
+                    backup,
+                    network,
+                    highAvailability,
+                    maintenanceWindow,
+                    sourceServerResourceId,
+                    pointInTimeUtc,
+                    availabilityZone,
+                    replicationRole,
+                    replicaCapacity,
+                    replica,
+                    createMode,
+                    (privateEndpointConnections ?? new ChangeTrackingList<PostgreSqlFlexibleServersPrivateEndpointConnectionData>()).ToList(),
+                    cluster,
+                    default,
+                    default),
+                sku,
+                identity,
+                default);
+        }
+
         /// <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerLtrBackupContent"/>. </summary>
         /// <param name="backupSettings"> Backup Settings. </param>
         /// <param name="targetDetailsSasUriList"> List of SAS uri of storage containers where backup data is to be streamed/copied. </param>
@@ -425,11 +497,6 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             return new PostgreSqlFlexibleServerConfigurationCreateOrUpdateContent(properties, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Initializes a new instance of <see cref="FlexibleServers.PostgreSqlFlexibleServerDatabaseData"/>. </summary>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static PostgreSqlFlexibleServerDatabaseData PostgreSqlFlexibleServerDatabaseData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, string charset = null, string collation = null)
-            => PostgreSqlFlexibleServerDatabaseData(id: id, name: name, resourceType: resourceType, systemData: systemData, charset: charset, collation: collation);
-
         /// <summary> Initializes a new instance of <see cref="Models.PostgreSqlFlexibleServerNameAvailabilityContent"/>. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PostgreSqlFlexibleServerNameAvailabilityContent PostgreSqlFlexibleServerNameAvailabilityContent(string name = null, ResourceType? resourceType = null)
@@ -460,10 +527,84 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 groupIds is null && connectionState is null && provisioningState is null && privateEndpointId is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), new PrivateEndpoint(privateEndpointId, null), connectionState, provisioningState, additionalBinaryDataProperties: null),
                 additionalBinaryDataProperties: null);
 
+        // Keep the GA 1.4.2 overload hidden with required parameters and forward to the 5-parameter overload so it does not recurse into itself.
         /// <summary> Initializes a new instance of <see cref="FlexibleServers.PostgreSqlFlexibleServerTuningOptionData"/>. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null)
-            => PostgreSqlFlexibleServerTuningOptionData(id: id, name: name, resourceType: resourceType, systemData: systemData);
+        public static PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData)
+            => PostgreSqlFlexibleServerTuningOptionData(id, name, resourceType, systemData, tuningOptionsState: null);
+
+        // Keep the visible GA 1.4.2 factory with all-optional parameters; after #64026 the generator emits a hidden overload with required parameters and no visible replacement.
+        /// <summary> Initializes a new instance of <see cref="FlexibleServers.PostgreSqlMigrationData"/>. </summary>
+        /// <param name="id"> The resource identifier. </param>
+        /// <param name="name"> The resource name. </param>
+        /// <param name="resourceType"> The resource type. </param>
+        /// <param name="systemData"> Resource metadata. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The resource location. </param>
+        /// <param name="migrationId"> ID for migration, a GUID. </param>
+        /// <param name="currentStatus"> Current status of a migration. </param>
+        /// <param name="migrationInstanceResourceId"> Identifier of the private endpoint migration instance. </param>
+        /// <param name="migrationMode"> Mode used to perform the migration: Online or Offline. </param>
+        /// <param name="migrationOption"> Supported option for a migration. </param>
+        /// <param name="sourceType"> Source server type used for the migration. </param>
+        /// <param name="sslMode"> SSL mode used by a migration. </param>
+        /// <param name="sourceDbServerMetadata"> Metadata of source database server. </param>
+        /// <param name="targetDbServerMetadata"> Metadata of target database server. </param>
+        /// <param name="sourceDbServerResourceId"> Identifier of the source database server resource. </param>
+        /// <param name="sourceDbServerFullyQualifiedDomainName"> Fully qualified domain name (FQDN) or IP address of the source server. </param>
+        /// <param name="targetDbServerResourceId"> Identifier of the target database server resource. </param>
+        /// <param name="targetDbServerFullyQualifiedDomainName"> Fully qualified domain name (FQDN) or IP address of the target server. </param>
+        /// <param name="secretParameters"> Migration secret parameters. </param>
+        /// <param name="dbsToMigrate"> Names of databases to migrate. </param>
+        /// <param name="setupLogicalReplicationOnSourceDbIfNeeded"> Indicates whether to setup logical replication on source server, if needed. </param>
+        /// <param name="overwriteDbsInTarget"> Indicates if databases on the target server can be overwritten when already present. </param>
+        /// <param name="migrationWindowStartTimeInUtc"> Start time (UTC) for migration window. </param>
+        /// <param name="migrationWindowEndTimeInUtc"> End time (UTC) for migration window. </param>
+        /// <param name="migrateRoles"> Indicates if roles and permissions must be migrated. </param>
+        /// <param name="startDataMigration"> Indicates if data migration must start right away. </param>
+        /// <param name="triggerCutover"> Indicates if cutover must be triggered for the entire migration. </param>
+        /// <param name="dbsToTriggerCutoverOn"> Names of databases to trigger cutover on. </param>
+        /// <param name="cancel"> Indicates if cancel must be triggered for the entire migration. </param>
+        /// <param name="dbsToCancelMigrationOn"> Names of databases to cancel migration on. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlMigrationData"/> instance for mocking. </returns>
+        public static PostgreSqlMigrationData PostgreSqlMigrationData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, string migrationId = null, PostgreSqlMigrationStatus currentStatus = null, ResourceIdentifier migrationInstanceResourceId = null, PostgreSqlMigrationMode? migrationMode = default, MigrationOption? migrationOption = default, PostgreSqlFlexibleServersSourceType? sourceType = default, PostgreSqlFlexibleServersSslMode? sslMode = default, PostgreSqlServerMetadata sourceDbServerMetadata = null, PostgreSqlServerMetadata targetDbServerMetadata = null, ResourceIdentifier sourceDbServerResourceId = null, string sourceDbServerFullyQualifiedDomainName = null, ResourceIdentifier targetDbServerResourceId = null, string targetDbServerFullyQualifiedDomainName = null, PostgreSqlMigrationSecretParameters secretParameters = null, IEnumerable<string> dbsToMigrate = null, PostgreSqlMigrationLogicalReplicationOnSourceDb? setupLogicalReplicationOnSourceDbIfNeeded = default, PostgreSqlMigrationOverwriteDbsInTarget? overwriteDbsInTarget = default, DateTimeOffset? migrationWindowStartTimeInUtc = default, DateTimeOffset? migrationWindowEndTimeInUtc = default, MigrateRolesEnum? migrateRoles = default, PostgreSqlMigrationStartDataMigration? startDataMigration = default, PostgreSqlMigrationTriggerCutover? triggerCutover = default, IEnumerable<string> dbsToTriggerCutoverOn = null, PostgreSqlMigrationCancel? cancel = default, IEnumerable<string> dbsToCancelMigrationOn = null)
+        {
+            return new PostgreSqlMigrationData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                migrationId is null && currentStatus is null && migrationInstanceResourceId is null && migrationMode is null && migrationOption is null && sourceType is null && sslMode is null && sourceDbServerMetadata is null && targetDbServerMetadata is null && sourceDbServerResourceId is null && sourceDbServerFullyQualifiedDomainName is null && targetDbServerResourceId is null && targetDbServerFullyQualifiedDomainName is null && secretParameters is null && dbsToMigrate is null && setupLogicalReplicationOnSourceDbIfNeeded is null && overwriteDbsInTarget is null && migrationWindowStartTimeInUtc is null && migrationWindowEndTimeInUtc is null && migrateRoles is null && startDataMigration is null && triggerCutover is null && dbsToTriggerCutoverOn is null && cancel is null && dbsToCancelMigrationOn is null ? default : new MigrationProperties(
+                    migrationId,
+                    currentStatus,
+                    migrationInstanceResourceId,
+                    migrationMode,
+                    migrationOption,
+                    sourceType,
+                    sslMode,
+                    sourceDbServerMetadata,
+                    targetDbServerMetadata,
+                    sourceDbServerResourceId,
+                    sourceDbServerFullyQualifiedDomainName,
+                    targetDbServerResourceId,
+                    targetDbServerFullyQualifiedDomainName,
+                    secretParameters,
+                    (dbsToMigrate ?? new ChangeTrackingList<string>()).ToList(),
+                    setupLogicalReplicationOnSourceDbIfNeeded,
+                    overwriteDbsInTarget,
+                    migrationWindowStartTimeInUtc,
+                    migrationWindowEndTimeInUtc,
+                    migrateRoles,
+                    startDataMigration,
+                    triggerCutover,
+                    (dbsToTriggerCutoverOn ?? new ChangeTrackingList<string>()).ToList(),
+                    cancel,
+                    (dbsToCancelMigrationOn ?? new ChangeTrackingList<string>()).ToList(),
+                    default),
+                default);
+        }
 
         /// <summary> Initializes a new instance of <see cref="Models.VirtualEndpointResourcePatch"/>. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeploymentStackData, DeploymentStackResource>(new DeploymentStackDataAsyncCollectionResultOfT(_deploymentStacksAtScopeRestClient, Id.ToString(), context, "DeploymentStackCollection.GetAll"), data => new DeploymentStackResource(Client, data));
+            return new AsyncPageableWrapper<DeploymentStackData, DeploymentStackResource>(new DeploymentStacksAtScope.GetAllAsyncCollectionResultOfT(_deploymentStacksAtScopeRestClient, Id.ToString(), context, "DeploymentStackCollection.GetAll"), data => new DeploymentStackResource(Client, data));
         }
 
         /// <summary>
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeploymentStackData, DeploymentStackResource>(new DeploymentStackDataCollectionResultOfT(_deploymentStacksAtScopeRestClient, Id.ToString(), context, "DeploymentStackCollection.GetAll"), data => new DeploymentStackResource(Client, data));
+            return new PageableWrapper<DeploymentStackData, DeploymentStackResource>(new DeploymentStacksAtScope.GetAllCollectionResultOfT(_deploymentStacksAtScopeRestClient, Id.ToString(), context, "DeploymentStackCollection.GetAll"), data => new DeploymentStackResource(Client, data));
         }
 
         /// <summary>

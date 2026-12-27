@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.HardwareSecurityModules
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PaymentHsmClusterData, PaymentHsmClusterResource>(new PaymentHsmClusterDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PaymentHsmClusterData, PaymentHsmClusterResource>(new PaymentHsmClusters.GetByResourceGroupAsyncCollectionResultOfT(
                 _paymentHsmClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.HardwareSecurityModules
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PaymentHsmClusterData, PaymentHsmClusterResource>(new PaymentHsmClusterDataCollectionResultOfT(
+            return new PageableWrapper<PaymentHsmClusterData, PaymentHsmClusterResource>(new PaymentHsmClusters.GetByResourceGroupCollectionResultOfT(
                 _paymentHsmClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

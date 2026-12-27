@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AccessReviewInstanceData, ScopeAccessReviewInstanceResource>(new AccessReviewInstanceDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<AccessReviewInstanceData, ScopeAccessReviewInstanceResource>(new ScopeAccessReviewInstances.GetAllAsyncCollectionResultOfT(
                 _scopeAccessReviewInstancesRestClient,
                 Id.Parent.ToString(),
                 Id.Name,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AccessReviewInstanceData, ScopeAccessReviewInstanceResource>(new AccessReviewInstanceData0CollectionResultOfT(
+            return new PageableWrapper<AccessReviewInstanceData, ScopeAccessReviewInstanceResource>(new ScopeAccessReviewInstances.GetAllCollectionResultOfT(
                 _scopeAccessReviewInstancesRestClient,
                 Id.Parent.ToString(),
                 Id.Name,

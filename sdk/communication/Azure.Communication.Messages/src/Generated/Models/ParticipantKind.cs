@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Communication.Messages
 {
     /// <summary> The type of a participant in a threaded conversation. </summary>
-    internal readonly partial struct ParticipantKind : IEquatable<ParticipantKind>
+    public readonly partial struct ParticipantKind : IEquatable<ParticipantKind>
     {
         private readonly string _value;
         /// <summary> A participant internal to Azure Communication Services. </summary>
@@ -51,7 +51,7 @@ namespace Azure.Communication.Messages
 
         /// <summary> Converts a string to a <see cref="ParticipantKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ParticipantKind?(string value) => value == null ? null : new ParticipantKind(value);
+        public static implicit operator ParticipantKind?(string value) => value == null ? (ParticipantKind?)null : new ParticipantKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

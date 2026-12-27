@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GitLabGroupData, GitLabGroupResource>(new GitLabGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GitLabGroupData, GitLabGroupResource>(new GitLabGroups.GetAllAsyncCollectionResultOfT(
                 _gitLabGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GitLabGroupData, GitLabGroupResource>(new GitLabGroupDataCollectionResultOfT(
+            return new PageableWrapper<GitLabGroupData, GitLabGroupResource>(new GitLabGroups.GetAllCollectionResultOfT(
                 _gitLabGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

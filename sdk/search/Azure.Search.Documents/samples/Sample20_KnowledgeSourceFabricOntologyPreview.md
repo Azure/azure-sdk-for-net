@@ -7,6 +7,7 @@ For more information, see the [agentic retrieval documentation](https://learn.mi
 ## Required Namespaces
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample20_FabricOntologyKS_Namespaces
+using Azure.Identity;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -19,8 +20,7 @@ Create a Fabric Ontology knowledge source by providing the Fabric workspace ID a
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample20_FabricOntologyKS_Create
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 
 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 
@@ -89,13 +89,11 @@ KnowledgeBase knowledgeBase = new KnowledgeBase(
 };
 
 string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
-string openAIKey = Environment.GetEnvironmentVariable("OPENAI_KEY");
     knowledgeBase.Models.Add(
         new KnowledgeBaseAzureOpenAIModel(
             new AzureOpenAIVectorizerParameters
             {
                 ResourceUri = new Uri(openAIEndpoint),
-                ApiKey = openAIKey,
                 DeploymentName = "gpt-5.4-mini",
                 ModelName = AzureOpenAIModelName.Gpt54Mini
             }));

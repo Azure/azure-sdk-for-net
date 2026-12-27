@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.AgriculturePlatform.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AgricultureServiceData, AgricultureServiceResource>(new AgricultureServiceDataAsync0CollectionResultOfT(AgriServiceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAgriculturePlatformSubscriptionResource.GetAgricultureServices"), data => new AgricultureServiceResource(Client, data));
+            return new AsyncPageableWrapper<AgricultureServiceData, AgricultureServiceResource>(new AgriService.GetBySubscriptionAsyncCollectionResultOfT(AgriServiceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAgriculturePlatformSubscriptionResource.GetAgricultureServices"), data => new AgricultureServiceResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.AgriculturePlatform.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AgricultureServiceData, AgricultureServiceResource>(new AgricultureServiceData0CollectionResultOfT(AgriServiceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAgriculturePlatformSubscriptionResource.GetAgricultureServices"), data => new AgricultureServiceResource(Client, data));
+            return new PageableWrapper<AgricultureServiceData, AgricultureServiceResource>(new AgriService.GetBySubscriptionCollectionResultOfT(AgriServiceRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAgriculturePlatformSubscriptionResource.GetAgricultureServices"), data => new AgricultureServiceResource(Client, data));
         }
     }
 }

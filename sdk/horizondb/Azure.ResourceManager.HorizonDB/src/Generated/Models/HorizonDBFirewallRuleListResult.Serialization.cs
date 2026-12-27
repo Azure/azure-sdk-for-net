@@ -14,7 +14,7 @@ using Azure.ResourceManager.HorizonDB;
 
 namespace Azure.ResourceManager.HorizonDB.Models
 {
-    /// <summary> The response of a HorizonDbFirewallRule list operation. </summary>
+    /// <summary> The response of a FirewallRule list operation. </summary>
     internal partial class HorizonDBFirewallRuleListResult : IJsonModel<HorizonDBFirewallRuleListResult>
     {
         /// <summary> Initializes a new instance of <see cref="HorizonDBFirewallRuleListResult"/> for deserialization. </summary>

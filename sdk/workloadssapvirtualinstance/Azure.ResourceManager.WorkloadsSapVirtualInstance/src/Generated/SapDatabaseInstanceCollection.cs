@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SapDatabaseInstanceData, SapDatabaseInstanceResource>(new SapDatabaseInstanceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SapDatabaseInstanceData, SapDatabaseInstanceResource>(new SapDatabaseInstances.GetAllAsyncCollectionResultOfT(
                 _sapDatabaseInstancesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SapDatabaseInstanceData, SapDatabaseInstanceResource>(new SapDatabaseInstanceDataCollectionResultOfT(
+            return new PageableWrapper<SapDatabaseInstanceData, SapDatabaseInstanceResource>(new SapDatabaseInstances.GetAllCollectionResultOfT(
                 _sapDatabaseInstancesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AccessReviewHistoryInstanceAsync0CollectionResultOfT(_scopeAccessReviewHistoryDefinitionInstancesRestClient, Id.Parent.ToString(), Id.Name, context, "ScopeAccessReviewHistoryDefinitionResource.GetAll");
+            return new ScopeAccessReviewHistoryDefinitionInstances.GetAllAsyncCollectionResultOfT(_scopeAccessReviewHistoryDefinitionInstancesRestClient, Id.Parent.ToString(), Id.Name, context, "ScopeAccessReviewHistoryDefinitionResource.GetAll");
         }
 
         /// <summary>
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AccessReviewHistoryInstance0CollectionResultOfT(_scopeAccessReviewHistoryDefinitionInstancesRestClient, Id.Parent.ToString(), Id.Name, context, "ScopeAccessReviewHistoryDefinitionResource.GetAll");
+            return new ScopeAccessReviewHistoryDefinitionInstances.GetAllCollectionResultOfT(_scopeAccessReviewHistoryDefinitionInstancesRestClient, Id.Parent.ToString(), Id.Name, context, "ScopeAccessReviewHistoryDefinitionResource.GetAll");
         }
 
         /// <summary>

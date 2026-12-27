@@ -22,6 +22,12 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
         private const string NamespaceGroupType = "0";
         private const string statusCodeProperty = "statusCode";
         private const string ackProperty = "ack";
+        private const string InvalidIdentifierMessage = "Room names, namespaces, and socket IDs must not contain invalid characters.";
+        internal const string NamespaceParameterName = nameof(SocketIOAction.Namespace);
+        internal const string RoomParameterName = nameof(AddSocketToRoomAction.Room);
+        internal const string SocketIdParameterName = nameof(AddSocketToRoomAction.SocketId);
+        internal const string RoomsParameterName = nameof(SendToRoomsAction.Rooms);
+        internal const string ExceptRoomsParameterName = nameof(SendToRoomsAction.ExceptRooms);
 
         public static string GetContentType(WebPubSubDataType dataType) =>
             dataType switch
@@ -185,19 +191,60 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
             return false;
         }
 
+        internal static void ValidateSocketRoomIdentifiers(string room, string @namespace, string socketId)
+        {
+            ValidateIdentifier(room, RoomParameterName);
+            ValidateIdentifier(@namespace, NamespaceParameterName);
+            ValidateIdentifier(socketId, SocketIdParameterName);
+        }
+
+        // Namespaces, rooms, and socket IDs are encoded into group names, so they must be well-formed text.
+        internal static void ValidateIdentifier(string value, string paramName)
+        {
+            // Null and empty values are handled by the callers' existing validation.
+            if (value == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < value.Length; i++)
+            {
+                if (value[i] == '\uFFFD' || char.IsLowSurrogate(value[i]))
+                {
+                    throw new ArgumentException(InvalidIdentifierMessage, paramName);
+                }
+
+                if (char.IsHighSurrogate(value[i]))
+                {
+                    if (i + 1 >= value.Length || !char.IsLowSurrogate(value[i + 1]))
+                    {
+                        throw new ArgumentException(InvalidIdentifierMessage, paramName);
+                    }
+
+                    i++;
+                }
+            }
+        }
+
         public static string GetGroupNameByNamespace(string @namespace)
         {
-            return NamespaceGroupType + Separator + Base64UrlEncoder.Encode(@namespace) + Separator;
+            return NamespaceGroupType + Separator + EncodeIdentifier(@namespace, NamespaceParameterName) + Separator;
         }
 
-        public static string GetGroupNameByNamespaceRoom(string @namespace, string room)
+        public static string GetGroupNameByNamespaceRoom(string @namespace, string room, string roomParameterName = RoomParameterName)
         {
-            return $"{NamespaceGroupType}{Separator}{Base64UrlEncoder.Encode(@namespace)}{Separator}{Base64UrlEncoder.Encode(room)}";
+            return $"{NamespaceGroupType}{Separator}{EncodeIdentifier(@namespace, NamespaceParameterName)}{Separator}{EncodeIdentifier(room, roomParameterName)}";
         }
 
-        public static string GenerateRoomFilter(string @namespace, string room, bool containsNamespace)
+        private static string EncodeIdentifier(string value, string paramName)
         {
-            return GenerateRoomFilter(@namespace, new string[] { room }, null, containsNamespace);
+            ValidateIdentifier(value, paramName);
+            return Base64UrlEncoder.Encode(value);
+        }
+
+        public static string GenerateRoomFilter(string @namespace, string room, bool containsNamespace, string roomParameterName = RoomParameterName)
+        {
+            return GenerateRoomFilter(@namespace, new string[] { room }, null, containsNamespace, roomParameterName);
         }
 
         public static string GenerateExceptRoomFilter(string @namespace, string exceptRoom, bool containsNamespace)
@@ -205,7 +252,13 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
             return GenerateRoomFilter(@namespace, null, new string[] { exceptRoom }, containsNamespace);
         }
 
-        public static string GenerateRoomFilter(string @namespace, IList<string> rooms, IList<string> exceptRooms, bool containsNamespace)
+        public static string GenerateRoomFilter(
+            string @namespace,
+            IList<string> rooms,
+            IList<string> exceptRooms,
+            bool containsNamespace,
+            string roomsParameterName = RoomsParameterName,
+            string exceptRoomsParameterName = ExceptRoomsParameterName)
         {
             var filter = containsNamespace ? $"'{GetGroupNameByNamespace(@namespace)}' in groups" : string.Empty;
             if ((rooms == null || rooms.Count == 0) && (exceptRooms == null || exceptRooms.Count == 0))
@@ -215,25 +268,30 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
 
             if (rooms != null && rooms.Count > 0)
             {
-                filter = $"'{GetGroupNameByNamespaceRoom(@namespace, rooms[0])}' in groups";
+                filter = $"'{GetGroupNameByNamespaceRoom(@namespace, rooms[0], roomsParameterName)}' in groups";
                 for (int i = 1; i < rooms.Count; i++)
                 {
-                    filter += $" or '{GetGroupNameByNamespaceRoom(@namespace, rooms[i])}' in groups";
+                    filter += $" or '{GetGroupNameByNamespaceRoom(@namespace, rooms[i], roomsParameterName)}' in groups";
                 }
             }
 
             var denyFilter = string.Empty;
             if (exceptRooms != null && exceptRooms.Count > 0)
             {
-                denyFilter = $"not ('{GetGroupNameByNamespaceRoom(@namespace, exceptRooms[0])}' in groups)";
+                denyFilter = $"not ('{GetGroupNameByNamespaceRoom(@namespace, exceptRooms[0], exceptRoomsParameterName)}' in groups)";
                 for (int i = 1; i < exceptRooms.Count; i++)
                 {
-                    denyFilter += $" and not ('{GetGroupNameByNamespaceRoom(@namespace, exceptRooms[i])}' in groups)";
+                    denyFilter += $" and not ('{GetGroupNameByNamespaceRoom(@namespace, exceptRooms[i], exceptRoomsParameterName)}' in groups)";
                 }
             }
 
             if (!string.IsNullOrEmpty(filter) && !string.IsNullOrEmpty(denyFilter))
             {
+                if (rooms != null && rooms.Count > 1)
+                {
+                    // In OData filter syntax, 'and' has higher precedence than 'or', so wrap OR-joined rooms in parentheses to ensure exclusions apply to all target rooms.
+                    filter = $"({filter})";
+                }
                 return $"{filter} and {denyFilter}";
             }
             else if (!string.IsNullOrEmpty(filter))

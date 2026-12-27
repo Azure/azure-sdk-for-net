@@ -36,16 +36,24 @@ jobs:
     displayName: Generate ${{ parameters.kind }} API review artifact
     pool:
       name: ${{ parameters.poolName }}
-      demands: ImageOverride -equals ${{ parameters.imageOverride }}
+      image: ${{ parameters.imageOverride }}
+      os: linux
     variables:
       - template: /eng/pipelines/templates/variables/globals.yml
       - name: BinDirectory
         value: $(Pipeline.Workspace)/bin
       - name: ApiReviewSourceCommit
-        value: ''
+        ${{ if eq(parameters.kind, 'base') }}:
+          value: $(ApiReviewBaseCommit)
+        ${{ if eq(parameters.kind, 'target') }}:
+          value: $(ApiReviewTargetCommit)
       - name: ArtifactOutputDirectory
         value: $(Build.ArtifactStagingDirectory)/${{ parameters.kind }}
     steps:
+      - pwsh: Write-Host 'ARH_WORK_START'
+        name: ARH_WORK_START
+        displayName: ARH_WORK_START
+
       - checkout: none
 
       - bash: |
@@ -53,6 +61,10 @@ jobs:
 
           if [[ "$REF" != refs/heads/* && "$REF" != refs/tags/* ]]; then
             echo "ref must be a fully-qualified branch or tag ref." >&2
+            exit 1
+          fi
+          if [[ ! "$SOURCE_COMMIT" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "A pinned 40-character source commit SHA is required." >&2
             exit 1
           fi
           if [[ ! "$REPOSITORY_FULL_NAME" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
@@ -72,16 +84,21 @@ jobs:
           mkdir -p "$SOURCE_DIRECTORY"
           git -C "$SOURCE_DIRECTORY" init
           git -C "$SOURCE_DIRECTORY" remote add origin "https://github.com/$REPOSITORY_FULL_NAME.git"
-          git -C "$SOURCE_DIRECTORY" fetch --depth=1 origin "$REF"
+          git -C "$SOURCE_DIRECTORY" fetch --depth=1 origin "$SOURCE_COMMIT"
           git -C "$SOURCE_DIRECTORY" checkout --detach FETCH_HEAD
           git -C "$SOURCE_DIRECTORY" clean -ffd
 
           source_commit=$(git -C "$SOURCE_DIRECTORY" rev-parse HEAD)
+          if [[ "${source_commit,,}" != "${SOURCE_COMMIT,,}" ]]; then
+            echo "Checked-out source commit does not match the requested SHA." >&2
+            exit 1
+          fi
           echo "ref=$REF sourceCommit=$source_commit"
           echo "##vso[task.setvariable variable=ApiReviewSourceCommit]$source_commit"
         displayName: Clone ${{ parameters.kind }} source ref
         env:
           REF: ${{ parameters.ref }}
+          SOURCE_COMMIT: $(ApiReviewSourceCommit)
           REPOSITORY_FULL_NAME: ${{ parameters.repositoryFullName }}
           SOURCE_DIRECTORY: $(Build.SourcesDirectory)
           PACKAGE_NAME: ${{ parameters.packageName }}
@@ -105,13 +122,13 @@ jobs:
       - pwsh: |
           $ErrorActionPreference = 'Stop'
 
-          $apiPath = Join-Path $env:ARTIFACT_OUTPUT_DIRECTORY 'api.md'
           $metadataPath = Join-Path $env:ARTIFACT_OUTPUT_DIRECTORY 'api.metadata.yml'
-          if (!(Test-Path $apiPath -PathType Leaf)) {
-            throw "Expected api.md was not produced at $apiPath."
-          }
           if (!(Test-Path $metadataPath -PathType Leaf)) {
             throw "Expected api.metadata.yml was not produced at $metadataPath."
+          }
+          $bundleFiles = @(Get-ChildItem -LiteralPath $env:ARTIFACT_OUTPUT_DIRECTORY -File -Recurse -Force)
+          if ($bundleFiles.Count -lt 2) {
+            throw "The API review bundle at $env:ARTIFACT_OUTPUT_DIRECTORY must contain at least one file besides api.metadata.yml."
           }
 
           $metadata = @{}
@@ -138,9 +155,13 @@ jobs:
           ARTIFACT_OUTPUT_DIRECTORY: $(ArtifactOutputDirectory)
           SOURCE_DIRECTORY: $(Build.SourcesDirectory)
 
-      - publish: $(ArtifactOutputDirectory)
-        artifact: ${{ parameters.kind }}-$(System.JobAttempt)
+      # The artifact must be available before reporting completion.
+      - task: 1ES.PublishPipelineArtifact@1
         displayName: Publish ${{ parameters.kind }} API review artifact
+        inputs:
+          targetPath: $(ArtifactOutputDirectory)
+          artifactName: ${{ parameters.kind }}-$(System.JobAttempt)
+          sbomEnabled: false
 
       - task: AzurePowerShell@5
         displayName: Report ${{ parameters.kind }} completion
@@ -199,3 +220,8 @@ jobs:
           ARTIFACT_NAME: ${{ parameters.kind }}-$(System.JobAttempt)
           BUILD_ID: $(Build.BuildId)
           PROJECT: $(System.TeamProject)
+
+      - pwsh: Write-Host 'ARH_WORK_END'
+        name: ARH_WORK_END
+        displayName: ARH_WORK_END
+        condition: always()

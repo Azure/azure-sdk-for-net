@@ -7,7 +7,6 @@
 
 using System;
 using System.ClientModel.Primitives;
-using System.Text;
 using System.Text.Json;
 using Azure.Core;
 using Azure.Generator.MgmtTypeSpec.Tests;
@@ -135,7 +134,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                     id = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
-                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
+                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
             }
             return new TestSubResource(id, patch);
         }

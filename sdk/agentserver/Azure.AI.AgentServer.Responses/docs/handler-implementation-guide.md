@@ -63,7 +63,7 @@
 The library handles all protocol concerns — routing, serialization, SSE framing,
 `stream`/`background` mode negotiation, status lifecycle, and error shapes. You
 extend one handler class by overriding `ResponseHandler.CreateAsync`. Your
-handler receives a `CreateResponse` request and produces response events. The
+handler receives a `CreateResponseOptions` request and produces response events. The
 library wraps these events into the correct HTTP response format based on the
 client's requested mode.
 
@@ -94,8 +94,8 @@ using Azure.AI.AgentServer.Responses;
 
 public class EchoHandler : ResponseHandler
 {
-    public override IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         CancellationToken cancellationToken)
     {
@@ -123,15 +123,15 @@ That's it. One line starts a Kestrel host with OpenTelemetry, health checks, ide
 
 ## TextResponse
 
-A standalone convenience class for the most common case — returning a single text message. `TextResponse` implements `IAsyncEnumerable<ResponseStreamEvent>` and handles the full event lifecycle internally (`response.created` → `response.in_progress` → message/content events → `response.completed`).
+A standalone convenience class for the most common case — returning a single text message. `TextResponse` implements `IAsyncEnumerable<StreamingResponseUpdate>` and handles the full event lifecycle internally (`response.created` → `response.in_progress` → message/content events → `response.completed`).
 
 ### Complete Text
 
 When you have the full text available at once:
 
 ```csharp
-public override IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context, CancellationToken cancellationToken)
+public override IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context, CancellationToken cancellationToken)
 {
     return new TextResponse(context, request,
         createText: async ct =>
@@ -147,8 +147,8 @@ public override IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
 When an LLM produces tokens incrementally:
 
 ```csharp
-public override IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context, CancellationToken cancellationToken)
+public override IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context, CancellationToken cancellationToken)
 {
     return new TextResponse(context, request,
         createTextStream: GenerateTokensAsync);
@@ -255,7 +255,7 @@ builder.Services.AddResponsesServer(options =>
 // Configure in-memory provider TTLs separately
 builder.Services.Configure<InMemoryProviderOptions>(opts =>
 {
-    opts.EventStreamTtl = TimeSpan.FromMinutes(5);   // How long SSE replay is available (default: 10 min)
+    opts.EventStreamTimeToLive = TimeSpan.FromMinutes(5);   // How long SSE replay is available (default: 10 min)
 });
 ```
 
@@ -314,8 +314,8 @@ When deployed to Azure AI Foundry, durable persistence is enabled by default —
 ```csharp
 public abstract class ResponseHandler
 {
-    public abstract IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public abstract IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         CancellationToken cancellationToken);
 }
@@ -323,11 +323,11 @@ public abstract class ResponseHandler
 
 | Parameter | Description |
 |-----------|-------------|
-| `request` | The deserialized `CreateResponse` body from the client (model, input, tools, instructions, etc.) |
+| `request` | The deserialized `CreateResponseOptions` body from the client (model, input, tools, instructions, etc.) |
 | `context` | The handler-facing `ResponseContext` — request-scoped state, input/history helpers, forwarded headers, and shutdown/recovery/steering flags. |
 | `cancellationToken` | The cooperative cancellation signal for the current execution. It is triggered by explicit cancel, foreground client disconnect, shutdown, steering pressure, or certain pre-creation persistence failures. |
 
-Handlers override `CreateAsync` and return an `IAsyncEnumerable<ResponseStreamEvent>`.
+Handlers override `CreateAsync` and return an `IAsyncEnumerable<StreamingResponseUpdate>`.
 Your handler can either:
 
 1. **Return a `TextResponse`** — the simplest approach for text-only responses.
@@ -347,8 +347,8 @@ using Azure.AI.AgentServer.Responses;
 
 public class EchoHandler : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -391,36 +391,36 @@ It provides:
 | **Response** | `Response` — the underlying `Response` object. Set custom `Metadata` or `Instructions` before `EmitCreated()` |
 | **Internal metadata** | `InternalMetadata` — response-scoped, framework-internal string metadata persisted with snapshots and stripped from client payloads |
 | **Lifecycle** | `EmitCreated()`, `EmitInProgress()`, `EmitQueued()`, `EmitCompleted()`, `EmitFailed()`, `EmitIncomplete()` |
-| **Output factories** | `AddOutputItemMessage()`, `AddOutputItemFunctionCall()`, `AddOutputItemReasoningItem()`, `AddOutputItemCodeInterpreterCall()`, `AddOutputItemFileSearchCall()`, `AddOutputItemWebSearchCall()`, `AddOutputItemImageGenCall()`, `AddOutputItemMcpCall()`, `AddOutputItemCustomToolCall()`, `AddOutputItemStructuredOutputs()`, `AddOutputItemComputerCall()`, `AddOutputItemLocalShellCall()`, `AddOutputItemApplyPatchCall()`, `AddOutputItemMcpApprovalRequest()`, `AddOutputItemCompaction()`, and more |
+| **Output factories** | `AddOutputItemMessage()`, `AddOutputItemFunctionCall()`, `AddOutputItemReasoningItem()`, `AddOutputItemCodeInterpreterCall()`, `AddOutputItemFileSearchCall()`, `AddOutputItemWebSearchCall()`, `AddOutputItemImageGenerationCall()`, `AddOutputItemMcpCall()`, `AddOutputItemCustomToolCall()`, `AddOutputItemStructuredOutputs()`, `AddOutputItemComputerCall()`, `AddOutputItemApplyPatchCall()`, `AddOutputItemMcpApprovalRequest()`, and more |
 
 ### Method Naming Conventions
 
-`ResponseEventStream` and its builders use a consistent naming scheme. Knowing the three prefixes tells you what any method does at a glance:
+`ResponseEventStream` and its builders use a consistent naming scheme. The prefix and the return type together tell you what any method does at a glance:
 
 #### Stream-level methods (`ResponseEventStream`)
 
 | Prefix | Example | Returns | Purpose |
 |--------|---------|---------|----------|
-| `Emit*` | `EmitCreated()`, `EmitCompleted()` | A single `ResponseStreamEvent` | Produce one response-lifecycle event |
+| `Emit<Event>()` | `EmitCreated()`, `EmitCompleted()` | A single `StreamingResponseUpdate` | Produce one response-lifecycle event |
 | `Add*` | `AddOutputItemMessage()`, `AddOutputItemFunctionCall(...)` | A **builder** object | Create a builder for step-by-step, fine-grained event emission |
-| `OutputItem*` | `OutputItemMessage(text)`, `OutputItemFunctionCall(...)` | `IEnumerable` or `IAsyncEnumerable` of events | **Convenience generator** — yields the complete output-item lifecycle in one call |
+| `EmitOutputItem<Item>(...)` | `EmitOutputItemMessage(text)`, `EmitOutputItemFunctionCall(...)` | `IEnumerable` or `IAsyncEnumerable` of events | **Convenience generator** — yields the complete output-item lifecycle in one call |
 
 #### Builder-level methods (e.g. `OutputItemMessageBuilder`)
 
 | Prefix | Example | Returns | Purpose |
 |--------|---------|---------|----------|
-| `Emit*` | `EmitAdded()`, `EmitDone()`, `EmitDelta(chunk)` | A single event | Produce one event in the builder's lifecycle |
+| `Emit<Event>()` | `EmitAdded()`, `EmitDone()`, `EmitDelta(chunk)` | A single event | Produce one event in the builder's lifecycle |
 | `Add*` | `AddTextContent()`, `AddSummaryPart()` | A **child builder** | Create a nested content builder for sub-items |
-| *(content name)* | `TextContent(text)`, `Arguments(args)`, `SummaryPart(text)` | `IEnumerable` or `IAsyncEnumerable` of events | **Sub-item convenience** — yields the complete content-part lifecycle in one call |
+| `Emit<Content>(...)` | `EmitTextContent(text)`, `EmitArguments(args)`, `EmitSummaryPart(text)` | `IEnumerable` or `IAsyncEnumerable` of events | **Sub-item convenience** — yields the complete content-part lifecycle in one call |
 
-**Rule of thumb**: If a method returns a single event, it starts with `Emit`. If it returns a builder, it starts with `Add`. If it returns an enumerable of events, it's a convenience generator named after the content it produces.
+**Rule of thumb**: Methods that produce events start with `Emit`; methods that return a builder start with `Add`. Among `Emit` methods, the return type tells them apart: an event name (`EmitAdded`, `EmitDone`, `EmitCompleted`) returns a single event, while an item or content name (`EmitOutputItemMessage`, `EmitTextContent`, `EmitArguments`) returns an `IEnumerable` or `IAsyncEnumerable` convenience generator that yields that item's or content part's complete lifecycle.
 
 Every convenience generator has two overloads:
 
 | Overload | Signature pattern | Use when |
 |----------|-------------------|----------|
-| **Complete** | Takes a `string` → returns `IEnumerable<ResponseStreamEvent>` | You have the full value up-front |
-| **Streaming** | Takes an `IAsyncEnumerable<string>` → returns `IAsyncEnumerable<ResponseStreamEvent>` | You're receiving chunks from a model or service |
+| **Complete** | Takes a `string` → returns `IEnumerable<StreamingResponseUpdate>` | You have the full value up-front |
+| **Streaming** | Takes an `IAsyncEnumerable<string>` → returns `IAsyncEnumerable<StreamingResponseUpdate>` | You're receiving chunks from a model or service |
 
 > **Tip**: Start with `TextResponse`. If you need `ResponseEventStream`, start with convenience generators. Drop down to `Add*` builders only when you need fine-grained control (e.g., multiple content parts in one message, custom properties on the output item, or interleaving non-content work between events).
 
@@ -445,11 +445,11 @@ stream.Response.Instructions = BinaryData.FromObjectAsJson("You are a helpful as
 yield return stream.EmitCreated();
 ```
 
-If the handler does not set `Metadata` or `Instructions`, the library automatically copies them from the original `CreateResponse` request.
+If the handler does not set `Metadata` or `Instructions`, the library automatically copies them from the original `CreateResponseOptions` request.
 
 The library also auto-populates `Conversation` and `PreviousResponseId` on the `Response` from the original request:
 
-- **`Conversation`** — set to a `ConversationReference` with the request's `conversation_id` (if present), enabling conversation chain tracking.
+- **`Conversation`** — set to a `ResponseConversationOptions` with the request's `conversation_id` (if present), enabling conversation chain tracking.
 - **`PreviousResponseId`** — set to the request's `previous_response_id` (if present), linking responses in a chain.
 
 Handlers do not need to set these — they are populated automatically in the `ResponseEventStream` constructor.
@@ -507,9 +507,9 @@ public class ResponseContext
     public bool IsShutdownRequested { get; set; }
     public virtual CancellationToken Shutdown { get; }
     public virtual BinaryData? RawBody { get; }
-    public virtual Task<IReadOnlyList<Item>> GetInputItemsAsync(bool resolveReferences = true, CancellationToken cancellationToken = default);
+    public virtual Task<IReadOnlyList<ResponseItem>> GetInputItemsAsync(bool resolveReferences = true, CancellationToken cancellationToken = default);
     public virtual Task<string> GetInputTextAsync(bool resolveReferences = true, CancellationToken cancellationToken = default);
-    public virtual Task<IReadOnlyList<OutputItem>> GetHistoryAsync(CancellationToken cancellationToken = default);
+    public virtual Task<IReadOnlyList<ResponseItem>> GetHistoryAsync(CancellationToken cancellationToken = default);
     public virtual PlatformContext PlatformContext { get; }
     public virtual IReadOnlyDictionary<string, string> ClientHeaders { get; }
     public virtual IReadOnlyDictionary<string, StringValues> QueryParameters { get; }
@@ -534,21 +534,21 @@ For resilient and steerable deployments, the concrete runtime context also expos
 
 ### Input Items — `GetInputItemsAsync()`
 
-Returns the caller's input items as their `Item` subtypes:
+Returns the caller's input items as their `ResponseItem` subtypes:
 
 ```csharp
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context, CancellationToken ct)
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context, CancellationToken ct)
 {
     var inputItems = await context.GetInputItemsAsync(cancellationToken: ct);
-    // inputItems contains ItemMessage, FunctionCallOutputItemParam, etc.
+    // inputItems contains MessageResponseItem, FunctionCallOutputResponseItem, etc.
     // Inline items are returned directly; item references are resolved via the provider
 }
 ```
 
-- **Inline items** are returned as-is — the same `Item` subtypes from the original request (e.g., `ItemMessage`, `FunctionCallOutputItemParam`, `ItemFunctionToolCall`).
-- **Item references** (e.g., `{"type":"item_reference","id":"msg_123"}`) are batch-resolved via `ResponsesProvider.GetItemsAsync` and converted back to their corresponding `Item` subtypes.
-- **`resolveReferences` parameter** — pass `false` to skip reference resolution and receive `ItemReferenceParam` instances as-is: `await context.GetInputItemsAsync(resolveReferences: false, cancellationToken: ct)`.
+- **Inline items** are returned as-is — the same `ResponseItem` subtypes from the original request (e.g., `MessageResponseItem`, `FunctionCallOutputResponseItem`, `FunctionCallResponseItem`).
+- **Item references** (e.g., `{"type":"item_reference","id":"msg_123"}`) are batch-resolved via `ResponsesProvider.GetItemsAsync` and converted back to their corresponding `ResponseItem` subtypes.
+- **`resolveReferences` parameter** — pass `false` to skip reference resolution and receive `ReferenceResponseItem` instances as-is: `await context.GetInputItemsAsync(resolveReferences: false, cancellationToken: ct)`.
 - **Input order is preserved** — items are returned in the same order as in the request.
 - **Lazy singleton** — the result is computed once on first call and cached per `resolveReferences` mode. Subsequent calls return the same instance. Thread-safe.
 
@@ -561,11 +561,11 @@ var text = await context.GetInputTextAsync(cancellationToken: ct);
 // Equivalent to: (await context.GetInputItemsAsync(cancellationToken: ct)).GetInputText()
 ```
 
-You can also use the `GetInputText()` extension on any `IEnumerable<Item>`:
+You can also use the `GetInputText()` extension on any `IEnumerable<ResponseItem>`:
 
 ```csharp
 var items = await context.GetInputItemsAsync(cancellationToken: ct);
-var text = items.GetInputText(); // filters for ItemMessage, joins text content
+var text = items.GetInputText(); // filters for MessageResponseItem, joins text content
 ```
 
 ### Conversation History — `GetHistoryAsync()`
@@ -574,7 +574,7 @@ Returns resolved output items from previous responses in the conversation chain:
 
 ```csharp
 var history = await context.GetHistoryAsync(ct);
-// history contains OutputItem instances from previous responses
+// history contains ResponseItem instances from previous responses
 // Empty if no previous_response_id or conversation context
 ```
 
@@ -591,8 +591,8 @@ var history = await context.GetHistoryAsync(ct);
 Returns `x-client-*` prefixed headers forwarded from the original HTTP request. These headers enable end-to-end tracing context and client metadata to flow through the server:
 
 ```csharp
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context, CancellationToken ct)
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context, CancellationToken ct)
 {
     // Access forwarded client headers (e.g., x-client-request-id, x-client-trace-id)
     var clientHeaders = context.ClientHeaders;
@@ -615,8 +615,8 @@ public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
 Returns all query parameters from the original HTTP request:
 
 ```csharp
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context, CancellationToken ct)
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context, CancellationToken ct)
 {
     var queryParams = context.QueryParameters;
 
@@ -645,7 +645,7 @@ Extension methods on `ResponseContext` generate correctly-prefixed IDs for child
 | `context.NewFileSearchCallItemId()` | `fs_` | File search tool calls |
 | `context.NewWebSearchCallItemId()` | `ws_` | Web search tool calls |
 | `context.NewCodeInterpreterCallItemId()` | `ci_` | Code interpreter calls |
-| `context.NewImageGenCallItemId()` | `ig_` | Image generation calls |
+| `context.NewImageGenerationCallItemId()` | `ig_` | Image generation calls |
 | `context.NewMcpCallItemId()` | `mcp_` | MCP tool calls |
 | `context.NewMcpListToolsItemId()` | `mcpl_` | MCP list tools items |
 | `context.NewCustomToolCallItemId()` | `ctc_` | Custom tool calls |
@@ -674,7 +674,7 @@ yield return stream.EmitCreated();
 yield return stream.EmitInProgress();
 
 // Complete text — full value up-front
-foreach (var evt in stream.OutputItemMessage("Hello, world!"))
+foreach (var evt in stream.EmitOutputItemMessage("Hello, world!"))
     yield return evt;
 
 yield return stream.EmitCompleted();
@@ -683,7 +683,7 @@ yield return stream.EmitCompleted();
 Streaming from an LLM:
 
 ```csharp
-await foreach (var evt in stream.OutputItemMessage(GetTokenStream(cancellationToken), cancellationToken))
+await foreach (var evt in stream.EmitOutputItemMessage(GetTokenStream(cancellationToken), cancellationToken))
     yield return evt;
 ```
 
@@ -693,7 +693,7 @@ If you need the builder for other reasons (e.g., setting properties) but still w
 var message = stream.AddOutputItemMessage();
 yield return message.EmitAdded();
 
-foreach (var evt in message.TextContent("Hello, world!"))
+foreach (var evt in message.EmitTextContent("Hello, world!"))
     yield return evt;
 
 yield return message.EmitDone();
@@ -737,24 +737,24 @@ yield return text.EmitDelta("Here are your files.");
 yield return text.EmitTextDone("Here are your files.");
 
 // Annotations are emitted after text is finalized
-yield return text.EmitAnnotationAdded(new FilePath(fileId: "/reports/summary.pdf", index: 0));
-yield return text.EmitAnnotationAdded(new UrlCitationBody(
-    url: new Uri("https://example.com/docs"), startIndex: 0, endIndex: 19, title: "Docs"));
+yield return text.EmitAnnotationAdded(new FilePathMessageAnnotation("/reports/summary.pdf", 0));
+yield return text.EmitAnnotationAdded(new UriCitationMessageAnnotation(
+    new Uri("https://example.com/docs"), 0, 19, "Docs"));
 
 yield return text.EmitDone();
 yield return message.EmitDone();
 ```
 
-Or use the `TextContent(string, IEnumerable<Annotation>)` convenience on `OutputItemMessageBuilder` to handle the full sequence in one call:
+Or use the `EmitTextContent(string, IEnumerable<ResponseMessageAnnotation>)` convenience on `OutputItemMessageBuilder` to handle the full sequence in one call:
 
 ```csharp
 var message = stream.AddOutputItemMessage();
 yield return message.EmitAdded();
 
-foreach (var evt in message.TextContent("Here are your files.", new Annotation[]
+foreach (var evt in message.EmitTextContent("Here are your files.", new ResponseMessageAnnotation[]
 {
-    new FilePath(fileId: "/reports/summary.pdf", index: 0),
-    new UrlCitationBody(url: new Uri("https://example.com/docs"), startIndex: 0, endIndex: 19, title: "Docs"),
+    new FilePathMessageAnnotation("/reports/summary.pdf", 0),
+    new UriCitationMessageAnnotation(new Uri("https://example.com/docs"), 0, 19, "Docs"),
 }))
     yield return evt;
 
@@ -779,19 +779,19 @@ yield return refusal.EmitDone();
 yield return message.EmitDone();
 ```
 
-Or use the `RefusalContent(string)` convenience for the common case:
+Or use the `EmitRefusalContent(string)` convenience for the common case:
 
 ```csharp
 var message = stream.AddOutputItemMessage();
 yield return message.EmitAdded();
 
-foreach (var evt in message.RefusalContent("I cannot help with that."))
+foreach (var evt in message.EmitRefusalContent("I cannot help with that."))
     yield return evt;
 
 yield return message.EmitDone();
 ```
 
-Both `RefusalContent` overloads follow the same pattern as `TextContent` — a `string` overload for complete text and an `IAsyncEnumerable<string>` overload for streaming chunks.
+Both `EmitRefusalContent` overloads follow the same pattern as `EmitTextContent` — a `string` overload for complete text and an `IAsyncEnumerable<string>` overload for streaming chunks.
 
 ### Function Calls (Tool Use)
 
@@ -804,7 +804,7 @@ yield return stream.EmitCreated();
 yield return stream.EmitInProgress();
 
 var args = JsonSerializer.Serialize(new { location = "Seattle" });
-foreach (var evt in stream.OutputItemFunctionCall("get_weather", "call_1", args))
+foreach (var evt in stream.EmitOutputItemFunctionCall("call_1", "get_weather", args))
     yield return evt;
 
 yield return stream.EmitCompleted();
@@ -813,7 +813,7 @@ yield return stream.EmitCompleted();
 #### Using builders (fine-grained control)
 
 ```csharp
-var funcCall = stream.AddOutputItemFunctionCall("get_weather", "call_weather_1");
+var funcCall = stream.AddOutputItemFunctionCall("call_weather_1", "get_weather");
 yield return funcCall.EmitAdded();
 
 var arguments = JsonSerializer.Serialize(new { location = "Seattle", unit = "fahrenheit" });
@@ -827,8 +827,8 @@ The client receives the function call, executes it locally, and sends a new requ
 #### Multi-Turn Function Calling
 
 ```csharp
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context,
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context,
     [EnumeratorCancellation] CancellationToken cancellationToken)
 {
     await Task.CompletedTask;
@@ -836,7 +836,7 @@ public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
     var inputItems = await context.GetInputItemsAsync(cancellationToken: cancellationToken);
 
     // Check if this is a follow-up with function output
-    var toolOutput = inputItems.OfType<FunctionCallOutputItemParam>().FirstOrDefault();
+    var toolOutput = inputItems.OfType<FunctionCallOutputResponseItem>().FirstOrDefault();
 
     if (toolOutput is not null)
     {
@@ -844,7 +844,7 @@ public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
         yield return stream.EmitCreated();
         yield return stream.EmitInProgress();
 
-        foreach (var evt in stream.OutputItemMessage($"The result is: {toolOutput.Output}"))
+        foreach (var evt in stream.EmitOutputItemMessage($"The result is: {toolOutput.Output}"))
             yield return evt;
 
         yield return stream.EmitCompleted();
@@ -856,7 +856,7 @@ public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
         yield return stream.EmitInProgress();
 
         var args = JsonSerializer.Serialize(new { location = "Seattle" });
-        foreach (var evt in stream.OutputItemFunctionCall("get_weather", "call_weather_1", args))
+        foreach (var evt in stream.EmitOutputItemFunctionCall("call_weather_1", "get_weather", args))
             yield return evt;
 
         yield return stream.EmitCompleted();
@@ -869,7 +869,7 @@ public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
 When your handler itself executes a tool and includes the output in the response (no client round-trip):
 
 ```csharp
-foreach (var evt in stream.OutputItemFunctionCallOutput("call_weather_1", BinaryData.FromString(weatherJson)))
+foreach (var evt in stream.EmitOutputItemFunctionCallOutput("call_weather_1", BinaryData.FromString(weatherJson)))
     yield return evt;
 ```
 
@@ -886,11 +886,11 @@ yield return stream.EmitCreated();
 yield return stream.EmitInProgress();
 
 // Output 0: Reasoning
-foreach (var evt in stream.OutputItemReasoningItem("Let me think about this..."))
+foreach (var evt in stream.EmitOutputItemReasoningItem("Let me think about this..."))
     yield return evt;
 
 // Output 1: Message with the answer
-foreach (var evt in stream.OutputItemMessage("The answer is 42."))
+foreach (var evt in stream.EmitOutputItemMessage("The answer is 42."))
     yield return evt;
 
 yield return stream.EmitCompleted();
@@ -919,11 +919,11 @@ yield return stream.EmitCreated();
 yield return stream.EmitInProgress();
 
 // Output 0
-foreach (var evt in stream.OutputItemMessage("First message."))
+foreach (var evt in stream.EmitOutputItemMessage("First message."))
     yield return evt;
 
 // Output 1
-foreach (var evt in stream.OutputItemMessage("Second message."))
+foreach (var evt in stream.EmitOutputItemMessage("Second message."))
     yield return evt;
 
 yield return stream.EmitCompleted();
@@ -935,12 +935,12 @@ The library provides specialised builders for each tool call type. Each also has
 
 | Builder | Factory Method (`Add*`) | Builder Lifecycle | Sub-Item Convenience |
 |---|---|---|---|
-| `OutputItemCodeInterpreterCallBuilder` | `AddOutputItemCodeInterpreterCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitInterpreting()` → `EmitCodeDelta()` → `EmitCodeDone()` → `EmitCompleted()` → `EmitDone()` | `Code(string\|IAsyncEnumerable<string>)` |
+| `OutputItemCodeInterpreterCallBuilder` | `AddOutputItemCodeInterpreterCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitInterpreting()` → `EmitCodeDelta()` → `EmitCodeDone()` → `EmitCompleted()` → `EmitDone()` | `EmitCode(string\|IAsyncEnumerable<string>)` |
 | `OutputItemFileSearchCallBuilder` | `AddOutputItemFileSearchCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitSearching()` → `EmitCompleted()` → `EmitDone()` | — |
 | `OutputItemWebSearchCallBuilder` | `AddOutputItemWebSearchCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitSearching()` → `EmitCompleted()` → `EmitDone()` | — |
-| `OutputItemImageGenCallBuilder` | `AddOutputItemImageGenCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitGenerating()` → `EmitPartialImage()` → `EmitCompleted()` → `EmitDone(result)` | — |
-| `OutputItemMcpCallBuilder` | `AddOutputItemMcpCall(serverLabel, name)` | `EmitAdded()` → `EmitInProgress()` → `EmitArgumentsDelta()` → `EmitArgumentsDone()` → `EmitCompleted()` / `EmitFailed()` → `EmitDone()` | `Arguments(string\|IAsyncEnumerable<string>)` |
-| `OutputItemCustomToolCallBuilder` | `AddOutputItemCustomToolCall(callId, name)` | `EmitAdded()` → `EmitInputDelta()` → `EmitInputDone()` → `EmitDone()` | `Input(string\|IAsyncEnumerable<string>)` |
+| `OutputItemImageGenerationCallBuilder` | `AddOutputItemImageGenerationCall()` | `EmitAdded()` → `EmitInProgress()` → `EmitGenerating()` → `EmitPartialImage()` → `EmitCompleted()` → `EmitDone(resultBase64)` | — |
+| `OutputItemMcpCallBuilder` | `AddOutputItemMcpCall(serverLabel, name)` | `EmitAdded()` → `EmitInProgress()` → `EmitArgumentsDelta()` → `EmitArgumentsDone()` → `EmitCompleted()` / `EmitFailed()` → `EmitDone()` | `EmitArguments(string\|IAsyncEnumerable<string>)` |
+| `OutputItemCustomToolCallBuilder` | `AddOutputItemCustomToolCall(callId, name)` | `EmitAdded()` → `EmitInputDelta()` → `EmitInputDone()` → `EmitDone()` | `EmitInput(string\|IAsyncEnumerable<string>)` |
 
 Each builder enforces its own lifecycle ordering — follow the method progression from left to right.
 
@@ -950,31 +950,26 @@ For simple output items that only need an added → done pair, convenience gener
 
 | Convenience Method | Description |
 |---|---|
-| `OutputItemFunctionCallOutput(callId, output)` | Server-side tool execution result |
-| `OutputItemStructuredOutputs(output)` | Arbitrary structured JSON data |
-| `OutputItemImageGenCall(resultBase64)` | Image generation result (with status transitions) |
-| `OutputItemComputerCall(callId, action, pendingSafetyChecks, status)` | Computer tool call |
-| `OutputItemComputerCallOutput(callId, output)` | Computer tool call output |
-| `OutputItemLocalShellCall(callId, action, status)` | Local shell tool call |
-| `OutputItemLocalShellCallOutput(output)` | Local shell tool call output |
-| `OutputItemFunctionShellCall(callId, action, status, environment)` | Function shell call |
-| `OutputItemFunctionShellCallOutput(callId, status, output, maxOutputLength?)` | Function shell call output |
-| `OutputItemApplyPatchCall(callId, status, operation)` | Apply-patch tool call |
-| `OutputItemApplyPatchCallOutput(callId, status)` | Apply-patch tool call output |
-| `OutputItemCustomToolCallOutput(callId, output)` | Custom tool call output |
-| `OutputItemMcpApprovalRequest(serverLabel, name, arguments)` | MCP approval request |
-| `OutputItemMcpApprovalResponse(approvalRequestId, approve)` | MCP approval response |
-| `OutputItemCompaction(encryptedContent)` | Compaction item |
+| `EmitOutputItemFunctionCallOutput(callId, output)` | Server-side tool execution result |
+| `EmitOutputItemStructuredOutputs(output)` | Arbitrary structured JSON data |
+| `EmitOutputItemImageGenerationCall(resultBase64)` | Image generation result (with status transitions) |
+| `EmitOutputItemComputerCall(callId, action, pendingSafetyChecks, status)` | Computer tool call |
+| `EmitOutputItemComputerCallOutput(callId, output)` | Computer tool call output |
+| `EmitOutputItemApplyPatchCall(callId, status, operation)` | Apply-patch tool call |
+| `EmitOutputItemApplyPatchCallOutput(callId, status)` | Apply-patch tool call output |
+| `EmitOutputItemCustomToolCallOutput(callId, output)` | Custom tool call output |
+| `EmitOutputItemMcpApprovalRequest(serverLabel, name, arguments)` | MCP approval request |
+| `EmitOutputItemMcpApprovalResponse(approvalRequestId, approved)` | MCP approval response |
 
 Example:
 
 ```csharp
 // Emit a function call output (no deltas — just added + done)
-foreach (var evt in stream.OutputItemFunctionCallOutput("call_1", BinaryData.FromString(resultJson)))
+foreach (var evt in stream.EmitOutputItemFunctionCallOutput("call_1", BinaryData.FromString(resultJson)))
     yield return evt;
 
 // Emit a structured JSON payload
-foreach (var evt in stream.OutputItemStructuredOutputs(BinaryData.FromObjectAsJson(new { score = 0.95 })))
+foreach (var evt in stream.EmitOutputItemStructuredOutputs(BinaryData.FromObjectAsJson(new { score = 0.95 })))
     yield return evt;
 ```
 
@@ -982,7 +977,7 @@ For fine-grained control, use the corresponding `Add*()` builder factory and cal
 
 ### MCP Terminal State
 
-For MCP tool calls, `EmitCompleted()` and `EmitFailed()` on `OutputItemMcpCallBuilder` record the terminal status so that `EmitDone()` sets the correct `MCPToolCallStatus` on the output item. If neither is called, `EmitDone()` defaults to `Completed`.
+For MCP tool calls, `EmitCompleted()` and `EmitFailed()` on `OutputItemMcpCallBuilder` record the terminal status so that `EmitDone()` sets the correct `McpToolCallStatus` on the output item. If neither is called, `EmitDone()` defaults to `Completed`.
 
 ```csharp
 var mcp = stream.AddOutputItemMcpCall("my-server", "tool_name");
@@ -1009,8 +1004,8 @@ Access the client's input via `context.GetInputItemsAsync()`:
 var inputItems = await context.GetInputItemsAsync(cancellationToken: ct);
 
 // Check for specific input types
-var textMessages = inputItems.OfType<ItemMessage>();
-var functionOutputs = inputItems.OfType<FunctionCallOutputItemParam>();
+var textMessages = inputItems.OfType<MessageResponseItem>();
+var functionOutputs = inputItems.OfType<FunctionCallOutputResponseItem>();
 ```
 
 Or use `context.GetInputTextAsync()` when you only need the text content:
@@ -1019,7 +1014,7 @@ Or use `context.GetInputTextAsync()` when you only need the text content:
 var text = await context.GetInputTextAsync(cancellationToken: ct);
 ```
 
-The `CreateResponse` object also provides:
+The `CreateResponseOptions` object also provides:
 - `request.Model` — the requested model name
 - `request.Instructions` — system instructions
 - `request.Tools` — registered tool definitions
@@ -1028,26 +1023,25 @@ The `CreateResponse` object also provides:
 - `request.Stream` — whether SSE streaming was requested
 - `request.Background` — whether background mode was requested
 
-### Expanding Message Content
+### Reading Message Content
 
-To access typed content parts from an `ItemMessage` (e.g., in resolved input items or history), use `GetContentExpanded()`:
+To access content parts from a `MessageResponseItem` (e.g., in resolved input items or history), use its `Content` property and switch on `ResponseContentPart.Kind`:
 
 ```csharp
 var inputItems = await context.GetInputItemsAsync(cancellationToken);
-foreach (var item in inputItems.OfType<ItemMessage>())
+foreach (var item in inputItems.OfType<MessageResponseItem>())
 {
-    var contentParts = item.GetContentExpanded();
-    foreach (var part in contentParts)
+    foreach (var part in item.Content)
     {
-        if (part is MessageContentInputTextContent textContent)
+        if (part.Kind == ResponseContentPartKind.InputText)
         {
-            Console.WriteLine(textContent.Text);
+            Console.WriteLine(part.Text);
         }
     }
 }
 ```
 
-This complements the context-level helpers (`GetInputItemsAsync`, `GetInputTextAsync`) — they resolve and return input items from the `ResponseContext`, while `GetContentExpanded` operates on individual `ItemMessage` instances.
+This complements the context-level helpers (`GetInputItemsAsync`, `GetInputTextAsync`) — they resolve and return input items from the `ResponseContext`, while `Content` exposes the parts of an individual `MessageResponseItem`.
 
 ---
 
@@ -1116,8 +1110,8 @@ cancellation token for a final checkpoint after cancellation has already fired.
 `TextResponse` handlers use `return new TextResponse(...)` and pass cancellation through the delegate's `ct` parameter. No `[EnumeratorCancellation]` is needed:
 
 ```csharp
-public override IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context, CancellationToken cancellationToken)
+public override IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context, CancellationToken cancellationToken)
 {
     return new TextResponse(context, request,
         createText: async ct =>
@@ -1147,8 +1141,8 @@ return new TextResponse(context, request,
 **Use `[EnumeratorCancellation]` on the cancellation token parameter** — this is required for `IAsyncEnumerable` to propagate cancellation correctly with `yield return`.
 
 ```csharp
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context,
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context,
     [EnumeratorCancellation] CancellationToken cancellationToken)
 {
     var stream = new ResponseEventStream(context, request);
@@ -1201,8 +1195,8 @@ a `failed` terminal just because shutdown fired — check the shutdown surface f
 **Option A — Emit `response.incomplete`** (clients can resume with `previous_response_id`):
 
 ```csharp
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context,
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context,
     [EnumeratorCancellation] CancellationToken cancellationToken)
 {
     var stream = new ResponseEventStream(context, request);
@@ -1325,9 +1319,9 @@ When `store=true` (the default), the library persists the response to durable st
 |------|----------------------|----------------------|---------------------|
 | Non-streaming, non-background | Phase 1 (create) or Phase 2 (finalize) | Nothing — handler already produced its response | **HTTP error** carrying the *original* storage error (e.g. `500` `storage_error`, or `400` for a non-retryable bad request); no dangling response is returned |
 | Streaming, non-background | Before yielding the terminal event | Nothing — handler already emitted terminal | Terminal event replaced with `response.failed` |
-| Background, non-streaming | Phase 1 (CreateResponse): before response returned to client | `CancellationToken` fires (`OperationCanceledException`) | HTTP 500 error (pre-creation failure) |
+| Background, non-streaming | Phase 1 (CreateResponseOptions): before response returned to client | `CancellationToken` fires (`OperationCanceledException`) | HTTP 500 error (pre-creation failure) |
 | Background, non-streaming | Phase 2 (UpdateResponse): after handler completes | Nothing — handler already finished | `GET` returns `status: "failed"` |
-| Background, streaming | Phase 1 (CreateResponse): before `response.created` sent | `CancellationToken` fires (`OperationCanceledException`) | Standalone `error` SSE event |
+| Background, streaming | Phase 1 (CreateResponseOptions): before `response.created` sent | `CancellationToken` fires (`OperationCanceledException`) | Standalone `error` SSE event |
 | Background, streaming | Phase 2 (UpdateResponse): after terminal event streamed | Nothing — handler already finished | `response.failed` SSE event replaces original terminal |
 
 **Key points for handler authors:**
@@ -1378,7 +1372,7 @@ throw new BadRequestException("Unsupported model", "model");
 **Why the library doesn't auto-complete**:
 - A silent completion could mask bugs — the handler may have forgotten to emit output
 - The library fails loudly so programming errors surface during development
-- Allows passing `ResponseUsage` data (see [Token Usage Reporting](#token-usage-reporting) below)
+- Allows passing `ResponseTokenUsage` data (see [Token Usage Reporting](#token-usage-reporting) below)
 - Lets you choose the right terminal status (`completed`, `failed`, or `incomplete`)
 - Makes handler intent unambiguous to readers of your code
 
@@ -1398,14 +1392,14 @@ var message = stream.AddOutputItemMessage();
 // ... partial output ...
 yield return message.EmitDone();
 
-yield return stream.EmitIncomplete(ResponseIncompleteDetailsReason.MaxOutputTokens);
+yield return stream.EmitIncomplete(ResponseIncompleteStatusReason.MaxOutputTokens);
 ```
 
 The `incomplete` status is **handler-driven** — the library does not automatically detect truncation. Your handler decides when to signal it.
 
 ### Token Usage Reporting
 
-All three terminal methods accept an optional `ResponseUsage?` parameter for reporting token consumption. If no usage is provided, the `usage` field is omitted from the response.
+All three terminal methods accept an optional `ResponseTokenUsage?` parameter for reporting token consumption. If no usage is provided, the `usage` field is omitted from the response.
 
 ```csharp
 // Completed with usage
@@ -1415,18 +1409,20 @@ yield return stream.EmitCompleted(usage);
 yield return stream.EmitFailed(ResponseErrorCode.ServerError, "Error message", usage);
 
 // Incomplete with usage
-yield return stream.EmitIncomplete(ResponseIncompleteDetailsReason.MaxOutputTokens, usage);
+yield return stream.EmitIncomplete(ResponseIncompleteStatusReason.MaxOutputTokens, usage);
 ```
 
-Create `ResponseUsage` directly:
+Create `ResponseTokenUsage` (from the `OpenAI.Responses` namespace) with an object initializer:
 
 ```csharp
-var usage = new ResponseUsage(
-    inputTokens: 150,
-    inputTokensDetails: new ResponseUsageInputTokensDetails(cachedTokens: 0),
-    outputTokens: 42,
-    outputTokensDetails: new ResponseUsageOutputTokensDetails(reasoningTokens: 0),
-    totalTokens: 192);
+var usage = new ResponseTokenUsage
+{
+    InputTokenCount = 150,
+    InputTokenDetails = new ResponseInputTokenUsageDetails { CachedTokenCount = 0 },
+    OutputTokenCount = 42,
+    OutputTokenDetails = new ResponseOutputTokenUsageDetails { ReasoningTokenCount = 0 },
+    TotalTokenCount = 192,
+};
 yield return stream.EmitCompleted(usage);
 ```
 
@@ -1441,8 +1437,8 @@ Handlers that proxy to an LLM and receive token counts should pass them through.
 The `ResponseContext` exposes the full raw JSON request body via `context.RawBody`:
 
 ```csharp
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context,
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context,
     [EnumeratorCancellation] CancellationToken cancellationToken)
 {
     // Access the raw JSON request body
@@ -1465,7 +1461,7 @@ public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
 
 | Property | Type | Description |
 |---|---|---|
-| `context.RawBody` | `BinaryData?` | The full raw JSON request body, including any custom extension fields not present in the typed `CreateResponse` model |
+| `context.RawBody` | `BinaryData?` | The full raw JSON request body, including any custom extension fields not present in the typed `CreateResponseOptions` model |
 
 **Notes**:
 - Returns `null` in test contexts where no HTTP request is available (e.g., unit tests using `ResponseContext`).
@@ -1478,16 +1474,18 @@ public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `DefaultModel` | `string?` | `null` | Default model when `model` is omitted from `CreateResponse`. Falls back to `""` if null |
+| `DefaultModel` | `string?` | `null` | Default model when `model` is omitted from `CreateResponseOptions`. Falls back to `""` if null |
 | `DefaultFetchHistoryCount` | `int` | `-1` | Maximum number of history items to resolve when `GetHistoryAsync()` is called; `-1` fetches all history. Controls the `limit` parameter passed to `ResponsesProvider.GetHistoryItemIdsAsync` |
-| `ResilientBackground` | `bool` | `false` | Opts background responses into crash-recoverable re-invocation when `store=true` and `background=true` |
-| `SteerableConversations` | `bool` | `false` | Allows a new turn to queue behind an active conversation and drain as a steered turn. Requires `ResilientBackground=true` or explicit `SetResilientTasksEnabled()` |
+| `IsResilientBackgroundEnabled` | `bool` | `false` | Opts background responses into crash-recoverable re-invocation when `store=true` and `background=true` |
+| `IsSteeringEnabled` | `bool` | `false` | Allows a new turn to queue behind an active conversation and drain as a steered turn. Automatically enables the Core task runtime without requiring `IsResilientBackgroundEnabled` |
 | `ResponseAcceptor` | delegate | `null` | Optional hook for customizing the `queued` response returned to a POST that was queued behind an active steerable conversation |
 
-The Core resilient-task runtime is disabled by default. `ResilientBackground=true`
-enables it automatically. Without either `ResilientBackground` or an explicit
-`SetResilientTasksEnabled()` call, `store=true` requests run in-process and are not
-recovered after an ungraceful crash.
+The Core resilient-task runtime is disabled by default. Either Responses feature flag
+enables it automatically. Without `IsResilientBackgroundEnabled` or `IsSteeringEnabled`,
+`store=true` Responses requests run in-process and are not recovered after an
+ungraceful crash, even if Invocations independently opts in to Core tasks.
+Steering-only mode tracks stored requests durably
+but does not re-invoke interrupted background handlers.
 
 **Platform environment variables** (read once at startup via `FoundryEnvironment`):
 
@@ -1500,11 +1498,11 @@ recovered after an ungraceful crash.
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `EventStreamTtl` | `TimeSpan` | 10 minutes | Per-event SSE replay buffer retention. Each event is available for replay for this duration from when it was emitted. See [TTL Eviction](#ttl-eviction) |
+| `EventStreamTimeToLive` | `TimeSpan` | 10 minutes | Per-event SSE replay buffer retention. Each event is available for replay for this duration from when it was emitted. See [TTL Eviction](#ttl-eviction) |
 
 ### Model Resolution
 
-The `model` field is optional on `CreateResponse`. When omitted, the library resolves it in priority order:
+The `model` field is optional on `CreateResponseOptions`. When omitted, the library resolves it in priority order:
 
 1. **Request-level**: `request.Model` (from the JSON payload)
 2. **Server default**: `ResponsesServerOptions.DefaultModel`
@@ -1521,8 +1519,8 @@ services.AddResponsesServer(options =>
 
 The library automatically stamps output items with contextual metadata:
 
-- **`ResponseId`**: Every `OutputItem` gets its `ResponseId` set to the current response ID. If you set it explicitly in your handler, your value takes precedence.
-- **`AgentReference`**: When `CreateResponse.AgentReference` is set, it is propagated to every `OutputItem.AgentReference`. If you set it explicitly in your handler, your value takes precedence.
+- **`ResponseId`**: Every `ResponseItem` gets its `ResponseId` set to the current response ID. If you set it explicitly in your handler, your value takes precedence.
+- **`AgentReference`**: When the request carries an `agent_reference`, it is propagated to every `ResponseItem.AgentReference`. If you set it explicitly in your handler, your value takes precedence.
 
 This happens transparently — no handler code is needed.
 
@@ -1564,8 +1562,8 @@ The library sets baggage items on the activity for `POST /responses` requests. H
 ```csharp
 using System.Diagnostics;
 
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context,
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context,
     [EnumeratorCancellation] CancellationToken cancellationToken)
 {
     var activity = Activity.Current;
@@ -1617,7 +1615,7 @@ The default in-memory response store retains response data indefinitely. Only ev
 ```csharp
 builder.Services.Configure<InMemoryProviderOptions>(opts =>
 {
-    opts.EventStreamTtl = TimeSpan.FromMinutes(30);  // SSE replay available for 30 min
+    opts.EventStreamTimeToLive = TimeSpan.FromMinutes(30);  // SSE replay available for 30 min
 });
 ```
 
@@ -1646,7 +1644,7 @@ The `X-Accel-Buffering: no` response header is automatically set on SSE streams 
 ## Resilience
 
 The framework re-invokes your handler when the server crashes mid-response if
-`ResponsesServerOptions.ResilientBackground = true` and the request had
+`ResponsesServerOptions.IsResilientBackgroundEnabled = true` and the request had
 `store=true, background=true`. What that re-invocation gives you, what you have
 to do to take advantage of it, and how clients reconcile a multi-attempt stream
 is the **recovery contract**.
@@ -1717,7 +1715,7 @@ Semantics:
 
 - **Deterministic + developer-driven.** Checkpoints happen only where you yield one.
 - **Backpressured.** The handler is suspended at the yield until the provider write completes.
-- **No-op unless resilient background.** The signal is dropped outside `ResilientBackground=true`, `store=true`, `background=true`.
+- **No-op unless resilient background.** The signal is dropped outside `IsResilientBackgroundEnabled=true`, `store=true`, `background=true`.
 - **Idempotent.** A byte-identical snapshot is skipped.
 - **Failures swallowed.** Provider errors are logged and recovery falls back to the previous snapshot.
 - **After terminal.** A checkpoint after a terminal event is dropped; the terminal write is authoritative.
@@ -1744,14 +1742,14 @@ but never sent to clients.
 
 | Facility | Scope / lifetime | Visible to client? | Use for |
 |---|---|---|---|
-| `ResponseObject.Metadata` | Single response; client-owned | **Yes** | Values the caller set and expects back on the response. |
+| `ResponseResult.Metadata` | Single response; client-owned | **Yes** | Values the caller set and expects back on the response. |
 | `internal_metadata` | Single turn; framework-internal | **No** — stripped on egress | Per-turn bookkeeping you want persisted with the response for recovery. |
 | `FoundryStateStore` | Application-defined scope; survives crash and spans turns | **No** | Cross-turn / cross-crash resume state: phase watermarks, turn counts, side-effect fences. |
 
 **Rule of thumb:** need it in a later turn or recovery →
 `FoundryStateStore`; need it only to reconstruct this response on crash
 recovery → `internal_metadata` plus `stream.Checkpoint()`; need it visible to the
-client → `ResponseObject.Metadata`.
+client → `ResponseResult.Metadata`.
 
 ### Default Pattern (recovery-aware)
 
@@ -1759,7 +1757,7 @@ A recovery-aware handler uses the same first events on fresh and recovered
 entries: `EmitCreated()` followed by `EmitInProgress()`. The difference is the
 stream seed. On recovery, seed from `context.PersistedResponse` or a resumption
 response built from upstream state. On fresh entry, seed from the incoming
-`CreateResponse` request.
+`CreateResponseOptions` request.
 
 Then apply the cancellation contract from [Cancellation](#cancellation): check
 shutdown first, call `ExitForRecoveryAsync()` for resilient deferral, distinguish
@@ -1804,7 +1802,7 @@ false marker means no prior side effect is known.
 
 ### Resumption Response Construction
 
-The resumption response is the `ResponseObject` you seed into
+The resumption response is the `ResponseResult` you seed into
 `ResponseEventStream` on a recovered entry; its `Output` is the client-visible
 reset point. If you used framework checkpoints, `context.PersistedResponse`
 already contains the committed items and can be used as-is. If the snapshot or
@@ -1827,18 +1825,18 @@ The cancellation contract composes with recovery:
 
 | Option | Default | Description |
 |---|---|---|
-| `ResilientBackground` | `false` | Opt into crash-recoverable background responses. |
-| `SteerableConversations` | `false` | Multi-turn conversation steering; independent of resilience. |
+| `IsResilientBackgroundEnabled` | `false` | Opt into crash-recoverable background responses. |
+| `IsSteeringEnabled` | `false` | Multi-turn conversation steering; independent of resilience. |
 
 See the [Resilient Responses Developer Guide](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.Responses/docs/resilient-responses-developer-guide.md)
-for the configuration matrix (`store` × `background` × `ResilientBackground`),
+for the configuration matrix (`store` × `background` × `IsResilientBackgroundEnabled`),
 the recovery + steering surface, and client-side reconciliation rules.
 
 ---
 
 ## Steering API
 
-Steering (`SteerableConversations = true`) lets a new turn arrive on an
+Steering (`IsSteeringEnabled = true`) lets a new turn arrive on an
 already-active conversation. The framework queues the new turn, cancels the
 in-progress turn via the handler's `CancellationToken`, and then re-invokes the
 handler to drain the queued input. The handler-facing surface is:
@@ -1911,7 +1909,7 @@ Every builder follows `EmitAdded()` → work → `EmitDone()`. If you forget `Em
 If your `ResponseEventStream` handler does no async work, the compiler requires at least one `await`. Use `await Task.CompletedTask` at the top:
 
 ```csharp
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(...)
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(...)
 {
     await Task.CompletedTask;
     // ... synchronous work with yield return ...
@@ -1932,7 +1930,7 @@ builder.Services.AddScoped<ResponseHandler, MyStatefulHandler>();
 
 ### 9. Prefer Convenience Generators Over Builders
 
-Start with `OutputItemMessage(...)` and other convenience generators. Drop down to `AddOutputItemMessage()` builders only when you need fine-grained control.
+Start with `EmitOutputItemMessage(...)` and other convenience generators. Drop down to `AddOutputItemMessage()` builders only when you need fine-grained control.
 
 ### 10. Let the Library Handle Mode Negotiation
 
@@ -1948,13 +1946,13 @@ When using `ResponseEventStream` with `yield return`, you must annotate the canc
 
 ```csharp
 // ❌ Cancellation won't propagate correctly
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context,
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context,
     CancellationToken cancellationToken)
 
 // ✅ Correct
-public async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-    CreateResponse request, ResponseContext context,
+public async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request, ResponseContext context,
     [EnumeratorCancellation] CancellationToken cancellationToken)
 ```
 
@@ -2025,30 +2023,30 @@ yield return stream.EmitCompleted();
 
 ### Omitting Output Items from Terminal Response (Raw Events)
 
-When emitting raw events (without `ResponseEventStream` builders), each `response.*` event **fully replaces** the library's tracked `ResponseObject` with the event's embedded `ResponseObject`. If the terminal `response.completed` has empty output, accumulated `output_item.added/done` items are lost. Additionally, the handler **must** set the correct `Status` on the `ResponseObject` before yielding a terminal event — the library validates but never auto-sets terminal status.
+When emitting raw events (without `ResponseEventStream` builders), each `response.*` event **fully replaces** the library's tracked `ResponseResult` with the event's embedded `ResponseResult`. If the terminal `response.completed` has empty output, accumulated `output_item.added/done` items are lost. Additionally, the handler **must** set the correct `Status` on the `ResponseResult` before yielding a terminal event — the library validates but never auto-sets terminal status.
 
 ```csharp
 // ❌ Terminal response has empty output — items accumulated via output_item.added are lost
-var response = new ResponseObject(ctx.ResponseId, "test-model");
-yield return new ResponseCreatedEvent(0, response);
-yield return new ResponseOutputItemAddedEvent(0, 0, msg);
-yield return new ResponseCompletedEvent(0, response); // response.Output is still empty!
+var response = new ResponseResult(ctx.ResponseId, "test-model");
+yield return new StreamingResponseCreatedUpdate(0, response);
+yield return new StreamingResponseOutputItemAddedUpdate(0, 0, msg);
+yield return new StreamingResponseCompletedUpdate(0, response); // response.Output is still empty!
 
 // ❌ Status not set — library validates and emits response.failed
-var response = new ResponseObject(ctx.ResponseId, "test-model");
-yield return new ResponseCreatedEvent(0, response);
-yield return new ResponseCompletedEvent(0, response); // Status is still null!
+var response = new ResponseResult(ctx.ResponseId, "test-model");
+yield return new StreamingResponseCreatedUpdate(0, response);
+yield return new StreamingResponseCompletedUpdate(0, response); // Status is still null!
 
 // ✅ Include output items and set Status in the terminal response
-var response = new ResponseObject(ctx.ResponseId, "test-model");
-yield return new ResponseCreatedEvent(0, response);
-yield return new ResponseOutputItemAddedEvent(0, 0, msg);
+var response = new ResponseResult(ctx.ResponseId, "test-model");
+yield return new StreamingResponseCreatedUpdate(0, response);
+yield return new StreamingResponseOutputItemAddedUpdate(0, 0, msg);
 
-var completedResponse = new ResponseObject(ctx.ResponseId, "test-model");
+var completedResponse = new ResponseResult(ctx.ResponseId, "test-model");
 completedResponse.Output.Add(msg);              // Handler is source of truth
 completedResponse.Status = ResponseStatus.Completed;
 completedResponse.CompletedAt = DateTimeOffset.UtcNow;
-yield return new ResponseCompletedEvent(0, completedResponse);
+yield return new StreamingResponseCompletedUpdate(0, completedResponse);
 ```
 
 **Note**: This only applies to raw event construction. When using `ResponseEventStream` builders (e.g., `stream.EmitCompleted()`), the library automatically includes all accumulated output items in the terminal response — no additional work is needed.

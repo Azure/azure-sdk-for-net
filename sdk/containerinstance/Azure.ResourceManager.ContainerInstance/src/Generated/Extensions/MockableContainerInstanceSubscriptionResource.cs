@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerGroupData, ContainerGroupResource>(new ContainerGroupDataAsyncCollectionResultOfT(ContainerGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroups"), data => new ContainerGroupResource(Client, data));
+            return new AsyncPageableWrapper<ContainerGroupData, ContainerGroupResource>(new ContainerGroups.GetAllAsyncCollectionResultOfT(ContainerGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroups"), data => new ContainerGroupResource(Client, data));
         }
 
         /// <summary>
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerGroupData, ContainerGroupResource>(new ContainerGroupDataCollectionResultOfT(ContainerGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroups"), data => new ContainerGroupResource(Client, data));
+            return new PageableWrapper<ContainerGroupData, ContainerGroupResource>(new ContainerGroups.GetAllCollectionResultOfT(ContainerGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroups"), data => new ContainerGroupResource(Client, data));
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NGroupData, NGroupResource>(new NGroupDataAsync0CollectionResultOfT(NGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetNGroups"), data => new NGroupResource(Client, data));
+            return new AsyncPageableWrapper<NGroupData, NGroupResource>(new NGroups.GetAllAsyncCollectionResultOfT(NGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetNGroups"), data => new NGroupResource(Client, data));
         }
 
         /// <summary>
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NGroupData, NGroupResource>(new NGroupData0CollectionResultOfT(NGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetNGroups"), data => new NGroupResource(Client, data));
+            return new PageableWrapper<NGroupData, NGroupResource>(new NGroups.GetAllCollectionResultOfT(NGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetNGroups"), data => new NGroupResource(Client, data));
         }
 
         /// <summary>
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerGroupProfileData, ContainerGroupProfileResource>(new ContainerGroupProfileDataAsync0CollectionResultOfT(CGProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroupProfiles"), data => new ContainerGroupProfileResource(Client, data));
+            return new AsyncPageableWrapper<ContainerGroupProfileData, ContainerGroupProfileResource>(new CGProfiles.GetBySubscriptionAsyncCollectionResultOfT(CGProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroupProfiles"), data => new ContainerGroupProfileResource(Client, data));
         }
 
         /// <summary>
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerGroupProfileData, ContainerGroupProfileResource>(new ContainerGroupProfileData0CollectionResultOfT(CGProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroupProfiles"), data => new ContainerGroupProfileResource(Client, data));
+            return new PageableWrapper<ContainerGroupProfileData, ContainerGroupProfileResource>(new CGProfiles.GetBySubscriptionCollectionResultOfT(CGProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroupProfiles"), data => new ContainerGroupProfileResource(Client, data));
         }
 
         /// <summary>
@@ -256,7 +256,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerGroupSandboxData, ContainerGroupSandboxResource>(new ContainerGroupSandboxDataAsyncCollectionResultOfT(SandboxGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroupSandboxes"), data => new ContainerGroupSandboxResource(Client, data));
+            return new AsyncPageableWrapper<ContainerGroupSandboxData, ContainerGroupSandboxResource>(new SandboxGroups.GetBySubscriptionAsyncCollectionResultOfT(SandboxGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroupSandboxes"), data => new ContainerGroupSandboxResource(Client, data));
         }
 
         /// <summary>
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerGroupSandboxData, ContainerGroupSandboxResource>(new ContainerGroupSandboxDataCollectionResultOfT(SandboxGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroupSandboxes"), data => new ContainerGroupSandboxResource(Client, data));
+            return new PageableWrapper<ContainerGroupSandboxData, ContainerGroupSandboxResource>(new SandboxGroups.GetBySubscriptionCollectionResultOfT(SandboxGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableContainerInstanceSubscriptionResource.GetContainerGroupSandboxes"), data => new ContainerGroupSandboxResource(Client, data));
         }
 
         /// <summary>
@@ -313,7 +313,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerInstanceUsageAsyncCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetUsagesWithLocation");
+            return new Location.GetUsagesWithLocationAsyncCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetUsagesWithLocation");
         }
 
         /// <summary>
@@ -342,7 +342,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerInstanceUsageCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetUsagesWithLocation");
+            return new Location.GetUsagesWithLocationCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetUsagesWithLocation");
         }
 
         /// <summary>
@@ -371,7 +371,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CachedImagesAsyncCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetCachedImagesWithLocation");
+            return new Location.GetCachedImagesWithLocationAsyncCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetCachedImagesWithLocation");
         }
 
         /// <summary>
@@ -400,7 +400,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CachedImagesCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetCachedImagesWithLocation");
+            return new Location.GetCachedImagesWithLocationCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetCachedImagesWithLocation");
         }
 
         /// <summary>
@@ -429,7 +429,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerCapabilitiesAsyncCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetCapabilitiesWithLocation");
+            return new Location.GetCapabilitiesWithLocationAsyncCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetCapabilitiesWithLocation");
         }
 
         /// <summary>
@@ -458,7 +458,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerCapabilitiesCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetCapabilitiesWithLocation");
+            return new Location.GetCapabilitiesWithLocationCollectionResultOfT(LocationRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableContainerInstanceSubscriptionResource.GetCapabilitiesWithLocation");
         }
     }
 }

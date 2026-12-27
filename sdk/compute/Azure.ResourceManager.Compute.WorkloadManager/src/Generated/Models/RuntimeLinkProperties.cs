@@ -31,19 +31,25 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> Initializes a new instance of <see cref="RuntimeLinkProperties"/>. </summary>
         /// <param name="orchestratorBindingResourceId"> The sibling runtime binding that provides orchestration. </param>
         /// <param name="executionBindingResourceId"> The optional sibling runtime binding that provides execution. </param>
+        /// <param name="subnetResourceId"> The dedicated managed virtual node pool subnet in the bindings' shared virtual network. Required for customer networks; otherwise uses the space-owned subnet. Immutable after creation. </param>
         /// <param name="integrationProfile"> The provider integration identity configuration. </param>
-        /// <param name="capacityProfile"> The mutable capacity policy for the runtime composition. </param>
+        /// <param name="capacityProfile"> Accepted capacity intent only. </param>
         /// <param name="provisioningState"> The provisioning state of the runtime link. </param>
         /// <param name="providerResourceId"> The provider resource that realizes the runtime composition. </param>
+        /// <param name="state"> Runtime-link readiness, independent of provisioning success. </param>
+        /// <param name="message"> Actionable detail when the link is not ready. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RuntimeLinkProperties(ResourceIdentifier orchestratorBindingResourceId, ResourceIdentifier executionBindingResourceId, RuntimeLinkIntegrationProfile integrationProfile, RuntimeLinkCapacityProfile capacityProfile, WorkloadManagerProvisioningState? provisioningState, ResourceIdentifier providerResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RuntimeLinkProperties(ResourceIdentifier orchestratorBindingResourceId, ResourceIdentifier executionBindingResourceId, ResourceIdentifier subnetResourceId, RuntimeLinkIntegrationProfile integrationProfile, RuntimeLinkCapacityProfile capacityProfile, WorkloadManagerProvisioningState? provisioningState, ResourceIdentifier providerResourceId, RuntimeState? state, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OrchestratorBindingResourceId = orchestratorBindingResourceId;
             ExecutionBindingResourceId = executionBindingResourceId;
+            SubnetResourceId = subnetResourceId;
             IntegrationProfile = integrationProfile;
             CapacityProfile = capacityProfile;
             ProvisioningState = provisioningState;
             ProviderResourceId = providerResourceId;
+            State = state;
+            Message = message;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -53,10 +59,13 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> The optional sibling runtime binding that provides execution. </summary>
         public ResourceIdentifier ExecutionBindingResourceId { get; set; }
 
+        /// <summary> The dedicated managed virtual node pool subnet in the bindings' shared virtual network. Required for customer networks; otherwise uses the space-owned subnet. Immutable after creation. </summary>
+        public ResourceIdentifier SubnetResourceId { get; set; }
+
         /// <summary> The provider integration identity configuration. </summary>
         internal RuntimeLinkIntegrationProfile IntegrationProfile { get; set; }
 
-        /// <summary> The mutable capacity policy for the runtime composition. </summary>
+        /// <summary> Accepted capacity intent only. </summary>
         public RuntimeLinkCapacityProfile CapacityProfile { get; set; }
 
         /// <summary> The provisioning state of the runtime link. </summary>
@@ -64,6 +73,12 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <summary> The provider resource that realizes the runtime composition. </summary>
         public ResourceIdentifier ProviderResourceId { get; }
+
+        /// <summary> Runtime-link readiness, independent of provisioning success. </summary>
+        public RuntimeState? State { get; }
+
+        /// <summary> Actionable detail when the link is not ready. </summary>
+        public string Message { get; }
 
         /// <summary> The user-assigned identity used by the provider integration. </summary>
         public ResourceIdentifier IntegrationManagedIdentityResourceId

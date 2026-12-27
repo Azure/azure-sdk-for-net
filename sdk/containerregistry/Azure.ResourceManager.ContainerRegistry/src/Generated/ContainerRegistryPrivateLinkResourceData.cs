@@ -50,15 +50,5 @@ namespace Azure.ResourceManager.ContainerRegistry
                 return Properties is null ? default : Properties.GroupId;
             }
         }
-
-        /// <summary> The private link resource required member names. </summary>
-        [WirePath("properties.requiredMembers")]
-        public IReadOnlyList<string> RequiredMembers
-        {
-            get
-            {
-                return Properties is null ? default : Properties.RequiredMembers;
-            }
-        }
     }
 }

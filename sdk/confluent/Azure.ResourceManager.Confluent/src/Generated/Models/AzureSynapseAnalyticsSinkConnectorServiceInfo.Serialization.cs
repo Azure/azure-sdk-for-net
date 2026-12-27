@@ -14,11 +14,11 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The authentication info when auth_type is AzureSynapseAnalyticsSinkConnector. </summary>
-    public partial class AzureSynapseAnalyticsSinkConnectorServiceInfo : ConnectorServiceTypeInfoBase, IJsonModel<AzureSynapseAnalyticsSinkConnectorServiceInfo>
+    public partial class AzureSynapseAnalyticsSinkConnectorServiceInfo : ConfluentConnectorServiceTypeInfo, IJsonModel<AzureSynapseAnalyticsSinkConnectorServiceInfo>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ConnectorServiceTypeInfoBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override ConfluentConnectorServiceTypeInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AzureSynapseAnalyticsSinkConnectorServiceInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ConnectorServiceTypeInfoBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override ConfluentConnectorServiceTypeInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AzureSynapseAnalyticsSinkConnectorServiceInfo>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

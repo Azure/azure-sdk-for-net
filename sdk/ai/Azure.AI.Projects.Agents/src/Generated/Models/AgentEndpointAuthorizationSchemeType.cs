@@ -8,13 +8,15 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
-    internal readonly partial struct AgentEndpointAuthorizationSchemeType : IEquatable<AgentEndpointAuthorizationSchemeType>
+    public readonly partial struct AgentEndpointAuthorizationSchemeType : IEquatable<AgentEndpointAuthorizationSchemeType>
     {
         private readonly string _value;
         private const string EntraValue = "Entra";
         private const string BotServiceValue = "BotService";
         private const string BotServiceRbacValue = "BotServiceRbac";
         private const string BotServiceTenantValue = "BotServiceTenant";
+        /// <summary> Use the Autopilot's instance read policy to authorize inbound Activity Protocol messages. </summary>
+        private const string AccessBoundaryValue = "AccessBoundary";
 
         /// <summary> Initializes a new instance of <see cref="AgentEndpointAuthorizationSchemeType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -38,6 +40,9 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Gets the BotServiceTenant. </summary>
         public static AgentEndpointAuthorizationSchemeType BotServiceTenant { get; } = new AgentEndpointAuthorizationSchemeType(BotServiceTenantValue);
 
+        /// <summary> Use the Autopilot's instance read policy to authorize inbound Activity Protocol messages. </summary>
+        public static AgentEndpointAuthorizationSchemeType AccessBoundary { get; } = new AgentEndpointAuthorizationSchemeType(AccessBoundaryValue);
+
         /// <summary> Determines if two <see cref="AgentEndpointAuthorizationSchemeType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
@@ -54,7 +59,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentEndpointAuthorizationSchemeType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentEndpointAuthorizationSchemeType?(string value) => value == null ? null : new AgentEndpointAuthorizationSchemeType(value);
+        public static implicit operator AgentEndpointAuthorizationSchemeType?(string value) => value == null ? (AgentEndpointAuthorizationSchemeType?)null : new AgentEndpointAuthorizationSchemeType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

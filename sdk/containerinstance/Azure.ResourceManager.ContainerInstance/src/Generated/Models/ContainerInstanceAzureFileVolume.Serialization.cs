@@ -100,7 +100,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
             }
             if (Optional.IsDefined(UserAssignedIdentityClientId))
             {
-                writer.WritePropertyName("userAssignedIdentityClientId"u8);
+                writer.WritePropertyName("userManagedIdentityClientId"u8);
                 writer.WriteStringValue(UserAssignedIdentityClientId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                     storageAccountKeyReference = prop.Value.GetString();
                     continue;
                 }
-                if (prop.NameEquals("userAssignedIdentityClientId"u8))
+                if (prop.NameEquals("userManagedIdentityClientId"u8))
                 {
                     userAssignedIdentityClientId = prop.Value.GetString();
                     continue;

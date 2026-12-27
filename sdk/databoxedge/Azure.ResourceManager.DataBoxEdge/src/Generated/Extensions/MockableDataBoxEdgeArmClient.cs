@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.DataBoxEdge;
@@ -28,10 +29,16 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
 
         /// <summary> Gets an object representing a <see cref="DataBoxEdgeDeviceNetworkSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="DataBoxEdgeDeviceNetworkSettingsResource"/> object. </returns>
         public virtual DataBoxEdgeDeviceNetworkSettingsResource GetDataBoxEdgeDeviceNetworkSettingsResource(ResourceIdentifier id)
         {
-            DataBoxEdgeDeviceNetworkSettingsResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == DataBoxEdgeDeviceNetworkSettingsResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new DataBoxEdgeDeviceNetworkSettingsResource(Client, id);
         }
 
@@ -40,16 +47,21 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeDeviceResource"/> object. </returns>
         public virtual DataBoxEdgeDeviceResource GetDataBoxEdgeDeviceResource(ResourceIdentifier id)
         {
-            DataBoxEdgeDeviceResource.ValidateResourceId(id);
             return new DataBoxEdgeDeviceResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DataBoxEdgeDeviceUpdateSummaryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="DataBoxEdgeDeviceUpdateSummaryResource"/> object. </returns>
         public virtual DataBoxEdgeDeviceUpdateSummaryResource GetDataBoxEdgeDeviceUpdateSummaryResource(ResourceIdentifier id)
         {
-            DataBoxEdgeDeviceUpdateSummaryResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == DataBoxEdgeDeviceUpdateSummaryResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new DataBoxEdgeDeviceUpdateSummaryResource(Client, id);
         }
 
@@ -58,7 +70,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeAlertResource"/> object. </returns>
         public virtual DataBoxEdgeAlertResource GetDataBoxEdgeAlertResource(ResourceIdentifier id)
         {
-            DataBoxEdgeAlertResource.ValidateResourceId(id);
             return new DataBoxEdgeAlertResource(Client, id);
         }
 
@@ -67,25 +78,36 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="BandwidthScheduleResource"/> object. </returns>
         public virtual BandwidthScheduleResource GetBandwidthScheduleResource(ResourceIdentifier id)
         {
-            BandwidthScheduleResource.ValidateResourceId(id);
             return new BandwidthScheduleResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DiagnosticProactiveLogCollectionSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="DiagnosticProactiveLogCollectionSettingResource"/> object. </returns>
         public virtual DiagnosticProactiveLogCollectionSettingResource GetDiagnosticProactiveLogCollectionSettingResource(ResourceIdentifier id)
         {
-            DiagnosticProactiveLogCollectionSettingResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == DiagnosticProactiveLogCollectionSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new DiagnosticProactiveLogCollectionSettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DiagnosticRemoteSupportSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="DiagnosticRemoteSupportSettingResource"/> object. </returns>
         public virtual DiagnosticRemoteSupportSettingResource GetDiagnosticRemoteSupportSettingResource(ResourceIdentifier id)
         {
-            DiagnosticRemoteSupportSettingResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == DiagnosticRemoteSupportSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new DiagnosticRemoteSupportSettingResource(Client, id);
         }
 
@@ -94,16 +116,21 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeJobResource"/> object. </returns>
         public virtual DataBoxEdgeJobResource GetDataBoxEdgeJobResource(ResourceIdentifier id)
         {
-            DataBoxEdgeJobResource.ValidateResourceId(id);
             return new DataBoxEdgeJobResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DataBoxEdgeOrderResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="DataBoxEdgeOrderResource"/> object. </returns>
         public virtual DataBoxEdgeOrderResource GetDataBoxEdgeOrderResource(ResourceIdentifier id)
         {
-            DataBoxEdgeOrderResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == DataBoxEdgeOrderResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new DataBoxEdgeOrderResource(Client, id);
         }
 
@@ -112,7 +139,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeRoleResource"/> object. </returns>
         public virtual DataBoxEdgeRoleResource GetDataBoxEdgeRoleResource(ResourceIdentifier id)
         {
-            DataBoxEdgeRoleResource.ValidateResourceId(id);
             return new DataBoxEdgeRoleResource(Client, id);
         }
 
@@ -121,7 +147,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeRoleAddonResource"/> object. </returns>
         public virtual DataBoxEdgeRoleAddonResource GetDataBoxEdgeRoleAddonResource(ResourceIdentifier id)
         {
-            DataBoxEdgeRoleAddonResource.ValidateResourceId(id);
             return new DataBoxEdgeRoleAddonResource(Client, id);
         }
 
@@ -130,7 +155,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeShareResource"/> object. </returns>
         public virtual DataBoxEdgeShareResource GetDataBoxEdgeShareResource(ResourceIdentifier id)
         {
-            DataBoxEdgeShareResource.ValidateResourceId(id);
             return new DataBoxEdgeShareResource(Client, id);
         }
 
@@ -139,7 +163,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeStorageAccountCredentialResource"/> object. </returns>
         public virtual DataBoxEdgeStorageAccountCredentialResource GetDataBoxEdgeStorageAccountCredentialResource(ResourceIdentifier id)
         {
-            DataBoxEdgeStorageAccountCredentialResource.ValidateResourceId(id);
             return new DataBoxEdgeStorageAccountCredentialResource(Client, id);
         }
 
@@ -148,7 +171,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeStorageAccountResource"/> object. </returns>
         public virtual DataBoxEdgeStorageAccountResource GetDataBoxEdgeStorageAccountResource(ResourceIdentifier id)
         {
-            DataBoxEdgeStorageAccountResource.ValidateResourceId(id);
             return new DataBoxEdgeStorageAccountResource(Client, id);
         }
 
@@ -157,7 +179,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeStorageContainerResource"/> object. </returns>
         public virtual DataBoxEdgeStorageContainerResource GetDataBoxEdgeStorageContainerResource(ResourceIdentifier id)
         {
-            DataBoxEdgeStorageContainerResource.ValidateResourceId(id);
             return new DataBoxEdgeStorageContainerResource(Client, id);
         }
 
@@ -166,7 +187,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeTriggerResource"/> object. </returns>
         public virtual DataBoxEdgeTriggerResource GetDataBoxEdgeTriggerResource(ResourceIdentifier id)
         {
-            DataBoxEdgeTriggerResource.ValidateResourceId(id);
             return new DataBoxEdgeTriggerResource(Client, id);
         }
 
@@ -175,25 +195,36 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
         /// <returns> Returns a <see cref="DataBoxEdgeUserResource"/> object. </returns>
         public virtual DataBoxEdgeUserResource GetDataBoxEdgeUserResource(ResourceIdentifier id)
         {
-            DataBoxEdgeUserResource.ValidateResourceId(id);
             return new DataBoxEdgeUserResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DataBoxEdgeDeviceCapacityInfoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="DataBoxEdgeDeviceCapacityInfoResource"/> object. </returns>
         public virtual DataBoxEdgeDeviceCapacityInfoResource GetDataBoxEdgeDeviceCapacityInfoResource(ResourceIdentifier id)
         {
-            DataBoxEdgeDeviceCapacityInfoResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == DataBoxEdgeDeviceCapacityInfoResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new DataBoxEdgeDeviceCapacityInfoResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="MonitoringMetricConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="MonitoringMetricConfigurationResource"/> object. </returns>
         public virtual MonitoringMetricConfigurationResource GetMonitoringMetricConfigurationResource(ResourceIdentifier id)
         {
-            MonitoringMetricConfigurationResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == MonitoringMetricConfigurationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new MonitoringMetricConfigurationResource(Client, id);
         }
     }

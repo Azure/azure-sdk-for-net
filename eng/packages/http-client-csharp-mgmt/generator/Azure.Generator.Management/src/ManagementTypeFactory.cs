@@ -74,10 +74,6 @@ namespace Azure.Generator.Management
         /// <inheritdoc/>
         public override IClientPipelineApi ClientPipelineApi => ManagementHttpPipelineProvider.Instance;
 
-        private IClientResponseApi? _clientResponseApi;
-        /// <inheritdoc/>
-        public override IClientResponseApi ClientResponseApi => _clientResponseApi ??= new ManagementClientResponseProvider(base.ClientResponseApi);
-
         /// <inheritdoc/>
         protected override IReadOnlyList<CSharpProjectWriter.CSProjDependencyPackage> AzureDependencyPackages =>
             [];
@@ -95,10 +91,37 @@ namespace Azure.Generator.Management
 
         /// <inheritdoc/>
         protected override CSharpType? CreateLastContractModelBaseCore(CSharpType previousBase, InputModelType currentModel)
-            => currentModel.BaseModel is not null &&
-                KnownManagementTypes.TryGetInheritableSystemType(previousBase, out var knownBase)
-                    ? knownBase
-                    : null;
+        {
+            if (!KnownManagementTypes.TryGetInheritableSystemType(previousBase, out var knownBase))
+            {
+                return null;
+            }
+
+            if (currentModel.BaseModel is null)
+            {
+                // Historical CLR properties may not expose wire names. Check MPG aliases with
+                // the same effective-shape policy before MTG treats them as model-local.
+                var systemBase = new SystemObjectModelProvider(knownBase, currentModel);
+                foreach (var property in currentModel.Properties)
+                {
+                    if (!ArmResourcePropertyProjection.TryGetAliasedName(property, out var propertyName))
+                    {
+                        continue;
+                    }
+
+                    var frameworkProperty = knownBase.FrameworkType.GetProperty(propertyName);
+                    if (frameworkProperty is null ||
+                        !IsLastContractModelBasePropertyCompatibleCore(knownBase, property, new PropertyProvider(
+                            null, MethodSignatureModifiers.Public, new CSharpType(frameworkProperty.PropertyType),
+                            propertyName, new AutoPropertyBody(frameworkProperty.SetMethod?.IsPublic == true), systemBase)))
+                    {
+                        return null;
+                    }
+                }
+            }
+
+            return knownBase;
+        }
 
         /// <inheritdoc/>
         protected override bool IsLastContractModelBasePropertyCompatibleCore(
@@ -113,7 +136,12 @@ namespace Azure.Generator.Management
             }
 
             var hasSetter = !currentProperty.IsReadOnly;
-            if (!ArmResourcePropertyProjection.TryGetName(currentProperty, currentType, out var expectedName))
+            string? expectedName;
+            if (ArmResourcePropertyProjection.TryGetHistoricalShape(currentProperty, currentType, out expectedName, out var historicalType))
+            {
+                currentType = historicalType;
+            }
+            else if (!ArmResourcePropertyProjection.TryGetName(currentProperty, currentType, out expectedName))
             {
                 // The base check requires a CLR setter for writable input, but mutable lists and
                 // dictionaries can be modified through a getter. Check their accessors below instead
@@ -150,9 +178,11 @@ namespace Azure.Generator.Management
         {
             if (inputType is InputModelType model)
             {
-                if (KnownManagementTypes.TryGetInheritableSystemType(model.CrossLanguageDefinitionId, out var inheritableType))
+                if (KnownManagementTypes.TryGetInheritableSystemType(model.CrossLanguageDefinitionId, out var inheritableSystemType))
                 {
-                    return inheritableType;
+                    // References need the CLR type to use framework deserialization.
+                    // Inheritance resolves the mapped provider separately through CreateModel.
+                    return inheritableSystemType;
                 }
                 if (KnownManagementTypes.TryGetSystemType(model.CrossLanguageDefinitionId, out var systemType))
                 {
@@ -182,7 +212,17 @@ namespace Azure.Generator.Management
             // First check for standard ARM types that map to system types
             if (KnownManagementTypes.TryGetInheritableSystemType(model.CrossLanguageDefinitionId, out var replacedType))
             {
-                return new SystemObjectModelProvider(replacedType, model);
+                // ProxyResource and ExtensionResource add no CLR layer to ResourceData.
+                // Reuse the provider for their mapped ancestor so an empty alias cannot replace
+                // ResourceData's property/constructor contract in the type map.
+                if (model.BaseModel is { } baseModel &&
+                    KnownManagementTypes.TryGetInheritableSystemType(baseModel.CrossLanguageDefinitionId, out var baseType) &&
+                    replacedType.Equals(baseType))
+                {
+                    return CreateModel(baseModel);
+                }
+
+                return new MgmtObjectModelProvider(replacedType, model);
             }
             if (KnownManagementTypes.TryGetSystemType(model.CrossLanguageDefinitionId, out _))
             {

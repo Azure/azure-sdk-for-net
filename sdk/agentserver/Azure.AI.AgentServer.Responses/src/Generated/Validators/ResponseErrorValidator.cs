@@ -49,6 +49,31 @@ internal static partial class ResponseErrorValidator
                 errors.Add(new ValidationError("$.message", $"Expected string, got {messageProp.ValueKind}"));
         }
 
+        // Optional: misalignment
+        if (element.TryGetProperty("misalignment", out var misalignmentProp))
+        {
+            var misalignmentResult = MisalignmentErrorDetailsResourceValidator.Validate(misalignmentProp);
+            if (!misalignmentResult.IsValid)
+            {
+                foreach (var e in misalignmentResult.Errors)
+                    errors.Add(new ValidationError("$.misalignment" + e.Path.Substring(1), e.Message));
+            }
+        }
+
+        // Optional: param
+        if (element.TryGetProperty("param", out var paramProp) && paramProp.ValueKind != JsonValueKind.Null)
+        {
+            if (paramProp.ValueKind != JsonValueKind.String)
+                errors.Add(new ValidationError("$.param", $"Expected string, got {paramProp.ValueKind}"));
+        }
+
+        // Optional: type
+        if (element.TryGetProperty("type", out var typeValProp) && typeValProp.ValueKind != JsonValueKind.Null)
+        {
+            if (typeValProp.ValueKind != JsonValueKind.String)
+                errors.Add(new ValidationError("$.type", $"Expected string, got {typeValProp.ValueKind}"));
+        }
+
         ValidateCustom(element, errors);
 
         return errors.Count == 0 ? ValidationResult.Success : ValidationResult.Failure(errors);

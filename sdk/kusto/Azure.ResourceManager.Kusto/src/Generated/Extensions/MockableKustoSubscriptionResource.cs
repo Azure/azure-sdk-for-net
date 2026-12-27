@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Kusto.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KustoClusterData, KustoClusterResource>(new KustoClusterDataAsync0CollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableKustoSubscriptionResource.GetKustoClusters"), data => new KustoClusterResource(Client, data));
+            return new AsyncPageableWrapper<KustoClusterData, KustoClusterResource>(new Clusters.GetAllAsyncCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableKustoSubscriptionResource.GetKustoClusters"), data => new KustoClusterResource(Client, data));
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.Kusto.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KustoClusterData, KustoClusterResource>(new KustoClusterData0CollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableKustoSubscriptionResource.GetKustoClusters"), data => new KustoClusterResource(Client, data));
+            return new PageableWrapper<KustoClusterData, KustoClusterResource>(new Clusters.GetAllCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableKustoSubscriptionResource.GetKustoClusters"), data => new KustoClusterResource(Client, data));
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.Kusto.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoSkuDescriptionAsyncCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableKustoSubscriptionResource.GetKustoEligibleSkus");
+            return new Clusters.GetKustoEligibleSkusAsyncCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableKustoSubscriptionResource.GetKustoEligibleSkus");
         }
 
         /// <summary>
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Kusto.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoSkuDescriptionCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableKustoSubscriptionResource.GetKustoEligibleSkus");
+            return new Clusters.GetKustoEligibleSkusCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableKustoSubscriptionResource.GetKustoEligibleSkus");
         }
 
         /// <summary>
@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.Kusto.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoSkuDescriptionAsync0CollectionResultOfT(SkusRestClient, Id.SubscriptionId, location, context, "MockableKustoSubscriptionResource.GetSkus");
+            return new Skus.GetSkusAsyncCollectionResultOfT(SkusRestClient, Id.SubscriptionId, location, context, "MockableKustoSubscriptionResource.GetSkus");
         }
 
         /// <summary>
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.Kusto.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoSkuDescription0CollectionResultOfT(SkusRestClient, Id.SubscriptionId, location, context, "MockableKustoSubscriptionResource.GetSkus");
+            return new Skus.GetSkusCollectionResultOfT(SkusRestClient, Id.SubscriptionId, location, context, "MockableKustoSubscriptionResource.GetSkus");
         }
 
         /// <summary>

@@ -91,9 +91,9 @@ public class ProjectsRealtimeConversationTests : ProjectsRealtimeLiveTestBase
                 ModelType = Azure.AI.Projects.Agents.VoiceModelType.SelfDeployed,
                 Model = TestEnvironment.FOUNDRY_REALTIME_MODEL_NAME,
                 Instructions = "Respond briefly and helpfully.",
-                Audio = new Azure.AI.Projects.Agents.VoiceAgentAudioConfig
+                Audio = new Azure.AI.Projects.Agents.VoiceAgentAudioConfiguration
                 {
-                    Input = new Azure.AI.Projects.Agents.VoiceAgentAudioInputConfig
+                    Input = new Azure.AI.Projects.Agents.VoiceAgentAudioInputConfiguration
                     {
                         Format = new RealtimePcmAudioFormat { Rate = 24000 },
                     },
@@ -181,7 +181,7 @@ public class ProjectsRealtimeConversationTests : ProjectsRealtimeLiveTestBase
 
         Assert.That(conversationId, Is.Not.Null.And.Not.Empty, "Expected the response.done event to report a conversation ID when Store = true.");
 
-        Azure.AI.Projects.Agents.BetaVoiceAgentsConversations conversationsClient = client.AgentAdministrationClient.GetBetaVoiceAgentEndpointConversations();
+        Azure.AI.Projects.Agents.VoiceAgentsConversations conversationsClient = client.AgentAdministrationClient.GetVoiceAgentEndpointConversations();
 
         System.ClientModel.ClientResult<Azure.AI.Projects.Agents.VoiceConversation> getConversationResult = await conversationsClient.GetAgentConversationAsync(
             CONVERSATION_AGENT_NAME,

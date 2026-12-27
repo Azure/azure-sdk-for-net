@@ -29,6 +29,7 @@ namespace Azure.ResourceManager.AgriculturePlatform
     [ModelReaderWriterBuildable(typeof(DataConnectorCredentials))]
     [ModelReaderWriterBuildable(typeof(DataManagerForAgricultureSolution))]
     [ModelReaderWriterBuildable(typeof(InstalledSolutionMap))]
+    [ModelReaderWriterBuildable(typeof(ManagedOnBehalfOfConfiguration))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(MarketPlaceOfferDetails))]
     [ModelReaderWriterBuildable(typeof(SubResource))]

@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.FileShares
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileShareDataAsync0CollectionResultOfT(_fileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FileShareCollection.GetAll"), data => new FileShareResource(Client, data));
+            return new AsyncPageableWrapper<FileShareData, FileShareResource>(new FileSharesInterface.GetByParentAsyncCollectionResultOfT(_fileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FileShareCollection.GetAll"), data => new FileShareResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.FileShares
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FileShareData, FileShareResource>(new FileShareData0CollectionResultOfT(_fileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FileShareCollection.GetAll"), data => new FileShareResource(Client, data));
+            return new PageableWrapper<FileShareData, FileShareResource>(new FileSharesInterface.GetByParentCollectionResultOfT(_fileSharesInterfaceRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FileShareCollection.GetAll"), data => new FileShareResource(Client, data));
         }
 
         /// <summary>

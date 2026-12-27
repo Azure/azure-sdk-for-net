@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlVmGroupData, SqlVmGroupResource>(new SqlVmGroupDataAsyncCollectionResultOfT(_sqlVirtualMachineGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlVmGroupCollection.GetAll"), data => new SqlVmGroupResource(Client, data));
+            return new AsyncPageableWrapper<SqlVmGroupData, SqlVmGroupResource>(new SqlVirtualMachineGroups.GetByResourceGroupAsyncCollectionResultOfT(_sqlVirtualMachineGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlVmGroupCollection.GetAll"), data => new SqlVmGroupResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlVmGroupData, SqlVmGroupResource>(new SqlVmGroupDataCollectionResultOfT(_sqlVirtualMachineGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlVmGroupCollection.GetAll"), data => new SqlVmGroupResource(Client, data));
+            return new PageableWrapper<SqlVmGroupData, SqlVmGroupResource>(new SqlVirtualMachineGroups.GetByResourceGroupCollectionResultOfT(_sqlVirtualMachineGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SqlVmGroupCollection.GetAll"), data => new SqlVmGroupResource(Client, data));
         }
 
         /// <summary>

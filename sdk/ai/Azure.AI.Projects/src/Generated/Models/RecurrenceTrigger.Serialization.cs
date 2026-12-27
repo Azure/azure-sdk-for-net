@@ -77,15 +77,15 @@ namespace Azure.AI.Projects.Evaluation
                 throw new FormatException($"The model {nameof(RecurrenceTrigger)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsDefined(StartTime))
+            if (Optional.IsDefined(StartsAt))
             {
                 writer.WritePropertyName("startTime"u8);
-                writer.WriteStringValue(StartTime.Value, "O");
+                writer.WriteStringValue(StartsAt.Value, "O");
             }
-            if (Optional.IsDefined(EndTime))
+            if (Optional.IsDefined(EndsAt))
             {
                 writer.WritePropertyName("endTime"u8);
-                writer.WriteStringValue(EndTime.Value, "O");
+                writer.WriteStringValue(EndsAt.Value, "O");
             }
             if (Optional.IsDefined(TimeZone))
             {
@@ -125,8 +125,8 @@ namespace Azure.AI.Projects.Evaluation
             }
             TriggerType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DateTimeOffset? startTime = default;
-            DateTimeOffset? endTime = default;
+            DateTimeOffset? startsAt = default;
+            DateTimeOffset? endsAt = default;
             string timeZone = default;
             int interval = default;
             RecurrenceSchedule schedule = default;
@@ -143,7 +143,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    startTime = prop.Value.GetDateTimeOffset("O");
+                    startsAt = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("endTime"u8))
@@ -152,7 +152,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    endTime = prop.Value.GetDateTimeOffset("O");
+                    endsAt = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("timeZone"u8))
@@ -178,8 +178,8 @@ namespace Azure.AI.Projects.Evaluation
             return new RecurrenceTrigger(
                 @type,
                 additionalBinaryDataProperties,
-                startTime,
-                endTime,
+                startsAt,
+                endsAt,
                 timeZone,
                 interval,
                 schedule);

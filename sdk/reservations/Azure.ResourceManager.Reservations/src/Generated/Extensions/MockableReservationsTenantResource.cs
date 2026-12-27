@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.Reservations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ReservationDetailData, ReservationDetailResource>(new ReservationDetailDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<ReservationDetailData, ReservationDetailResource>(new Reservation.GetReservationDetailsAsyncCollectionResultOfT(
                 ReservationRestClient,
                 filter,
                 @orderby,
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Reservations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ReservationDetailData, ReservationDetailResource>(new ReservationDetailData1CollectionResultOfT(
+            return new PageableWrapper<ReservationDetailData, ReservationDetailResource>(new Reservation.GetReservationDetailsCollectionResultOfT(
                 ReservationRestClient,
                 filter,
                 @orderby,

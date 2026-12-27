@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualMachineScaleSetExtensionData, VirtualMachineScaleSetExtensionResource>(new VirtualMachineScaleSetExtensionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualMachineScaleSetExtensionData, VirtualMachineScaleSetExtensionResource>(new VirtualMachineScaleSetExtensions.GetAllAsyncCollectionResultOfT(
                 _virtualMachineScaleSetExtensionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualMachineScaleSetExtensionData, VirtualMachineScaleSetExtensionResource>(new VirtualMachineScaleSetExtensionDataCollectionResultOfT(
+            return new PageableWrapper<VirtualMachineScaleSetExtensionData, VirtualMachineScaleSetExtensionResource>(new VirtualMachineScaleSetExtensions.GetAllCollectionResultOfT(
                 _virtualMachineScaleSetExtensionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

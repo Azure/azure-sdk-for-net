@@ -92,7 +92,8 @@ namespace Azure.Generator.Tests.TestHelpers
             HttpMessageApi? httpMessageApi = null,
             string? configurationJson = null,
             string? inputNamespace = null,
-            IEnumerable<string>? lastContractSources = null)
+            IEnumerable<string>? lastContractSources = null,
+            string? outputDirectory = null)
         {
             IReadOnlyList<string> inputNsApiVersions = apiVersions?.Invoke() ?? [];
             IReadOnlyList<InputLiteralType> inputNsLiterals = inputLiterals?.Invoke() ?? [];
@@ -130,7 +131,7 @@ namespace Azure.Generator.Tests.TestHelpers
             var azureInstance = typeof(AzureClientGenerator).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
             // invoke the load method with the config file path
             var loadMethod = typeof(Configuration).GetMethod("Load", BindingFlags.Static | BindingFlags.NonPublic);
-            object?[] parameters = [_configFilePath, configurationJson];
+            object?[] parameters = [outputDirectory ?? _configFilePath, configurationJson];
             var config = loadMethod?.Invoke(null, parameters);
             var mockGeneratorContext = new Mock<GeneratorContext>(config!);
             var mockPluginInstance = new Mock<AzureClientGenerator>(mockGeneratorContext.Object) { CallBase = true };

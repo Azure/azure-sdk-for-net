@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml;
 
-namespace Azure.AI.AgentServer.Core.Storage
+namespace Azure.AI.AgentServer.Core
 {
     internal static partial class TypeFormatters
     {

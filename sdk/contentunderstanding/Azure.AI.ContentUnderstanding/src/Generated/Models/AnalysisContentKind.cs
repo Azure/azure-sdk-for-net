@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.ContentUnderstanding
 {
     /// <summary> Kind of media content. </summary>
-    internal readonly partial struct AnalysisContentKind : IEquatable<AnalysisContentKind>
+    public readonly partial struct AnalysisContentKind : IEquatable<AnalysisContentKind>
     {
         private readonly string _value;
         /// <summary> Document content, such as pdf, image, txt, etc. </summary>
@@ -51,7 +51,7 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary> Converts a string to a <see cref="AnalysisContentKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AnalysisContentKind?(string value) => value == null ? null : new AnalysisContentKind(value);
+        public static implicit operator AnalysisContentKind?(string value) => value == null ? (AnalysisContentKind?)null : new AnalysisContentKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

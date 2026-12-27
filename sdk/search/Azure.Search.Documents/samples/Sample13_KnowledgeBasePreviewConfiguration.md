@@ -2,11 +2,17 @@
 
 This sample demonstrates how to configure preview features on a knowledge base, including CORS options for cross-origin access, Azure OpenAI GPT-5.4 model configuration, retrieval instructions, answer instructions, output mode, and reasoning effort.
 
+Set `SEARCH_ENDPOINT`, `SEARCH_INDEX`, and `OPENAI_ENDPOINT` before running the create example. The search index must already exist, contain hotel documents, and have a default semantic configuration. Deploy `gpt-5.4-mini` in the configured Azure OpenAI resource and grant the Search service's managed identity the **Cognitive Services OpenAI User** role on that resource. The caller needs **Search Service Contributor** on the Search service.
+
+These settings define the defaults for subsequent retrievals. `AnswerSynthesis` uses the configured model to generate an answer; `ExtractiveData` returns retrieved content without answer synthesis. Retrieval instructions guide model-based query planning, while answer instructions guide synthesis. Requests with explicit intents bypass model query planning.
+
 For more information, see the [agentic retrieval documentation](https://learn.microsoft.com/azure/search/agentic-retrieval-overview).
 
 ## Required Namespaces
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample13_KBPreviewConfig_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -19,8 +25,7 @@ Create a knowledge base with CORS options, an Azure OpenAI GPT-5.4 model, retrie
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample13_KBPreviewConfig_Create
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 string indexName = Environment.GetEnvironmentVariable("SEARCH_INDEX");
 
 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
@@ -70,18 +75,16 @@ KnowledgeBase knowledgeBase = new KnowledgeBase(
     }
 };
 
-// Add an Azure OpenAI model using a GPT-5.4 deployment
+// The deployment must exist and allow the Search service's managed identity.
 string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
-string openAIKey = Environment.GetEnvironmentVariable("OPENAI_KEY");
-    knowledgeBase.Models.Add(
-        new KnowledgeBaseAzureOpenAIModel(
-            new AzureOpenAIVectorizerParameters
-            {
-                ResourceUri = new Uri(openAIEndpoint),
-                ApiKey = openAIKey,
-                DeploymentName = "gpt-5.4-mini",
-                ModelName = AzureOpenAIModelName.Gpt54Mini
-            }));
+knowledgeBase.Models.Add(
+    new KnowledgeBaseAzureOpenAIModel(
+        new AzureOpenAIVectorizerParameters
+        {
+            ResourceUri = new Uri(openAIEndpoint),
+            DeploymentName = "gpt-5.4-mini",
+            ModelName = AzureOpenAIModelName.Gpt54Mini
+        }));
 
 KnowledgeBase createdBase = await indexClient.CreateKnowledgeBaseAsync(knowledgeBase);
 Console.WriteLine($"Created knowledge base '{createdBase.Name}'");
@@ -99,8 +102,7 @@ Get an existing knowledge base and update its preview configuration settings, su
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample13_KBPreviewConfig_Update
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 
 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
@@ -108,11 +110,11 @@ SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 // Get the existing knowledge base
 KnowledgeBase knowledgeBase = await indexClient.GetKnowledgeBaseAsync(knowledgeBaseName);
 
-// Update preview configuration: add CORS options and change output mode
-knowledgeBase.CorsOptions = new CorsOptions(new[] { "*" })
+knowledgeBase.CorsOptions = new CorsOptions(new[] { "https://myapp.example.com" })
 {
     MaxAgeInSeconds = 600
 };
+// Update the default retrieval mode and query-planning instructions.
 knowledgeBase.OutputMode = KnowledgeRetrievalOutputMode.ExtractiveData;
 knowledgeBase.RetrievalInstructions = "Return raw data without summarization.";
 
@@ -127,8 +129,7 @@ Persisted retrieve defaults apply when a request omits those settings. Request-l
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample13_KBPreviewConfig_RequestOverride
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 
 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);

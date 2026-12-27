@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Notification event type. </summary>
-    internal readonly partial struct NotificationEventType : IEquatable<NotificationEventType>
+    public readonly partial struct NotificationEventType : IEquatable<NotificationEventType>
     {
         private readonly string _value;
         /// <summary> Test run ended event. This event would occur when a test run reaches terminal state. </summary>
@@ -61,7 +61,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Converts a string to a <see cref="NotificationEventType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator NotificationEventType?(string value) => value == null ? null : new NotificationEventType(value);
+        public static implicit operator NotificationEventType?(string value) => value == null ? (NotificationEventType?)null : new NotificationEventType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

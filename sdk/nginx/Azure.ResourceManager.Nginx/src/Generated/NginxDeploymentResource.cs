@@ -524,7 +524,7 @@ namespace Azure.ResourceManager.Nginx
             {
                 CancellationToken = cancellationToken
             };
-            return new NginxDeploymentWafPolicyMetadataAsyncCollectionResultOfT(
+            return new NginxDeployments.GetWafPoliciesAsyncCollectionResultOfT(
                 _nginxDeploymentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -562,7 +562,7 @@ namespace Azure.ResourceManager.Nginx
             {
                 CancellationToken = cancellationToken
             };
-            return new NginxDeploymentWafPolicyMetadataCollectionResultOfT(
+            return new NginxDeployments.GetWafPoliciesCollectionResultOfT(
                 _nginxDeploymentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

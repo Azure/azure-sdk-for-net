@@ -23,7 +23,7 @@ namespace Azure.Storage.Files.Shares
         /// <param name="section"> The configuration section. </param>
         protected override void BindCore(IConfigurationSection section)
         {
-            if (Uri.TryCreate(section["Url"], UriKind.Absolute, out Uri url))
+            if (Uri.TryCreate(section["ShareUri"] ?? section["Url"], UriKind.Absolute, out Uri url))
             {
                 ShareUri = url;
             }

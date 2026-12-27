@@ -4,13 +4,11 @@ To use these samples, you'll first need to set up resources. See [getting starte
 
 ## Get Location with IP Address
 
-The sample below returns the for the provided IP address:
+The sample below looks up the country or region for an IPv6 address. The same method accepts IPv4 addresses.
 
 ```C# Snippet:GetCountryCode
-//Get location by given IP address
 IPAddress ipAddress = IPAddress.Parse("2001:4898:80e8:b::189");
 Response<CountryRegionResult> result = client.GetCountryCode(ipAddress);
 
-//Get location result country code
-Console.WriteLine($"Country code results by given IP Address: {result.Value.IsoCode}");
+Console.WriteLine(result.Value.IsoCode ?? "No country or region was found.");
 ```

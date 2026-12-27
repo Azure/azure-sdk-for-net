@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.VoiceLive
 {
     /// <summary> Server event types used in VoiceLive protocol. </summary>
-    internal readonly partial struct ServerEventType : IEquatable<ServerEventType>
+    public readonly partial struct ServerEventType : IEquatable<ServerEventType>
     {
         private readonly string _value;
         private const string ErrorValue = "error";
@@ -277,7 +277,7 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> Converts a string to a <see cref="ServerEventType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ServerEventType?(string value) => value == null ? null : new ServerEventType(value);
+        public static implicit operator ServerEventType?(string value) => value == null ? (ServerEventType?)null : new ServerEventType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

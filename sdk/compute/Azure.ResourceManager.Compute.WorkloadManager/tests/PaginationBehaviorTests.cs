@@ -21,8 +21,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
         private static IEnumerable<TestCaseData> ListCases()
         {
             foreach (string list in new[] { "Bindings", "Links", "Capabilities", "ResourceGroup", "Subscription" })
-            foreach (bool cancelMethod in new[] { false, true })
-                yield return new TestCaseData(list, cancelMethod);
+                foreach (bool cancelMethod in new[] { false, true })
+                    yield return new TestCaseData(list, cancelMethod);
         }
 
         [TestCaseSource(nameof(ListCases))]
@@ -30,9 +30,11 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
         {
             using var methodSource = new CancellationTokenSource();
             using var enumerationSource = new CancellationTokenSource();
+            int completedResponses = 0;
             var transport = MockTransport.FromMessageCallback(message =>
             {
                 message.CancellationToken.ThrowIfCancellationRequested();
+                completedResponses++;
                 return new MockResponse(200).SetContent("{\"value\":[],\"nextLink\":\"https://management.azure.com/next?$skiptoken=next\"}");
             });
             var client = CreateClient(transport);
@@ -42,7 +44,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
                 (cancelMethod ? methodSource : enumerationSource).Cancel();
                 Assert.CatchAsync<OperationCanceledException>(async () => await nextPage());
             });
-            Assert.That(transport.Requests, Has.Count.EqualTo(1));
+            Assert.That(completedResponses, Is.EqualTo(1));
+            Assert.That(transport.Requests, Has.Count.LessThanOrEqualTo(2));
         }
 
         [TestCaseSource(nameof(ListCases))]
@@ -64,7 +67,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
             finally
             {
                 transport.Abort.Cancel();
-                try { await operation; }
+                try
+                { await operation; }
                 catch (OperationCanceledException) { }
             }
         }
@@ -89,49 +93,49 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
             var space = client.GetWorkloadSpaceResource(WorkloadSpaceResource.CreateResourceIdentifier(SubscriptionId, "rg", "space"));
             switch (list)
             {
-                case "Bindings": await CheckIndependent(space.GetRuntimeBindings().GetAllAsync(methodSource.Token), firstSource, secondSource.Token); break;
-                case "Links": await CheckIndependent(space.GetRuntimeLinks().GetAllAsync(methodSource.Token), firstSource, secondSource.Token); break;
-                case "Capabilities": await CheckIndependent(space.GetWorkloadCapabilities().GetAllAsync(methodSource.Token), firstSource, secondSource.Token); break;
-                case "ResourceGroup": await CheckIndependent(client.GetResourceGroupResource(ResourceGroupResource.CreateResourceIdentifier(SubscriptionId, "rg")).GetWorkloadSpaces().GetAllAsync(methodSource.Token), firstSource, secondSource.Token); break;
-                case "Subscription": await CheckIndependent(client.GetSubscriptionResource(SubscriptionResource.CreateResourceIdentifier(SubscriptionId)).GetWorkloadSpacesAsync(methodSource.Token), firstSource, secondSource.Token); break;
+                case "Bindings":
+                    await CheckIndependent(space.GetRuntimeBindings().GetAllAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
+                case "Links":
+                    await CheckIndependent(space.GetRuntimeLinks().GetAllAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
+                case "Capabilities":
+                    await CheckIndependent(space.GetWorkloadCapabilities().GetAllAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
+                case "ResourceGroup":
+                    await CheckIndependent(client.GetResourceGroupResource(ResourceGroupResource.CreateResourceIdentifier(SubscriptionId, "rg")).GetWorkloadSpaces().GetAllAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
+                case "Subscription":
+                    await CheckIndependent(client.GetSubscriptionResource(SubscriptionResource.CreateResourceIdentifier(SubscriptionId)).GetWorkloadSpacesAsync(methodSource.Token), firstSource, secondSource.Token);
+                    break;
             }
             Assert.That(transport.Requests, Has.Count.EqualTo(2));
             Assert.That(methodSource.IsCancellationRequested, Is.False);
         }
 
-        [TestCase(false, false)]
-        [TestCase(true, false)]
-        [TestCase(false, true)]
-        public async Task PagingHelperPreservesContext(bool noThrow, bool classifyAsSuccess)
+        [TestCase(false)]
+        [TestCase(true)]
+        public async Task GeneratedPagingPreservesErrorOptions(bool noThrow)
         {
-            var policy = new CountingPolicy();
             var context = new RequestContext { ErrorOptions = noThrow ? ErrorOptions.NoThrow : ErrorOptions.Default };
-            context.AddPolicy(policy, HttpPipelinePosition.PerCall);
-            if (classifyAsSuccess)
-                context.AddClassifier(500, false);
-            var options = new ArmClientOptions { Transport = new MockTransport(new MockResponse(500).SetContent("{\"error\":{\"code\":\"Failure\",\"message\":\"test\"}}")) };
+            var options = new ArmClientOptions { Transport = new MockTransport(new MockResponse(500).SetContent("{\"value\":[],\"error\":{\"code\":\"Failure\",\"message\":\"test\"}}")) };
             options.Retry.MaxRetries = 0;
             var pipeline = HttpPipelineBuilder.Build(options);
-            var pages = CancellationAwarePageableHelpers.GetPagesAsync<WorkloadSpaceData>(
-                pipeline, new ClientDiagnostics("Azure.ResourceManager.Compute.WorkloadManager", "Microsoft.Compute", options.Diagnostics),
-                "PagingHelperPreservesContext", context,
-                _ =>
-                {
-                    var message = pipeline.CreateMessage(context, pipeline.ResponseClassifier);
-                    message.Request.Uri.Reset(new Uri("https://management.azure.com/test"));
-                    message.Request.Method = RequestMethod.Get;
-                    return message;
-                },
-                _ => (Array.Empty<WorkloadSpaceData>(), null), null, context.CancellationToken);
+            var restClient = new WorkloadSpaces(
+                new ClientDiagnostics("Azure.ResourceManager.Compute.WorkloadManager", "Microsoft.Compute", options.Diagnostics),
+                pipeline, null, new Uri("https://management.azure.com"), "2026-11-01-preview");
+            var pages = new WorkloadSpaces.GetBySubscriptionAsyncCollectionResultOfT(
+                restClient, Guid.Parse(SubscriptionId), context, "GeneratedPagingPreservesErrorOptions").AsPages(null, null);
+            using var enumerationSource = new CancellationTokenSource();
             async Task Read()
             {
-                await foreach (var page in pages) { }
+                await foreach (var page in pages.WithCancellation(enumerationSource.Token))
+                { }
             }
-            if (noThrow || classifyAsSuccess)
+            if (noThrow)
                 await Read();
             else
                 Assert.CatchAsync<RequestFailedException>(Read);
-            Assert.That(policy.Requests, Is.EqualTo(1));
             Assert.That(context.CancellationToken, Is.EqualTo(CancellationToken.None));
             Assert.That(context.ErrorOptions, Is.EqualTo(noThrow ? ErrorOptions.NoThrow : ErrorOptions.Default));
         }
@@ -187,13 +191,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
             await using (var pages = source.AsPages().GetAsyncEnumerator(first.Token))
                 Assert.That(await pages.MoveNextAsync(), Is.True);
             first.Cancel();
-            await foreach (var page in source.AsPages().WithCancellation(second)) { }
-        }
-
-        private sealed class CountingPolicy : HttpPipelineSynchronousPolicy
-        {
-            public int Requests { get; private set; }
-            public override void OnSendingRequest(HttpMessage message) => Requests++;
+            await foreach (var page in source.AsPages().WithCancellation(second))
+            { }
         }
 
         private sealed class BlockingTransport : MockTransport

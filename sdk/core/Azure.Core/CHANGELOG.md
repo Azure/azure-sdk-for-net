@@ -1,14 +1,56 @@
 # Release History
 
-## 1.64.0-beta.1 (Unreleased)
+## 1.66.0-beta.1 (Unreleased)
 
 ### Features Added
 
+- Added `ClientOptions.AddProxy` so model proxies can be added for clients, and `ClientOptions.TryCreateModelReaderWriterOptions`, which clients call when they're constructed to apply them. Only clients that call `TryCreateModelReaderWriterOptions` apply the proxies, so existing clients ignore them until they're regenerated. These mirror the same methods on `ClientPipelineOptions` in System.ClientModel, are marked experimental (`SCME0007`), and are subject to change or removal in future updates.
+
 ### Breaking Changes
+
+- Redirect diagnostic events (`RequestRedirect`, `RequestRedirectBlocked`, and `RequestRedirectCountExceeded`) now sanitize the logged URLs, consistent with request logging. Query parameter values not included in `DiagnosticsOptions.LoggedQueryParameters` are logged as `REDACTED`. If you parse these values from `EventSource` output, add the query parameter to the allowed list:
+  ```C#
+  options.Diagnostics.LoggedQueryParameters.Add("paramName");
+  ```
 
 ### Bugs Fixed
 
+- Fixed `RequestHeaders.Add` and `RequestHeaders.SetValue` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
+
 ### Other Changes
+
+- Upgraded `System.ClientModel` package dependency to 1.18.0.
+
+## 1.65.1 (2026-12-15)
+
+### Other Changes
+
+- Upgraded `System.Text.Json` package dependency to 10.0.16 for security fix ([#65582](https://github.com/Azure/azure-sdk-for-net/pull/65582)).
+- Upgraded `System.ClientModel` package dependency to 1.17.1.
+
+## 1.65.0 (2026-11-09)
+
+### Features Added
+
+- Added support for Azure Arc user-assigned managed identities. `ManagedIdentityCredential` supports selection by client ID, resource ID, or object ID; `DefaultAzureCredential` supports selection through its client ID and resource ID options.
+
+### Bugs Fixed
+
+- Fixed `ManagedIdentityCredential` truncating federated token files larger than 4096 characters during token exchange.
+
+### Other Changes
+
+- Updated `Microsoft.Identity.Client` and `Microsoft.Identity.Client.Extensions.Msal` dependencies to version 4.92.0.
+
+## 1.64.0 (2026-10-26)
+
+### Features Added
+
+- Promoted AKS identity binding support in `WorkloadIdentityCredential` to general availability. `WorkloadIdentityCredentialOptions.IsAzureProxyEnabled` no longer requires suppressing experimental diagnostic `AZID0002`. Identity binding remains opt-in and isn't supported by `DefaultAzureCredential` or `ManagedIdentityCredential`.
+
+### Bugs Fixed
+
+- Fixed CA certificate reloads for an already-used Kubernetes token proxy in `WorkloadIdentityCredential`, so subsequent requests use the new CA without throwing or retaining the old trust configuration.
 
 ## 1.63.0 (2026-09-25)
 

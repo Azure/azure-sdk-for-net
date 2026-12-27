@@ -10,7 +10,7 @@ namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> Memory item kind. </summary>
     [Experimental("AAIP001")]
-    internal readonly partial struct MemoryItemKind : IEquatable<MemoryItemKind>
+    public readonly partial struct MemoryItemKind : IEquatable<MemoryItemKind>
     {
         private readonly string _value;
         /// <summary> User profile information extracted from conversations. </summary>
@@ -55,7 +55,7 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <summary> Converts a string to a <see cref="MemoryItemKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MemoryItemKind?(string value) => value == null ? null : new MemoryItemKind(value);
+        public static implicit operator MemoryItemKind?(string value) => value == null ? (MemoryItemKind?)null : new MemoryItemKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -14,7 +14,7 @@ using Azure.ResourceManager.HorizonDB;
 
 namespace Azure.ResourceManager.HorizonDB.Models
 {
-    /// <summary> The response of a HorizonDbCluster list operation. </summary>
+    /// <summary> The response of a Cluster list operation. </summary>
     internal partial class HorizonDBClusterListResult : IJsonModel<HorizonDBClusterListResult>
     {
         /// <summary> Initializes a new instance of <see cref="HorizonDBClusterListResult"/> for deserialization. </summary>

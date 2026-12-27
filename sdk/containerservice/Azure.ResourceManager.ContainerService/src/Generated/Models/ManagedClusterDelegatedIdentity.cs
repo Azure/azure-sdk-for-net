@@ -38,15 +38,6 @@ namespace Azure.ResourceManager.ContainerService.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ManagedClusterDelegatedIdentity"/>. </summary>
-        /// <param name="resourceId"> The ARM resource id of the delegated resource - internal use only. </param>
-        /// <param name="referralResource"> The delegation id of the referral delegation (optional) - internal use only. </param>
-        public ManagedClusterDelegatedIdentity(ResourceIdentifier resourceId, string referralResource) : this()
-        {
-            ResourceId = resourceId;
-            ReferralResource = referralResource;
-        }
-
         /// <summary> The ARM resource id of the delegated resource - internal use only. </summary>
         [WirePath("resourceId")]
         public ResourceIdentifier ResourceId { get; set; }

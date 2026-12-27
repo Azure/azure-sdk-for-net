@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ArtifactStoreData, ArtifactStoreResource>(new ArtifactStoreDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ArtifactStoreData, ArtifactStoreResource>(new ArtifactStores.GetByPublisherAsyncCollectionResultOfT(
                 _artifactStoresRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ArtifactStoreData, ArtifactStoreResource>(new ArtifactStoreDataCollectionResultOfT(
+            return new PageableWrapper<ArtifactStoreData, ArtifactStoreResource>(new ArtifactStores.GetByPublisherCollectionResultOfT(
                 _artifactStoresRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

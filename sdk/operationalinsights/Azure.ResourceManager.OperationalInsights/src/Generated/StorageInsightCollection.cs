@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageInsightData, StorageInsightResource>(new StorageInsightDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StorageInsightData, StorageInsightResource>(new StorageInsightConfigs.GetByWorkspaceAsyncCollectionResultOfT(
                 _storageInsightConfigsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageInsightData, StorageInsightResource>(new StorageInsightDataCollectionResultOfT(
+            return new PageableWrapper<StorageInsightData, StorageInsightResource>(new StorageInsightConfigs.GetByWorkspaceCollectionResultOfT(
                 _storageInsightConfigsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

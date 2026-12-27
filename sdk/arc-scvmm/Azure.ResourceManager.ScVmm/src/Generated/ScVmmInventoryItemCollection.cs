@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ScVmm
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ScVmmInventoryItemData, ScVmmInventoryItemResource>(new ScVmmInventoryItemDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ScVmmInventoryItemData, ScVmmInventoryItemResource>(new InventoryItems.GetByVmmServerAsyncCollectionResultOfT(
                 _inventoryItemsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ScVmm
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ScVmmInventoryItemData, ScVmmInventoryItemResource>(new ScVmmInventoryItemDataCollectionResultOfT(
+            return new PageableWrapper<ScVmmInventoryItemData, ScVmmInventoryItemResource>(new InventoryItems.GetByVmmServerCollectionResultOfT(
                 _inventoryItemsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -2,7 +2,7 @@ namespace Azure.Analytics.OnlineExperimentation
 {
     public partial class AggregatedValue : System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.AggregatedValue>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.AggregatedValue>
     {
-        public AggregatedValue(string eventName, string eventProperty) { }
+        public AggregatedValue() { }
         public string EventName { get { throw null; } set { } }
         public string EventProperty { get { throw null; } set { } }
         public string Filter { get { throw null; } set { } }
@@ -18,7 +18,7 @@ namespace Azure.Analytics.OnlineExperimentation
     }
     public partial class AverageMetricDefinition : Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition, System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.AverageMetricDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.AverageMetricDefinition>
     {
-        public AverageMetricDefinition(Azure.Analytics.OnlineExperimentation.AggregatedValue value) { }
+        public AverageMetricDefinition() { }
         public AverageMetricDefinition(string eventName, string eventProperty) { }
         public Azure.Analytics.OnlineExperimentation.AggregatedValue Value { get { throw null; } set { } }
         protected override Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -91,7 +91,7 @@ namespace Azure.Analytics.OnlineExperimentation
     }
     public partial class EventCountMetricDefinition : Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition, System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.EventCountMetricDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.EventCountMetricDefinition>
     {
-        public EventCountMetricDefinition(Azure.Analytics.OnlineExperimentation.ObservedEvent @event) { }
+        public EventCountMetricDefinition() { }
         public EventCountMetricDefinition(string eventName) { }
         public Azure.Analytics.OnlineExperimentation.ObservedEvent Event { get { throw null; } set { } }
         protected override Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -106,7 +106,7 @@ namespace Azure.Analytics.OnlineExperimentation
     }
     public partial class EventRateMetricDefinition : Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition, System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.EventRateMetricDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.EventRateMetricDefinition>
     {
-        public EventRateMetricDefinition(Azure.Analytics.OnlineExperimentation.ObservedEvent @event, string rateCondition) { }
+        public EventRateMetricDefinition() { }
         public EventRateMetricDefinition(string eventName, string rateCondition) { }
         public Azure.Analytics.OnlineExperimentation.ObservedEvent Event { get { throw null; } set { } }
         public string RateCondition { get { throw null; } set { } }
@@ -122,7 +122,7 @@ namespace Azure.Analytics.OnlineExperimentation
     }
     public partial class ExperimentMetric : System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.ExperimentMetric>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ExperimentMetric>
     {
-        public ExperimentMetric(Azure.Analytics.OnlineExperimentation.LifecycleStage lifecycle, string displayName, string description, System.Collections.Generic.IEnumerable<string> categories, Azure.Analytics.OnlineExperimentation.DesiredDirection desiredDirection, Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition definition) { }
+        public ExperimentMetric() { }
         public System.Collections.Generic.IList<string> Categories { get { throw null; } }
         public Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition Definition { get { throw null; } set { } }
         public string Description { get { throw null; } set { } }
@@ -147,6 +147,7 @@ namespace Azure.Analytics.OnlineExperimentation
     public abstract partial class ExperimentMetricDefinition : System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition>
     {
         internal ExperimentMetricDefinition() { }
+        public Azure.Analytics.OnlineExperimentation.ExperimentMetricType Type { get { throw null; } }
         protected virtual Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -157,9 +158,31 @@ namespace Azure.Analytics.OnlineExperimentation
         string System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ExperimentMetricType : System.IEquatable<Azure.Analytics.OnlineExperimentation.ExperimentMetricType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ExperimentMetricType(string value) { throw null; }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType Average { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType EventCount { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType EventRate { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType Percentile { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType Sum { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType UserCount { get { throw null; } }
+        public static Azure.Analytics.OnlineExperimentation.ExperimentMetricType UserRate { get { throw null; } }
+        public bool Equals(Azure.Analytics.OnlineExperimentation.ExperimentMetricType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Analytics.OnlineExperimentation.ExperimentMetricType left, Azure.Analytics.OnlineExperimentation.ExperimentMetricType right) { throw null; }
+        public static implicit operator Azure.Analytics.OnlineExperimentation.ExperimentMetricType (string value) { throw null; }
+        public static implicit operator Azure.Analytics.OnlineExperimentation.ExperimentMetricType? (string value) { throw null; }
+        public static bool operator !=(Azure.Analytics.OnlineExperimentation.ExperimentMetricType left, Azure.Analytics.OnlineExperimentation.ExperimentMetricType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class ExperimentMetricUpdate : Azure.Analytics.OnlineExperimentation.ExperimentMetric
     {
-        public ExperimentMetricUpdate() : base (default(Azure.Analytics.OnlineExperimentation.LifecycleStage), default(string), default(string), default(System.Collections.Generic.IEnumerable<string>), default(Azure.Analytics.OnlineExperimentation.DesiredDirection), default(Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition)) { }
+        public ExperimentMetricUpdate() { }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
     }
     public partial class ExperimentMetricValidationResult : System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricValidationResult>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ExperimentMetricValidationResult>
@@ -197,7 +220,7 @@ namespace Azure.Analytics.OnlineExperimentation
     }
     public partial class ObservedEvent : System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.ObservedEvent>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.ObservedEvent>
     {
-        public ObservedEvent(string eventName) { }
+        public ObservedEvent() { }
         public string EventName { get { throw null; } set { } }
         public string Filter { get { throw null; } set { } }
         protected virtual Azure.Analytics.OnlineExperimentation.ObservedEvent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -289,7 +312,7 @@ namespace Azure.Analytics.OnlineExperimentation
     }
     public partial class PercentileMetricDefinition : Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition, System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.PercentileMetricDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.PercentileMetricDefinition>
     {
-        public PercentileMetricDefinition(Azure.Analytics.OnlineExperimentation.AggregatedValue value, double percentile) { }
+        public PercentileMetricDefinition() { }
         public PercentileMetricDefinition(string eventName, string eventProperty, int percentile) { }
         public double Percentile { get { throw null; } set { } }
         public Azure.Analytics.OnlineExperimentation.AggregatedValue Value { get { throw null; } set { } }
@@ -305,7 +328,7 @@ namespace Azure.Analytics.OnlineExperimentation
     }
     public partial class SumMetricDefinition : Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition, System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.SumMetricDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.SumMetricDefinition>
     {
-        public SumMetricDefinition(Azure.Analytics.OnlineExperimentation.AggregatedValue value) { }
+        public SumMetricDefinition() { }
         public SumMetricDefinition(string eventName, string eventProperty) { }
         public Azure.Analytics.OnlineExperimentation.AggregatedValue Value { get { throw null; } set { } }
         protected override Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -320,7 +343,7 @@ namespace Azure.Analytics.OnlineExperimentation
     }
     public partial class UserCountMetricDefinition : Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition, System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.UserCountMetricDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.UserCountMetricDefinition>
     {
-        public UserCountMetricDefinition(Azure.Analytics.OnlineExperimentation.ObservedEvent @event) { }
+        public UserCountMetricDefinition() { }
         public UserCountMetricDefinition(string eventName) { }
         public Azure.Analytics.OnlineExperimentation.ObservedEvent Event { get { throw null; } set { } }
         protected override Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -335,7 +358,7 @@ namespace Azure.Analytics.OnlineExperimentation
     }
     public partial class UserRateMetricDefinition : Azure.Analytics.OnlineExperimentation.ExperimentMetricDefinition, System.ClientModel.Primitives.IJsonModel<Azure.Analytics.OnlineExperimentation.UserRateMetricDefinition>, System.ClientModel.Primitives.IPersistableModel<Azure.Analytics.OnlineExperimentation.UserRateMetricDefinition>
     {
-        public UserRateMetricDefinition(Azure.Analytics.OnlineExperimentation.ObservedEvent startEvent, Azure.Analytics.OnlineExperimentation.ObservedEvent endEvent) { }
+        public UserRateMetricDefinition() { }
         public UserRateMetricDefinition(string startEventName, string endEventName) { }
         public Azure.Analytics.OnlineExperimentation.ObservedEvent EndEvent { get { throw null; } set { } }
         public Azure.Analytics.OnlineExperimentation.ObservedEvent StartEvent { get { throw null; } set { } }

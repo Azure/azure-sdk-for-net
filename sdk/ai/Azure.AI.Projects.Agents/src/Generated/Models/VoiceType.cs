@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The voice implementation. Additional values may be added over time. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct VoiceType : IEquatable<VoiceType>
     {
         private readonly string _value;
@@ -70,7 +68,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceType?(string value) => value == null ? null : new VoiceType(value);
+        public static implicit operator VoiceType?(string value) => value == null ? (VoiceType?)null : new VoiceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

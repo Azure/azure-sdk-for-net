@@ -20,6 +20,9 @@ if ($EmitterPackagePath.StartsWith("/")) {
 
 $packageRoot = Resolve-Path "$RepoRoot/$EmitterPackagePath"
 $testResultsPath = $OutputDirectory ? $OutputDirectory : (Join-Path $packageRoot "artifacts" "test")
+# Generation is dominated by process startup and I/O rather than CPU, so oversubscribe the CI agent's cores.
+# 0 lets the generation scripts pick their default.
+$generationParallelism = $env:TF_BUILD ? [Environment]::ProcessorCount * 2 : 0
 
 function Build-Emitter {
     param (
@@ -42,18 +45,29 @@ function Build-Emitter {
             Invoke-LoggedCommand "npm run test:emitter" -GroupOutput -ErrorAction Stop
 
             Invoke-LoggedCommand "npm run build:generator" -GroupOutput
-            Invoke-LoggedCommand "npm run test:generator" -GroupOutput -ErrorAction Stop
+            # the generator was just built above, so skip rebuilding it before running its tests
+            Invoke-LoggedCommand "npm run test:generator -- --no-build" -GroupOutput -ErrorAction Stop
         }
 }
 
 Push-Location $packageRoot
+$originalGenerationParallelism = $env:CSHARP_GENERATION_PARALLELISM
 
 try {
     Build-Emitter -packageRoot $packageRoot -testResultsPath $testResultsPath
 
     $spectorCoverageScript = "$packageRoot/eng/scripts/Get-Spector-Coverage.ps1"
     if ($UnitTests -and (Test-Path $spectorCoverageScript)) {
-        Invoke-LoggedCommand $spectorCoverageScript -GroupOutput
+        $spectorCoverageCommand = $spectorCoverageScript
+        $spectorCoverageParameters = (Get-Command $spectorCoverageScript).Parameters
+        if ($spectorCoverageParameters.ContainsKey("SkipBuild")) {
+            # the emitter and generator were already built by Build-Emitter
+            $spectorCoverageCommand += " -SkipBuild"
+        }
+        if ($spectorCoverageParameters.ContainsKey("GenerationParallelism")) {
+            $spectorCoverageCommand += " -GenerationParallelism $generationParallelism"
+        }
+        Invoke-LoggedCommand $spectorCoverageCommand -GroupOutput
 
         $testResultsFile = "$packageRoot/generator/artifacts/coverage/tsp-spector-coverage-azure.json"
 
@@ -68,11 +82,16 @@ try {
     }
 
     if ($GenerationChecks) {
+        if ($generationParallelism -gt 0 -and -not $env:CSHARP_GENERATION_PARALLELISM) {
+            # read by generation scripts that run their generation jobs in parallel
+            $env:CSHARP_GENERATION_PARALLELISM = $generationParallelism
+        }
         Set-StrictMode -Version 1
         # run E2E Test for TypeSpec emitter
         & "$RepoRoot/eng/scripts/typespec/Check-CodeGeneration.ps1" -EmitterPackagePath $packageRoot -Filter $Filter -Reset
     }
 }
 finally {
+    $env:CSHARP_GENERATION_PARALLELISM = $originalGenerationParallelism
     Pop-Location
 }

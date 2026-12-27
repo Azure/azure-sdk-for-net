@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using Azure.AI.AgentServer.Core;
 using Azure.AI.AgentServer.Responses.Models;
 using Microsoft.AspNetCore.Http;
@@ -14,6 +15,7 @@ namespace Azure.AI.AgentServer.Responses.Internal;
 /// and converts them to structured <see cref="ApiErrorResponse"/> responses.
 /// Delegates all error construction to <see cref="ApiErrorFactory"/>.
 /// </summary>
+[Experimental("OPENAI001")]
 internal sealed class ResponsesExceptionFilter : IEndpointFilter
 {
     private readonly ILogger<ResponsesExceptionFilter> _logger;
@@ -67,7 +69,7 @@ internal sealed class ResponsesExceptionFilter : IEndpointFilter
             // Resource doesn't exist — caller asked for something that isn't there
             _logger.LogWarning(ex, "Resource not found");
             RecordException(Activity.Current, ex);
-            return EnrichErrorResponse(context.HttpContext, ApiErrorFactory.NotFound(ex.Message, code: ex.Code, param: ex.Param),
+            return EnrichErrorResponse(context.HttpContext, ApiErrorFactory.NotFound(ex.Message, code: ex.Code, param: ex.ParamName),
                 PlatformHeaders.ErrorSourceUser);
         }
         catch (ResponsesApiException ex)

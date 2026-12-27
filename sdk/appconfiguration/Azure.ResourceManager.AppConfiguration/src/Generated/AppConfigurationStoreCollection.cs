@@ -301,7 +301,7 @@ namespace Azure.ResourceManager.AppConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppConfigurationStoreData, AppConfigurationStoreResource>(new AppConfigurationStoreDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppConfigurationStoreData, AppConfigurationStoreResource>(new ConfigurationStores.GetByResourceGroupAsyncCollectionResultOfT(
                 _configurationStoresRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.AppConfiguration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppConfigurationStoreData, AppConfigurationStoreResource>(new AppConfigurationStoreDataCollectionResultOfT(
+            return new PageableWrapper<AppConfigurationStoreData, AppConfigurationStoreResource>(new ConfigurationStores.GetByResourceGroupCollectionResultOfT(
                 _configurationStoresRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

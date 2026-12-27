@@ -861,7 +861,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new RedisPrivateLinkResourceAsyncCollectionResultOfT(
+            return new RedisResources.GetPrivateLinkResourcesByRedisCacheAsyncCollectionResultOfT(
                 _redisResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -899,7 +899,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new RedisPrivateLinkResourceCollectionResultOfT(
+            return new RedisResources.GetPrivateLinkResourcesByRedisCacheCollectionResultOfT(
                 _redisResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1034,7 +1034,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new RedisUpgradeNotificationAsyncCollectionResultOfT(
+            return new RedisResources.GetUpgradeNotificationsAsyncCollectionResultOfT(
                 _redisResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1074,7 +1074,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new RedisUpgradeNotificationCollectionResultOfT(
+            return new RedisResources.GetUpgradeNotificationsCollectionResultOfT(
                 _redisResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

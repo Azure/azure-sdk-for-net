@@ -212,8 +212,26 @@ namespace Azure.Compute.Batch
         string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchApplicationPackageReference>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchApplicationPackageReference>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BatchAudience : System.IEquatable<Azure.Compute.Batch.BatchAudience>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BatchAudience(string value) { throw null; }
+        public static Azure.Compute.Batch.BatchAudience AzureChina { get { throw null; } }
+        public static Azure.Compute.Batch.BatchAudience AzureGovernment { get { throw null; } }
+        public static Azure.Compute.Batch.BatchAudience AzurePublicCloud { get { throw null; } }
+        public bool Equals(Azure.Compute.Batch.BatchAudience other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Compute.Batch.BatchAudience left, Azure.Compute.Batch.BatchAudience right) { throw null; }
+        public static implicit operator Azure.Compute.Batch.BatchAudience (string value) { throw null; }
+        public static bool operator !=(Azure.Compute.Batch.BatchAudience left, Azure.Compute.Batch.BatchAudience right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class BatchAutoPoolSpecification : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchAutoPoolSpecification>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchAutoPoolSpecification>
     {
+        public BatchAutoPoolSpecification() { }
         public BatchAutoPoolSpecification(Azure.Compute.Batch.BatchPoolLifetimeOption poolLifetimeOption) { }
         public string AutoPoolIdPrefix { get { throw null; } set { } }
         public bool? KeepAlive { get { throw null; } set { } }
@@ -502,10 +520,12 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchClientOptions : Azure.Core.ClientOptions
     {
-        public BatchClientOptions(Azure.Compute.Batch.BatchClientOptions.ServiceVersion version = Azure.Compute.Batch.BatchClientOptions.ServiceVersion.V2025_06_01) { }
+        public BatchClientOptions(Azure.Compute.Batch.BatchClientOptions.ServiceVersion version = Azure.Compute.Batch.BatchClientOptions.ServiceVersion.V2026_10_01) { }
+        public Azure.Compute.Batch.BatchAudience? Audience { get { throw null; } set { } }
         public enum ServiceVersion
         {
             V2025_06_01 = 1,
+            V2026_10_01 = 2,
         }
     }
     public partial class BatchClientSettings : System.ClientModel.Primitives.ClientSettings
@@ -517,6 +537,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchContainerConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchContainerConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchContainerConfiguration>
     {
+        public BatchContainerConfiguration() { }
         public BatchContainerConfiguration(Azure.Compute.Batch.ContainerType type) { }
         public System.Collections.Generic.IList<string> ContainerImageNames { get { throw null; } }
         public System.Collections.Generic.IList<Azure.Compute.Batch.ContainerRegistryReference> ContainerRegistries { get { throw null; } }
@@ -942,6 +963,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchJobManagerTask : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchJobManagerTask>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchJobManagerTask>
     {
+        public BatchJobManagerTask() { }
         public BatchJobManagerTask(string id, string commandLine) { }
         public bool? AllowLowPriorityNode { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.Compute.Batch.BatchApplicationPackageReference> ApplicationPackageReferences { get { throw null; } }
@@ -969,6 +991,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchJobNetworkConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchJobNetworkConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchJobNetworkConfiguration>
     {
+        public BatchJobNetworkConfiguration() { }
         public BatchJobNetworkConfiguration(string subnetId) { }
         public bool? SkipWithdrawFromVnet { get { throw null; } set { } }
         public string SubnetId { get { throw null; } set { } }
@@ -1002,6 +1025,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchJobPreparationTask : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchJobPreparationTask>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchJobPreparationTask>
     {
+        public BatchJobPreparationTask() { }
         public BatchJobPreparationTask(string commandLine) { }
         public string CommandLine { get { throw null; } set { } }
         public Azure.Compute.Batch.BatchTaskConstraints Constraints { get { throw null; } set { } }
@@ -1065,6 +1089,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchJobReleaseTask : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchJobReleaseTask>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchJobReleaseTask>
     {
+        public BatchJobReleaseTask() { }
         public BatchJobReleaseTask(string commandLine) { }
         public string CommandLine { get { throw null; } set { } }
         public Azure.Compute.Batch.BatchTaskContainerSettings ContainerSettings { get { throw null; } set { } }
@@ -1288,6 +1313,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchJobSpecification : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchJobSpecification>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchJobSpecification>
     {
+        public BatchJobSpecification() { }
         public BatchJobSpecification(Azure.Compute.Batch.BatchPoolInfo poolInfo) { }
         public bool? AllowTaskPreemption { get { throw null; } set { } }
         public Azure.Compute.Batch.BatchAllTasksCompleteMode? AllTasksCompleteMode { get { throw null; } set { } }
@@ -1443,6 +1469,8 @@ namespace Azure.Compute.Batch
         public bool? IsDedicated { get { throw null; } }
         public System.DateTimeOffset LastBootTime { get { throw null; } }
         public Azure.Compute.Batch.BatchNodeAgentInfo NodeAgentInfo { get { throw null; } }
+        public System.Net.IPAddress PublicIPAddress { get { throw null; } }
+        public System.Net.IPAddress PublicIPv6Address { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<Azure.Compute.Batch.BatchTaskInfo> RecentTasks { get { throw null; } }
         public int? RunningTasksCount { get { throw null; } }
         public int? RunningTaskSlotsCount { get { throw null; } }
@@ -1968,6 +1996,7 @@ namespace Azure.Compute.Batch
         public System.Collections.Generic.IReadOnlyList<Azure.Compute.Batch.UserAccount> UserAccounts { get { throw null; } }
         public Azure.Compute.Batch.VirtualMachineConfiguration VirtualMachineConfiguration { get { throw null; } }
         public string VmSize { get { throw null; } }
+        public Azure.Compute.Batch.VirtualMachineSkuProfile VmSkuProfile { get { throw null; } }
         protected virtual Azure.Compute.Batch.BatchPool JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static explicit operator Azure.Compute.Batch.BatchPool (Azure.Response response) { throw null; }
@@ -2002,6 +2031,7 @@ namespace Azure.Compute.Batch
         public System.Collections.Generic.IList<Azure.Compute.Batch.UserAccount> UserAccounts { get { throw null; } }
         public Azure.Compute.Batch.VirtualMachineConfiguration VirtualMachineConfiguration { get { throw null; } set { } }
         public string VmSize { get { throw null; } }
+        public Azure.Compute.Batch.VirtualMachineSkuProfile VmSkuProfile { get { throw null; } set { } }
         protected virtual Azure.Compute.Batch.BatchPoolCreateOptions JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static implicit operator Azure.Core.RequestContent (Azure.Compute.Batch.BatchPoolCreateOptions batchPoolCreateOptions) { throw null; }
@@ -2031,6 +2061,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchPoolEndpointConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchPoolEndpointConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchPoolEndpointConfiguration>
     {
+        public BatchPoolEndpointConfiguration() { }
         public BatchPoolEndpointConfiguration(System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchInboundNatPool> inboundNatPools) { }
         public System.Collections.Generic.IList<Azure.Compute.Batch.BatchInboundNatPool> InboundNatPools { get { throw null; } }
         protected virtual Azure.Compute.Batch.BatchPoolEndpointConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2215,6 +2246,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchPoolSpecification : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchPoolSpecification>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchPoolSpecification>
     {
+        public BatchPoolSpecification() { }
         public BatchPoolSpecification(string vmSize) { }
         public System.Collections.Generic.IList<Azure.Compute.Batch.BatchApplicationPackageReference> ApplicationPackageReferences { get { throw null; } }
         public System.TimeSpan? AutoScaleEvaluationInterval { get { throw null; } set { } }
@@ -2296,6 +2328,7 @@ namespace Azure.Compute.Batch
         public System.Collections.Generic.IList<Azure.Compute.Batch.UserAccount> UserAccounts { get { throw null; } }
         public Azure.Compute.Batch.VirtualMachineConfiguration VirtualMachineConfiguration { get { throw null; } set { } }
         public string VmSize { get { throw null; } set { } }
+        public Azure.Compute.Batch.VirtualMachineSkuProfile VmSkuProfile { get { throw null; } set { } }
         protected virtual Azure.Compute.Batch.BatchPoolUpdateOptions JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static implicit operator Azure.Core.RequestContent (Azure.Compute.Batch.BatchPoolUpdateOptions batchPoolUpdateOptions) { throw null; }
@@ -2360,6 +2393,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchStartTask : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchStartTask>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchStartTask>
     {
+        public BatchStartTask() { }
         public BatchStartTask(string commandLine) { }
         public string CommandLine { get { throw null; } set { } }
         public Azure.Compute.Batch.BatchTaskContainerSettings ContainerSettings { get { throw null; } set { } }
@@ -2572,6 +2606,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchTaskContainerSettings : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchTaskContainerSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchTaskContainerSettings>
     {
+        public BatchTaskContainerSettings() { }
         public BatchTaskContainerSettings(string imageName) { }
         public System.Collections.Generic.IList<Azure.Compute.Batch.ContainerHostBatchBindMountEntry> ContainerHostBatchBindMounts { get { throw null; } }
         public string ContainerRunOptions { get { throw null; } set { } }
@@ -2810,6 +2845,7 @@ namespace Azure.Compute.Batch
     }
     public partial class BatchTaskSchedulingPolicy : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.BatchTaskSchedulingPolicy>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.BatchTaskSchedulingPolicy>
     {
+        public BatchTaskSchedulingPolicy() { }
         public BatchTaskSchedulingPolicy(Azure.Compute.Batch.BatchNodeFillType nodeFillType) { }
         public Azure.Compute.Batch.BatchJobDefaultOrder? JobDefaultOrder { get { throw null; } set { } }
         public Azure.Compute.Batch.BatchNodeFillType NodeFillType { get { throw null; } set { } }
@@ -3031,7 +3067,8 @@ namespace Azure.Compute.Batch
         public static Azure.Compute.Batch.BatchJobUpdateOptions BatchJobUpdateOptions(int? priority = default(int?), bool? allowTaskPreemption = default(bool?), int? maxParallelTasks = default(int?), Azure.Compute.Batch.BatchJobConstraints constraints = null, Azure.Compute.Batch.BatchPoolInfo poolInfo = null, Azure.Compute.Batch.BatchAllTasksCompleteMode? allTasksCompleteMode = default(Azure.Compute.Batch.BatchAllTasksCompleteMode?), System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata = null, Azure.Compute.Batch.BatchJobNetworkConfiguration networkConfiguration = null) { throw null; }
         public static Azure.Compute.Batch.BatchMetadataItem BatchMetadataItem(string name = null, string value = null) { throw null; }
         public static Azure.Compute.Batch.BatchNameValuePair BatchNameValuePair(string name = null, string value = null) { throw null; }
-        public static Azure.Compute.Batch.BatchNode BatchNode(string id = null, System.Uri uri = null, Azure.Compute.Batch.BatchNodeState state = default(Azure.Compute.Batch.BatchNodeState), Azure.Compute.Batch.SchedulingState? schedulingState = default(Azure.Compute.Batch.SchedulingState?), System.DateTimeOffset stateTransitionTime = default(System.DateTimeOffset), System.DateTimeOffset lastBootTime = default(System.DateTimeOffset), System.DateTimeOffset allocationTime = default(System.DateTimeOffset), System.Net.IPAddress ipAddress = null, System.Net.IPAddress ipv6Address = null, string affinityId = null, string vmSize = null, int totalTasksRun = 0, int? runningTasksCount = default(int?), int? runningTaskSlotsCount = default(int?), int? totalTasksSucceeded = default(int?), System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchTaskInfo> recentTasks = null, Azure.Compute.Batch.BatchStartTask startTask = null, Azure.Compute.Batch.BatchStartTaskInfo startTaskInfo = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchNodeError> errors = null, bool? isDedicated = default(bool?), Azure.Compute.Batch.BatchNodeEndpointConfiguration endpointConfiguration = null, Azure.Compute.Batch.BatchNodeAgentInfo nodeAgentInfo = null, Azure.Compute.Batch.VirtualMachineInfo virtualMachineInfo = null) { throw null; }
+        public static Azure.Compute.Batch.BatchNode BatchNode(string id, System.Uri uri, Azure.Compute.Batch.BatchNodeState state, Azure.Compute.Batch.SchedulingState? schedulingState, System.DateTimeOffset stateTransitionTime, System.DateTimeOffset lastBootTime, System.DateTimeOffset allocationTime, System.Net.IPAddress ipAddress, System.Net.IPAddress ipv6Address, string affinityId, string vmSize, int totalTasksRun, int? runningTasksCount, int? runningTaskSlotsCount, int? totalTasksSucceeded, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchTaskInfo> recentTasks, Azure.Compute.Batch.BatchStartTask startTask, Azure.Compute.Batch.BatchStartTaskInfo startTaskInfo, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchNodeError> errors, bool? isDedicated, Azure.Compute.Batch.BatchNodeEndpointConfiguration endpointConfiguration, Azure.Compute.Batch.BatchNodeAgentInfo nodeAgentInfo, Azure.Compute.Batch.VirtualMachineInfo virtualMachineInfo) { throw null; }
+        public static Azure.Compute.Batch.BatchNode BatchNode(string id = null, System.Uri uri = null, Azure.Compute.Batch.BatchNodeState state = default(Azure.Compute.Batch.BatchNodeState), Azure.Compute.Batch.SchedulingState? schedulingState = default(Azure.Compute.Batch.SchedulingState?), System.DateTimeOffset stateTransitionTime = default(System.DateTimeOffset), System.DateTimeOffset lastBootTime = default(System.DateTimeOffset), System.DateTimeOffset allocationTime = default(System.DateTimeOffset), System.Net.IPAddress ipAddress = null, System.Net.IPAddress ipv6Address = null, string affinityId = null, string vmSize = null, int totalTasksRun = 0, int? runningTasksCount = default(int?), int? runningTaskSlotsCount = default(int?), int? totalTasksSucceeded = default(int?), System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchTaskInfo> recentTasks = null, Azure.Compute.Batch.BatchStartTask startTask = null, Azure.Compute.Batch.BatchStartTaskInfo startTaskInfo = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchNodeError> errors = null, bool? isDedicated = default(bool?), Azure.Compute.Batch.BatchNodeEndpointConfiguration endpointConfiguration = null, Azure.Compute.Batch.BatchNodeAgentInfo nodeAgentInfo = null, Azure.Compute.Batch.VirtualMachineInfo virtualMachineInfo = null, System.Net.IPAddress publicIPAddress = null, System.Net.IPAddress publicIPv6Address = null) { throw null; }
         public static Azure.Compute.Batch.BatchNodeAgentInfo BatchNodeAgentInfo(string version = null, System.DateTimeOffset lastUpdateTime = default(System.DateTimeOffset)) { throw null; }
         public static Azure.Compute.Batch.BatchNodeCounts BatchNodeCounts(int creating = 0, int idle = 0, int offline = 0, int preempted = 0, int rebooting = 0, int reimaging = 0, int running = 0, int starting = 0, int startTaskFailed = 0, int leavingPool = 0, int unknown = 0, int unusable = 0, int waitingForStartTask = 0, int deallocated = 0, int deallocating = 0, int total = 0, int upgradingOS = 0) { throw null; }
         public static Azure.Compute.Batch.BatchNodeDeallocateOptions BatchNodeDeallocateOptions(Azure.Compute.Batch.BatchNodeDeallocateOption? nodeDeallocateOption = default(Azure.Compute.Batch.BatchNodeDeallocateOption?)) { throw null; }
@@ -3050,8 +3087,10 @@ namespace Azure.Compute.Batch
         public static Azure.Compute.Batch.BatchNodeUserUpdateOptions BatchNodeUserUpdateOptions(string password = null, System.DateTimeOffset? expiryTime = default(System.DateTimeOffset?), string sshPublicKey = null) { throw null; }
         public static Azure.Compute.Batch.BatchNodeVMExtension BatchNodeVMExtension(string provisioningState = null, Azure.Compute.Batch.VMExtension vmExtension = null, Azure.Compute.Batch.VMExtensionInstanceView instanceView = null) { throw null; }
         public static Azure.Compute.Batch.BatchOsDisk BatchOsDisk(Azure.Compute.Batch.BatchDiffDiskSettings ephemeralOSDiskSettings = null, Azure.Compute.Batch.CachingType? caching = default(Azure.Compute.Batch.CachingType?), int? diskSizeGB = default(int?), Azure.Compute.Batch.ManagedDisk managedDisk = null, bool? isWriteAcceleratorEnabled = default(bool?)) { throw null; }
-        public static Azure.Compute.Batch.BatchPool BatchPool(string id = null, string displayName = null, System.Uri uri = null, Azure.ETag eTag = default(Azure.ETag), System.DateTimeOffset lastModified = default(System.DateTimeOffset), System.DateTimeOffset creationTime = default(System.DateTimeOffset), Azure.Compute.Batch.BatchPoolState state = default(Azure.Compute.Batch.BatchPoolState), System.DateTimeOffset stateTransitionTime = default(System.DateTimeOffset), Azure.Compute.Batch.AllocationState? allocationState = default(Azure.Compute.Batch.AllocationState?), System.DateTimeOffset? allocationStateTransitionTime = default(System.DateTimeOffset?), string vmSize = null, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration = null, System.TimeSpan? resizeTimeout = default(System.TimeSpan?), System.Collections.Generic.IEnumerable<Azure.Compute.Batch.ResizeError> resizeErrors = null, int currentDedicatedNodes = 0, int currentLowPriorityNodes = 0, int? targetDedicatedNodes = default(int?), int? targetLowPriorityNodes = default(int?), bool? enableAutoScale = default(bool?), string autoScaleFormula = null, System.TimeSpan? autoScaleEvaluationInterval = default(System.TimeSpan?), Azure.Compute.Batch.AutoScaleRun autoScaleRun = null, bool? enableInterNodeCommunication = default(bool?), Azure.Compute.Batch.NetworkConfiguration networkConfiguration = null, Azure.Compute.Batch.BatchStartTask startTask = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences = null, int? taskSlotsPerNode = default(int?), Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata = null, Azure.Compute.Batch.BatchPoolStatistics poolStatistics = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration = null, Azure.Compute.Batch.BatchPoolIdentity identity = null, Azure.Compute.Batch.UpgradePolicy upgradePolicy = null) { throw null; }
-        public static Azure.Compute.Batch.BatchPoolCreateOptions BatchPoolCreateOptions(string id = null, string displayName = null, string vmSize = null, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration = null, System.TimeSpan? resizeTimeout = default(System.TimeSpan?), int? targetDedicatedNodes = default(int?), int? targetLowPriorityNodes = default(int?), bool? enableAutoScale = default(bool?), string autoScaleFormula = null, System.TimeSpan? autoScaleEvaluationInterval = default(System.TimeSpan?), bool? enableInterNodeCommunication = default(bool?), Azure.Compute.Batch.NetworkConfiguration networkConfiguration = null, Azure.Compute.Batch.BatchStartTask startTask = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences = null, int? taskSlotsPerNode = default(int?), Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration = null, Azure.Compute.Batch.UpgradePolicy upgradePolicy = null) { throw null; }
+        public static Azure.Compute.Batch.BatchPool BatchPool(string id, string displayName, System.Uri uri, Azure.ETag eTag, System.DateTimeOffset lastModified, System.DateTimeOffset creationTime, Azure.Compute.Batch.BatchPoolState state, System.DateTimeOffset stateTransitionTime, Azure.Compute.Batch.AllocationState? allocationState, System.DateTimeOffset? allocationStateTransitionTime, string vmSize, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration, System.TimeSpan? resizeTimeout, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.ResizeError> resizeErrors, int currentDedicatedNodes, int currentLowPriorityNodes, int? targetDedicatedNodes, int? targetLowPriorityNodes, bool? enableAutoScale, string autoScaleFormula, System.TimeSpan? autoScaleEvaluationInterval, Azure.Compute.Batch.AutoScaleRun autoScaleRun, bool? enableInterNodeCommunication, Azure.Compute.Batch.NetworkConfiguration networkConfiguration, Azure.Compute.Batch.BatchStartTask startTask, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences, int? taskSlotsPerNode, Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata, Azure.Compute.Batch.BatchPoolStatistics poolStatistics, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration, Azure.Compute.Batch.BatchPoolIdentity identity, Azure.Compute.Batch.UpgradePolicy upgradePolicy) { throw null; }
+        public static Azure.Compute.Batch.BatchPool BatchPool(string id = null, string displayName = null, System.Uri uri = null, Azure.ETag eTag = default(Azure.ETag), System.DateTimeOffset lastModified = default(System.DateTimeOffset), System.DateTimeOffset creationTime = default(System.DateTimeOffset), Azure.Compute.Batch.BatchPoolState state = default(Azure.Compute.Batch.BatchPoolState), System.DateTimeOffset stateTransitionTime = default(System.DateTimeOffset), Azure.Compute.Batch.AllocationState? allocationState = default(Azure.Compute.Batch.AllocationState?), System.DateTimeOffset? allocationStateTransitionTime = default(System.DateTimeOffset?), string vmSize = null, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration = null, System.TimeSpan? resizeTimeout = default(System.TimeSpan?), System.Collections.Generic.IEnumerable<Azure.Compute.Batch.ResizeError> resizeErrors = null, int currentDedicatedNodes = 0, int currentLowPriorityNodes = 0, int? targetDedicatedNodes = default(int?), int? targetLowPriorityNodes = default(int?), bool? enableAutoScale = default(bool?), string autoScaleFormula = null, System.TimeSpan? autoScaleEvaluationInterval = default(System.TimeSpan?), Azure.Compute.Batch.AutoScaleRun autoScaleRun = null, bool? enableInterNodeCommunication = default(bool?), Azure.Compute.Batch.NetworkConfiguration networkConfiguration = null, Azure.Compute.Batch.BatchStartTask startTask = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences = null, int? taskSlotsPerNode = default(int?), Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata = null, Azure.Compute.Batch.BatchPoolStatistics poolStatistics = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration = null, Azure.Compute.Batch.BatchPoolIdentity identity = null, Azure.Compute.Batch.UpgradePolicy upgradePolicy = null, Azure.Compute.Batch.VirtualMachineSkuProfile vmSkuProfile = null) { throw null; }
+        public static Azure.Compute.Batch.BatchPoolCreateOptions BatchPoolCreateOptions(string id, string displayName, string vmSize, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration, System.TimeSpan? resizeTimeout, int? targetDedicatedNodes, int? targetLowPriorityNodes, bool? enableAutoScale, string autoScaleFormula, System.TimeSpan? autoScaleEvaluationInterval, bool? enableInterNodeCommunication, Azure.Compute.Batch.NetworkConfiguration networkConfiguration, Azure.Compute.Batch.BatchStartTask startTask, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences, int? taskSlotsPerNode, Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration, Azure.Compute.Batch.UpgradePolicy upgradePolicy) { throw null; }
+        public static Azure.Compute.Batch.BatchPoolCreateOptions BatchPoolCreateOptions(string id = null, string displayName = null, string vmSize = null, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration = null, System.TimeSpan? resizeTimeout = default(System.TimeSpan?), int? targetDedicatedNodes = default(int?), int? targetLowPriorityNodes = default(int?), bool? enableAutoScale = default(bool?), string autoScaleFormula = null, System.TimeSpan? autoScaleEvaluationInterval = default(System.TimeSpan?), bool? enableInterNodeCommunication = default(bool?), Azure.Compute.Batch.NetworkConfiguration networkConfiguration = null, Azure.Compute.Batch.BatchStartTask startTask = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences = null, int? taskSlotsPerNode = default(int?), Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration = null, Azure.Compute.Batch.UpgradePolicy upgradePolicy = null, Azure.Compute.Batch.VirtualMachineSkuProfile vmSkuProfile = null) { throw null; }
         public static Azure.Compute.Batch.BatchPoolEnableAutoScaleOptions BatchPoolEnableAutoScaleOptions(string autoScaleFormula = null, System.TimeSpan? autoScaleEvaluationInterval = default(System.TimeSpan?)) { throw null; }
         public static Azure.Compute.Batch.BatchPoolEndpointConfiguration BatchPoolEndpointConfiguration(System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchInboundNatPool> inboundNatPools = null) { throw null; }
         public static Azure.Compute.Batch.BatchPoolEvaluateAutoScaleOptions BatchPoolEvaluateAutoScaleOptions(string autoScaleFormula = null) { throw null; }
@@ -3064,7 +3103,8 @@ namespace Azure.Compute.Batch
         public static Azure.Compute.Batch.BatchPoolResourceStatistics BatchPoolResourceStatistics(System.DateTimeOffset startTime = default(System.DateTimeOffset), System.DateTimeOffset lastUpdateTime = default(System.DateTimeOffset), float avgCpuPercentage = 0f, float avgMemoryGiB = 0f, float peakMemoryGiB = 0f, float avgDiskGiB = 0f, float peakDiskGiB = 0f, long diskReadIops = (long)0, long diskWriteIops = (long)0, float diskReadGiB = 0f, float diskWriteGiB = 0f, float networkReadGiB = 0f, float networkWriteGiB = 0f) { throw null; }
         public static Azure.Compute.Batch.BatchPoolSpecification BatchPoolSpecification(string displayName = null, string vmSize = null, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration = null, int? taskSlotsPerNode = default(int?), Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy = null, System.TimeSpan? resizeTimeout = default(System.TimeSpan?), int? targetDedicatedNodes = default(int?), int? targetLowPriorityNodes = default(int?), bool? enableAutoScale = default(bool?), string autoScaleFormula = null, System.TimeSpan? autoScaleEvaluationInterval = default(System.TimeSpan?), bool? enableInterNodeCommunication = default(bool?), Azure.Compute.Batch.NetworkConfiguration networkConfiguration = null, Azure.Compute.Batch.BatchStartTask startTask = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration = null, Azure.Compute.Batch.UpgradePolicy upgradePolicy = null) { throw null; }
         public static Azure.Compute.Batch.BatchPoolStatistics BatchPoolStatistics(System.Uri uri = null, System.DateTimeOffset startTime = default(System.DateTimeOffset), System.DateTimeOffset lastUpdateTime = default(System.DateTimeOffset), Azure.Compute.Batch.BatchPoolUsageStatistics usageStatistics = null, Azure.Compute.Batch.BatchPoolResourceStatistics resourceStatistics = null) { throw null; }
-        public static Azure.Compute.Batch.BatchPoolUpdateOptions BatchPoolUpdateOptions(string displayName = null, string vmSize = null, bool? enableInterNodeCommunication = default(bool?), Azure.Compute.Batch.BatchStartTask startTask = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata = null, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration = null, int? taskSlotsPerNode = default(int?), Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy = null, Azure.Compute.Batch.NetworkConfiguration networkConfiguration = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration = null, Azure.Compute.Batch.UpgradePolicy upgradePolicy = null) { throw null; }
+        public static Azure.Compute.Batch.BatchPoolUpdateOptions BatchPoolUpdateOptions(string displayName, string vmSize, bool? enableInterNodeCommunication, Azure.Compute.Batch.BatchStartTask startTask, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration, int? taskSlotsPerNode, Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy, Azure.Compute.Batch.NetworkConfiguration networkConfiguration, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration, Azure.Compute.Batch.UpgradePolicy upgradePolicy) { throw null; }
+        public static Azure.Compute.Batch.BatchPoolUpdateOptions BatchPoolUpdateOptions(string displayName = null, string vmSize = null, bool? enableInterNodeCommunication = default(bool?), Azure.Compute.Batch.BatchStartTask startTask = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchApplicationPackageReference> applicationPackageReferences = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchMetadataItem> metadata = null, Azure.Compute.Batch.VirtualMachineConfiguration virtualMachineConfiguration = null, int? taskSlotsPerNode = default(int?), Azure.Compute.Batch.BatchTaskSchedulingPolicy taskSchedulingPolicy = null, Azure.Compute.Batch.NetworkConfiguration networkConfiguration = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.UserAccount> userAccounts = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.MountConfiguration> mountConfiguration = null, Azure.Compute.Batch.UpgradePolicy upgradePolicy = null, Azure.Compute.Batch.VirtualMachineSkuProfile vmSkuProfile = null) { throw null; }
         public static Azure.Compute.Batch.BatchPoolUsageMetrics BatchPoolUsageMetrics(string poolId = null, System.DateTimeOffset startTime = default(System.DateTimeOffset), System.DateTimeOffset endTime = default(System.DateTimeOffset), string vmSize = null, float totalCoreHours = 0f) { throw null; }
         public static Azure.Compute.Batch.BatchPoolUsageStatistics BatchPoolUsageStatistics(System.DateTimeOffset startTime = default(System.DateTimeOffset), System.DateTimeOffset lastUpdateTime = default(System.DateTimeOffset), System.TimeSpan dedicatedCoreTime = default(System.TimeSpan)) { throw null; }
         public static Azure.Compute.Batch.BatchPublicIpAddressConfiguration BatchPublicIpAddressConfiguration(Azure.Compute.Batch.IpAddressProvisioningType? ipAddressProvisioningType = default(Azure.Compute.Batch.IpAddressProvisioningType?), System.Collections.Generic.IEnumerable<Azure.Compute.Batch.IPFamily> ipFamilies = null, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> ipAddressIds = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.IPTag> ipTags = null) { throw null; }
@@ -3095,7 +3135,8 @@ namespace Azure.Compute.Batch
         public static Azure.Compute.Batch.BatchVmImageReference BatchVmImageReference(string publisher = null, string offer = null, string sku = null, string version = null, Azure.Core.ResourceIdentifier virtualMachineImageId = null, string exactVersion = null, string sharedGalleryImageId = null, string communityGalleryImageId = null) { throw null; }
         public static Azure.Compute.Batch.CifsMountConfiguration CifsMountConfiguration(string username = null, string source = null, string relativeMountPath = null, string mountOptions = null, string password = null) { throw null; }
         public static Azure.Compute.Batch.ContainerHostBatchBindMountEntry ContainerHostBatchBindMountEntry(Azure.Compute.Batch.ContainerHostDataPath? source = default(Azure.Compute.Batch.ContainerHostDataPath?), bool? isReadOnly = default(bool?)) { throw null; }
-        public static Azure.Compute.Batch.ContainerRegistryReference ContainerRegistryReference(string username = null, string password = null, System.Uri registryServerUri = null, Azure.Compute.Batch.BatchNodeIdentityReference identityReference = null) { throw null; }
+        public static Azure.Compute.Batch.ContainerRegistryReference ContainerRegistryReference(string username, string password, System.Uri registryServerUri, Azure.Compute.Batch.BatchNodeIdentityReference identityReference) { throw null; }
+        public static Azure.Compute.Batch.ContainerRegistryReference ContainerRegistryReference(string username = null, string password = null, System.Uri registryServerUri = null, Azure.Compute.Batch.BatchNodeIdentityReference identityReference = null, string registryServer = null) { throw null; }
         public static Azure.Compute.Batch.DataDisk DataDisk(int logicalUnitNumber = 0, Azure.Compute.Batch.CachingType? caching = default(Azure.Compute.Batch.CachingType?), int diskSizeGb = 0, Azure.Compute.Batch.ManagedDisk managedDisk = null) { throw null; }
         public static Azure.Compute.Batch.DiskCustomerManagedKey DiskCustomerManagedKey(Azure.Compute.Batch.BatchPoolIdentityReference identityReference = null, System.Uri keyUri = null, bool? rotationToLatestKeyVersionEnabled = default(bool?)) { throw null; }
         public static Azure.Compute.Batch.DiskEncryptionConfiguration DiskEncryptionConfiguration(Azure.Compute.Batch.DiskCustomerManagedKey customerManagedKey = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.DiskEncryptionTarget> targets = null) { throw null; }
@@ -3106,12 +3147,14 @@ namespace Azure.Compute.Batch
         public static Azure.Compute.Batch.ExitConditions ExitConditions(System.Collections.Generic.IEnumerable<Azure.Compute.Batch.ExitCodeMapping> exitCodes = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.ExitCodeRangeMapping> exitCodeRanges = null, Azure.Compute.Batch.ExitOptions preProcessingError = null, Azure.Compute.Batch.ExitOptions fileUploadError = null, Azure.Compute.Batch.ExitOptions defaultExitOptions = null) { throw null; }
         public static Azure.Compute.Batch.ExitOptions ExitOptions(Azure.Compute.Batch.BatchJobActionKind? jobAction = default(Azure.Compute.Batch.BatchJobActionKind?), Azure.Compute.Batch.DependencyAction? dependencyAction = default(Azure.Compute.Batch.DependencyAction?)) { throw null; }
         public static Azure.Compute.Batch.FileProperties FileProperties(System.DateTimeOffset? creationTime = default(System.DateTimeOffset?), System.DateTimeOffset lastModified = default(System.DateTimeOffset), long contentLength = (long)0, string contentType = null, string fileMode = null) { throw null; }
+        public static Azure.Compute.Batch.HardwareProfile HardwareProfile(Azure.Compute.Batch.VirtualMachineSizeProperties vmSizeProperties = null) { throw null; }
         public static Azure.Compute.Batch.HostEndpointSettings HostEndpointSettings(string inVmAccessControlProfileReferenceId = null, Azure.Compute.Batch.HostEndpointSettingsModeType? mode = default(Azure.Compute.Batch.HostEndpointSettingsModeType?)) { throw null; }
         public static Azure.Compute.Batch.InboundEndpoint InboundEndpoint(string name = null, Azure.Compute.Batch.InboundEndpointProtocol protocol = default(Azure.Compute.Batch.InboundEndpointProtocol), System.Net.IPAddress publicIpAddress = null, string publicFqdn = null, int frontendPort = 0, int backendPort = 0) { throw null; }
         public static Azure.Compute.Batch.InstanceViewStatus InstanceViewStatus(string code = null, string displayStatus = null, Azure.Compute.Batch.StatusLevelTypes? level = default(Azure.Compute.Batch.StatusLevelTypes?), string message = null, System.DateTimeOffset? time = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.Compute.Batch.IPTag IPTag(string ipTagType = null, string tag = null) { throw null; }
         public static Azure.Compute.Batch.LinuxUserConfiguration LinuxUserConfiguration(int? uid = default(int?), int? gid = default(int?), string sshPrivateKey = null) { throw null; }
         public static Azure.Compute.Batch.ManagedDisk ManagedDisk(Azure.Compute.Batch.DiskEncryptionSetParameters diskEncryptionSet = null, Azure.Compute.Batch.StorageAccountType? storageAccountType = default(Azure.Compute.Batch.StorageAccountType?), Azure.Compute.Batch.BatchVmDiskSecurityProfile securityProfile = null) { throw null; }
+        public static Azure.Compute.Batch.MaxInstancePercentPerZonePolicy MaxInstancePercentPerZonePolicy(bool? enabled = default(bool?), int value = 0) { throw null; }
         public static Azure.Compute.Batch.MountConfiguration MountConfiguration(Azure.Compute.Batch.AzureBlobFileSystemConfiguration azureBlobFileSystemConfiguration = null, Azure.Compute.Batch.NfsMountConfiguration nfsMountConfiguration = null, Azure.Compute.Batch.CifsMountConfiguration cifsMountConfiguration = null, Azure.Compute.Batch.AzureFileShareConfiguration azureFileShareConfiguration = null) { throw null; }
         public static Azure.Compute.Batch.MultiInstanceSettings MultiInstanceSettings(int? numberOfInstances = default(int?), string coordinationCommandLine = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.ResourceFile> commonResourceFiles = null) { throw null; }
         public static Azure.Compute.Batch.NetworkConfiguration NetworkConfiguration(string subnetId = null, Azure.Compute.Batch.DynamicVNetAssignmentScope? dynamicVnetAssignmentScope = default(Azure.Compute.Batch.DynamicVNetAssignmentScope?), Azure.Compute.Batch.BatchPoolEndpointConfiguration endpointConfiguration = null, Azure.Compute.Batch.BatchPublicIpAddressConfiguration publicIpAddressConfiguration = null, bool? enableAcceleratedNetworking = default(bool?)) { throw null; }
@@ -3124,6 +3167,7 @@ namespace Azure.Compute.Batch
         public static Azure.Compute.Batch.OutputFileUploadHeader OutputFileUploadHeader(string name = null, string value = null) { throw null; }
         public static Azure.Compute.Batch.ProxyAgentSettings ProxyAgentSettings(bool? enabled = default(bool?), Azure.Compute.Batch.HostEndpointSettings imds = null, Azure.Compute.Batch.HostEndpointSettings wireServer = null) { throw null; }
         public static Azure.Compute.Batch.RecentBatchJob RecentBatchJob(string id = null, System.Uri uri = null) { throw null; }
+        public static Azure.Compute.Batch.ResiliencyPolicy ResiliencyPolicy(Azure.Compute.Batch.ZoneAllocationPolicy zoneAllocationPolicy = null) { throw null; }
         public static Azure.Compute.Batch.ResizeError ResizeError(string code = null, string message = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.BatchNameValuePair> values = null) { throw null; }
         public static Azure.Compute.Batch.ResourceFile ResourceFile(string autoStorageContainerName = null, System.Uri storageContainerUri = null, System.Uri httpUri = null, string blobPrefix = null, string filePath = null, string fileMode = null, Azure.Compute.Batch.BatchNodeIdentityReference identityReference = null) { throw null; }
         public static Azure.Compute.Batch.RollingUpgradePolicy RollingUpgradePolicy(bool? isCrossZoneUpgradeEnabled = default(bool?), int? maxBatchInstancePercent = default(int?), int? maxUnhealthyInstancePercent = default(int?), int? maxUnhealthyUpgradedInstancePercent = default(int?), System.TimeSpan? pauseTimeBetweenBatches = default(System.TimeSpan?), bool? prioritizeUnhealthyInstances = default(bool?), bool? rollbackFailedInstancesOnPolicyBreach = default(bool?)) { throw null; }
@@ -3134,12 +3178,18 @@ namespace Azure.Compute.Batch
         public static Azure.Compute.Batch.UploadBatchServiceLogsResult UploadBatchServiceLogsResult(string virtualDirectoryName = null, int numberOfFilesUploaded = 0) { throw null; }
         public static Azure.Compute.Batch.UserAccount UserAccount(string name = null, string password = null, Azure.Compute.Batch.ElevationLevel? elevationLevel = default(Azure.Compute.Batch.ElevationLevel?), Azure.Compute.Batch.LinuxUserConfiguration linuxUserConfiguration = null, Azure.Compute.Batch.WindowsUserConfiguration windowsUserConfiguration = null) { throw null; }
         public static Azure.Compute.Batch.UserIdentity UserIdentity(string username = null, Azure.Compute.Batch.AutoUserSpecification autoUser = null) { throw null; }
-        public static Azure.Compute.Batch.VirtualMachineConfiguration VirtualMachineConfiguration(Azure.Compute.Batch.BatchVmImageReference imageReference = null, string nodeAgentSkuId = null, Azure.Compute.Batch.WindowsConfiguration windowsConfiguration = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.DataDisk> dataDisks = null, string licenseType = null, Azure.Compute.Batch.BatchContainerConfiguration containerConfiguration = null, Azure.Compute.Batch.DiskEncryptionConfiguration diskEncryptionConfiguration = null, Azure.Compute.Batch.BatchNodePlacementConfiguration nodePlacementConfiguration = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.VMExtension> extensions = null, Azure.Compute.Batch.BatchOsDisk osDisk = null, Azure.Compute.Batch.SecurityProfile securityProfile = null, Azure.Compute.Batch.ServiceArtifactReference serviceArtifactReference = null) { throw null; }
+        public static Azure.Compute.Batch.VirtualMachineConfiguration VirtualMachineConfiguration(Azure.Compute.Batch.BatchVmImageReference imageReference, string nodeAgentSkuId, Azure.Compute.Batch.WindowsConfiguration windowsConfiguration, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.DataDisk> dataDisks, string licenseType, Azure.Compute.Batch.BatchContainerConfiguration containerConfiguration, Azure.Compute.Batch.DiskEncryptionConfiguration diskEncryptionConfiguration, Azure.Compute.Batch.BatchNodePlacementConfiguration nodePlacementConfiguration, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.VMExtension> extensions, Azure.Compute.Batch.BatchOsDisk osDisk, Azure.Compute.Batch.SecurityProfile securityProfile, Azure.Compute.Batch.ServiceArtifactReference serviceArtifactReference) { throw null; }
+        public static Azure.Compute.Batch.VirtualMachineConfiguration VirtualMachineConfiguration(Azure.Compute.Batch.BatchVmImageReference imageReference = null, string nodeAgentSkuId = null, Azure.Compute.Batch.WindowsConfiguration windowsConfiguration = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.DataDisk> dataDisks = null, string licenseType = null, Azure.Compute.Batch.BatchContainerConfiguration containerConfiguration = null, Azure.Compute.Batch.DiskEncryptionConfiguration diskEncryptionConfiguration = null, Azure.Compute.Batch.BatchNodePlacementConfiguration nodePlacementConfiguration = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.VMExtension> extensions = null, Azure.Compute.Batch.BatchOsDisk osDisk = null, Azure.Compute.Batch.SecurityProfile securityProfile = null, Azure.Compute.Batch.ServiceArtifactReference serviceArtifactReference = null, Azure.Compute.Batch.HardwareProfile hardwareProfile = null, Azure.Compute.Batch.ZonePlacement placement = null, Azure.Compute.Batch.ResiliencyPolicy resiliencyPolicy = null) { throw null; }
         public static Azure.Compute.Batch.VirtualMachineInfo VirtualMachineInfo(Azure.Compute.Batch.BatchVmImageReference imageReference = null, string scaleSetVmResourceId = null) { throw null; }
+        public static Azure.Compute.Batch.VirtualMachineSizeProperties VirtualMachineSizeProperties(int? vCpusAvailable = default(int?), int? vCpusPerCore = default(int?)) { throw null; }
+        public static Azure.Compute.Batch.VirtualMachineSkuProfile VirtualMachineSkuProfile(System.Collections.Generic.IEnumerable<Azure.Compute.Batch.VirtualMachineSkuProfileVmSize> vmSizes = null, Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy? allocationStrategy = default(Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy?)) { throw null; }
+        public static Azure.Compute.Batch.VirtualMachineSkuProfileVmSize VirtualMachineSkuProfileVmSize(string name = null, int? rank = default(int?)) { throw null; }
         public static Azure.Compute.Batch.VMExtension VMExtension(string name = null, string publisher = null, string type = null, string typeHandlerVersion = null, bool? isMinorVersionAutoUpgradeEnabled = default(bool?), bool? isAutomaticUpgradeEnabled = default(bool?), System.Collections.Generic.IDictionary<string, string> settings = null, System.Collections.Generic.IDictionary<string, string> protectedSettings = null, System.Collections.Generic.IEnumerable<string> provisionAfterExtensions = null) { throw null; }
         public static Azure.Compute.Batch.VMExtensionInstanceView VMExtensionInstanceView(string name = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.InstanceViewStatus> statuses = null, System.Collections.Generic.IEnumerable<Azure.Compute.Batch.InstanceViewStatus> subStatuses = null) { throw null; }
         public static Azure.Compute.Batch.WindowsConfiguration WindowsConfiguration(bool? enableAutomaticUpdates = default(bool?)) { throw null; }
         public static Azure.Compute.Batch.WindowsUserConfiguration WindowsUserConfiguration(Azure.Compute.Batch.LoginMode? loginMode = default(Azure.Compute.Batch.LoginMode?)) { throw null; }
+        public static Azure.Compute.Batch.ZoneAllocationPolicy ZoneAllocationPolicy(int? maxZoneCount = default(int?), Azure.Compute.Batch.MaxInstancePercentPerZonePolicy maxInstancePercentPerZonePolicy = null) { throw null; }
+        public static Azure.Compute.Batch.ZonePlacement ZonePlacement(Azure.Compute.Batch.ZonePlacementPolicyType zonePlacementPolicy = default(Azure.Compute.Batch.ZonePlacementPolicyType)) { throw null; }
     }
     public partial class ContainerHostBatchBindMountEntry : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ContainerHostBatchBindMountEntry>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ContainerHostBatchBindMountEntry>
     {
@@ -3182,6 +3232,7 @@ namespace Azure.Compute.Batch
         public ContainerRegistryReference() { }
         public Azure.Compute.Batch.BatchNodeIdentityReference IdentityReference { get { throw null; } set { } }
         public string Password { get { throw null; } set { } }
+        public string RegistryServer { get { throw null; } set { } }
         public System.Uri RegistryServerUri { get { throw null; } set { } }
         public string Username { get { throw null; } set { } }
         protected virtual Azure.Compute.Batch.ContainerRegistryReference JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3597,6 +3648,20 @@ namespace Azure.Compute.Batch
         string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.FileProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.FileProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class HardwareProfile : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.HardwareProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.HardwareProfile>
+    {
+        public HardwareProfile() { }
+        public Azure.Compute.Batch.VirtualMachineSizeProperties VmSizeProperties { get { throw null; } set { } }
+        protected virtual Azure.Compute.Batch.HardwareProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.Compute.Batch.HardwareProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.Compute.Batch.HardwareProfile System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.HardwareProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.HardwareProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.Compute.Batch.HardwareProfile System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.HardwareProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.HardwareProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.HardwareProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class HostEndpointSettings : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.HostEndpointSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.HostEndpointSettings>
     {
         public HostEndpointSettings() { }
@@ -3798,6 +3863,21 @@ namespace Azure.Compute.Batch
         Azure.Compute.Batch.ManagedDisk System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ManagedDisk>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ManagedDisk>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ManagedDisk>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class MaxInstancePercentPerZonePolicy : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.MaxInstancePercentPerZonePolicy>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.MaxInstancePercentPerZonePolicy>
+    {
+        public MaxInstancePercentPerZonePolicy() { }
+        public bool? Enabled { get { throw null; } set { } }
+        public int Value { get { throw null; } set { } }
+        protected virtual Azure.Compute.Batch.MaxInstancePercentPerZonePolicy JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.Compute.Batch.MaxInstancePercentPerZonePolicy PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.Compute.Batch.MaxInstancePercentPerZonePolicy System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.MaxInstancePercentPerZonePolicy>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.MaxInstancePercentPerZonePolicy>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.Compute.Batch.MaxInstancePercentPerZonePolicy System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.MaxInstancePercentPerZonePolicy>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.MaxInstancePercentPerZonePolicy>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.MaxInstancePercentPerZonePolicy>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class MountConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.MountConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.MountConfiguration>
     {
@@ -4093,6 +4173,20 @@ namespace Azure.Compute.Batch
         public System.TimeSpan? RetryAfter { get { throw null; } protected internal set { } }
         public string ServiceRequestId { get { throw null; } protected internal set { } }
     }
+    public partial class ResiliencyPolicy : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ResiliencyPolicy>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ResiliencyPolicy>
+    {
+        public ResiliencyPolicy() { }
+        public Azure.Compute.Batch.ZoneAllocationPolicy ZoneAllocationPolicy { get { throw null; } set { } }
+        protected virtual Azure.Compute.Batch.ResiliencyPolicy JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.Compute.Batch.ResiliencyPolicy PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.Compute.Batch.ResiliencyPolicy System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ResiliencyPolicy>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ResiliencyPolicy>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.Compute.Batch.ResiliencyPolicy System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ResiliencyPolicy>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ResiliencyPolicy>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ResiliencyPolicy>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class ResizeError : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ResizeError>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ResizeError>
     {
         internal ResizeError() { }
@@ -4232,6 +4326,7 @@ namespace Azure.Compute.Batch
     }
     public partial class ServiceArtifactReference : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ServiceArtifactReference>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ServiceArtifactReference>
     {
+        public ServiceArtifactReference() { }
         public ServiceArtifactReference(string id) { }
         public string Id { get { throw null; } set { } }
         protected virtual Azure.Compute.Batch.ServiceArtifactReference JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4353,6 +4448,7 @@ namespace Azure.Compute.Batch
     }
     public partial class UpgradePolicy : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.UpgradePolicy>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.UpgradePolicy>
     {
+        public UpgradePolicy() { }
         public UpgradePolicy(Azure.Compute.Batch.UpgradeMode mode) { }
         public Azure.Compute.Batch.AutomaticOsUpgradePolicy AutomaticOsUpgradePolicy { get { throw null; } set { } }
         public Azure.Compute.Batch.UpgradeMode Mode { get { throw null; } set { } }
@@ -4436,16 +4532,20 @@ namespace Azure.Compute.Batch
     }
     public partial class VirtualMachineConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineConfiguration>
     {
+        public VirtualMachineConfiguration() { }
         public VirtualMachineConfiguration(Azure.Compute.Batch.BatchVmImageReference imageReference, string nodeAgentSkuId) { }
         public Azure.Compute.Batch.BatchContainerConfiguration ContainerConfiguration { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.Compute.Batch.DataDisk> DataDisks { get { throw null; } }
         public Azure.Compute.Batch.DiskEncryptionConfiguration DiskEncryptionConfiguration { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.Compute.Batch.VMExtension> Extensions { get { throw null; } }
+        public Azure.Compute.Batch.HardwareProfile HardwareProfile { get { throw null; } set { } }
         public Azure.Compute.Batch.BatchVmImageReference ImageReference { get { throw null; } set { } }
         public string LicenseType { get { throw null; } set { } }
         public string NodeAgentSkuId { get { throw null; } set { } }
         public Azure.Compute.Batch.BatchNodePlacementConfiguration NodePlacementConfiguration { get { throw null; } set { } }
         public Azure.Compute.Batch.BatchOsDisk OsDisk { get { throw null; } set { } }
+        public Azure.Compute.Batch.ZonePlacement Placement { get { throw null; } set { } }
+        public Azure.Compute.Batch.ResiliencyPolicy ResiliencyPolicy { get { throw null; } set { } }
         public Azure.Compute.Batch.SecurityProfile SecurityProfile { get { throw null; } set { } }
         public Azure.Compute.Batch.ServiceArtifactReference ServiceArtifactReference { get { throw null; } set { } }
         public Azure.Compute.Batch.WindowsConfiguration WindowsConfiguration { get { throw null; } set { } }
@@ -4473,6 +4573,69 @@ namespace Azure.Compute.Batch
         Azure.Compute.Batch.VirtualMachineInfo System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineInfo>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class VirtualMachineSizeProperties : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineSizeProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSizeProperties>
+    {
+        public VirtualMachineSizeProperties() { }
+        public int? VCpusAvailable { get { throw null; } set { } }
+        public int? VCpusPerCore { get { throw null; } set { } }
+        protected virtual Azure.Compute.Batch.VirtualMachineSizeProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.Compute.Batch.VirtualMachineSizeProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.Compute.Batch.VirtualMachineSizeProperties System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineSizeProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineSizeProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.Compute.Batch.VirtualMachineSizeProperties System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSizeProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSizeProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSizeProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VirtualMachineSkuAllocationStrategy : System.IEquatable<Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VirtualMachineSkuAllocationStrategy(string value) { throw null; }
+        public static Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy CapacityOptimized { get { throw null; } }
+        public static Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy LowestPrice { get { throw null; } }
+        public static Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy Prioritized { get { throw null; } }
+        public bool Equals(Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy left, Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy right) { throw null; }
+        public static implicit operator Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy (string value) { throw null; }
+        public static implicit operator Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy? (string value) { throw null; }
+        public static bool operator !=(Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy left, Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class VirtualMachineSkuProfile : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineSkuProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSkuProfile>
+    {
+        public VirtualMachineSkuProfile() { }
+        public Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy? AllocationStrategy { get { throw null; } set { } }
+        public System.Collections.Generic.IList<Azure.Compute.Batch.VirtualMachineSkuProfileVmSize> VmSizes { get { throw null; } }
+        protected virtual Azure.Compute.Batch.VirtualMachineSkuProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.Compute.Batch.VirtualMachineSkuProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.Compute.Batch.VirtualMachineSkuProfile System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineSkuProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineSkuProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.Compute.Batch.VirtualMachineSkuProfile System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSkuProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSkuProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSkuProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class VirtualMachineSkuProfileVmSize : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineSkuProfileVmSize>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSkuProfileVmSize>
+    {
+        public VirtualMachineSkuProfileVmSize(string name) { }
+        public string Name { get { throw null; } set { } }
+        public int? Rank { get { throw null; } set { } }
+        protected virtual Azure.Compute.Batch.VirtualMachineSkuProfileVmSize JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.Compute.Batch.VirtualMachineSkuProfileVmSize PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.Compute.Batch.VirtualMachineSkuProfileVmSize System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineSkuProfileVmSize>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VirtualMachineSkuProfileVmSize>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.Compute.Batch.VirtualMachineSkuProfileVmSize System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSkuProfileVmSize>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSkuProfileVmSize>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VirtualMachineSkuProfileVmSize>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class VMExtension : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.VMExtension>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.VMExtension>
     {
@@ -4539,6 +4702,51 @@ namespace Azure.Compute.Batch
         Azure.Compute.Batch.WindowsUserConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.WindowsUserConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.WindowsUserConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.WindowsUserConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class ZoneAllocationPolicy : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ZoneAllocationPolicy>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ZoneAllocationPolicy>
+    {
+        public ZoneAllocationPolicy() { }
+        public Azure.Compute.Batch.MaxInstancePercentPerZonePolicy MaxInstancePercentPerZonePolicy { get { throw null; } set { } }
+        public int? MaxZoneCount { get { throw null; } set { } }
+        protected virtual Azure.Compute.Batch.ZoneAllocationPolicy JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.Compute.Batch.ZoneAllocationPolicy PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.Compute.Batch.ZoneAllocationPolicy System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ZoneAllocationPolicy>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ZoneAllocationPolicy>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.Compute.Batch.ZoneAllocationPolicy System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ZoneAllocationPolicy>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ZoneAllocationPolicy>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ZoneAllocationPolicy>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class ZonePlacement : System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ZonePlacement>, System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ZonePlacement>
+    {
+        public ZonePlacement() { }
+        public Azure.Compute.Batch.ZonePlacementPolicyType ZonePlacementPolicy { get { throw null; } set { } }
+        protected virtual Azure.Compute.Batch.ZonePlacement JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.Compute.Batch.ZonePlacement PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.Compute.Batch.ZonePlacement System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ZonePlacement>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.Compute.Batch.ZonePlacement>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.Compute.Batch.ZonePlacement System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ZonePlacement>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ZonePlacement>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Compute.Batch.ZonePlacement>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ZonePlacementPolicyType : System.IEquatable<Azure.Compute.Batch.ZonePlacementPolicyType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ZonePlacementPolicyType(string value) { throw null; }
+        public static Azure.Compute.Batch.ZonePlacementPolicyType Auto { get { throw null; } }
+        public bool Equals(Azure.Compute.Batch.ZonePlacementPolicyType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Compute.Batch.ZonePlacementPolicyType left, Azure.Compute.Batch.ZonePlacementPolicyType right) { throw null; }
+        public static implicit operator Azure.Compute.Batch.ZonePlacementPolicyType (string value) { throw null; }
+        public static implicit operator Azure.Compute.Batch.ZonePlacementPolicyType? (string value) { throw null; }
+        public static bool operator !=(Azure.Compute.Batch.ZonePlacementPolicyType left, Azure.Compute.Batch.ZonePlacementPolicyType right) { throw null; }
+        public override string ToString() { throw null; }
     }
 }
 namespace Microsoft.Extensions.Azure

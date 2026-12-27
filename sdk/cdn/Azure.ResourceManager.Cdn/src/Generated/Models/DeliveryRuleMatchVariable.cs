@@ -12,7 +12,7 @@ using Azure.ResourceManager.Cdn;
 namespace Azure.ResourceManager.Cdn.Models
 {
     /// <summary> Request variable to compare with. </summary>
-    public readonly partial struct DeliveryRuleMatchVariable : IEquatable<DeliveryRuleMatchVariable>
+    internal readonly partial struct DeliveryRuleMatchVariable : IEquatable<DeliveryRuleMatchVariable>
     {
         private readonly string _value;
         private const string RemoteAddressValue = "RemoteAddress";
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> Converts a string to a <see cref="DeliveryRuleMatchVariable"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DeliveryRuleMatchVariable?(string value) => value == null ? null : new DeliveryRuleMatchVariable(value);
+        public static implicit operator DeliveryRuleMatchVariable?(string value) => value == null ? (DeliveryRuleMatchVariable?)null : new DeliveryRuleMatchVariable(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

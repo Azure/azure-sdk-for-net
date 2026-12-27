@@ -35,7 +35,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeDynamicSchemaResource"/> object. </returns>
         public virtual EdgeDynamicSchemaResource GetEdgeDynamicSchemaResource(ResourceIdentifier id)
         {
-            EdgeDynamicSchemaResource.ValidateResourceId(id);
             return new EdgeDynamicSchemaResource(Client, id);
         }
 
@@ -44,7 +43,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeSchemaResource"/> object. </returns>
         public virtual EdgeSchemaResource GetEdgeSchemaResource(ResourceIdentifier id)
         {
-            EdgeSchemaResource.ValidateResourceId(id);
             return new EdgeSchemaResource(Client, id);
         }
 
@@ -53,7 +51,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeSchemaVersionResource"/> object. </returns>
         public virtual EdgeSchemaVersionResource GetEdgeSchemaVersionResource(ResourceIdentifier id)
         {
-            EdgeSchemaVersionResource.ValidateResourceId(id);
             return new EdgeSchemaVersionResource(Client, id);
         }
 
@@ -62,7 +59,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeSolutionVersionResource"/> object. </returns>
         public virtual EdgeSolutionVersionResource GetEdgeSolutionVersionResource(ResourceIdentifier id)
         {
-            EdgeSolutionVersionResource.ValidateResourceId(id);
             return new EdgeSolutionVersionResource(Client, id);
         }
 
@@ -71,7 +67,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeJobResource"/> object. </returns>
         public virtual EdgeJobResource GetEdgeJobResource(ResourceIdentifier id)
         {
-            EdgeJobResource.ValidateResourceId(id);
             return new EdgeJobResource(Client, id);
         }
 
@@ -116,7 +111,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeTargetResource"/> object. </returns>
         public virtual EdgeTargetResource GetEdgeTargetResource(ResourceIdentifier id)
         {
-            EdgeTargetResource.ValidateResourceId(id);
             return new EdgeTargetResource(Client, id);
         }
 
@@ -125,7 +119,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeDynamicSchemaVersionResource"/> object. </returns>
         public virtual EdgeDynamicSchemaVersionResource GetEdgeDynamicSchemaVersionResource(ResourceIdentifier id)
         {
-            EdgeDynamicSchemaVersionResource.ValidateResourceId(id);
             return new EdgeDynamicSchemaVersionResource(Client, id);
         }
 
@@ -134,7 +127,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeSchemaReferenceResource"/> object. </returns>
         public virtual EdgeSchemaReferenceResource GetEdgeSchemaReferenceResource(ResourceIdentifier id)
         {
-            EdgeSchemaReferenceResource.ValidateResourceId(id);
             return new EdgeSchemaReferenceResource(Client, id);
         }
 
@@ -179,8 +171,59 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeSolutionResource"/> object. </returns>
         public virtual EdgeSolutionResource GetEdgeSolutionResource(ResourceIdentifier id)
         {
-            EdgeSolutionResource.ValidateResourceId(id);
             return new EdgeSolutionResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="SolutionMetadataResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="SolutionMetadataResource"/> object. </returns>
+        public virtual SolutionMetadataResource GetSolutionMetadataResource(ResourceIdentifier id)
+        {
+            return new SolutionMetadataResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="SolutionMetadataCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="SolutionMetadataResource"/> objects. </returns>
+        public virtual SolutionMetadataCollection GetAllSolutionMetadata(ResourceIdentifier scope)
+        {
+            return new SolutionMetadataCollection(Client, scope);
+        }
+
+        /// <summary> Get a Solution resource. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="solutionMetadataName"> Name of the solution metadata. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="solutionMetadataName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="solutionMetadataName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<SolutionMetadataResource> GetSolutionMetadata(ResourceIdentifier scope, string solutionMetadataName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(solutionMetadataName, nameof(solutionMetadataName));
+
+            return GetAllSolutionMetadata(scope).Get(solutionMetadataName, cancellationToken);
+        }
+
+        /// <summary> Get a Solution resource. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="solutionMetadataName"> Name of the solution metadata. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="solutionMetadataName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="solutionMetadataName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<SolutionMetadataResource>> GetSolutionMetadataAsync(ResourceIdentifier scope, string solutionMetadataName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(solutionMetadataName, nameof(solutionMetadataName));
+
+            return await GetAllSolutionMetadata(scope).GetAsync(solutionMetadataName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="SolutionMetadataVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="SolutionMetadataVersionResource"/> object. </returns>
+        public virtual SolutionMetadataVersionResource GetSolutionMetadataVersionResource(ResourceIdentifier id)
+        {
+            return new SolutionMetadataVersionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="EdgeSolutionTemplateVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -188,7 +231,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeSolutionTemplateVersionResource"/> object. </returns>
         public virtual EdgeSolutionTemplateVersionResource GetEdgeSolutionTemplateVersionResource(ResourceIdentifier id)
         {
-            EdgeSolutionTemplateVersionResource.ValidateResourceId(id);
             return new EdgeSolutionTemplateVersionResource(Client, id);
         }
 
@@ -197,7 +239,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeSolutionTemplateResource"/> object. </returns>
         public virtual EdgeSolutionTemplateResource GetEdgeSolutionTemplateResource(ResourceIdentifier id)
         {
-            EdgeSolutionTemplateResource.ValidateResourceId(id);
             return new EdgeSolutionTemplateResource(Client, id);
         }
 
@@ -206,7 +247,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeDeploymentInstanceResource"/> object. </returns>
         public virtual EdgeDeploymentInstanceResource GetEdgeDeploymentInstanceResource(ResourceIdentifier id)
         {
-            EdgeDeploymentInstanceResource.ValidateResourceId(id);
             return new EdgeDeploymentInstanceResource(Client, id);
         }
 
@@ -215,7 +255,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeDeploymentInstanceHistoryResource"/> object. </returns>
         public virtual EdgeDeploymentInstanceHistoryResource GetEdgeDeploymentInstanceHistoryResource(ResourceIdentifier id)
         {
-            EdgeDeploymentInstanceHistoryResource.ValidateResourceId(id);
             return new EdgeDeploymentInstanceHistoryResource(Client, id);
         }
 
@@ -224,7 +263,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeConfigTemplateResource"/> object. </returns>
         public virtual EdgeConfigTemplateResource GetEdgeConfigTemplateResource(ResourceIdentifier id)
         {
-            EdgeConfigTemplateResource.ValidateResourceId(id);
             return new EdgeConfigTemplateResource(Client, id);
         }
 
@@ -233,7 +271,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeConfigTemplateVersionResource"/> object. </returns>
         public virtual EdgeConfigTemplateVersionResource GetEdgeConfigTemplateVersionResource(ResourceIdentifier id)
         {
-            EdgeConfigTemplateVersionResource.ValidateResourceId(id);
             return new EdgeConfigTemplateVersionResource(Client, id);
         }
 
@@ -242,7 +279,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeWorkflowResource"/> object. </returns>
         public virtual EdgeWorkflowResource GetEdgeWorkflowResource(ResourceIdentifier id)
         {
-            EdgeWorkflowResource.ValidateResourceId(id);
             return new EdgeWorkflowResource(Client, id);
         }
 
@@ -251,7 +287,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeWorkflowVersionResource"/> object. </returns>
         public virtual EdgeWorkflowVersionResource GetEdgeWorkflowVersionResource(ResourceIdentifier id)
         {
-            EdgeWorkflowVersionResource.ValidateResourceId(id);
             return new EdgeWorkflowVersionResource(Client, id);
         }
 
@@ -260,7 +295,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeExecutionResource"/> object. </returns>
         public virtual EdgeExecutionResource GetEdgeExecutionResource(ResourceIdentifier id)
         {
-            EdgeExecutionResource.ValidateResourceId(id);
             return new EdgeExecutionResource(Client, id);
         }
 
@@ -269,7 +303,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeDiagnosticResource"/> object. </returns>
         public virtual EdgeDiagnosticResource GetEdgeDiagnosticResource(ResourceIdentifier id)
         {
-            EdgeDiagnosticResource.ValidateResourceId(id);
             return new EdgeDiagnosticResource(Client, id);
         }
 
@@ -278,7 +311,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeContextResource"/> object. </returns>
         public virtual EdgeContextResource GetEdgeContextResource(ResourceIdentifier id)
         {
-            EdgeContextResource.ValidateResourceId(id);
             return new EdgeContextResource(Client, id);
         }
 
@@ -287,8 +319,91 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="EdgeSiteReferenceResource"/> object. </returns>
         public virtual EdgeSiteReferenceResource GetEdgeSiteReferenceResource(ResourceIdentifier id)
         {
-            EdgeSiteReferenceResource.ValidateResourceId(id);
             return new EdgeSiteReferenceResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="SolutionSchemaResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="SolutionSchemaResource"/> object. </returns>
+        public virtual SolutionSchemaResource GetSolutionSchemaResource(ResourceIdentifier id)
+        {
+            return new SolutionSchemaResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ConfigTemplateSchemaResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ConfigTemplateSchemaResource"/> object. </returns>
+        public virtual ConfigTemplateSchemaResource GetConfigTemplateSchemaResource(ResourceIdentifier id)
+        {
+            return new ConfigTemplateSchemaResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ConfigTemplateMetadataResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ConfigTemplateMetadataResource"/> object. </returns>
+        public virtual ConfigTemplateMetadataResource GetConfigTemplateMetadataResource(ResourceIdentifier id)
+        {
+            return new ConfigTemplateMetadataResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HierarchyConfigurationMetadataResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HierarchyConfigurationMetadataResource"/> object. </returns>
+        public virtual HierarchyConfigurationMetadataResource GetHierarchyConfigurationMetadataResource(ResourceIdentifier id)
+        {
+            return new HierarchyConfigurationMetadataResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="HierarchyConfigurationMetadataCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="HierarchyConfigurationMetadataResource"/> objects. </returns>
+        public virtual HierarchyConfigurationMetadataCollection GetAllHierarchyConfigurationMetadata(ResourceIdentifier scope)
+        {
+            return new HierarchyConfigurationMetadataCollection(Client, scope);
+        }
+
+        /// <summary> Get a Hierarchy Configuration Metadata resource. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="hierarchyConfigurationMetadataName"> Name of the hierarchy configuration metadata. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="hierarchyConfigurationMetadataName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="hierarchyConfigurationMetadataName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<HierarchyConfigurationMetadataResource> GetHierarchyConfigurationMetadata(ResourceIdentifier scope, string hierarchyConfigurationMetadataName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(hierarchyConfigurationMetadataName, nameof(hierarchyConfigurationMetadataName));
+
+            return GetAllHierarchyConfigurationMetadata(scope).Get(hierarchyConfigurationMetadataName, cancellationToken);
+        }
+
+        /// <summary> Get a Hierarchy Configuration Metadata resource. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="hierarchyConfigurationMetadataName"> Name of the hierarchy configuration metadata. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="hierarchyConfigurationMetadataName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="hierarchyConfigurationMetadataName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<HierarchyConfigurationMetadataResource>> GetHierarchyConfigurationMetadataAsync(ResourceIdentifier scope, string hierarchyConfigurationMetadataName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(hierarchyConfigurationMetadataName, nameof(hierarchyConfigurationMetadataName));
+
+            return await GetAllHierarchyConfigurationMetadata(scope).GetAsync(hierarchyConfigurationMetadataName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HierarchyConfigurationMetadataVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HierarchyConfigurationMetadataVersionResource"/> object. </returns>
+        public virtual HierarchyConfigurationMetadataVersionResource GetHierarchyConfigurationMetadataVersionResource(ResourceIdentifier id)
+        {
+            return new HierarchyConfigurationMetadataVersionResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="SolutionDeploymentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="SolutionDeploymentResource"/> object. </returns>
+        public virtual SolutionDeploymentResource GetSolutionDeploymentResource(ResourceIdentifier id)
+        {
+            return new SolutionDeploymentResource(Client, id);
         }
     }
 }

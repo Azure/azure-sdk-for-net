@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.AI.AgentServer.Responses.Internal;
 using Azure.AI.AgentServer.Responses.Models;
 
@@ -11,23 +12,24 @@ namespace Azure.AI.AgentServer.Responses;
 /// lifecycle: <c>EmitAdded</c> → <c>EmitDelta</c> (0+) → <c>EmitTextDone</c>
 /// → <c>EmitAnnotationAdded</c> (0+) → <c>EmitDone</c>.
 /// </summary>
+[Experimental("OPENAI001")]
 public class TextContentBuilder
 {
     private readonly ResponseEventStream _stream;
-    private readonly long _outputIndex;
-    private readonly long _contentIndex;
+    private readonly int _outputIndex;
+    private readonly int _contentIndex;
     private readonly string _itemId;
     private readonly List<string> _deltaFragments = new();
     private readonly List<Annotation> _annotations = new();
     private string? _finalText;
-    private long _annotationIndex;
+    private int _annotationIndex;
     private bool _textDone;
     private BuilderLifecycleState _lifecycleState;
 
     /// <summary>
     /// Initializes a new instance of <see cref="TextContentBuilder"/>.
     /// </summary>
-    internal TextContentBuilder(ResponseEventStream stream, long outputIndex, long contentIndex, string itemId)
+    internal TextContentBuilder(ResponseEventStream stream, int outputIndex, int contentIndex, string itemId)
     {
         _stream = stream;
         _outputIndex = outputIndex;
@@ -48,7 +50,7 @@ public class TextContentBuilder
     public string? FinalText => _finalText;
 
     /// <summary>The content index assigned to this text content part.</summary>
-    public long ContentIndex => _contentIndex;
+    public int ContentIndex => _contentIndex;
 
     /// <summary>Whether this builder has completed its full lifecycle (<see cref="EmitDone"/> called).</summary>
     internal bool IsDone => _lifecycleState == BuilderLifecycleState.Done;
@@ -66,12 +68,8 @@ public class TextContentBuilder
             throw new InvalidOperationException($"Cannot call EmitAdded — builder is in '{_lifecycleState}' state.");
         _lifecycleState = BuilderLifecycleState.Added;
 
-        var part = new OutputContentOutputTextContent(
-            text: "",
-            annotations: Array.Empty<Annotation>(),
-            logprobs: Array.Empty<LogProb>());
-        return new ResponseContentPartAddedEvent(
-            _stream.NextSequenceNumber(), _itemId, _outputIndex, _contentIndex, part);
+        var part = ResponseContentPart.CreateOutputTextPart(string.Empty, Array.Empty<OpenAI.Responses.ResponseMessageAnnotation>());
+        return new ResponseContentPartAddedEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, ContentIndex = _contentIndex, Part = part };
     }
 
     /// <summary>
@@ -87,9 +85,7 @@ public class TextContentBuilder
             throw new InvalidOperationException("Cannot emit deltas after EmitTextDone has been called.");
 
         _deltaFragments.Add(text);
-        return new ResponseTextDeltaEvent(
-            _stream.NextSequenceNumber(), _itemId, _outputIndex, _contentIndex,
-            text, Array.Empty<ResponseLogProb>());
+        return new ResponseTextDeltaEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, ContentIndex = _contentIndex, Delta = text };
     }
 
     /// <summary>
@@ -112,9 +108,7 @@ public class TextContentBuilder
         _textDone = true;
         _finalText = finalText ?? string.Concat(_deltaFragments);
 
-        return new ResponseTextDoneEvent(
-            _stream.NextSequenceNumber(), _itemId, _outputIndex, _contentIndex,
-            _finalText, Array.Empty<ResponseLogProb>());
+        return new ResponseTextDoneEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, ContentIndex = _contentIndex, Text = _finalText };
     }
 
     /// <summary>
@@ -133,8 +127,7 @@ public class TextContentBuilder
 
         _annotations.Add(annotation);
         var annotationIndex = _annotationIndex++;
-        return new ResponseOutputTextAnnotationAddedEvent(
-            _stream.NextSequenceNumber(), _itemId, _outputIndex, _contentIndex, annotationIndex, annotation);
+        return new ResponseOutputTextAnnotationAddedEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, ContentIndex = _contentIndex, AnnotationIndex = (int)(annotationIndex), Annotation = annotation };
     }
 
     /// <summary>
@@ -150,11 +143,7 @@ public class TextContentBuilder
             throw new InvalidOperationException("Must call EmitTextDone() before EmitDone().");
         _lifecycleState = BuilderLifecycleState.Done;
 
-        var part = new OutputContentOutputTextContent(
-            text: _finalText ?? string.Empty,
-            annotations: _annotations,
-            logprobs: Array.Empty<LogProb>());
-        return new ResponseContentPartDoneEvent(
-            _stream.NextSequenceNumber(), _itemId, _outputIndex, _contentIndex, part);
+        var part = ResponseContentPart.CreateOutputTextPart(_finalText ?? string.Empty, _annotations);
+        return new ResponseContentPartDoneEvent { SequenceNumber = _stream.NextSequenceNumber(), ItemId = _itemId, OutputIndex = _outputIndex, ContentIndex = _contentIndex, Part = part };
     }
 }

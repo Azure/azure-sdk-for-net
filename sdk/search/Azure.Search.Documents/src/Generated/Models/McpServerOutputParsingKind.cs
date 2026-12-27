@@ -12,7 +12,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary> The kind of output parsing for an MCP server tool. </summary>
-    internal readonly partial struct McpServerOutputParsingKind : IEquatable<McpServerOutputParsingKind>
+    public readonly partial struct McpServerOutputParsingKind : IEquatable<McpServerOutputParsingKind>
     {
         private readonly string _value;
         /// <summary> Automatically detect the output format and parse accordingly. </summary>
@@ -62,7 +62,7 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="McpServerOutputParsingKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator McpServerOutputParsingKind?(string value) => value == null ? null : new McpServerOutputParsingKind(value);
+        public static implicit operator McpServerOutputParsingKind?(string value) => value == null ? (McpServerOutputParsingKind?)null : new McpServerOutputParsingKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

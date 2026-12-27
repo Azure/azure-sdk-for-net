@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FirewallRuleData, FirewallRuleResource>(new FirewallRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FirewallRuleData, FirewallRuleResource>(new FirewallRules.GetByFleetspaceAsyncCollectionResultOfT(
                 _firewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.DatabaseFleetManager
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FirewallRuleData, FirewallRuleResource>(new FirewallRuleDataCollectionResultOfT(
+            return new PageableWrapper<FirewallRuleData, FirewallRuleResource>(new FirewallRules.GetByFleetspaceCollectionResultOfT(
                 _firewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

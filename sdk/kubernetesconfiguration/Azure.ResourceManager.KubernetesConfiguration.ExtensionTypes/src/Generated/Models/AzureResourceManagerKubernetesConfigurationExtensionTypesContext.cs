@@ -18,6 +18,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes
     [ModelReaderWriterBuildable(typeof(ClusterExtensionTypeResource))]
     [ModelReaderWriterBuildable(typeof(ClusterExtensionTypeVersionResource))]
     [ModelReaderWriterBuildable(typeof(KubernetesConfigurationExtensionTypeClusterScopeSettings))]
+    [ModelReaderWriterBuildable(typeof(KubernetesConfigurationExtensionTypeClusterScopeSettingsProperties))]
     [ModelReaderWriterBuildable(typeof(KubernetesConfigurationExtensionTypeData))]
     [ModelReaderWriterBuildable(typeof(KubernetesConfigurationExtensionTypePlanInfo))]
     [ModelReaderWriterBuildable(typeof(KubernetesConfigurationExtensionTypeProperties))]

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StaticSiteData, StaticSiteResource>(new StaticSiteDataAsyncCollectionResultOfT(_staticSiteARMResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "StaticSiteCollection.GetAll"), data => new StaticSiteResource(Client, data));
+            return new AsyncPageableWrapper<StaticSiteData, StaticSiteResource>(new StaticSiteARMResources.GetStaticSitesByResourceGroupAsyncCollectionResultOfT(_staticSiteARMResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "StaticSiteCollection.GetAll"), data => new StaticSiteResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StaticSiteData, StaticSiteResource>(new StaticSiteDataCollectionResultOfT(_staticSiteARMResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "StaticSiteCollection.GetAll"), data => new StaticSiteResource(Client, data));
+            return new PageableWrapper<StaticSiteData, StaticSiteResource>(new StaticSiteARMResources.GetStaticSitesByResourceGroupCollectionResultOfT(_staticSiteARMResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "StaticSiteCollection.GetAll"), data => new StaticSiteResource(Client, data));
         }
 
         /// <summary>

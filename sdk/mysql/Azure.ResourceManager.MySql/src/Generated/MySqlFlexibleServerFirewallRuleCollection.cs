@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MySqlFlexibleServerFirewallRuleData, MySqlFlexibleServerFirewallRuleResource>(new MySqlFlexibleServerFirewallRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MySqlFlexibleServerFirewallRuleData, MySqlFlexibleServerFirewallRuleResource>(new FirewallRules.GetByServerAsyncCollectionResultOfT(
                 _firewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MySqlFlexibleServerFirewallRuleData, MySqlFlexibleServerFirewallRuleResource>(new MySqlFlexibleServerFirewallRuleDataCollectionResultOfT(
+            return new PageableWrapper<MySqlFlexibleServerFirewallRuleData, MySqlFlexibleServerFirewallRuleResource>(new FirewallRules.GetByServerCollectionResultOfT(
                 _firewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

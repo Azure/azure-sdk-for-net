@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.NewRelicObservability.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NewRelicMonitorResourceData, NewRelicMonitorResource>(new NewRelicMonitorResourceDataAsync0CollectionResultOfT(MonitorsRestClient, Id.SubscriptionId, context, "MockableNewRelicObservabilitySubscriptionResource.GetNewRelicMonitorResources"), data => new NewRelicMonitorResource(Client, data));
+            return new AsyncPageableWrapper<NewRelicMonitorResourceData, NewRelicMonitorResource>(new Monitors.GetBySubscriptionAsyncCollectionResultOfT(MonitorsRestClient, Id.SubscriptionId, context, "MockableNewRelicObservabilitySubscriptionResource.GetNewRelicMonitorResources"), data => new NewRelicMonitorResource(Client, data));
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.NewRelicObservability.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NewRelicMonitorResourceData, NewRelicMonitorResource>(new NewRelicMonitorResourceData0CollectionResultOfT(MonitorsRestClient, Id.SubscriptionId, context, "MockableNewRelicObservabilitySubscriptionResource.GetNewRelicMonitorResources"), data => new NewRelicMonitorResource(Client, data));
+            return new PageableWrapper<NewRelicMonitorResourceData, NewRelicMonitorResource>(new Monitors.GetBySubscriptionCollectionResultOfT(MonitorsRestClient, Id.SubscriptionId, context, "MockableNewRelicObservabilitySubscriptionResource.GetNewRelicMonitorResources"), data => new NewRelicMonitorResource(Client, data));
         }
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.NewRelicObservability.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicAccountResourceDataAsyncCollectionResultOfT(
+            return new Accounts.GetNewRelicAccountsAsyncCollectionResultOfT(
                 AccountsRestClient,
                 Id.SubscriptionId,
                 userEmail,
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.NewRelicObservability.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicAccountResourceDataCollectionResultOfT(
+            return new Accounts.GetNewRelicAccountsCollectionResultOfT(
                 AccountsRestClient,
                 Id.SubscriptionId,
                 userEmail,
@@ -231,7 +231,7 @@ namespace Azure.ResourceManager.NewRelicObservability.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicOrganizationResourceDataAsyncCollectionResultOfT(
+            return new Organizations.GetNewRelicOrganizationsAsyncCollectionResultOfT(
                 OrganizationsRestClient,
                 Id.SubscriptionId,
                 userEmail,
@@ -271,7 +271,7 @@ namespace Azure.ResourceManager.NewRelicObservability.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicOrganizationResourceDataCollectionResultOfT(
+            return new Organizations.GetNewRelicOrganizationsCollectionResultOfT(
                 OrganizationsRestClient,
                 Id.SubscriptionId,
                 userEmail,
@@ -307,7 +307,7 @@ namespace Azure.ResourceManager.NewRelicObservability.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicPlanDataAsyncCollectionResultOfT(
+            return new Plans.GetNewRelicPlansAsyncCollectionResultOfT(
                 PlansRestClient,
                 Id.SubscriptionId,
                 accountId,
@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.NewRelicObservability.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new NewRelicPlanDataCollectionResultOfT(
+            return new Plans.GetNewRelicPlansCollectionResultOfT(
                 PlansRestClient,
                 Id.SubscriptionId,
                 accountId,

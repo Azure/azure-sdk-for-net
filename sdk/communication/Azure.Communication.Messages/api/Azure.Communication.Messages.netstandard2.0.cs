@@ -198,6 +198,47 @@ namespace Azure.Communication.Messages
         string System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.CommunicationConversation>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.CommunicationConversation>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct CommunicationMessageKind : System.IEquatable<Azure.Communication.Messages.CommunicationMessageKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public CommunicationMessageKind(string value) { throw null; }
+        public static Azure.Communication.Messages.CommunicationMessageKind Audio { get { throw null; } }
+        public static Azure.Communication.Messages.CommunicationMessageKind Document { get { throw null; } }
+        public static Azure.Communication.Messages.CommunicationMessageKind Image { get { throw null; } }
+        public static Azure.Communication.Messages.CommunicationMessageKind ImageV0 { get { throw null; } }
+        public static Azure.Communication.Messages.CommunicationMessageKind Interactive { get { throw null; } }
+        public static Azure.Communication.Messages.CommunicationMessageKind Reaction { get { throw null; } }
+        public static Azure.Communication.Messages.CommunicationMessageKind Sticker { get { throw null; } }
+        public static Azure.Communication.Messages.CommunicationMessageKind Template { get { throw null; } }
+        public static Azure.Communication.Messages.CommunicationMessageKind Text { get { throw null; } }
+        public static Azure.Communication.Messages.CommunicationMessageKind Video { get { throw null; } }
+        public bool Equals(Azure.Communication.Messages.CommunicationMessageKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Communication.Messages.CommunicationMessageKind left, Azure.Communication.Messages.CommunicationMessageKind right) { throw null; }
+        public static implicit operator Azure.Communication.Messages.CommunicationMessageKind (string value) { throw null; }
+        public static implicit operator Azure.Communication.Messages.CommunicationMessageKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Communication.Messages.CommunicationMessageKind left, Azure.Communication.Messages.CommunicationMessageKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct CommunicationMessagesChannel : System.IEquatable<Azure.Communication.Messages.CommunicationMessagesChannel>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public CommunicationMessagesChannel(string value) { throw null; }
+        public static Azure.Communication.Messages.CommunicationMessagesChannel WhatsApp { get { throw null; } }
+        public bool Equals(Azure.Communication.Messages.CommunicationMessagesChannel other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Communication.Messages.CommunicationMessagesChannel left, Azure.Communication.Messages.CommunicationMessagesChannel right) { throw null; }
+        public static implicit operator Azure.Communication.Messages.CommunicationMessagesChannel (string value) { throw null; }
+        public static implicit operator Azure.Communication.Messages.CommunicationMessagesChannel? (string value) { throw null; }
+        public static bool operator !=(Azure.Communication.Messages.CommunicationMessagesChannel left, Azure.Communication.Messages.CommunicationMessagesChannel right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class CommunicationMessagesClientOptions : Azure.Core.ClientOptions
     {
         public CommunicationMessagesClientOptions(Azure.Communication.Messages.CommunicationMessagesClientOptions.ServiceVersion version = Azure.Communication.Messages.CommunicationMessagesClientOptions.ServiceVersion.V2025_09_01_Preview) { }
@@ -347,6 +388,7 @@ namespace Azure.Communication.Messages
     {
         internal ConversationContact() { }
         public string Id { get { throw null; } set { } }
+        public Azure.Communication.Messages.MessagePlatformKind Kind { get { throw null; } }
         protected virtual Azure.Communication.Messages.ConversationContact JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Communication.Messages.ConversationContact PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -374,6 +416,7 @@ namespace Azure.Communication.Messages
     public abstract partial class ConversationMessageContent : System.ClientModel.Primitives.IJsonModel<Azure.Communication.Messages.ConversationMessageContent>, System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.ConversationMessageContent>
     {
         internal ConversationMessageContent() { }
+        public Azure.Communication.Messages.CommunicationMessageKind Kind { get { throw null; } }
         protected virtual Azure.Communication.Messages.ConversationMessageContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Communication.Messages.ConversationMessageContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -408,6 +451,7 @@ namespace Azure.Communication.Messages
         internal ConversationParticipant() { }
         public string DisplayName { get { throw null; } set { } }
         public string Id { get { throw null; } }
+        public Azure.Communication.Messages.ParticipantKind Kind { get { throw null; } }
         protected virtual Azure.Communication.Messages.ConversationParticipant JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Communication.Messages.ConversationParticipant PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -673,6 +717,24 @@ namespace Azure.Communication.Messages
         string System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct MessagePlatformKind : System.IEquatable<Azure.Communication.Messages.MessagePlatformKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public MessagePlatformKind(string value) { throw null; }
+        public static Azure.Communication.Messages.MessagePlatformKind Bot { get { throw null; } }
+        public static Azure.Communication.Messages.MessagePlatformKind Communication { get { throw null; } }
+        public static Azure.Communication.Messages.MessagePlatformKind WhatsApp { get { throw null; } }
+        public bool Equals(Azure.Communication.Messages.MessagePlatformKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Communication.Messages.MessagePlatformKind left, Azure.Communication.Messages.MessagePlatformKind right) { throw null; }
+        public static implicit operator Azure.Communication.Messages.MessagePlatformKind (string value) { throw null; }
+        public static implicit operator Azure.Communication.Messages.MessagePlatformKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Communication.Messages.MessagePlatformKind left, Azure.Communication.Messages.MessagePlatformKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
     public partial class MessageReceipt : System.ClientModel.Primitives.IJsonModel<Azure.Communication.Messages.MessageReceipt>, System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageReceipt>
     {
         internal MessageReceipt() { }
@@ -708,6 +770,7 @@ namespace Azure.Communication.Messages
     public abstract partial class MessageTemplateBindings : System.ClientModel.Primitives.IJsonModel<Azure.Communication.Messages.MessageTemplateBindings>, System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateBindings>
     {
         protected MessageTemplateBindings() { }
+        public Azure.Communication.Messages.MessageTemplateBindingsKind Kind { get { throw null; } }
         protected virtual Azure.Communication.Messages.MessageTemplateBindings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Communication.Messages.MessageTemplateBindings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -717,6 +780,22 @@ namespace Azure.Communication.Messages
         Azure.Communication.Messages.MessageTemplateBindings System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateBindings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateBindings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateBindings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct MessageTemplateBindingsKind : System.IEquatable<Azure.Communication.Messages.MessageTemplateBindingsKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public MessageTemplateBindingsKind(string value) { throw null; }
+        public static Azure.Communication.Messages.MessageTemplateBindingsKind WhatsApp { get { throw null; } }
+        public bool Equals(Azure.Communication.Messages.MessageTemplateBindingsKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Communication.Messages.MessageTemplateBindingsKind left, Azure.Communication.Messages.MessageTemplateBindingsKind right) { throw null; }
+        public static implicit operator Azure.Communication.Messages.MessageTemplateBindingsKind (string value) { throw null; }
+        public static implicit operator Azure.Communication.Messages.MessageTemplateBindingsKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Communication.Messages.MessageTemplateBindingsKind left, Azure.Communication.Messages.MessageTemplateBindingsKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class MessageTemplateClient
     {
@@ -784,6 +863,7 @@ namespace Azure.Communication.Messages
     public abstract partial class MessageTemplateItem : System.ClientModel.Primitives.IJsonModel<Azure.Communication.Messages.MessageTemplateItem>, System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateItem>
     {
         protected MessageTemplateItem(string language, Azure.Communication.Messages.MessageTemplateStatus status) { }
+        public Azure.Communication.Messages.CommunicationMessagesChannel Kind { get { throw null; } }
         public string Language { get { throw null; } }
         public string Name { get { throw null; } }
         public Azure.Communication.Messages.MessageTemplateStatus Status { get { throw null; } }
@@ -864,6 +944,7 @@ namespace Azure.Communication.Messages
     public abstract partial class MessageTemplateValue : System.ClientModel.Primitives.IJsonModel<Azure.Communication.Messages.MessageTemplateValue>, System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateValue>
     {
         protected MessageTemplateValue(string name) { }
+        public Azure.Communication.Messages.MessageTemplateValueKind Kind { get { throw null; } }
         public string Name { get { throw null; } set { } }
         protected virtual Azure.Communication.Messages.MessageTemplateValue JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -874,6 +955,27 @@ namespace Azure.Communication.Messages
         Azure.Communication.Messages.MessageTemplateValue System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateValue>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateValue>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateValue>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct MessageTemplateValueKind : System.IEquatable<Azure.Communication.Messages.MessageTemplateValueKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public MessageTemplateValueKind(string value) { throw null; }
+        public static Azure.Communication.Messages.MessageTemplateValueKind Document { get { throw null; } }
+        public static Azure.Communication.Messages.MessageTemplateValueKind Image { get { throw null; } }
+        public static Azure.Communication.Messages.MessageTemplateValueKind Location { get { throw null; } }
+        public static Azure.Communication.Messages.MessageTemplateValueKind QuickAction { get { throw null; } }
+        public static Azure.Communication.Messages.MessageTemplateValueKind Text { get { throw null; } }
+        public static Azure.Communication.Messages.MessageTemplateValueKind Video { get { throw null; } }
+        public bool Equals(Azure.Communication.Messages.MessageTemplateValueKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Communication.Messages.MessageTemplateValueKind left, Azure.Communication.Messages.MessageTemplateValueKind right) { throw null; }
+        public static implicit operator Azure.Communication.Messages.MessageTemplateValueKind (string value) { throw null; }
+        public static implicit operator Azure.Communication.Messages.MessageTemplateValueKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Communication.Messages.MessageTemplateValueKind left, Azure.Communication.Messages.MessageTemplateValueKind right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class MessageTemplateVideo : Azure.Communication.Messages.MessageTemplateValue, System.ClientModel.Primitives.IJsonModel<Azure.Communication.Messages.MessageTemplateVideo>, System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.MessageTemplateVideo>
     {
@@ -963,6 +1065,23 @@ namespace Azure.Communication.Messages
         public static implicit operator Azure.Communication.Messages.OutboundDeliveryStrategyKind (string value) { throw null; }
         public static implicit operator Azure.Communication.Messages.OutboundDeliveryStrategyKind? (string value) { throw null; }
         public static bool operator !=(Azure.Communication.Messages.OutboundDeliveryStrategyKind left, Azure.Communication.Messages.OutboundDeliveryStrategyKind right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ParticipantKind : System.IEquatable<Azure.Communication.Messages.ParticipantKind>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ParticipantKind(string value) { throw null; }
+        public static Azure.Communication.Messages.ParticipantKind External { get { throw null; } }
+        public static Azure.Communication.Messages.ParticipantKind Internal { get { throw null; } }
+        public bool Equals(Azure.Communication.Messages.ParticipantKind other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.Communication.Messages.ParticipantKind left, Azure.Communication.Messages.ParticipantKind right) { throw null; }
+        public static implicit operator Azure.Communication.Messages.ParticipantKind (string value) { throw null; }
+        public static implicit operator Azure.Communication.Messages.ParticipantKind? (string value) { throw null; }
+        public static bool operator !=(Azure.Communication.Messages.ParticipantKind left, Azure.Communication.Messages.ParticipantKind right) { throw null; }
         public override string ToString() { throw null; }
     }
     public partial class ReactionNotificationContent : Azure.Communication.Messages.NotificationContent, System.ClientModel.Primitives.IJsonModel<Azure.Communication.Messages.ReactionNotificationContent>, System.ClientModel.Primitives.IPersistableModel<Azure.Communication.Messages.ReactionNotificationContent>

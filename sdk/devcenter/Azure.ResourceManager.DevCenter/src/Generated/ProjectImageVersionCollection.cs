@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ImageVersionData, ProjectImageVersionResource>(new ImageVersionDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<ImageVersionData, ProjectImageVersionResource>(new ImageVersionOperationGroup.ListByProjectAsyncCollectionResultOfT(
                 _imageVersionOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ImageVersionData, ProjectImageVersionResource>(new ImageVersionData0CollectionResultOfT(
+            return new PageableWrapper<ImageVersionData, ProjectImageVersionResource>(new ImageVersionOperationGroup.ListByProjectCollectionResultOfT(
                 _imageVersionOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

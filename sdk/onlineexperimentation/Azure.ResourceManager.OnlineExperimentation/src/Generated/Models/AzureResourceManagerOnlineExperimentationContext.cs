@@ -32,6 +32,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
     [ModelReaderWriterBuildable(typeof(OnlineExperimentationWorkspaceResource))]
     [ModelReaderWriterBuildable(typeof(OnlineExperimentationWorkspaceSku))]
     [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionProperties))]
+    [ModelReaderWriterBuildable(typeof(ResourceEncryptionConfiguration))]
     [ModelReaderWriterBuildable(typeof(SubResource))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]

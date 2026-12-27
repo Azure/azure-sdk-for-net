@@ -1035,7 +1035,7 @@ namespace Azure.ResourceManager.DataBoxEdge
             {
                 CancellationToken = cancellationToken
             };
-            return new DataBoxEdgeNodeAsyncCollectionResultOfT(
+            return new Nodes.GetEdgeNodesAsyncCollectionResultOfT(
                 _nodesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1073,7 +1073,7 @@ namespace Azure.ResourceManager.DataBoxEdge
             {
                 CancellationToken = cancellationToken
             };
-            return new DataBoxEdgeNodeCollectionResultOfT(
+            return new Nodes.GetEdgeNodesCollectionResultOfT(
                 _nodesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

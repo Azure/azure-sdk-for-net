@@ -302,7 +302,7 @@ namespace Azure.ResourceManager.EdgeOrder
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new EdgeOrderItemDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new OrderItemResources.GetByResourceGroupAsyncCollectionResultOfT(
                 _orderItemResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.EdgeOrder
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new EdgeOrderItemDataCollectionResultOfT(
+            return new PageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new OrderItemResources.GetByResourceGroupCollectionResultOfT(
                 _orderItemResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.LoadTesting
             {
                 CancellationToken = cancellationToken
             };
-            return new LoadTestingOutboundEnvironmentEndpointAsyncCollectionResultOfT(
+            return new LoadTests.GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _loadTestsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.LoadTesting
             {
                 CancellationToken = cancellationToken
             };
-            return new LoadTestingOutboundEnvironmentEndpointCollectionResultOfT(
+            return new LoadTests.GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _loadTestsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

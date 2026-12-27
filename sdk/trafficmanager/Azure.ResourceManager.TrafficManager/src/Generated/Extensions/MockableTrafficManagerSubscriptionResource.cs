@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.TrafficManager.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TrafficManagerProfileData, TrafficManagerProfileResource>(new TrafficManagerProfileDataAsyncCollectionResultOfT(ProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableTrafficManagerSubscriptionResource.GetTrafficManagerProfiles"), data => new TrafficManagerProfileResource(Client, data));
+            return new AsyncPageableWrapper<TrafficManagerProfileData, TrafficManagerProfileResource>(new Profiles.GetBySubscriptionAsyncCollectionResultOfT(ProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableTrafficManagerSubscriptionResource.GetTrafficManagerProfiles"), data => new TrafficManagerProfileResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.TrafficManager.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TrafficManagerProfileData, TrafficManagerProfileResource>(new TrafficManagerProfileDataCollectionResultOfT(ProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableTrafficManagerSubscriptionResource.GetTrafficManagerProfiles"), data => new TrafficManagerProfileResource(Client, data));
+            return new PageableWrapper<TrafficManagerProfileData, TrafficManagerProfileResource>(new Profiles.GetBySubscriptionCollectionResultOfT(ProfilesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableTrafficManagerSubscriptionResource.GetTrafficManagerProfiles"), data => new TrafficManagerProfileResource(Client, data));
         }
 
         /// <summary>

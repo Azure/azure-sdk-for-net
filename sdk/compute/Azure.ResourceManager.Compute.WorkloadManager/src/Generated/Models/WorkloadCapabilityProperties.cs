@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Compute.WorkloadManager;
 
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
@@ -17,32 +18,41 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="WorkloadCapabilityProperties"/>. </summary>
-        /// <param name="versionPolicy"> The version selection policy for the capability. </param>
-        public WorkloadCapabilityProperties(WorkloadCapabilityVersionPolicy versionPolicy)
+        public WorkloadCapabilityProperties()
         {
-            VersionPolicy = versionPolicy;
+            Settings = new ChangeTrackingList<WorkloadCapabilitySetting>();
         }
 
         /// <summary> Initializes a new instance of <see cref="WorkloadCapabilityProperties"/>. </summary>
         /// <param name="versionPolicy"> The version selection policy for the capability. </param>
-        /// <param name="effectiveVersion"> The effective capability version selected by the service. </param>
+        /// <param name="settings"> Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted. </param>
         /// <param name="provisioningState"> The provisioning state of the capability. </param>
+        /// <param name="state"> Capability readiness, independent of the most recent write operation. </param>
+        /// <param name="message"> Actionable detail when the capability is not ready. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WorkloadCapabilityProperties(WorkloadCapabilityVersionPolicy versionPolicy, string effectiveVersion, WorkloadManagerProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WorkloadCapabilityProperties(WorkloadCapabilityVersionPolicy? versionPolicy, IList<WorkloadCapabilitySetting> settings, WorkloadManagerProvisioningState? provisioningState, WorkloadCapabilityState? state, string message, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VersionPolicy = versionPolicy;
-            EffectiveVersion = effectiveVersion;
+            Settings = settings;
             ProvisioningState = provisioningState;
+            State = state;
+            Message = message;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The version selection policy for the capability. </summary>
-        public WorkloadCapabilityVersionPolicy VersionPolicy { get; set; }
+        public WorkloadCapabilityVersionPolicy? VersionPolicy { get; set; }
 
-        /// <summary> The effective capability version selected by the service. </summary>
-        public string EffectiveVersion { get; }
+        /// <summary> Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted. </summary>
+        public IList<WorkloadCapabilitySetting> Settings { get; }
 
         /// <summary> The provisioning state of the capability. </summary>
         public WorkloadManagerProvisioningState? ProvisioningState { get; }
+
+        /// <summary> Capability readiness, independent of the most recent write operation. </summary>
+        public WorkloadCapabilityState? State { get; }
+
+        /// <summary> Actionable detail when the capability is not ready. </summary>
+        public string Message { get; }
     }
 }

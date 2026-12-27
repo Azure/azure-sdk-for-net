@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Kind of the resource on which test profile is created. </summary>
-    internal readonly partial struct ResourceKind : IEquatable<ResourceKind>
+    public readonly partial struct ResourceKind : IEquatable<ResourceKind>
     {
         private readonly string _value;
         /// <summary> Resource is a Azure FunctionApp on Flex Consumption Plan. </summary>
@@ -46,7 +46,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Converts a string to a <see cref="ResourceKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ResourceKind?(string value) => value == null ? null : new ResourceKind(value);
+        public static implicit operator ResourceKind?(string value) => value == null ? (ResourceKind?)null : new ResourceKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

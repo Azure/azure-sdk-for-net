@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.DevTestLabs
             {
                 CancellationToken = cancellationToken
             };
-            return new DevTestLabGalleryImageAsyncCollectionResultOfT(
+            return new GalleryImages.GetGalleryImagesAsyncCollectionResultOfT(
                 _galleryImagesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -481,7 +481,7 @@ namespace Azure.ResourceManager.DevTestLabs
             {
                 CancellationToken = cancellationToken
             };
-            return new DevTestLabGalleryImageCollectionResultOfT(
+            return new GalleryImages.GetGalleryImagesCollectionResultOfT(
                 _galleryImagesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1043,7 +1043,7 @@ namespace Azure.ResourceManager.DevTestLabs
             {
                 CancellationToken = cancellationToken
             };
-            return new DevTestLabVhdAsyncCollectionResultOfT(
+            return new Labs.GetDevTestLabVhdsAsyncCollectionResultOfT(
                 _labsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1081,7 +1081,7 @@ namespace Azure.ResourceManager.DevTestLabs
             {
                 CancellationToken = cancellationToken
             };
-            return new DevTestLabVhdCollectionResultOfT(
+            return new Labs.GetDevTestLabVhdsCollectionResultOfT(
                 _labsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SapMonitorAlertTemplateData, SapMonitorAlertTemplateResource>(new SapMonitorAlertTemplateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SapMonitorAlertTemplateData, SapMonitorAlertTemplateResource>(new AlertTemplates.GetAllAsyncCollectionResultOfT(
                 _alertTemplatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SapMonitorAlertTemplateData, SapMonitorAlertTemplateResource>(new SapMonitorAlertTemplateDataCollectionResultOfT(
+            return new PageableWrapper<SapMonitorAlertTemplateData, SapMonitorAlertTemplateResource>(new AlertTemplates.GetAllCollectionResultOfT(
                 _alertTemplatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

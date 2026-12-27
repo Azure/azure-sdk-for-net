@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DevTestLabs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevTestLabNotificationChannelData, DevTestLabNotificationChannelResource>(new DevTestLabNotificationChannelDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DevTestLabNotificationChannelData, DevTestLabNotificationChannelResource>(new NotificationChannels.GetAllAsyncCollectionResultOfT(
                 _notificationChannelsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.DevTestLabs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevTestLabNotificationChannelData, DevTestLabNotificationChannelResource>(new DevTestLabNotificationChannelDataCollectionResultOfT(
+            return new PageableWrapper<DevTestLabNotificationChannelData, DevTestLabNotificationChannelResource>(new NotificationChannels.GetAllCollectionResultOfT(
                 _notificationChannelsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

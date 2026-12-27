@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.WebPubSub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WebPubSubData, WebPubSubResource>(new WebPubSubDataAsync0CollectionResultOfT(WebPubSubResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWebPubSubSubscriptionResource.GetWebPubSubs"), data => new WebPubSubResource(Client, data));
+            return new AsyncPageableWrapper<WebPubSubData, WebPubSubResource>(new WebPubSubResources.GetBySubscriptionAsyncCollectionResultOfT(WebPubSubResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWebPubSubSubscriptionResource.GetWebPubSubs"), data => new WebPubSubResource(Client, data));
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.WebPubSub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WebPubSubData, WebPubSubResource>(new WebPubSubData0CollectionResultOfT(WebPubSubResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWebPubSubSubscriptionResource.GetWebPubSubs"), data => new WebPubSubResource(Client, data));
+            return new PageableWrapper<WebPubSubData, WebPubSubResource>(new WebPubSubResources.GetBySubscriptionCollectionResultOfT(WebPubSubResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWebPubSubSubscriptionResource.GetWebPubSubs"), data => new WebPubSubResource(Client, data));
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.WebPubSub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRServiceUsageAsyncCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableWebPubSubSubscriptionResource.GetUsages");
+            return new UsagesOperationGroup.GetUsagesAsyncCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableWebPubSubSubscriptionResource.GetUsages");
         }
 
         /// <summary>
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.WebPubSub.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRServiceUsageCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableWebPubSubSubscriptionResource.GetUsages");
+            return new UsagesOperationGroup.GetUsagesCollectionResultOfT(UsagesOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableWebPubSubSubscriptionResource.GetUsages");
         }
     }
 }

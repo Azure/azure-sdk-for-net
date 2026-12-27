@@ -54,15 +54,15 @@ namespace Azure.ResourceManager.EventGrid.Mocking
 
         private ClientDiagnostics NamespacesClientDiagnostics => _namespacesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Namespaces NamespacesRestClient => _namespacesRestClient ??= new Namespaces(NamespacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/namespaces", out string apiVersion) ? apiVersion : "2025-07-15-preview");
+        private Namespaces NamespacesRestClient => _namespacesRestClient ??= new Namespaces(NamespacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/namespaces", out string apiVersion) ? apiVersion : "2026-06-15-preview");
 
         private ClientDiagnostics PartnerNamespacesClientDiagnostics => _partnerNamespacesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PartnerNamespaces PartnerNamespacesRestClient => _partnerNamespacesRestClient ??= new PartnerNamespaces(PartnerNamespacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerNamespaces", out string apiVersion0) ? apiVersion0 : "2025-07-15-preview");
+        private PartnerNamespaces PartnerNamespacesRestClient => _partnerNamespacesRestClient ??= new PartnerNamespaces(PartnerNamespacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerNamespaces", out string apiVersion0) ? apiVersion0 : "2026-06-15-preview");
 
         private ClientDiagnostics DomainsClientDiagnostics => _domainsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Domains DomainsRestClient => _domainsRestClient ??= new Domains(DomainsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/domains", out string apiVersion1) ? apiVersion1 : "2025-07-15-preview");
+        private Domains DomainsRestClient => _domainsRestClient ??= new Domains(DomainsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/domains", out string apiVersion1) ? apiVersion1 : "2026-06-15-preview");
 
         private ClientDiagnostics EventSubscriptionsClientDiagnostics => _eventSubscriptionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -71,28 +71,28 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             Pipeline,
             Diagnostics.ApplicationId,
             Endpoint,
-            "2025-07-15-preview",
+            "2026-06-15-preview",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion2) ? apiVersion2 : null);
 
         private ClientDiagnostics PartnerConfigurationsClientDiagnostics => _partnerConfigurationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PartnerConfigurations PartnerConfigurationsRestClient => _partnerConfigurationsRestClient ??= new PartnerConfigurations(PartnerConfigurationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerConfigurations", out string apiVersion3) ? apiVersion3 : "2025-07-15-preview");
+        private PartnerConfigurations PartnerConfigurationsRestClient => _partnerConfigurationsRestClient ??= new PartnerConfigurations(PartnerConfigurationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerConfigurations", out string apiVersion3) ? apiVersion3 : "2026-06-15-preview");
 
         private ClientDiagnostics PartnerDestinationsClientDiagnostics => _partnerDestinationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PartnerDestinations PartnerDestinationsRestClient => _partnerDestinationsRestClient ??= new PartnerDestinations(PartnerDestinationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerDestinations", out string apiVersion4) ? apiVersion4 : "2025-07-15-preview");
+        private PartnerDestinations PartnerDestinationsRestClient => _partnerDestinationsRestClient ??= new PartnerDestinations(PartnerDestinationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerDestinations", out string apiVersion4) ? apiVersion4 : "2026-06-15-preview");
 
         private ClientDiagnostics PartnerRegistrationsClientDiagnostics => _partnerRegistrationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PartnerRegistrations PartnerRegistrationsRestClient => _partnerRegistrationsRestClient ??= new PartnerRegistrations(PartnerRegistrationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerRegistrations", out string apiVersion5) ? apiVersion5 : "2025-07-15-preview");
+        private PartnerRegistrations PartnerRegistrationsRestClient => _partnerRegistrationsRestClient ??= new PartnerRegistrations(PartnerRegistrationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerRegistrations", out string apiVersion5) ? apiVersion5 : "2026-06-15-preview");
 
         private ClientDiagnostics PartnerTopicsClientDiagnostics => _partnerTopicsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PartnerTopics PartnerTopicsRestClient => _partnerTopicsRestClient ??= new PartnerTopics(PartnerTopicsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerTopics", out string apiVersion6) ? apiVersion6 : "2025-07-15-preview");
+        private PartnerTopics PartnerTopicsRestClient => _partnerTopicsRestClient ??= new PartnerTopics(PartnerTopicsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/partnerTopics", out string apiVersion6) ? apiVersion6 : "2026-06-15-preview");
 
         private ClientDiagnostics SystemTopicsClientDiagnostics => _systemTopicsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private SystemTopics SystemTopicsRestClient => _systemTopicsRestClient ??= new SystemTopics(SystemTopicsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/systemTopics", out string apiVersion7) ? apiVersion7 : "2025-07-15-preview");
+        private SystemTopics SystemTopicsRestClient => _systemTopicsRestClient ??= new SystemTopics(SystemTopicsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/systemTopics", out string apiVersion7) ? apiVersion7 : "2026-06-15-preview");
 
         private ClientDiagnostics TopicsClientDiagnostics => _topicsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EventGrid.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             Pipeline,
             Diagnostics.ApplicationId,
             Endpoint,
-            "2025-07-15-preview",
+            "2026-06-15-preview",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion2) ? apiVersion2 : null);
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new EventGridNamespaceDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new Namespaces.GetBySubscriptionAsyncCollectionResultOfT(
                 NamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new EventGridNamespaceData0CollectionResultOfT(
+            return new PageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new Namespaces.GetBySubscriptionCollectionResultOfT(
                 NamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerNamespaceData, PartnerNamespaceResource>(new PartnerNamespaceDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerNamespaceData, PartnerNamespaceResource>(new PartnerNamespaces.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerNamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerNamespaceData, PartnerNamespaceResource>(new PartnerNamespaceData0CollectionResultOfT(
+            return new PageableWrapper<PartnerNamespaceData, PartnerNamespaceResource>(new PartnerNamespaces.GetBySubscriptionCollectionResultOfT(
                 PartnerNamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventGridDomainData, EventGridDomainResource>(new EventGridDomainDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<EventGridDomainData, EventGridDomainResource>(new Domains.GetBySubscriptionAsyncCollectionResultOfT(
                 DomainsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventGridDomainData, EventGridDomainResource>(new EventGridDomainData0CollectionResultOfT(
+            return new PageableWrapper<EventGridDomainData, EventGridDomainResource>(new Domains.GetBySubscriptionCollectionResultOfT(
                 DomainsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -347,7 +347,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurations.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -383,7 +383,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurationData0CollectionResultOfT(
+            return new PageableWrapper<PartnerConfigurationData, PartnerConfigurationResource>(new PartnerConfigurations.GetBySubscriptionCollectionResultOfT(
                 PartnerConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -405,7 +405,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -419,7 +419,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerDestinationData, PartnerDestinationResource>(new PartnerDestinationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerDestinationData, PartnerDestinationResource>(new PartnerDestinations.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerDestinationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -455,7 +455,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerDestinationData, PartnerDestinationResource>(new PartnerDestinationData0CollectionResultOfT(
+            return new PageableWrapper<PartnerDestinationData, PartnerDestinationResource>(new PartnerDestinations.GetBySubscriptionCollectionResultOfT(
                 PartnerDestinationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -477,7 +477,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -491,7 +491,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerRegistrationData, PartnerRegistrationResource>(new PartnerRegistrationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerRegistrationData, PartnerRegistrationResource>(new PartnerRegistrations.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerRegistrationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -513,7 +513,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -527,7 +527,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerRegistrationData, PartnerRegistrationResource>(new PartnerRegistrationData0CollectionResultOfT(
+            return new PageableWrapper<PartnerRegistrationData, PartnerRegistrationResource>(new PartnerRegistrations.GetBySubscriptionCollectionResultOfT(
                 PartnerRegistrationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -549,7 +549,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -563,7 +563,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PartnerTopicData, PartnerTopicResource>(new PartnerTopicDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<PartnerTopicData, PartnerTopicResource>(new PartnerTopics.GetBySubscriptionAsyncCollectionResultOfT(
                 PartnerTopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -585,7 +585,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -599,7 +599,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PartnerTopicData, PartnerTopicResource>(new PartnerTopicData0CollectionResultOfT(
+            return new PageableWrapper<PartnerTopicData, PartnerTopicResource>(new PartnerTopics.GetBySubscriptionCollectionResultOfT(
                 PartnerTopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -621,7 +621,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -635,7 +635,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SystemTopicData, SystemTopicResource>(new SystemTopicDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<SystemTopicData, SystemTopicResource>(new SystemTopics.GetBySubscriptionAsyncCollectionResultOfT(
                 SystemTopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -657,7 +657,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -671,7 +671,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SystemTopicData, SystemTopicResource>(new SystemTopicData0CollectionResultOfT(
+            return new PageableWrapper<SystemTopicData, SystemTopicResource>(new SystemTopics.GetBySubscriptionCollectionResultOfT(
                 SystemTopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -693,7 +693,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -707,7 +707,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventGridTopicData, EventGridTopicResource>(new EventGridTopicDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<EventGridTopicData, EventGridTopicResource>(new Topics.GetBySubscriptionAsyncCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -729,7 +729,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-07-15-preview. </description>
+        /// <description> 2026-06-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -743,7 +743,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventGridTopicData, EventGridTopicResource>(new EventGridTopicData0CollectionResultOfT(
+            return new PageableWrapper<EventGridTopicData, EventGridTopicResource>(new Topics.GetBySubscriptionCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,

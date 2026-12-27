@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.StorageSync
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageSyncServerEndpointData, StorageSyncServerEndpointResource>(new StorageSyncServerEndpointDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StorageSyncServerEndpointData, StorageSyncServerEndpointResource>(new ServerEndpoints.GetBySyncGroupAsyncCollectionResultOfT(
                 _serverEndpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.StorageSync
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageSyncServerEndpointData, StorageSyncServerEndpointResource>(new StorageSyncServerEndpointDataCollectionResultOfT(
+            return new PageableWrapper<StorageSyncServerEndpointData, StorageSyncServerEndpointResource>(new ServerEndpoints.GetBySyncGroupCollectionResultOfT(
                 _serverEndpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

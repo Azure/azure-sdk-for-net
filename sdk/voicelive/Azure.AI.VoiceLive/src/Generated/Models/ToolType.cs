@@ -14,7 +14,7 @@ namespace Azure.AI.VoiceLive
     /// The supported tool type discriminators for voicelive tools.
     /// Currently, only 'function' tools are supported.
     /// </summary>
-    internal readonly partial struct ToolType : IEquatable<ToolType>
+    public readonly partial struct ToolType : IEquatable<ToolType>
     {
         private readonly string _value;
         private const string FunctionValue = "function";
@@ -52,7 +52,7 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> Converts a string to a <see cref="ToolType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ToolType?(string value) => value == null ? null : new ToolType(value);
+        public static implicit operator ToolType?(string value) => value == null ? (ToolType?)null : new ToolType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

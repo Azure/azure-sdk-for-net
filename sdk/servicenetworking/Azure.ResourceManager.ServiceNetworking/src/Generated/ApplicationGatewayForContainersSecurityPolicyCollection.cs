@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ServiceNetworking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApplicationGatewayForContainersSecurityPolicyData, ApplicationGatewayForContainersSecurityPolicyResource>(new ApplicationGatewayForContainersSecurityPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApplicationGatewayForContainersSecurityPolicyData, ApplicationGatewayForContainersSecurityPolicyResource>(new SecurityPoliciesInterface.GetByTrafficControllerAsyncCollectionResultOfT(
                 _securityPoliciesInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ServiceNetworking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApplicationGatewayForContainersSecurityPolicyData, ApplicationGatewayForContainersSecurityPolicyResource>(new ApplicationGatewayForContainersSecurityPolicyDataCollectionResultOfT(
+            return new PageableWrapper<ApplicationGatewayForContainersSecurityPolicyData, ApplicationGatewayForContainersSecurityPolicyResource>(new SecurityPoliciesInterface.GetByTrafficControllerCollectionResultOfT(
                 _securityPoliciesInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -16,8 +16,10 @@ namespace Azure.ResourceManager.SerialConsole
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(SerialConsoleStatus))]
+    [ModelReaderWriterBuildable(typeof(SerialConsoleStatusProperties))]
     [ModelReaderWriterBuildable(typeof(SerialPortConnectionInfo))]
     [ModelReaderWriterBuildable(typeof(SerialPortData))]
+    [ModelReaderWriterBuildable(typeof(SerialPortProperties))]
     [ModelReaderWriterBuildable(typeof(SerialPortResource))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerSerialConsoleContext : ModelReaderWriterContext

@@ -73,12 +73,12 @@ namespace Azure.AI.Discovery
         /// <summary> Paged collection of Investigation items. </summary>
         /// <param name="value"> The Investigation items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
-        /// <returns> A new <see cref="Discovery.PagedInvestigation"/> instance for mocking. </returns>
-        public static PagedInvestigation PagedInvestigation(IEnumerable<DiscoveryInvestigation> value = default, Uri nextLink = default)
+        /// <returns> A new <see cref="Discovery.PagedDiscoveryInvestigation"/> instance for mocking. </returns>
+        public static PagedDiscoveryInvestigation PagedDiscoveryInvestigation(IEnumerable<DiscoveryInvestigation> value = default, Uri nextLink = default)
         {
             value ??= new ChangeTrackingList<DiscoveryInvestigation>();
 
-            return new PagedInvestigation(value.ToList(), nextLink, additionalBinaryDataProperties: null);
+            return new PagedDiscoveryInvestigation(value.ToList(), nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Discovery engine instance. </summary>
@@ -161,12 +161,12 @@ namespace Azure.AI.Discovery
         /// <summary> Paged collection of Conversation items. </summary>
         /// <param name="value"> The Conversation items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
-        /// <returns> A new <see cref="Discovery.PagedConversation"/> instance for mocking. </returns>
-        public static PagedConversation PagedConversation(IEnumerable<DiscoveryConversation> value = default, Uri nextLink = default)
+        /// <returns> A new <see cref="Discovery.PagedDiscoveryConversation"/> instance for mocking. </returns>
+        public static PagedDiscoveryConversation PagedDiscoveryConversation(IEnumerable<DiscoveryConversation> value = default, Uri nextLink = default)
         {
             value ??= new ChangeTrackingList<DiscoveryConversation>();
 
-            return new PagedConversation(value.ToList(), nextLink, additionalBinaryDataProperties: null);
+            return new PagedDiscoveryConversation(value.ToList(), nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Provides status details for long running operations. </summary>
@@ -297,12 +297,12 @@ namespace Azure.AI.Discovery
         /// <summary> Paged collection of Operation items. </summary>
         /// <param name="value"> The Operation items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
-        /// <returns> A new <see cref="Discovery.PagedOperation"/> instance for mocking. </returns>
-        public static PagedOperation PagedOperation(IEnumerable<WorkspaceOperation> value = default, Uri nextLink = default)
+        /// <returns> A new <see cref="Discovery.PagedWorkspaceOperation"/> instance for mocking. </returns>
+        public static PagedWorkspaceOperation PagedWorkspaceOperation(IEnumerable<WorkspaceOperation> value = default, Uri nextLink = default)
         {
             value ??= new ChangeTrackingList<WorkspaceOperation>();
 
-            return new PagedOperation(value.ToList(), nextLink, additionalBinaryDataProperties: null);
+            return new PagedWorkspaceOperation(value.ToList(), nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Summary information for an operation. </summary>
@@ -494,10 +494,10 @@ namespace Azure.AI.Discovery
 
         /// <summary> Request body for starting a task. </summary>
         /// <param name="assignee"> Assignee that will execute the task. Optional. </param>
-        /// <returns> A new <see cref="Discovery.StartTaskRequest"/> instance for mocking. </returns>
-        public static StartTaskRequest StartTaskRequest(TaskAssignee assignee = default)
+        /// <returns> A new <see cref="Discovery.StartTaskContent"/> instance for mocking. </returns>
+        public static StartTaskContent StartTaskContent(TaskAssignee assignee = default)
         {
-            return new StartTaskRequest(assignee, additionalBinaryDataProperties: null);
+            return new StartTaskContent(assignee, additionalBinaryDataProperties: null);
         }
 
         /// <summary> A knowledgeBase. </summary>
@@ -691,10 +691,10 @@ namespace Azure.AI.Discovery
 
         /// <summary> The search action request body. </summary>
         /// <param name="query"> The query text to search against the knowledge base. </param>
-        /// <returns> A new <see cref="Discovery.SearchRequest"/> instance for mocking. </returns>
-        public static SearchRequest SearchRequest(string query = default)
+        /// <returns> A new <see cref="Discovery.SearchContent"/> instance for mocking. </returns>
+        public static SearchContent SearchContent(string query = default)
         {
-            return new SearchRequest(query, additionalBinaryDataProperties: null);
+            return new SearchContent(query, additionalBinaryDataProperties: null);
         }
     }
 }

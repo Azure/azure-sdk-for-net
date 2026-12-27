@@ -3,7 +3,8 @@ param(
     $filter,
     [bool]$Stubbed = $true,
     [bool]$LaunchOnly = $false,
-    [bool]$Debug = $false
+    [bool]$Debug = $false,
+    [int]$GenerationParallelism = 0
 )
 
 Import-Module "$PSScriptRoot\Generation.psm1" -DisableNameChecking -Force;
@@ -26,24 +27,18 @@ $testProjects = @(
     @{ FilterName = "Mgmt-ApiVersionOverride"; Folder = "Mgmt-ApiVersionOverride"; EntryTsp = "main.tsp"; Csproj = "Azure.Generator.MgmtApiVersionOverride.Tests.csproj" }
 )
 
+$generationJobs = [System.Collections.Generic.List[hashtable]]::new()
+$localProjectsToBuild = @()
 foreach ($project in $testProjects) {
     if ($null -eq $filter -or $filter -eq $project.FilterName) {
         $projectDir = Join-Path $testProjectsLocalDir $project.Folder
         $entryTsp = Join-Path $projectDir $project.EntryTsp
-
-        Write-Host "Generating $($project.FilterName)" -ForegroundColor Cyan
-        Invoke (Get-Mgmt-TspCommand $entryTsp $projectDir -debug:$Debug)
-
-        if ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
-        }
-
-        Write-Host "Building $($project.FilterName)" -ForegroundColor Cyan
-        Invoke "dotnet build $(Join-Path $projectDir 'src' $project.Csproj)"
-
-        if ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
-        }
+        $generationJobs.Add(@{
+            Name = $project.FilterName
+            OutputDir = $projectDir
+            Commands = @((Get-Mgmt-TspCommand $entryTsp $projectDir -debug:$Debug))
+        })
+        $localProjectsToBuild += $project
     }
 }
 
@@ -69,16 +64,30 @@ foreach ($specFile in Get-Sorted-Specs) {
         New-Item -ItemType Directory -Path $generationDir | Out-Null
     }
 
-    Write-Host "Generating $subPath" -ForegroundColor Cyan
-
     $spectorLaunchProjects.Add(($folders -join "-"), "TestProjects/Spector/$subPath")
-    if ($LaunchOnly) {
-        continue
+    if (-not $LaunchOnly) {
+        $generationJobs.Add(@{
+            Name = $subPath
+            OutputDir = $generationDir
+            Commands = @((Get-Mgmt-TspCommand $specFile $generationDir -debug:$Debug))
+        })
     }
+}
 
-    Invoke (Get-Mgmt-TspCommand $specFile $generationDir -debug:$Debug)
+if ($generationJobs.Count -gt 0) {
+    if ($Debug) {
+        Invoke-DebugGeneration $generationJobs.ToArray()
+    }
+    else {
+        Invoke-ParallelGeneration $generationJobs.ToArray() -ThrottleLimit $GenerationParallelism
+    }
+}
 
-    # exit if the generation failed
+# Build sequentially after generation; projects may share build dependencies.
+foreach ($project in $localProjectsToBuild) {
+    $projectDir = Join-Path $testProjectsLocalDir $project.Folder
+    Write-Host "Building $($project.FilterName)" -ForegroundColor Cyan
+    Invoke "dotnet build $(Join-Path $projectDir 'src' $project.Csproj)"
     if ($LASTEXITCODE -ne 0) {
         exit $LASTEXITCODE
     }

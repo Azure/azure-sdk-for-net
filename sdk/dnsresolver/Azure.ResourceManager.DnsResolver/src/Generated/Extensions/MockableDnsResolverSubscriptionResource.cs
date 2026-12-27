@@ -100,7 +100,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DnsResolverData, DnsResolverResource>(new DnsResolverDataAsync0CollectionResultOfT(DnsResolversRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolvers"), data => new DnsResolverResource(Client, data));
+            return new AsyncPageableWrapper<DnsResolverData, DnsResolverResource>(new DnsResolvers.GetAllAsyncCollectionResultOfT(DnsResolversRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolvers"), data => new DnsResolverResource(Client, data));
         }
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DnsResolverData, DnsResolverResource>(new DnsResolverData0CollectionResultOfT(DnsResolversRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolvers"), data => new DnsResolverResource(Client, data));
+            return new PageableWrapper<DnsResolverData, DnsResolverResource>(new DnsResolvers.GetAllCollectionResultOfT(DnsResolversRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolvers"), data => new DnsResolverResource(Client, data));
         }
 
         /// <summary>
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DnsForwardingRulesetData, DnsForwardingRulesetResource>(new DnsForwardingRulesetDataAsync0CollectionResultOfT(DnsForwardingRulesetsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsForwardingRulesets"), data => new DnsForwardingRulesetResource(Client, data));
+            return new AsyncPageableWrapper<DnsForwardingRulesetData, DnsForwardingRulesetResource>(new DnsForwardingRulesets.GetAllAsyncCollectionResultOfT(DnsForwardingRulesetsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsForwardingRulesets"), data => new DnsForwardingRulesetResource(Client, data));
         }
 
         /// <summary>
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DnsForwardingRulesetData, DnsForwardingRulesetResource>(new DnsForwardingRulesetData0CollectionResultOfT(DnsForwardingRulesetsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsForwardingRulesets"), data => new DnsForwardingRulesetResource(Client, data));
+            return new PageableWrapper<DnsForwardingRulesetData, DnsForwardingRulesetResource>(new DnsForwardingRulesets.GetAllCollectionResultOfT(DnsForwardingRulesetsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsForwardingRulesets"), data => new DnsForwardingRulesetResource(Client, data));
         }
 
         /// <summary>
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DnsResolverPolicyData, DnsResolverPolicyResource>(new DnsResolverPolicyDataAsync0CollectionResultOfT(DnsResolverPoliciesRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolverPolicies"), data => new DnsResolverPolicyResource(Client, data));
+            return new AsyncPageableWrapper<DnsResolverPolicyData, DnsResolverPolicyResource>(new DnsResolverPolicies.GetAllAsyncCollectionResultOfT(DnsResolverPoliciesRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolverPolicies"), data => new DnsResolverPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -245,7 +245,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DnsResolverPolicyData, DnsResolverPolicyResource>(new DnsResolverPolicyData0CollectionResultOfT(DnsResolverPoliciesRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolverPolicies"), data => new DnsResolverPolicyResource(Client, data));
+            return new PageableWrapper<DnsResolverPolicyData, DnsResolverPolicyResource>(new DnsResolverPolicies.GetAllCollectionResultOfT(DnsResolverPoliciesRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolverPolicies"), data => new DnsResolverPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -274,7 +274,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DnsResolverDomainListData, DnsResolverDomainListResource>(new DnsResolverDomainListDataAsync0CollectionResultOfT(DnsResolverDomainListsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolverDomainLists"), data => new DnsResolverDomainListResource(Client, data));
+            return new AsyncPageableWrapper<DnsResolverDomainListData, DnsResolverDomainListResource>(new DnsResolverDomainLists.GetAllAsyncCollectionResultOfT(DnsResolverDomainListsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolverDomainLists"), data => new DnsResolverDomainListResource(Client, data));
         }
 
         /// <summary>
@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DnsResolverDomainListData, DnsResolverDomainListResource>(new DnsResolverDomainListData0CollectionResultOfT(DnsResolverDomainListsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolverDomainLists"), data => new DnsResolverDomainListResource(Client, data));
+            return new PageableWrapper<DnsResolverDomainListData, DnsResolverDomainListResource>(new DnsResolverDomainLists.GetAllCollectionResultOfT(DnsResolverDomainListsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDnsResolverSubscriptionResource.GetDnsResolverDomainLists"), data => new DnsResolverDomainListResource(Client, data));
         }
     }
 }

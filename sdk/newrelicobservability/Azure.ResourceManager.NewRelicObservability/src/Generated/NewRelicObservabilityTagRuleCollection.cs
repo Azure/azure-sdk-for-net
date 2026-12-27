@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NewRelicObservabilityTagRuleData, NewRelicObservabilityTagRuleResource>(new NewRelicObservabilityTagRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NewRelicObservabilityTagRuleData, NewRelicObservabilityTagRuleResource>(new TagRules.GetByNewRelicMonitorResourceAsyncCollectionResultOfT(
                 _tagRulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.NewRelicObservability
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NewRelicObservabilityTagRuleData, NewRelicObservabilityTagRuleResource>(new NewRelicObservabilityTagRuleDataCollectionResultOfT(
+            return new PageableWrapper<NewRelicObservabilityTagRuleData, NewRelicObservabilityTagRuleResource>(new TagRules.GetByNewRelicMonitorResourceCollectionResultOfT(
                 _tagRulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

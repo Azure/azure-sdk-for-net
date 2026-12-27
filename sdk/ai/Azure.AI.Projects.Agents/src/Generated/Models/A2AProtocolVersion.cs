@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="A2AProtocolVersion"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator A2AProtocolVersion?(string value) => value == null ? null : new A2AProtocolVersion(value);
+        public static implicit operator A2AProtocolVersion?(string value) => value == null ? (A2AProtocolVersion?)null : new A2AProtocolVersion(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -1142,7 +1142,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new UpgradeOperationHistoricalStatusInfoAsyncCollectionResultOfT(
+            return new VirtualMachineScaleSets.GetOSUpgradeHistoryAsyncCollectionResultOfT(
                 _virtualMachineScaleSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1180,7 +1180,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new UpgradeOperationHistoricalStatusInfoCollectionResultOfT(
+            return new VirtualMachineScaleSets.GetOSUpgradeHistoryCollectionResultOfT(
                 _virtualMachineScaleSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1218,7 +1218,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualMachineScaleSetSkuAsyncCollectionResultOfT(
+            return new VirtualMachineScaleSets.GetSkusAsyncCollectionResultOfT(
                 _virtualMachineScaleSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1256,7 +1256,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualMachineScaleSetSkuCollectionResultOfT(
+            return new VirtualMachineScaleSets.GetSkusCollectionResultOfT(
                 _virtualMachineScaleSetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

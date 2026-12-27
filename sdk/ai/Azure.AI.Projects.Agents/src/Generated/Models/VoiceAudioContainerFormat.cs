@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> An audio container format. Additional values may be added over time. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct VoiceAudioContainerFormat : IEquatable<VoiceAudioContainerFormat>
     {
         private readonly string _value;
@@ -45,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAudioContainerFormat"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAudioContainerFormat?(string value) => value == null ? null : new VoiceAudioContainerFormat(value);
+        public static implicit operator VoiceAudioContainerFormat?(string value) => value == null ? (VoiceAudioContainerFormat?)null : new VoiceAudioContainerFormat(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

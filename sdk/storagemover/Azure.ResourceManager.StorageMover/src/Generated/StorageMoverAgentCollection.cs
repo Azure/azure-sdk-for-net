@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.StorageMover
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageMoverAgentData, StorageMoverAgentResource>(new StorageMoverAgentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StorageMoverAgentData, StorageMoverAgentResource>(new Agents.GetAllAsyncCollectionResultOfT(
                 _agentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.StorageMover
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageMoverAgentData, StorageMoverAgentResource>(new StorageMoverAgentDataCollectionResultOfT(
+            return new PageableWrapper<StorageMoverAgentData, StorageMoverAgentResource>(new Agents.GetAllCollectionResultOfT(
                 _agentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

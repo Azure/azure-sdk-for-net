@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.EventGrid
 
             if (Id.ResourceType == SubscriptionResource.ResourceType)
             {
-                return new EventSubscriptionsGetGlobalBySubscriptionAsyncCollectionResultOfT(
+                return new EventSubscriptions.GetGlobalBySubscriptionAsyncCollectionResultOfT(
                     _eventSubscriptionsRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     filter,
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.EventGrid
 
             if (Id.ResourceType == ResourceGroupResource.ResourceType)
             {
-                return new EventSubscriptionsGetGlobalByResourceGroupAsyncCollectionResultOfT(
+                return new EventSubscriptions.GetGlobalByResourceGroupAsyncCollectionResultOfT(
                     _eventSubscriptionsRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     Id.ResourceGroupName,
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.EventGrid
                 // listByDomainTopic is internalized (not scoped out) in csharp-customizations.tsp precisely so this
                 // op's plumbing is generated on the shared EventSubscriptions REST client. Keeping the scope name
                 // "EventSubscriptionCollection.GetAll" matches main and passes diagnostic-scope validation.
-                return new EventSubscriptionsGetByDomainTopicAsyncCollectionResultOfT(
+                return new EventSubscriptions.GetByDomainTopicAsyncCollectionResultOfT(
                     _eventSubscriptionsRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     Id.ResourceGroupName,
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.EventGrid
                     "EventSubscriptionCollection.GetAll");
             }
 
-            return new EventSubscriptionsGetByResourceAsyncCollectionResultOfT(
+            return new EventSubscriptions.GetByResourceAsyncCollectionResultOfT(
                 _eventSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.EventGrid
 
             if (Id.ResourceType == SubscriptionResource.ResourceType)
             {
-                return new EventSubscriptionsGetGlobalBySubscriptionCollectionResultOfT(
+                return new EventSubscriptions.GetGlobalBySubscriptionCollectionResultOfT(
                     _eventSubscriptionsRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     filter,
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.EventGrid
 
             if (Id.ResourceType == ResourceGroupResource.ResourceType)
             {
-                return new EventSubscriptionsGetGlobalByResourceGroupCollectionResultOfT(
+                return new EventSubscriptions.GetGlobalByResourceGroupCollectionResultOfT(
                     _eventSubscriptionsRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     Id.ResourceGroupName,
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.EventGrid
                 // See GetAllDataAsync for the rationale: list via EventSubscriptions_ListByDomainTopic (with the
                 // .../providers/Microsoft.EventGrid/eventSubscriptions segment) on the shared EventSubscriptions
                 // REST client, keeping the "EventSubscriptionCollection.GetAll" scope name to match main.
-                return new EventSubscriptionsGetByDomainTopicCollectionResultOfT(
+                return new EventSubscriptions.GetByDomainTopicCollectionResultOfT(
                     _eventSubscriptionsRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     Id.ResourceGroupName,
@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.EventGrid
                     "EventSubscriptionCollection.GetAll");
             }
 
-            return new EventSubscriptionsGetByResourceCollectionResultOfT(
+            return new EventSubscriptions.GetByResourceCollectionResultOfT(
                 _eventSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

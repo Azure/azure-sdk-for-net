@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevOpsPoolData, DevOpsPoolResource>(new DevOpsPoolDataAsync0CollectionResultOfT(PoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDevOpsInfrastructureSubscriptionResource.GetDevOpsPools"), data => new DevOpsPoolResource(Client, data));
+            return new AsyncPageableWrapper<DevOpsPoolData, DevOpsPoolResource>(new Pools.GetBySubscriptionAsyncCollectionResultOfT(PoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDevOpsInfrastructureSubscriptionResource.GetDevOpsPools"), data => new DevOpsPoolResource(Client, data));
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevOpsPoolData, DevOpsPoolResource>(new DevOpsPoolData0CollectionResultOfT(PoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDevOpsInfrastructureSubscriptionResource.GetDevOpsPools"), data => new DevOpsPoolResource(Client, data));
+            return new PageableWrapper<DevOpsPoolData, DevOpsPoolResource>(new Pools.GetBySubscriptionCollectionResultOfT(PoolsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDevOpsInfrastructureSubscriptionResource.GetDevOpsPools"), data => new DevOpsPoolResource(Client, data));
         }
 
         /// <summary>
@@ -240,7 +240,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DevOpsResourceSkuAsyncCollectionResultOfT(SkuRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableDevOpsInfrastructureSubscriptionResource.GetSkusByLocation");
+            return new Sku.GetSkusByLocationAsyncCollectionResultOfT(SkuRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableDevOpsInfrastructureSubscriptionResource.GetSkusByLocation");
         }
 
         /// <summary>
@@ -273,7 +273,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DevOpsResourceSkuCollectionResultOfT(SkuRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableDevOpsInfrastructureSubscriptionResource.GetSkusByLocation");
+            return new Sku.GetSkusByLocationCollectionResultOfT(SkuRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockableDevOpsInfrastructureSubscriptionResource.GetSkusByLocation");
         }
 
         /// <summary>
@@ -302,7 +302,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DevOpsResourceQuotaAsyncCollectionResultOfT(SubscriptionUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevOpsInfrastructureSubscriptionResource.GetUsages");
+            return new SubscriptionUsages.GetUsagesAsyncCollectionResultOfT(SubscriptionUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevOpsInfrastructureSubscriptionResource.GetUsages");
         }
 
         /// <summary>
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DevOpsResourceQuotaCollectionResultOfT(SubscriptionUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevOpsInfrastructureSubscriptionResource.GetUsages");
+            return new SubscriptionUsages.GetUsagesCollectionResultOfT(SubscriptionUsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevOpsInfrastructureSubscriptionResource.GetUsages");
         }
     }
 }

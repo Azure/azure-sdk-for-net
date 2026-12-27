@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using Azure.AI.AgentServer.Responses;
 using Azure.AI.AgentServer.Responses.Models;
 using NUnit.Framework;
+using OpenAI.Responses;
 
 namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 {
@@ -50,8 +51,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
         public class ImageHandler : ResponseHandler
         {
-            public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-                CreateResponse request,
+            public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+                CreateResponseOptions request,
                 ResponseContext context,
                 [EnumeratorCancellation] CancellationToken cancellationToken)
             {
@@ -64,7 +65,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 byte[] imageBytes = await GenerateImageAsync(cancellationToken);
                 string resultBase64 = Convert.ToBase64String(imageBytes);
 
-                foreach (var evt in stream.OutputItemImageGenCall(resultBase64))
+                foreach (var evt in stream.EmitOutputItemImageGenerationCall(resultBase64))
                     yield return evt;
 
                 yield return stream.EmitCompleted();
@@ -92,8 +93,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
         public class StreamingImageHandler : ResponseHandler
         {
-            public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-                CreateResponse request,
+            public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+                CreateResponseOptions request,
                 ResponseContext context,
                 [EnumeratorCancellation] CancellationToken cancellationToken)
             {
@@ -102,7 +103,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 yield return stream.EmitCreated();
                 yield return stream.EmitInProgress();
 
-                var ig = stream.AddOutputItemImageGenCall();
+                var ig = stream.AddOutputItemImageGenerationCall();
                 yield return ig.EmitAdded();
                 yield return ig.EmitInProgress();
                 yield return ig.EmitGenerating();
@@ -153,8 +154,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
         public class ImageHandlerFullControl : ResponseHandler
         {
-            public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-                CreateResponse request,
+            public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+                CreateResponseOptions request,
                 ResponseContext context,
                 [EnumeratorCancellation] CancellationToken cancellationToken)
             {
@@ -163,7 +164,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                 yield return stream.EmitCreated();
                 yield return stream.EmitInProgress();
 
-                var ig = stream.AddOutputItemImageGenCall();
+                var ig = stream.AddOutputItemImageGenerationCall();
                 yield return ig.EmitAdded();
                 yield return ig.EmitInProgress();
                 yield return ig.EmitGenerating();

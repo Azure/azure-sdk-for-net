@@ -553,7 +553,7 @@ namespace Azure.Developer.LoadTesting
         /// <returns> A new <see cref="LoadTesting.LoadTestingRecurrence"/> instance for mocking. </returns>
         public static LoadTestingRecurrence LoadTestingRecurrence(string frequency = default, RecurrenceEnd recurrenceEnd = default)
         {
-            return new UnknownLoadTestingRecurrence(new Frequency(frequency), recurrenceEnd, additionalBinaryDataProperties: null);
+            return new UnknownLoadTestingRecurrence(new RecurrenceFrequency(frequency), recurrenceEnd, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Recurrence end model. Either provide numberOfOccurrences if you want recurrence to end after a specified number of occurrences or provide endDate if you want recurrence to end after a specified end date. If both values are provided, a validation error will be thrown indicating that only one field should be provided. If neither value is provided, the recurrence will end when manually ended. </summary>
@@ -571,7 +571,7 @@ namespace Azure.Developer.LoadTesting
         /// <returns> A new <see cref="LoadTesting.DailyRecurrence"/> instance for mocking. </returns>
         public static DailyRecurrence DailyRecurrence(RecurrenceEnd recurrenceEnd = default, int interval = default)
         {
-            return new DailyRecurrence(Frequency.Daily, recurrenceEnd, additionalBinaryDataProperties: null, interval);
+            return new DailyRecurrence(RecurrenceFrequency.Daily, recurrenceEnd, additionalBinaryDataProperties: null, interval);
         }
 
         /// <summary> Recurrence model when frequency is set as Hourly. </summary>
@@ -580,7 +580,7 @@ namespace Azure.Developer.LoadTesting
         /// <returns> A new <see cref="LoadTesting.HourlyRecurrence"/> instance for mocking. </returns>
         public static HourlyRecurrence HourlyRecurrence(RecurrenceEnd recurrenceEnd = default, int interval = default)
         {
-            return new HourlyRecurrence(Frequency.Hourly, recurrenceEnd, additionalBinaryDataProperties: null, interval);
+            return new HourlyRecurrence(RecurrenceFrequency.Hourly, recurrenceEnd, additionalBinaryDataProperties: null, interval);
         }
 
         /// <summary> Recurrence model when frequency is set as MonthlyByDays . </summary>
@@ -594,7 +594,7 @@ namespace Azure.Developer.LoadTesting
             weekDaysInMonth ??= new ChangeTrackingList<WeekDays>();
 
             return new MonthlyRecurrenceByWeekDays(
-                Frequency.MonthlyByDays,
+                RecurrenceFrequency.MonthlyByDays,
                 recurrenceEnd,
                 additionalBinaryDataProperties: null,
                 weekDaysInMonth.ToList(),
@@ -611,7 +611,7 @@ namespace Azure.Developer.LoadTesting
         {
             datesInMonth ??= new ChangeTrackingList<int>();
 
-            return new MonthlyRecurrenceByDates(Frequency.MonthlyByDates, recurrenceEnd, additionalBinaryDataProperties: null, datesInMonth.ToList(), interval);
+            return new MonthlyRecurrenceByDates(RecurrenceFrequency.MonthlyByDates, recurrenceEnd, additionalBinaryDataProperties: null, datesInMonth.ToList(), interval);
         }
 
         /// <summary> Recurrence is set based on cron expression. </summary>
@@ -620,7 +620,7 @@ namespace Azure.Developer.LoadTesting
         /// <returns> A new <see cref="LoadTesting.RecurrenceWithCron"/> instance for mocking. </returns>
         public static RecurrenceWithCron RecurrenceWithCron(RecurrenceEnd recurrenceEnd = default, string cronExpression = default)
         {
-            return new RecurrenceWithCron(Frequency.Cron, recurrenceEnd, additionalBinaryDataProperties: null, cronExpression);
+            return new RecurrenceWithCron(RecurrenceFrequency.Cron, recurrenceEnd, additionalBinaryDataProperties: null, cronExpression);
         }
 
         /// <summary> Recurrence model when frequency is set as weekly. </summary>
@@ -632,7 +632,7 @@ namespace Azure.Developer.LoadTesting
         {
             daysOfWeek ??= new ChangeTrackingList<WeekDays>();
 
-            return new WeeklyRecurrence(Frequency.Weekly, recurrenceEnd, additionalBinaryDataProperties: null, daysOfWeek.ToList(), interval);
+            return new WeeklyRecurrence(RecurrenceFrequency.Weekly, recurrenceEnd, additionalBinaryDataProperties: null, daysOfWeek.ToList(), interval);
         }
 
         /// <summary>

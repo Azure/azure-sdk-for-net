@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Communication.Messages
 {
     /// <summary> The type of the template parameter. </summary>
-    internal readonly partial struct MessageTemplateValueKind : IEquatable<MessageTemplateValueKind>
+    public readonly partial struct MessageTemplateValueKind : IEquatable<MessageTemplateValueKind>
     {
         private readonly string _value;
         /// <summary> The text template parameter type. </summary>
@@ -71,7 +71,7 @@ namespace Azure.Communication.Messages
 
         /// <summary> Converts a string to a <see cref="MessageTemplateValueKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MessageTemplateValueKind?(string value) => value == null ? null : new MessageTemplateValueKind(value);
+        public static implicit operator MessageTemplateValueKind?(string value) => value == null ? (MessageTemplateValueKind?)null : new MessageTemplateValueKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

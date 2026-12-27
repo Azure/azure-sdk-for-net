@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CsmDeploymentStatusData, CsmSiteDeploymentStatusResource>(new CsmDeploymentStatusDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<CsmDeploymentStatusData, CsmSiteDeploymentStatusResource>(new CsmDeploymentStatuses.GetProductionSiteDeploymentStatusesAsyncCollectionResultOfT(
                 _csmDeploymentStatusesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CsmDeploymentStatusData, CsmSiteDeploymentStatusResource>(new CsmDeploymentStatusData0CollectionResultOfT(
+            return new PageableWrapper<CsmDeploymentStatusData, CsmSiteDeploymentStatusResource>(new CsmDeploymentStatuses.GetProductionSiteDeploymentStatusesCollectionResultOfT(
                 _csmDeploymentStatusesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

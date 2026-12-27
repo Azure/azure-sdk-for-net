@@ -1,5 +1,5 @@
 directory: specification/kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/privateLinkScopes
-commit: f872f172e5ba8603e89de31604c61fbaab81ad61
+commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json

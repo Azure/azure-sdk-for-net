@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WebJobData, WebSiteWebJobResource>(new WebJobDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<WebJobData, WebSiteWebJobResource>(new WebJobOperationGroup.GetWebJobsAsyncCollectionResultOfT(
                 _webJobOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WebJobData, WebSiteWebJobResource>(new WebJobData0CollectionResultOfT(
+            return new PageableWrapper<WebJobData, WebSiteWebJobResource>(new WebJobOperationGroup.GetWebJobsCollectionResultOfT(
                 _webJobOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

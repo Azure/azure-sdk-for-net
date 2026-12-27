@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Storage;
@@ -31,25 +32,36 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="BlobContainerResource"/> object. </returns>
         public virtual BlobContainerResource GetBlobContainerResource(ResourceIdentifier id)
         {
-            BlobContainerResource.ValidateResourceId(id);
             return new BlobContainerResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ImmutabilityPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ImmutabilityPolicyResource"/> object. </returns>
         public virtual ImmutabilityPolicyResource GetImmutabilityPolicyResource(ResourceIdentifier id)
         {
-            ImmutabilityPolicyResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ImmutabilityPolicyResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ImmutabilityPolicyResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="BlobServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="BlobServiceResource"/> object. </returns>
         public virtual BlobServiceResource GetBlobServiceResource(ResourceIdentifier id)
         {
-            BlobServiceResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == BlobServiceResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new BlobServiceResource(Client, id);
         }
 
@@ -58,7 +70,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="StorageAccountResource"/> object. </returns>
         public virtual StorageAccountResource GetStorageAccountResource(ResourceIdentifier id)
         {
-            StorageAccountResource.ValidateResourceId(id);
             return new StorageAccountResource(Client, id);
         }
 
@@ -67,7 +78,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="StorageAccountMigrationResource"/> object. </returns>
         public virtual StorageAccountMigrationResource GetStorageAccountMigrationResource(ResourceIdentifier id)
         {
-            StorageAccountMigrationResource.ValidateResourceId(id);
             return new StorageAccountMigrationResource(Client, id);
         }
 
@@ -76,34 +86,51 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="FileShareResource"/> object. </returns>
         public virtual FileShareResource GetFileShareResource(ResourceIdentifier id)
         {
-            FileShareResource.ValidateResourceId(id);
             return new FileShareResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="FileServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="FileServiceResource"/> object. </returns>
         public virtual FileServiceResource GetFileServiceResource(ResourceIdentifier id)
         {
-            FileServiceResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == FileServiceResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new FileServiceResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="FileServiceUsageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="FileServiceUsageResource"/> object. </returns>
         public virtual FileServiceUsageResource GetFileServiceUsageResource(ResourceIdentifier id)
         {
-            FileServiceUsageResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == FileServiceUsageResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new FileServiceUsageResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="QueueServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="QueueServiceResource"/> object. </returns>
         public virtual QueueServiceResource GetQueueServiceResource(ResourceIdentifier id)
         {
-            QueueServiceResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == QueueServiceResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new QueueServiceResource(Client, id);
         }
 
@@ -112,25 +139,36 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="DeletedAccountResource"/> object. </returns>
         public virtual DeletedAccountResource GetDeletedAccountResource(ResourceIdentifier id)
         {
-            DeletedAccountResource.ValidateResourceId(id);
             return new DeletedAccountResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="StorageAccountManagementPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="StorageAccountManagementPolicyResource"/> object. </returns>
         public virtual StorageAccountManagementPolicyResource GetStorageAccountManagementPolicyResource(ResourceIdentifier id)
         {
-            StorageAccountManagementPolicyResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == StorageAccountManagementPolicyResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new StorageAccountManagementPolicyResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="BlobInventoryPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="BlobInventoryPolicyResource"/> object. </returns>
         public virtual BlobInventoryPolicyResource GetBlobInventoryPolicyResource(ResourceIdentifier id)
         {
-            BlobInventoryPolicyResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == BlobInventoryPolicyResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new BlobInventoryPolicyResource(Client, id);
         }
 
@@ -139,7 +177,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="StoragePrivateEndpointConnectionResource"/> object. </returns>
         public virtual StoragePrivateEndpointConnectionResource GetStoragePrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            StoragePrivateEndpointConnectionResource.ValidateResourceId(id);
             return new StoragePrivateEndpointConnectionResource(Client, id);
         }
 
@@ -148,16 +185,21 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="EncryptionScopeResource"/> object. </returns>
         public virtual EncryptionScopeResource GetEncryptionScopeResource(ResourceIdentifier id)
         {
-            EncryptionScopeResource.ValidateResourceId(id);
             return new EncryptionScopeResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="TableServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="TableServiceResource"/> object. </returns>
         public virtual TableServiceResource GetTableServiceResource(ResourceIdentifier id)
         {
-            TableServiceResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == TableServiceResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new TableServiceResource(Client, id);
         }
 
@@ -166,7 +208,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="NetworkSecurityPerimeterConfigurationResource"/> object. </returns>
         public virtual NetworkSecurityPerimeterConfigurationResource GetNetworkSecurityPerimeterConfigurationResource(ResourceIdentifier id)
         {
-            NetworkSecurityPerimeterConfigurationResource.ValidateResourceId(id);
             return new NetworkSecurityPerimeterConfigurationResource(Client, id);
         }
 
@@ -175,7 +216,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="StorageTaskAssignmentResource"/> object. </returns>
         public virtual StorageTaskAssignmentResource GetStorageTaskAssignmentResource(ResourceIdentifier id)
         {
-            StorageTaskAssignmentResource.ValidateResourceId(id);
             return new StorageTaskAssignmentResource(Client, id);
         }
 
@@ -184,7 +224,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="StorageConnectorResource"/> object. </returns>
         public virtual StorageConnectorResource GetStorageConnectorResource(ResourceIdentifier id)
         {
-            StorageConnectorResource.ValidateResourceId(id);
             return new StorageConnectorResource(Client, id);
         }
 
@@ -193,7 +232,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="StorageDataShareResource"/> object. </returns>
         public virtual StorageDataShareResource GetStorageDataShareResource(ResourceIdentifier id)
         {
-            StorageDataShareResource.ValidateResourceId(id);
             return new StorageDataShareResource(Client, id);
         }
 
@@ -202,7 +240,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="ContextCacheResource"/> object. </returns>
         public virtual ContextCacheResource GetContextCacheResource(ResourceIdentifier id)
         {
-            ContextCacheResource.ValidateResourceId(id);
             return new ContextCacheResource(Client, id);
         }
 
@@ -211,8 +248,15 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="ContextCacheContainerResource"/> object. </returns>
         public virtual ContextCacheContainerResource GetContextCacheContainerResource(ResourceIdentifier id)
         {
-            ContextCacheContainerResource.ValidateResourceId(id);
             return new ContextCacheContainerResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="BlobAccessPointConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="BlobAccessPointConfigurationResource"/> object. </returns>
+        public virtual BlobAccessPointConfigurationResource GetBlobAccessPointConfigurationResource(ResourceIdentifier id)
+        {
+            return new BlobAccessPointConfigurationResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="AdvancedPlatformMetricsRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -220,7 +264,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="AdvancedPlatformMetricsRuleResource"/> object. </returns>
         public virtual AdvancedPlatformMetricsRuleResource GetAdvancedPlatformMetricsRuleResource(ResourceIdentifier id)
         {
-            AdvancedPlatformMetricsRuleResource.ValidateResourceId(id);
             return new AdvancedPlatformMetricsRuleResource(Client, id);
         }
 
@@ -229,7 +272,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="StorageQueueResource"/> object. </returns>
         public virtual StorageQueueResource GetStorageQueueResource(ResourceIdentifier id)
         {
-            StorageQueueResource.ValidateResourceId(id);
             return new StorageQueueResource(Client, id);
         }
 
@@ -238,7 +280,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="ObjectReplicationPolicyResource"/> object. </returns>
         public virtual ObjectReplicationPolicyResource GetObjectReplicationPolicyResource(ResourceIdentifier id)
         {
-            ObjectReplicationPolicyResource.ValidateResourceId(id);
             return new ObjectReplicationPolicyResource(Client, id);
         }
 
@@ -247,7 +288,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="StorageAccountLocalUserResource"/> object. </returns>
         public virtual StorageAccountLocalUserResource GetStorageAccountLocalUserResource(ResourceIdentifier id)
         {
-            StorageAccountLocalUserResource.ValidateResourceId(id);
             return new StorageAccountLocalUserResource(Client, id);
         }
 
@@ -256,7 +296,6 @@ namespace Azure.ResourceManager.Storage.Mocking
         /// <returns> Returns a <see cref="TableResource"/> object. </returns>
         public virtual TableResource GetTableResource(ResourceIdentifier id)
         {
-            TableResource.ValidateResourceId(id);
             return new TableResource(Client, id);
         }
     }

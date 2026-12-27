@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Analytics.PlanetaryComputer
 {
     /// <summary> Represents the type of a GeoJSON geometry. </summary>
-    internal readonly partial struct GeometryKind : IEquatable<GeometryKind>
+    public readonly partial struct GeometryKind : IEquatable<GeometryKind>
     {
         private readonly string _value;
         /// <summary> Represents a Point geometry. </summary>
@@ -71,7 +71,7 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="GeometryKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator GeometryKind?(string value) => value == null ? null : new GeometryKind(value);
+        public static implicit operator GeometryKind?(string value) => value == null ? (GeometryKind?)null : new GeometryKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

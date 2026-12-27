@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvsPrivateCloudDatastoreData, AvsPrivateCloudDatastoreResource>(new AvsPrivateCloudDatastoreDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AvsPrivateCloudDatastoreData, AvsPrivateCloudDatastoreResource>(new Datastores.GetAllAsyncCollectionResultOfT(
                 _datastoresRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvsPrivateCloudDatastoreData, AvsPrivateCloudDatastoreResource>(new AvsPrivateCloudDatastoreDataCollectionResultOfT(
+            return new PageableWrapper<AvsPrivateCloudDatastoreData, AvsPrivateCloudDatastoreResource>(new Datastores.GetAllCollectionResultOfT(
                 _datastoresRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

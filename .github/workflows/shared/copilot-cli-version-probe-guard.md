@@ -38,6 +38,7 @@ jobs:
             local cli="$1"
             local output
             local status
+            local attempt
             local timeout_seconds="${GH_AW_COPILOT_VERSION_PROBE_TIMEOUT_SECONDS:-30}"
 
             if ! [[ "$timeout_seconds" =~ ^[1-9][0-9]*$ ]]; then
@@ -47,24 +48,34 @@ jobs:
 
             output="$(mktemp "${TEMP_DIR:-${RUNNER_TEMP}}/copilot-version-probe.XXXXXX")"
 
-            set +e
-            timeout --signal=TERM --kill-after=5s "${timeout_seconds}s" "$cli" --version >"$output" 2>&1
-            status=$?
-            set -e
+            # The CLI's first run occasionally stalls without output past the timeout, so retry once before failing setup.
+            for attempt in 1 2; do
+              set +e
+              timeout --signal=TERM --kill-after=5s "${timeout_seconds}s" "$cli" --version >"$output" 2>&1
+              status=$?
+              set -e
 
-            cat "$output"
+              cat "$output"
 
-            if [ "$status" -eq 0 ]; then
-              rm -f "$output"
-              return 0
-            fi
+              if [ "$status" -eq 0 ]; then
+                rm -f "$output"
+                return 0
+              fi
 
-            if { [ "$status" -eq 124 ] || [ "$status" -eq 137 ]; } &&
-              grep -Eq '(^|[^0-9])[0-9]+\.[0-9]+\.[0-9]+([^0-9]|$)' "$output"; then
-              echo "::warning::Copilot CLI version probe did not exit after producing output; the process was terminated and setup will continue"
-              rm -f "$output"
-              return 0
-            fi
+              if [ "$status" -ne 124 ] && [ "$status" -ne 137 ]; then
+                break
+              fi
+
+              if grep -Eq '(^|[^0-9])[0-9]+\.[0-9]+\.[0-9]+([^0-9]|$)' "$output"; then
+                echo "::warning::Copilot CLI version probe did not exit after producing output; the process was terminated and setup will continue"
+                rm -f "$output"
+                return 0
+              fi
+
+              if [ "$attempt" -eq 1 ]; then
+                echo "::warning::Copilot CLI version probe printed nothing within ${timeout_seconds} seconds; retrying once"
+              fi
+            done
 
             echo "ERROR: Copilot CLI version probe failed with exit code $status" >&2
             rm -f "$output"
@@ -93,7 +104,7 @@ jobs:
           chmod --reference="$installer" "$patched"
           mv "$patched" "$installer"
 
-          echo "Guarded 3 Copilot CLI version probes with a 30-second default timeout"
+          echo "Guarded 3 Copilot CLI version probes with a 30-second default timeout and one retry"
   detection:
     pre-steps:
       - *guard-copilot-cli-version-probe

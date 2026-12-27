@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.RedisEnterprise;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.RedisEnterprise.Mocking
         /// <returns> Returns a <see cref="RedisEnterpriseDatabaseResource"/> object. </returns>
         public virtual RedisEnterpriseDatabaseResource GetRedisEnterpriseDatabaseResource(ResourceIdentifier id)
         {
-            RedisEnterpriseDatabaseResource.ValidateResourceId(id);
             return new RedisEnterpriseDatabaseResource(Client, id);
         }
 
@@ -40,16 +40,21 @@ namespace Azure.ResourceManager.RedisEnterprise.Mocking
         /// <returns> Returns a <see cref="RedisEnterprisePrivateEndpointConnectionResource"/> object. </returns>
         public virtual RedisEnterprisePrivateEndpointConnectionResource GetRedisEnterprisePrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            RedisEnterprisePrivateEndpointConnectionResource.ValidateResourceId(id);
             return new RedisEnterprisePrivateEndpointConnectionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="RedisEnterpriseMigrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="RedisEnterpriseMigrationResource"/> object. </returns>
         public virtual RedisEnterpriseMigrationResource GetRedisEnterpriseMigrationResource(ResourceIdentifier id)
         {
-            RedisEnterpriseMigrationResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == RedisEnterpriseMigrationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new RedisEnterpriseMigrationResource(Client, id);
         }
 
@@ -58,7 +63,6 @@ namespace Azure.ResourceManager.RedisEnterprise.Mocking
         /// <returns> Returns a <see cref="RedisEnterpriseClusterResource"/> object. </returns>
         public virtual RedisEnterpriseClusterResource GetRedisEnterpriseClusterResource(ResourceIdentifier id)
         {
-            RedisEnterpriseClusterResource.ValidateResourceId(id);
             return new RedisEnterpriseClusterResource(Client, id);
         }
 
@@ -67,7 +71,6 @@ namespace Azure.ResourceManager.RedisEnterprise.Mocking
         /// <returns> Returns a <see cref="AccessPolicyAssignmentResource"/> object. </returns>
         public virtual AccessPolicyAssignmentResource GetAccessPolicyAssignmentResource(ResourceIdentifier id)
         {
-            AccessPolicyAssignmentResource.ValidateResourceId(id);
             return new AccessPolicyAssignmentResource(Client, id);
         }
     }

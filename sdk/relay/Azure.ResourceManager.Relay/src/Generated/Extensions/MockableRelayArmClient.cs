@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Relay;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.Relay.Mocking
         /// <returns> Returns a <see cref="RelayHybridConnectionAuthorizationRuleResource"/> object. </returns>
         public virtual RelayHybridConnectionAuthorizationRuleResource GetRelayHybridConnectionAuthorizationRuleResource(ResourceIdentifier id)
         {
-            RelayHybridConnectionAuthorizationRuleResource.ValidateResourceId(id);
             return new RelayHybridConnectionAuthorizationRuleResource(Client, id);
         }
 
@@ -40,7 +40,6 @@ namespace Azure.ResourceManager.Relay.Mocking
         /// <returns> Returns a <see cref="RelayHybridConnectionResource"/> object. </returns>
         public virtual RelayHybridConnectionResource GetRelayHybridConnectionResource(ResourceIdentifier id)
         {
-            RelayHybridConnectionResource.ValidateResourceId(id);
             return new RelayHybridConnectionResource(Client, id);
         }
 
@@ -49,7 +48,6 @@ namespace Azure.ResourceManager.Relay.Mocking
         /// <returns> Returns a <see cref="WcfRelayAuthorizationRuleResource"/> object. </returns>
         public virtual WcfRelayAuthorizationRuleResource GetWcfRelayAuthorizationRuleResource(ResourceIdentifier id)
         {
-            WcfRelayAuthorizationRuleResource.ValidateResourceId(id);
             return new WcfRelayAuthorizationRuleResource(Client, id);
         }
 
@@ -58,7 +56,6 @@ namespace Azure.ResourceManager.Relay.Mocking
         /// <returns> Returns a <see cref="WcfRelayResource"/> object. </returns>
         public virtual WcfRelayResource GetWcfRelayResource(ResourceIdentifier id)
         {
-            WcfRelayResource.ValidateResourceId(id);
             return new WcfRelayResource(Client, id);
         }
 
@@ -67,7 +64,6 @@ namespace Azure.ResourceManager.Relay.Mocking
         /// <returns> Returns a <see cref="RelayPrivateEndpointConnectionResource"/> object. </returns>
         public virtual RelayPrivateEndpointConnectionResource GetRelayPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            RelayPrivateEndpointConnectionResource.ValidateResourceId(id);
             return new RelayPrivateEndpointConnectionResource(Client, id);
         }
 
@@ -76,7 +72,6 @@ namespace Azure.ResourceManager.Relay.Mocking
         /// <returns> Returns a <see cref="RelayPrivateLinkResource"/> object. </returns>
         public virtual RelayPrivateLinkResource GetRelayPrivateLinkResource(ResourceIdentifier id)
         {
-            RelayPrivateLinkResource.ValidateResourceId(id);
             return new RelayPrivateLinkResource(Client, id);
         }
 
@@ -85,7 +80,6 @@ namespace Azure.ResourceManager.Relay.Mocking
         /// <returns> Returns a <see cref="RelayClusterResource"/> object. </returns>
         public virtual RelayClusterResource GetRelayClusterResource(ResourceIdentifier id)
         {
-            RelayClusterResource.ValidateResourceId(id);
             return new RelayClusterResource(Client, id);
         }
 
@@ -94,7 +88,6 @@ namespace Azure.ResourceManager.Relay.Mocking
         /// <returns> Returns a <see cref="RelayNamespaceAuthorizationRuleResource"/> object. </returns>
         public virtual RelayNamespaceAuthorizationRuleResource GetRelayNamespaceAuthorizationRuleResource(ResourceIdentifier id)
         {
-            RelayNamespaceAuthorizationRuleResource.ValidateResourceId(id);
             return new RelayNamespaceAuthorizationRuleResource(Client, id);
         }
 
@@ -103,16 +96,21 @@ namespace Azure.ResourceManager.Relay.Mocking
         /// <returns> Returns a <see cref="RelayNamespaceResource"/> object. </returns>
         public virtual RelayNamespaceResource GetRelayNamespaceResource(ResourceIdentifier id)
         {
-            RelayNamespaceResource.ValidateResourceId(id);
             return new RelayNamespaceResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="RelayNetworkRuleSetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="RelayNetworkRuleSetResource"/> object. </returns>
         public virtual RelayNetworkRuleSetResource GetRelayNetworkRuleSetResource(ResourceIdentifier id)
         {
-            RelayNetworkRuleSetResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == RelayNetworkRuleSetResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new RelayNetworkRuleSetResource(Client, id);
         }
     }

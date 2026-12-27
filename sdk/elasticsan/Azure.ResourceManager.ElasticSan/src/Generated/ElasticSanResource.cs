@@ -439,7 +439,7 @@ namespace Azure.ResourceManager.ElasticSan
             {
                 CancellationToken = cancellationToken
             };
-            return new ElasticSanPrivateLinkResourceAsyncCollectionResultOfT(
+            return new PrivateLinkResources.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -477,7 +477,7 @@ namespace Azure.ResourceManager.ElasticSan
             {
                 CancellationToken = cancellationToken
             };
-            return new ElasticSanPrivateLinkResourceCollectionResultOfT(
+            return new PrivateLinkResources.GetPrivateLinkResourcesCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

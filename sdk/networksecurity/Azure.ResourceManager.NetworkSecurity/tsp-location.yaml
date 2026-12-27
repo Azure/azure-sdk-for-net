@@ -1,0 +1,6 @@
+directory: specification/networksecurity/resource-manager/Microsoft.NetworkSecurity
+commit: 7dd918370f45a31df1eadc9b33402272e595c295
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

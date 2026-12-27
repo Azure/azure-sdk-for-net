@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SandboxGroupVnetConnectionData, SandboxGroupVnetConnectionResource>(new SandboxGroupVnetConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SandboxGroupVnetConnectionData, SandboxGroupVnetConnectionResource>(new VnetConnections.GetBySandboxGroupAsyncCollectionResultOfT(
                 _vnetConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SandboxGroupVnetConnectionData, SandboxGroupVnetConnectionResource>(new SandboxGroupVnetConnectionDataCollectionResultOfT(
+            return new PageableWrapper<SandboxGroupVnetConnectionData, SandboxGroupVnetConnectionResource>(new VnetConnections.GetBySandboxGroupCollectionResultOfT(
                 _vnetConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

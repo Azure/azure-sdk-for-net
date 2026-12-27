@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvsPrivateCloudData, AvsPrivateCloudResource>(new AvsPrivateCloudDataAsyncCollectionResultOfT(_privateCloudsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AvsPrivateCloudCollection.GetAll"), data => new AvsPrivateCloudResource(Client, data));
+            return new AsyncPageableWrapper<AvsPrivateCloudData, AvsPrivateCloudResource>(new PrivateClouds.GetAllAsyncCollectionResultOfT(_privateCloudsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AvsPrivateCloudCollection.GetAll"), data => new AvsPrivateCloudResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvsPrivateCloudData, AvsPrivateCloudResource>(new AvsPrivateCloudDataCollectionResultOfT(_privateCloudsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AvsPrivateCloudCollection.GetAll"), data => new AvsPrivateCloudResource(Client, data));
+            return new PageableWrapper<AvsPrivateCloudData, AvsPrivateCloudResource>(new PrivateClouds.GetAllCollectionResultOfT(_privateCloudsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AvsPrivateCloudCollection.GetAll"), data => new AvsPrivateCloudResource(Client, data));
         }
 
         /// <summary>

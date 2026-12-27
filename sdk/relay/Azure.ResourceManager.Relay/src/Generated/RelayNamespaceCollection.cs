@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RelayNamespaceData, RelayNamespaceResource>(new RelayNamespaceDataAsyncCollectionResultOfT(_namespacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "RelayNamespaceCollection.GetAll"), data => new RelayNamespaceResource(Client, data));
+            return new AsyncPageableWrapper<RelayNamespaceData, RelayNamespaceResource>(new Namespaces.GetByResourceGroupAsyncCollectionResultOfT(_namespacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "RelayNamespaceCollection.GetAll"), data => new RelayNamespaceResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RelayNamespaceData, RelayNamespaceResource>(new RelayNamespaceDataCollectionResultOfT(_namespacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "RelayNamespaceCollection.GetAll"), data => new RelayNamespaceResource(Client, data));
+            return new PageableWrapper<RelayNamespaceData, RelayNamespaceResource>(new Namespaces.GetByResourceGroupCollectionResultOfT(_namespacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "RelayNamespaceCollection.GetAll"), data => new RelayNamespaceResource(Client, data));
         }
 
         /// <summary>

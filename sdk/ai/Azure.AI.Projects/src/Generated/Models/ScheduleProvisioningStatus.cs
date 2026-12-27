@@ -4,13 +4,11 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure.AI.Projects;
 
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Schedule provisioning status. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct ScheduleProvisioningStatus : IEquatable<ScheduleProvisioningStatus>
     {
         private readonly string _value;
@@ -66,7 +64,7 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> Converts a string to a <see cref="ScheduleProvisioningStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ScheduleProvisioningStatus?(string value) => value == null ? null : new ScheduleProvisioningStatus(value);
+        public static implicit operator ScheduleProvisioningStatus?(string value) => value == null ? (ScheduleProvisioningStatus?)null : new ScheduleProvisioningStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

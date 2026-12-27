@@ -4,11 +4,9 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Evaluation
 {
-    [Experimental("AAIP001")]
     internal readonly partial struct TriggerType : IEquatable<TriggerType>
     {
         private readonly string _value;
@@ -51,7 +49,7 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> Converts a string to a <see cref="TriggerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TriggerType?(string value) => value == null ? null : new TriggerType(value);
+        public static implicit operator TriggerType?(string value) => value == null ? (TriggerType?)null : new TriggerType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

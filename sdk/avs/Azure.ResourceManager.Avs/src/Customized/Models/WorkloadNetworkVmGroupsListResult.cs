@@ -6,7 +6,7 @@
 // TODO: Remove this file when rename in client.tsp
 namespace Azure.ResourceManager.Avs.Models
 {
-    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("WorkloadNetworkVMGroupsList")]
+    [Microsoft.TypeSpec.Generator.Customizations.CodeGenType("WorkloadNetworkVmGroupsList")]
     internal partial class WorkloadNetworkVmGroupsListResult
     {
     }

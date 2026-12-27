@@ -21,6 +21,7 @@ namespace Azure.Provisioning.TrafficManager
         private BicepValue<TrafficViewEnrollmentStatus> _trafficViewEnrollmentStatus;
         private BicepList<AllowedEndpointRecordType> _allowedEndpointRecordTypes;
         private BicepValue<long> _maxReturn;
+        private BicepValue<TrafficManagerRecordType> _recordType;
 
         /// <summary> Creates a new ProfileProperties. </summary>
         public ProfileProperties()
@@ -147,6 +148,21 @@ namespace Azure.Provisioning.TrafficManager
             }
         }
 
+        /// <summary> Gets or sets the RecordType. </summary>
+        public BicepValue<TrafficManagerRecordType> RecordType
+        {
+            get
+            {
+                Initialize();
+                return _recordType;
+            }
+            set
+            {
+                Initialize();
+                _recordType.Assign(value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for ProfileProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -159,6 +175,7 @@ namespace Azure.Provisioning.TrafficManager
             _trafficViewEnrollmentStatus = DefineProperty<TrafficViewEnrollmentStatus>(nameof(TrafficViewEnrollmentStatus), new string[] { "trafficViewEnrollmentStatus" });
             _allowedEndpointRecordTypes = DefineListProperty<AllowedEndpointRecordType>(nameof(AllowedEndpointRecordTypes), new string[] { "allowedEndpointRecordTypes" });
             _maxReturn = DefineProperty<long>(nameof(MaxReturn), new string[] { "maxReturn" });
+            _recordType = DefineProperty<TrafficManagerRecordType>(nameof(RecordType), new string[] { "recordType" });
             DefineAdditionalProperties();
         }
 

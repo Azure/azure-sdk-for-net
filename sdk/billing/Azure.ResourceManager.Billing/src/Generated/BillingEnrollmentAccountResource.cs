@@ -229,7 +229,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingSubscriptionDataAsync3CollectionResultOfT(
+            return new BillingSubscriptions.GetByEnrollmentAccountAsyncCollectionResultOfT(
                 _billingSubscriptionsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -278,7 +278,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingSubscriptionData3CollectionResultOfT(
+            return new BillingSubscriptions.GetByEnrollmentAccountCollectionResultOfT(
                 _billingSubscriptionsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingEnrollmentAccountResourceCheckAccessBillingPermissionsAsyncCollectionResultOfT(
+            return new EnrollmentAccountOperationGroup.CheckAccessBillingPermissionsAsyncCollectionResultOfT(
                 _enrollmentAccountOperationGroupRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingEnrollmentAccountResourceCheckAccessBillingPermissionsCollectionResultOfT(
+            return new EnrollmentAccountOperationGroup.CheckAccessBillingPermissionsCollectionResultOfT(
                 _enrollmentAccountOperationGroupRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -405,7 +405,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermissionAsync5CollectionResultOfT(_enrollmentAccountOperationGroupRestClient, Id.Parent.Name, Id.Name, context, "BillingEnrollmentAccountResource.GetBillingPermissions");
+            return new EnrollmentAccountOperationGroup.GetBillingPermissionsAsyncCollectionResultOfT(_enrollmentAccountOperationGroupRestClient, Id.Parent.Name, Id.Name, context, "BillingEnrollmentAccountResource.GetBillingPermissions");
         }
 
         /// <summary>
@@ -437,7 +437,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermission5CollectionResultOfT(_enrollmentAccountOperationGroupRestClient, Id.Parent.Name, Id.Name, context, "BillingEnrollmentAccountResource.GetBillingPermissions");
+            return new EnrollmentAccountOperationGroup.GetBillingPermissionsCollectionResultOfT(_enrollmentAccountOperationGroupRestClient, Id.Parent.Name, Id.Name, context, "BillingEnrollmentAccountResource.GetBillingPermissions");
         }
 
         /// <summary> Gets a collection of BillingEnrollmentAccountRoleAssignments in the <see cref="BillingEnrollmentAccountResource"/>. </summary>

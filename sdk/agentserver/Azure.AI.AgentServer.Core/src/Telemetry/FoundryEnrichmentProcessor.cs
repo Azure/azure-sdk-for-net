@@ -55,6 +55,8 @@ internal sealed class FoundryEnrichmentProcessor : BaseProcessor<Activity>
     /// <inheritdoc/>
     public override void OnStart(Activity activity)
     {
+        activity.SetTag(AgentHostTelemetry.FoundryAttributeName, AgentHostTelemetry.FoundryAttributeValue);
+
         if (_projectId is not null)
         {
             activity.SetTag("microsoft.foundry.project.id", _projectId);
@@ -80,23 +82,29 @@ internal sealed class FoundryEnrichmentProcessor : BaseProcessor<Activity>
 
     /// <inheritdoc/>
     /// <remarks>
-    /// Agent identity tags are set in <c>OnEnd</c> rather than <c>OnStart</c>
+    /// The Foundry marker is reaffirmed and agent identity tags are set in <c>OnEnd</c>
     /// so that they take precedence over any values an underlying framework
     /// (e.g. the OpenAI SDK) may have stamped during the span's lifetime.
     /// </remarks>
     public override void OnEnd(Activity activity)
     {
-        if (_agentName is not null)
+        activity.SetTag(AgentHostTelemetry.FoundryAttributeName, AgentHostTelemetry.FoundryAttributeValue);
+
+        // A2A protocol spans describe the native Agent Card, not the deployed host.
+        // The enclosing Internal invoke_agent span still uses deployment identity.
+        bool nativeA2A = activity.Source.Name == "Azure.AI.AgentServer.A2A"
+            && activity.Kind == ActivityKind.Server;
+        if (!nativeA2A && _agentName is not null)
         {
             activity.SetTag("gen_ai.agent.name", _agentName);
         }
 
-        if (_agentVersion is not null)
+        if (!nativeA2A && _agentVersion is not null)
         {
             activity.SetTag("gen_ai.agent.version", _agentVersion);
         }
 
-        if (_agentId is not null)
+        if (!nativeA2A && _agentId is not null)
         {
             activity.SetTag("gen_ai.agent.id", _agentId);
         }

@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SphereDeploymentData, SphereDeploymentResource>(new CatalogsGetDeploymentsAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SphereDeploymentData, SphereDeploymentResource>(new Catalogs.GetDeploymentsAsyncCollectionResultOfT(
                 _catalogsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SphereDeploymentData, SphereDeploymentResource>(new CatalogsGetDeploymentsCollectionResultOfT(
+            return new PageableWrapper<SphereDeploymentData, SphereDeploymentResource>(new Catalogs.GetDeploymentsCollectionResultOfT(
                 _catalogsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new CatalogsGetDeviceGroupsAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new Catalogs.GetDeviceGroupsAsyncCollectionResultOfT(
                 _catalogsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new CatalogsGetDeviceGroupsCollectionResultOfT(
+            return new PageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new Catalogs.GetDeviceGroupsCollectionResultOfT(
                 _catalogsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new CatalogsGetDeviceInsightsAsyncCollectionResultOfT(
+            return new Catalogs.GetDeviceInsightsAsyncCollectionResultOfT(
                 _catalogsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new CatalogsGetDeviceInsightsCollectionResultOfT(
+            return new Catalogs.GetDeviceInsightsCollectionResultOfT(
                 _catalogsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SphereDeviceData, SphereDeviceResource>(new CatalogsGetDevicesAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SphereDeviceData, SphereDeviceResource>(new Catalogs.GetDevicesAsyncCollectionResultOfT(
                 _catalogsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SphereDeviceData, SphereDeviceResource>(new CatalogsGetDevicesCollectionResultOfT(
+            return new PageableWrapper<SphereDeviceData, SphereDeviceResource>(new Catalogs.GetDevicesCollectionResultOfT(
                 _catalogsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

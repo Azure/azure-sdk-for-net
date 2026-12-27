@@ -4,12 +4,10 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The optional execution window for a direct outbound call. </summary>
-    [Experimental("AAIP001")]
     public partial class TelephonyCallJobSchedule
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -22,12 +20,12 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initializes a new instance of <see cref="TelephonyCallJobSchedule"/>. </summary>
         /// <param name="notBefore"> The earliest instant at which dispatch may begin. </param>
-        /// <param name="expiresOn"> The instant after which the call job expires without dispatch. </param>
+        /// <param name="expiresAt"> The instant after which the call job expires without dispatch. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyCallJobSchedule(DateTimeOffset? notBefore, DateTimeOffset? expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyCallJobSchedule(DateTimeOffset? notBefore, DateTimeOffset? expiresAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NotBefore = notBefore;
-            ExpiresOn = expiresOn;
+            ExpiresAt = expiresAt;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -35,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         public DateTimeOffset? NotBefore { get; set; }
 
         /// <summary> The instant after which the call job expires without dispatch. </summary>
-        public DateTimeOffset? ExpiresOn { get; set; }
+        public DateTimeOffset? ExpiresAt { get; set; }
     }
 }

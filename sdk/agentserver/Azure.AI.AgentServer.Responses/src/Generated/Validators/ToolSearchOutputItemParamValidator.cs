@@ -75,7 +75,7 @@ internal static partial class ToolSearchOutputItemParamValidator
                 var toolsIdx = 0;
                 foreach (var item in toolsProp.EnumerateArray())
                 {
-                    var itemResult = ToolValidator.Validate(item);
+                    var itemResult = ToolSearchOutputToolValidator.Validate(item);
                     if (!itemResult.IsValid)
                     {
                         foreach (var e in itemResult.Errors)

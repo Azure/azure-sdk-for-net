@@ -131,9 +131,9 @@ namespace Azure.ResourceManager.Confluent.Models
             {
                 return null;
             }
-            ConnectorInfoBase connectorBasicInfo = default;
-            ConnectorServiceTypeInfoBase connectorServiceTypeInfo = default;
-            PartnerInfoBase partnerConnectorInfo = default;
+            ConfluentConnectorInfo connectorBasicInfo = default;
+            ConfluentConnectorServiceTypeInfo connectorServiceTypeInfo = default;
+            ConfluentPartnerConnectorInfo partnerConnectorInfo = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         continue;
                     }
-                    connectorBasicInfo = ConnectorInfoBase.DeserializeConnectorInfoBase(prop.Value, options);
+                    connectorBasicInfo = ConfluentConnectorInfo.DeserializeConfluentConnectorInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("connectorServiceTypeInfo"u8))
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         continue;
                     }
-                    connectorServiceTypeInfo = ConnectorServiceTypeInfoBase.DeserializeConnectorServiceTypeInfoBase(prop.Value, options);
+                    connectorServiceTypeInfo = ConfluentConnectorServiceTypeInfo.DeserializeConfluentConnectorServiceTypeInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("partnerConnectorInfo"u8))
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         continue;
                     }
-                    partnerConnectorInfo = PartnerInfoBase.DeserializePartnerInfoBase(prop.Value, options);
+                    partnerConnectorInfo = ConfluentPartnerConnectorInfo.DeserializeConfluentPartnerConnectorInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

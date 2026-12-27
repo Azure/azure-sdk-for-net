@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            ReservationUpdateProperties properties = default;
+            PureStorageReservationUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    properties = ReservationUpdateProperties.DeserializeReservationUpdateProperties(prop.Value, options);
+                    properties = PureStorageReservationUpdateProperties.DeserializePureStorageReservationUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -151,13 +151,11 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="indexer"/> is null.</exception>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
-        [EditorBrowsable(EditorBrowsableState.Never)]
-#pragma warning disable AZC0002 // CancellationToken is intentionally required to preserve the existing overload.
+        // Keep ordinary calls bound to the GA virtual overload; cache settings require explicit arguments.
         public virtual Response<SearchIndexer> CreateOrUpdateIndexer(
-#pragma warning restore AZC0002
             SearchIndexer indexer,
-            bool onlyIfUnchanged,
-            CancellationToken cancellationToken) => CreateOrUpdateIndexer(
+            bool onlyIfUnchanged = false,
+            CancellationToken cancellationToken = default) => CreateOrUpdateIndexer(
                 indexer,
                 onlyIfUnchanged,
                 ignoreCacheResetRequirements: null,
@@ -184,9 +182,9 @@ namespace Azure.Search.Documents.Indexes
         [ForwardsClientCalls]
         public virtual Response<SearchIndexer> CreateOrUpdateIndexer(
             SearchIndexer indexer,
-            bool onlyIfUnchanged = false,
-            bool? ignoreCacheResetRequirements = null,
-            bool? disableCacheReprocessingChangeDetection = null,
+            bool onlyIfUnchanged,
+            bool? ignoreCacheResetRequirements,
+            bool? disableCacheReprocessingChangeDetection,
             CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(indexer, nameof(indexer));
@@ -216,13 +214,10 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="indexer"/> is null.</exception>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
-        [EditorBrowsable(EditorBrowsableState.Never)]
-#pragma warning disable AZC0002 // CancellationToken is intentionally required to preserve the existing overload.
         public virtual async Task<Response<SearchIndexer>> CreateOrUpdateIndexerAsync(
-#pragma warning restore AZC0002
             SearchIndexer indexer,
-            bool onlyIfUnchanged,
-            CancellationToken cancellationToken) => await CreateOrUpdateIndexerAsync(
+            bool onlyIfUnchanged = false,
+            CancellationToken cancellationToken = default) => await CreateOrUpdateIndexerAsync(
                 indexer,
                 onlyIfUnchanged,
                 ignoreCacheResetRequirements: null,
@@ -250,9 +245,9 @@ namespace Azure.Search.Documents.Indexes
         [ForwardsClientCalls]
         public virtual async Task<Response<SearchIndexer>> CreateOrUpdateIndexerAsync(
             SearchIndexer indexer,
-            bool onlyIfUnchanged = false,
-            bool? ignoreCacheResetRequirements = null,
-            bool? disableCacheReprocessingChangeDetection = null,
+            bool onlyIfUnchanged,
+            bool? ignoreCacheResetRequirements,
+            bool? disableCacheReprocessingChangeDetection,
             CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(indexer, nameof(indexer));
@@ -357,10 +352,11 @@ namespace Azure.Search.Documents.Indexes
         /// <returns>The <see cref="Response{T}"/> from the server containing a list of <see cref="SearchIndexer"/>.</returns>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
+        [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual Response<IReadOnlyList<SearchIndexer>> GetIndexers(
             CancellationToken cancellationToken = default)
         {
-            return GetIndexers(new[] { Constants.All }, cancellationToken: cancellationToken).ToBufferedList();
+            return GetAllIndexers(new[] { Constants.All }, cancellationToken: cancellationToken).ToBufferedList();
         }
 
         /// <summary>
@@ -370,10 +366,11 @@ namespace Azure.Search.Documents.Indexes
         /// <returns>The <see cref="Response{T}"/> from the server containing a list of <see cref="SearchIndexer"/>.</returns>
         /// <exception cref="RequestFailedException">Thrown when a failure is returned by the Search service.</exception>
         [ForwardsClientCalls]
+        [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual async Task<Response<IReadOnlyList<SearchIndexer>>> GetIndexersAsync(
             CancellationToken cancellationToken = default)
         {
-            return await GetIndexersAsync(new[] { Constants.All }, cancellationToken: cancellationToken).ToBufferedListAsync().ConfigureAwait(false);
+            return await GetAllIndexersAsync(new[] { Constants.All }, cancellationToken: cancellationToken).ToBufferedListAsync().ConfigureAwait(false);
         }
 
         /// <summary>
@@ -386,7 +383,7 @@ namespace Azure.Search.Documents.Indexes
         public virtual Response<IReadOnlyList<string>> GetIndexerNames(
             CancellationToken cancellationToken = default)
         {
-            Response<IReadOnlyList<SearchIndexer>> response = GetIndexers(new[] { Constants.NameKey }, cancellationToken: cancellationToken).ToBufferedList();
+            Response<IReadOnlyList<SearchIndexer>> response = GetAllIndexers(new[] { Constants.NameKey }, cancellationToken: cancellationToken).ToBufferedList();
             return Response.FromValue<IReadOnlyList<string>>(response.Value.Select(value => value.Name).ToArray(), response.GetRawResponse());
         }
 
@@ -400,7 +397,7 @@ namespace Azure.Search.Documents.Indexes
         public virtual async Task<Response<IReadOnlyList<string>>> GetIndexerNamesAsync(
             CancellationToken cancellationToken = default)
         {
-            Response<IReadOnlyList<SearchIndexer>> response = await GetIndexersAsync(new[] { Constants.NameKey }, cancellationToken: cancellationToken).ToBufferedListAsync().ConfigureAwait(false);
+            Response<IReadOnlyList<SearchIndexer>> response = await GetAllIndexersAsync(new[] { Constants.NameKey }, cancellationToken: cancellationToken).ToBufferedListAsync().ConfigureAwait(false);
             return Response.FromValue<IReadOnlyList<string>>(response.Value.Select(value => value.Name).ToArray(), response.GetRawResponse());
         }
 

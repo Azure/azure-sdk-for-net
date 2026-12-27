@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceDetectorData, HostingEnvironmentDetectorResource>(new AppServiceDetectorDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppServiceDetectorData, HostingEnvironmentDetectorResource>(new DetectorResponses.GetHostingEnvironmentDetectorResponsesAsyncCollectionResultOfT(
                 _detectorResponsesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceDetectorData, HostingEnvironmentDetectorResource>(new AppServiceDetectorDataCollectionResultOfT(
+            return new PageableWrapper<AppServiceDetectorData, HostingEnvironmentDetectorResource>(new DetectorResponses.GetHostingEnvironmentDetectorResponsesCollectionResultOfT(
                 _detectorResponsesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.Agents.Persistent
 {
     /// <summary> Type of chunking strategy. </summary>
-    internal readonly partial struct VectorStoreChunkingStrategyResponseType : IEquatable<VectorStoreChunkingStrategyResponseType>
+    public readonly partial struct VectorStoreChunkingStrategyResponseType : IEquatable<VectorStoreChunkingStrategyResponseType>
     {
         private readonly string _value;
         private const string OtherValue = "other";
@@ -49,7 +49,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Converts a string to a <see cref="VectorStoreChunkingStrategyResponseType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VectorStoreChunkingStrategyResponseType?(string value) => value == null ? null : new VectorStoreChunkingStrategyResponseType(value);
+        public static implicit operator VectorStoreChunkingStrategyResponseType?(string value) => value == null ? (VectorStoreChunkingStrategyResponseType?)null : new VectorStoreChunkingStrategyResponseType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
@@ -28,19 +29,31 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
 
         /// <summary> Gets an object representing a <see cref="CustomCaptureConfigurationsFirewallResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="CustomCaptureConfigurationsFirewallResource"/> object. </returns>
         public virtual CustomCaptureConfigurationsFirewallResource GetCustomCaptureConfigurationsFirewallResource(ResourceIdentifier id)
         {
-            CustomCaptureConfigurationsFirewallResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == CustomCaptureConfigurationsFirewallResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new CustomCaptureConfigurationsFirewallResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="LogIngestionSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="LogIngestionSettingsResource"/> object. </returns>
         public virtual LogIngestionSettingsResource GetLogIngestionSettingsResource(ResourceIdentifier id)
         {
-            LogIngestionSettingsResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == LogIngestionSettingsResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new LogIngestionSettingsResource(Client, id);
         }
 
@@ -49,7 +62,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="GlobalRulestackResource"/> object. </returns>
         public virtual GlobalRulestackResource GetGlobalRulestackResource(ResourceIdentifier id)
         {
-            GlobalRulestackResource.ValidateResourceId(id);
             return new GlobalRulestackResource(Client, id);
         }
 
@@ -58,7 +70,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="GlobalRulestackCertificateObjectResource"/> object. </returns>
         public virtual GlobalRulestackCertificateObjectResource GetGlobalRulestackCertificateObjectResource(ResourceIdentifier id)
         {
-            GlobalRulestackCertificateObjectResource.ValidateResourceId(id);
             return new GlobalRulestackCertificateObjectResource(Client, id);
         }
 
@@ -67,7 +78,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="GlobalRulestackFqdnResource"/> object. </returns>
         public virtual GlobalRulestackFqdnResource GetGlobalRulestackFqdnResource(ResourceIdentifier id)
         {
-            GlobalRulestackFqdnResource.ValidateResourceId(id);
             return new GlobalRulestackFqdnResource(Client, id);
         }
 
@@ -76,7 +86,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="PostRulestackRuleResource"/> object. </returns>
         public virtual PostRulestackRuleResource GetPostRulestackRuleResource(ResourceIdentifier id)
         {
-            PostRulestackRuleResource.ValidateResourceId(id);
             return new PostRulestackRuleResource(Client, id);
         }
 
@@ -85,7 +94,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="GlobalRulestackPrefixResource"/> object. </returns>
         public virtual GlobalRulestackPrefixResource GetGlobalRulestackPrefixResource(ResourceIdentifier id)
         {
-            GlobalRulestackPrefixResource.ValidateResourceId(id);
             return new GlobalRulestackPrefixResource(Client, id);
         }
 
@@ -94,7 +102,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="PreRulestackRuleResource"/> object. </returns>
         public virtual PreRulestackRuleResource GetPreRulestackRuleResource(ResourceIdentifier id)
         {
-            PreRulestackRuleResource.ValidateResourceId(id);
             return new PreRulestackRuleResource(Client, id);
         }
 
@@ -103,7 +110,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="PaloAltoNetworksFirewallResource"/> object. </returns>
         public virtual PaloAltoNetworksFirewallResource GetPaloAltoNetworksFirewallResource(ResourceIdentifier id)
         {
-            PaloAltoNetworksFirewallResource.ValidateResourceId(id);
             return new PaloAltoNetworksFirewallResource(Client, id);
         }
 
@@ -112,25 +118,36 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="LocalRulestackResource"/> object. </returns>
         public virtual LocalRulestackResource GetLocalRulestackResource(ResourceIdentifier id)
         {
-            LocalRulestackResource.ValidateResourceId(id);
             return new LocalRulestackResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="MetricsObjectFirewallResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="MetricsObjectFirewallResource"/> object. </returns>
         public virtual MetricsObjectFirewallResource GetMetricsObjectFirewallResource(ResourceIdentifier id)
         {
-            MetricsObjectFirewallResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == MetricsObjectFirewallResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new MetricsObjectFirewallResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="PaloAltoNetworksFirewallStatusResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="PaloAltoNetworksFirewallStatusResource"/> object. </returns>
         public virtual PaloAltoNetworksFirewallStatusResource GetPaloAltoNetworksFirewallStatusResource(ResourceIdentifier id)
         {
-            PaloAltoNetworksFirewallStatusResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == PaloAltoNetworksFirewallStatusResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new PaloAltoNetworksFirewallStatusResource(Client, id);
         }
 
@@ -139,7 +156,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="LocalRulestackCertificateObjectResource"/> object. </returns>
         public virtual LocalRulestackCertificateObjectResource GetLocalRulestackCertificateObjectResource(ResourceIdentifier id)
         {
-            LocalRulestackCertificateObjectResource.ValidateResourceId(id);
             return new LocalRulestackCertificateObjectResource(Client, id);
         }
 
@@ -148,7 +164,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="LocalRulestackFqdnResource"/> object. </returns>
         public virtual LocalRulestackFqdnResource GetLocalRulestackFqdnResource(ResourceIdentifier id)
         {
-            LocalRulestackFqdnResource.ValidateResourceId(id);
             return new LocalRulestackFqdnResource(Client, id);
         }
 
@@ -157,7 +172,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="LocalRulestackRuleResource"/> object. </returns>
         public virtual LocalRulestackRuleResource GetLocalRulestackRuleResource(ResourceIdentifier id)
         {
-            LocalRulestackRuleResource.ValidateResourceId(id);
             return new LocalRulestackRuleResource(Client, id);
         }
 
@@ -166,7 +180,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="LocalRulestackPrefixResource"/> object. </returns>
         public virtual LocalRulestackPrefixResource GetLocalRulestackPrefixResource(ResourceIdentifier id)
         {
-            LocalRulestackPrefixResource.ValidateResourceId(id);
             return new LocalRulestackPrefixResource(Client, id);
         }
     }

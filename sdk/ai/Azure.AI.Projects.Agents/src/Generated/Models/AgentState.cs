@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentState?(string value) => value == null ? null : new AgentState(value);
+        public static implicit operator AgentState?(string value) => value == null ? (AgentState?)null : new AgentState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

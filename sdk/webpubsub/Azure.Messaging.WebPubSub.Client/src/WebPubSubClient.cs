@@ -390,6 +390,7 @@ namespace Azure.Messaging.WebPubSub.Clients
         public virtual async Task<WebPubSubResult> SendToGroupAsync(string group, BinaryData content, WebPubSubDataType dataType, long? ackId = null, bool noEcho = false, bool fireAndForget = false, CancellationToken cancellationToken = default)
         {
             Utils.AssertNotNegtive(ackId);
+            Utils.AssertValidJsonContent(content, dataType, nameof(content));
             ThrowIfDisposed();
             return await OperationExecuteWithRetry(token => SendToGroupAttemptAsync(group, content, dataType, ackId, noEcho, fireAndForget, token), cancellationToken).ConfigureAwait(false);
         }
@@ -422,6 +423,7 @@ namespace Azure.Messaging.WebPubSub.Clients
         public virtual async Task<WebPubSubResult> SendEventAsync(string eventName, BinaryData content, WebPubSubDataType dataType, long? ackId = null, bool fireAndForget = false, CancellationToken cancellationToken = default)
         {
             Utils.AssertNotNegtive(ackId);
+            Utils.AssertValidJsonContent(content, dataType, nameof(content));
             ThrowIfDisposed();
             return await OperationExecuteWithRetry(token => SendEventAttemptAsync(eventName, content, dataType, ackId, fireAndForget, token), cancellationToken).ConfigureAwait(false);
         }
@@ -452,6 +454,7 @@ namespace Azure.Messaging.WebPubSub.Clients
         /// <returns>The result of the invocation.</returns>
         public virtual async Task<InvokeEventResult> InvokeEventAsync(string eventName, BinaryData content, WebPubSubDataType dataType, string invocationId = null, CancellationToken cancellationToken = default)
         {
+            Utils.AssertValidJsonContent(content, dataType, nameof(content));
             ThrowIfDisposed();
             return await OperationExecuteWithRetry(token => InvokeEventAttemptAsync(eventName, content, dataType, invocationId, token), cancellationToken).ConfigureAwait(false);
         }

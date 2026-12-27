@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Target configuration types supported by optimization jobs. </summary>
-    internal readonly partial struct AgentOptimizationTargetConfigurationType : IEquatable<AgentOptimizationTargetConfigurationType>
+    public readonly partial struct AgentOptimizationTargetConfigurationType : IEquatable<AgentOptimizationTargetConfigurationType>
     {
         private readonly string _value;
         /// <summary> A registered Foundry agent. </summary>
@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationTargetConfigurationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationTargetConfigurationType?(string value) => value == null ? null : new AgentOptimizationTargetConfigurationType(value);
+        public static implicit operator AgentOptimizationTargetConfigurationType?(string value) => value == null ? (AgentOptimizationTargetConfigurationType?)null : new AgentOptimizationTargetConfigurationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

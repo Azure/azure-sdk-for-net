@@ -15,11 +15,6 @@ namespace Azure.Developer.LoadTesting
     /// <summary> Recurrence model when frequency is set as MonthlyByDays . </summary>
     public partial class MonthlyRecurrenceByWeekDays : LoadTestingRecurrence, IJsonModel<MonthlyRecurrenceByWeekDays>
     {
-        /// <summary> Initializes a new instance of <see cref="MonthlyRecurrenceByWeekDays"/> for deserialization. </summary>
-        internal MonthlyRecurrenceByWeekDays()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override LoadTestingRecurrence PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -120,7 +115,7 @@ namespace Azure.Developer.LoadTesting
             {
                 return null;
             }
-            Frequency frequency = default;
+            RecurrenceFrequency frequency = default;
             RecurrenceEnd recurrenceEnd = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IList<WeekDays> weekDaysInMonth = default;
@@ -130,7 +125,7 @@ namespace Azure.Developer.LoadTesting
             {
                 if (prop.NameEquals("frequency"u8))
                 {
-                    frequency = new Frequency(prop.Value.GetString());
+                    frequency = new RecurrenceFrequency(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("recurrenceEnd"u8))

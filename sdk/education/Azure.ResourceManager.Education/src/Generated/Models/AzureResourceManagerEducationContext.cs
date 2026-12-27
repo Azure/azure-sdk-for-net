@@ -17,17 +17,22 @@ namespace Azure.ResourceManager.Education
     /// </summary>
     [ModelReaderWriterBuildable(typeof(EducationAmount))]
     [ModelReaderWriterBuildable(typeof(EducationInviteCodeGenerateContent))]
-    [ModelReaderWriterBuildable(typeof(EducationJoinRequestData))]
+    [ModelReaderWriterBuildable(typeof(EducationJoinContentData))]
     [ModelReaderWriterBuildable(typeof(EducationJoinRequestResource))]
     [ModelReaderWriterBuildable(typeof(EducationLabData))]
     [ModelReaderWriterBuildable(typeof(EducationLabResource))]
     [ModelReaderWriterBuildable(typeof(EducationRedeemContent))]
     [ModelReaderWriterBuildable(typeof(EducationStudentData))]
     [ModelReaderWriterBuildable(typeof(EducationStudentResource))]
+    [ModelReaderWriterBuildable(typeof(GrantDetailProperties))]
     [ModelReaderWriterBuildable(typeof(GrantDetailsData))]
     [ModelReaderWriterBuildable(typeof(GrantDetailsResource))]
+    [ModelReaderWriterBuildable(typeof(JoinRequestProperties))]
+    [ModelReaderWriterBuildable(typeof(LabProperties))]
     [ModelReaderWriterBuildable(typeof(StudentLabDetailsData))]
     [ModelReaderWriterBuildable(typeof(StudentLabDetailsResource))]
+    [ModelReaderWriterBuildable(typeof(StudentLabProperties))]
+    [ModelReaderWriterBuildable(typeof(StudentProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerEducationContext : ModelReaderWriterContext
     {

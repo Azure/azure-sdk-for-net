@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExtensionsResourceData, ExtensionsResource>(new ExtensionsResourceDataAsyncCollectionResultOfT(_extensionsResourcesRestClient, Id.ToString(), context, "ExtensionsResourceCollection.GetAll"), data => new ExtensionsResource(Client, data));
+            return new AsyncPageableWrapper<ExtensionsResourceData, ExtensionsResource>(new ExtensionsResources.GetByScopeAsyncCollectionResultOfT(_extensionsResourcesRestClient, Id.ToString(), context, "ExtensionsResourceCollection.GetAll"), data => new ExtensionsResource(Client, data));
         }
 
         /// <summary>
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExtensionsResourceData, ExtensionsResource>(new ExtensionsResourceDataCollectionResultOfT(_extensionsResourcesRestClient, Id.ToString(), context, "ExtensionsResourceCollection.GetAll"), data => new ExtensionsResource(Client, data));
+            return new PageableWrapper<ExtensionsResourceData, ExtensionsResource>(new ExtensionsResources.GetByScopeCollectionResultOfT(_extensionsResourcesRestClient, Id.ToString(), context, "ExtensionsResourceCollection.GetAll"), data => new ExtensionsResource(Client, data));
         }
 
         /// <summary>

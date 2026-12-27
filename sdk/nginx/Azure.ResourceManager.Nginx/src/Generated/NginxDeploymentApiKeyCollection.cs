@@ -286,7 +286,7 @@ namespace Azure.ResourceManager.Nginx
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NginxDeploymentApiKeyData, NginxDeploymentApiKeyResource>(new NginxDeploymentApiKeyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NginxDeploymentApiKeyData, NginxDeploymentApiKeyResource>(new NginxDeploymentApiKeyResponses.GetAllAsyncCollectionResultOfT(
                 _nginxDeploymentApiKeyResponsesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.Nginx
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NginxDeploymentApiKeyData, NginxDeploymentApiKeyResource>(new NginxDeploymentApiKeyDataCollectionResultOfT(
+            return new PageableWrapper<NginxDeploymentApiKeyData, NginxDeploymentApiKeyResource>(new NginxDeploymentApiKeyResponses.GetAllCollectionResultOfT(
                 _nginxDeploymentApiKeyResponsesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

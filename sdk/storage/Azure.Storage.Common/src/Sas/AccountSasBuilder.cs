@@ -248,18 +248,18 @@ namespace Azure.Storage.Sas
             string expiryTime = SasExtensions.FormatTimesForSasSigning(ExpiresOn);
 
             // String to sign: http://msdn.microsoft.com/en-us/library/azure/dn140255.aspx
-            return string.Join("\n",
-                sharedKeyCredential.AccountName,
-                Permissions,
-                Services.ToPermissionsString(),
-                ResourceTypes.ToPermissionsString(),
-                startTime,
-                expiryTime,
-                IPRange.ToString(),
-                Protocol.ToProtocolString(),
-                Version,
-                EncryptionScope,
-                string.Empty);  // That's right, the account SAS requires a terminating extra newline
+            return SasExtensions.JoinStringToSign(
+                ($"{nameof(StorageSharedKeyCredential)}.{nameof(StorageSharedKeyCredential.AccountName)}", sharedKeyCredential.AccountName),
+                (nameof(Permissions), Permissions),
+                (nameof(Services), Services.ToPermissionsString()),
+                (nameof(ResourceTypes), ResourceTypes.ToPermissionsString()),
+                (nameof(StartsOn), startTime),
+                (nameof(ExpiresOn), expiryTime),
+                (nameof(IPRange), IPRange.ToString()),
+                (nameof(Protocol), Protocol.ToProtocolString()),
+                (nameof(Version), Version),
+                (nameof(EncryptionScope), EncryptionScope),
+                (string.Empty, string.Empty));  // That's right, the account SAS requires a terminating extra newline
         }
 
         /// <summary>

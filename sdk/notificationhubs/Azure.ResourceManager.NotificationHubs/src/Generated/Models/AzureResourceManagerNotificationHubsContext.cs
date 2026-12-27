@@ -15,8 +15,16 @@ namespace Azure.ResourceManager.NotificationHubs
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(AdmCredentialProperties))]
+    [ModelReaderWriterBuildable(typeof(ApnsCredentialProperties))]
+    [ModelReaderWriterBuildable(typeof(BaiduCredentialProperties))]
     [ModelReaderWriterBuildable(typeof(BrowserCredential))]
+    [ModelReaderWriterBuildable(typeof(BrowserCredentialProperties))]
+    [ModelReaderWriterBuildable(typeof(DebugSendResult))]
     [ModelReaderWriterBuildable(typeof(FcmV1Credential))]
+    [ModelReaderWriterBuildable(typeof(FcmV1CredentialProperties))]
+    [ModelReaderWriterBuildable(typeof(GcmCredentialProperties))]
+    [ModelReaderWriterBuildable(typeof(MpnsCredentialProperties))]
     [ModelReaderWriterBuildable(typeof(NotificationHubAdmCredential))]
     [ModelReaderWriterBuildable(typeof(NotificationHubApnsCredential))]
     [ModelReaderWriterBuildable(typeof(NotificationHubAuthorizationRuleData))]
@@ -40,6 +48,7 @@ namespace Azure.ResourceManager.NotificationHubs
     [ModelReaderWriterBuildable(typeof(NotificationHubPrivateEndpointConnectionData))]
     [ModelReaderWriterBuildable(typeof(NotificationHubPrivateEndpointConnectionProperties))]
     [ModelReaderWriterBuildable(typeof(NotificationHubPrivateEndpointConnectionResource))]
+    [ModelReaderWriterBuildable(typeof(NotificationHubProperties))]
     [ModelReaderWriterBuildable(typeof(NotificationHubPubRegistrationResult))]
     [ModelReaderWriterBuildable(typeof(NotificationHubResource))]
     [ModelReaderWriterBuildable(typeof(NotificationHubResourceKeys))]
@@ -50,10 +59,14 @@ namespace Azure.ResourceManager.NotificationHubs
     [ModelReaderWriterBuildable(typeof(NotificationHubTestSendResult))]
     [ModelReaderWriterBuildable(typeof(NotificationHubWnsCredential))]
     [ModelReaderWriterBuildable(typeof(PnsCredentials))]
+    [ModelReaderWriterBuildable(typeof(PublicInternetAuthorizationRule))]
+    [ModelReaderWriterBuildable(typeof(RemotePrivateEndpointConnection))]
     [ModelReaderWriterBuildable(typeof(RemotePrivateLinkServiceConnectionState))]
     [ModelReaderWriterBuildable(typeof(SharedAccessAuthorizationRuleProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
+    [ModelReaderWriterBuildable(typeof(WnsCredentialProperties))]
     [ModelReaderWriterBuildable(typeof(XiaomiCredential))]
+    [ModelReaderWriterBuildable(typeof(XiaomiCredentialProperties))]
     public partial class AzureResourceManagerNotificationHubsContext : ModelReaderWriterContext
     {
     }

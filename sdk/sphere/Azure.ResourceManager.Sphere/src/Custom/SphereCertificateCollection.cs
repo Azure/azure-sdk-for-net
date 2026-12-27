@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SphereCertificateData, SphereCertificateResource>(new CertificatesGetByCatalogAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SphereCertificateData, SphereCertificateResource>(new Certificates.GetByCatalogAsyncCollectionResultOfT(
                 _certificatesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SphereCertificateData, SphereCertificateResource>(new CertificatesGetByCatalogCollectionResultOfT(
+            return new PageableWrapper<SphereCertificateData, SphereCertificateResource>(new Certificates.GetByCatalogCollectionResultOfT(
                 _certificatesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

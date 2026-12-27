@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvsPrivateCloudAddonData, AvsPrivateCloudAddonResource>(new AvsPrivateCloudAddonDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AvsPrivateCloudAddonData, AvsPrivateCloudAddonResource>(new Addons.GetAllAsyncCollectionResultOfT(
                 _addonsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvsPrivateCloudAddonData, AvsPrivateCloudAddonResource>(new AvsPrivateCloudAddonDataCollectionResultOfT(
+            return new PageableWrapper<AvsPrivateCloudAddonData, AvsPrivateCloudAddonResource>(new Addons.GetAllCollectionResultOfT(
                 _addonsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

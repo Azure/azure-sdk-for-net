@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.ImpactReporting
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ImpactConnectorData, ImpactConnectorResource>(new ImpactConnectorDataAsyncCollectionResultOfT(_connectorsRestClient, Id.SubscriptionId, context, "ImpactConnectorCollection.GetAll"), data => new ImpactConnectorResource(Client, data));
+            return new AsyncPageableWrapper<ImpactConnectorData, ImpactConnectorResource>(new Connectors.GetBySubscriptionAsyncCollectionResultOfT(_connectorsRestClient, Id.SubscriptionId, context, "ImpactConnectorCollection.GetAll"), data => new ImpactConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.ImpactReporting
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ImpactConnectorData, ImpactConnectorResource>(new ImpactConnectorDataCollectionResultOfT(_connectorsRestClient, Id.SubscriptionId, context, "ImpactConnectorCollection.GetAll"), data => new ImpactConnectorResource(Client, data));
+            return new PageableWrapper<ImpactConnectorData, ImpactConnectorResource>(new Connectors.GetBySubscriptionCollectionResultOfT(_connectorsRestClient, Id.SubscriptionId, context, "ImpactConnectorCollection.GetAll"), data => new ImpactConnectorResource(Client, data));
         }
 
         /// <summary>

@@ -2,6 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -90,6 +93,28 @@ namespace Azure.Storage.Files.Shares.Tests
             Assert.AreEqual(resource, sasQueryParameters.Resource);
             Assert.AreEqual(SasProtocol.Https, sasQueryParameters.Protocol);
             Assert.AreEqual(SasQueryParametersInternals.DefaultSasVersionInternal, sasQueryParameters.Version);
+        }
+
+        [Test]
+        public void FileSasBuilder_ToSasQueryParameters_NormalizesNonUtcTimesToUtc()
+        {
+            DateTimeOffset startsOn = new DateTimeOffset(2026, 01, 01, 10, 00, 00, TimeSpan.FromHours(-5));
+            DateTimeOffset expiresOn = new DateTimeOffset(2026, 01, 01, 11, 45, 00, TimeSpan.FromHours(-5));
+            StorageSharedKeyCredential credential = new StorageSharedKeyCredential("account", Convert.ToBase64String(new byte[32]));
+
+            ShareSasBuilder sasBuilder = new ShareSasBuilder(ShareFileSasPermissions.Read, expiresOn)
+            {
+                StartsOn = startsOn,
+                ShareName = "share",
+                FilePath = "path"
+            };
+
+            string query = sasBuilder.ToSasQueryParameters(credential).ToString();
+            string expectedStart = WebUtility.UrlEncode(startsOn.ToUniversalTime().ToString(Constants.SasTimeFormatSeconds, CultureInfo.InvariantCulture));
+            string expectedExpiry = WebUtility.UrlEncode(expiresOn.ToUniversalTime().ToString(Constants.SasTimeFormatSeconds, CultureInfo.InvariantCulture));
+
+            StringAssert.Contains($"st={expectedStart}", query);
+            StringAssert.Contains($"se={expectedExpiry}", query);
         }
 
         [RecordedTest]
@@ -424,6 +449,160 @@ namespace Azure.Storage.Files.Shares.Tests
 
             return fileSasBuilder;
         }
+
+        #region Newline validation
+        private static readonly DateTimeOffset s_newLineTestExpiresOn = new DateTimeOffset(2026, 01, 01, 11, 00, 00, TimeSpan.Zero);
+
+        private static StorageSharedKeyCredential GetNewLineTestSharedKeyCredential(string accountName = "account")
+            => new StorageSharedKeyCredential(accountName, Convert.ToBase64String(new byte[32]));
+
+        private static UserDelegationKey GetNewLineTestUserDelegationKey()
+            => new UserDelegationKey
+            {
+                SignedObjectId = "oid",
+                SignedTenantId = "tid",
+                SignedStartsOn = new DateTimeOffset(2026, 01, 01, 00, 00, 00, TimeSpan.Zero),
+                SignedExpiresOn = new DateTimeOffset(2026, 01, 02, 00, 00, 00, TimeSpan.Zero),
+                SignedService = "f",
+                SignedVersion = "2026-04-06",
+                SignedDelegatedUserTenantId = "dtid",
+                Value = Convert.ToBase64String(new byte[32])
+            };
+
+        private static ShareSasBuilder GetNewLineTestSasBuilder()
+            => new ShareSasBuilder(ShareFileSasPermissions.Read, s_newLineTestExpiresOn)
+            {
+                ShareName = "share",
+                FilePath = "file"
+            };
+
+        private static TestCaseData NewLineCase(string fieldName, Action<ShareSasBuilder> setField, string displayName = default)
+            => new TestCaseData(setField, fieldName).SetArgDisplayNames(displayName ?? fieldName);
+
+        private static IEnumerable<TestCaseData> CommonSignedFieldNewLineCases()
+        {
+            yield return NewLineCase(nameof(ShareSasBuilder.Permissions), b => b.SetPermissions("r\nw"));
+            yield return NewLineCase(nameof(ShareSasBuilder.ShareName), b => b.ShareName = "share\nname");
+            yield return NewLineCase(nameof(ShareSasBuilder.FilePath), b => b.FilePath = "file\nname");
+            yield return NewLineCase(nameof(ShareSasBuilder.CacheControl), b => b.CacheControl = "no-cache\nfoo");
+            yield return NewLineCase(nameof(ShareSasBuilder.CacheControl), b => b.CacheControl = "no-cache\r\nfoo", "CacheControl_CRLF");
+            yield return NewLineCase(nameof(ShareSasBuilder.ContentDisposition), b => b.ContentDisposition = "inline\nfoo");
+            yield return NewLineCase(nameof(ShareSasBuilder.ContentEncoding), b => b.ContentEncoding = "gzip\nfoo");
+            yield return NewLineCase(nameof(ShareSasBuilder.ContentLanguage), b => b.ContentLanguage = "en-US\nfoo");
+            yield return NewLineCase(nameof(ShareSasBuilder.ContentType), b => b.ContentType = "text/plain\nfoo");
+        }
+
+        private static IEnumerable<TestCaseData> SharedKeySignedFieldNewLineCases()
+        {
+            foreach (TestCaseData testCase in CommonSignedFieldNewLineCases())
+            {
+                yield return testCase;
+            }
+            yield return NewLineCase(nameof(ShareSasBuilder.Identifier), b => b.Identifier = "policy\nid");
+        }
+
+        private static IEnumerable<TestCaseData> UserDelegationSignedFieldNewLineCases()
+        {
+            foreach (TestCaseData testCase in CommonSignedFieldNewLineCases())
+            {
+                yield return testCase;
+            }
+            yield return NewLineCase(nameof(ShareSasBuilder.DelegatedUserObjectId), b => b.DelegatedUserObjectId = "user\nid");
+        }
+
+        private static IEnumerable<TestCaseData> UserDelegationKeyNewLineCases()
+        {
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedObjectId = "oid\n"), "UserDelegationKey.SignedObjectId");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedTenantId = "tid\n"), "UserDelegationKey.SignedTenantId");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedService = "f\n"), "UserDelegationKey.SignedService");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedVersion = "2026-04-06\n"), "UserDelegationKey.SignedVersion");
+            yield return new TestCaseData((Action<UserDelegationKey>)(k => k.SignedDelegatedUserTenantId = "dtid\n"), "UserDelegationKey.SignedDelegatedUserTenantId");
+        }
+
+        [TestCaseSource(nameof(SharedKeySignedFieldNewLineCases))]
+        public void ToSasQueryParameters_SharedKey_NewLineInSignedFieldThrows(Action<ShareSasBuilder> setField, string expectedFieldName)
+        {
+            ShareSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            setField(sasBuilder);
+
+            TestHelper.AssertSasNewLineException(
+                () => sasBuilder.ToSasQueryParameters(GetNewLineTestSharedKeyCredential()),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_SharedKey_NewLineInAccountNameThrows()
+        {
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(GetNewLineTestSharedKeyCredential("account\nname")),
+                "StorageSharedKeyCredential.AccountName");
+        }
+
+        [TestCaseSource(nameof(UserDelegationSignedFieldNewLineCases))]
+        public void ToSasQueryParameters_UserDelegation_NewLineInSignedFieldThrows(Action<ShareSasBuilder> setField, string expectedFieldName)
+        {
+            ShareSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            setField(sasBuilder);
+
+            TestHelper.AssertSasNewLineException(
+                () => sasBuilder.ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account"),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_UserDelegation_NewLineInAccountNameThrows()
+        {
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account\nname"),
+                "accountName");
+        }
+
+        [TestCaseSource(nameof(UserDelegationKeyNewLineCases))]
+        public void ToSasQueryParameters_UserDelegation_NewLineInUserDelegationKeyThrows(Action<UserDelegationKey> setField, string expectedFieldName)
+        {
+            UserDelegationKey userDelegationKey = GetNewLineTestUserDelegationKey();
+            setField(userDelegationKey);
+
+            TestHelper.AssertSasNewLineException(
+                () => GetNewLineTestSasBuilder().ToSasQueryParameters(userDelegationKey, "account"),
+                expectedFieldName);
+        }
+
+        [Test]
+        public void ToSasQueryParameters_UserDelegation_NewLineInUnsignedIdentifierIsIgnored()
+        {
+            // Identifier is not part of the user delegation string-to-sign.
+            ShareSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.Identifier = "policy\nid";
+
+            Assert.DoesNotThrow(() => sasBuilder.ToSasQueryParameters(GetNewLineTestUserDelegationKey(), "account"));
+        }
+
+        [Test]
+        public void GenerateSasUri_File_SharedKey_NewLineThrows()
+        {
+            ShareFileClient fileClient = new ShareFileClient(new Uri("https://account.file.core.windows.net/share/file"), GetNewLineTestSharedKeyCredential());
+            ShareSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.CacheControl = "no-cache\nfoo";
+
+            TestHelper.AssertSasNewLineException(
+                () => fileClient.GenerateSasUri(sasBuilder),
+                nameof(ShareSasBuilder.CacheControl));
+        }
+
+        [Test]
+        public void GenerateUserDelegationSasUri_Share_NewLineThrows()
+        {
+            ShareClient shareClient = new ShareClient(new Uri("https://account.file.core.windows.net/share"));
+            ShareSasBuilder sasBuilder = GetNewLineTestSasBuilder();
+            sasBuilder.FilePath = null;
+            sasBuilder.ContentType = "text/plain\nfoo";
+
+            TestHelper.AssertSasNewLineException(
+                () => shareClient.GenerateUserDelegationSasUri(sasBuilder, GetNewLineTestUserDelegationKey()),
+                nameof(ShareSasBuilder.ContentType));
+        }
+        #endregion
 
         private string BuildSignature(bool includeFilePath, TestConstants constants, string shareName, string filePath)
         {

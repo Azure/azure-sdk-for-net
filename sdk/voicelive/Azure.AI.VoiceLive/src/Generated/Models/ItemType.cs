@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.VoiceLive
 {
     /// <summary></summary>
-    internal readonly partial struct ItemType : IEquatable<ItemType>
+    public readonly partial struct ItemType : IEquatable<ItemType>
     {
         private readonly string _value;
         private const string MessageValue = "message";
@@ -79,7 +79,7 @@ namespace Azure.AI.VoiceLive
 
         /// <summary> Converts a string to a <see cref="ItemType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ItemType?(string value) => value == null ? null : new ItemType(value);
+        public static implicit operator ItemType?(string value) => value == null ? (ItemType?)null : new ItemType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

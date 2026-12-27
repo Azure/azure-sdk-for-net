@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Hci.Vm;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmGalleryImageResource"/> object. </returns>
         public virtual HciVmGalleryImageResource GetHciVmGalleryImageResource(ResourceIdentifier id)
         {
-            HciVmGalleryImageResource.ValidateResourceId(id);
             return new HciVmGalleryImageResource(Client, id);
         }
 
@@ -40,7 +40,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmLogicalNetworkResource"/> object. </returns>
         public virtual HciVmLogicalNetworkResource GetHciVmLogicalNetworkResource(ResourceIdentifier id)
         {
-            HciVmLogicalNetworkResource.ValidateResourceId(id);
             return new HciVmLogicalNetworkResource(Client, id);
         }
 
@@ -49,7 +48,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmMarketplaceGalleryImageResource"/> object. </returns>
         public virtual HciVmMarketplaceGalleryImageResource GetHciVmMarketplaceGalleryImageResource(ResourceIdentifier id)
         {
-            HciVmMarketplaceGalleryImageResource.ValidateResourceId(id);
             return new HciVmMarketplaceGalleryImageResource(Client, id);
         }
 
@@ -58,7 +56,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmNetworkInterfaceResource"/> object. </returns>
         public virtual HciVmNetworkInterfaceResource GetHciVmNetworkInterfaceResource(ResourceIdentifier id)
         {
-            HciVmNetworkInterfaceResource.ValidateResourceId(id);
             return new HciVmNetworkInterfaceResource(Client, id);
         }
 
@@ -67,7 +64,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmNetworkSecurityGroupResource"/> object. </returns>
         public virtual HciVmNetworkSecurityGroupResource GetHciVmNetworkSecurityGroupResource(ResourceIdentifier id)
         {
-            HciVmNetworkSecurityGroupResource.ValidateResourceId(id);
             return new HciVmNetworkSecurityGroupResource(Client, id);
         }
 
@@ -76,8 +72,15 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmSecurityRuleResource"/> object. </returns>
         public virtual HciVmSecurityRuleResource GetHciVmSecurityRuleResource(ResourceIdentifier id)
         {
-            HciVmSecurityRuleResource.ValidateResourceId(id);
             return new HciVmSecurityRuleResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HciVmSnapshotResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HciVmSnapshotResource"/> object. </returns>
+        public virtual HciVmSnapshotResource GetHciVmSnapshotResource(ResourceIdentifier id)
+        {
+            return new HciVmSnapshotResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="HciVmStorageContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -85,7 +88,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmStorageContainerResource"/> object. </returns>
         public virtual HciVmStorageContainerResource GetHciVmStorageContainerResource(ResourceIdentifier id)
         {
-            HciVmStorageContainerResource.ValidateResourceId(id);
             return new HciVmStorageContainerResource(Client, id);
         }
 
@@ -94,16 +96,21 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmVirtualHardDiskResource"/> object. </returns>
         public virtual HciVmVirtualHardDiskResource GetHciVmVirtualHardDiskResource(ResourceIdentifier id)
         {
-            HciVmVirtualHardDiskResource.ValidateResourceId(id);
             return new HciVmVirtualHardDiskResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="HciVmInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HciVmInstanceResource"/> object. </returns>
         public virtual HciVmInstanceResource GetHciVmInstanceResource(ResourceIdentifier id)
         {
-            HciVmInstanceResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HciVmInstanceResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new HciVmInstanceResource(Client, id);
         }
 
@@ -117,10 +124,16 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
 
         /// <summary> Gets an object representing a <see cref="HciVmHybridIdentityMetadataResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HciVmHybridIdentityMetadataResource"/> object. </returns>
         public virtual HciVmHybridIdentityMetadataResource GetHciVmHybridIdentityMetadataResource(ResourceIdentifier id)
         {
-            HciVmHybridIdentityMetadataResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HciVmHybridIdentityMetadataResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new HciVmHybridIdentityMetadataResource(Client, id);
         }
 
@@ -134,10 +147,16 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
 
         /// <summary> Gets an object representing a <see cref="HciVmAttestationStatusResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HciVmAttestationStatusResource"/> object. </returns>
         public virtual HciVmAttestationStatusResource GetHciVmAttestationStatusResource(ResourceIdentifier id)
         {
-            HciVmAttestationStatusResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HciVmAttestationStatusResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new HciVmAttestationStatusResource(Client, id);
         }
 
@@ -151,10 +170,16 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
 
         /// <summary> Gets an object representing a <see cref="HciVmGuestAgentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HciVmGuestAgentResource"/> object. </returns>
         public virtual HciVmGuestAgentResource GetHciVmGuestAgentResource(ResourceIdentifier id)
         {
-            HciVmGuestAgentResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HciVmGuestAgentResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new HciVmGuestAgentResource(Client, id);
         }
 
@@ -171,7 +196,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmVirtualNetworkResource"/> object. </returns>
         public virtual HciVmVirtualNetworkResource GetHciVmVirtualNetworkResource(ResourceIdentifier id)
         {
-            HciVmVirtualNetworkResource.ValidateResourceId(id);
             return new HciVmVirtualNetworkResource(Client, id);
         }
 
@@ -180,7 +204,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmVirtualNetworkSubnetResource"/> object. </returns>
         public virtual HciVmVirtualNetworkSubnetResource GetHciVmVirtualNetworkSubnetResource(ResourceIdentifier id)
         {
-            HciVmVirtualNetworkSubnetResource.ValidateResourceId(id);
             return new HciVmVirtualNetworkSubnetResource(Client, id);
         }
 
@@ -189,7 +212,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmPublicIPAddressResource"/> object. </returns>
         public virtual HciVmPublicIPAddressResource GetHciVmPublicIPAddressResource(ResourceIdentifier id)
         {
-            HciVmPublicIPAddressResource.ValidateResourceId(id);
             return new HciVmPublicIPAddressResource(Client, id);
         }
 
@@ -198,8 +220,15 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmNatGatewayResource"/> object. </returns>
         public virtual HciVmNatGatewayResource GetHciVmNatGatewayResource(ResourceIdentifier id)
         {
-            HciVmNatGatewayResource.ValidateResourceId(id);
             return new HciVmNatGatewayResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="HciVmInboundRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="HciVmInboundRuleResource"/> object. </returns>
+        public virtual HciVmInboundRuleResource GetHciVmInboundRuleResource(ResourceIdentifier id)
+        {
+            return new HciVmInboundRuleResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="HciVmLoadBalancerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -207,7 +236,6 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// <returns> Returns a <see cref="HciVmLoadBalancerResource"/> object. </returns>
         public virtual HciVmLoadBalancerResource GetHciVmLoadBalancerResource(ResourceIdentifier id)
         {
-            HciVmLoadBalancerResource.ValidateResourceId(id);
             return new HciVmLoadBalancerResource(Client, id);
         }
     }

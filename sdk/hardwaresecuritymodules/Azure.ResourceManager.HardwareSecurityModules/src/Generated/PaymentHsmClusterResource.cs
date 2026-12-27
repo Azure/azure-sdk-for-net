@@ -439,7 +439,7 @@ namespace Azure.ResourceManager.HardwareSecurityModules
             {
                 CancellationToken = cancellationToken
             };
-            return new CloudHsmClusterPrivateLinkDataAsync0CollectionResultOfT(
+            return new PaymentHsmClusterPrivateLinkResources.GetByPaymentHsmClusterAsyncCollectionResultOfT(
                 _paymentHsmClusterPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -477,7 +477,7 @@ namespace Azure.ResourceManager.HardwareSecurityModules
             {
                 CancellationToken = cancellationToken
             };
-            return new CloudHsmClusterPrivateLinkData0CollectionResultOfT(
+            return new PaymentHsmClusterPrivateLinkResources.GetByPaymentHsmClusterCollectionResultOfT(
                 _paymentHsmClusterPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WorkflowExpressionRootAsyncCollectionResultOfT(
+            return new WorkflowRunActions.GetExpressionTracesAsyncCollectionResultOfT(
                 _workflowRunActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WorkflowExpressionRootCollectionResultOfT(
+            return new WorkflowRunActions.GetExpressionTracesCollectionResultOfT(
                 _workflowRunActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Discovery
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiscoveryChatModelDeploymentData, DiscoveryChatModelDeploymentResource>(new DiscoveryChatModelDeploymentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DiscoveryChatModelDeploymentData, DiscoveryChatModelDeploymentResource>(new ChatModelDeployments.GetByWorkspaceAsyncCollectionResultOfT(
                 _chatModelDeploymentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Discovery
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiscoveryChatModelDeploymentData, DiscoveryChatModelDeploymentResource>(new DiscoveryChatModelDeploymentDataCollectionResultOfT(
+            return new PageableWrapper<DiscoveryChatModelDeploymentData, DiscoveryChatModelDeploymentResource>(new ChatModelDeployments.GetByWorkspaceCollectionResultOfT(
                 _chatModelDeploymentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

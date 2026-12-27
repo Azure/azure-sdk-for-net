@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Azure.AI.AgentServer.Responses.Models;
 
@@ -10,6 +11,7 @@ namespace Azure.AI.AgentServer.Responses;
 /// Scoped builder for a code interpreter tool call output item. Provides methods
 /// for the lifecycle events and streaming code deltas.
 /// </summary>
+[Experimental("OPENAI001")]
 public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItemCodeInterpreterToolCall>
 {
     private string? _finalCode;
@@ -17,7 +19,7 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemCodeInterpreterCallBuilder"/>.
     /// </summary>
-    internal OutputItemCodeInterpreterCallBuilder(ResponseEventStream stream, long outputIndex, string itemId)
+    internal OutputItemCodeInterpreterCallBuilder(ResponseEventStream stream, int outputIndex, string itemId)
         : base(stream, outputIndex, itemId)
     {
     }
@@ -36,12 +38,12 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     /// <returns>A <see cref="ResponseOutputItemAddedEvent"/> for this code interpreter call.</returns>
     public virtual ResponseOutputItemAddedEvent EmitAdded()
     {
-        var item = new OutputItemCodeInterpreterToolCall(
-            id: _itemId,
-            status: ItemCodeInterpreterToolCallStatus.InProgress,
-            containerId: "",
-            code: "",
-            outputs: Array.Empty<BinaryData>());
+        var item = new OutputItemCodeInterpreterToolCall(string.Empty)
+        {
+            Id = _itemId,
+            Status = CodeInterpreterCallStatus.InProgress,
+            ContainerId = string.Empty,
+        };
         return EmitAdded(item);
     }
 
@@ -51,8 +53,7 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     /// <returns>A <see cref="ResponseCodeInterpreterCallInProgressEvent"/>.</returns>
     public virtual ResponseCodeInterpreterCallInProgressEvent EmitInProgress()
     {
-        return new ResponseCodeInterpreterCallInProgressEvent(
-            _stream.NextSequenceNumber(), _outputIndex, _itemId);
+        return new ResponseCodeInterpreterCallInProgressEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
@@ -61,8 +62,7 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     /// <returns>A <see cref="ResponseCodeInterpreterCallInterpretingEvent"/>.</returns>
     public virtual ResponseCodeInterpreterCallInterpretingEvent EmitInterpreting()
     {
-        return new ResponseCodeInterpreterCallInterpretingEvent(
-            _stream.NextSequenceNumber(), _outputIndex, _itemId);
+        return new ResponseCodeInterpreterCallInterpretingEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
@@ -72,8 +72,7 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     /// <returns>A <see cref="ResponseCodeInterpreterCallCodeDeltaEvent"/> with the delta.</returns>
     public virtual ResponseCodeInterpreterCallCodeDeltaEvent EmitCodeDelta(string delta)
     {
-        return new ResponseCodeInterpreterCallCodeDeltaEvent(
-            _stream.NextSequenceNumber(), _outputIndex, _itemId, delta);
+        return new ResponseCodeInterpreterCallCodeDeltaEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId, Delta = delta };
     }
 
     /// <summary>
@@ -84,8 +83,7 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     public virtual ResponseCodeInterpreterCallCodeDoneEvent EmitCodeDone(string code)
     {
         _finalCode = code;
-        return new ResponseCodeInterpreterCallCodeDoneEvent(
-            _stream.NextSequenceNumber(), _outputIndex, _itemId, code);
+        return new ResponseCodeInterpreterCallCodeDoneEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId, Code = code };
     }
 
     // ── Sub-Item Convenience Generators (S-053/S-054/S-055) ────
@@ -96,7 +94,7 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     /// </summary>
     /// <param name="code">The complete code to emit.</param>
     /// <returns>An enumerable of events: <c>code_interpreter_call.code.delta</c> → <c>code_interpreter_call.code.done</c>.</returns>
-    public virtual IEnumerable<ResponseStreamEvent> Code(string code)
+    public virtual IEnumerable<ResponseStreamEvent> EmitCode(string code)
     {
         yield return EmitCodeDelta(code);
         yield return EmitCodeDone(code);
@@ -110,7 +108,7 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     /// <param name="chunks">An async enumerable of code chunks.</param>
     /// <param name="cancellationToken">A token to cancel iteration.</param>
     /// <returns>An async enumerable of events: N × <c>code_interpreter_call.code.delta</c> → <c>code_interpreter_call.code.done</c>.</returns>
-    public virtual async IAsyncEnumerable<ResponseStreamEvent> Code(
+    public virtual async IAsyncEnumerable<ResponseStreamEvent> EmitCode(
         IAsyncEnumerable<string> chunks,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
@@ -130,8 +128,7 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     /// <returns>A <see cref="ResponseCodeInterpreterCallCompletedEvent"/>.</returns>
     public virtual ResponseCodeInterpreterCallCompletedEvent EmitCompleted()
     {
-        return new ResponseCodeInterpreterCallCompletedEvent(
-            _stream.NextSequenceNumber(), _outputIndex, _itemId);
+        return new ResponseCodeInterpreterCallCompletedEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, ItemId = _itemId };
     }
 
     /// <summary>
@@ -140,12 +137,12 @@ public class OutputItemCodeInterpreterCallBuilder : OutputItemBuilder<OutputItem
     /// <returns>A <see cref="ResponseOutputItemDoneEvent"/> for this code interpreter call.</returns>
     public virtual ResponseOutputItemDoneEvent EmitDone()
     {
-        var item = new OutputItemCodeInterpreterToolCall(
-            id: _itemId,
-            status: ItemCodeInterpreterToolCallStatus.Completed,
-            containerId: "",
-            code: _finalCode ?? "",
-            outputs: Array.Empty<BinaryData>());
+        var item = new OutputItemCodeInterpreterToolCall(_finalCode ?? string.Empty)
+        {
+            Id = _itemId,
+            Status = CodeInterpreterCallStatus.Completed,
+            ContainerId = string.Empty,
+        };
         return EmitDone(item);
     }
 }

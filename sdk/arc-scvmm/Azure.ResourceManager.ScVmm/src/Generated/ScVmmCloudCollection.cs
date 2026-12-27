@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ScVmm
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ScVmmCloudData, ScVmmCloudResource>(new ScVmmCloudDataAsyncCollectionResultOfT(_cloudsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ScVmmCloudCollection.GetAll"), data => new ScVmmCloudResource(Client, data));
+            return new AsyncPageableWrapper<ScVmmCloudData, ScVmmCloudResource>(new Clouds.GetByResourceGroupAsyncCollectionResultOfT(_cloudsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ScVmmCloudCollection.GetAll"), data => new ScVmmCloudResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ScVmm
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ScVmmCloudData, ScVmmCloudResource>(new ScVmmCloudDataCollectionResultOfT(_cloudsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ScVmmCloudCollection.GetAll"), data => new ScVmmCloudResource(Client, data));
+            return new PageableWrapper<ScVmmCloudData, ScVmmCloudResource>(new Clouds.GetByResourceGroupCollectionResultOfT(_cloudsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ScVmmCloudCollection.GetAll"), data => new ScVmmCloudResource(Client, data));
         }
 
         /// <summary>

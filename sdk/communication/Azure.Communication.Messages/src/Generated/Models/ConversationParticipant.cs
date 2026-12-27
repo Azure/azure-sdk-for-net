@@ -46,6 +46,6 @@ namespace Azure.Communication.Messages
         public string DisplayName { get; set; }
 
         /// <summary> The type discriminator describing a participant type. </summary>
-        internal ParticipantKind Kind { get; set; }
+        public ParticipantKind Kind { get; internal set; }
     }
 }

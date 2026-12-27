@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.Language.Text
 {
     /// <summary> The entity Metadata object kind. </summary>
-    internal readonly partial struct MetadataKind : IEquatable<MetadataKind>
+    public readonly partial struct MetadataKind : IEquatable<MetadataKind>
     {
         private readonly string _value;
         /// <summary> Metadata for date-related values. </summary>
@@ -131,7 +131,7 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Converts a string to a <see cref="MetadataKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MetadataKind?(string value) => value == null ? null : new MetadataKind(value);
+        public static implicit operator MetadataKind?(string value) => value == null ? (MetadataKind?)null : new MetadataKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

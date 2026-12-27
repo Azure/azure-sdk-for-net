@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new OutboundEnvironmentEndpointAsyncCollectionResultOfT(
+            return new NetworkConnections.GetOutboundEnvironmentEndpointsAsyncCollectionResultOfT(
                 _networkConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -475,7 +475,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new OutboundEnvironmentEndpointCollectionResultOfT(
+            return new NetworkConnections.GetOutboundEnvironmentEndpointsCollectionResultOfT(
                 _networkConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -15,7 +15,7 @@ Deletes the resource group deployed for a service directory from Azure.
 ### Default (Default)
 ```
 Remove-TestResources.ps1 [-BaseName <String>] [-SubscriptionId <String>] [[-ServiceDirectory] <String>]
- [-Environment <String>] [-ResourceType <String>] [-ServicePrincipalAuth] [-Force]
+ [-TestResourcesDirectory <String>] [-Environment <String>] [-ResourceType <String>] [-ServicePrincipalAuth] [-Force]
  [-RemoveTestResourcesRemainingArguments <Object>] [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
@@ -24,7 +24,7 @@ Remove-TestResources.ps1 [-BaseName <String>] [-SubscriptionId <String>] [[-Serv
 ```
 Remove-TestResources.ps1 -BaseName <String> -TenantId <String> [-SubscriptionId <String>]
  -ProvisionerApplicationId <String> [-ProvisionerApplicationSecret <String>] [[-ServiceDirectory] <String>]
- [-Environment <String>] [-ResourceType <String>] [-ServicePrincipalAuth] [-Force]
+ [-TestResourcesDirectory <String>] [-Environment <String>] [-ResourceType <String>] [-ServicePrincipalAuth] [-Force]
  [-RemoveTestResourcesRemainingArguments <Object>] [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
@@ -33,7 +33,7 @@ Remove-TestResources.ps1 -BaseName <String> -TenantId <String> [-SubscriptionId 
 ```
 Remove-TestResources.ps1 [-ResourceGroupName <String>] -TenantId <String> [-SubscriptionId <String>]
  -ProvisionerApplicationId <String> [-ProvisionerApplicationSecret <String>] [[-ServiceDirectory] <String>]
- [-Environment <String>] [-CI] [-ResourceType <String>] [-ServicePrincipalAuth] [-Force]
+ [-TestResourcesDirectory <String>] [-Environment <String>] [-CI] [-ResourceType <String>] [-ServicePrincipalAuth] [-Force]
  [-RemoveTestResourcesRemainingArguments <Object>] [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
@@ -41,7 +41,7 @@ Remove-TestResources.ps1 [-ResourceGroupName <String>] -TenantId <String> [-Subs
 ### ResourceGroup
 ```
 Remove-TestResources.ps1 [-ResourceGroupName <String>] [-SubscriptionId <String>]
- [[-ServiceDirectory] <String>] [-Environment <String>] [-CI] [-ResourceType <String>] [-ServicePrincipalAuth]
+ [[-ServiceDirectory] <String>] [-TestResourcesDirectory <String>] [-Environment <String>] [-CI] [-ResourceType <String>] [-ServicePrincipalAuth]
  [-Force] [-RemoveTestResourcesRemainingArguments <Object>] [-ProgressAction <ActionPreference>] [-WhatIf]
  [-Confirm] [<CommonParameters>]
 ```
@@ -193,7 +193,10 @@ Accept wildcard characters: False
 
 ### -ServiceDirectory
 A directory under 'sdk' in the repository root - optionally with subdirectories
-specified - in which to discover pre removal script named 'remove-test-resources-pre.json'.
+specified - in which to discover a pre removal script named 'remove-test-resources-pre.ps1'
+(or 'remove-perf-resources-pre.ps1' for perf resources). ServiceDirectory is also used
+for resource and environment variable naming. Hook failures warn but do not prevent
+resource group deletion.
 
 ```yaml
 Type: String
@@ -202,6 +205,23 @@ Aliases:
 
 Required: False
 Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TestResourcesDirectory
+An override directory in which to discover the pre removal script instead of
+'sdk/<ServiceDirectory>'. This can be an absolute or relative path and must exist.
+Recursive environment file cleanup is only performed when this override is not used.
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False

@@ -18,7 +18,7 @@ namespace Azure.AI.AgentServer.Responses
     /// silently produce incomplete objects or throw.
     /// </para>
     /// </summary>
-    public static class WireFormatExtensions
+    internal static class WireFormatExtensions
     {
         /// <summary>
         /// Serializes <paramref name="model"/> to its JSON wire format, returning
@@ -46,7 +46,7 @@ namespace Azure.AI.AgentServer.Responses
     /// <see cref="WireFormatExtensions.Translate{T}"/>.
     /// Call <see cref="To{T}"/> to deserialize as the target model type.
     /// </summary>
-    public readonly struct WireFormatData
+    internal readonly struct WireFormatData
     {
         private readonly BinaryData _data;
         internal WireFormatData(BinaryData data) => _data = data;
@@ -59,12 +59,9 @@ namespace Azure.AI.AgentServer.Responses
         /// <exception cref="InvalidOperationException">
         /// The payload could not be deserialized as <typeparamref name="T"/>.
         /// </exception>
-        [SuppressMessage("Usage", "AZC0150:Use ModelReaderWriterContext overload",
-            Justification = "Cross-SDK translation: target type may be from OpenAI SDK which has no shared ModelReaderWriterContext.")]
         public T To<T>() where T : IPersistableModel<T>
         {
-            T? result = ModelReaderWriter.Read<T>(_data);
-            if (result is null)
+            if (Internal.ModelJson.Read(_data, typeof(T)) is not T result)
             {
                 throw new InvalidOperationException(
                     $"Wire-format translation failed: the payload could not be deserialized as {typeof(T).Name}. " +

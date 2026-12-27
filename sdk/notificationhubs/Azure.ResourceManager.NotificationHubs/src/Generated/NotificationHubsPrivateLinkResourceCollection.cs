@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.NotificationHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NotificationHubsPrivateLinkResourceData, NotificationHubsPrivateLinkResource>(new NotificationHubsPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NotificationHubsPrivateLinkResourceData, NotificationHubsPrivateLinkResource>(new PrivateEndpointConnections.GetGroupIdsAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.NotificationHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NotificationHubsPrivateLinkResourceData, NotificationHubsPrivateLinkResource>(new NotificationHubsPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<NotificationHubsPrivateLinkResourceData, NotificationHubsPrivateLinkResource>(new PrivateEndpointConnections.GetGroupIdsCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

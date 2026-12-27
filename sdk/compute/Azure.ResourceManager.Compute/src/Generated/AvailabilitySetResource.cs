@@ -610,7 +610,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualMachineSizeAsync0CollectionResultOfT(
+            return new AvailabilitySets.GetAvailableSizesAsyncCollectionResultOfT(
                 _availabilitySetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -648,7 +648,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualMachineSize0CollectionResultOfT(
+            return new AvailabilitySets.GetAvailableSizesCollectionResultOfT(
                 _availabilitySetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

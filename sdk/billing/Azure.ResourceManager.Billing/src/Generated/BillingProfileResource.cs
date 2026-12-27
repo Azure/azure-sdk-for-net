@@ -446,7 +446,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequestDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequests.GetByBillingProfileAsyncCollectionResultOfT(
                 _billingRequestsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -495,7 +495,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequestData1CollectionResultOfT(
+            return new PageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequests.GetByBillingProfileCollectionResultOfT(
                 _billingRequestsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -542,7 +542,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingProfileResourceCheckAccessBillingPermissionsAsyncCollectionResultOfT(
+            return new BillingProfiles.CheckAccessBillingPermissionsAsyncCollectionResultOfT(
                 _billingProfilesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -584,7 +584,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingProfileResourceCheckAccessBillingPermissionsCollectionResultOfT(
+            return new BillingProfiles.CheckAccessBillingPermissionsCollectionResultOfT(
                 _billingProfilesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -748,7 +748,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingInvoiceDataAsync0CollectionResultOfT(
+            return new Invoices.GetByBillingProfileAsyncCollectionResultOfT(
                 _invoicesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -801,7 +801,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingInvoiceData0CollectionResultOfT(
+            return new Invoices.GetByBillingProfileCollectionResultOfT(
                 _invoicesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -846,7 +846,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermissionAsync0CollectionResultOfT(_billingProfilesRestClient, Id.Parent.Name, Id.Name, context, "BillingProfileResource.GetBillingPermissions");
+            return new BillingProfiles.GetBillingPermissionsAsyncCollectionResultOfT(_billingProfilesRestClient, Id.Parent.Name, Id.Name, context, "BillingProfileResource.GetBillingPermissions");
         }
 
         /// <summary>
@@ -878,7 +878,105 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermission0CollectionResultOfT(_billingProfilesRestClient, Id.Parent.Name, Id.Name, context, "BillingProfileResource.GetBillingPermissions");
+            return new BillingProfiles.GetBillingPermissionsCollectionResultOfT(_billingProfilesRestClient, Id.Parent.Name, Id.Name, context, "BillingProfileResource.GetBillingPermissions");
+        }
+
+        /// <summary>
+        /// Lists the products for a billing profile. These don't include products billed based on usage. The operation is supported for billing accounts with agreement type Microsoft Customer Agreement or Microsoft Partner Agreement.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/products. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> BillingProfiles_ProductsListByBillingProfile. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-04-01. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="BillingProfileResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="filter"> The filter query option allows clients to filter a collection of resources that are addressed by a request URL. </param>
+        /// <param name="orderBy"> The orderby query option allows clients to request resources in a particular order. </param>
+        /// <param name="maxCount"> The top query option requests the number of items in the queried collection to be included in the result. The maximum supported value for top is 50. </param>
+        /// <param name="skip"> The skip query option requests the number of items in the queried collection that are to be skipped and not included in the result. </param>
+        /// <param name="count"> The count query option allows clients to request a count of the matching resources included with the resources in the response. </param>
+        /// <param name="search"> The search query option allows clients to request items within a collection matching a free-text search expression. search is only supported for string fields. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="BillingProductResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<BillingProductResource> GetProductsAsync(string filter = default, string orderBy = default, long? maxCount = default, long? skip = default, bool? count = default, string search = default, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<BillingProductData, BillingProductResource>(new Products.GetProductsAsyncCollectionResultOfT(
+                _productsRestClient,
+                Id.Parent.Name,
+                Id.Name,
+                filter,
+                orderBy,
+                maxCount,
+                skip,
+                count,
+                search,
+                context,
+                "BillingProfileResource.GetProducts"), data => new BillingProductResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the products for a billing profile. These don't include products billed based on usage. The operation is supported for billing accounts with agreement type Microsoft Customer Agreement or Microsoft Partner Agreement.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/products. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> BillingProfiles_ProductsListByBillingProfile. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-04-01. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="BillingProfileResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="filter"> The filter query option allows clients to filter a collection of resources that are addressed by a request URL. </param>
+        /// <param name="orderBy"> The orderby query option allows clients to request resources in a particular order. </param>
+        /// <param name="maxCount"> The top query option requests the number of items in the queried collection to be included in the result. The maximum supported value for top is 50. </param>
+        /// <param name="skip"> The skip query option requests the number of items in the queried collection that are to be skipped and not included in the result. </param>
+        /// <param name="count"> The count query option allows clients to request a count of the matching resources included with the resources in the response. </param>
+        /// <param name="search"> The search query option allows clients to request items within a collection matching a free-text search expression. search is only supported for string fields. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="BillingProductResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<BillingProductResource> GetProducts(string filter = default, string orderBy = default, long? maxCount = default, long? skip = default, bool? count = default, string search = default, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<BillingProductData, BillingProductResource>(new Products.GetProductsCollectionResultOfT(
+                _productsRestClient,
+                Id.Parent.Name,
+                Id.Name,
+                filter,
+                orderBy,
+                maxCount,
+                skip,
+                count,
+                search,
+                context,
+                "BillingProfileResource.GetProducts"), data => new BillingProductResource(Client, data));
         }
 
         /// <summary>
@@ -916,7 +1014,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingReservationData, BillingReservationResource>(new BillingReservationDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<BillingReservationData, BillingReservationResource>(new Reservations.GetByBillingProfileAsyncCollectionResultOfT(
                 _reservationsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -965,7 +1063,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingReservationData, BillingReservationResource>(new BillingReservationData1CollectionResultOfT(
+            return new PageableWrapper<BillingReservationData, BillingReservationResource>(new Reservations.GetByBillingProfileCollectionResultOfT(
                 _reservationsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -1131,7 +1229,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingTransactionDataAsync0CollectionResultOfT(
+            return new Transactions.GetByBillingProfileAsyncCollectionResultOfT(
                 _transactionsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -1186,7 +1284,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingTransactionData0CollectionResultOfT(
+            return new Transactions.GetByBillingProfileCollectionResultOfT(
                 _transactionsRestClient,
                 Id.Parent.Name,
                 Id.Name,

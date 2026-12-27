@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventsGetHealthEventsOfSingleResourceAsyncCollectionResultOfT(EventsRestClient, scope.ToString(), filter, context, "MockableResourceHealthArmClient.GetHealthEventsOfSingleResource");
+            return new Events.GetHealthEventsOfSingleResourceAsyncCollectionResultOfT(EventsRestClient, scope.ToString(), filter, context, "MockableResourceHealthArmClient.GetHealthEventsOfSingleResource");
         }
 
         /// <summary> Lists current service health events for given resource. </summary>
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventsGetHealthEventsOfSingleResourceCollectionResultOfT(EventsRestClient, scope.ToString(), filter, context, "MockableResourceHealthArmClient.GetHealthEventsOfSingleResource");
+            return new Events.GetHealthEventsOfSingleResourceCollectionResultOfT(EventsRestClient, scope.ToString(), filter, context, "MockableResourceHealthArmClient.GetHealthEventsOfSingleResource");
         }
     }
 }

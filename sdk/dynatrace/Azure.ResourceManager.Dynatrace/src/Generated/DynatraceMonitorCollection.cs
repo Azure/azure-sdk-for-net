@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new DynatraceMonitorDataAsyncCollectionResultOfT(_monitorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DynatraceMonitorCollection.GetAll"), data => new DynatraceMonitorResource(Client, data));
+            return new AsyncPageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new Monitors.GetByResourceGroupAsyncCollectionResultOfT(_monitorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DynatraceMonitorCollection.GetAll"), data => new DynatraceMonitorResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Dynatrace
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new DynatraceMonitorDataCollectionResultOfT(_monitorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DynatraceMonitorCollection.GetAll"), data => new DynatraceMonitorResource(Client, data));
+            return new PageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new Monitors.GetByResourceGroupCollectionResultOfT(_monitorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DynatraceMonitorCollection.GetAll"), data => new DynatraceMonitorResource(Client, data));
         }
 
         /// <summary>

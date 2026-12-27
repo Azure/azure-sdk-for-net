@@ -30,14 +30,20 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> Initializes a new instance of <see cref="RuntimeBindingProperties"/>. </summary>
         /// <param name="provisioningState"> The provisioning state of the runtime binding. </param>
         /// <param name="providerResourceId"> The provider resource created or referenced by the binding. </param>
+        /// <param name="state"> Runtime readiness, independent of the most recent write operation. </param>
+        /// <param name="ownership"> The ownership of the provider resource. </param>
+        /// <param name="message"> Actionable detail when the binding is not ready. </param>
         /// <param name="provisioningMode"> Indicates whether Workload Manager owns or references the runtime. </param>
         /// <param name="identityProfile"> The runtime identity configuration for a managed runtime. </param>
         /// <param name="networkProfile"> The runtime network configuration for a managed runtime. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState, ResourceIdentifier providerResourceId, RuntimeBindingProvisioningMode provisioningMode, RuntimeIdentityProfile identityProfile, RuntimeNetworkProfile networkProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState, ResourceIdentifier providerResourceId, RuntimeState? state, RuntimeOwnership? ownership, string message, RuntimeBindingProvisioningMode provisioningMode, RuntimeIdentityProfile identityProfile, RuntimeNetworkProfile networkProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ProviderResourceId = providerResourceId;
+            State = state;
+            Ownership = ownership;
+            Message = message;
             ProvisioningMode = provisioningMode;
             IdentityProfile = identityProfile;
             NetworkProfile = networkProfile;
@@ -49,6 +55,15 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <summary> The provider resource created or referenced by the binding. </summary>
         public ResourceIdentifier ProviderResourceId { get; }
+
+        /// <summary> Runtime readiness, independent of the most recent write operation. </summary>
+        public RuntimeState? State { get; }
+
+        /// <summary> The ownership of the provider resource. </summary>
+        public RuntimeOwnership? Ownership { get; }
+
+        /// <summary> Actionable detail when the binding is not ready. </summary>
+        public string Message { get; }
 
         /// <summary> Indicates whether Workload Manager owns or references the runtime. </summary>
         internal RuntimeBindingProvisioningMode ProvisioningMode { get; set; }
@@ -68,11 +83,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             }
             set
             {
-                if (IdentityProfile is null)
-                {
-                    IdentityProfile = new RuntimeIdentityProfile();
-                }
-                IdentityProfile.ExecutionIdentity = value;
+                IdentityProfile = new RuntimeIdentityProfile(value);
             }
         }
     }

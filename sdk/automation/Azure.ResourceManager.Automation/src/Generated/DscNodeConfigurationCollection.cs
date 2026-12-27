@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DscNodeConfigurationData, DscNodeConfigurationResource>(new DscNodeConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DscNodeConfigurationData, DscNodeConfigurationResource>(new DscNodeConfiguration.GetByAutomationAccountAsyncCollectionResultOfT(
                 _dscNodeConfigurationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DscNodeConfigurationData, DscNodeConfigurationResource>(new DscNodeConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<DscNodeConfigurationData, DscNodeConfigurationResource>(new DscNodeConfiguration.GetByAutomationAccountCollectionResultOfT(
                 _dscNodeConfigurationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

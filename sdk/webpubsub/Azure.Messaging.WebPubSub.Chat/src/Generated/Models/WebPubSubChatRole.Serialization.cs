@@ -108,7 +108,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             }
             writer.WritePropertyName("permissions"u8);
             writer.WriteStartArray();
-            foreach (ChatPermission item in Permissions)
+            foreach (WebPubSubChatPermission item in Permissions)
             {
                 writer.WriteStringValue(item.ToString());
             }
@@ -116,7 +116,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             if (options.Format != "W")
             {
                 writer.WritePropertyName("etag"u8);
-                writer.WriteStringValue(Etag.ToString());
+                writer.WriteStringValue(ETag.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -161,8 +161,8 @@ namespace Azure.Messaging.WebPubSub.Chat
                 return null;
             }
             string name = default;
-            IList<ChatPermission> permissions = default;
-            ETag etag = default;
+            IList<WebPubSubChatPermission> permissions = default;
+            ETag eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -173,17 +173,17 @@ namespace Azure.Messaging.WebPubSub.Chat
                 }
                 if (prop.NameEquals("permissions"u8))
                 {
-                    List<ChatPermission> array = new List<ChatPermission>();
+                    List<WebPubSubChatPermission> array = new List<WebPubSubChatPermission>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new ChatPermission(item.GetString()));
+                        array.Add(new WebPubSubChatPermission(item.GetString()));
                     }
                     permissions = array;
                     continue;
                 }
                 if (prop.NameEquals("etag"u8))
                 {
-                    etag = new ETag(prop.Value.GetString());
+                    eTag = new ETag(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -191,7 +191,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WebPubSubChatRole(name, permissions ?? new ChangeTrackingList<ChatPermission>(), etag, additionalBinaryDataProperties);
+            return new WebPubSubChatRole(name, permissions ?? new ChangeTrackingList<WebPubSubChatPermission>(), eTag, additionalBinaryDataProperties);
         }
     }
 }

@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.TrafficManager;
@@ -31,16 +32,21 @@ namespace Azure.ResourceManager.TrafficManager.Mocking
         /// <returns> Returns a <see cref="TrafficManagerProfileResource"/> object. </returns>
         public virtual TrafficManagerProfileResource GetTrafficManagerProfileResource(ResourceIdentifier id)
         {
-            TrafficManagerProfileResource.ValidateResourceId(id);
             return new TrafficManagerProfileResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="TrafficManagerGeographicHierarchyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="TrafficManagerGeographicHierarchyResource"/> object. </returns>
         public virtual TrafficManagerGeographicHierarchyResource GetTrafficManagerGeographicHierarchyResource(ResourceIdentifier id)
         {
-            TrafficManagerGeographicHierarchyResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == TrafficManagerGeographicHierarchyResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new TrafficManagerGeographicHierarchyResource(Client, id);
         }
 
@@ -49,16 +55,21 @@ namespace Azure.ResourceManager.TrafficManager.Mocking
         /// <returns> Returns a <see cref="TrafficManagerHeatMapResource"/> object. </returns>
         public virtual TrafficManagerHeatMapResource GetTrafficManagerHeatMapResource(ResourceIdentifier id)
         {
-            TrafficManagerHeatMapResource.ValidateResourceId(id);
             return new TrafficManagerHeatMapResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="TrafficManagerUserMetricsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="TrafficManagerUserMetricsResource"/> object. </returns>
         public virtual TrafficManagerUserMetricsResource GetTrafficManagerUserMetricsResource(ResourceIdentifier id)
         {
-            TrafficManagerUserMetricsResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == TrafficManagerUserMetricsResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new TrafficManagerUserMetricsResource(Client, id);
         }
 
@@ -67,7 +78,6 @@ namespace Azure.ResourceManager.TrafficManager.Mocking
         /// <returns> Returns a <see cref="AzureEndpointTrafficManagerEndpointResource"/> object. </returns>
         public virtual AzureEndpointTrafficManagerEndpointResource GetAzureEndpointTrafficManagerEndpointResource(ResourceIdentifier id)
         {
-            AzureEndpointTrafficManagerEndpointResource.ValidateResourceId(id);
             return new AzureEndpointTrafficManagerEndpointResource(Client, id);
         }
 
@@ -76,7 +86,6 @@ namespace Azure.ResourceManager.TrafficManager.Mocking
         /// <returns> Returns a <see cref="ExternalEndpointTrafficManagerEndpointResource"/> object. </returns>
         public virtual ExternalEndpointTrafficManagerEndpointResource GetExternalEndpointTrafficManagerEndpointResource(ResourceIdentifier id)
         {
-            ExternalEndpointTrafficManagerEndpointResource.ValidateResourceId(id);
             return new ExternalEndpointTrafficManagerEndpointResource(Client, id);
         }
 
@@ -85,7 +94,6 @@ namespace Azure.ResourceManager.TrafficManager.Mocking
         /// <returns> Returns a <see cref="NestedEndpointTrafficManagerEndpointResource"/> object. </returns>
         public virtual NestedEndpointTrafficManagerEndpointResource GetNestedEndpointTrafficManagerEndpointResource(ResourceIdentifier id)
         {
-            NestedEndpointTrafficManagerEndpointResource.ValidateResourceId(id);
             return new NestedEndpointTrafficManagerEndpointResource(Client, id);
         }
     }

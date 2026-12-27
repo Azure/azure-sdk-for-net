@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SnapshotData, SnapshotResource>(new SnapshotDataAsyncCollectionResultOfT(_snapshotsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SnapshotCollection.GetAll"), data => new SnapshotResource(Client, data));
+            return new AsyncPageableWrapper<SnapshotData, SnapshotResource>(new Snapshots.GetByResourceGroupAsyncCollectionResultOfT(_snapshotsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SnapshotCollection.GetAll"), data => new SnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SnapshotData, SnapshotResource>(new SnapshotDataCollectionResultOfT(_snapshotsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SnapshotCollection.GetAll"), data => new SnapshotResource(Client, data));
+            return new PageableWrapper<SnapshotData, SnapshotResource>(new Snapshots.GetByResourceGroupCollectionResultOfT(_snapshotsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SnapshotCollection.GetAll"), data => new SnapshotResource(Client, data));
         }
 
         /// <summary>

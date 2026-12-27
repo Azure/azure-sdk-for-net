@@ -9,7 +9,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.E2E.ResilienceContract;
 
 /// <summary>
 /// Row 1, Path C crash-recovery e2e (US1). Row 1 = <c>store=true</c>, <c>background=true</c> with
-/// <c>ResilientBackground=true</c>. Path C = the handler was interrupted mid-flight by a crash. After
+/// <c>IsResilientBackgroundEnabled=true</c>. Path C = the handler was interrupted mid-flight by a crash. After
 /// the sandbox restarts, the startup recovery scan must re-invoke the handler with the recovered
 /// context (<see cref="ResponseContext.IsRecovery"/> == true) and drive the response to
 /// <c>completed</c>, then clear the recovery entry. Parameterized over non-streaming and streaming

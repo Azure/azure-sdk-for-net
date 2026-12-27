@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RelayAuthorizationRuleData, WcfRelayAuthorizationRuleResource>(new RelayAuthorizationRuleDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<RelayAuthorizationRuleData, WcfRelayAuthorizationRuleResource>(new WCFRelays.GetAuthorizationRulesAsyncCollectionResultOfT(
                 _wcfRelaysRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RelayAuthorizationRuleData, WcfRelayAuthorizationRuleResource>(new RelayAuthorizationRuleData0CollectionResultOfT(
+            return new PageableWrapper<RelayAuthorizationRuleData, WcfRelayAuthorizationRuleResource>(new WCFRelays.GetAuthorizationRulesCollectionResultOfT(
                 _wcfRelaysRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

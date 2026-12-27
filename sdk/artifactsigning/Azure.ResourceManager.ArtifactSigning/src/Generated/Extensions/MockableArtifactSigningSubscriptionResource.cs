@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ArtifactSigningAccountData, ArtifactSigningAccountResource>(new ArtifactSigningAccountDataAsync0CollectionResultOfT(CodeSigningAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableArtifactSigningSubscriptionResource.GetArtifactSigningAccounts"), data => new ArtifactSigningAccountResource(Client, data));
+            return new AsyncPageableWrapper<ArtifactSigningAccountData, ArtifactSigningAccountResource>(new CodeSigningAccounts.GetBySubscriptionAsyncCollectionResultOfT(CodeSigningAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableArtifactSigningSubscriptionResource.GetArtifactSigningAccounts"), data => new ArtifactSigningAccountResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ArtifactSigningAccountData, ArtifactSigningAccountResource>(new ArtifactSigningAccountData0CollectionResultOfT(CodeSigningAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableArtifactSigningSubscriptionResource.GetArtifactSigningAccounts"), data => new ArtifactSigningAccountResource(Client, data));
+            return new PageableWrapper<ArtifactSigningAccountData, ArtifactSigningAccountResource>(new CodeSigningAccounts.GetBySubscriptionCollectionResultOfT(CodeSigningAccountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableArtifactSigningSubscriptionResource.GetArtifactSigningAccounts"), data => new ArtifactSigningAccountResource(Client, data));
         }
 
         /// <summary>

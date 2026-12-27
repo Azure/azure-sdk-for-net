@@ -195,7 +195,7 @@ namespace Azure.AI.AgentServer.Core.Tests.Snippets
             StateStoreItemKeyPage page = await store.ListKeysAsync(
                 tags: filter,
                 limit: 50,
-                order: ListRequestOrder.Asc);
+                order: ListRequestOrder.Ascending);
 
             foreach (StateStoreItemKey key in page.Keys)
             {
@@ -209,7 +209,7 @@ namespace Azure.AI.AgentServer.Core.Tests.Snippets
                     tags: filter,
                     after: page.LastId,
                     limit: 50,
-                    order: ListRequestOrder.Asc);
+                    order: ListRequestOrder.Ascending);
             }
 
             #endregion

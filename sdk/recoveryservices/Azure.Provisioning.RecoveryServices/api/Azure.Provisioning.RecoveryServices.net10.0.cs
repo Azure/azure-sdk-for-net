@@ -124,6 +124,8 @@ namespace Azure.Provisioning.RecoveryServices
             public static readonly string V2026_01_01;
             public static readonly string V2026_02_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_11_01;
         }
     }
     public enum RecoveryServicesEnhancedSecurityState
@@ -191,6 +193,8 @@ namespace Azure.Provisioning.RecoveryServices
             public static readonly string V2026_01_01;
             public static readonly string V2026_02_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class RecoveryServicesPrivateLinkServiceConnectionState : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -267,6 +271,8 @@ namespace Azure.Provisioning.RecoveryServices
             public static readonly string V2026_01_01;
             public static readonly string V2026_02_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class RecoveryServicesVaultExtendedInfo : Azure.Provisioning.Primitives.ProvisionableResource
@@ -278,7 +284,7 @@ namespace Azure.Provisioning.RecoveryServices
         public Azure.Provisioning.BicepValue<Azure.ETag> ETag { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> IntegrityKey { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.RecoveryServices.RecoveryServicesVault Parent { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
@@ -290,6 +296,8 @@ namespace Azure.Provisioning.RecoveryServices
             public static readonly string V2026_01_01;
             public static readonly string V2026_02_01;
             public static readonly string V2026_05_01;
+            public static readonly string V2026_07_01;
+            public static readonly string V2026_11_01;
         }
     }
     public partial class RecoveryServicesVaultProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -309,6 +317,7 @@ namespace Azure.Provisioning.RecoveryServices
         public Azure.Provisioning.BicepValue<string> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServices.VaultPublicNetworkAccess> PublicNetworkAccess { get { throw null; } set { } }
         public Azure.Provisioning.RecoveryServices.VaultPropertiesRedundancySettings RedundancySettings { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServices.RecoveryServicesSourceScanState> RegionOfChoiceStatus { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<string> ResourceGuardOperationRequests { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServices.SecureScoreLevel> SecureScore { get { throw null; } }
         public Azure.Provisioning.RecoveryServices.RecoveryServicesSecuritySettings SecuritySettings { get { throw null; } set { } }

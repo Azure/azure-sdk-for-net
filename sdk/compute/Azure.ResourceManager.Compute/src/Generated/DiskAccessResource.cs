@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputePrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new DiskAccesses.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _diskAccessesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputePrivateLinkResourceDataCollectionResultOfT(
+            return new DiskAccesses.GetPrivateLinkResourcesCollectionResultOfT(
                 _diskAccessesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -58,7 +58,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TargetAttribute"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TargetAttribute?(string value) => value == null ? null : new TargetAttribute(value);
+        public static implicit operator TargetAttribute?(string value) => value == null ? (TargetAttribute?)null : new TargetAttribute(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

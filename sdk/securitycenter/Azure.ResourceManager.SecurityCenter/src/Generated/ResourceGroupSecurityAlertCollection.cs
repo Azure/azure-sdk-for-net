@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityAlertData, ResourceGroupSecurityAlertResource>(new SecurityAlertDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<SecurityAlertData, ResourceGroupSecurityAlertResource>(new Alerts.GetResourceGroupLevelByRegionAsyncCollectionResultOfT(
                 _alertsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityAlertData, ResourceGroupSecurityAlertResource>(new SecurityAlertData0CollectionResultOfT(
+            return new PageableWrapper<SecurityAlertData, ResourceGroupSecurityAlertResource>(new Alerts.GetResourceGroupLevelByRegionCollectionResultOfT(
                 _alertsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

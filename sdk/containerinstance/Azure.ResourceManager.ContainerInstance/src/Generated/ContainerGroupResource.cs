@@ -543,7 +543,7 @@ namespace Azure.ResourceManager.ContainerInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerGroupResourceGetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
+            return new ContainerGroups.GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _containerGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -581,7 +581,7 @@ namespace Azure.ResourceManager.ContainerInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerGroupResourceGetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
+            return new ContainerGroups.GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _containerGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

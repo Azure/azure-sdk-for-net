@@ -73,7 +73,7 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NotificationHubNamespaceData, NotificationHubNamespaceResource>(new NotificationHubNamespaceDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NotificationHubNamespaceData, NotificationHubNamespaceResource>(new Namespaces.GetNotificationHubNamespacesAsyncCollectionResultOfT(
                 NamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 skipToken,
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.NotificationHubs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NotificationHubNamespaceData, NotificationHubNamespaceResource>(new NotificationHubNamespaceData0CollectionResultOfT(
+            return new PageableWrapper<NotificationHubNamespaceData, NotificationHubNamespaceResource>(new Namespaces.GetNotificationHubNamespacesCollectionResultOfT(
                 NamespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 skipToken,

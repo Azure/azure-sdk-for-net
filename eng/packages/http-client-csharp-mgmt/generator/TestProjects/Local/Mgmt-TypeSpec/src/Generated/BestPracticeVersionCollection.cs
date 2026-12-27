@@ -287,7 +287,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BestPracticeData, BestPracticeVersionResource>(new BestPracticeDataAsync0CollectionResultOfT(_bestPracticeVersionsRestClient, Id.Name, context, "BestPracticeVersionCollection.GetAll"), data => new BestPracticeVersionResource(Client, data));
+            return new AsyncPageableWrapper<BestPracticeData, BestPracticeVersionResource>(new BestPracticeVersions.GetAllAsyncCollectionResultOfT(_bestPracticeVersionsRestClient, Id.Name, context, "BestPracticeVersionCollection.GetAll"), data => new BestPracticeVersionResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BestPracticeData, BestPracticeVersionResource>(new BestPracticeData0CollectionResultOfT(_bestPracticeVersionsRestClient, Id.Name, context, "BestPracticeVersionCollection.GetAll"), data => new BestPracticeVersionResource(Client, data));
+            return new PageableWrapper<BestPracticeData, BestPracticeVersionResource>(new BestPracticeVersions.GetAllCollectionResultOfT(_bestPracticeVersionsRestClient, Id.Name, context, "BestPracticeVersionCollection.GetAll"), data => new BestPracticeVersionResource(Client, data));
         }
 
         /// <summary>

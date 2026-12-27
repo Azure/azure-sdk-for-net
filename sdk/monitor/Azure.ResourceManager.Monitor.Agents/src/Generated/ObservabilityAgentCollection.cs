@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Monitor.Agents
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ObservabilityAgentData, ObservabilityAgentResource>(new ObservabilityAgentDataAsyncCollectionResultOfT(_observabilityAgentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ObservabilityAgentCollection.GetAll"), data => new ObservabilityAgentResource(Client, data));
+            return new AsyncPageableWrapper<ObservabilityAgentData, ObservabilityAgentResource>(new ObservabilityAgents.GetByResourceGroupAsyncCollectionResultOfT(_observabilityAgentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ObservabilityAgentCollection.GetAll"), data => new ObservabilityAgentResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Monitor.Agents
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ObservabilityAgentData, ObservabilityAgentResource>(new ObservabilityAgentDataCollectionResultOfT(_observabilityAgentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ObservabilityAgentCollection.GetAll"), data => new ObservabilityAgentResource(Client, data));
+            return new PageableWrapper<ObservabilityAgentData, ObservabilityAgentResource>(new ObservabilityAgents.GetByResourceGroupCollectionResultOfT(_observabilityAgentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ObservabilityAgentCollection.GetAll"), data => new ObservabilityAgentResource(Client, data));
         }
 
         /// <summary>

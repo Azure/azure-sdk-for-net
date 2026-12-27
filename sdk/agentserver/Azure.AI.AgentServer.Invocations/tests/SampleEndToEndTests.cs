@@ -16,6 +16,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.AI.AgentServer.Core.Streaming;
 using Azure.AI.AgentServer.Core.Tasks;
+using Azure.AI.AgentServer.Core.Tasks.Providers;
 using Azure.AI.AgentServer.Invocations.Tests.Snippets;
 using Azure.AI.AgentServer.Invocations.Voice;
 using Microsoft.AspNetCore.Builder;
@@ -28,6 +29,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
 using OpenAI;
 using OpenAI.Responses;
+
+#pragma warning disable AAAS001 // The typed Voice relay is experimental.
 
 #pragma warning disable OPENAI001 // The OpenAI Responses API is experimental.
 
@@ -940,6 +943,47 @@ public partial class SampleEndToEndTests
         }
     }
 
+    [TestCase("invocations_ws")]
+    [TestCase("voice_conversation_engine")]
+    public async Task SampleVoice1_UserBargeInCancelsApplicationGeneration(string path)
+    {
+        DelayedVoiceSupportHandler.Reset();
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseTestServer();
+        builder.Services.AddAgentServerCore();
+        builder.Services.AddVoice<DelayedVoiceSupportHandler>();
+        await using var app = builder.Build();
+        app.UseAgentServerCore();
+        app.MapInvocationsServer();
+        await app.StartAsync();
+        var wsClient = app.GetTestServer().CreateWebSocketClient();
+        using var ws = await wsClient.ConnectAsync(
+            new Uri(app.GetTestServer().BaseAddress, path), CancellationToken.None);
+
+        await StartVoiceSessionAsync(ws);
+        await SendVoiceUserMessageAsync(ws, "m_user", "in_1", "hello");
+        await DelayedVoiceSupportHandler.Started.Task.WaitAsync(TimeSpan.FromSeconds(2));
+        var created = await ReceiveJsonAsync(ws).WaitAsync(TimeSpan.FromSeconds(2));
+        Assert.That(created.GetProperty("type").GetString(), Is.EqualTo("response.created"));
+        try
+        {
+            await SendJsonAsync(ws, new
+            {
+                type = "user.barge_in",
+                id = "m_interrupt",
+                ts = "2026-10-19T00:00:02Z",
+                response_id = created.GetProperty("response_id").GetString(),
+                heard_text = "",
+            });
+            await DelayedVoiceSupportHandler.Cancelled.Task.WaitAsync(TimeSpan.FromSeconds(2));
+        }
+        finally
+        {
+            await ws.CloseOutputAsync(
+                System.Net.WebSockets.WebSocketCloseStatus.NormalClosure, "done", CancellationToken.None);
+        }
+    }
+
     [Test]
     public async Task SampleVoice1_ResponseCreatedPreservesInputOrder()
     {
@@ -1455,6 +1499,40 @@ public partial class SampleEndToEndTests
     }
 
     [Test]
+    public async Task ResilientResearch_TestHostsHaveIsolatedTaskStores()
+    {
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        await using var first = await CreateControlledResilientResearchServerAsync(
+            async (_, cancellationToken) =>
+            {
+                started.TrySetResult();
+                await release.Task.WaitAsync(cancellationToken);
+                return new("completed", Array.Empty<string>());
+            });
+        string sessionId = "research-isolation-" + Guid.NewGuid().ToString("N");
+        string invocationId = Guid.NewGuid().ToString("N");
+        try
+        {
+            using var response = await PostResearchAsync(first.Client, sessionId, invocationId, "isolated turn");
+            Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Accepted));
+            await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+
+            await using var second = await CreateControlledResilientResearchServerAsync(
+                (_, _) => Task.FromResult(
+                    new Snippets.SampleResilientResearchSnippets.ResearchResult("unexpected", Array.Empty<string>())));
+            string taskId = $"research-{sessionId}";
+            Assert.That(await first.Services.GetRequiredService<ITaskStore>().GetAsync(taskId), Is.Not.Null);
+            Assert.That(await second.Services.GetRequiredService<ITaskStore>().GetAsync(taskId), Is.Null,
+                "A test host must not discover or recover tasks belonging to another host.");
+        }
+        finally
+        {
+            release.TrySetResult();
+        }
+    }
+
+    [Test]
     public async Task ResilientResearch_CancelQueuedInvocation_PreventsExecution()
     {
         var activeStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -1723,29 +1801,28 @@ public partial class SampleEndToEndTests
         // first turn is still running. The durable engine queues the second input as a
         // steering message (run.IsQueued == true on at least one response), and the
         // producer observes ctx.PendingInputCount > 0 and wraps up the in-flight turn.
-        await using var env = await CreateResilientMultiturnServerAsync();
-        var sessionId = "conv-test-steer-" + Guid.NewGuid().ToString("N")[..8];
-
-        // Warm up the host (JIT, routing, task-engine lease/store paths) with a throwaway
-        // turn on a separate session so the timed concurrency window below is not skewed by
-        // first-request cold-start jitter (which would otherwise let the second input land
-        // after the first turn already finished).
-        using (var warmup = await env.Client.PostAsync(
-            $"/invocations?agent_session_id=warmup-{Guid.NewGuid():N}",
-            new StringContent("""{"Message":"warm up"}""", Encoding.UTF8, "application/json")))
+        var firstTurnStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        await using var env = await CreateResilientMultiturnServerAsync(async (ctx, ct) =>
         {
-            Assert.That(warmup.StatusCode, Is.EqualTo(HttpStatusCode.OK));
-        }
+            if (ctx.Input.Message == "Write a long essay")
+            {
+                var steeringSignaled = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                using var registration = ct.Register(() => steeringSignaled.TrySetResult());
+                firstTurnStarted.TrySetResult();
+                await steeringSignaled.Task.WaitAsync(TimeSpan.FromSeconds(10));
+                Assert.That(ctx.PendingInputCount, Is.GreaterThan(0));
+                Assert.That(ctx.CancelRequested, Is.False);
+            }
+        });
+        var sessionId = "conv-test-steer-" + Guid.NewGuid().ToString("N")[..8];
 
         var content1 = new StringContent(
             """{"Message":"Write a long essay"}""", Encoding.UTF8, "application/json");
         var content2 = new StringContent(
             """{"Message":"Actually just one sentence"}""", Encoding.UTF8, "application/json");
 
-        // Start turn 1 (the producer loops ~100ms so it stays in-flight), then fire the
-        // second input concurrently to land while turn 1 is still running.
         var task1 = env.Client.PostAsync($"/invocations?agent_session_id={sessionId}", content1);
-        await Task.Delay(20);
+        await firstTurnStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
         var task2 = env.Client.PostAsync($"/invocations?agent_session_id={sessionId}", content2);
 
         var responses = await Task.WhenAll(task1, task2);
@@ -2108,7 +2185,8 @@ public partial class SampleEndToEndTests
     /// steerable producer snippet method (<c>RunConversationTurnAsync</c>) with a
     /// deterministic stubbed reply.
     /// </summary>
-    private static async Task<TestEnv> CreateResilientMultiturnServerAsync()
+    private static async Task<TestEnv> CreateResilientMultiturnServerAsync(
+        Func<TaskContext<SampleResilientMultiturnSnippets.ConversationInput>, CancellationToken, Task>? beforeTurn = null)
     {
         return await CreateTestServerAsync<Snippets.SampleResilientMultiturnSnippets.ResilientMultiturnHandler>(
             services =>
@@ -2117,10 +2195,17 @@ public partial class SampleEndToEndTests
                 services.AddResilientMultiTurnTask<Snippets.SampleResilientMultiturnSnippets.ConversationInput,
                                       Snippets.SampleResilientMultiturnSnippets.ConversationOutput>(
                         "conversation",
-                        (ctx, ct) => Snippets.SampleResilientMultiturnSnippets.RunConversationTurnAsync(
-                            ctx,
-                            (history, msg, c) => Task.FromResult($"Turn reply: You said \"{msg}\""),
-                            ct),
+                        async (ctx, ct) =>
+                        {
+                            if (beforeTurn is not null)
+                            {
+                                await beforeTurn(ctx, ct);
+                            }
+                            return await Snippets.SampleResilientMultiturnSnippets.RunConversationTurnAsync(
+                                ctx,
+                                (history, msg, c) => Task.FromResult($"Turn reply: You said \"{msg}\""),
+                                ct);
+                        },
                         steerable: true);
             });
     }
@@ -2152,6 +2237,8 @@ public partial class SampleEndToEndTests
         builder.WebHost.UseTestServer();
         builder.Services.AddInvocationsServer();
         builder.Services.AddScoped<InvocationHandler, THandler>();
+        string taskStoreRoot = Path.Combine(Path.GetTempPath(), "invocations-sample-tasks-" + Guid.NewGuid().ToString("N"));
+        builder.Services.AddSingleton<ITaskStore>(new LocalTaskStore(taskStoreRoot));
         configureServices?.Invoke(builder.Services);
 
         var app = builder.Build();
@@ -2165,11 +2252,15 @@ public partial class SampleEndToEndTests
             app.MapInvocationsServer();
             await app.StartAsync();
 
-            return new TestEnv(app);
+            return new TestEnv(app, taskStoreRoot);
         }
         catch
         {
             await app.DisposeAsync();
+            if (Directory.Exists(taskStoreRoot))
+            {
+                Directory.Delete(taskStoreRoot, recursive: true);
+            }
             throw;
         }
     }
@@ -2180,10 +2271,12 @@ public partial class SampleEndToEndTests
     private sealed class TestEnv : IAsyncDisposable
     {
         private readonly WebApplication _app;
+        private readonly string _taskStoreRoot;
 
-        public TestEnv(WebApplication app)
+        public TestEnv(WebApplication app, string taskStoreRoot)
         {
             _app = app;
+            _taskStoreRoot = taskStoreRoot;
             Client = app.GetTestClient();
         }
 
@@ -2203,6 +2296,10 @@ public partial class SampleEndToEndTests
             finally
             {
                 await _app.DisposeAsync();
+                if (Directory.Exists(_taskStoreRoot))
+                {
+                    Directory.Delete(_taskStoreRoot, recursive: true);
+                }
             }
         }
     }

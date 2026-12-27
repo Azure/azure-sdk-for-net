@@ -642,7 +642,7 @@ namespace Azure.ResourceManager.DataBox
             {
                 CancellationToken = cancellationToken
             };
-            return new UnencryptedCredentialsAsyncCollectionResultOfT(
+            return new JobResources.GetCredentialsAsyncCollectionResultOfT(
                 _jobResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -680,7 +680,7 @@ namespace Azure.ResourceManager.DataBox
             {
                 CancellationToken = cancellationToken
             };
-            return new UnencryptedCredentialsCollectionResultOfT(
+            return new JobResources.GetCredentialsCollectionResultOfT(
                 _jobResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

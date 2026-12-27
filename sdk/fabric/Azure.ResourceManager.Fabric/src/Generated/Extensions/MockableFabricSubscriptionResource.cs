@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Fabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FabricCapacityData, FabricCapacityResource>(new FabricCapacityDataAsync0CollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFabricSubscriptionResource.GetFabricCapacities"), data => new FabricCapacityResource(Client, data));
+            return new AsyncPageableWrapper<FabricCapacityData, FabricCapacityResource>(new FabricCapacities.GetBySubscriptionAsyncCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFabricSubscriptionResource.GetFabricCapacities"), data => new FabricCapacityResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.Fabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FabricCapacityData, FabricCapacityResource>(new FabricCapacityData0CollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFabricSubscriptionResource.GetFabricCapacities"), data => new FabricCapacityResource(Client, data));
+            return new PageableWrapper<FabricCapacityData, FabricCapacityResource>(new FabricCapacities.GetBySubscriptionCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFabricSubscriptionResource.GetFabricCapacities"), data => new FabricCapacityResource(Client, data));
         }
 
         /// <summary>
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.Fabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new FabricSkuDetailsForNewCapacityAsyncCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFabricSubscriptionResource.GetSkusFabricCapacities");
+            return new FabricCapacities.GetSkusFabricCapacitiesAsyncCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFabricSubscriptionResource.GetSkusFabricCapacities");
         }
 
         /// <summary>
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.Fabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new FabricSkuDetailsForNewCapacityCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFabricSubscriptionResource.GetSkusFabricCapacities");
+            return new FabricCapacities.GetSkusFabricCapacitiesCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableFabricSubscriptionResource.GetSkusFabricCapacities");
         }
 
         /// <summary>
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Fabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new FabricCapacitiesQuotaAsyncCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableFabricSubscriptionResource.GetUsages");
+            return new FabricCapacities.GetUsagesAsyncCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableFabricSubscriptionResource.GetUsages");
         }
 
         /// <summary>
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.Fabric.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new FabricCapacitiesQuotaCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableFabricSubscriptionResource.GetUsages");
+            return new FabricCapacities.GetUsagesCollectionResultOfT(FabricCapacitiesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableFabricSubscriptionResource.GetUsages");
         }
     }
 }

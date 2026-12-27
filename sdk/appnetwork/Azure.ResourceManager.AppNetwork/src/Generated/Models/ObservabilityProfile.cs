@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.AppNetwork.Models
         internal MetricsProfile Metrics { get; set; }
 
         /// <summary> Metrics endpoint URL. </summary>
-        public string MetricsEndpoint
+        public Uri MetricsEndpoint
         {
             get
             {

@@ -16,11 +16,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
     /// <summary> Properties of a capability enabled for a workload space. </summary>
     public partial class WorkloadCapabilityProperties : IJsonModel<WorkloadCapabilityProperties>
     {
-        /// <summary> Initializes a new instance of <see cref="WorkloadCapabilityProperties"/> for deserialization. </summary>
-        internal WorkloadCapabilityProperties()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual WorkloadCapabilityProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -79,17 +74,35 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             {
                 throw new FormatException($"The model {nameof(WorkloadCapabilityProperties)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("versionPolicy"u8);
-            writer.WriteStringValue(VersionPolicy.ToString());
-            if (options.Format != "W" && Optional.IsDefined(EffectiveVersion))
+            if (Optional.IsDefined(VersionPolicy))
             {
-                writer.WritePropertyName("effectiveVersion"u8);
-                writer.WriteStringValue(EffectiveVersion);
+                writer.WritePropertyName("versionPolicy"u8);
+                writer.WriteStringValue(VersionPolicy.Value.ToString());
+            }
+            if (Optional.IsCollectionDefined(Settings))
+            {
+                writer.WritePropertyName("settings"u8);
+                writer.WriteStartArray();
+                foreach (WorkloadCapabilitySetting item in Settings)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(State))
+            {
+                writer.WritePropertyName("state"u8);
+                writer.WriteStringValue(State.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(Message))
+            {
+                writer.WritePropertyName("message"u8);
+                writer.WriteStringValue(Message);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -133,20 +146,35 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             {
                 return null;
             }
-            WorkloadCapabilityVersionPolicy versionPolicy = default;
-            string effectiveVersion = default;
+            WorkloadCapabilityVersionPolicy? versionPolicy = default;
+            IList<WorkloadCapabilitySetting> settings = default;
             WorkloadManagerProvisioningState? provisioningState = default;
+            WorkloadCapabilityState? state = default;
+            string message = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("versionPolicy"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     versionPolicy = new WorkloadCapabilityVersionPolicy(prop.Value.GetString());
                     continue;
                 }
-                if (prop.NameEquals("effectiveVersion"u8))
+                if (prop.NameEquals("settings"u8))
                 {
-                    effectiveVersion = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<WorkloadCapabilitySetting> array = new List<WorkloadCapabilitySetting>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(WorkloadCapabilitySetting.DeserializeWorkloadCapabilitySetting(item, options));
+                    }
+                    settings = array;
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -158,12 +186,32 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                     provisioningState = new WorkloadManagerProvisioningState(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("state"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    state = new WorkloadCapabilityState(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("message"u8))
+                {
+                    message = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WorkloadCapabilityProperties(versionPolicy, effectiveVersion, provisioningState, additionalBinaryDataProperties);
+            return new WorkloadCapabilityProperties(
+                versionPolicy,
+                settings ?? new ChangeTrackingList<WorkloadCapabilitySetting>(),
+                provisioningState,
+                state,
+                message,
+                additionalBinaryDataProperties);
         }
     }
 }

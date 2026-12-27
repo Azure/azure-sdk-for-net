@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Updated the default API version to `2026-07-01` and added corresponding `ResourceVersions.V2026_07_01` constants.
+- Added `ResourceHealthEvent.AdvisorRecommendations` and `ResourceHealthEventOperationLink`.
+
 ### Breaking Changes
 
 ### Bugs Fixed

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BotData, BotResource>(new BotDataAsyncCollectionResultOfT(_botsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "BotCollection.GetAll"), data => new BotResource(Client, data));
+            return new AsyncPageableWrapper<BotData, BotResource>(new Bots.GetByResourceGroupAsyncCollectionResultOfT(_botsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "BotCollection.GetAll"), data => new BotResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BotData, BotResource>(new BotDataCollectionResultOfT(_botsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "BotCollection.GetAll"), data => new BotResource(Client, data));
+            return new PageableWrapper<BotData, BotResource>(new Bots.GetByResourceGroupCollectionResultOfT(_botsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "BotCollection.GetAll"), data => new BotResource(Client, data));
         }
 
         /// <summary>

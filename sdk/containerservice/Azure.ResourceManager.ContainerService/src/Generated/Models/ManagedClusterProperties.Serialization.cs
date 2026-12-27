@@ -332,6 +332,11 @@ namespace Azure.ResourceManager.ContainerService.Models
                 writer.WritePropertyName("hostedSystemProfile"u8);
                 writer.WriteObjectValue(HostedSystemProfile, options);
             }
+            if (Optional.IsDefined(ControlPlaneScalingProfile))
+            {
+                writer.WritePropertyName("controlPlaneScalingProfile"u8);
+                writer.WriteObjectValue(ControlPlaneScalingProfile, options);
+            }
             if (Optional.IsDefined(Status))
             {
                 writer.WritePropertyName("status"u8);
@@ -426,6 +431,7 @@ namespace Azure.ResourceManager.ContainerService.Models
             ManagedClusterAIToolchainOperatorProfile aiToolchainOperatorProfile = default;
             SchedulerProfile schedulerProfile = default;
             ManagedClusterHostedSystemProfile hostedSystemProfile = default;
+            ManagedClusterControlPlaneScalingProfile controlPlaneScalingProfile = default;
             ManagedClusterStatus status = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -837,6 +843,15 @@ namespace Azure.ResourceManager.ContainerService.Models
                     hostedSystemProfile = ManagedClusterHostedSystemProfile.DeserializeManagedClusterHostedSystemProfile(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("controlPlaneScalingProfile"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    controlPlaneScalingProfile = ManagedClusterControlPlaneScalingProfile.DeserializeManagedClusterControlPlaneScalingProfile(prop.Value, options);
+                    continue;
+                }
                 if (prop.NameEquals("status"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -899,6 +914,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 aiToolchainOperatorProfile,
                 schedulerProfile,
                 hostedSystemProfile,
+                controlPlaneScalingProfile,
                 status,
                 additionalBinaryDataProperties);
         }

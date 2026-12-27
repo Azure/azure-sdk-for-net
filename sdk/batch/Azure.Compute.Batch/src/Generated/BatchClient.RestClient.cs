@@ -16,11 +16,14 @@ namespace Azure.Compute.Batch
     public partial class BatchClient
     {
         private static ResponseClassifier _pipelineMessageClassifier200;
+        private static ResponseClassifier _pipelineMessageClassifier200404;
         private static ResponseClassifier _pipelineMessageClassifier201;
         private static ResponseClassifier _pipelineMessageClassifier202;
         private static ResponseClassifier _pipelineMessageClassifier204;
 
         private static ResponseClassifier PipelineMessageClassifier200 => _pipelineMessageClassifier200 ??= new StatusCodeClassifier(stackalloc ushort[] { 200 });
+
+        private static ResponseClassifier PipelineMessageClassifier200404 => _pipelineMessageClassifier200404 ??= new StatusCodeClassifier(stackalloc ushort[] { 200, 404 });
 
         private static ResponseClassifier PipelineMessageClassifier201 => _pipelineMessageClassifier201 ??= new StatusCodeClassifier(stackalloc ushort[] { 201 });
 
@@ -106,74 +109,6 @@ namespace Azure.Compute.Batch
             {
                 request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
             }
-            request.Headers.SetValue("Accept", "application/json");
-            request.Headers.SetValue("return-client-request-id", "true");
-            request.Headers.SetValue("client-request-id", request.ClientRequestId);
-            return message;
-        }
-
-        internal HttpMessage CreateGetPoolUsageMetricsRequest(TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)
-        {
-            RawRequestUriBuilder uri = new RawRequestUriBuilder();
-            uri.Reset(_endpoint);
-            uri.AppendPath("/poolusagemetrics", false);
-            if (_apiVersion != null)
-            {
-                uri.AppendQuery("api-version", _apiVersion, true);
-            }
-            if (timeout != null)
-            {
-                uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
-            }
-            if (maxResults != null)
-            {
-                uri.AppendQuery("maxresults", TypeFormatters.ConvertToString(maxResults), true);
-            }
-            if (starttime != null)
-            {
-                uri.AppendQuery("startTime", TypeFormatters.ConvertToString(starttime, SerializationFormat.DateTime_RFC3339), true);
-            }
-            if (endtime != null)
-            {
-                uri.AppendQuery("endtime", TypeFormatters.ConvertToString(endtime, SerializationFormat.DateTime_RFC3339), true);
-            }
-            if (filter != null)
-            {
-                uri.AppendQuery("$filter", filter, true);
-            }
-            HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200);
-            Request request = message.Request;
-            request.Uri = uri;
-            request.Method = RequestMethod.Get;
-            if (requestOn != null)
-            {
-                request.Headers.SetValue("ocp-date", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));
-            }
-            request.Headers.SetValue("Accept", "application/json");
-            request.Headers.SetValue("return-client-request-id", "true");
-            request.Headers.SetValue("client-request-id", request.ClientRequestId);
-            return message;
-        }
-
-        internal HttpMessage CreateNextGetPoolUsageMetricsRequest(Uri nextPage, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)
-        {
-            RawRequestUriBuilder uri = new RawRequestUriBuilder();
-            if (nextPage.IsAbsoluteUri)
-            {
-                uri.Reset(nextPage);
-            }
-            else
-            {
-                uri.Reset(new Uri(_endpoint, nextPage));
-            }
-            if (_apiVersion != null)
-            {
-                uri.UpdateQuery("api-version", _apiVersion);
-            }
-            HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200);
-            Request request = message.Request;
-            request.Uri = uri;
-            request.Method = RequestMethod.Get;
             request.Headers.SetValue("Accept", "application/json");
             request.Headers.SetValue("return-client-request-id", "true");
             request.Headers.SetValue("client-request-id", request.ClientRequestId);
@@ -321,7 +256,7 @@ namespace Azure.Compute.Batch
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200);
+            HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200404);
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
@@ -1277,7 +1212,7 @@ namespace Azure.Compute.Batch
             {
                 uri.AppendQuery("timeOut", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);
             }
-            HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200);
+            HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200404);
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;

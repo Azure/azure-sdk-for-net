@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AttachedNetworkConnectionData, AttachedNetworkConnectionResource>(new AttachedNetworkConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AttachedNetworkConnectionData, AttachedNetworkConnectionResource>(new AttachedNetworks.ListByDevCenterAsyncCollectionResultOfT(
                 _attachedNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AttachedNetworkConnectionData, AttachedNetworkConnectionResource>(new AttachedNetworkConnectionDataCollectionResultOfT(
+            return new PageableWrapper<AttachedNetworkConnectionData, AttachedNetworkConnectionResource>(new AttachedNetworks.ListByDevCenterCollectionResultOfT(
                 _attachedNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

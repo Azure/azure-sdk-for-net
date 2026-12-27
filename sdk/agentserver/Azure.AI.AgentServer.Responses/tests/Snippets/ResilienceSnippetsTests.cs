@@ -10,6 +10,9 @@ using Azure.AI.AgentServer.Responses.Models;
 using Azure.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
+using OpenAI.Responses;
+
+#pragma warning disable AAAS004 // Samples persist state with the experimental FoundryStateStore.
 
 namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 {
@@ -57,7 +60,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
             // Resilient background responses are composed on the Core durable-task /
             // event-stream primitives; enabling the option is all the handler needs.
             AgentHost.CreateBuilder()
-                .AddResponses<ResilientStreamingHandler>(o => o.ResilientBackground = true)
+                .AddResponses<ResilientStreamingHandler>(o => o.IsResilientBackgroundEnabled = true)
                 .Build()
                 .Run();
 
@@ -73,9 +76,23 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
             AgentHost.CreateBuilder()
                 .AddResponses<ResilientSteeringHandler>(o =>
                 {
-                    o.ResilientBackground = true;
-                    o.SteerableConversations = true;
+                    o.IsResilientBackgroundEnabled = true;
+                    o.IsSteeringEnabled = true;
                 })
+                .Build()
+                .Run();
+
+            #endregion
+        }
+
+        [Test]
+        [Explicit("Starts a blocking host; compiled as a snippet guard only.")]
+        public void StartServer_SteeringWithoutRecovery()
+        {
+            #region Snippet:Responses_Sample20_SteeringOnly_StartServer
+
+            AgentHost.CreateBuilder()
+                .AddResponses<ResilientSteeringHandler>(o => o.IsSteeringEnabled = true)
                 .Build()
                 .Run();
 
@@ -93,8 +110,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
             AgentHost.CreateBuilder()
                 .AddResponses<ResilientMultiTurnHandler>(o =>
                 {
-                    o.ResilientBackground = true;
-                    o.SteerableConversations = false;
+                    o.IsResilientBackgroundEnabled = true;
+                    o.IsSteeringEnabled = false;
                 })
                 .Build()
                 .Run();
@@ -111,8 +128,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
         {
             private static readonly string[] PhaseOrder = { "analyze", "generate", "refine" };
 
-            public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-                CreateResponse request,
+            public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+                CreateResponseOptions request,
                 ResponseContext context,
                 [EnumeratorCancellation] CancellationToken cancellationToken)
             {
@@ -154,7 +171,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     };
 
                     // Emit one complete message output item for this phase.
-                    foreach (var evt in stream.OutputItemMessage(text))
+                    foreach (var evt in stream.EmitOutputItemMessage(text))
                     {
                         yield return evt;
                     }
@@ -170,7 +187,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
             private static int NextPhaseIndex(ResponseContext context)
             {
                 int completedPhases = context.IsRecovery
-                    ? context.PersistedResponse?.Output?.Count ?? 0
+                    ? context.PersistedResponse?.OutputItems?.Count ?? 0
                     : 0;
                 return Math.Min(completedPhases, PhaseOrder.Length);
             }
@@ -186,8 +203,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
         {
             private static readonly DefaultAzureCredential s_credential = new();
 
-            public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-                CreateResponse request,
+            public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+                CreateResponseOptions request,
                 ResponseContext context,
                 [EnumeratorCancellation] CancellationToken cancellationToken)
             {
@@ -263,7 +280,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
 
                         // Steering pressure: end this turn cleanly with partial content so it is
                         // valid context for the superseding turn.
-                        foreach (var evt in stream.OutputItemMessage(partial.ToString()))
+                        foreach (var evt in stream.EmitOutputItemMessage(partial.ToString()))
                         {
                             yield return evt;
                         }
@@ -275,7 +292,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     partial.Append(word).Append(' ');
                 }
 
-                foreach (var evt in stream.OutputItemMessage(partial.ToString()))
+                foreach (var evt in stream.EmitOutputItemMessage(partial.ToString()))
                 {
                     yield return evt;
                 }
@@ -294,8 +311,8 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
         {
             private static readonly DefaultAzureCredential s_credential = new();
 
-            public override IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-                CreateResponse request,
+            public override IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+                CreateResponseOptions request,
                 ResponseContext context,
                 CancellationToken cancellationToken)
             {
@@ -364,7 +381,7 @@ namespace Azure.AI.AgentServer.Responses.Tests.Snippets
                     }
 
                     // Framework-managed conversation history.
-                    IReadOnlyList<OutputItem> history = await context.GetHistoryAsync(ct);
+                    IReadOnlyList<ResponseItem> history = await context.GetHistoryAsync(ct);
 
                     string reply =
                         $"Turn {turnCount}: You said '{inputText}'. " +

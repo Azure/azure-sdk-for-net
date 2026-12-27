@@ -7,6 +7,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.AI.Extensions.OpenAI;
+using OpenAI.Responses;
 
 namespace Azure.AI.Projects.Agents
 {
@@ -15,6 +16,7 @@ namespace Azure.AI.Projects.Agents
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         protected override ToolboxTool PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
@@ -29,8 +31,10 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(FileSearchToolboxTool)} does not support reading '{options.Format}' format.");
             }
         }
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
@@ -42,28 +46,38 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(FileSearchToolboxTool)} does not support writing '{options.Format}' format.");
             }
         }
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         BinaryData IPersistableModel<FileSearchToolboxTool>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         FileSearchToolboxTool IPersistableModel<FileSearchToolboxTool>.Create(BinaryData data, ModelReaderWriterOptions options) => (FileSearchToolboxTool)PersistableModelCreateCore(data, options);
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         string IPersistableModel<FileSearchToolboxTool>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         void IJsonModel<FileSearchToolboxTool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
@@ -72,15 +86,15 @@ namespace Azure.AI.Projects.Agents
                 throw new FormatException($"The model {nameof(FileSearchToolboxTool)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsDefined(MaxNumResults))
+            if (Optional.IsDefined(MaxResultCount))
             {
                 writer.WritePropertyName("max_num_results"u8);
-                writer.WriteNumberValue(MaxNumResults.Value);
+                writer.WriteNumberValue(MaxResultCount.Value);
             }
             if (Optional.IsDefined(RankingOptions))
             {
                 writer.WritePropertyName("ranking_options"u8);
-                writer.WriteObjectValue<object>(RankingOptions, options);
+                writer.WriteObjectValue(RankingOptions, options);
             }
             if (Optional.IsDefined(Filters, _filtersIsDefined))
             {
@@ -117,13 +131,17 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteEndArray();
             }
         }
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         FileSearchToolboxTool IJsonModel<FileSearchToolboxTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FileSearchToolboxTool)JsonModelCreateCore(ref reader, options);
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         protected override ToolboxTool JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<FileSearchToolboxTool>)this).GetFormatFromOptions(options) : options.Format;
@@ -134,9 +152,11 @@ namespace Azure.AI.Projects.Agents
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return DeserializeFileSearchToolboxTool(document.RootElement, options);
         }
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         internal static FileSearchToolboxTool DeserializeFileSearchToolboxTool(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
@@ -148,8 +168,8 @@ namespace Azure.AI.Projects.Agents
             string description = default;
             IDictionary<string, ToolConfig> toolConfigs = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            long? maxNumResults = default;
-            object rankingOptions = default;
+            long? maxResultCount = default;
+            FileSearchToolRankingOptions rankingOptions = default;
             bool filtersIsDefined = false;
             BinaryData filters = default;
             IList<string> vectorStoreIds = default;
@@ -197,7 +217,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    maxNumResults = prop.Value.GetInt64();
+                    maxResultCount = prop.Value.GetInt64();
                     continue;
                 }
                 if (prop.NameEquals("ranking_options"u8))
@@ -206,7 +226,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    rankingOptions = prop.Value.GetObject();
+                    rankingOptions = ModelReaderWriter.Read<FileSearchToolRankingOptions>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsAgentsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("filters"u8))
@@ -252,7 +272,7 @@ namespace Azure.AI.Projects.Agents
                 description,
                 toolConfigs ?? new ChangeTrackingDictionary<string, ToolConfig>(),
                 additionalBinaryDataProperties,
-                maxNumResults,
+                maxResultCount,
                 rankingOptions,
                 filters,
                 vectorStoreIds ?? new ChangeTrackingList<string>())
@@ -260,5 +280,6 @@ namespace Azure.AI.Projects.Agents
                 _filtersIsDefined = filtersIsDefined
             };
         }
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
     }
 }

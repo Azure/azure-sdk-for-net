@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Generator.MgmtTypeSpec.Tests;
+using Azure.ResourceManager.Models;
 
 namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 {
@@ -28,14 +29,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="boolValue"> boolean value. </param>
         /// <param name="floatValue"> float value. </param>
         /// <param name="doubleValue"> double value. </param>
+        /// <param name="trackedResource"> Common ARM types used as properties must use framework deserialization. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BarProperties(Uri serviceUri, string something, bool? boolValue, float? floatValue, double? doubleValue, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BarProperties(Uri serviceUri, string something, bool? boolValue, float? floatValue, double? doubleValue, TrackedResourceData trackedResource, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ServiceUri = serviceUri;
             Something = something;
             BoolValue = boolValue;
             FloatValue = floatValue;
             DoubleValue = doubleValue;
+            TrackedResource = trackedResource;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -58,5 +61,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <summary> double value. </summary>
         [WirePath("doubleValue")]
         public double? DoubleValue { get; set; }
+
+        /// <summary> Common ARM types used as properties must use framework deserialization. </summary>
+        [WirePath("trackedResource")]
+        public TrackedResourceData TrackedResource { get; set; }
     }
 }

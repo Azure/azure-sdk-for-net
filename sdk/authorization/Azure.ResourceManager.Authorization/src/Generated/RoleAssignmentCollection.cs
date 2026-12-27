@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignmentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignments.GetForScopeAsyncCollectionResultOfT(
                 _roleAssignmentsRestClient,
                 Id.ToString(),
                 filter,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignmentDataCollectionResultOfT(
+            return new PageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignments.GetForScopeCollectionResultOfT(
                 _roleAssignmentsRestClient,
                 Id.ToString(),
                 filter,

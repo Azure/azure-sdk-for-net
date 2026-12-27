@@ -13,7 +13,6 @@ using Azure.ResourceManager.WorkloadOrchestration;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
-    /// <summary> The updatable properties of the ConfigTemplate. </summary>
     internal partial class ConfigTemplateUpdateProperties : IJsonModel<ConfigTemplateUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>

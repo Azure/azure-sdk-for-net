@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DisconnectedOperationsHardwareSettingData, DisconnectedOperationsHardwareSettingResource>(new DisconnectedOperationsHardwareSettingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DisconnectedOperationsHardwareSettingData, DisconnectedOperationsHardwareSettingResource>(new HardwareSettings.GetByParentAsyncCollectionResultOfT(
                 _hardwareSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DisconnectedOperationsHardwareSettingData, DisconnectedOperationsHardwareSettingResource>(new DisconnectedOperationsHardwareSettingDataCollectionResultOfT(
+            return new PageableWrapper<DisconnectedOperationsHardwareSettingData, DisconnectedOperationsHardwareSettingResource>(new HardwareSettings.GetByParentCollectionResultOfT(
                 _hardwareSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

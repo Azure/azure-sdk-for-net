@@ -746,8 +746,8 @@ namespace Azure.Generator.Mgmt.Tests
             var requestParam = new ParameterProvider("testParam", $"", typeof(string));
             requestParam.Update(wireInfo: new WireInformation(default, "testParam"));
 
-            // Method parameter is a nullable enum type
-            var nullableEnumType = new CSharpType(typeof(DayOfWeek), isNullable: true);
+            // Method parameter is a nullable extensible enum type (IsStruct=true)
+            var nullableEnumType = CreateExtensibleEnumCSharpType("TestExtensibleEnum", "TestNs", isNullable: true);
             var methodParam = new ParameterProvider("testParam", $"", nullableEnumType);
             methodParam.Update(wireInfo: new WireInformation(default, "testParam"));
 
@@ -775,8 +775,9 @@ namespace Azure.Generator.Mgmt.Tests
             var requestParam = new ParameterProvider("testParam", $"", typeof(string));
             requestParam.Update(wireInfo: new WireInformation(default, "testParam"));
 
-            // Method parameter is a non-nullable enum type
-            var methodParam = new ParameterProvider("testParam", $"", typeof(DayOfWeek));
+            // Method parameter is a non-nullable extensible enum type (IsStruct=true)
+            var enumType = CreateExtensibleEnumCSharpType("TestExtensibleEnum", "TestNs", isNullable: false);
+            var methodParam = new ParameterProvider("testParam", $"", enumType);
             methodParam.Update(wireInfo: new WireInformation(default, "testParam"));
 
             var contextVariable = new VariableExpression(typeof(RequestContext), "context");

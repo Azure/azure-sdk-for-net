@@ -13,7 +13,6 @@ using Azure.ResourceManager.OracleDatabase;
 
 namespace Azure.ResourceManager.OracleDatabase.Models
 {
-    /// <summary> The updatable properties of the DbSystem. </summary>
     internal partial class DBSystemUpdateProperties : IJsonModel<DBSystemUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>

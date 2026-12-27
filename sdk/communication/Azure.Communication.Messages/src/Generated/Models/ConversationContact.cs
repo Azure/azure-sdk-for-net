@@ -43,6 +43,6 @@ namespace Azure.Communication.Messages
         public string Id { get; set; }
 
         /// <summary> Type of message platform (e.g., WhatsApp). </summary>
-        internal MessagePlatformKind Kind { get; set; }
+        public MessagePlatformKind Kind { get; internal set; }
     }
 }

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerAppDaprComponentData, ContainerAppConnectedEnvironmentDaprComponentResource>(new ContainerAppDaprComponentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerAppDaprComponentData, ContainerAppConnectedEnvironmentDaprComponentResource>(new ContainerAppConnectedEnvironmentDaprComponents.GetAllAsyncCollectionResultOfT(
                 _containerAppConnectedEnvironmentDaprComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerAppDaprComponentData, ContainerAppConnectedEnvironmentDaprComponentResource>(new ContainerAppDaprComponentDataCollectionResultOfT(
+            return new PageableWrapper<ContainerAppDaprComponentData, ContainerAppConnectedEnvironmentDaprComponentResource>(new ContainerAppConnectedEnvironmentDaprComponents.GetAllCollectionResultOfT(
                 _containerAppConnectedEnvironmentDaprComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

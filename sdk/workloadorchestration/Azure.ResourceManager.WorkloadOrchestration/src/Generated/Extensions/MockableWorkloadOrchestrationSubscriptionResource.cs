@@ -31,6 +31,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         private Diagnostics _diagnosticsRestClient;
         private ClientDiagnostics _contextsClientDiagnostics;
         private Contexts _contextsRestClient;
+        private ClientDiagnostics _solutionDeploymentsClientDiagnostics;
+        private SolutionDeployments _solutionDeploymentsRestClient;
 
         /// <summary> Initializes a new instance of MockableWorkloadOrchestrationSubscriptionResource for mocking. </summary>
         protected MockableWorkloadOrchestrationSubscriptionResource()
@@ -46,27 +48,31 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
 
         private ClientDiagnostics SchemasClientDiagnostics => _schemasClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.WorkloadOrchestration.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Schemas SchemasRestClient => _schemasRestClient ??= new Schemas(SchemasClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/schemas", out string apiVersion) ? apiVersion : "2025-06-01");
+        private Schemas SchemasRestClient => _schemasRestClient ??= new Schemas(SchemasClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/schemas", out string apiVersion) ? apiVersion : "2026-05-01-preview");
 
         private ClientDiagnostics TargetsClientDiagnostics => _targetsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.WorkloadOrchestration.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Targets TargetsRestClient => _targetsRestClient ??= new Targets(TargetsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/targets", out string apiVersion0) ? apiVersion0 : "2025-06-01");
+        private Targets TargetsRestClient => _targetsRestClient ??= new Targets(TargetsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/targets", out string apiVersion0) ? apiVersion0 : "2026-05-01-preview");
 
         private ClientDiagnostics SolutionTemplatesClientDiagnostics => _solutionTemplatesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.WorkloadOrchestration.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private SolutionTemplates SolutionTemplatesRestClient => _solutionTemplatesRestClient ??= new SolutionTemplates(SolutionTemplatesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/solutionTemplates", out string apiVersion1) ? apiVersion1 : "2025-06-01");
+        private SolutionTemplates SolutionTemplatesRestClient => _solutionTemplatesRestClient ??= new SolutionTemplates(SolutionTemplatesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/solutionTemplates", out string apiVersion1) ? apiVersion1 : "2026-05-01-preview");
 
         private ClientDiagnostics ConfigTemplatesClientDiagnostics => _configTemplatesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.WorkloadOrchestration.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ConfigTemplates ConfigTemplatesRestClient => _configTemplatesRestClient ??= new ConfigTemplates(ConfigTemplatesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/configTemplates", out string apiVersion2) ? apiVersion2 : "2025-06-01");
+        private ConfigTemplates ConfigTemplatesRestClient => _configTemplatesRestClient ??= new ConfigTemplates(ConfigTemplatesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/configTemplates", out string apiVersion2) ? apiVersion2 : "2026-05-01-preview");
 
         private ClientDiagnostics DiagnosticsClientDiagnostics => _diagnosticsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.WorkloadOrchestration.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Diagnostics DiagnosticsRestClient => _diagnosticsRestClient ??= new Diagnostics(DiagnosticsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/diagnostics", out string apiVersion3) ? apiVersion3 : "2025-06-01");
+        private Diagnostics DiagnosticsRestClient => _diagnosticsRestClient ??= new Diagnostics(DiagnosticsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/diagnostics", out string apiVersion3) ? apiVersion3 : "2026-05-01-preview");
 
         private ClientDiagnostics ContextsClientDiagnostics => _contextsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.WorkloadOrchestration.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Contexts ContextsRestClient => _contextsRestClient ??= new Contexts(ContextsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/contexts", out string apiVersion4) ? apiVersion4 : "2025-06-01");
+        private Contexts ContextsRestClient => _contextsRestClient ??= new Contexts(ContextsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/contexts", out string apiVersion4) ? apiVersion4 : "2026-05-01-preview");
+
+        private ClientDiagnostics SolutionDeploymentsClientDiagnostics => _solutionDeploymentsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.WorkloadOrchestration.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private SolutionDeployments SolutionDeploymentsRestClient => _solutionDeploymentsRestClient ??= new SolutionDeployments(SolutionDeploymentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/solutionDeployments", out string apiVersion5) ? apiVersion5 : "2026-05-01-preview");
 
         /// <summary>
         /// List by subscription
@@ -81,7 +87,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -93,7 +99,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeSchemaData, EdgeSchemaResource>(new EdgeSchemaDataAsync0CollectionResultOfT(SchemasRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeSchemas"), data => new EdgeSchemaResource(Client, data));
+            return new AsyncPageableWrapper<EdgeSchemaData, EdgeSchemaResource>(new Schemas.GetBySubscriptionAsyncCollectionResultOfT(SchemasRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeSchemas"), data => new EdgeSchemaResource(Client, data));
         }
 
         /// <summary>
@@ -109,7 +115,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -121,7 +127,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeSchemaData, EdgeSchemaResource>(new EdgeSchemaData0CollectionResultOfT(SchemasRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeSchemas"), data => new EdgeSchemaResource(Client, data));
+            return new PageableWrapper<EdgeSchemaData, EdgeSchemaResource>(new Schemas.GetBySubscriptionCollectionResultOfT(SchemasRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeSchemas"), data => new EdgeSchemaResource(Client, data));
         }
 
         /// <summary>
@@ -137,7 +143,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -149,7 +155,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeTargetData, EdgeTargetResource>(new EdgeTargetDataAsync0CollectionResultOfT(TargetsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeTargets"), data => new EdgeTargetResource(Client, data));
+            return new AsyncPageableWrapper<EdgeTargetData, EdgeTargetResource>(new Targets.GetBySubscriptionAsyncCollectionResultOfT(TargetsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeTargets"), data => new EdgeTargetResource(Client, data));
         }
 
         /// <summary>
@@ -165,7 +171,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -177,7 +183,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeTargetData, EdgeTargetResource>(new EdgeTargetData0CollectionResultOfT(TargetsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeTargets"), data => new EdgeTargetResource(Client, data));
+            return new PageableWrapper<EdgeTargetData, EdgeTargetResource>(new Targets.GetBySubscriptionCollectionResultOfT(TargetsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeTargets"), data => new EdgeTargetResource(Client, data));
         }
 
         /// <summary>
@@ -193,7 +199,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -205,7 +211,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeSolutionTemplateData, EdgeSolutionTemplateResource>(new EdgeSolutionTemplateDataAsync0CollectionResultOfT(SolutionTemplatesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeSolutionTemplates"), data => new EdgeSolutionTemplateResource(Client, data));
+            return new AsyncPageableWrapper<EdgeSolutionTemplateData, EdgeSolutionTemplateResource>(new SolutionTemplates.GetBySubscriptionAsyncCollectionResultOfT(SolutionTemplatesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeSolutionTemplates"), data => new EdgeSolutionTemplateResource(Client, data));
         }
 
         /// <summary>
@@ -221,7 +227,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -233,7 +239,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeSolutionTemplateData, EdgeSolutionTemplateResource>(new EdgeSolutionTemplateData0CollectionResultOfT(SolutionTemplatesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeSolutionTemplates"), data => new EdgeSolutionTemplateResource(Client, data));
+            return new PageableWrapper<EdgeSolutionTemplateData, EdgeSolutionTemplateResource>(new SolutionTemplates.GetBySubscriptionCollectionResultOfT(SolutionTemplatesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeSolutionTemplates"), data => new EdgeSolutionTemplateResource(Client, data));
         }
 
         /// <summary>
@@ -249,7 +255,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -261,7 +267,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeConfigTemplateData, EdgeConfigTemplateResource>(new EdgeConfigTemplateDataAsync0CollectionResultOfT(ConfigTemplatesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeConfigTemplates"), data => new EdgeConfigTemplateResource(Client, data));
+            return new AsyncPageableWrapper<EdgeConfigTemplateData, EdgeConfigTemplateResource>(new ConfigTemplates.GetBySubscriptionAsyncCollectionResultOfT(ConfigTemplatesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeConfigTemplates"), data => new EdgeConfigTemplateResource(Client, data));
         }
 
         /// <summary>
@@ -277,7 +283,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -289,7 +295,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeConfigTemplateData, EdgeConfigTemplateResource>(new EdgeConfigTemplateData0CollectionResultOfT(ConfigTemplatesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeConfigTemplates"), data => new EdgeConfigTemplateResource(Client, data));
+            return new PageableWrapper<EdgeConfigTemplateData, EdgeConfigTemplateResource>(new ConfigTemplates.GetBySubscriptionCollectionResultOfT(ConfigTemplatesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeConfigTemplates"), data => new EdgeConfigTemplateResource(Client, data));
         }
 
         /// <summary>
@@ -305,7 +311,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -317,7 +323,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeDiagnosticData, EdgeDiagnosticResource>(new EdgeDiagnosticDataAsync0CollectionResultOfT(DiagnosticsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeDiagnostics"), data => new EdgeDiagnosticResource(Client, data));
+            return new AsyncPageableWrapper<EdgeDiagnosticData, EdgeDiagnosticResource>(new Diagnostics.GetBySubscriptionAsyncCollectionResultOfT(DiagnosticsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeDiagnostics"), data => new EdgeDiagnosticResource(Client, data));
         }
 
         /// <summary>
@@ -333,7 +339,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -345,7 +351,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeDiagnosticData, EdgeDiagnosticResource>(new EdgeDiagnosticData0CollectionResultOfT(DiagnosticsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeDiagnostics"), data => new EdgeDiagnosticResource(Client, data));
+            return new PageableWrapper<EdgeDiagnosticData, EdgeDiagnosticResource>(new Diagnostics.GetBySubscriptionCollectionResultOfT(DiagnosticsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeDiagnostics"), data => new EdgeDiagnosticResource(Client, data));
         }
 
         /// <summary>
@@ -361,7 +367,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -373,7 +379,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeContextData, EdgeContextResource>(new EdgeContextDataAsync0CollectionResultOfT(ContextsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeContexts"), data => new EdgeContextResource(Client, data));
+            return new AsyncPageableWrapper<EdgeContextData, EdgeContextResource>(new Contexts.GetBySubscriptionAsyncCollectionResultOfT(ContextsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeContexts"), data => new EdgeContextResource(Client, data));
         }
 
         /// <summary>
@@ -389,7 +395,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-06-01. </description>
+        /// <description> 2026-05-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -401,7 +407,63 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeContextData, EdgeContextResource>(new EdgeContextData0CollectionResultOfT(ContextsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeContexts"), data => new EdgeContextResource(Client, data));
+            return new PageableWrapper<EdgeContextData, EdgeContextResource>(new Contexts.GetBySubscriptionCollectionResultOfT(ContextsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetEdgeContexts"), data => new EdgeContextResource(Client, data));
+        }
+
+        /// <summary>
+        /// List by subscription
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Edge/solutionDeployments. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> SolutionDeployments_ListBySubscription. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-05-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="SolutionDeploymentResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<SolutionDeploymentResource> GetSolutionDeploymentsAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeployments.GetBySubscriptionAsyncCollectionResultOfT(SolutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetSolutionDeployments"), data => new SolutionDeploymentResource(Client, data));
+        }
+
+        /// <summary>
+        /// List by subscription
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Edge/solutionDeployments. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> SolutionDeployments_ListBySubscription. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-05-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="SolutionDeploymentResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<SolutionDeploymentResource> GetSolutionDeployments(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeployments.GetBySubscriptionCollectionResultOfT(SolutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetSolutionDeployments"), data => new SolutionDeploymentResource(Client, data));
         }
     }
 }

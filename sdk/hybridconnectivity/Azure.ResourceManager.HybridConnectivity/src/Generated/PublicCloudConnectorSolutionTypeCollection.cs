@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.HybridConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PublicCloudConnectorSolutionTypeData, PublicCloudConnectorSolutionTypeResource>(new PublicCloudConnectorSolutionTypeDataAsyncCollectionResultOfT(_solutionTypesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PublicCloudConnectorSolutionTypeCollection.GetAll"), data => new PublicCloudConnectorSolutionTypeResource(Client, data));
+            return new AsyncPageableWrapper<PublicCloudConnectorSolutionTypeData, PublicCloudConnectorSolutionTypeResource>(new SolutionTypes.GetByResourceGroupAsyncCollectionResultOfT(_solutionTypesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PublicCloudConnectorSolutionTypeCollection.GetAll"), data => new PublicCloudConnectorSolutionTypeResource(Client, data));
         }
 
         /// <summary>
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.HybridConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PublicCloudConnectorSolutionTypeData, PublicCloudConnectorSolutionTypeResource>(new PublicCloudConnectorSolutionTypeDataCollectionResultOfT(_solutionTypesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PublicCloudConnectorSolutionTypeCollection.GetAll"), data => new PublicCloudConnectorSolutionTypeResource(Client, data));
+            return new PageableWrapper<PublicCloudConnectorSolutionTypeData, PublicCloudConnectorSolutionTypeResource>(new SolutionTypes.GetByResourceGroupCollectionResultOfT(_solutionTypesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PublicCloudConnectorSolutionTypeCollection.GetAll"), data => new PublicCloudConnectorSolutionTypeResource(Client, data));
         }
 
         /// <summary>

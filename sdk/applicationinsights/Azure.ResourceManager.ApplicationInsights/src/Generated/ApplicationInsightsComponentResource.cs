@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -307,7 +307,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -359,7 +359,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -410,7 +410,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -675,7 +675,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetAnalyticsItemsAsyncCollectionResultOfT(
+            return new AnalyticsItems.GetAnalyticsItemsAsyncCollectionResultOfT(
                 _analyticsItemsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -721,7 +721,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetAnalyticsItemsCollectionResultOfT(
+            return new AnalyticsItems.GetAnalyticsItemsCollectionResultOfT(
                 _analyticsItemsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -875,7 +875,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceCreateAnnotationsAsyncCollectionResultOfT(
+            return new Annotations.CreateAnnotationsAsyncCollectionResultOfT(
                 _annotationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -918,7 +918,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceCreateAnnotationsCollectionResultOfT(
+            return new Annotations.CreateAnnotationsCollectionResultOfT(
                 _annotationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1058,7 +1058,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetAnnotationsAsyncCollectionResultOfT(
+            return new Annotations.GetAnnotationsAsyncCollectionResultOfT2(
                 _annotationsRestClient,
                 Id.ResourceGroupName,
                 Guid.Parse(Id.SubscriptionId),
@@ -1102,7 +1102,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetAnnotationsCollectionResultOfT(
+            return new Annotations.GetAnnotationsCollectionResultOfT2(
                 _annotationsRestClient,
                 Id.ResourceGroupName,
                 Guid.Parse(Id.SubscriptionId),
@@ -1148,7 +1148,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsAnnotationAsyncCollectionResultOfT(
+            return new Annotations.GetAnnotationsAsyncCollectionResultOfT(
                 _annotationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1195,7 +1195,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsAnnotationCollectionResultOfT(
+            return new Annotations.GetAnnotationsCollectionResultOfT(
                 _annotationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1551,7 +1551,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentApiKeyAsyncCollectionResultOfT(
+            return new APIKeys.GetApiKeysAsyncCollectionResultOfT(
                 _apiKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1589,7 +1589,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentApiKeyCollectionResultOfT(
+            return new APIKeys.GetApiKeysCollectionResultOfT(
                 _apiKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2119,7 +2119,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceCreateExportConfigurationsAsyncCollectionResultOfT(
+            return new ExportConfigurations.CreateExportConfigurationsAsyncCollectionResultOfT(
                 _exportConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2162,7 +2162,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceCreateExportConfigurationsCollectionResultOfT(
+            return new ExportConfigurations.CreateExportConfigurationsCollectionResultOfT(
                 _exportConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2413,7 +2413,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetExportConfigurationsAsyncCollectionResultOfT(
+            return new ExportConfigurations.GetExportConfigurationsAsyncCollectionResultOfT(
                 _exportConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2451,7 +2451,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetExportConfigurationsCollectionResultOfT(
+            return new ExportConfigurations.GetExportConfigurationsCollectionResultOfT(
                 _exportConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2705,7 +2705,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetProactiveDetectionConfigurationsAsyncCollectionResultOfT(
+            return new ProactiveDetectionConfigurations.GetProactiveDetectionConfigurationsAsyncCollectionResultOfT(
                 _proactiveDetectionConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2743,7 +2743,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetProactiveDetectionConfigurationsCollectionResultOfT(
+            return new ProactiveDetectionConfigurations.GetProactiveDetectionConfigurationsCollectionResultOfT(
                 _proactiveDetectionConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3293,7 +3293,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new WorkItemConfigurationAsyncCollectionResultOfT(
+            return new WorkItemConfigurations.GetWorkItemConfigurationsAsyncCollectionResultOfT(
                 _workItemConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3331,7 +3331,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new WorkItemConfigurationCollectionResultOfT(
+            return new WorkItemConfigurations.GetWorkItemConfigurationsCollectionResultOfT(
                 _workItemConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3465,7 +3465,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -3519,7 +3519,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -3571,7 +3571,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -3624,7 +3624,7 @@ namespace Azure.ResourceManager.ApplicationInsights
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2020-02-02. </description>
+        /// <description> 2025-01-23-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -4009,7 +4009,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetFavoritesAsyncCollectionResultOfT(
+            return new Favorites.GetFavoritesAsyncCollectionResultOfT(
                 _favoritesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4055,7 +4055,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentResourceGetFavoritesCollectionResultOfT(
+            return new Favorites.GetFavoritesCollectionResultOfT(
                 _favoritesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4207,7 +4207,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentWebTestLocationAsyncCollectionResultOfT(
+            return new WebTestLocations.GetWebTestLocationsAsyncCollectionResultOfT(
                 _webTestLocationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4245,7 +4245,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicationInsightsComponentWebTestLocationCollectionResultOfT(
+            return new WebTestLocations.GetWebTestLocationsCollectionResultOfT(
                 _webTestLocationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4283,7 +4283,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApplicationInsightsWebTestData, ApplicationInsightsWebTestResource>(new ApplicationInsightsWebTestDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<ApplicationInsightsWebTestData, ApplicationInsightsWebTestResource>(new WebTests.GetWebTestsAsyncCollectionResultOfT(
                 _webTestsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Name,
@@ -4321,7 +4321,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApplicationInsightsWebTestData, ApplicationInsightsWebTestResource>(new ApplicationInsightsWebTestData1CollectionResultOfT(
+            return new PageableWrapper<ApplicationInsightsWebTestData, ApplicationInsightsWebTestResource>(new WebTests.GetWebTestsCollectionResultOfT(
                 _webTestsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Name,

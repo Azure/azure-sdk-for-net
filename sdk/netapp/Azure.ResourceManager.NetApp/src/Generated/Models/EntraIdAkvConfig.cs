@@ -14,9 +14,6 @@ namespace Azure.ResourceManager.NetApp.Models
     /// <summary> Using AKV config, certificate will be fetched, which will contain private key &amp; public certificate, that correspond to the public certificate which is uploaded on the application created by customer. This will be used further for authentication. </summary>
     public partial class EntraIdAkvConfig
     {
-        /// <summary> Keeps track of any properties unknown to the library. </summary>
-        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
         /// <summary> Initializes a new instance of <see cref="EntraIdAkvConfig"/>. </summary>
         /// <param name="azureKeyVaultUri"> The Azure Key Vault URI where the Entra ID credentials are stored. </param>
         /// <param name="certificateName"> The name of the certificate in Azure Key Vault. </param>

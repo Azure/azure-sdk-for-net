@@ -30,8 +30,6 @@ namespace Azure.ResourceManager.ComputeLimit
     [ModelReaderWriterBuildable(typeof(ComputeLimitVmFamilyData))]
     [ModelReaderWriterBuildable(typeof(ComputeLimitVmFamilyProperties))]
     [ModelReaderWriterBuildable(typeof(ComputeLimitVmFamilyResource))]
-    [ModelReaderWriterBuildable(typeof(FeatureListResult))]
-    [ModelReaderWriterBuildable(typeof(GuestSubscriptionListResult))]
     [ModelReaderWriterBuildable(typeof(GuestSubscriptionProperties))]
     [ModelReaderWriterBuildable(typeof(MemberCap))]
     [ModelReaderWriterBuildable(typeof(MemberCapOverrideData))]
@@ -45,12 +43,10 @@ namespace Azure.ResourceManager.ComputeLimit
     [ModelReaderWriterBuildable(typeof(SharedLimitCapListResult))]
     [ModelReaderWriterBuildable(typeof(SharedLimitCapProperties))]
     [ModelReaderWriterBuildable(typeof(SharedLimitCapResource))]
-    [ModelReaderWriterBuildable(typeof(SharedLimitListResult))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(TrustedHostSubscriptionData))]
     [ModelReaderWriterBuildable(typeof(TrustedHostSubscriptionListResult))]
     [ModelReaderWriterBuildable(typeof(TrustedHostSubscriptionResource))]
-    [ModelReaderWriterBuildable(typeof(VmFamilyListResult))]
     public partial class AzureResourceManagerComputeLimitContext : ModelReaderWriterContext
     {
     }

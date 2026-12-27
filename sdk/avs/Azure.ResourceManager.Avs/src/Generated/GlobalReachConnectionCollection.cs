@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GlobalReachConnectionData, GlobalReachConnectionResource>(new GlobalReachConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GlobalReachConnectionData, GlobalReachConnectionResource>(new GlobalReachConnections.GetAllAsyncCollectionResultOfT(
                 _globalReachConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GlobalReachConnectionData, GlobalReachConnectionResource>(new GlobalReachConnectionDataCollectionResultOfT(
+            return new PageableWrapper<GlobalReachConnectionData, GlobalReachConnectionResource>(new GlobalReachConnections.GetAllCollectionResultOfT(
                 _globalReachConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

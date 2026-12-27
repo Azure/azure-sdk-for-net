@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The authentication info when auth_type is azureBlobStorageSinkConnector. </summary>
-    public partial class AzureBlobStorageSinkConnectorServiceInfo : ConnectorServiceTypeInfoBase
+    public partial class AzureBlobStorageSinkConnectorServiceInfo : ConfluentConnectorServiceTypeInfo
     {
         /// <summary> Initializes a new instance of <see cref="AzureBlobStorageSinkConnectorServiceInfo"/>. </summary>
         public AzureBlobStorageSinkConnectorServiceInfo() : base(ConnectorServiceType.AzureBlobStorageSinkConnector)

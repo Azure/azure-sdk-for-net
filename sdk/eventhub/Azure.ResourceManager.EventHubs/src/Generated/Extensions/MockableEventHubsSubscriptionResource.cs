@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.EventHubs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventHubsClusterData, EventHubsClusterResource>(new EventHubsClusterDataAsync0CollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetEventHubsClusters"), data => new EventHubsClusterResource(Client, data));
+            return new AsyncPageableWrapper<EventHubsClusterData, EventHubsClusterResource>(new Clusters.GetBySubscriptionAsyncCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetEventHubsClusters"), data => new EventHubsClusterResource(Client, data));
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.EventHubs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventHubsClusterData, EventHubsClusterResource>(new EventHubsClusterData0CollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetEventHubsClusters"), data => new EventHubsClusterResource(Client, data));
+            return new PageableWrapper<EventHubsClusterData, EventHubsClusterResource>(new Clusters.GetBySubscriptionCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetEventHubsClusters"), data => new EventHubsClusterResource(Client, data));
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.EventHubs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventHubsNamespaceData, EventHubsNamespaceResource>(new EventHubsNamespaceDataAsync0CollectionResultOfT(NamespacesRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetEventHubsNamespaces"), data => new EventHubsNamespaceResource(Client, data));
+            return new AsyncPageableWrapper<EventHubsNamespaceData, EventHubsNamespaceResource>(new Namespaces.GetAllAsyncCollectionResultOfT(NamespacesRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetEventHubsNamespaces"), data => new EventHubsNamespaceResource(Client, data));
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.EventHubs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventHubsNamespaceData, EventHubsNamespaceResource>(new EventHubsNamespaceData0CollectionResultOfT(NamespacesRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetEventHubsNamespaces"), data => new EventHubsNamespaceResource(Client, data));
+            return new PageableWrapper<EventHubsNamespaceData, EventHubsNamespaceResource>(new Namespaces.GetAllCollectionResultOfT(NamespacesRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetEventHubsNamespaces"), data => new EventHubsNamespaceResource(Client, data));
         }
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.EventHubs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableClusterAsyncCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetAvailableClusterRegionClusters");
+            return new Clusters.GetAvailableClusterRegionClustersAsyncCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetAvailableClusterRegionClusters");
         }
 
         /// <summary>
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.EventHubs.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableClusterCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetAvailableClusterRegionClusters");
+            return new Clusters.GetAvailableClusterRegionClustersCollectionResultOfT(ClustersRestClient, Id.SubscriptionId, context, "MockableEventHubsSubscriptionResource.GetAvailableClusterRegionClusters");
         }
 
         /// <summary>

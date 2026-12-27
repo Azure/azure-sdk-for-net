@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.BillingBenefits
     /// <summary>
     /// A class representing a collection of <see cref="FreeServicesResource"/> and their operations.
     /// Each <see cref="FreeServicesResource"/> in the collection will belong to the same instance of <see cref="ResourceGroupResource"/>.
-    /// To get a <see cref="FreeServicesCollection"/> instance call the GetFreeServices method from an instance of <see cref="ResourceGroupResource"/>.
+    /// To get a <see cref="FreeServicesCollection"/> instance call the GetAllFreeServices method from an instance of <see cref="ResourceGroupResource"/>.
     /// </summary>
     public partial class FreeServicesCollection : ArmCollection, IEnumerable<FreeServicesResource>, IAsyncEnumerable<FreeServicesResource>
     {
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServicesDataAsyncCollectionResultOfT(_freeServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FreeServicesCollection.GetAll"), data => new FreeServicesResource(Client, data));
+            return new AsyncPageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServices.GetByResourceGroupAsyncCollectionResultOfT(_freeServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FreeServicesCollection.GetAll"), data => new FreeServicesResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServicesDataCollectionResultOfT(_freeServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FreeServicesCollection.GetAll"), data => new FreeServicesResource(Client, data));
+            return new PageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServices.GetByResourceGroupCollectionResultOfT(_freeServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FreeServicesCollection.GetAll"), data => new FreeServicesResource(Client, data));
         }
 
         /// <summary>

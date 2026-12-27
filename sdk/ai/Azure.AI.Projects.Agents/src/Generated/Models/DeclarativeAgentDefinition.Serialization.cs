@@ -20,6 +20,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override ProjectsAgentDefinition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
@@ -34,8 +35,10 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(DeclarativeAgentDefinition)} does not support reading '{options.Format}' format.");
             }
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
@@ -47,28 +50,38 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(DeclarativeAgentDefinition)} does not support writing '{options.Format}' format.");
             }
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         BinaryData IPersistableModel<DeclarativeAgentDefinition>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         DeclarativeAgentDefinition IPersistableModel<DeclarativeAgentDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => (DeclarativeAgentDefinition)PersistableModelCreateCore(data, options);
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         string IPersistableModel<DeclarativeAgentDefinition>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         void IJsonModel<DeclarativeAgentDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
@@ -100,7 +113,7 @@ namespace Azure.AI.Projects.Agents
             {
                 writer.WritePropertyName("skills"u8);
                 writer.WriteStartArray();
-                foreach (SkillReference item in Skills)
+                foreach (AgentSkillReference item in Skills)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -141,6 +154,11 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (ResponseTool item in Tools)
                 {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
@@ -174,13 +192,17 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteEndObject();
             }
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         DeclarativeAgentDefinition IJsonModel<DeclarativeAgentDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (DeclarativeAgentDefinition)JsonModelCreateCore(ref reader, options);
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override ProjectsAgentDefinition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DeclarativeAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
@@ -191,9 +213,11 @@ namespace Azure.AI.Projects.Agents
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return DeserializeDeclarativeAgentDefinition(document.RootElement, options);
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal static DeclarativeAgentDefinition DeserializeDeclarativeAgentDefinition(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
@@ -207,7 +231,7 @@ namespace Azure.AI.Projects.Agents
             string model = default;
             bool instructionsIsDefined = false;
             string instructions = default;
-            IList<SkillReference> skills = default;
+            IList<AgentSkillReference> skills = default;
             bool temperatureIsDefined = false;
             float? temperature = default;
             bool topPIsDefined = false;
@@ -264,10 +288,10 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    List<SkillReference> array = new List<SkillReference>();
+                    List<AgentSkillReference> array = new List<AgentSkillReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SkillReference.DeserializeSkillReference(item, options));
+                        array.Add(AgentSkillReference.DeserializeAgentSkillReference(item, options));
                     }
                     skills = array;
                     continue;
@@ -344,7 +368,7 @@ namespace Azure.AI.Projects.Agents
                 harness,
                 model,
                 instructions,
-                skills ?? new ChangeTrackingList<SkillReference>(),
+                skills ?? new ChangeTrackingList<AgentSkillReference>(),
                 temperature,
                 topP,
                 reasoningOptions,
@@ -358,5 +382,6 @@ namespace Azure.AI.Projects.Agents
                 _topPIsDefined = topPIsDefined
             };
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
     }
 }

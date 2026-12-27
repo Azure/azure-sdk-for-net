@@ -46,7 +46,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="SessionLogEventKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SessionLogEventKind?(string value) => value == null ? null : new SessionLogEventKind(value);
+        public static implicit operator SessionLogEventKind?(string value) => value == null ? (SessionLogEventKind?)null : new SessionLogEventKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

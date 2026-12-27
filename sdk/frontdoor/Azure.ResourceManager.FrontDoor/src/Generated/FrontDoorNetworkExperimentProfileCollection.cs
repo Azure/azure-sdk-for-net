@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.FrontDoor
         internal FrontDoorNetworkExperimentProfileCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             _networkExperimentProfilesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.FrontDoor", FrontDoorNetworkExperimentProfileResource.ResourceType.Namespace, Diagnostics);
-            _networkExperimentProfilesRestClient = new NetworkExperimentProfiles(_networkExperimentProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/NetworkExperimentProfiles", out string networkExperimentProfilesApiVersionOverride) ? networkExperimentProfilesApiVersionOverride : "2025-11-01");
+            _networkExperimentProfilesRestClient = new NetworkExperimentProfiles(_networkExperimentProfilesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Network/NetworkExperimentProfiles", out string networkExperimentProfilesApiVersionOverride) ? networkExperimentProfilesApiVersionOverride : "2026-04-01");
             ValidateResourceId(id);
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FrontDoorNetworkExperimentProfileData, FrontDoorNetworkExperimentProfileResource>(new FrontDoorNetworkExperimentProfileDataAsyncCollectionResultOfT(_networkExperimentProfilesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorNetworkExperimentProfileCollection.GetAll"), data => new FrontDoorNetworkExperimentProfileResource(Client, data));
+            return new AsyncPageableWrapper<FrontDoorNetworkExperimentProfileData, FrontDoorNetworkExperimentProfileResource>(new NetworkExperimentProfiles.GetByResourceGroupAsyncCollectionResultOfT(_networkExperimentProfilesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorNetworkExperimentProfileCollection.GetAll"), data => new FrontDoorNetworkExperimentProfileResource(Client, data));
         }
 
         /// <summary>
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FrontDoorNetworkExperimentProfileData, FrontDoorNetworkExperimentProfileResource>(new FrontDoorNetworkExperimentProfileDataCollectionResultOfT(_networkExperimentProfilesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorNetworkExperimentProfileCollection.GetAll"), data => new FrontDoorNetworkExperimentProfileResource(Client, data));
+            return new PageableWrapper<FrontDoorNetworkExperimentProfileData, FrontDoorNetworkExperimentProfileResource>(new NetworkExperimentProfiles.GetByResourceGroupCollectionResultOfT(_networkExperimentProfilesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorNetworkExperimentProfileCollection.GetAll"), data => new FrontDoorNetworkExperimentProfileResource(Client, data));
         }
 
         /// <summary>
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -394,7 +394,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -451,7 +451,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -512,7 +512,7 @@ namespace Azure.ResourceManager.FrontDoor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-11-01. </description>
+        /// <description> 2026-04-01. </description>
         /// </item>
         /// </list>
         /// </summary>

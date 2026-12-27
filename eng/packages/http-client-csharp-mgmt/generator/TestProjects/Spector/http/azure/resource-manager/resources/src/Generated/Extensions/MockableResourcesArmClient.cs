@@ -35,7 +35,6 @@ namespace Azure.ResourceManager.Resources.Mocking
         /// <returns> Returns a <see cref="TopLevelTrackedResource"/> object. </returns>
         public virtual TopLevelTrackedResource GetTopLevelTrackedResource(ResourceIdentifier id)
         {
-            TopLevelTrackedResource.ValidateResourceId(id);
             return new TopLevelTrackedResource(Client, id);
         }
 
@@ -44,16 +43,21 @@ namespace Azure.ResourceManager.Resources.Mocking
         /// <returns> Returns a <see cref="NestedProxyResource"/> object. </returns>
         public virtual NestedProxyResource GetNestedProxyResource(ResourceIdentifier id)
         {
-            NestedProxyResource.ValidateResourceId(id);
             return new NestedProxyResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SingletonTrackedResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SingletonTrackedResource"/> object. </returns>
         public virtual SingletonTrackedResource GetSingletonTrackedResource(ResourceIdentifier id)
         {
-            SingletonTrackedResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SingletonTrackedResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new SingletonTrackedResource(Client, id);
         }
 
@@ -62,7 +66,6 @@ namespace Azure.ResourceManager.Resources.Mocking
         /// <returns> Returns a <see cref="ExtensionsResource"/> object. </returns>
         public virtual ExtensionsResource GetExtensionsResource(ResourceIdentifier id)
         {
-            ExtensionsResource.ValidateResourceId(id);
             return new ExtensionsResource(Client, id);
         }
 
@@ -107,7 +110,6 @@ namespace Azure.ResourceManager.Resources.Mocking
         /// <returns> Returns a <see cref="LocationResource"/> object. </returns>
         public virtual LocationResource GetLocationResource(ResourceIdentifier id)
         {
-            LocationResource.ValidateResourceId(id);
             return new LocationResource(Client, id);
         }
     }

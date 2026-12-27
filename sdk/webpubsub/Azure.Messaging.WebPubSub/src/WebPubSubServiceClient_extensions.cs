@@ -155,7 +155,7 @@ namespace Azure.Messaging.WebPubSub
         private WebPubSubServiceClient(Uri endpoint, string hub, WebPubSubServiceClientOptions options)
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
-            Argument.AssertNotNull(hub, nameof(hub));
+            ValidatePathParameter(hub, nameof(hub));
 
             _hub = hub;
             _endpoint = endpoint.AbsoluteUri;
@@ -634,7 +634,7 @@ namespace Azure.Messaging.WebPubSub
         /// <returns> The <see cref="Pageable{GroupMember}"/> from the service. </returns>
         public virtual Pageable<WebPubSubGroupMember> ListConnectionsInGroup(string group, int? maxpagesize = null, int? maxCount = null, string continuationToken = null)
         {
-            Argument.AssertNotNullOrEmpty(group, nameof(group));
+            ValidatePathParameter(group, nameof(group));
             HttpMessage FirstPageRequest(int? pageSizeHint) => CreateGetConnectionsInGroupsRequest(group, pageSizeHint, maxCount, continuationToken, null);
             HttpMessage NextPageRequest(int? pageSizeHint, string nextLink) => CreateGetConnectionsInGroupsNextPageRequest(nextLink, group, pageSizeHint, maxCount, continuationToken, null);
 
@@ -654,7 +654,7 @@ namespace Azure.Messaging.WebPubSub
         /// <returns> The <see cref="AsyncPageable{GroupMember}"/> from the service. </returns>
         public virtual AsyncPageable<WebPubSubGroupMember> ListConnectionsInGroupAsync(string group, int? maxpagesize = null, int? maxCount = null, string continuationToken = null)
         {
-            Argument.AssertNotNullOrEmpty(group, nameof(group));
+            ValidatePathParameter(group, nameof(group));
             HttpMessage FirstPageRequest(int? pageSizeHint) => CreateGetConnectionsInGroupsRequest(group, pageSizeHint, maxCount, continuationToken, null);
             HttpMessage NextPageRequest(int? pageSizeHint, string nextLink) => CreateGetConnectionsInGroupsNextPageRequest(nextLink, group, pageSizeHint, maxCount, continuationToken, null);
 

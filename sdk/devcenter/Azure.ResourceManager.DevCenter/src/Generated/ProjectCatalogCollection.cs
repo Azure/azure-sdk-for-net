@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterCatalogData, ProjectCatalogResource>(new DevCenterCatalogDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<DevCenterCatalogData, ProjectCatalogResource>(new ProjectCatalogs.GetAllAsyncCollectionResultOfT(
                 _projectCatalogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterCatalogData, ProjectCatalogResource>(new DevCenterCatalogData0CollectionResultOfT(
+            return new PageableWrapper<DevCenterCatalogData, ProjectCatalogResource>(new ProjectCatalogs.GetAllCollectionResultOfT(
                 _projectCatalogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

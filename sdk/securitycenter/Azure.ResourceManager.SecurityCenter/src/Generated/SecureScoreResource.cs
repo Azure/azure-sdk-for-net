@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new SecureScoreControlDetailsAsyncCollectionResultOfT(
+            return new SecureScoreControls.GetBySecureScoreAsyncCollectionResultOfT(
                 _secureScoreControlsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Name,
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new SecureScoreControlDetailsCollectionResultOfT(
+            return new SecureScoreControls.GetBySecureScoreCollectionResultOfT(
                 _secureScoreControlsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Name,

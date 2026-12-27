@@ -12,7 +12,7 @@ using Azure.ResourceManager.Network;
 namespace Azure.ResourceManager.Network.Models
 {
     /// <summary> Whether the rule is custom or default. </summary>
-    public readonly partial struct AdminRuleKind : IEquatable<AdminRuleKind>
+    internal readonly partial struct AdminRuleKind : IEquatable<AdminRuleKind>
     {
         private readonly string _value;
         /// <summary> Custom. </summary>
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Converts a string to a <see cref="AdminRuleKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AdminRuleKind?(string value) => value == null ? null : new AdminRuleKind(value);
+        public static implicit operator AdminRuleKind?(string value) => value == null ? (AdminRuleKind?)null : new AdminRuleKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

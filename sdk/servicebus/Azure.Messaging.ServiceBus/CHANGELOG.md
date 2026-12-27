@@ -12,6 +12,7 @@
 
 ### Bugs Fixed
 
+- Fixed a regression in `ServiceBusSessionProcessor` where losing a session link between receive calls caused repeated `ObjectDisposedException` errors and stopped further message receipt. The processor now retires the lost session receiver and accepts the session again. Automatic session lock renewal also stops after link loss, including while message handlers are still active. ([#63538](https://github.com/Azure/azure-sdk-for-net/issues/63538))
 - Fixed `CbsTokenProvider` ignoring `AccessToken.RefreshOn`. A token credential that asks to refresh before `ExpiresOn` is now called again at `RefreshOn`. The CBS token still reports `ExpiresOn` as the token's real expiration. ([#63612](https://github.com/Azure/azure-sdk-for-net/issues/63612))
 
 ### Other Changes

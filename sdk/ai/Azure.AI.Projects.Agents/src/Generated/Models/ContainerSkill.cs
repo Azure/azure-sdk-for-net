@@ -4,13 +4,12 @@
 
 using System;
 using System.Collections.Generic;
-using OpenAI;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// The ContainerSkill.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="InlineSkillParam"/> and <see cref="SkillReferenceParam"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="InlineSkill"/> and <see cref="SkillReference"/>.
     /// </summary>
     public abstract partial class ContainerSkill
     {
@@ -33,7 +32,7 @@ namespace Azure.AI.Projects.Agents
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal ContainerSkillType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public ContainerSkillType Type { get; internal set; }
     }
 }

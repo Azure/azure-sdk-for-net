@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual AsyncPageable<SlimPolicyMetadata> GetAllAsync(PolicyQuerySettings queryOptions = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyMetadataGetAllAsyncCollectionResultOfT(
+            return new PolicyMetadata.GetAllAsyncCollectionResultOfT(
                 PolicyMetadataRestClient, queryOptions?.Top,
                 context, "MockablePolicyInsightsTenantResource.GetAll");
         }
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual Pageable<SlimPolicyMetadata> GetAll(PolicyQuerySettings queryOptions = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyMetadataGetAllCollectionResultOfT(
+            return new PolicyMetadata.GetAllCollectionResultOfT(
                 PolicyMetadataRestClient, queryOptions?.Top,
                 context, "MockablePolicyInsightsTenantResource.GetAll");
         }

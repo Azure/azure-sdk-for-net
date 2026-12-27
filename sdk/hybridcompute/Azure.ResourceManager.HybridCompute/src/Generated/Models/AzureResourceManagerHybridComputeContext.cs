@@ -127,7 +127,6 @@ namespace Azure.ResourceManager.HybridCompute
     [ModelReaderWriterBuildable(typeof(MachineExtensionUpgrade))]
     [ModelReaderWriterBuildable(typeof(MachineInstallPatchesContent))]
     [ModelReaderWriterBuildable(typeof(MachineInstallPatchesResult))]
-    [ModelReaderWriterBuildable(typeof(MachineListResult))]
     [ModelReaderWriterBuildable(typeof(MachineProperties))]
     [ModelReaderWriterBuildable(typeof(MachineRunCommandInstanceView))]
     [ModelReaderWriterBuildable(typeof(MachineRunCommandProperties))]
@@ -158,6 +157,13 @@ namespace Azure.ResourceManager.HybridCompute
     [ModelReaderWriterBuildable(typeof(StorageProfile))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
+    [ModelReaderWriterBuildable(typeof(VmApplicationData))]
+    [ModelReaderWriterBuildable(typeof(VmApplicationInstanceView))]
+    [ModelReaderWriterBuildable(typeof(VmApplicationInstanceViewAction))]
+    [ModelReaderWriterBuildable(typeof(VmApplicationPatch))]
+    [ModelReaderWriterBuildable(typeof(VmApplicationProperties))]
+    [ModelReaderWriterBuildable(typeof(VmApplicationResource))]
+    [ModelReaderWriterBuildable(typeof(VmApplicationUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(VolumeLicenseDetails))]
     public partial class AzureResourceManagerHybridComputeContext : ModelReaderWriterContext
     {

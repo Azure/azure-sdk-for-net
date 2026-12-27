@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RelayAuthorizationRuleData, RelayNamespaceAuthorizationRuleResource>(new RelayAuthorizationRuleDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<RelayAuthorizationRuleData, RelayNamespaceAuthorizationRuleResource>(new Namespaces.GetAuthorizationRulesAsyncCollectionResultOfT(
                 _namespacesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Relay
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RelayAuthorizationRuleData, RelayNamespaceAuthorizationRuleResource>(new RelayAuthorizationRuleData1CollectionResultOfT(
+            return new PageableWrapper<RelayAuthorizationRuleData, RelayNamespaceAuthorizationRuleResource>(new Namespaces.GetAuthorizationRulesCollectionResultOfT(
                 _namespacesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

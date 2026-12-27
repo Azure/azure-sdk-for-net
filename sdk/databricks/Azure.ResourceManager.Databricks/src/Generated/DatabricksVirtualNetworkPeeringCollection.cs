@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Databricks
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatabricksVirtualNetworkPeeringData, DatabricksVirtualNetworkPeeringResource>(new DatabricksVirtualNetworkPeeringDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DatabricksVirtualNetworkPeeringData, DatabricksVirtualNetworkPeeringResource>(new VNetPeering.GetByWorkspaceAsyncCollectionResultOfT(
                 _vNetPeeringRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Databricks
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatabricksVirtualNetworkPeeringData, DatabricksVirtualNetworkPeeringResource>(new DatabricksVirtualNetworkPeeringDataCollectionResultOfT(
+            return new PageableWrapper<DatabricksVirtualNetworkPeeringData, DatabricksVirtualNetworkPeeringResource>(new VNetPeering.GetByWorkspaceCollectionResultOfT(
                 _vNetPeeringRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.Fabric
             {
                 CancellationToken = cancellationToken
             };
-            return new FabricSkuDetailsForExistingCapacityAsyncCollectionResultOfT(
+            return new FabricCapacities.GetSkusForCapacityAsyncCollectionResultOfT(
                 _fabricCapacitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.Fabric
             {
                 CancellationToken = cancellationToken
             };
-            return new FabricSkuDetailsForExistingCapacityCollectionResultOfT(
+            return new FabricCapacities.GetSkusForCapacityCollectionResultOfT(
                 _fabricCapacitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

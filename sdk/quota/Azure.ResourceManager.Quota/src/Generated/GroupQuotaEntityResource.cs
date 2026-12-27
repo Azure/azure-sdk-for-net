@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GroupQuotaRequestStatusData, GroupQuotaRequestStatusResource>(new GroupQuotaRequestStatusDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GroupQuotaRequestStatusData, GroupQuotaRequestStatusResource>(new GroupQuotasEntities.GetGroupQuotaLimitsRequestsAsyncCollectionResultOfT(
                 _groupQuotasEntitiesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -481,7 +481,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GroupQuotaRequestStatusData, GroupQuotaRequestStatusResource>(new GroupQuotaRequestStatusDataCollectionResultOfT(
+            return new PageableWrapper<GroupQuotaRequestStatusData, GroupQuotaRequestStatusResource>(new GroupQuotasEntities.GetGroupQuotaLimitsRequestsCollectionResultOfT(
                 _groupQuotasEntitiesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -526,7 +526,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new GroupQuotaResourceUsagesAsyncCollectionResultOfT(
+            return new GroupQuotasEntities.GetGroupQuotaUsagesAsyncCollectionResultOfT(
                 _groupQuotasEntitiesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -571,7 +571,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new GroupQuotaResourceUsagesCollectionResultOfT(
+            return new GroupQuotasEntities.GetGroupQuotaUsagesCollectionResultOfT(
                 _groupQuotasEntitiesRestClient,
                 Id.Parent.Name,
                 Id.Name,

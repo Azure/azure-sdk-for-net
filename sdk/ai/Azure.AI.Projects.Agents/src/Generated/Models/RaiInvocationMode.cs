@@ -53,7 +53,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="RaiInvocationMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RaiInvocationMode?(string value) => value == null ? null : new RaiInvocationMode(value);
+        public static implicit operator RaiInvocationMode?(string value) => value == null ? (RaiInvocationMode?)null : new RaiInvocationMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

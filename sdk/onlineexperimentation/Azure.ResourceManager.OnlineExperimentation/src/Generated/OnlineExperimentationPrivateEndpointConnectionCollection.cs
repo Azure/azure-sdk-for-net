@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OnlineExperimentationPrivateEndpointConnectionData, OnlineExperimentationPrivateEndpointConnectionResource>(new OnlineExperimentationPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OnlineExperimentationPrivateEndpointConnectionData, OnlineExperimentationPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.OnlineExperimentation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OnlineExperimentationPrivateEndpointConnectionData, OnlineExperimentationPrivateEndpointConnectionResource>(new OnlineExperimentationPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<OnlineExperimentationPrivateEndpointConnectionData, OnlineExperimentationPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

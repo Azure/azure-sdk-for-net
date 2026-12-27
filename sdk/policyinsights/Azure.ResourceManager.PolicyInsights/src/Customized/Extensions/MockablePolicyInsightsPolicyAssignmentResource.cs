@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             string diag = "MockablePolicyInsightsPolicyAssignmentResource.GetPolicyEventQueryResults";
             if (Id.ResourceGroupName != null)
             {
-                return new PolicyEventsGetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyEventsAsyncCollectionResultOfT(
+                return new PolicyEvents.GetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyEventsAsyncCollectionResultOfT(
                     PolicyEventsRestClient,
                     Id.SubscriptionId, Id.ResourceGroupName, policyEventType.ToString(), Id.Name,
                     policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
                     policyQuerySettings?.Apply, policyQuerySettings?.SkipToken,
                     context, diag);
             }
-            return new PolicyEventsGetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyEventsAsyncCollectionResultOfT(
+            return new PolicyEvents.GetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyEventsAsyncCollectionResultOfT(
                 PolicyEventsRestClient,
                 Id.SubscriptionId, policyEventType.ToString(), Id.Name,
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             string diag = "MockablePolicyInsightsPolicyAssignmentResource.GetPolicyEventQueryResults";
             if (Id.ResourceGroupName != null)
             {
-                return new PolicyEventsGetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyEventsCollectionResultOfT(
+                return new PolicyEvents.GetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyEventsCollectionResultOfT(
                     PolicyEventsRestClient,
                     Id.SubscriptionId, Id.ResourceGroupName, policyEventType.ToString(), Id.Name,
                     policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
                     policyQuerySettings?.Apply, policyQuerySettings?.SkipToken,
                     context, diag);
             }
-            return new PolicyEventsGetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyEventsCollectionResultOfT(
+            return new PolicyEvents.GetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyEventsCollectionResultOfT(
                 PolicyEventsRestClient,
                 Id.SubscriptionId, policyEventType.ToString(), Id.Name,
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             string diag = "MockablePolicyInsightsPolicyAssignmentResource.GetPolicyStateQueryResults";
             if (Id.ResourceGroupName != null)
             {
-                return new PolicyStatesGetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyStatesAsyncCollectionResultOfT(
+                return new PolicyStates.GetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyStatesAsyncCollectionResultOfT(
                     PolicyStatesRestClient,
                     Id.SubscriptionId, Id.ResourceGroupName, policyStateType.ToString(), Id.Name,
                     policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
                     policyQuerySettings?.Apply, policyQuerySettings?.SkipToken,
                     context, diag);
             }
-            return new PolicyStatesGetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyStatesAsyncCollectionResultOfT(
+            return new PolicyStates.GetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyStatesAsyncCollectionResultOfT(
                 PolicyStatesRestClient,
                 Id.SubscriptionId, policyStateType.ToString(), Id.Name,
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             string diag = "MockablePolicyInsightsPolicyAssignmentResource.GetPolicyStateQueryResults";
             if (Id.ResourceGroupName != null)
             {
-                return new PolicyStatesGetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyStatesCollectionResultOfT(
+                return new PolicyStates.GetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyStatesCollectionResultOfT(
                     PolicyStatesRestClient,
                     Id.SubscriptionId, Id.ResourceGroupName, policyStateType.ToString(), Id.Name,
                     policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
                     policyQuerySettings?.Apply, policyQuerySettings?.SkipToken,
                     context, diag);
             }
-            return new PolicyStatesGetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyStatesCollectionResultOfT(
+            return new PolicyStates.GetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyStatesCollectionResultOfT(
                 PolicyStatesRestClient,
                 Id.SubscriptionId, policyStateType.ToString(), Id.Name,
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             };
             if (Id.ResourceGroupName != null)
             {
-                return new PolicyStatesSummarizeForResourceGroupLevelPolicyAssignmentPolicyStatesAsyncCollectionResultOfT(
+                return new PolicyStates.SummarizeForResourceGroupLevelPolicyAssignmentPolicyStatesAsyncCollectionResultOfT(
                     PolicyStatesRestClient,
                     Id.SubscriptionId,
                     Id.ResourceGroupName,
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
                     context,
                     "MockablePolicyInsightsPolicyAssignmentResource.SummarizePolicyStates");
             }
-            return new PolicyStatesSummarizeForSubscriptionLevelPolicyAssignmentPolicyStatesAsyncCollectionResultOfT(
+            return new PolicyStates.SummarizeForSubscriptionLevelPolicyAssignmentPolicyStatesAsyncCollectionResultOfT(
                 PolicyStatesRestClient,
                 Id.SubscriptionId,
                 policyStateSummaryType.ToString(),
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             };
             if (Id.ResourceGroupName != null)
             {
-                return new PolicyStatesSummarizeForResourceGroupLevelPolicyAssignmentPolicyStatesCollectionResultOfT(
+                return new PolicyStates.SummarizeForResourceGroupLevelPolicyAssignmentPolicyStatesCollectionResultOfT(
                     PolicyStatesRestClient,
                     Id.SubscriptionId,
                     Id.ResourceGroupName,
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
                     context,
                     "MockablePolicyInsightsPolicyAssignmentResource.SummarizePolicyStates");
             }
-            return new PolicyStatesSummarizeForSubscriptionLevelPolicyAssignmentPolicyStatesCollectionResultOfT(
+            return new PolicyStates.SummarizeForSubscriptionLevelPolicyAssignmentPolicyStatesCollectionResultOfT(
                 PolicyStatesRestClient,
                 Id.SubscriptionId,
                 policyStateSummaryType.ToString(),

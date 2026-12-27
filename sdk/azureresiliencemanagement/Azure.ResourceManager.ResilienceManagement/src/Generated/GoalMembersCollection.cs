@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ResilienceManagement
     /// <summary>
     /// A class representing a collection of <see cref="GoalMembersResource"/> and their operations.
     /// Each <see cref="GoalMembersResource"/> in the collection will belong to the same instance of <see cref="GoalAssignmentResource"/>.
-    /// To get a <see cref="GoalMembersCollection"/> instance call the GetGoalMembers method from an instance of <see cref="GoalAssignmentResource"/>.
+    /// To get a <see cref="GoalMembersCollection"/> instance call the GetAllGoalMembers method from an instance of <see cref="GoalAssignmentResource"/>.
     /// </summary>
     public partial class GoalMembersCollection : ArmCollection, IEnumerable<GoalMembersResource>, IAsyncEnumerable<GoalMembersResource>
     {
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         {
             TryGetApiVersion(GoalMembersResource.ResourceType, out string goalMembersApiVersion);
             _goalResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ResilienceManagement", GoalMembersResource.ResourceType.Namespace, Diagnostics);
-            _goalResourcesRestClient = new GoalResources(_goalResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, goalMembersApiVersion ?? "2026-10-01");
+            _goalResourcesRestClient = new GoalResources(_goalResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, goalMembersApiVersion ?? "2026-11-30-preview");
             ValidateResourceId(id);
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-11-30-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-11-30-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-11-30-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GoalMembersData, GoalMembersResource>(new GoalMembersDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GoalMembersData, GoalMembersResource>(new GoalResources.GetAllAsyncCollectionResultOfT(
                 _goalResourcesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-11-30-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.ResilienceManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GoalMembersData, GoalMembersResource>(new GoalMembersDataCollectionResultOfT(
+            return new PageableWrapper<GoalMembersData, GoalMembersResource>(new GoalResources.GetAllCollectionResultOfT(
                 _goalResourcesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-11-30-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-11-30-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -353,7 +353,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-11-30-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -414,7 +414,7 @@ namespace Azure.ResourceManager.ResilienceManagement
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2026-11-30-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

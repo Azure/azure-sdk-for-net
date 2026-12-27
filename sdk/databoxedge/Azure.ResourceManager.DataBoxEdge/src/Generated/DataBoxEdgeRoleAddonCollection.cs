@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DataBoxEdge
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataBoxEdgeRoleAddonData, DataBoxEdgeRoleAddonResource>(new DataBoxEdgeRoleAddonDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataBoxEdgeRoleAddonData, DataBoxEdgeRoleAddonResource>(new Addons.GetByRoleAsyncCollectionResultOfT(
                 _addonsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.DataBoxEdge
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataBoxEdgeRoleAddonData, DataBoxEdgeRoleAddonResource>(new DataBoxEdgeRoleAddonDataCollectionResultOfT(
+            return new PageableWrapper<DataBoxEdgeRoleAddonData, DataBoxEdgeRoleAddonResource>(new Addons.GetByRoleCollectionResultOfT(
                 _addonsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

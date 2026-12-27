@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ProximityPlacementGroupData, ProximityPlacementGroupResource>(new ProximityPlacementGroupDataAsyncCollectionResultOfT(_proximityPlacementGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ProximityPlacementGroupCollection.GetAll"), data => new ProximityPlacementGroupResource(Client, data));
+            return new AsyncPageableWrapper<ProximityPlacementGroupData, ProximityPlacementGroupResource>(new ProximityPlacementGroups.GetByResourceGroupAsyncCollectionResultOfT(_proximityPlacementGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ProximityPlacementGroupCollection.GetAll"), data => new ProximityPlacementGroupResource(Client, data));
         }
 
         /// <summary>
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ProximityPlacementGroupData, ProximityPlacementGroupResource>(new ProximityPlacementGroupDataCollectionResultOfT(_proximityPlacementGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ProximityPlacementGroupCollection.GetAll"), data => new ProximityPlacementGroupResource(Client, data));
+            return new PageableWrapper<ProximityPlacementGroupData, ProximityPlacementGroupResource>(new ProximityPlacementGroups.GetByResourceGroupCollectionResultOfT(_proximityPlacementGroupsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ProximityPlacementGroupCollection.GetAll"), data => new ProximityPlacementGroupResource(Client, data));
         }
 
         /// <summary>

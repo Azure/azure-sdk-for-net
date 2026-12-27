@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.ManagedServiceIdentities;
@@ -28,10 +29,16 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
 
         /// <summary> Gets an object representing a <see cref="SystemAssignedIdentityResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SystemAssignedIdentityResource"/> object. </returns>
         public virtual SystemAssignedIdentityResource GetSystemAssignedIdentityResource(ResourceIdentifier id)
         {
-            SystemAssignedIdentityResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SystemAssignedIdentityResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new SystemAssignedIdentityResource(Client, id);
         }
 
@@ -48,7 +55,6 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
         /// <returns> Returns a <see cref="FederatedIdentityCredentialResource"/> object. </returns>
         public virtual FederatedIdentityCredentialResource GetFederatedIdentityCredentialResource(ResourceIdentifier id)
         {
-            FederatedIdentityCredentialResource.ValidateResourceId(id);
             return new FederatedIdentityCredentialResource(Client, id);
         }
 
@@ -57,7 +63,6 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
         /// <returns> Returns a <see cref="UserAssignedIdentityResource"/> object. </returns>
         public virtual UserAssignedIdentityResource GetUserAssignedIdentityResource(ResourceIdentifier id)
         {
-            UserAssignedIdentityResource.ValidateResourceId(id);
             return new UserAssignedIdentityResource(Client, id);
         }
     }

@@ -1,0 +1,6 @@
+directory: specification/digitalassets/resource-manager/Microsoft.DigitalAssets/DigitalAssets
+commit: aba288d10be23286df75b32f90851d031682b48e
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

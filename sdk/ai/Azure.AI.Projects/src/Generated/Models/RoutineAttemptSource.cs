@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> Known source paths that can produce a routine run. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct RoutineAttemptSource : IEquatable<RoutineAttemptSource>
     {
         private readonly string _value;
@@ -65,7 +63,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="RoutineAttemptSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RoutineAttemptSource?(string value) => value == null ? null : new RoutineAttemptSource(value);
+        public static implicit operator RoutineAttemptSource?(string value) => value == null ? (RoutineAttemptSource?)null : new RoutineAttemptSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

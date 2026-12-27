@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LocalRulestackRuleData, LocalRulestackRuleResource>(new LocalRulestackRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LocalRulestackRuleData, LocalRulestackRuleResource>(new LocalRules.GetByLocalRulestacksAsyncCollectionResultOfT(
                 _localRulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LocalRulestackRuleData, LocalRulestackRuleResource>(new LocalRulestackRuleDataCollectionResultOfT(
+            return new PageableWrapper<LocalRulestackRuleData, LocalRulestackRuleResource>(new LocalRules.GetByLocalRulestacksCollectionResultOfT(
                 _localRulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -6,11 +6,11 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using OpenAI;
 
 namespace Azure.AI.Projects.Agents
 {
-    internal partial class FoundryOpenAIError : IJsonModel<FoundryOpenAIError>
+    /// <summary> The FoundryOpenAIError. </summary>
+    public partial class FoundryOpenAIError : IJsonModel<FoundryOpenAIError>
     {
         /// <summary> Initializes a new instance of <see cref="FoundryOpenAIError"/> for deserialization. </summary>
         internal FoundryOpenAIError()

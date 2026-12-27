@@ -5,7 +5,7 @@ This sample builds a document analysis agent using the **LRO (Long-Running Opera
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## Implement the handler

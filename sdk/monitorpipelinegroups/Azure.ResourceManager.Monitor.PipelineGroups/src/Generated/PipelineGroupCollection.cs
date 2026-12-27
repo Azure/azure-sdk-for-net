@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroupDataAsyncCollectionResultOfT(_pipelineGroupOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PipelineGroupCollection.GetAll"), data => new PipelineGroupResource(Client, data));
+            return new AsyncPageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroupOperations.GetByResourceGroupAsyncCollectionResultOfT(_pipelineGroupOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PipelineGroupCollection.GetAll"), data => new PipelineGroupResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroupDataCollectionResultOfT(_pipelineGroupOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PipelineGroupCollection.GetAll"), data => new PipelineGroupResource(Client, data));
+            return new PageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroupOperations.GetByResourceGroupCollectionResultOfT(_pipelineGroupOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PipelineGroupCollection.GetAll"), data => new PipelineGroupResource(Client, data));
         }
 
         /// <summary>

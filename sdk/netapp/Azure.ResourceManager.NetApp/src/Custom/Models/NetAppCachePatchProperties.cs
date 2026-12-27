@@ -7,6 +7,7 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    [CodeGenType("CacheUpdateProperties")]
+    // TODO: Remove after preserving NetAppCachePatchProperties in azure-rest-api-specs and resolving https://github.com/microsoft/typespec/issues/12856.
+    [CodeGenType("NetAppCacheUpdateProperties")]
     public partial class NetAppCachePatchProperties { }
 }

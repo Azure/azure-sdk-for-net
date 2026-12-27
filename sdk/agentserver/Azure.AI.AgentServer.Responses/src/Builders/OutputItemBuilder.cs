@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.AI.AgentServer.Responses.Models;
 
 namespace Azure.AI.AgentServer.Responses;
@@ -13,10 +14,11 @@ namespace Azure.AI.AgentServer.Responses;
 /// sub-events (no deltas, no status transitions).
 /// </summary>
 /// <typeparam name="T">The concrete <see cref="OutputItem"/> subtype this builder handles.</typeparam>
+[Experimental("OPENAI001")]
 public class OutputItemBuilder<T> where T : OutputItem
 {
     private protected readonly ResponseEventStream _stream;
-    private protected readonly long _outputIndex;
+    private protected readonly int _outputIndex;
     private protected readonly string _itemId;
 
     /// <summary>Tracks the builder lifecycle state to prevent invalid transitions.</summary>
@@ -25,7 +27,7 @@ public class OutputItemBuilder<T> where T : OutputItem
     /// <summary>
     /// Initializes a new instance of <see cref="OutputItemBuilder{T}"/>.
     /// </summary>
-    internal OutputItemBuilder(ResponseEventStream stream, long outputIndex, string itemId)
+    internal OutputItemBuilder(ResponseEventStream stream, int outputIndex, string itemId)
     {
         _stream = stream ?? throw new ArgumentNullException(nameof(stream));
         _outputIndex = outputIndex;
@@ -45,7 +47,7 @@ public class OutputItemBuilder<T> where T : OutputItem
     public string ItemId => _itemId;
 
     /// <summary>The output index assigned to this output item.</summary>
-    public long OutputIndex => _outputIndex;
+    public int OutputIndex => _outputIndex;
 
     /// <summary>
     /// Produces a <c>response.output_item.added</c> event wrapping the given item.
@@ -56,7 +58,7 @@ public class OutputItemBuilder<T> where T : OutputItem
     {
         EnsureTransition(BuilderLifecycleState.NotStarted, BuilderLifecycleState.Added);
         ApplyAutoStamps(item);
-        return new ResponseOutputItemAddedEvent(_stream.NextSequenceNumber(), _outputIndex, item);
+        return new ResponseOutputItemAddedEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, Item = item };
     }
 
     /// <summary>
@@ -70,7 +72,7 @@ public class OutputItemBuilder<T> where T : OutputItem
         EnsureTransition(BuilderLifecycleState.Added, BuilderLifecycleState.Done);
         _stream.TrackCompletedOutputItem(item, _outputIndex);
         ApplyAutoStamps(item);
-        return new ResponseOutputItemDoneEvent(_stream.NextSequenceNumber(), _outputIndex, item);
+        return new ResponseOutputItemDoneEvent { SequenceNumber = _stream.NextSequenceNumber(), OutputIndex = _outputIndex, Item = item };
     }
 
     /// <summary>

@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.NotificationHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NotificationHubData, NotificationHubResource>(new NotificationHubDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NotificationHubData, NotificationHubResource>(new NotificationHubResources.GetAllAsyncCollectionResultOfT(
                 _notificationHubResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.NotificationHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NotificationHubData, NotificationHubResource>(new NotificationHubDataCollectionResultOfT(
+            return new PageableWrapper<NotificationHubData, NotificationHubResource>(new NotificationHubResources.GetAllCollectionResultOfT(
                 _notificationHubResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

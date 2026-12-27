@@ -12,7 +12,7 @@ using Azure.Search.Documents;
 namespace Azure.Search.Documents.KnowledgeBases.Models
 {
     /// <summary> The type of message content. </summary>
-    internal readonly partial struct KnowledgeBaseMessageContentType : IEquatable<KnowledgeBaseMessageContentType>
+    public readonly partial struct KnowledgeBaseMessageContentType : IEquatable<KnowledgeBaseMessageContentType>
     {
         private readonly string _value;
         /// <summary> Text message content kind. </summary>
@@ -52,7 +52,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
 
         /// <summary> Converts a string to a <see cref="KnowledgeBaseMessageContentType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KnowledgeBaseMessageContentType?(string value) => value == null ? null : new KnowledgeBaseMessageContentType(value);
+        public static implicit operator KnowledgeBaseMessageContentType?(string value) => value == null ? (KnowledgeBaseMessageContentType?)null : new KnowledgeBaseMessageContentType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

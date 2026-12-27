@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PeeringData, PeeringResource>(new PeeringDataAsync0CollectionResultOfT(PeeringsRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeerings"), data => new PeeringResource(Client, data));
+            return new AsyncPageableWrapper<PeeringData, PeeringResource>(new Peerings.GetBySubscriptionAsyncCollectionResultOfT(PeeringsRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeerings"), data => new PeeringResource(Client, data));
         }
 
         /// <summary>
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PeeringData, PeeringResource>(new PeeringData0CollectionResultOfT(PeeringsRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeerings"), data => new PeeringResource(Client, data));
+            return new PageableWrapper<PeeringData, PeeringResource>(new Peerings.GetBySubscriptionCollectionResultOfT(PeeringsRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeerings"), data => new PeeringResource(Client, data));
         }
 
         /// <summary>
@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PeeringServiceData, PeeringServiceResource>(new PeeringServiceDataAsync0CollectionResultOfT(PeeringServicesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServices"), data => new PeeringServiceResource(Client, data));
+            return new AsyncPageableWrapper<PeeringServiceData, PeeringServiceResource>(new PeeringServices.GetBySubscriptionAsyncCollectionResultOfT(PeeringServicesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServices"), data => new PeeringServiceResource(Client, data));
         }
 
         /// <summary>
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PeeringServiceData, PeeringServiceResource>(new PeeringServiceData0CollectionResultOfT(PeeringServicesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServices"), data => new PeeringServiceResource(Client, data));
+            return new PageableWrapper<PeeringServiceData, PeeringServiceResource>(new PeeringServices.GetBySubscriptionCollectionResultOfT(PeeringServicesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServices"), data => new PeeringServiceResource(Client, data));
         }
 
         /// <summary>
@@ -482,7 +482,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnPeeringPrefixAsyncCollectionResultOfT(CdnPeeringPrefixesRestClient, Id.SubscriptionId, peeringLocation, context, "MockablePeeringSubscriptionResource.GetCdnPeeringPrefixes");
+            return new CdnPeeringPrefixes.GetCdnPeeringPrefixesAsyncCollectionResultOfT(CdnPeeringPrefixesRestClient, Id.SubscriptionId, peeringLocation, context, "MockablePeeringSubscriptionResource.GetCdnPeeringPrefixes");
         }
 
         /// <summary>
@@ -515,7 +515,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnPeeringPrefixCollectionResultOfT(CdnPeeringPrefixesRestClient, Id.SubscriptionId, peeringLocation, context, "MockablePeeringSubscriptionResource.GetCdnPeeringPrefixes");
+            return new CdnPeeringPrefixes.GetCdnPeeringPrefixesCollectionResultOfT(CdnPeeringPrefixesRestClient, Id.SubscriptionId, peeringLocation, context, "MockablePeeringSubscriptionResource.GetCdnPeeringPrefixes");
         }
 
         /// <summary>
@@ -551,7 +551,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PeeringData, PeeringResource>(new PeeringDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<PeeringData, PeeringResource>(new LegacyPeerings.GetPeeringsByLegacyPeeringAsyncCollectionResultOfT(
                 LegacyPeeringsRestClient,
                 Id.SubscriptionId,
                 peeringLocation,
@@ -595,7 +595,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PeeringData, PeeringResource>(new PeeringData1CollectionResultOfT(
+            return new PageableWrapper<PeeringData, PeeringResource>(new LegacyPeerings.GetPeeringsByLegacyPeeringCollectionResultOfT(
                 LegacyPeeringsRestClient,
                 Id.SubscriptionId,
                 peeringLocation,
@@ -739,7 +739,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringLocationAsyncCollectionResultOfT(
+            return new PeeringLocations.GetPeeringLocationsAsyncCollectionResultOfT(
                 PeeringLocationsRestClient,
                 Id.SubscriptionId,
                 kind.ToString(),
@@ -775,7 +775,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringLocationCollectionResultOfT(
+            return new PeeringLocations.GetPeeringLocationsCollectionResultOfT(
                 PeeringLocationsRestClient,
                 Id.SubscriptionId,
                 kind.ToString(),
@@ -809,7 +809,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceCountryAsyncCollectionResultOfT(PeeringServiceCountriesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceCountries");
+            return new PeeringServiceCountries.GetPeeringServiceCountriesAsyncCollectionResultOfT(PeeringServiceCountriesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceCountries");
         }
 
         /// <summary>
@@ -837,7 +837,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceCountryCollectionResultOfT(PeeringServiceCountriesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceCountries");
+            return new PeeringServiceCountries.GetPeeringServiceCountriesCollectionResultOfT(PeeringServiceCountriesRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceCountries");
         }
 
         /// <summary>
@@ -866,7 +866,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceLocationAsyncCollectionResultOfT(PeeringServiceLocationsRestClient, Id.SubscriptionId, country, context, "MockablePeeringSubscriptionResource.GetPeeringServiceLocations");
+            return new PeeringServiceLocations.GetPeeringServiceLocationsAsyncCollectionResultOfT(PeeringServiceLocationsRestClient, Id.SubscriptionId, country, context, "MockablePeeringSubscriptionResource.GetPeeringServiceLocations");
         }
 
         /// <summary>
@@ -895,7 +895,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceLocationCollectionResultOfT(PeeringServiceLocationsRestClient, Id.SubscriptionId, country, context, "MockablePeeringSubscriptionResource.GetPeeringServiceLocations");
+            return new PeeringServiceLocations.GetPeeringServiceLocationsCollectionResultOfT(PeeringServiceLocationsRestClient, Id.SubscriptionId, country, context, "MockablePeeringSubscriptionResource.GetPeeringServiceLocations");
         }
 
         /// <summary>
@@ -923,7 +923,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceProviderAsyncCollectionResultOfT(PeeringServiceProvidersRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceProviders");
+            return new PeeringServiceProviders.GetPeeringServiceProvidersAsyncCollectionResultOfT(PeeringServiceProvidersRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceProviders");
         }
 
         /// <summary>
@@ -951,7 +951,7 @@ namespace Azure.ResourceManager.Peering.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PeeringServiceProviderCollectionResultOfT(PeeringServiceProvidersRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceProviders");
+            return new PeeringServiceProviders.GetPeeringServiceProvidersCollectionResultOfT(PeeringServiceProvidersRestClient, Id.SubscriptionId, context, "MockablePeeringSubscriptionResource.GetPeeringServiceProviders");
         }
     }
 }

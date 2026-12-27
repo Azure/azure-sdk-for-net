@@ -429,7 +429,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MetricAlertStatusAsyncCollectionResultOfT(
+            return new MetricAlertsStatus.GetAllMetricAlertsStatusAsyncCollectionResultOfT(
                 _metricAlertsStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MetricAlertStatusCollectionResultOfT(
+            return new MetricAlertsStatus.GetAllMetricAlertsStatusCollectionResultOfT(
                 _metricAlertsStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -510,7 +510,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MetricAlertStatusAsync0CollectionResultOfT(
+            return new MetricAlertsStatus.GetAllMetricAlertsStatusByNameAsyncCollectionResultOfT(
                 _metricAlertsStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -554,7 +554,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MetricAlertStatus0CollectionResultOfT(
+            return new MetricAlertsStatus.GetAllMetricAlertsStatusByNameCollectionResultOfT(
                 _metricAlertsStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

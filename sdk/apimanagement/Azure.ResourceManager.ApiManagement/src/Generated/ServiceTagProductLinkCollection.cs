@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TagProductLinkContractData, ServiceTagProductLinkResource>(new TagProductLinkContractDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<TagProductLinkContractData, ServiceTagProductLinkResource>(new TagProductLink.GetByProductAsyncCollectionResultOfT(
                 _tagProductLinkRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TagProductLinkContractData, ServiceTagProductLinkResource>(new TagProductLinkContractDataCollectionResultOfT(
+            return new PageableWrapper<TagProductLinkContractData, ServiceTagProductLinkResource>(new TagProductLink.GetByProductCollectionResultOfT(
                 _tagProductLinkRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

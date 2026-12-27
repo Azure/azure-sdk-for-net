@@ -31,8 +31,34 @@ The migration is being done incrementally:
 
 - Created `resolve-arm-resources-converter.ts` that wraps `resolveArmResources` and converts `Provider` format to our `ArmProviderSchema` format
 - Integrated comprehensive test validation in `resource-detection.test.ts` and `non-resource-methods.test.ts`
-- All 27 tests pass, validating the converter produces identical results to the existing implementation
-- The converter maintains full compatibility with existing code while using the standardized API internally
+- Tests cover legacy naming separately and verify that converted resource names match the ARM library's output
+- The converter adapts the standardized API to our schema without reproducing legacy resource-name derivation
+
+The converter reads TCGC's resolved per-service API versions from
+`sdkContext.sdkPackage.metadata.apiVersions`, filters to ARM provider
+namespaces (`isArmProviderNamespace`), resolves each namespace and exact
+`Version` object in the TypeSpec `Program`, and passes them to TARM through
+`serviceVersions`. Because TCGC already handles single-service and
+multi-service `api-version` option resolution (including omitted services in
+partial/empty maps, flat-vs-nested key precedence, and multi-service defaults),
+TARM resolves the exact same service versions TCGC projected. Unversioned specs
+leave `serviceVersions` omitted.
+Its `nameResolver` uses TCGC's `getLibraryName`
+for model, operation, and operation-group names so that scoped `@clientName`
+customizations apply to resource metadata. The converter preserves the complete
+resource name returned by the ARM library, including composed extension-resource
+names, unless overridden by a `@@clientOption(read, "resource-name", ...)`
+customization (plain rename or expandable `{parentType}` map). Interface-derived
+resource names remain specific to legacy resource detection; they are not
+applied after ARM resource resolution.
+
+Only operations present in the selected TCGC SDK package participate in the
+converted schema. Because the ARM resolver returns language-neutral metadata,
+the converter checks each operation's cross-language definition ID against the
+SDK method map before including it. This respects C# scope exclusions without
+duplicating TCGC's inclusion rules. A resource whose `Read` is excluded does not
+become an SDK resource; any remaining SDK operations follow the normal
+non-resource assignment rules.
 
 ### Step 2: Add Feature Flag (✅ Complete)
 

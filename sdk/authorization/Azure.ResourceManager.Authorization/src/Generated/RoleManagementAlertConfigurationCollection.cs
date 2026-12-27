@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RoleManagementAlertConfigurationData, RoleManagementAlertConfigurationResource>(new RoleManagementAlertConfigurationDataAsyncCollectionResultOfT(_alertConfigurationsRestClient, Id.ToString(), context, "RoleManagementAlertConfigurationCollection.GetAll"), data => new RoleManagementAlertConfigurationResource(Client, data));
+            return new AsyncPageableWrapper<RoleManagementAlertConfigurationData, RoleManagementAlertConfigurationResource>(new AlertConfigurations.GetForScopeAsyncCollectionResultOfT(_alertConfigurationsRestClient, Id.ToString(), context, "RoleManagementAlertConfigurationCollection.GetAll"), data => new RoleManagementAlertConfigurationResource(Client, data));
         }
 
         /// <summary>
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RoleManagementAlertConfigurationData, RoleManagementAlertConfigurationResource>(new RoleManagementAlertConfigurationDataCollectionResultOfT(_alertConfigurationsRestClient, Id.ToString(), context, "RoleManagementAlertConfigurationCollection.GetAll"), data => new RoleManagementAlertConfigurationResource(Client, data));
+            return new PageableWrapper<RoleManagementAlertConfigurationData, RoleManagementAlertConfigurationResource>(new AlertConfigurations.GetForScopeCollectionResultOfT(_alertConfigurationsRestClient, Id.ToString(), context, "RoleManagementAlertConfigurationCollection.GetAll"), data => new RoleManagementAlertConfigurationResource(Client, data));
         }
 
         /// <summary>

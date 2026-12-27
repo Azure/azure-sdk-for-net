@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthcareApisIotFhirDestinationData, HealthcareApisIotFhirDestinationResource>(new HealthcareApisIotFhirDestinationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HealthcareApisIotFhirDestinationData, HealthcareApisIotFhirDestinationResource>(new FhirDestinations.GetByIotConnectorAsyncCollectionResultOfT(
                 _fhirDestinationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthcareApisIotFhirDestinationData, HealthcareApisIotFhirDestinationResource>(new HealthcareApisIotFhirDestinationDataCollectionResultOfT(
+            return new PageableWrapper<HealthcareApisIotFhirDestinationData, HealthcareApisIotFhirDestinationResource>(new FhirDestinations.GetByIotConnectorCollectionResultOfT(
                 _fhirDestinationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

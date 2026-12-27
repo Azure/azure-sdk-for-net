@@ -88,13 +88,14 @@ public class MyAgent : IAgentInvocation
 
 ```csharp
 using Azure.AI.AgentServer.Responses;
+using OpenAI.Responses;
 
 public class MyAgent : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
-        CreateResponse request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         // Input text extraction is built-in
         string inputText = await context.GetInputTextAsync(cancellationToken: cancellationToken);
@@ -102,7 +103,7 @@ public class MyAgent : ResponseHandler
         // One-liner for a complete text message with all SSE events
         var stream = new ResponseEventStream(context, request);
         yield return stream.EmitCreated();
-        await foreach (var e in stream.OutputItemMessage("Hello"))
+        await foreach (var e in stream.EmitOutputItemMessage("Hello"))
             yield return e;
         yield return stream.EmitCompleted();
     }
@@ -151,17 +152,17 @@ public async IAsyncEnumerable<ResponseStreamEvent> InvokeStreamAsync(
 **After (beta.21):**
 
 ```csharp
-public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
+public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+    CreateResponseOptions request,
     ResponseContext context,
-    CreateResponse request,
-    CancellationToken cancellationToken = default)
+    CancellationToken cancellationToken)
 {
     var stream = new ResponseEventStream(context, request);
     yield return stream.EmitCreated();
     yield return stream.EmitInProgress();
 
     // Stream tokens — sequence numbers, indices, and all inner events are automatic
-    await foreach (var e in stream.OutputItemMessage(GetTokens(cancellationToken), cancellationToken))
+    await foreach (var e in stream.EmitOutputItemMessage(GetTokens(cancellationToken), cancellationToken))
         yield return e;
 
     yield return stream.EmitCompleted();

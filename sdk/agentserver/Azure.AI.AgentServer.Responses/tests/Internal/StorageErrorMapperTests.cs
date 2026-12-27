@@ -18,7 +18,7 @@ public class StorageErrorMapperTests
 
         Assert.That(ex!.Message, Is.EqualTo("Response with id 'caresp_abc123' not found."));
         Assert.That(ex.Code, Is.EqualTo("invalid_request_error"));
-        Assert.That(ex.Param, Is.EqualTo("response_id"));
+        Assert.That(ex.ParamName, Is.EqualTo("response_id"));
     }
 
     [Test]
@@ -57,7 +57,7 @@ public class StorageErrorMapperTests
 
         Assert.That(ex!.Message, Is.EqualTo("Not found."));
         Assert.That(ex.Code, Is.EqualTo("invalid_request_error"));
-        Assert.That(ex.Param, Is.Null);
+        Assert.That(ex.ParamName, Is.Null);
     }
 
     [Test]
@@ -70,7 +70,7 @@ public class StorageErrorMapperTests
 
         Assert.That(ex!.Message, Is.EqualTo("Not found."));
         Assert.That(ex.Code, Is.EqualTo("invalid_request_error"));
-        Assert.That(ex.Param, Is.Null);
+        Assert.That(ex.ParamName, Is.Null);
     }
 
     [Test]
@@ -83,9 +83,9 @@ public class StorageErrorMapperTests
 
         Assert.That(ex!.Message, Is.EqualTo("Something went wrong."));
         Assert.That(ex.StatusCode, Is.EqualTo(500));
-        Assert.That(ex.Error.Code, Is.EqualTo("internal_error"));
+        Assert.That(ex.Error.Code.ToString(), Is.EqualTo("internal_error"));
         Assert.That(ex.Error.Param, Is.EqualTo("request"));
-        Assert.That(ex.Error.Type, Is.EqualTo("server_error"));
+        Assert.That(ex.Error.Kind, Is.EqualTo("server_error"));
     }
 
     [Test]
@@ -98,9 +98,9 @@ public class StorageErrorMapperTests
 
         // Must not proxy the upstream status code — always 500 for unknown errors
         Assert.That(ex!.StatusCode, Is.EqualTo(500));
-        Assert.That(ex.Error.Code, Is.EqualTo("upstream_error"));
+        Assert.That(ex.Error.Code.ToString(), Is.EqualTo("upstream_error"));
         Assert.That(ex.Error.Message, Is.EqualTo("Bad gateway."));
-        Assert.That(ex.Error.Type, Is.EqualTo("server_error"));
+        Assert.That(ex.Error.Kind, Is.EqualTo("server_error"));
     }
 
     [Test]
@@ -112,7 +112,7 @@ public class StorageErrorMapperTests
 
         Assert.That(ex!.Message, Is.EqualTo("Foundry storage request failed with HTTP 404."));
         Assert.That(ex.Code, Is.Null);
-        Assert.That(ex.Param, Is.Null);
+        Assert.That(ex.ParamName, Is.Null);
     }
 
     [Test]

@@ -99,7 +99,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetApplications(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, RequestContext context)
         {
-            return new BatchClientGetApplicationsCollectionResult(
+            return new GetApplicationsCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -135,7 +135,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetApplicationsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, RequestContext context)
         {
-            return new BatchClientGetApplicationsAsyncCollectionResult(
+            return new GetApplicationsAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -165,7 +165,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchApplication> GetApplications(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetApplicationsCollectionResultOfT(
+            return new GetApplicationsCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -195,7 +195,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchApplication> GetApplicationsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetApplicationsAsyncCollectionResultOfT(
+            return new GetApplicationsAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -338,210 +338,6 @@ namespace Azure.Compute.Batch
 
             Response result = await GetApplicationAsync(applicationId, timeout, requestDate, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((BatchApplication)result, result);
-        }
-
-        /// <summary>
-        /// [Protocol Method] If you do not specify a $filter clause including a poolId, the response
-        /// includes all Pools that existed in the Account in the time range of the
-        /// returned aggregation intervals. If you do not specify a $filter clause
-        /// including a startTime or endTime these filters default to the start and end
-        /// times of the last aggregation interval currently available; that is, only the
-        /// last aggregation interval is returned.
-        /// <list type="bullet">
-        /// <item>
-        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="timeout"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.". </param>
-        /// <param name="requestDate">
-        /// The time the request was issued. Client libraries typically set this to the
-        /// current system clock time; set it explicitly if you are calling the REST API
-        /// directly.
-        /// </param>
-        /// <param name="maxResults">
-        /// The maximum number of items to return in the response. A maximum of 1000
-        /// applications can be returned.
-        /// </param>
-        /// <param name="starttime">
-        /// The earliest time from which to include metrics. This must be at least two and
-        /// a half hours before the current time. If not specified this defaults to the
-        /// start time of the last aggregation interval currently available.
-        /// </param>
-        /// <param name="endtime">
-        /// The latest time from which to include metrics. This must be at least two hours
-        /// before the current time. If not specified this defaults to the end time of the
-        /// last aggregation interval currently available.
-        /// </param>
-        /// <param name="filter">
-        /// An OData $filter clause. For more information on constructing this filter, see
-        /// https://learn.microsoft.com/rest/api/batchservice/odata-filters-in-batch#list-account-usage-metrics.
-        /// </param>
-        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        /// <returns> The response returned from the service. </returns>
-        public virtual Pageable<BinaryData> GetPoolUsageMetrics(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)
-        {
-            return new BatchClientGetPoolUsageMetricsCollectionResult(
-                this,
-                timeout,
-                requestDate,
-                maxResults,
-                starttime,
-                endtime,
-                filter,
-                context,
-                "BatchClient.GetPoolUsageMetrics");
-        }
-
-        /// <summary>
-        /// [Protocol Method] If you do not specify a $filter clause including a poolId, the response
-        /// includes all Pools that existed in the Account in the time range of the
-        /// returned aggregation intervals. If you do not specify a $filter clause
-        /// including a startTime or endTime these filters default to the start and end
-        /// times of the last aggregation interval currently available; that is, only the
-        /// last aggregation interval is returned.
-        /// <list type="bullet">
-        /// <item>
-        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="timeout"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.". </param>
-        /// <param name="requestDate">
-        /// The time the request was issued. Client libraries typically set this to the
-        /// current system clock time; set it explicitly if you are calling the REST API
-        /// directly.
-        /// </param>
-        /// <param name="maxResults">
-        /// The maximum number of items to return in the response. A maximum of 1000
-        /// applications can be returned.
-        /// </param>
-        /// <param name="starttime">
-        /// The earliest time from which to include metrics. This must be at least two and
-        /// a half hours before the current time. If not specified this defaults to the
-        /// start time of the last aggregation interval currently available.
-        /// </param>
-        /// <param name="endtime">
-        /// The latest time from which to include metrics. This must be at least two hours
-        /// before the current time. If not specified this defaults to the end time of the
-        /// last aggregation interval currently available.
-        /// </param>
-        /// <param name="filter">
-        /// An OData $filter clause. For more information on constructing this filter, see
-        /// https://learn.microsoft.com/rest/api/batchservice/odata-filters-in-batch#list-account-usage-metrics.
-        /// </param>
-        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        /// <returns> The response returned from the service. </returns>
-        public virtual AsyncPageable<BinaryData> GetPoolUsageMetricsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)
-        {
-            return new BatchClientGetPoolUsageMetricsAsyncCollectionResult(
-                this,
-                timeout,
-                requestDate,
-                maxResults,
-                starttime,
-                endtime,
-                filter,
-                context,
-                "BatchClient.GetPoolUsageMetrics");
-        }
-
-        /// <summary>
-        /// If you do not specify a $filter clause including a poolId, the response
-        /// includes all Pools that existed in the Account in the time range of the
-        /// returned aggregation intervals. If you do not specify a $filter clause
-        /// including a startTime or endTime these filters default to the start and end
-        /// times of the last aggregation interval currently available; that is, only the
-        /// last aggregation interval is returned.
-        /// </summary>
-        /// <param name="timeout"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.". </param>
-        /// <param name="requestDate">
-        /// The time the request was issued. Client libraries typically set this to the
-        /// current system clock time; set it explicitly if you are calling the REST API
-        /// directly.
-        /// </param>
-        /// <param name="maxResults">
-        /// The maximum number of items to return in the response. A maximum of 1000
-        /// applications can be returned.
-        /// </param>
-        /// <param name="starttime">
-        /// The earliest time from which to include metrics. This must be at least two and
-        /// a half hours before the current time. If not specified this defaults to the
-        /// start time of the last aggregation interval currently available.
-        /// </param>
-        /// <param name="endtime">
-        /// The latest time from which to include metrics. This must be at least two hours
-        /// before the current time. If not specified this defaults to the end time of the
-        /// last aggregation interval currently available.
-        /// </param>
-        /// <param name="filter">
-        /// An OData $filter clause. For more information on constructing this filter, see
-        /// https://learn.microsoft.com/rest/api/batchservice/odata-filters-in-batch#list-account-usage-metrics.
-        /// </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Pageable<BatchPoolUsageMetrics> GetPoolUsageMetrics(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, DateTimeOffset? starttime = default, DateTimeOffset? endtime = default, string filter = default, CancellationToken cancellationToken = default)
-        {
-            return new BatchClientGetPoolUsageMetricsCollectionResultOfT(
-                this,
-                timeout,
-                requestDate,
-                maxResults,
-                starttime,
-                endtime,
-                filter,
-                cancellationToken.ToRequestContext(),
-                "BatchClient.GetPoolUsageMetrics");
-        }
-
-        /// <summary>
-        /// If you do not specify a $filter clause including a poolId, the response
-        /// includes all Pools that existed in the Account in the time range of the
-        /// returned aggregation intervals. If you do not specify a $filter clause
-        /// including a startTime or endTime these filters default to the start and end
-        /// times of the last aggregation interval currently available; that is, only the
-        /// last aggregation interval is returned.
-        /// </summary>
-        /// <param name="timeout"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.". </param>
-        /// <param name="requestDate">
-        /// The time the request was issued. Client libraries typically set this to the
-        /// current system clock time; set it explicitly if you are calling the REST API
-        /// directly.
-        /// </param>
-        /// <param name="maxResults">
-        /// The maximum number of items to return in the response. A maximum of 1000
-        /// applications can be returned.
-        /// </param>
-        /// <param name="starttime">
-        /// The earliest time from which to include metrics. This must be at least two and
-        /// a half hours before the current time. If not specified this defaults to the
-        /// start time of the last aggregation interval currently available.
-        /// </param>
-        /// <param name="endtime">
-        /// The latest time from which to include metrics. This must be at least two hours
-        /// before the current time. If not specified this defaults to the end time of the
-        /// last aggregation interval currently available.
-        /// </param>
-        /// <param name="filter">
-        /// An OData $filter clause. For more information on constructing this filter, see
-        /// https://learn.microsoft.com/rest/api/batchservice/odata-filters-in-batch#list-account-usage-metrics.
-        /// </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual AsyncPageable<BatchPoolUsageMetrics> GetPoolUsageMetricsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, DateTimeOffset? starttime = default, DateTimeOffset? endtime = default, string filter = default, CancellationToken cancellationToken = default)
-        {
-            return new BatchClientGetPoolUsageMetricsAsyncCollectionResultOfT(
-                this,
-                timeout,
-                requestDate,
-                maxResults,
-                starttime,
-                endtime,
-                filter,
-                cancellationToken.ToRequestContext(),
-                "BatchClient.GetPoolUsageMetrics");
         }
 
         /// <summary>
@@ -695,7 +491,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetPools(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new BatchClientGetPoolsCollectionResult(
+            return new GetPoolsCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -736,7 +532,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetPoolsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new BatchClientGetPoolsAsyncCollectionResult(
+            return new GetPoolsAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -769,7 +565,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchPool> GetPools(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetPoolsCollectionResultOfT(
+            return new GetPoolsCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -802,7 +598,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchPool> GetPoolsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetPoolsAsyncCollectionResultOfT(
+            return new GetPoolsAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -2191,7 +1987,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetSupportedImages(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, RequestContext context)
         {
-            return new BatchClientGetSupportedImagesCollectionResult(
+            return new GetSupportedImagesCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -2228,7 +2024,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetSupportedImagesAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, RequestContext context)
         {
-            return new BatchClientGetSupportedImagesAsyncCollectionResult(
+            return new GetSupportedImagesAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -2257,7 +2053,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchSupportedImage> GetSupportedImages(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetSupportedImagesCollectionResultOfT(
+            return new GetSupportedImagesCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -2286,7 +2082,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchSupportedImage> GetSupportedImagesAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetSupportedImagesAsyncCollectionResultOfT(
+            return new GetSupportedImagesAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -2325,7 +2121,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetPoolNodeCounts(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, RequestContext context)
         {
-            return new BatchClientGetPoolNodeCountsCollectionResult(
+            return new GetPoolNodeCountsCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -2364,7 +2160,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetPoolNodeCountsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, RequestContext context)
         {
-            return new BatchClientGetPoolNodeCountsAsyncCollectionResult(
+            return new GetPoolNodeCountsAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -2397,7 +2193,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchPoolNodeCounts> GetPoolNodeCounts(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetPoolNodeCountsCollectionResultOfT(
+            return new GetPoolNodeCountsCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -2430,7 +2226,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchPoolNodeCounts> GetPoolNodeCountsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetPoolNodeCountsAsyncCollectionResultOfT(
+            return new GetPoolNodeCountsAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -3503,7 +3299,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetJobs(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new BatchClientGetJobsCollectionResult(
+            return new GetJobsCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -3544,7 +3340,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetJobsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new BatchClientGetJobsAsyncCollectionResult(
+            return new GetJobsAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -3577,7 +3373,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchJob> GetJobs(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetJobsCollectionResultOfT(
+            return new GetJobsCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -3610,7 +3406,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchJob> GetJobsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetJobsAsyncCollectionResultOfT(
+            return new GetJobsAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -3656,7 +3452,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return new BatchClientGetJobsFromScheduleCollectionResult(
+            return new GetJobsFromScheduleCollectionResult(
                 this,
                 jobScheduleId,
                 timeout,
@@ -3703,7 +3499,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return new BatchClientGetJobsFromScheduleAsyncCollectionResult(
+            return new GetJobsFromScheduleAsyncCollectionResult(
                 this,
                 jobScheduleId,
                 timeout,
@@ -3742,7 +3538,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return new BatchClientGetJobsFromScheduleCollectionResultOfT(
+            return new GetJobsFromScheduleCollectionResultOfT(
                 this,
                 jobScheduleId,
                 timeout,
@@ -3781,7 +3577,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));
 
-            return new BatchClientGetJobsFromScheduleAsyncCollectionResultOfT(
+            return new GetJobsFromScheduleAsyncCollectionResultOfT(
                 this,
                 jobScheduleId,
                 timeout,
@@ -3832,7 +3628,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new BatchClientGetJobPreparationAndReleaseTaskStatusesCollectionResult(
+            return new GetJobPreparationAndReleaseTaskStatusesCollectionResult(
                 this,
                 jobId,
                 timeout,
@@ -3882,7 +3678,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new BatchClientGetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult(
+            return new GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResult(
                 this,
                 jobId,
                 timeout,
@@ -3926,7 +3722,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new BatchClientGetJobPreparationAndReleaseTaskStatusesCollectionResultOfT(
+            return new GetJobPreparationAndReleaseTaskStatusesCollectionResultOfT(
                 this,
                 jobId,
                 timeout,
@@ -3970,7 +3766,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new BatchClientGetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT(
+            return new GetJobPreparationAndReleaseTaskStatusesAsyncCollectionResultOfT(
                 this,
                 jobId,
                 timeout,
@@ -5155,7 +4951,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetJobSchedules(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new BatchClientGetJobSchedulesCollectionResult(
+            return new GetJobSchedulesCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -5196,7 +4992,7 @@ namespace Azure.Compute.Batch
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetJobSchedulesAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, string filter, IEnumerable<string> @select, IEnumerable<string> expand, RequestContext context)
         {
-            return new BatchClientGetJobSchedulesAsyncCollectionResult(
+            return new GetJobSchedulesAsyncCollectionResult(
                 this,
                 timeout,
                 requestDate,
@@ -5229,7 +5025,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<BatchJobSchedule> GetJobSchedules(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetJobSchedulesCollectionResultOfT(
+            return new GetJobSchedulesCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -5262,7 +5058,7 @@ namespace Azure.Compute.Batch
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<BatchJobSchedule> GetJobSchedulesAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, string filter = default, IEnumerable<string> @select = default, IEnumerable<string> expand = default, CancellationToken cancellationToken = default)
         {
-            return new BatchClientGetJobSchedulesAsyncCollectionResultOfT(
+            return new GetJobSchedulesAsyncCollectionResultOfT(
                 this,
                 timeout,
                 requestDate,
@@ -5444,7 +5240,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new BatchClientGetTasksCollectionResult(
+            return new GetTasksCollectionResult(
                 this,
                 jobId,
                 timeout,
@@ -5493,7 +5289,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new BatchClientGetTasksAsyncCollectionResult(
+            return new GetTasksAsyncCollectionResult(
                 this,
                 jobId,
                 timeout,
@@ -5536,7 +5332,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new BatchClientGetTasksCollectionResultOfT(
+            return new GetTasksCollectionResultOfT(
                 this,
                 jobId,
                 timeout,
@@ -5579,7 +5375,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return new BatchClientGetTasksAsyncCollectionResultOfT(
+            return new GetTasksAsyncCollectionResultOfT(
                 this,
                 jobId,
                 timeout,
@@ -6227,7 +6023,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new BatchClientGetSubTasksCollectionResult(
+            return new GetSubTasksCollectionResult(
                 this,
                 jobId,
                 taskId,
@@ -6265,7 +6061,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new BatchClientGetSubTasksAsyncCollectionResult(
+            return new GetSubTasksAsyncCollectionResult(
                 this,
                 jobId,
                 taskId,
@@ -6295,7 +6091,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new BatchClientGetSubTasksCollectionResultOfT(
+            return new GetSubTasksCollectionResultOfT(
                 this,
                 jobId,
                 taskId,
@@ -6325,7 +6121,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new BatchClientGetSubTasksAsyncCollectionResultOfT(
+            return new GetSubTasksAsyncCollectionResultOfT(
                 this,
                 jobId,
                 taskId,
@@ -7118,7 +6914,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new BatchClientGetTaskFilesCollectionResult(
+            return new GetTaskFilesCollectionResult(
                 this,
                 jobId,
                 taskId,
@@ -7169,7 +6965,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new BatchClientGetTaskFilesAsyncCollectionResult(
+            return new GetTaskFilesAsyncCollectionResult(
                 this,
                 jobId,
                 taskId,
@@ -7212,7 +7008,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new BatchClientGetTaskFilesCollectionResultOfT(
+            return new GetTaskFilesCollectionResultOfT(
                 this,
                 jobId,
                 taskId,
@@ -7255,7 +7051,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
             Argument.AssertNotNullOrEmpty(taskId, nameof(taskId));
 
-            return new BatchClientGetTaskFilesAsyncCollectionResultOfT(
+            return new GetTaskFilesAsyncCollectionResultOfT(
                 this,
                 jobId,
                 taskId,
@@ -8843,7 +8639,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return new BatchClientGetNodesCollectionResult(
+            return new GetNodesCollectionResult(
                 this,
                 poolId,
                 timeout,
@@ -8888,7 +8684,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return new BatchClientGetNodesAsyncCollectionResult(
+            return new GetNodesAsyncCollectionResult(
                 this,
                 poolId,
                 timeout,
@@ -8925,7 +8721,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return new BatchClientGetNodesCollectionResultOfT(
+            return new GetNodesCollectionResultOfT(
                 this,
                 poolId,
                 timeout,
@@ -8962,7 +8758,7 @@ namespace Azure.Compute.Batch
         {
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
 
-            return new BatchClientGetNodesAsyncCollectionResultOfT(
+            return new GetNodesAsyncCollectionResultOfT(
                 this,
                 poolId,
                 timeout,
@@ -9141,7 +8937,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new BatchClientGetNodeExtensionsCollectionResult(
+            return new GetNodeExtensionsCollectionResult(
                 this,
                 poolId,
                 nodeId,
@@ -9184,7 +8980,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new BatchClientGetNodeExtensionsAsyncCollectionResult(
+            return new GetNodeExtensionsAsyncCollectionResult(
                 this,
                 poolId,
                 nodeId,
@@ -9219,7 +9015,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new BatchClientGetNodeExtensionsCollectionResultOfT(
+            return new GetNodeExtensionsCollectionResultOfT(
                 this,
                 poolId,
                 nodeId,
@@ -9254,7 +9050,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new BatchClientGetNodeExtensionsAsyncCollectionResultOfT(
+            return new GetNodeExtensionsAsyncCollectionResultOfT(
                 this,
                 poolId,
                 nodeId,
@@ -9753,7 +9549,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new BatchClientGetNodeFilesCollectionResult(
+            return new GetNodeFilesCollectionResult(
                 this,
                 poolId,
                 nodeId,
@@ -9801,7 +9597,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new BatchClientGetNodeFilesAsyncCollectionResult(
+            return new GetNodeFilesAsyncCollectionResult(
                 this,
                 poolId,
                 nodeId,
@@ -9841,7 +9637,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new BatchClientGetNodeFilesCollectionResultOfT(
+            return new GetNodeFilesCollectionResultOfT(
                 this,
                 poolId,
                 nodeId,
@@ -9881,7 +9677,7 @@ namespace Azure.Compute.Batch
             Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));
             Argument.AssertNotNullOrEmpty(nodeId, nameof(nodeId));
 
-            return new BatchClientGetNodeFilesAsyncCollectionResultOfT(
+            return new GetNodeFilesAsyncCollectionResultOfT(
                 this,
                 poolId,
                 nodeId,

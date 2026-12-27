@@ -10,6 +10,18 @@
 
 ### Other Changes
 
+## 1.10.4 (2026-12-18)
+
+### Bugs Fixed
+
+- Improved validation of upstream requests.
+
+## 1.10.3 (2026-12-08)
+
+### Bugs Fixed
+
+- Fix trigger routing for hub and event names containing periods.
+
 ## 1.10.2 (2026-06-01)
 
 ### Features Added

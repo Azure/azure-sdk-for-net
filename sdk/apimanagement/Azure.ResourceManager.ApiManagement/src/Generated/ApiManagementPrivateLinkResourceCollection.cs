@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementPrivateLinkResourceData, ApiManagementPrivateLinkResource>(new ApiManagementPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementPrivateLinkResourceData, ApiManagementPrivateLinkResource>(new PrivateEndpointConnection.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _privateEndpointConnectionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementPrivateLinkResourceData, ApiManagementPrivateLinkResource>(new ApiManagementPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<ApiManagementPrivateLinkResourceData, ApiManagementPrivateLinkResource>(new PrivateEndpointConnection.GetPrivateLinkResourcesCollectionResultOfT(
                 _privateEndpointConnectionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

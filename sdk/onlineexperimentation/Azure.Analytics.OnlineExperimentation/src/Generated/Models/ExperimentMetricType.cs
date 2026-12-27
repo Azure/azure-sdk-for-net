@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Analytics.OnlineExperimentation
 {
     /// <summary> How the metric definition calculates metric values from event data. </summary>
-    internal readonly partial struct ExperimentMetricType : IEquatable<ExperimentMetricType>
+    public readonly partial struct ExperimentMetricType : IEquatable<ExperimentMetricType>
     {
         private readonly string _value;
         /// <summary> Counts the occurrences of an event. Experiment analysis accounts for unequal traffic allocation. </summary>
@@ -76,7 +76,7 @@ namespace Azure.Analytics.OnlineExperimentation
 
         /// <summary> Converts a string to a <see cref="ExperimentMetricType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ExperimentMetricType?(string value) => value == null ? null : new ExperimentMetricType(value);
+        public static implicit operator ExperimentMetricType?(string value) => value == null ? (ExperimentMetricType?)null : new ExperimentMetricType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

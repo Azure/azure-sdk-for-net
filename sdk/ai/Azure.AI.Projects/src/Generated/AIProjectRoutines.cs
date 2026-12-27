@@ -411,7 +411,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectRoutinesGetRoutinesCollectionResult(
+                return new GetRoutinesCollectionResult(
                     this,
                     foundryFeatures,
                     limit,
@@ -450,7 +450,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectRoutinesGetRoutinesAsyncCollectionResult(
+                return new GetRoutinesAsyncCollectionResult(
                     this,
                     foundryFeatures,
                     limit,
@@ -569,7 +569,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectRoutinesGetRoutineRunsCollectionResult(
+                return new GetRoutineRunsCollectionResult(
                     this,
                     routineName,
                     foundryFeatures,
@@ -612,7 +612,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectRoutinesGetRoutineRunsAsyncCollectionResult(
+                return new GetRoutineRunsAsyncCollectionResult(
                     this,
                     routineName,
                     foundryFeatures,

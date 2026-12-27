@@ -15,6 +15,10 @@ namespace Azure.Provisioning.FrontDoor
         /// <summary> GeoLocation. </summary>
         GeoLocation = 1,
         /// <summary> None. </summary>
-        None = 2
+        None = 2,
+        /// <summary> Autonomous System Number. </summary>
+        Asn = 3,
+        /// <summary> JA4 TLS fingerprint. </summary>
+        Ja4 = 4
     }
 }

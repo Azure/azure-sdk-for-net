@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.ContainerServiceSafeguards;
@@ -28,10 +29,16 @@ namespace Azure.ResourceManager.ContainerServiceSafeguards.Mocking
 
         /// <summary> Gets an object representing a <see cref="DeploymentSafeguardResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="DeploymentSafeguardResource"/> object. </returns>
         public virtual DeploymentSafeguardResource GetDeploymentSafeguardResource(ResourceIdentifier id)
         {
-            DeploymentSafeguardResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == DeploymentSafeguardResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new DeploymentSafeguardResource(Client, id);
         }
 

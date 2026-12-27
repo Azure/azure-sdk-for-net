@@ -25,7 +25,7 @@ public class FunctionCallResponseTests
         events.Add(stream.EmitCreated());                              // 0
         events.Add(stream.EmitInProgress());                           // 1
 
-        var fc = stream.AddOutputItemFunctionCall("get_weather", "call_abc");
+        var fc = stream.AddOutputItemFunctionCall("call_abc", "get_weather");
         events.Add(fc.EmitAdded());                                    // 2
         events.Add(fc.EmitArgumentsDelta("{\"loc"));                   // 3
         events.Add(fc.EmitArgumentsDelta("ation\":"));                 // 4
@@ -65,13 +65,13 @@ public class FunctionCallResponseTests
 
         var argsDone = (ResponseFunctionCallArgumentsDoneEvent)events[6];
         Assert.That(argsDone.ItemId, Is.EqualTo(itemId));
-        Assert.That(argsDone.Name, Is.EqualTo("get_weather"));
-        Assert.That(argsDone.Arguments, Is.EqualTo("{\"location\":\"Seattle\"}"));
+        Assert.That(argsDone.FunctionName, Is.EqualTo("get_weather"));
+        Assert.That(argsDone.FunctionArguments.ToString(), Is.EqualTo("{\"location\":\"Seattle\"}"));
 
         // Assert: done item has full arguments
         var doneItem = XAssert.IsType<OutputItemFunctionToolCall>(((ResponseOutputItemDoneEvent)events[7]).Item);
         Assert.That(doneItem.Id, Is.EqualTo(itemId));
-        Assert.That(doneItem.Arguments, Is.EqualTo("{\"location\":\"Seattle\"}"));
-        Assert.That(doneItem.Status, Is.EqualTo(ItemFunctionToolCallStatus.Completed));
+        Assert.That(doneItem.FunctionArguments.ToString(), Is.EqualTo("{\"location\":\"Seattle\"}"));
+        Assert.That(doneItem.Status, Is.EqualTo(FunctionCallStatus.Completed));
     }
 }

@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.PolicyInsights
         public virtual AsyncPageable<RemediationDeployment> GetDeploymentsAsync(PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new RemediationsGetDeploymentsAsyncCollectionResultOfT(
+            return new Remediations.GetDeploymentsAsyncCollectionResultOfT(
                 _remediationsRestClient, Id.Parent.ToString(), Id.Name,
                 policyQuerySettings?.Top,
                 context, "PolicyRemediationResource.GetDeployments");
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.PolicyInsights
         public virtual Pageable<RemediationDeployment> GetDeployments(PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new RemediationsGetDeploymentsCollectionResultOfT(
+            return new Remediations.GetDeploymentsCollectionResultOfT(
                 _remediationsRestClient, Id.Parent.ToString(), Id.Name,
                 policyQuerySettings?.Top,
                 context, "PolicyRemediationResource.GetDeployments");

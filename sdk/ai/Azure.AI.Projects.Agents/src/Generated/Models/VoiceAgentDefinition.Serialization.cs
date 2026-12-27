@@ -14,10 +14,11 @@ namespace Azure.AI.Projects.Agents
     /// managed speech-to-speech experience. Establish realtime voice sessions through
     /// `GET /agents/{agent_name}/endpoint/protocols/voice`. Every create or update produces a new immutable version.
     /// </summary>
-    public partial class VoiceAgentDefinition : ProjectsAgentDefinition, IJsonModel<VoiceAgentDefinition>
+    public partial class VoiceAgentDefinition : VoiceAgentBaseDefinition, IJsonModel<VoiceAgentDefinition>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override ProjectsAgentDefinition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
@@ -32,8 +33,10 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(VoiceAgentDefinition)} does not support reading '{options.Format}' format.");
             }
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
@@ -45,28 +48,38 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(VoiceAgentDefinition)} does not support writing '{options.Format}' format.");
             }
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         BinaryData IPersistableModel<VoiceAgentDefinition>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         VoiceAgentDefinition IPersistableModel<VoiceAgentDefinition>.Create(BinaryData data, ModelReaderWriterOptions options) => (VoiceAgentDefinition)PersistableModelCreateCore(data, options);
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         string IPersistableModel<VoiceAgentDefinition>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         void IJsonModel<VoiceAgentDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
@@ -90,11 +103,6 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("conversation_engine"u8);
                 writer.WriteObjectValue(ConversationEngine, options);
             }
-            if (Optional.IsDefined(Instructions))
-            {
-                writer.WritePropertyName("instructions"u8);
-                writer.WriteStringValue(Instructions);
-            }
             if (Optional.IsDefined(Greeting))
             {
                 writer.WritePropertyName("greeting"u8);
@@ -104,6 +112,11 @@ namespace Azure.AI.Projects.Agents
             {
                 writer.WritePropertyName("audio"u8);
                 writer.WriteObjectValue(Audio, options);
+            }
+            if (Optional.IsDefined(Soundscape))
+            {
+                writer.WritePropertyName("soundscape"u8);
+                writer.WriteObjectValue(Soundscape, options);
             }
             if (Optional.IsCollectionDefined(OutputModalities))
             {
@@ -133,7 +146,7 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (VoiceAgentSessionIncludeOption item in Include)
                 {
-                    writer.WriteStringValue(item.ToSerialString());
+                    writer.WriteStringValue(item.ToString());
                 }
                 writer.WriteEndArray();
             }
@@ -174,35 +187,28 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("parallel_tool_calls"u8);
                 writer.WriteBooleanValue(ParallelToolCalls.Value);
             }
-            if (Optional.IsCollectionDefined(StructuredInputs))
-            {
-                writer.WritePropertyName("structured_inputs"u8);
-                writer.WriteStartObject();
-                foreach (var item in StructuredInputs)
-                {
-                    writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
-                }
-                writer.WriteEndObject();
-            }
-            if (Optional.IsDefined(SubagentConfig))
+            if (Optional.IsDefined(SubagentConfiguration))
             {
                 writer.WritePropertyName("subagent_config"u8);
-                writer.WriteObjectValue(SubagentConfig, options);
+                writer.WriteObjectValue(SubagentConfiguration, options);
             }
-            if (Optional.IsDefined(Store))
+            if (Optional.IsDefined(PostCall))
             {
-                writer.WritePropertyName("store"u8);
-                writer.WriteBooleanValue(Store.Value);
+                writer.WritePropertyName("post_call"u8);
+                writer.WriteObjectValue(PostCall, options);
             }
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         VoiceAgentDefinition IJsonModel<VoiceAgentDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (VoiceAgentDefinition)JsonModelCreateCore(ref reader, options);
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override ProjectsAgentDefinition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDefinition>)this).GetFormatFromOptions(options) : options.Format;
@@ -213,9 +219,11 @@ namespace Azure.AI.Projects.Agents
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return DeserializeVoiceAgentDefinition(document.RootElement, options);
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal static VoiceAgentDefinition DeserializeVoiceAgentDefinition(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
@@ -225,23 +233,26 @@ namespace Azure.AI.Projects.Agents
             ProjectsAgentKind kind = default;
             ContentFilterConfiguration contentFilterConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
+            VoiceAgentSubProtocol subProtocol = default;
+            string instructions = default;
+            IDictionary<string, StructuredInputDefinition> structuredInputs = default;
+            bool? store = default;
             VoiceModelType? modelType = default;
             string model = default;
             VoiceConversationEngine conversationEngine = default;
-            string instructions = default;
-            VoiceAgentGreetingConfig greeting = default;
-            VoiceAgentAudioConfig audio = default;
+            VoiceAgentGreetingConfiguration greeting = default;
+            VoiceAgentAudioConfiguration audio = default;
+            VoiceAgentSoundscapeConfiguration soundscape = default;
             IList<VoiceOutputModality> outputModalities = default;
             BinaryData internalMaxOutputTokens = default;
             IList<VoiceAgentSessionIncludeOption> include = default;
-            VoiceAgentInterimResponseConfig interimResponse = default;
-            VoiceAgentAvatarConfig avatar = default;
+            VoiceAgentInterimResponseConfiguration interimResponse = default;
+            VoiceAgentAvatarConfiguration avatar = default;
             IList<VoiceAgentTool> tools = default;
             BinaryData internalToolChoice = default;
             bool? parallelToolCalls = default;
-            IDictionary<string, StructuredInputDefinition> structuredInputs = default;
-            VoiceAgentSubagentConfig subagentConfig = default;
-            bool? store = default;
+            VoiceAgentSubagentConfiguration subagentConfiguration = default;
+            VoiceAgentPostCallConfiguration postCall = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("kind"u8))
@@ -256,6 +267,39 @@ namespace Azure.AI.Projects.Agents
                         continue;
                     }
                     contentFilterConfiguration = ContentFilterConfiguration.DeserializeContentFilterConfiguration(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("sub_protocol"u8))
+                {
+                    subProtocol = prop.Value.GetString().ToVoiceAgentSubProtocol();
+                    continue;
+                }
+                if (prop.NameEquals("instructions"u8))
+                {
+                    instructions = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("structured_inputs"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    Dictionary<string, StructuredInputDefinition> dictionary = new Dictionary<string, StructuredInputDefinition>();
+                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    {
+                        dictionary.Add(prop0.Name, StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options));
+                    }
+                    structuredInputs = dictionary;
+                    continue;
+                }
+                if (prop.NameEquals("store"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    store = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("model_type"u8))
@@ -281,18 +325,13 @@ namespace Azure.AI.Projects.Agents
                     conversationEngine = VoiceConversationEngine.DeserializeVoiceConversationEngine(prop.Value, options);
                     continue;
                 }
-                if (prop.NameEquals("instructions"u8))
-                {
-                    instructions = prop.Value.GetString();
-                    continue;
-                }
                 if (prop.NameEquals("greeting"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    greeting = VoiceAgentGreetingConfig.DeserializeVoiceAgentGreetingConfig(prop.Value, options);
+                    greeting = VoiceAgentGreetingConfiguration.DeserializeVoiceAgentGreetingConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("audio"u8))
@@ -301,7 +340,16 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    audio = VoiceAgentAudioConfig.DeserializeVoiceAgentAudioConfig(prop.Value, options);
+                    audio = VoiceAgentAudioConfiguration.DeserializeVoiceAgentAudioConfiguration(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("soundscape"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    soundscape = VoiceAgentSoundscapeConfiguration.DeserializeVoiceAgentSoundscapeConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("output_modalities"u8))
@@ -336,7 +384,7 @@ namespace Azure.AI.Projects.Agents
                     List<VoiceAgentSessionIncludeOption> array = new List<VoiceAgentSessionIncludeOption>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(item.GetString().ToVoiceAgentSessionIncludeOption());
+                        array.Add(new VoiceAgentSessionIncludeOption(item.GetString()));
                     }
                     include = array;
                     continue;
@@ -347,7 +395,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    interimResponse = VoiceAgentInterimResponseConfig.DeserializeVoiceAgentInterimResponseConfig(prop.Value, options);
+                    interimResponse = VoiceAgentInterimResponseConfiguration.DeserializeVoiceAgentInterimResponseConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("avatar"u8))
@@ -356,7 +404,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    avatar = VoiceAgentAvatarConfig.DeserializeVoiceAgentAvatarConfig(prop.Value, options);
+                    avatar = VoiceAgentAvatarConfiguration.DeserializeVoiceAgentAvatarConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tools"u8))
@@ -391,36 +439,22 @@ namespace Azure.AI.Projects.Agents
                     parallelToolCalls = prop.Value.GetBoolean();
                     continue;
                 }
-                if (prop.NameEquals("structured_inputs"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    Dictionary<string, StructuredInputDefinition> dictionary = new Dictionary<string, StructuredInputDefinition>();
-                    foreach (var prop0 in prop.Value.EnumerateObject())
-                    {
-                        dictionary.Add(prop0.Name, StructuredInputDefinition.DeserializeStructuredInputDefinition(prop0.Value, options));
-                    }
-                    structuredInputs = dictionary;
-                    continue;
-                }
                 if (prop.NameEquals("subagent_config"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    subagentConfig = VoiceAgentSubagentConfig.DeserializeVoiceAgentSubagentConfig(prop.Value, options);
+                    subagentConfiguration = VoiceAgentSubagentConfiguration.DeserializeVoiceAgentSubagentConfiguration(prop.Value, options);
                     continue;
                 }
-                if (prop.NameEquals("store"u8))
+                if (prop.NameEquals("post_call"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    store = prop.Value.GetBoolean();
+                    postCall = VoiceAgentPostCallConfiguration.DeserializeVoiceAgentPostCallConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -432,12 +466,16 @@ namespace Azure.AI.Projects.Agents
                 kind,
                 contentFilterConfiguration,
                 additionalBinaryDataProperties,
+                subProtocol,
+                instructions,
+                structuredInputs ?? new ChangeTrackingDictionary<string, StructuredInputDefinition>(),
+                store,
                 modelType,
                 model,
                 conversationEngine,
-                instructions,
                 greeting,
                 audio,
+                soundscape,
                 outputModalities ?? new ChangeTrackingList<VoiceOutputModality>(),
                 internalMaxOutputTokens,
                 include ?? new ChangeTrackingList<VoiceAgentSessionIncludeOption>(),
@@ -446,9 +484,9 @@ namespace Azure.AI.Projects.Agents
                 tools ?? new ChangeTrackingList<VoiceAgentTool>(),
                 internalToolChoice,
                 parallelToolCalls,
-                structuredInputs ?? new ChangeTrackingDictionary<string, StructuredInputDefinition>(),
-                subagentConfig,
-                store);
+                subagentConfiguration,
+                postCall);
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
     }
 }

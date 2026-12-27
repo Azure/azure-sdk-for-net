@@ -7,18 +7,18 @@ For simple text-only responses, prefer [`TextResponse`](https://github.com/Azure
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Implement the handler
 
-Use `OutputItemMessage()` to emit a complete text message in one call. The convenience generator handles all the inner events (`output_item.added`, `content_part.added`, deltas, `content_part.done`, `output_item.done`) for you:
+Use `EmitOutputItemMessage()` to emit a complete text message in one call. The convenience generator handles all the inner events (`output_item.added`, `content_part.added`, deltas, `content_part.done`, `output_item.done`) for you:
 
 ```C# Snippet:Responses_Sample3_GreetingHandlerConvenience
 public class GreetingHandler : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -26,15 +26,15 @@ public class GreetingHandler : ResponseHandler
         var stream = new ResponseEventStream(context, request);
 
         // Configure Response properties BEFORE EmitCreated().
-        stream.Response.Temperature = 0.7;
-        stream.Response.MaxOutputTokens = 1024;
+        stream.Response.Temperature = 0.7f;
+        stream.Response.MaxOutputTokenCount = 1024;
 
         yield return stream.EmitCreated();
         yield return stream.EmitInProgress();
 
         // Emit a complete text message in one call.
         var input = await context.GetInputTextAsync(cancellationToken: cancellationToken);
-        foreach (var evt in stream.OutputItemMessage($"Hello! You said: \"{input}\""))
+        foreach (var evt in stream.EmitOutputItemMessage($"Hello! You said: \"{input}\""))
             yield return evt;
 
         yield return stream.EmitCompleted();
@@ -44,13 +44,13 @@ public class GreetingHandler : ResponseHandler
 
 ## With streaming deltas
 
-When your handler calls an LLM that produces tokens incrementally, pass an `IAsyncEnumerable<string>` to `OutputItemMessage()`. Each chunk becomes a separate `response.output_text.delta` SSE event — the client sees tokens in real time:
+When your handler calls an LLM that produces tokens incrementally, pass an `IAsyncEnumerable<string>` to `EmitOutputItemMessage()`. Each chunk becomes a separate `response.output_text.delta` SSE event — the client sees tokens in real time:
 
 ```C# Snippet:Responses_Sample3_StreamingGreetingHandler
 public class StreamingGreetingHandler : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -61,7 +61,7 @@ public class StreamingGreetingHandler : ResponseHandler
 
         // Stream tokens as they arrive — each chunk becomes a delta event.
         var inputText = await context.GetInputTextAsync(cancellationToken: cancellationToken);
-        await foreach (var evt in stream.OutputItemMessage(
+        await foreach (var evt in stream.EmitOutputItemMessage(
             GenerateTokensAsync(inputText, cancellationToken),
             cancellationToken))
         {
@@ -88,21 +88,21 @@ public class StreamingGreetingHandler : ResponseHandler
 
 ## With full event control
 
-When you need to interleave non-event work between individual delta/done calls within a content part, or set custom properties on the output item before `EmitAdded()`, drop down to the builder API. Each `Add*` returns a builder; each `Emit*` call produces one SSE event. (For multiple content parts such as text + refusal, you can stay at the convenience level — see `OutputItemMessageBuilder.TextContent()` and `RefusalContent()`.)
+When you need to interleave non-event work between individual delta/done calls within a content part, or set custom properties on the output item before `EmitAdded()`, drop down to the builder API. Each `Add*` returns a builder; each `Emit*` call produces one SSE event. (For multiple content parts such as text + refusal, you can stay at the convenience level — see `OutputItemMessageBuilder.EmitTextContent()` and `EmitRefusalContent()`.)
 
 ```C# Snippet:Responses_Sample3_GreetingHandler
 public class GreetingHandlerFullControl : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         await Task.CompletedTask;
         var stream = new ResponseEventStream(context, request);
 
-        stream.Response.Temperature = 0.7;
-        stream.Response.MaxOutputTokens = 1024;
+        stream.Response.Temperature = 0.7f;
+        stream.Response.MaxOutputTokenCount = 1024;
 
         // Emit the opening lifecycle events.
         yield return stream.EmitCreated();   // response.created
@@ -154,7 +154,7 @@ response.created
 response.in_progress
   response.output_item.added     ─┐
     response.content_part.added   │
-    response.output_text.delta    ├─ OutputItemMessage() handles these
+    response.output_text.delta    ├─ EmitOutputItemMessage() handles these
     response.output_text.done     │
     response.content_part.done    │
   response.output_item.done      ─┘

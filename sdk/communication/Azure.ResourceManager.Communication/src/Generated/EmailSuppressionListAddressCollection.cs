@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Communication
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EmailSuppressionListAddressData, EmailSuppressionListAddressResource>(new EmailSuppressionListAddressDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EmailSuppressionListAddressData, EmailSuppressionListAddressResource>(new SuppressionListAddresses.GetAllAsyncCollectionResultOfT(
                 _suppressionListAddressesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Communication
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EmailSuppressionListAddressData, EmailSuppressionListAddressResource>(new EmailSuppressionListAddressDataCollectionResultOfT(
+            return new PageableWrapper<EmailSuppressionListAddressData, EmailSuppressionListAddressResource>(new SuppressionListAddresses.GetAllCollectionResultOfT(
                 _suppressionListAddressesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

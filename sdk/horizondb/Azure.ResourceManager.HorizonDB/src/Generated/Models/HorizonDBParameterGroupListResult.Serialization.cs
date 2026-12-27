@@ -14,7 +14,7 @@ using Azure.ResourceManager.HorizonDB;
 
 namespace Azure.ResourceManager.HorizonDB.Models
 {
-    /// <summary> The response of a HorizonDbParameterGroup list operation. </summary>
+    /// <summary> The response of a ParameterGroup list operation. </summary>
     internal partial class HorizonDBParameterGroupListResult : IJsonModel<HorizonDBParameterGroupListResult>
     {
         /// <summary> Initializes a new instance of <see cref="HorizonDBParameterGroupListResult"/> for deserialization. </summary>

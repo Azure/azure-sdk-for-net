@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeletedSiteData, DeletedSiteAtLocationResource>(new DeletedSiteDataAsyncCollectionResultOfT(_deletedSitesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "DeletedSiteAtLocationCollection.GetAll"), data => new DeletedSiteAtLocationResource(Client, data));
+            return new AsyncPageableWrapper<DeletedSiteData, DeletedSiteAtLocationResource>(new DeletedSites.GetByLocationAsyncCollectionResultOfT(_deletedSitesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "DeletedSiteAtLocationCollection.GetAll"), data => new DeletedSiteAtLocationResource(Client, data));
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeletedSiteData, DeletedSiteAtLocationResource>(new DeletedSiteDataCollectionResultOfT(_deletedSitesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "DeletedSiteAtLocationCollection.GetAll"), data => new DeletedSiteAtLocationResource(Client, data));
+            return new PageableWrapper<DeletedSiteData, DeletedSiteAtLocationResource>(new DeletedSites.GetByLocationCollectionResultOfT(_deletedSitesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "DeletedSiteAtLocationCollection.GetAll"), data => new DeletedSiteAtLocationResource(Client, data));
         }
 
         /// <summary>

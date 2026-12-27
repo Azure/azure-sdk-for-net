@@ -11,6 +11,33 @@ namespace System.ClientModel.Primitives.Tests;
 
 public class HostBuilderExtensionsTests
 {
+    [TestCase(false)]
+    [TestCase(true)]
+    public void AddClient_ConfigureCredentialWithoutResolvers_InvokesOverride(bool keyed)
+    {
+        HostApplicationBuilder builder = Host.CreateEmptyApplicationBuilder(null);
+        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["TestClient:Credential:CredentialSource"] = "ApiKey",
+            ["TestClient:Credential:Key"] = "test-key"
+        });
+
+        IClientBuilder clientBuilder = keyed
+            ? builder.AddKeyedClient<TestClient, TestClientSettings>("MyKey", "TestClient")
+            : builder.AddClient<TestClient, TestClientSettings>("TestClient");
+        bool overrideInvoked = false;
+        clientBuilder.ConfigureCredential(_ => overrideInvoked = true);
+
+        using IHost host = builder.Build();
+        TestClient client = keyed
+            ? host.Services.GetRequiredKeyedService<TestClient>("MyKey")
+            : host.Services.GetRequiredService<TestClient>();
+
+        Assert.That(overrideInvoked, Is.True);
+        Assert.That(client.Settings.Credential!.Key, Is.EqualTo("test-key"));
+        Assert.That(client.Settings.Credential.TokenProvider, Is.Null);
+    }
+
     [Test]
     public void AddClient_RegistersClientWithSettings()
     {

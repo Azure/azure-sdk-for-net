@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.ScVmm;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.ScVmm.Mocking
         /// <returns> Returns a <see cref="ScVmmServerResource"/> object. </returns>
         public virtual ScVmmServerResource GetScVmmServerResource(ResourceIdentifier id)
         {
-            ScVmmServerResource.ValidateResourceId(id);
             return new ScVmmServerResource(Client, id);
         }
 
@@ -40,7 +40,6 @@ namespace Azure.ResourceManager.ScVmm.Mocking
         /// <returns> Returns a <see cref="ScVmmCloudResource"/> object. </returns>
         public virtual ScVmmCloudResource GetScVmmCloudResource(ResourceIdentifier id)
         {
-            ScVmmCloudResource.ValidateResourceId(id);
             return new ScVmmCloudResource(Client, id);
         }
 
@@ -49,7 +48,6 @@ namespace Azure.ResourceManager.ScVmm.Mocking
         /// <returns> Returns a <see cref="ScVmmVirtualNetworkResource"/> object. </returns>
         public virtual ScVmmVirtualNetworkResource GetScVmmVirtualNetworkResource(ResourceIdentifier id)
         {
-            ScVmmVirtualNetworkResource.ValidateResourceId(id);
             return new ScVmmVirtualNetworkResource(Client, id);
         }
 
@@ -58,7 +56,6 @@ namespace Azure.ResourceManager.ScVmm.Mocking
         /// <returns> Returns a <see cref="ScVmmVirtualMachineTemplateResource"/> object. </returns>
         public virtual ScVmmVirtualMachineTemplateResource GetScVmmVirtualMachineTemplateResource(ResourceIdentifier id)
         {
-            ScVmmVirtualMachineTemplateResource.ValidateResourceId(id);
             return new ScVmmVirtualMachineTemplateResource(Client, id);
         }
 
@@ -67,7 +64,6 @@ namespace Azure.ResourceManager.ScVmm.Mocking
         /// <returns> Returns a <see cref="ScVmmAvailabilitySetResource"/> object. </returns>
         public virtual ScVmmAvailabilitySetResource GetScVmmAvailabilitySetResource(ResourceIdentifier id)
         {
-            ScVmmAvailabilitySetResource.ValidateResourceId(id);
             return new ScVmmAvailabilitySetResource(Client, id);
         }
 
@@ -76,16 +72,21 @@ namespace Azure.ResourceManager.ScVmm.Mocking
         /// <returns> Returns a <see cref="ScVmmInventoryItemResource"/> object. </returns>
         public virtual ScVmmInventoryItemResource GetScVmmInventoryItemResource(ResourceIdentifier id)
         {
-            ScVmmInventoryItemResource.ValidateResourceId(id);
             return new ScVmmInventoryItemResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ScVmmVirtualMachineInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ScVmmVirtualMachineInstanceResource"/> object. </returns>
         public virtual ScVmmVirtualMachineInstanceResource GetScVmmVirtualMachineInstanceResource(ResourceIdentifier id)
         {
-            ScVmmVirtualMachineInstanceResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ScVmmVirtualMachineInstanceResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ScVmmVirtualMachineInstanceResource(Client, id);
         }
 
@@ -99,10 +100,16 @@ namespace Azure.ResourceManager.ScVmm.Mocking
 
         /// <summary> Gets an object representing a <see cref="ScVmmHybridIdentityMetadataResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ScVmmHybridIdentityMetadataResource"/> object. </returns>
         public virtual ScVmmHybridIdentityMetadataResource GetScVmmHybridIdentityMetadataResource(ResourceIdentifier id)
         {
-            ScVmmHybridIdentityMetadataResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ScVmmHybridIdentityMetadataResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ScVmmHybridIdentityMetadataResource(Client, id);
         }
 
@@ -116,10 +123,16 @@ namespace Azure.ResourceManager.ScVmm.Mocking
 
         /// <summary> Gets an object representing a <see cref="ScVmmGuestAgentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ScVmmGuestAgentResource"/> object. </returns>
         public virtual ScVmmGuestAgentResource GetScVmmGuestAgentResource(ResourceIdentifier id)
         {
-            ScVmmGuestAgentResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ScVmmGuestAgentResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ScVmmGuestAgentResource(Client, id);
         }
 

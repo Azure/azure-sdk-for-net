@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NGroupData, NGroupResource>(new NGroupDataAsyncCollectionResultOfT(_nGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NGroupCollection.GetAll"), data => new NGroupResource(Client, data));
+            return new AsyncPageableWrapper<NGroupData, NGroupResource>(new NGroups.GetByResourceGroupAsyncCollectionResultOfT(_nGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NGroupCollection.GetAll"), data => new NGroupResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ContainerInstance
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NGroupData, NGroupResource>(new NGroupDataCollectionResultOfT(_nGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NGroupCollection.GetAll"), data => new NGroupResource(Client, data));
+            return new PageableWrapper<NGroupData, NGroupResource>(new NGroups.GetByResourceGroupCollectionResultOfT(_nGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NGroupCollection.GetAll"), data => new NGroupResource(Client, data));
         }
 
         /// <summary>

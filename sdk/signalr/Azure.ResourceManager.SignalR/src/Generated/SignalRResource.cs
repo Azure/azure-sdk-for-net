@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRPrivateLinkResourceAsyncCollectionResultOfT(
+            return new SignalRResources.GetSignalRPrivateLinkResourcesAsyncCollectionResultOfT(
                 _signalRResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRPrivateLinkResourceCollectionResultOfT(
+            return new SignalRResources.GetSignalRPrivateLinkResourcesCollectionResultOfT(
                 _signalRResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -606,7 +606,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRSkuAsyncCollectionResultOfT(
+            return new SignalRResources.GetSkusAsyncCollectionResultOfT(
                 _signalRResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -644,7 +644,7 @@ namespace Azure.ResourceManager.SignalR
             {
                 CancellationToken = cancellationToken
             };
-            return new SignalRSkuCollectionResultOfT(
+            return new SignalRResources.GetSkusCollectionResultOfT(
                 _signalRResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

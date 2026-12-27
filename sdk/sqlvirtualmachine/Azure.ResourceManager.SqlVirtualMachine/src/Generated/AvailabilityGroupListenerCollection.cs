@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvailabilityGroupListenerData, AvailabilityGroupListenerResource>(new AvailabilityGroupListenerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AvailabilityGroupListenerData, AvailabilityGroupListenerResource>(new AvailabilityGroupListeners.GetByGroupAsyncCollectionResultOfT(
                 _availabilityGroupListenersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvailabilityGroupListenerData, AvailabilityGroupListenerResource>(new AvailabilityGroupListenerDataCollectionResultOfT(
+            return new PageableWrapper<AvailabilityGroupListenerData, AvailabilityGroupListenerResource>(new AvailabilityGroupListeners.GetByGroupCollectionResultOfT(
                 _availabilityGroupListenersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

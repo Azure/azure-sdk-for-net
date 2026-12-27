@@ -14,6 +14,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 
+#pragma warning disable AAAS004 // FoundryStateStore is experimental.
+
 namespace Azure.AI.AgentServer.Invocations.Tests.Snippets
 {
     /// <summary>

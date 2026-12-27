@@ -78,6 +78,7 @@ namespace Azure.AI.Projects
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("max_samples"u8);
             writer.WriteNumberValue(MaxSamples);
+#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             if (Optional.IsCollectionDefined(QuestionTypes))
             {
                 writer.WritePropertyName("question_types"u8);
@@ -88,6 +89,7 @@ namespace Azure.AI.Projects
                 }
                 writer.WriteEndArray();
             }
+#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -109,6 +111,7 @@ namespace Azure.AI.Projects
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
+#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
         internal static SimpleQnADataGenerationJobConfiguration DeserializeSimpleQnADataGenerationJobConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
@@ -178,5 +181,6 @@ namespace Azure.AI.Projects
                 maxSamples,
                 questionTypes ?? new ChangeTrackingList<SimpleQnAFineTuningQuestionType>());
         }
+#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
     }
 }

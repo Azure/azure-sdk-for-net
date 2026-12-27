@@ -11,6 +11,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.TestFramework;
 #region Snippet:Azure_Search_Tests_Samples_Sample22_Streaming_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using System.Net.ServerSentEvents;
 using Azure.Search.Documents.KnowledgeBases;
 using Azure.Search.Documents.KnowledgeBases.Models;
@@ -19,7 +21,7 @@ using NUnit.Framework;
 
 namespace Azure.Search.Documents.Tests.Samples
 {
-    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_08_01_Preview)]
+    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_10_01)]
     public partial class Sample22_KnowledgeBaseRetrievalStreaming : SearchTestBase
     {
         public Sample22_KnowledgeBaseRetrievalStreaming(bool async, SearchClientOptions.ServiceVersion serviceVersion)
@@ -38,13 +40,14 @@ namespace Azure.Search.Documents.Tests.Samples
             await using SearchResources resources = await SearchResources.CreateWithKnowledgeBaseAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("KNOWLEDGE_BASE_NAME", resources.KnowledgeBaseName);
 
             #region Snippet:Azure_Search_Tests_Samples_Sample22_Streaming_Retrieve
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
             string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 
             KnowledgeBaseRetrievalClient client = new KnowledgeBaseRetrievalClient(
@@ -127,7 +130,7 @@ namespace Azure.Search.Documents.Tests.Samples
                             break;
                     }
 
-                    terminalEventReceived = item.Data.IsTerminal;
+                    terminalEventReceived = item.EventType is "response.completed" or "error";
 
                     // EventId and ReconnectionInterval contain optional SSE protocol metadata.
                     if (!string.IsNullOrEmpty(item.EventId))

@@ -86,7 +86,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleManagementAttributeNamespaceResource"/> object. </returns>
         public virtual RoleManagementAttributeNamespaceResource GetRoleManagementAttributeNamespaceResource(ResourceIdentifier id)
         {
-            RoleManagementAttributeNamespaceResource.ValidateResourceId(id);
             return new RoleManagementAttributeNamespaceResource(Client, id);
         }
 
@@ -95,7 +94,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="AccessReviewHistoryDefinitionResource"/> object. </returns>
         public virtual AccessReviewHistoryDefinitionResource GetAccessReviewHistoryDefinitionResource(ResourceIdentifier id)
         {
-            AccessReviewHistoryDefinitionResource.ValidateResourceId(id);
             return new AccessReviewHistoryDefinitionResource(Client, id);
         }
 
@@ -104,7 +102,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="ScopeAccessReviewHistoryDefinitionResource"/> object. </returns>
         public virtual ScopeAccessReviewHistoryDefinitionResource GetScopeAccessReviewHistoryDefinitionResource(ResourceIdentifier id)
         {
-            ScopeAccessReviewHistoryDefinitionResource.ValidateResourceId(id);
             return new ScopeAccessReviewHistoryDefinitionResource(Client, id);
         }
 
@@ -149,7 +146,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="AccessReviewScheduleDefinitionResource"/> object. </returns>
         public virtual AccessReviewScheduleDefinitionResource GetAccessReviewScheduleDefinitionResource(ResourceIdentifier id)
         {
-            AccessReviewScheduleDefinitionResource.ValidateResourceId(id);
             return new AccessReviewScheduleDefinitionResource(Client, id);
         }
 
@@ -158,7 +154,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="ScopeAccessReviewScheduleDefinitionResource"/> object. </returns>
         public virtual ScopeAccessReviewScheduleDefinitionResource GetScopeAccessReviewScheduleDefinitionResource(ResourceIdentifier id)
         {
-            ScopeAccessReviewScheduleDefinitionResource.ValidateResourceId(id);
             return new ScopeAccessReviewScheduleDefinitionResource(Client, id);
         }
 
@@ -203,7 +198,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="AccessReviewInstanceResource"/> object. </returns>
         public virtual AccessReviewInstanceResource GetAccessReviewInstanceResource(ResourceIdentifier id)
         {
-            AccessReviewInstanceResource.ValidateResourceId(id);
             return new AccessReviewInstanceResource(Client, id);
         }
 
@@ -212,7 +206,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="ScopeAccessReviewInstanceResource"/> object. </returns>
         public virtual ScopeAccessReviewInstanceResource GetScopeAccessReviewInstanceResource(ResourceIdentifier id)
         {
-            ScopeAccessReviewInstanceResource.ValidateResourceId(id);
             return new ScopeAccessReviewInstanceResource(Client, id);
         }
 
@@ -257,16 +250,21 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="AccessReviewInstancesAssignedForMyApprovalResource"/> object. </returns>
         public virtual AccessReviewInstancesAssignedForMyApprovalResource GetAccessReviewInstancesAssignedForMyApprovalResource(ResourceIdentifier id)
         {
-            AccessReviewInstancesAssignedForMyApprovalResource.ValidateResourceId(id);
             return new AccessReviewInstancesAssignedForMyApprovalResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ScopeAccessReviewDefaultSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ScopeAccessReviewDefaultSettingResource"/> object. </returns>
         public virtual ScopeAccessReviewDefaultSettingResource GetScopeAccessReviewDefaultSettingResource(ResourceIdentifier id)
         {
-            ScopeAccessReviewDefaultSettingResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ScopeAccessReviewDefaultSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ScopeAccessReviewDefaultSettingResource(Client, id);
         }
 
@@ -283,7 +281,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleAssignmentScheduleResource"/> object. </returns>
         public virtual RoleAssignmentScheduleResource GetRoleAssignmentScheduleResource(ResourceIdentifier id)
         {
-            RoleAssignmentScheduleResource.ValidateResourceId(id);
             return new RoleAssignmentScheduleResource(Client, id);
         }
 
@@ -328,7 +325,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleAssignmentScheduleInstanceResource"/> object. </returns>
         public virtual RoleAssignmentScheduleInstanceResource GetRoleAssignmentScheduleInstanceResource(ResourceIdentifier id)
         {
-            RoleAssignmentScheduleInstanceResource.ValidateResourceId(id);
             return new RoleAssignmentScheduleInstanceResource(Client, id);
         }
 
@@ -373,7 +369,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleAssignmentScheduleRequestResource"/> object. </returns>
         public virtual RoleAssignmentScheduleRequestResource GetRoleAssignmentScheduleRequestResource(ResourceIdentifier id)
         {
-            RoleAssignmentScheduleRequestResource.ValidateResourceId(id);
             return new RoleAssignmentScheduleRequestResource(Client, id);
         }
 
@@ -418,7 +413,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleEligibilityScheduleResource"/> object. </returns>
         public virtual RoleEligibilityScheduleResource GetRoleEligibilityScheduleResource(ResourceIdentifier id)
         {
-            RoleEligibilityScheduleResource.ValidateResourceId(id);
             return new RoleEligibilityScheduleResource(Client, id);
         }
 
@@ -463,7 +457,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleEligibilityScheduleInstanceResource"/> object. </returns>
         public virtual RoleEligibilityScheduleInstanceResource GetRoleEligibilityScheduleInstanceResource(ResourceIdentifier id)
         {
-            RoleEligibilityScheduleInstanceResource.ValidateResourceId(id);
             return new RoleEligibilityScheduleInstanceResource(Client, id);
         }
 
@@ -508,7 +501,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleEligibilityScheduleRequestResource"/> object. </returns>
         public virtual RoleEligibilityScheduleRequestResource GetRoleEligibilityScheduleRequestResource(ResourceIdentifier id)
         {
-            RoleEligibilityScheduleRequestResource.ValidateResourceId(id);
             return new RoleEligibilityScheduleRequestResource(Client, id);
         }
 
@@ -553,7 +545,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleManagementPolicyResource"/> object. </returns>
         public virtual RoleManagementPolicyResource GetRoleManagementPolicyResource(ResourceIdentifier id)
         {
-            RoleManagementPolicyResource.ValidateResourceId(id);
             return new RoleManagementPolicyResource(Client, id);
         }
 
@@ -598,7 +589,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleManagementPolicyAssignmentResource"/> object. </returns>
         public virtual RoleManagementPolicyAssignmentResource GetRoleManagementPolicyAssignmentResource(ResourceIdentifier id)
         {
-            RoleManagementPolicyAssignmentResource.ValidateResourceId(id);
             return new RoleManagementPolicyAssignmentResource(Client, id);
         }
 
@@ -643,7 +633,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="DenyAssignmentResource"/> object. </returns>
         public virtual DenyAssignmentResource GetDenyAssignmentResource(ResourceIdentifier id)
         {
-            DenyAssignmentResource.ValidateResourceId(id);
             return new DenyAssignmentResource(Client, id);
         }
 
@@ -683,12 +672,19 @@ namespace Azure.ResourceManager.Authorization.Mocking
             return await GetDenyAssignments(scope).GetAsync(denyAssignmentId, cancellationToken).ConfigureAwait(false);
         }
 
+        /// <summary> Gets an object representing a <see cref="PrivilegedResourceFavoriteResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="PrivilegedResourceFavoriteResource"/> object. </returns>
+        public virtual PrivilegedResourceFavoriteResource GetPrivilegedResourceFavoriteResource(ResourceIdentifier id)
+        {
+            return new PrivilegedResourceFavoriteResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="RoleAssignmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="RoleAssignmentResource"/> object. </returns>
         public virtual RoleAssignmentResource GetRoleAssignmentResource(ResourceIdentifier id)
         {
-            RoleAssignmentResource.ValidateResourceId(id);
             return new RoleAssignmentResource(Client, id);
         }
 
@@ -735,7 +731,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="AuthorizationRoleDefinitionResource"/> object. </returns>
         public virtual AuthorizationRoleDefinitionResource GetAuthorizationRoleDefinitionResource(ResourceIdentifier id)
         {
-            AuthorizationRoleDefinitionResource.ValidateResourceId(id);
             return new AuthorizationRoleDefinitionResource(Client, id);
         }
 
@@ -780,7 +775,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleManagementAlertResource"/> object. </returns>
         public virtual RoleManagementAlertResource GetRoleManagementAlertResource(ResourceIdentifier id)
         {
-            RoleManagementAlertResource.ValidateResourceId(id);
             return new RoleManagementAlertResource(Client, id);
         }
 
@@ -825,7 +819,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleManagementAlertConfigurationResource"/> object. </returns>
         public virtual RoleManagementAlertConfigurationResource GetRoleManagementAlertConfigurationResource(ResourceIdentifier id)
         {
-            RoleManagementAlertConfigurationResource.ValidateResourceId(id);
             return new RoleManagementAlertConfigurationResource(Client, id);
         }
 
@@ -870,7 +863,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleManagementAlertDefinitionResource"/> object. </returns>
         public virtual RoleManagementAlertDefinitionResource GetRoleManagementAlertDefinitionResource(ResourceIdentifier id)
         {
-            RoleManagementAlertDefinitionResource.ValidateResourceId(id);
             return new RoleManagementAlertDefinitionResource(Client, id);
         }
 
@@ -915,7 +907,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="RoleManagementAlertIncidentResource"/> object. </returns>
         public virtual RoleManagementAlertIncidentResource GetRoleManagementAlertIncidentResource(ResourceIdentifier id)
         {
-            RoleManagementAlertIncidentResource.ValidateResourceId(id);
             return new RoleManagementAlertIncidentResource(Client, id);
         }
 
@@ -957,10 +948,16 @@ namespace Azure.ResourceManager.Authorization.Mocking
 
         /// <summary> Gets an object representing a <see cref="AccessReviewDefaultSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="AccessReviewDefaultSettingResource"/> object. </returns>
         public virtual AccessReviewDefaultSettingResource GetAccessReviewDefaultSettingResource(ResourceIdentifier id)
         {
-            AccessReviewDefaultSettingResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == AccessReviewDefaultSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new AccessReviewDefaultSettingResource(Client, id);
         }
 
@@ -969,7 +966,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="AccessReviewDecisionResource"/> object. </returns>
         public virtual AccessReviewDecisionResource GetAccessReviewDecisionResource(ResourceIdentifier id)
         {
-            AccessReviewDecisionResource.ValidateResourceId(id);
             return new AccessReviewDecisionResource(Client, id);
         }
 
@@ -978,7 +974,6 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <returns> Returns a <see cref="AuthorizationProviderOperationsMetadataResource"/> object. </returns>
         public virtual AuthorizationProviderOperationsMetadataResource GetAuthorizationProviderOperationsMetadataResource(ResourceIdentifier id)
         {
-            AuthorizationProviderOperationsMetadataResource.ValidateResourceId(id);
             return new AuthorizationProviderOperationsMetadataResource(Client, id);
         }
 
@@ -987,7 +982,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/denyAssignments. </description>
+        /// <description> /{scope}/providers/Microsoft.Authorization/denyAssignments. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
@@ -1000,32 +995,16 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// </list>
         /// </summary>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-        /// <param name="resourceProviderNamespace"> The namespace of the resource provider. </param>
-        /// <param name="parentResourcePath"> The parent resource identity. </param>
-        /// <param name="resourceType"> The resource type of the resource. </param>
-        /// <param name="resourceName"> The name of the resource to get deny assignments for. </param>
-        /// <param name="subscriptionId"> The ID of the target subscription. </param>
         /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all deny assignments at or above the scope. Use $filter=denyAssignmentName eq '{name}' to search deny assignments by name at specified scope. Use $filter=principalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. Use $filter=gdprExportPrincipalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. This filter is different from the principalId filter as it returns not only those deny assignments that contain the specified principal is the Principals list but also those deny assignments that contain the specified principal is the ExcludePrincipals list. Additionally, when gdprExportPrincipalId filter is used, only the deny assignment name and description properties are returned. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="DenyAssignmentResource"/> that may take multiple service requests to iterate over. </returns>
-        internal virtual AsyncPageable<DenyAssignmentResource> GetForResourceAsync(ResourceIdentifier scope, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string subscriptionId, string filter = default, CancellationToken cancellationToken = default)
+        internal virtual AsyncPageable<DenyAssignmentResource> GetForResourceAsync(ResourceIdentifier scope, string filter = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignmentDataAsyncCollectionResultOfT(
-                DenyAssignmentsRestClient,
-                subscriptionId,
-                resourceGroupName,
-                resourceProviderNamespace,
-                parentResourcePath,
-                resourceType,
-                resourceName,
-                filter,
-                context,
-                "MockableAuthorizationArmClient.GetForResource"), data => new DenyAssignmentResource(Client, data));
+            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForResourceAsyncCollectionResultOfT(DenyAssignmentsRestClient, scope.ToString(), filter, context, "MockableAuthorizationArmClient.GetForResource"), data => new DenyAssignmentResource(Client, data));
         }
 
         /// <summary>
@@ -1033,7 +1012,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/denyAssignments. </description>
+        /// <description> /{scope}/providers/Microsoft.Authorization/denyAssignments. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
@@ -1046,32 +1025,16 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// </list>
         /// </summary>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-        /// <param name="resourceProviderNamespace"> The namespace of the resource provider. </param>
-        /// <param name="parentResourcePath"> The parent resource identity. </param>
-        /// <param name="resourceType"> The resource type of the resource. </param>
-        /// <param name="resourceName"> The name of the resource to get deny assignments for. </param>
-        /// <param name="subscriptionId"> The ID of the target subscription. </param>
         /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all deny assignments at or above the scope. Use $filter=denyAssignmentName eq '{name}' to search deny assignments by name at specified scope. Use $filter=principalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. Use $filter=gdprExportPrincipalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. This filter is different from the principalId filter as it returns not only those deny assignments that contain the specified principal is the Principals list but also those deny assignments that contain the specified principal is the ExcludePrincipals list. Additionally, when gdprExportPrincipalId filter is used, only the deny assignment name and description properties are returned. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="DenyAssignmentResource"/> that may take multiple service requests to iterate over. </returns>
-        internal virtual Pageable<DenyAssignmentResource> GetForResource(ResourceIdentifier scope, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string subscriptionId, string filter = default, CancellationToken cancellationToken = default)
+        internal virtual Pageable<DenyAssignmentResource> GetForResource(ResourceIdentifier scope, string filter = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignmentDataCollectionResultOfT(
-                DenyAssignmentsRestClient,
-                subscriptionId,
-                resourceGroupName,
-                resourceProviderNamespace,
-                parentResourcePath,
-                resourceType,
-                resourceName,
-                filter,
-                context,
-                "MockableAuthorizationArmClient.GetForResource"), data => new DenyAssignmentResource(Client, data));
+            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForResourceCollectionResultOfT(DenyAssignmentsRestClient, scope.ToString(), filter, context, "MockableAuthorizationArmClient.GetForResource"), data => new DenyAssignmentResource(Client, data));
         }
 
         /// <summary>
@@ -1102,7 +1065,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignmentDataAsync2CollectionResultOfT(
+            return new AsyncPageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignments.GetForResourceAsyncCollectionResultOfT(
                 RoleAssignmentsRestClient,
                 scope.SubscriptionId,
                 scope.ResourceGroupName,
@@ -1143,7 +1106,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignmentData2CollectionResultOfT(
+            return new PageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignments.GetForResourceCollectionResultOfT(
                 RoleAssignmentsRestClient,
                 scope.SubscriptionId,
                 scope.ResourceGroupName,
@@ -1296,7 +1259,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EligibleChildResourceAsyncCollectionResultOfT(EligibleChildResourcesRestClient, scope.ToString(), filter, context, "MockableAuthorizationArmClient.GetEligibleChildResources");
+            return new EligibleChildResources.GetEligibleChildResourcesAsyncCollectionResultOfT(EligibleChildResourcesRestClient, scope.ToString(), filter, context, "MockableAuthorizationArmClient.GetEligibleChildResources");
         }
 
         /// <summary>
@@ -1329,7 +1292,71 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EligibleChildResourceCollectionResultOfT(EligibleChildResourcesRestClient, scope.ToString(), filter, context, "MockableAuthorizationArmClient.GetEligibleChildResources");
+            return new EligibleChildResources.GetEligibleChildResourcesCollectionResultOfT(EligibleChildResourcesRestClient, scope.ToString(), filter, context, "MockableAuthorizationArmClient.GetEligibleChildResources");
+        }
+
+        /// <summary>
+        /// Gets all permissions the caller has for a resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Authorization/permissions. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> PermissionsOperationGroup_ListForResource. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2022-05-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="RoleDefinitionPermission"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<RoleDefinitionPermission> GetAzurePermissionsForResourceAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new Permissions.GetAzurePermissionsForResourceAsyncCollectionResultOfT(PermissionsRestClient, scope.ToString(), context, "MockableAuthorizationArmClient.GetAzurePermissionsForResource");
+        }
+
+        /// <summary>
+        /// Gets all permissions the caller has for a resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Authorization/permissions. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> PermissionsOperationGroup_ListForResource. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2022-05-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="RoleDefinitionPermission"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<RoleDefinitionPermission> GetAzurePermissionsForResource(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new Permissions.GetAzurePermissionsForResourceCollectionResultOfT(PermissionsRestClient, scope.ToString(), context, "MockableAuthorizationArmClient.GetAzurePermissionsForResource");
         }
 
         /// <summary>

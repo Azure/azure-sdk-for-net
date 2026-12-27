@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityInsightsSentinelOnboardingStateData, SecurityInsightsSentinelOnboardingStateResource>(new SecurityInsightsSentinelOnboardingStateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SecurityInsightsSentinelOnboardingStateData, SecurityInsightsSentinelOnboardingStateResource>(new SentinelOnboardingStates.GetAllAsyncCollectionResultOfT(
                 _sentinelOnboardingStatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityInsightsSentinelOnboardingStateData, SecurityInsightsSentinelOnboardingStateResource>(new SecurityInsightsSentinelOnboardingStateDataCollectionResultOfT(
+            return new PageableWrapper<SecurityInsightsSentinelOnboardingStateData, SecurityInsightsSentinelOnboardingStateResource>(new SentinelOnboardingStates.GetAllCollectionResultOfT(
                 _sentinelOnboardingStatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

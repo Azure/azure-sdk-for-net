@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementGatewayCertificateAuthorityData, ApiManagementGatewayCertificateAuthorityResource>(new ApiManagementGatewayCertificateAuthorityDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementGatewayCertificateAuthorityData, ApiManagementGatewayCertificateAuthorityResource>(new GatewayCertificateAuthority.GetByServiceAsyncCollectionResultOfT(
                 _gatewayCertificateAuthorityRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementGatewayCertificateAuthorityData, ApiManagementGatewayCertificateAuthorityResource>(new ApiManagementGatewayCertificateAuthorityDataCollectionResultOfT(
+            return new PageableWrapper<ApiManagementGatewayCertificateAuthorityData, ApiManagementGatewayCertificateAuthorityResource>(new GatewayCertificateAuthority.GetByServiceCollectionResultOfT(
                 _gatewayCertificateAuthorityRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -355,7 +355,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> GatewayCertificateAuthorityContracts_Get. </description>
+        /// <description> GatewayCertificateAuthorityContracts_GetEntityTag. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -379,22 +379,14 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _gatewayCertificateAuthorityRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, certificateId, context);
+                HttpMessage message = _gatewayCertificateAuthorityRestClient.CreateGetEntityTagRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, certificateId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
-                Response result = message.Response;
-                Response<ApiManagementGatewayCertificateAuthorityData> response = default;
-                switch (result.Status)
+                Response response = message.Response;
+                if ((response.Status < 200 || response.Status >= 300) && response.Status != 404)
                 {
-                    case 200:
-                        response = Response.FromValue(ApiManagementGatewayCertificateAuthorityData.FromResponse(result), result);
-                        break;
-                    case 404:
-                        response = Response.FromValue((ApiManagementGatewayCertificateAuthorityData)null, result);
-                        break;
-                    default:
-                        throw new RequestFailedException(result);
+                    throw new RequestFailedException(response);
                 }
-                return Response.FromValue(response.Value != null, response.GetRawResponse());
+                return Response.FromValue(response.Status != 404, response);
             }
             catch (Exception e)
             {
@@ -412,7 +404,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> GatewayCertificateAuthorityContracts_Get. </description>
+        /// <description> GatewayCertificateAuthorityContracts_GetEntityTag. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -436,22 +428,14 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _gatewayCertificateAuthorityRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, certificateId, context);
+                HttpMessage message = _gatewayCertificateAuthorityRestClient.CreateGetEntityTagRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, certificateId, context);
                 Pipeline.Send(message, context.CancellationToken);
-                Response result = message.Response;
-                Response<ApiManagementGatewayCertificateAuthorityData> response = default;
-                switch (result.Status)
+                Response response = message.Response;
+                if ((response.Status < 200 || response.Status >= 300) && response.Status != 404)
                 {
-                    case 200:
-                        response = Response.FromValue(ApiManagementGatewayCertificateAuthorityData.FromResponse(result), result);
-                        break;
-                    case 404:
-                        response = Response.FromValue((ApiManagementGatewayCertificateAuthorityData)null, result);
-                        break;
-                    default:
-                        throw new RequestFailedException(result);
+                    throw new RequestFailedException(response);
                 }
-                return Response.FromValue(response.Value != null, response.GetRawResponse());
+                return Response.FromValue(response.Status != 404, response);
             }
             catch (Exception e)
             {

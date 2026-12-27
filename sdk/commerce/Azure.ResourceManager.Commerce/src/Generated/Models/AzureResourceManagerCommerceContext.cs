@@ -21,6 +21,7 @@ namespace Azure.ResourceManager.Commerce
     [ModelReaderWriterBuildable(typeof(CommerceRateCardInfo))]
     [ModelReaderWriterBuildable(typeof(CommerceRecurringCharge))]
     [ModelReaderWriterBuildable(typeof(CommerceUsageAggregation))]
+    [ModelReaderWriterBuildable(typeof(UsageSample))]
     public partial class AzureResourceManagerCommerceContext : ModelReaderWriterContext
     {
     }

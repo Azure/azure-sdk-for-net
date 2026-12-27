@@ -211,12 +211,14 @@ namespace Azure.Storage.Sas
         /// <summary>
         /// Optional. Custom Request Headers to include in the SAS. Any usage of the SAS must
         /// include these headers and values in the request.
+        /// Only supported for User Delegation SAS.
         /// </summary>
         public Dictionary<string, string> RequestHeaders { get; set; }
 
         /// <summary>
         /// Optional. Custom Request Query Parameters to include in the SAS. Any usage of the SAS must
         /// include these query parameters and values in the request.
+        /// Only supported for User Delegation SAS.
         /// </summary>
         public Dictionary<string, string> RequestQueryParameters { get; set; }
 
@@ -407,6 +409,15 @@ namespace Azure.Storage.Sas
         {
             sharedKeyCredential = sharedKeyCredential ?? throw Errors.ArgumentNull(nameof(sharedKeyCredential));
 
+            if (RequestHeaders?.Count > 0)
+            {
+                throw Errors.SasParameterRequiresUserDelegation(nameof(BlobSasBuilder), nameof(RequestHeaders));
+            }
+            if (RequestQueryParameters?.Count > 0)
+            {
+                throw Errors.SasParameterRequiresUserDelegation(nameof(BlobSasBuilder), nameof(RequestQueryParameters));
+            }
+
             EnsureState();
 
             stringToSign = ToStringToSign(sharedKeyCredential);
@@ -440,24 +451,28 @@ namespace Azure.Storage.Sas
             string startTime = SasExtensions.FormatTimesForSasSigning(StartsOn);
             string expiryTime = SasExtensions.FormatTimesForSasSigning(ExpiresOn);
 
+            SasExtensions.ValidateNoNewLine(sharedKeyCredential.AccountName, $"{nameof(StorageSharedKeyCredential)}.{nameof(StorageSharedKeyCredential.AccountName)}");
+            SasExtensions.ValidateNoNewLine(BlobContainerName, nameof(BlobContainerName));
+            SasExtensions.ValidateNoNewLine(BlobName, nameof(BlobName));
+
             // See http://msdn.microsoft.com/en-us/library/azure/dn140255.aspx
-            return string.Join("\n",
-                Permissions,
-                startTime,
-                expiryTime,
-                GetCanonicalName(sharedKeyCredential.AccountName, BlobContainerName ?? string.Empty, BlobName ?? string.Empty),
-                Identifier,
-                IPRange.ToString(),
-                SasExtensions.ToProtocolString(Protocol),
-                Version,
-                Resource,
-                Snapshot ?? BlobVersionId,
-                EncryptionScope,
-                CacheControl,
-                ContentDisposition,
-                ContentEncoding,
-                ContentLanguage,
-                ContentType);
+            return SasExtensions.JoinStringToSign(
+                (nameof(Permissions), Permissions),
+                (nameof(StartsOn), startTime),
+                (nameof(ExpiresOn), expiryTime),
+                ("CanonicalizedResource", GetCanonicalName(sharedKeyCredential.AccountName, BlobContainerName ?? string.Empty, BlobName ?? string.Empty)),
+                (nameof(Identifier), Identifier),
+                (nameof(IPRange), IPRange.ToString()),
+                (nameof(Protocol), SasExtensions.ToProtocolString(Protocol)),
+                (nameof(Version), Version),
+                (nameof(Resource), Resource),
+                (Snapshot != null ? nameof(Snapshot) : nameof(BlobVersionId), Snapshot ?? BlobVersionId),
+                (nameof(EncryptionScope), EncryptionScope),
+                (nameof(CacheControl), CacheControl),
+                (nameof(ContentDisposition), ContentDisposition),
+                (nameof(ContentEncoding), ContentEncoding),
+                (nameof(ContentLanguage), ContentLanguage),
+                (nameof(ContentType), ContentType));
         }
 
         /// <summary>
@@ -544,39 +559,46 @@ namespace Azure.Storage.Sas
             string expiryTime = SasExtensions.FormatTimesForSasSigning(ExpiresOn);
             string signedStart = SasExtensions.FormatTimesForSasSigning(userDelegationKey.SignedStartsOn);
             string signedExpiry = SasExtensions.FormatTimesForSasSigning(userDelegationKey.SignedExpiresOn);
+            // The canonicalized request headers and query parameters are validated when formatted.
             string canonicalizedSignedRequestHeaders = SasExtensions.FormatRequestHeadersForSasSigning(RequestHeaders);
             string canonicalizedSignedRequestQueryParameters = SasExtensions.FormatRequestQueryParametersForSasSigning(RequestQueryParameters);
 
+            SasExtensions.ValidateNoNewLine(accountName, nameof(accountName));
+            SasExtensions.ValidateNoNewLine(BlobContainerName, nameof(BlobContainerName));
+            SasExtensions.ValidateNoNewLine(BlobName, nameof(BlobName));
+
             // See http://msdn.microsoft.com/en-us/library/azure/dn140255.aspx
             return string.Join("\n",
-                    Permissions,
-                    startTime,
-                    expiryTime,
-                    GetCanonicalName(accountName, BlobContainerName ?? string.Empty, BlobName ?? string.Empty),
-                    userDelegationKey.SignedObjectId,
-                    userDelegationKey.SignedTenantId,
-                    signedStart,
-                    signedExpiry,
-                    userDelegationKey.SignedService,
-                    userDelegationKey.SignedVersion,
-                    PreauthorizedAgentObjectId,
-                    null, // AgentObjectId - enabled only in HNS accounts
-                    CorrelationId,
-                    userDelegationKey.SignedDelegatedUserTenantId,
-                    DelegatedUserObjectId,
-                    IPRange.ToString(),
-                    SasExtensions.ToProtocolString(Protocol),
-                    Version,
-                    Resource,
-                    Snapshot ?? BlobVersionId,
-                    EncryptionScope,
-                    canonicalizedSignedRequestHeaders,
-                    canonicalizedSignedRequestQueryParameters,
-                    CacheControl,
-                    ContentDisposition,
-                    ContentEncoding,
-                    ContentLanguage,
-                    ContentType);
+                SasExtensions.JoinStringToSign(
+                    (nameof(Permissions), Permissions),
+                    (nameof(StartsOn), startTime),
+                    (nameof(ExpiresOn), expiryTime),
+                    ("CanonicalizedResource", GetCanonicalName(accountName, BlobContainerName ?? string.Empty, BlobName ?? string.Empty)),
+                    ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedObjectId)}", userDelegationKey.SignedObjectId),
+                    ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedTenantId)}", userDelegationKey.SignedTenantId),
+                    ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedStartsOn)}", signedStart),
+                    ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedExpiresOn)}", signedExpiry),
+                    ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedService)}", userDelegationKey.SignedService),
+                    ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedVersion)}", userDelegationKey.SignedVersion),
+                    (nameof(PreauthorizedAgentObjectId), PreauthorizedAgentObjectId),
+                    ("AgentObjectId", null), // AgentObjectId - enabled only in HNS accounts
+                    (nameof(CorrelationId), CorrelationId),
+                    ($"{nameof(UserDelegationKey)}.{nameof(UserDelegationKey.SignedDelegatedUserTenantId)}", userDelegationKey.SignedDelegatedUserTenantId),
+                    (nameof(DelegatedUserObjectId), DelegatedUserObjectId),
+                    (nameof(IPRange), IPRange.ToString()),
+                    (nameof(Protocol), SasExtensions.ToProtocolString(Protocol)),
+                    (nameof(Version), Version),
+                    (nameof(Resource), Resource),
+                    (Snapshot != null ? nameof(Snapshot) : nameof(BlobVersionId), Snapshot ?? BlobVersionId),
+                    (nameof(EncryptionScope), EncryptionScope)),
+                canonicalizedSignedRequestHeaders,
+                canonicalizedSignedRequestQueryParameters,
+                SasExtensions.JoinStringToSign(
+                    (nameof(CacheControl), CacheControl),
+                    (nameof(ContentDisposition), ContentDisposition),
+                    (nameof(ContentEncoding), ContentEncoding),
+                    (nameof(ContentLanguage), ContentLanguage),
+                    (nameof(ContentType), ContentType)));
         }
 
         /// <summary>

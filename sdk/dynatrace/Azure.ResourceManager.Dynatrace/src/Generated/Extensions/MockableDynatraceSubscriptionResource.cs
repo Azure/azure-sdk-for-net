@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new DynatraceMonitorDataAsync0CollectionResultOfT(MonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDynatraceSubscriptionResource.GetDynatraceMonitors"), data => new DynatraceMonitorResource(Client, data));
+            return new AsyncPageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new Monitors.GetBySubscriptionIdAsyncCollectionResultOfT(MonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDynatraceSubscriptionResource.GetDynatraceMonitors"), data => new DynatraceMonitorResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new DynatraceMonitorData0CollectionResultOfT(MonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDynatraceSubscriptionResource.GetDynatraceMonitors"), data => new DynatraceMonitorResource(Client, data));
+            return new PageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new Monitors.GetBySubscriptionIdCollectionResultOfT(MonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDynatraceSubscriptionResource.GetDynatraceMonitors"), data => new DynatraceMonitorResource(Client, data));
         }
 
         /// <summary>

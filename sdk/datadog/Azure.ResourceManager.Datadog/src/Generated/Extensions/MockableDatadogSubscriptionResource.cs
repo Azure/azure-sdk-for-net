@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.Datadog.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatadogMonitorData, DatadogMonitorResource>(new DatadogMonitorDataAsyncCollectionResultOfT(DatadogMonitorResourcesRestClient, Id.SubscriptionId, context, "MockableDatadogSubscriptionResource.GetDatadogMonitors"), data => new DatadogMonitorResource(Client, data));
+            return new AsyncPageableWrapper<DatadogMonitorData, DatadogMonitorResource>(new DatadogMonitorResources.GetAllAsyncCollectionResultOfT(DatadogMonitorResourcesRestClient, Id.SubscriptionId, context, "MockableDatadogSubscriptionResource.GetDatadogMonitors"), data => new DatadogMonitorResource(Client, data));
         }
 
         /// <summary>
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.Datadog.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatadogMonitorData, DatadogMonitorResource>(new DatadogMonitorDataCollectionResultOfT(DatadogMonitorResourcesRestClient, Id.SubscriptionId, context, "MockableDatadogSubscriptionResource.GetDatadogMonitors"), data => new DatadogMonitorResource(Client, data));
+            return new PageableWrapper<DatadogMonitorData, DatadogMonitorResource>(new DatadogMonitorResources.GetAllCollectionResultOfT(DatadogMonitorResourcesRestClient, Id.SubscriptionId, context, "MockableDatadogSubscriptionResource.GetDatadogMonitors"), data => new DatadogMonitorResource(Client, data));
         }
 
         /// <summary>
@@ -236,7 +236,7 @@ namespace Azure.ResourceManager.Datadog.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogAgreementAsyncCollectionResultOfT(MarketplaceAgreementsRestClient, Id.SubscriptionId, context, "MockableDatadogSubscriptionResource.GetMarketplaceAgreements");
+            return new MarketplaceAgreements.GetMarketplaceAgreementsAsyncCollectionResultOfT(MarketplaceAgreementsRestClient, Id.SubscriptionId, context, "MockableDatadogSubscriptionResource.GetMarketplaceAgreements");
         }
 
         /// <summary>
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.Datadog.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogAgreementCollectionResultOfT(MarketplaceAgreementsRestClient, Id.SubscriptionId, context, "MockableDatadogSubscriptionResource.GetMarketplaceAgreements");
+            return new MarketplaceAgreements.GetMarketplaceAgreementsCollectionResultOfT(MarketplaceAgreementsRestClient, Id.SubscriptionId, context, "MockableDatadogSubscriptionResource.GetMarketplaceAgreements");
         }
 
         /// <summary>
@@ -387,7 +387,7 @@ namespace Azure.ResourceManager.Datadog.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogSubscriptionStatusResultAsyncCollectionResultOfT(CreationSupportedRestClient, Id.SubscriptionId, datadogOrganizationId, context, "MockableDatadogSubscriptionResource.GetSubscriptionStatuses");
+            return new CreationSupported.GetSubscriptionStatusesAsyncCollectionResultOfT(CreationSupportedRestClient, Id.SubscriptionId, datadogOrganizationId, context, "MockableDatadogSubscriptionResource.GetSubscriptionStatuses");
         }
 
         /// <summary>
@@ -420,7 +420,7 @@ namespace Azure.ResourceManager.Datadog.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DatadogSubscriptionStatusResultCollectionResultOfT(CreationSupportedRestClient, Id.SubscriptionId, datadogOrganizationId, context, "MockableDatadogSubscriptionResource.GetSubscriptionStatuses");
+            return new CreationSupported.GetSubscriptionStatusesCollectionResultOfT(CreationSupportedRestClient, Id.SubscriptionId, datadogOrganizationId, context, "MockableDatadogSubscriptionResource.GetSubscriptionStatuses");
         }
 
         /// <summary>

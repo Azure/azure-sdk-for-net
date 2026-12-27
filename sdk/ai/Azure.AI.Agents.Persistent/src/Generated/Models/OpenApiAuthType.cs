@@ -14,7 +14,7 @@ namespace Azure.AI.Agents.Persistent
     ///   Authentication type for OpenApi endpoint. Allowed types are:
     /// <list type="bullet"><item><description>Anonymous (no authentication required)</description></item><item><description>Connection (requires connection_id to endpoint, as setup in AI Foundry)</description></item><item><description>Managed_Identity (requires audience for identity based auth)</description></item></list>
     /// </summary>
-    internal readonly partial struct OpenApiAuthType : IEquatable<OpenApiAuthType>
+    public readonly partial struct OpenApiAuthType : IEquatable<OpenApiAuthType>
     {
         private readonly string _value;
         private const string AnonymousValue = "anonymous";
@@ -56,7 +56,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Converts a string to a <see cref="OpenApiAuthType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OpenApiAuthType?(string value) => value == null ? null : new OpenApiAuthType(value);
+        public static implicit operator OpenApiAuthType?(string value) => value == null ? (OpenApiAuthType?)null : new OpenApiAuthType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

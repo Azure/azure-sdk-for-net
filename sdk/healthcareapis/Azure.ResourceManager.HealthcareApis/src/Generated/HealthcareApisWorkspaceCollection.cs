@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthcareApisWorkspaceData, HealthcareApisWorkspaceResource>(new HealthcareApisWorkspaceDataAsyncCollectionResultOfT(_healthcareApisWorkspacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "HealthcareApisWorkspaceCollection.GetAll"), data => new HealthcareApisWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<HealthcareApisWorkspaceData, HealthcareApisWorkspaceResource>(new HealthcareApisWorkspaces.GetByResourceGroupAsyncCollectionResultOfT(_healthcareApisWorkspacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "HealthcareApisWorkspaceCollection.GetAll"), data => new HealthcareApisWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthcareApisWorkspaceData, HealthcareApisWorkspaceResource>(new HealthcareApisWorkspaceDataCollectionResultOfT(_healthcareApisWorkspacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "HealthcareApisWorkspaceCollection.GetAll"), data => new HealthcareApisWorkspaceResource(Client, data));
+            return new PageableWrapper<HealthcareApisWorkspaceData, HealthcareApisWorkspaceResource>(new HealthcareApisWorkspaces.GetByResourceGroupCollectionResultOfT(_healthcareApisWorkspacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "HealthcareApisWorkspaceCollection.GetAll"), data => new HealthcareApisWorkspaceResource(Client, data));
         }
 
         /// <summary>

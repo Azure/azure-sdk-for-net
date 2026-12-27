@@ -256,7 +256,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new ProjectInsightsGetAllCollectionResult(
+                return new GetAllCollectionResult(
                     this,
                     foundryFeatures,
                     @type,
@@ -296,7 +296,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new ProjectInsightsGetAllAsyncCollectionResult(
+                return new GetAllAsyncCollectionResult(
                     this,
                     foundryFeatures,
                     @type,
@@ -324,7 +324,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<ProjectsInsight> GetAll(FoundryFeaturesOptInKeys? foundryFeatures = default, InsightType? @type = default, string evalId = default, string runId = default, string agentName = default, bool? includeCoordinates = default, CancellationToken cancellationToken = default)
         {
-            return new ProjectInsightsGetAllCollectionResultOfT(
+            return new GetAllCollectionResultOfT(
                 this,
                 foundryFeatures?.ToSerialString(),
                 @type?.ToString(),
@@ -346,7 +346,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<ProjectsInsight> GetAllAsync(FoundryFeaturesOptInKeys? foundryFeatures = default, InsightType? @type = default, string evalId = default, string runId = default, string agentName = default, bool? includeCoordinates = default, CancellationToken cancellationToken = default)
         {
-            return new ProjectInsightsGetAllAsyncCollectionResultOfT(
+            return new GetAllAsyncCollectionResultOfT(
                 this,
                 foundryFeatures?.ToSerialString(),
                 @type?.ToString(),

@@ -150,6 +150,7 @@ namespace Azure.Provisioning.FrontDoor
         {
             public static readonly string V2025_10_01;
             public static readonly string V2025_11_01;
+            public static readonly string V2026_04_01;
         }
     }
     public partial class FrontDoorExperimentEndpointProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -237,6 +238,7 @@ namespace Azure.Provisioning.FrontDoor
         {
             public static readonly string V2025_10_01;
             public static readonly string V2025_11_01;
+            public static readonly string V2026_04_01;
         }
     }
     public enum FrontDoorProtocol
@@ -299,6 +301,7 @@ namespace Azure.Provisioning.FrontDoor
         {
             public static readonly string V2025_10_01;
             public static readonly string V2025_11_01;
+            public static readonly string V2026_04_01;
         }
     }
     public enum FrontDoorResourceState
@@ -340,6 +343,7 @@ namespace Azure.Provisioning.FrontDoor
         {
             public static readonly string V2025_10_01;
             public static readonly string V2025_11_01;
+            public static readonly string V2026_04_01;
         }
     }
     public enum FrontDoorSensitivityType
@@ -392,6 +396,7 @@ namespace Azure.Provisioning.FrontDoor
         {
             public static readonly string V2025_10_01;
             public static readonly string V2025_11_01;
+            public static readonly string V2026_04_01;
         }
     }
     public partial class FrontDoorWebApplicationFirewallPolicyGroupByVariable : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -405,6 +410,8 @@ namespace Azure.Provisioning.FrontDoor
         SocketAddr = 0,
         GeoLocation = 1,
         None = 2,
+        Asn = 3,
+        Ja4 = 4,
     }
     public enum FrontDoorWebApplicationFirewallPolicyMode
     {
@@ -456,6 +463,7 @@ namespace Azure.Provisioning.FrontDoor
         {
             public static readonly string V2025_10_01;
             public static readonly string V2025_11_01;
+            public static readonly string V2026_04_01;
         }
     }
     public enum FrontendEndpointCustomHttpsProvisioningState

@@ -19,9 +19,9 @@ A role name must start with the `user.` or `room.` prefix, and must not mix user
 ```C# Snippet:WebPubSubChatCreateCustomRole
 var role = new WebPubSubChatRole(new[]
 {
-    ChatPermission.RoomPublishMessage,
-    ChatPermission.RoomHistory,
-    ChatPermission.RoomInvite,
+    WebPubSubChatPermission.RoomPublishMessage,
+    WebPubSubChatPermission.RoomHistory,
+    WebPubSubChatPermission.RoomInvite,
 });
 
 WebPubSubChatRole created = client.CreateOrReplaceRole("room.contributor", role).Value;

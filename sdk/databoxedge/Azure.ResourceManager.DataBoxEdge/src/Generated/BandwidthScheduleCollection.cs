@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DataBoxEdge
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BandwidthScheduleData, BandwidthScheduleResource>(new BandwidthScheduleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BandwidthScheduleData, BandwidthScheduleResource>(new BandwidthSchedules.GetByDataBoxEdgeDeviceAsyncCollectionResultOfT(
                 _bandwidthSchedulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.DataBoxEdge
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BandwidthScheduleData, BandwidthScheduleResource>(new BandwidthScheduleDataCollectionResultOfT(
+            return new PageableWrapper<BandwidthScheduleData, BandwidthScheduleResource>(new BandwidthSchedules.GetByDataBoxEdgeDeviceCollectionResultOfT(
                 _bandwidthSchedulesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

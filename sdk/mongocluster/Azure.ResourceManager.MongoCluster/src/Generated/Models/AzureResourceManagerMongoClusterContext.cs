@@ -21,7 +21,6 @@ namespace Azure.ResourceManager.MongoCluster
     [ModelReaderWriterBuildable(typeof(ComputeProperties))]
     [ModelReaderWriterBuildable(typeof(DataApiProperties))]
     [ModelReaderWriterBuildable(typeof(Models.EncryptionProperties))]
-    [ModelReaderWriterBuildable(typeof(FirewallRuleListResult))]
     [ModelReaderWriterBuildable(typeof(HighAvailabilityProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(MongoClusterAdministratorProperties))]
@@ -46,7 +45,6 @@ namespace Azure.ResourceManager.MongoCluster
     [ModelReaderWriterBuildable(typeof(MongoClusterPrivateEndpointConnectionResource))]
     [ModelReaderWriterBuildable(typeof(MongoClusterPrivateEndpointConnectionResourceData))]
     [ModelReaderWriterBuildable(typeof(MongoClusterPrivateLinkResourceData))]
-    [ModelReaderWriterBuildable(typeof(MongoClusterPrivateLinkResourceListResult))]
     [ModelReaderWriterBuildable(typeof(MongoClusterPrivateLinkResourceProperties))]
     [ModelReaderWriterBuildable(typeof(MongoClusterPrivateLinkServiceConnectionState))]
     [ModelReaderWriterBuildable(typeof(MongoClusterProperties))]
@@ -60,15 +58,13 @@ namespace Azure.ResourceManager.MongoCluster
     [ModelReaderWriterBuildable(typeof(MongoClusterUserData))]
     [ModelReaderWriterBuildable(typeof(MongoClusterUserProperties))]
     [ModelReaderWriterBuildable(typeof(MongoClusterUserResource))]
-    [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionResourceListResult))]
     [ModelReaderWriterBuildable(typeof(PromoteReplicaContent))]
-    [ModelReaderWriterBuildable(typeof(ReplicaListResult))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
+    [ModelReaderWriterBuildable(typeof(ServiceManagedFailoverProperties))]
     [ModelReaderWriterBuildable(typeof(ShardingProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UnknownMongoClusterIdentityProvider))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
-    [ModelReaderWriterBuildable(typeof(UserListResult))]
     public partial class AzureResourceManagerMongoClusterContext : ModelReaderWriterContext
     {
     }

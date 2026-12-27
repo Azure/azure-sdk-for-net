@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ImageBuilder
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ImageTemplateTriggerData, ImageTemplateTriggerResource>(new ImageTemplateTriggerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ImageTemplateTriggerData, ImageTemplateTriggerResource>(new Triggers.GetByImageTemplateAsyncCollectionResultOfT(
                 _triggersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ImageBuilder
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ImageTemplateTriggerData, ImageTemplateTriggerResource>(new ImageTemplateTriggerDataCollectionResultOfT(
+            return new PageableWrapper<ImageTemplateTriggerData, ImageTemplateTriggerResource>(new Triggers.GetByImageTemplateCollectionResultOfT(
                 _triggersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

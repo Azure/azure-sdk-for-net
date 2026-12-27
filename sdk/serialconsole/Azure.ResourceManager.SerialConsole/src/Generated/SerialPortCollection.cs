@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.SerialConsole
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SerialPortData, SerialPortResource>(new SerialPortDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SerialPortData, SerialPortResource>(new SerialPorts.GetAllAsyncCollectionResultOfT(
                 _serialPortsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.SerialConsole
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SerialPortData, SerialPortResource>(new SerialPortDataCollectionResultOfT(
+            return new PageableWrapper<SerialPortData, SerialPortResource>(new SerialPorts.GetAllCollectionResultOfT(
                 _serialPortsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

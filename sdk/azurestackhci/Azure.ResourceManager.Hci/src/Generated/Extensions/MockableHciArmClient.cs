@@ -30,12 +30,19 @@ namespace Azure.ResourceManager.Hci.Mocking
         {
         }
 
+        /// <summary> Gets an object representing a <see cref="OsImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="OsImageResource"/> object. </returns>
+        public virtual OsImageResource GetOsImageResource(ResourceIdentifier id)
+        {
+            return new OsImageResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="ArcSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="ArcSettingResource"/> object. </returns>
         public virtual ArcSettingResource GetArcSettingResource(ResourceIdentifier id)
         {
-            ArcSettingResource.ValidateResourceId(id);
             return new ArcSettingResource(Client, id);
         }
 
@@ -44,7 +51,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="HciClusterOfferResource"/> object. </returns>
         public virtual HciClusterOfferResource GetHciClusterOfferResource(ResourceIdentifier id)
         {
-            HciClusterOfferResource.ValidateResourceId(id);
             return new HciClusterOfferResource(Client, id);
         }
 
@@ -53,7 +59,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="HciClusterResource"/> object. </returns>
         public virtual HciClusterResource GetHciClusterResource(ResourceIdentifier id)
         {
-            HciClusterResource.ValidateResourceId(id);
             return new HciClusterResource(Client, id);
         }
 
@@ -62,7 +67,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="HciClusterDeploymentSettingResource"/> object. </returns>
         public virtual HciClusterDeploymentSettingResource GetHciClusterDeploymentSettingResource(ResourceIdentifier id)
         {
-            HciClusterDeploymentSettingResource.ValidateResourceId(id);
             return new HciClusterDeploymentSettingResource(Client, id);
         }
 
@@ -71,7 +75,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="EdgeDeviceJobResource"/> object. </returns>
         public virtual EdgeDeviceJobResource GetEdgeDeviceJobResource(ResourceIdentifier id)
         {
-            EdgeDeviceJobResource.ValidateResourceId(id);
             return new EdgeDeviceJobResource(Client, id);
         }
 
@@ -116,7 +119,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="HciEdgeDeviceResource"/> object. </returns>
         public virtual HciEdgeDeviceResource GetHciEdgeDeviceResource(ResourceIdentifier id)
         {
-            HciEdgeDeviceResource.ValidateResourceId(id);
             return new HciEdgeDeviceResource(Client, id);
         }
 
@@ -161,7 +163,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="ArcExtensionResource"/> object. </returns>
         public virtual ArcExtensionResource GetArcExtensionResource(ResourceIdentifier id)
         {
-            ArcExtensionResource.ValidateResourceId(id);
             return new ArcExtensionResource(Client, id);
         }
 
@@ -170,7 +171,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="HciClusterSecuritySettingResource"/> object. </returns>
         public virtual HciClusterSecuritySettingResource GetHciClusterSecuritySettingResource(ResourceIdentifier id)
         {
-            HciClusterSecuritySettingResource.ValidateResourceId(id);
             return new HciClusterSecuritySettingResource(Client, id);
         }
 
@@ -179,7 +179,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="HciSkuResource"/> object. </returns>
         public virtual HciSkuResource GetHciSkuResource(ResourceIdentifier id)
         {
-            HciSkuResource.ValidateResourceId(id);
             return new HciSkuResource(Client, id);
         }
 
@@ -188,7 +187,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="HciClusterUpdateRunResource"/> object. </returns>
         public virtual HciClusterUpdateRunResource GetHciClusterUpdateRunResource(ResourceIdentifier id)
         {
-            HciClusterUpdateRunResource.ValidateResourceId(id);
             return new HciClusterUpdateRunResource(Client, id);
         }
 
@@ -197,7 +195,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="HciClusterUpdateResource"/> object. </returns>
         public virtual HciClusterUpdateResource GetHciClusterUpdateResource(ResourceIdentifier id)
         {
-            HciClusterUpdateResource.ValidateResourceId(id);
             return new HciClusterUpdateResource(Client, id);
         }
 
@@ -206,16 +203,109 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// <returns> Returns a <see cref="ValidatedSolutionRecipeResource"/> object. </returns>
         public virtual ValidatedSolutionRecipeResource GetValidatedSolutionRecipeResource(ResourceIdentifier id)
         {
-            ValidatedSolutionRecipeResource.ValidateResourceId(id);
             return new ValidatedSolutionRecipeResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineResource"/> object. </returns>
+        public virtual EdgeMachineResource GetEdgeMachineResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineJobResource"/> object. </returns>
+        public virtual EdgeMachineJobResource GetEdgeMachineJobResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineJobResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ClusterJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ClusterJobResource"/> object. </returns>
+        public virtual ClusterJobResource GetClusterJobResource(ResourceIdentifier id)
+        {
+            return new ClusterJobResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineNetworkAdapterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineNetworkAdapterResource"/> object. </returns>
+        public virtual EdgeMachineNetworkAdapterResource GetEdgeMachineNetworkAdapterResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineNetworkAdapterResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineNetworkAdapterJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineNetworkAdapterJobResource"/> object. </returns>
+        public virtual EdgeMachineNetworkAdapterJobResource GetEdgeMachineNetworkAdapterJobResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineNetworkAdapterJobResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineDiskResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineDiskResource"/> object. </returns>
+        public virtual EdgeMachineDiskResource GetEdgeMachineDiskResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineDiskResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineVolumeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineVolumeResource"/> object. </returns>
+        public virtual EdgeMachineVolumeResource GetEdgeMachineVolumeResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineVolumeResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineDiskJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineDiskJobResource"/> object. </returns>
+        public virtual EdgeMachineDiskJobResource GetEdgeMachineDiskJobResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineDiskJobResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineDiskPrivilegedJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineDiskPrivilegedJobResource"/> object. </returns>
+        public virtual EdgeMachineDiskPrivilegedJobResource GetEdgeMachineDiskPrivilegedJobResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineDiskPrivilegedJobResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineSecuritySettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineSecuritySettingsResource"/> object. </returns>
+        public virtual EdgeMachineSecuritySettingsResource GetEdgeMachineSecuritySettingsResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineSecuritySettingsResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="EdgeMachineDeploymentSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="EdgeMachineDeploymentSettingResource"/> object. </returns>
+        public virtual EdgeMachineDeploymentSettingResource GetEdgeMachineDeploymentSettingResource(ResourceIdentifier id)
+        {
+            return new EdgeMachineDeploymentSettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="HciClusterUpdateSummaryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HciClusterUpdateSummaryResource"/> object. </returns>
         public virtual HciClusterUpdateSummaryResource GetHciClusterUpdateSummaryResource(ResourceIdentifier id)
         {
-            HciClusterUpdateSummaryResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HciClusterUpdateSummaryResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new HciClusterUpdateSummaryResource(Client, id);
         }
     }

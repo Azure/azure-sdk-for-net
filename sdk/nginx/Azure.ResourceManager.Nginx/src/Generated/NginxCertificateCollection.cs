@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.Nginx
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NginxCertificateData, NginxCertificateResource>(new NginxCertificateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NginxCertificateData, NginxCertificateResource>(new NginxCertificates.GetAllAsyncCollectionResultOfT(
                 _nginxCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.Nginx
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NginxCertificateData, NginxCertificateResource>(new NginxCertificateDataCollectionResultOfT(
+            return new PageableWrapper<NginxCertificateData, NginxCertificateResource>(new NginxCertificates.GetAllCollectionResultOfT(
                 _nginxCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

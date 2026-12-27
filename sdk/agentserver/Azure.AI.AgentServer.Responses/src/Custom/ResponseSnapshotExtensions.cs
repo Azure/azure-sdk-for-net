@@ -2,12 +2,14 @@
 // Licensed under the MIT License.
 
 using System.ClientModel.Primitives;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.AgentServer.Responses.Models;
 
 /// <summary>
 /// Extension methods for creating immutable snapshots of <see cref="ResponseObject"/> objects.
 /// </summary>
+[Experimental("OPENAI001")]
 public static class ResponseSnapshotExtensions
 {
     /// <summary>
@@ -20,17 +22,15 @@ public static class ResponseSnapshotExtensions
     /// Mutations to the original do not affect the snapshot and vice versa.
     /// </returns>
     /// <remarks>
-    /// Uses <see cref="ModelReaderWriter.Write(object, ModelReaderWriterOptions, ModelReaderWriterContext)"/> and
-    /// <see cref="ModelReaderWriter.Read{T}(BinaryData, ModelReaderWriterOptions, ModelReaderWriterContext)"/>
-    /// which leverage the TypeSpec-generated <see cref="IPersistableModel{T}"/> implementation.
+    /// Round-trips through <see cref="IPersistableModel{T}"/> with runtime type dispatch.
     /// This guarantees all properties — including polymorphic <see cref="OutputItem"/> subtypes,
     /// <see cref="BinaryData"/> union fields, and additional binary data properties — are
     /// fully serialized and deserialized into an independent object graph.
     /// </remarks>
     public static ResponseObject Snapshot(this ResponseObject response)
     {
-        BinaryData data = ModelReaderWriter.Write(response, ModelReaderWriterOptions.Json, AzureAIAgentServerResponsesContext.Default);
-        return ModelReaderWriter.Read<ResponseObject>(data, ModelReaderWriterOptions.Json, AzureAIAgentServerResponsesContext.Default)
+        BinaryData data = Internal.ModelJson.Write(response, ModelReaderWriterOptions.Json);
+        return Internal.ModelJson.Read<ResponseObject>(data, ModelReaderWriterOptions.Json)
             ?? throw new InvalidOperationException($"Failed to deserialize snapshot of {nameof(ResponseObject)}.");
     }
 
@@ -39,7 +39,7 @@ public static class ResponseSnapshotExtensions
     /// replaces it with an immutable snapshot of the given <paramref name="accumulator"/>.
     /// Non-lifecycle events are left unchanged.
     /// </summary>
-    /// <param name="evt">The event whose embedded Response to replace.</param>
+    /// <param name="update">The event whose embedded Response to replace.</param>
     /// <param name="accumulator">
     /// The mutable accumulator <see cref="ResponseObject"/> that has been updated by
     /// <c>UpdateFromEvent</c>. A snapshot of this is set on the event.
@@ -50,9 +50,9 @@ public static class ResponseSnapshotExtensions
     /// Snapshotting the accumulator onto the event ensures the buffered event's payload
     /// reflects the full accumulated state at emission time.
     /// </remarks>
-    public static void SnapshotEmbeddedResponse(this ResponseStreamEvent evt, ResponseObject accumulator)
+    public static void SnapshotEmbeddedResponse(this ResponseStreamEvent update, ResponseObject accumulator)
     {
-        switch (evt)
+        switch (update)
         {
             case ResponseCreatedEvent e:
                 e.Response = accumulator.Snapshot();

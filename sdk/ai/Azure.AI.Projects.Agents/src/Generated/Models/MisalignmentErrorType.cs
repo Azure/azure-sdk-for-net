@@ -4,9 +4,8 @@
 
 using System;
 using System.ComponentModel;
-using Azure.AI.Projects.Agents;
 
-namespace OpenAI
+namespace Azure.AI.Projects.Agents
 {
     /// <summary></summary>
     internal readonly partial struct MisalignmentErrorType : IEquatable<MisalignmentErrorType>
@@ -55,7 +54,7 @@ namespace OpenAI
 
         /// <summary> Converts a string to a <see cref="MisalignmentErrorType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MisalignmentErrorType?(string value) => value == null ? null : new MisalignmentErrorType(value);
+        public static implicit operator MisalignmentErrorType?(string value) => value == null ? (MisalignmentErrorType?)null : new MisalignmentErrorType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

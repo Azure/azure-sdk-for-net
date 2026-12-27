@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ProcessInfoData, SiteInstanceProcessResource>(new ProcessInfoDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<ProcessInfoData, SiteInstanceProcessResource>(new ProcessInfos.GetInstanceProcessesAsyncCollectionResultOfT(
                 _processInfosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ProcessInfoData, SiteInstanceProcessResource>(new ProcessInfoData1CollectionResultOfT(
+            return new PageableWrapper<ProcessInfoData, SiteInstanceProcessResource>(new ProcessInfos.GetInstanceProcessesCollectionResultOfT(
                 _processInfosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

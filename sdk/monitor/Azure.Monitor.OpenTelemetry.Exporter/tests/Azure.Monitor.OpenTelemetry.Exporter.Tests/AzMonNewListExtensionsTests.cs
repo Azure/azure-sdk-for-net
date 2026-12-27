@@ -12,8 +12,9 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
     public class AzMonNewListExtensionsTests
     {
         [Theory]
-        [InlineData("http", "example.com", "8080", "/search", "?q=OpenTelemetry", "http://example.com:8080/search?q=OpenTelemetry")]
-        [InlineData("http", "example.com", null, "/search", "?q=OpenTelemetry", "http://example.com/search?q=OpenTelemetry")]
+        [InlineData("http", "example.com", "8080", "/search", "q=OpenTelemetry", "http://example.com:8080/search?q=OpenTelemetry")]
+        [InlineData("http", "example.com", null, "/search", "q=OpenTelemetry", "http://example.com/search?q=OpenTelemetry")]
+        [InlineData("http", "example.com", "8080", "/", "q=OpenTelemetry", "http://example.com:8080/?q=OpenTelemetry")]
         [InlineData("http", "example.com", "8080", "/", "?q=OpenTelemetry", "http://example.com:8080/?q=OpenTelemetry")]
         [InlineData("http", "example.com", "8080", "/search", null, "http://example.com:8080/search")]
         public void GetNewRequestUrl_ReturnsCorrectUrl(string urlScheme, string serverAddress, string? serverPort, string urlPath, string? urlQuery, string expectedUrl)
@@ -26,18 +27,12 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Tests
             AzMonList.Add(ref tagObjects, new KeyValuePair<string, object?>(SemanticConventions.AttributeUrlPath, urlPath));
             AzMonList.Add(ref tagObjects, new KeyValuePair<string, object?>(SemanticConventions.AttributeUrlQuery, urlQuery));
 
-            // Validate the length with the same logic from code.
-            int colonLength = serverPort == null ? 0 : 1;
-            serverPort ??= string.Empty;
-            urlQuery ??= string.Empty;
-            var length = urlScheme.Length + Uri.SchemeDelimiter.Length + serverAddress.Length + serverPort.Length + colonLength + urlPath.Length + urlQuery.Length;
-
             // Act
             string? url = tagObjects.GetNewSchemaRequestUrl();
 
             // Assert
+            Assert.NotNull(url);
             Assert.Equal(expectedUrl, url);
-            Assert.Equal(length, url?.Length);
         }
 
         [Theory]

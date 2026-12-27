@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DataBoxEdge
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataBoxEdgeStorageAccountData, DataBoxEdgeStorageAccountResource>(new DataBoxEdgeStorageAccountDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataBoxEdgeStorageAccountData, DataBoxEdgeStorageAccountResource>(new StorageAccounts.GetByDataBoxEdgeDeviceAsyncCollectionResultOfT(
                 _storageAccountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.DataBoxEdge
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataBoxEdgeStorageAccountData, DataBoxEdgeStorageAccountResource>(new DataBoxEdgeStorageAccountDataCollectionResultOfT(
+            return new PageableWrapper<DataBoxEdgeStorageAccountData, DataBoxEdgeStorageAccountResource>(new StorageAccounts.GetByDataBoxEdgeDeviceCollectionResultOfT(
                 _storageAccountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

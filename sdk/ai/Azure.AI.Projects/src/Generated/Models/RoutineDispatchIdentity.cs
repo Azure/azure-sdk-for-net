@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> The supported identities for routine dispatch authorization. </summary>
-    [Experimental("AAIP001")]
     internal readonly partial struct RoutineDispatchIdentity : IEquatable<RoutineDispatchIdentity>
     {
         private readonly string _value;
@@ -50,7 +48,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="RoutineDispatchIdentity"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RoutineDispatchIdentity?(string value) => value == null ? null : new RoutineDispatchIdentity(value);
+        public static implicit operator RoutineDispatchIdentity?(string value) => value == null ? (RoutineDispatchIdentity?)null : new RoutineDispatchIdentity(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

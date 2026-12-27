@@ -35,7 +35,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosCapabilityResource"/> object. </returns>
         public virtual ChaosCapabilityResource GetChaosCapabilityResource(ResourceIdentifier id)
         {
-            ChaosCapabilityResource.ValidateResourceId(id);
             return new ChaosCapabilityResource(Client, id);
         }
 
@@ -80,7 +79,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosTargetResource"/> object. </returns>
         public virtual ChaosTargetResource GetChaosTargetResource(ResourceIdentifier id)
         {
-            ChaosTargetResource.ValidateResourceId(id);
             return new ChaosTargetResource(Client, id);
         }
 
@@ -125,7 +123,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosCapabilityMetadataResource"/> object. </returns>
         public virtual ChaosCapabilityMetadataResource GetChaosCapabilityMetadataResource(ResourceIdentifier id)
         {
-            ChaosCapabilityMetadataResource.ValidateResourceId(id);
             return new ChaosCapabilityMetadataResource(Client, id);
         }
 
@@ -134,7 +131,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosExperimentResource"/> object. </returns>
         public virtual ChaosExperimentResource GetChaosExperimentResource(ResourceIdentifier id)
         {
-            ChaosExperimentResource.ValidateResourceId(id);
             return new ChaosExperimentResource(Client, id);
         }
 
@@ -143,26 +139,7 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosExperimentExecutionResource"/> object. </returns>
         public virtual ChaosExperimentExecutionResource GetChaosExperimentExecutionResource(ResourceIdentifier id)
         {
-            ChaosExperimentExecutionResource.ValidateResourceId(id);
             return new ChaosExperimentExecutionResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ChaosPrivateAccessResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ChaosPrivateAccessResource"/> object. </returns>
-        public virtual ChaosPrivateAccessResource GetChaosPrivateAccessResource(ResourceIdentifier id)
-        {
-            ChaosPrivateAccessResource.ValidateResourceId(id);
-            return new ChaosPrivateAccessResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
-        public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
-        {
-            PrivateEndpointConnectionResource.ValidateResourceId(id);
-            return new PrivateEndpointConnectionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ChaosActionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -170,7 +147,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosActionResource"/> object. </returns>
         public virtual ChaosActionResource GetChaosActionResource(ResourceIdentifier id)
         {
-            ChaosActionResource.ValidateResourceId(id);
             return new ChaosActionResource(Client, id);
         }
 
@@ -179,7 +155,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosActionVersionResource"/> object. </returns>
         public virtual ChaosActionVersionResource GetChaosActionVersionResource(ResourceIdentifier id)
         {
-            ChaosActionVersionResource.ValidateResourceId(id);
             return new ChaosActionVersionResource(Client, id);
         }
 
@@ -188,7 +163,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosTargetMetadataResource"/> object. </returns>
         public virtual ChaosTargetMetadataResource GetChaosTargetMetadataResource(ResourceIdentifier id)
         {
-            ChaosTargetMetadataResource.ValidateResourceId(id);
             return new ChaosTargetMetadataResource(Client, id);
         }
 
@@ -197,8 +171,23 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosWorkspaceResource"/> object. </returns>
         public virtual ChaosWorkspaceResource GetChaosWorkspaceResource(ResourceIdentifier id)
         {
-            ChaosWorkspaceResource.ValidateResourceId(id);
             return new ChaosWorkspaceResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="WorkspaceDiscoveryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="WorkspaceDiscoveryResource"/> object. </returns>
+        public virtual WorkspaceDiscoveryResource GetWorkspaceDiscoveryResource(ResourceIdentifier id)
+        {
+            return new WorkspaceDiscoveryResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ChaosWorkspaceTemplateEvaluationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ChaosWorkspaceTemplateEvaluationResource"/> object. </returns>
+        public virtual ChaosWorkspaceTemplateEvaluationResource GetChaosWorkspaceTemplateEvaluationResource(ResourceIdentifier id)
+        {
+            return new ChaosWorkspaceTemplateEvaluationResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ChaosDiscoveredResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -206,7 +195,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosDiscoveredResource"/> object. </returns>
         public virtual ChaosDiscoveredResource GetChaosDiscoveredResource(ResourceIdentifier id)
         {
-            ChaosDiscoveredResource.ValidateResourceId(id);
             return new ChaosDiscoveredResource(Client, id);
         }
 
@@ -215,8 +203,23 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosScenarioResource"/> object. </returns>
         public virtual ChaosScenarioResource GetChaosScenarioResource(ResourceIdentifier id)
         {
-            ChaosScenarioResource.ValidateResourceId(id);
             return new ChaosScenarioResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ChaosScenarioTemplateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ChaosScenarioTemplateResource"/> object. </returns>
+        public virtual ChaosScenarioTemplateResource GetChaosScenarioTemplateResource(ResourceIdentifier id)
+        {
+            return new ChaosScenarioTemplateResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ChaosScenarioTemplateVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ChaosScenarioTemplateVersionResource"/> object. </returns>
+        public virtual ChaosScenarioTemplateVersionResource GetChaosScenarioTemplateVersionResource(ResourceIdentifier id)
+        {
+            return new ChaosScenarioTemplateVersionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ChaosScenarioConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -224,7 +227,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosScenarioConfigurationResource"/> object. </returns>
         public virtual ChaosScenarioConfigurationResource GetChaosScenarioConfigurationResource(ResourceIdentifier id)
         {
-            ChaosScenarioConfigurationResource.ValidateResourceId(id);
             return new ChaosScenarioConfigurationResource(Client, id);
         }
 
@@ -233,7 +235,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosScenarioRunResource"/> object. </returns>
         public virtual ChaosScenarioRunResource GetChaosScenarioRunResource(ResourceIdentifier id)
         {
-            ChaosScenarioRunResource.ValidateResourceId(id);
             return new ChaosScenarioRunResource(Client, id);
         }
 
@@ -242,7 +243,6 @@ namespace Azure.ResourceManager.Chaos.Mocking
         /// <returns> Returns a <see cref="ChaosConnectionResource"/> object. </returns>
         public virtual ChaosConnectionResource GetChaosConnectionResource(ResourceIdentifier id)
         {
-            ChaosConnectionResource.ValidateResourceId(id);
             return new ChaosConnectionResource(Client, id);
         }
     }

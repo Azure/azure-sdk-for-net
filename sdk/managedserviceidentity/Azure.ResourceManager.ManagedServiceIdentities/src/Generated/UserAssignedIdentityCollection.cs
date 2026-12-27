@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentityDataAsyncCollectionResultOfT(_userAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UserAssignedIdentityCollection.GetAll"), data => new UserAssignedIdentityResource(Client, data));
+            return new AsyncPageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentities.GetByResourceGroupAsyncCollectionResultOfT(_userAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UserAssignedIdentityCollection.GetAll"), data => new UserAssignedIdentityResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentityDataCollectionResultOfT(_userAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UserAssignedIdentityCollection.GetAll"), data => new UserAssignedIdentityResource(Client, data));
+            return new PageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentities.GetByResourceGroupCollectionResultOfT(_userAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UserAssignedIdentityCollection.GetAll"), data => new UserAssignedIdentityResource(Client, data));
         }
 
         /// <summary>

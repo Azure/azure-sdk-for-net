@@ -1,6 +1,6 @@
-directory: specification/network/resource-manager/Microsoft.Network/Network
-commit: 9d0894a7bb035723be12f4b20a5d0633a434626c
-repo: ArcturusZhang/azure-rest-api-specs
+directory: specification/network/resource-manager/Microsoft.Network/Network/Network
+commit: a2f2af70150be718eb73ddeb82e6ca181acd6722
+repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

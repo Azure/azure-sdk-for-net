@@ -53,7 +53,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="ExportedDataTypes"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ExportedDataTypes?(string value) => value == null ? null : new ExportedDataTypes(value);
+        public static implicit operator ExportedDataTypes?(string value) => value == null ? (ExportedDataTypes?)null : new ExportedDataTypes(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -57,7 +57,7 @@ namespace Azure.Search.Documents.Indexes.Models
         public string Description { get; set; }
 
         /// <summary> The type of the knowledge source. </summary>
-        internal KnowledgeSourceKind Kind { get; set; }
+        public KnowledgeSourceKind Kind { get; internal set; }
 
         /// <summary> Controls whether results from this knowledge source are reranked before they are included in the final result set. Defaults to 'rerank' when not specified. </summary>
         public KnowledgeSourceResultsProcessing? ResultsProcessing { get; set; }

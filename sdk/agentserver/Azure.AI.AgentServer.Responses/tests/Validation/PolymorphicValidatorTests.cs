@@ -33,54 +33,6 @@ public class PolymorphicValidatorTests
     // US1 — Reject Invalid Polymorphic Input Values on CreateResponse
     // =======================================================================
 
-    // T014: InputParamValidator accepts string input
-    [Test]
-    public void InputParam_AcceptsString()
-    {
-        var result = ValidateElement("\"hello world\"", InputParamValidator.Validate);
-
-        Assert.That(result.IsValid, Is.True);
-    }
-
-    // T015: InputParamValidator accepts array input
-    [Test]
-    public void InputParam_AcceptsArray()
-    {
-        var result = ValidateElement("[]", InputParamValidator.Validate);
-
-        Assert.That(result.IsValid, Is.True);
-    }
-
-    // T016: InputParamValidator rejects number input
-    [Test]
-    public void InputParam_RejectsNumber()
-    {
-        var result = ValidateElement("42", InputParamValidator.Validate);
-
-        Assert.That(result.IsValid, Is.False);
-        XAssert.Contains(result.Errors, e => e.Path == "$");
-    }
-
-    // T017: InputParamValidator rejects boolean input
-    [Test]
-    public void InputParam_RejectsBoolean()
-    {
-        var result = ValidateElement("true", InputParamValidator.Validate);
-
-        Assert.That(result.IsValid, Is.False);
-        XAssert.Contains(result.Errors, e => e.Path == "$");
-    }
-
-    // T018: InputParamValidator rejects object input
-    [Test]
-    public void InputParam_RejectsObject()
-    {
-        var result = ValidateElement("{}", InputParamValidator.Validate);
-
-        Assert.That(result.IsValid, Is.False);
-        XAssert.Contains(result.Errors, e => e.Path == "$");
-    }
-
     // T019: CreateResponsePayloadValidator rejects "input": 42
     [Test]
     public void CreateResponse_Input42_ReturnsError()
@@ -109,32 +61,6 @@ public class PolymorphicValidatorTests
 
         Assert.That(result.IsValid, Is.False);
         XAssert.Contains(result.Errors, e => e.Path == "$.input");
-    }
-
-    // T021b: InputParamValidator validates array items — valid Item objects accepted
-    [Test]
-    public void InputParam_AcceptsValidItemArray()
-    {
-        // A valid function_call_output Item with all required fields
-        var result = ValidateElement(
-            """[{"type": "function_call_output", "call_id": "call_1", "output": "result"}]""",
-            InputParamValidator.Validate);
-
-        Assert.That(result.IsValid, Is.True);
-    }
-
-    // T021c: InputParamValidator validates array items — invalid items produce indexed errors
-    [Test]
-    public void InputParam_RejectsInvalidItemInArray()
-    {
-        // An array containing a number (not an Item object) — should fail item validation
-        var result = ValidateElement(
-            """[42]""",
-            InputParamValidator.Validate);
-
-        Assert.That(result.IsValid, Is.False);
-        // Error path should contain array index
-        XAssert.Contains(result.Errors, e => e.Path.Contains("[0]"));
     }
 
     // T021d: CreateResponse input array items are validated end-to-end
@@ -220,97 +146,97 @@ public class PolymorphicValidatorTests
         XAssert.Contains(result.Errors, e => e.Path == "$.conversation");
     }
 
-    // T030: ConversationParamValidator rejects array input
+    // CreateResponsePayloadValidator rejects "conversation": [] — an array is neither of the two accepted shapes
     [Test]
-    public void ConversationParam_RejectsArray()
+    public void CreateResponse_ConversationArray_ReturnsError()
     {
-        var result = ValidateElement("[]", ConversationParamValidator.Validate);
+        var result = ValidateCreateResponse("""{"model": "gpt-4o", "conversation": []}""");
 
         Assert.That(result.IsValid, Is.False);
-        XAssert.Contains(result.Errors, e => e.Path == "$");
+        XAssert.Contains(result.Errors, e => e.Path == "$.conversation");
     }
 
     // =======================================================================
     // US3 — Reject Invalid Tool-Specific Polymorphic Properties
     // =======================================================================
 
-    // T033: CodeInterpreterToolValidator accepts "container": "my-id" (string)
+    // T033: ToolCodeInterpreterToolValidator accepts "container": "my-id" (string)
     [Test]
     public void CodeInterpreterTool_ContainerString_IsValid()
     {
         var result = ValidateElement(
             """{"type": "code_interpreter", "container": "my-id"}""",
-            CodeInterpreterToolValidator.Validate);
+            ToolCodeInterpreterToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.True);
     }
 
-    // T034: CodeInterpreterToolValidator accepts "container": {"type": "auto"} (object)
+    // T034: ToolCodeInterpreterToolValidator accepts "container": {"type": "auto"} (object)
     [Test]
     public void CodeInterpreterTool_ContainerObject_IsValid()
     {
         var result = ValidateElement(
             """{"type": "code_interpreter", "container": {"type": "auto"}}""",
-            CodeInterpreterToolValidator.Validate);
+            ToolCodeInterpreterToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.True);
     }
 
-    // T035: CodeInterpreterToolValidator rejects "container": 42
+    // T035: ToolCodeInterpreterToolValidator rejects "container": 42
     [Test]
     public void CodeInterpreterTool_Container42_ReturnsError()
     {
         var result = ValidateElement(
             """{"type": "code_interpreter", "container": 42}""",
-            CodeInterpreterToolValidator.Validate);
+            ToolCodeInterpreterToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.False);
         XAssert.Contains(result.Errors, e => e.Path == "$.container");
     }
 
-    // T036: MCPToolValidator rejects "allowed_tools": 42
+    // T036: ToolMcpToolValidator rejects "allowed_tools": 42
     [Test]
     public void McpTool_AllowedTools42_ReturnsError()
     {
         var result = ValidateElement(
             """{"type": "mcp", "server_label": "test", "server_url": "https://example.com", "allowed_tools": 42}""",
-            MCPToolValidator.Validate);
+            ToolMcpToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.False);
         XAssert.Contains(result.Errors, e => e.Path == "$.allowed_tools");
     }
 
-    // T037: MCPToolValidator rejects "require_approval": 42
+    // T037: ToolMcpToolValidator rejects "require_approval": 42
     [Test]
     public void McpTool_RequireApproval42_ReturnsError()
     {
         var result = ValidateElement(
             """{"type": "mcp", "server_label": "test", "server_url": "https://example.com", "require_approval": 42}""",
-            MCPToolValidator.Validate);
+            ToolMcpToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.False);
         XAssert.Contains(result.Errors, e => e.Path == "$.require_approval");
     }
 
-    // T038: FileSearchToolValidator rejects "filters": 42
+    // T038: ToolFileSearchToolValidator rejects "filters": 42
     [Test]
     public void FileSearchTool_Filters42_ReturnsError()
     {
         var result = ValidateElement(
             """{"type": "file_search", "vector_store_ids": [], "filters": 42}""",
-            FileSearchToolValidator.Validate);
+            ToolFileSearchToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.False);
         XAssert.Contains(result.Errors, e => e.Path == "$.filters");
     }
 
-    // T039: FileSearchToolValidator accepts "filters": null (nullable)
+    // T039: ToolFileSearchToolValidator accepts "filters": null (nullable)
     [Test]
     public void FileSearchTool_FiltersNull_IsValid()
     {
         var result = ValidateElement(
             """{"type": "file_search", "vector_store_ids": [], "filters": null}""",
-            FileSearchToolValidator.Validate);
+            ToolFileSearchToolValidator.Validate);
 
         Assert.That(result.IsValid, Is.True);
     }

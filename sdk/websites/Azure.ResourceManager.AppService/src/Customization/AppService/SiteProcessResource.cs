@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.AppService
         public virtual AsyncPageable<WebAppProcessThreadInfo> GetSiteProcessThreadsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ProcessInfoOperationGroupGetProcessThreadsAsyncCollectionResultOfT(
+            return new ProcessInfoOperationGroup.GetProcessThreadsAsyncCollectionResultOfT(
                 _processInfoOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.AppService
         public virtual Pageable<WebAppProcessThreadInfo> GetSiteProcessThreads(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ProcessInfoOperationGroupGetProcessThreadsCollectionResultOfT(
+            return new ProcessInfoOperationGroup.GetProcessThreadsCollectionResultOfT(
                 _processInfoOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

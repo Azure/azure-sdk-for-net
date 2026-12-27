@@ -531,7 +531,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             {
                 CancellationToken = cancellationToken
             };
-            return new CustomLocationEnabledResourceTypeAsyncCollectionResultOfT(
+            return new CustomLocations.GetEnabledResourceTypesAsyncCollectionResultOfT(
                 _customLocationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -569,7 +569,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             {
                 CancellationToken = cancellationToken
             };
-            return new CustomLocationEnabledResourceTypeCollectionResultOfT(
+            return new CustomLocations.GetEnabledResourceTypesCollectionResultOfT(
                 _customLocationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

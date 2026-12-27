@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WebAppRequestHistoryData, WebAppRequestHistoryResource>(new WebAppRequestHistoryDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WebAppRequestHistoryData, WebAppRequestHistoryResource>(new RequestHistories.GetAllAsyncCollectionResultOfT(
                 _requestHistoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WebAppRequestHistoryData, WebAppRequestHistoryResource>(new WebAppRequestHistoryDataCollectionResultOfT(
+            return new PageableWrapper<WebAppRequestHistoryData, WebAppRequestHistoryResource>(new RequestHistories.GetAllCollectionResultOfT(
                 _requestHistoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

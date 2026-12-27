@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceCertificateOrderData, AppServiceCertificateOrderResource>(new AppServiceCertificateOrderDataAsyncCollectionResultOfT(_appServiceCertificateOrdersRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AppServiceCertificateOrderCollection.GetAll"), data => new AppServiceCertificateOrderResource(Client, data));
+            return new AsyncPageableWrapper<AppServiceCertificateOrderData, AppServiceCertificateOrderResource>(new AppServiceCertificateOrders.GetByResourceGroupAsyncCollectionResultOfT(_appServiceCertificateOrdersRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AppServiceCertificateOrderCollection.GetAll"), data => new AppServiceCertificateOrderResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceCertificateOrderData, AppServiceCertificateOrderResource>(new AppServiceCertificateOrderDataCollectionResultOfT(_appServiceCertificateOrdersRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AppServiceCertificateOrderCollection.GetAll"), data => new AppServiceCertificateOrderResource(Client, data));
+            return new PageableWrapper<AppServiceCertificateOrderData, AppServiceCertificateOrderResource>(new AppServiceCertificateOrders.GetByResourceGroupCollectionResultOfT(_appServiceCertificateOrdersRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AppServiceCertificateOrderCollection.GetAll"), data => new AppServiceCertificateOrderResource(Client, data));
         }
 
         /// <summary>

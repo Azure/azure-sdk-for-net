@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.Resources.Mocking
         /// <returns> An object representing collection of LocationResources and their operations over a LocationResource. </returns>
         public virtual LocationResourceCollection GetLocationResources(AzureLocation location)
         {
-            return GetCachedClient(client => new LocationResourceCollection(client, Id, location));
+            return new LocationResourceCollection(Client, Id, location);
         }
 
         /// <summary>
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Resources.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevelTrackedResourceDataAsync0CollectionResultOfT(TopLevelRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableResourcesSubscriptionResource.GetTopLevelTrackedResources"), data => new TopLevelTrackedResource(Client, data));
+            return new AsyncPageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevel.GetBySubscriptionAsyncCollectionResultOfT(TopLevelRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableResourcesSubscriptionResource.GetTopLevelTrackedResources"), data => new TopLevelTrackedResource(Client, data));
         }
 
         /// <summary>
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Resources.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevelTrackedResourceData0CollectionResultOfT(TopLevelRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableResourcesSubscriptionResource.GetTopLevelTrackedResources"), data => new TopLevelTrackedResource(Client, data));
+            return new PageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevel.GetBySubscriptionCollectionResultOfT(TopLevelRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableResourcesSubscriptionResource.GetTopLevelTrackedResources"), data => new TopLevelTrackedResource(Client, data));
         }
     }
 }

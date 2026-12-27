@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.VerifiedId
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VerifiedIdAuthorityData, VerifiedIdAuthorityResource>(new VerifiedIdAuthorityDataAsyncCollectionResultOfT(_authoritiesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VerifiedIdAuthorityCollection.GetAll"), data => new VerifiedIdAuthorityResource(Client, data));
+            return new AsyncPageableWrapper<VerifiedIdAuthorityData, VerifiedIdAuthorityResource>(new Authorities.GetByResourceGroupAsyncCollectionResultOfT(_authoritiesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VerifiedIdAuthorityCollection.GetAll"), data => new VerifiedIdAuthorityResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.VerifiedId
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VerifiedIdAuthorityData, VerifiedIdAuthorityResource>(new VerifiedIdAuthorityDataCollectionResultOfT(_authoritiesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VerifiedIdAuthorityCollection.GetAll"), data => new VerifiedIdAuthorityResource(Client, data));
+            return new PageableWrapper<VerifiedIdAuthorityData, VerifiedIdAuthorityResource>(new Authorities.GetByResourceGroupCollectionResultOfT(_authoritiesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VerifiedIdAuthorityCollection.GetAll"), data => new VerifiedIdAuthorityResource(Client, data));
         }
 
         /// <summary>

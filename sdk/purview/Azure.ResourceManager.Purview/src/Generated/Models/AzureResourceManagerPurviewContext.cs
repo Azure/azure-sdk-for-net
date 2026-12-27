@@ -16,9 +16,14 @@ namespace Azure.ResourceManager.Purview
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(CloudConnectors))]
     [ModelReaderWriterBuildable(typeof(CollectionAdminUpdateContent))]
     [ModelReaderWriterBuildable(typeof(DefaultPurviewAccountPayload))]
+    [ModelReaderWriterBuildable(typeof(ErrorResult))]
+    [ModelReaderWriterBuildable(typeof(KafkaConfigurationProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
+    [ModelReaderWriterBuildable(typeof(PrivateEndpoint))]
+    [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionProperties))]
     [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionStatusUpdateContent))]
     [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionStatusUpdateResult))]
     [ModelReaderWriterBuildable(typeof(PurviewAccountAccessKey))]

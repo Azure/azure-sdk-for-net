@@ -5,7 +5,7 @@ This sample shows the **customization surface** of `ResponsesServer.Run<THandler
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Register custom services
@@ -28,8 +28,8 @@ public class KnowledgeHandler : ResponseHandler
 
     public KnowledgeHandler(IKnowledgeBase kb) => _kb = kb;
 
-    public override IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         CancellationToken cancellationToken)
     {

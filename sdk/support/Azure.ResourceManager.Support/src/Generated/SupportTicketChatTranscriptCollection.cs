@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Support
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChatTranscriptDetailData, SupportTicketChatTranscriptResource>(new ChatTranscriptDetailDataAsyncCollectionResultOfT(_supportTicketChatTranscriptRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "SupportTicketChatTranscriptCollection.GetAll"), data => new SupportTicketChatTranscriptResource(Client, data));
+            return new AsyncPageableWrapper<ChatTranscriptDetailData, SupportTicketChatTranscriptResource>(new SupportTicketChatTranscript.GetAllAsyncCollectionResultOfT(_supportTicketChatTranscriptRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "SupportTicketChatTranscriptCollection.GetAll"), data => new SupportTicketChatTranscriptResource(Client, data));
         }
 
         /// <summary>
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Support
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChatTranscriptDetailData, SupportTicketChatTranscriptResource>(new ChatTranscriptDetailDataCollectionResultOfT(_supportTicketChatTranscriptRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "SupportTicketChatTranscriptCollection.GetAll"), data => new SupportTicketChatTranscriptResource(Client, data));
+            return new PageableWrapper<ChatTranscriptDetailData, SupportTicketChatTranscriptResource>(new SupportTicketChatTranscript.GetAllCollectionResultOfT(_supportTicketChatTranscriptRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "SupportTicketChatTranscriptCollection.GetAll"), data => new SupportTicketChatTranscriptResource(Client, data));
         }
 
         /// <summary>

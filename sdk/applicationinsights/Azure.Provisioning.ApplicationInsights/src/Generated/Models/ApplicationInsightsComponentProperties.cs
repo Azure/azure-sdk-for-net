@@ -40,6 +40,12 @@ namespace Azure.Provisioning.ApplicationInsights
         private BicepValue<ComponentIngestionMode> _ingestionMode;
         private BicepValue<bool> _isDisableLocalAuth;
         private BicepValue<bool> _isForceCustomerStorageForProfiler;
+        private BicepValue<ResourceIdentifier> _azureMonitorWorkspaceResourceId;
+        private BicepValue<ComponentAzureMonitorWorkspaceIngestionMode> _azureMonitorWorkspaceIngestionMode;
+        private BicepValue<ResourceIdentifier> _dataCollectionRuleResourceId;
+        private BicepValue<Uri> _otlpMetricsEndpoint;
+        private BicepValue<Uri> _otlpLogsEndpoint;
+        private BicepValue<Uri> _otlpTracesEndpoint;
 
         /// <summary> Creates a new ApplicationInsightsComponentProperties. </summary>
         public ApplicationInsightsComponentProperties()
@@ -366,6 +372,76 @@ namespace Azure.Provisioning.ApplicationInsights
             }
         }
 
+        /// <summary> Gets or sets the AzureMonitorWorkspaceResourceId. </summary>
+        public BicepValue<ResourceIdentifier> AzureMonitorWorkspaceResourceId
+        {
+            get
+            {
+                Initialize();
+                return _azureMonitorWorkspaceResourceId;
+            }
+            set
+            {
+                Initialize();
+                _azureMonitorWorkspaceResourceId.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the AzureMonitorWorkspaceIngestionMode. </summary>
+        public BicepValue<ComponentAzureMonitorWorkspaceIngestionMode> AzureMonitorWorkspaceIngestionMode
+        {
+            get
+            {
+                Initialize();
+                return _azureMonitorWorkspaceIngestionMode;
+            }
+            set
+            {
+                Initialize();
+                _azureMonitorWorkspaceIngestionMode.Assign(value);
+            }
+        }
+
+        /// <summary> Gets the DataCollectionRuleResourceId. </summary>
+        public BicepValue<ResourceIdentifier> DataCollectionRuleResourceId
+        {
+            get
+            {
+                Initialize();
+                return _dataCollectionRuleResourceId;
+            }
+        }
+
+        /// <summary> Gets the OtlpMetricsEndpoint. </summary>
+        public BicepValue<Uri> OtlpMetricsEndpoint
+        {
+            get
+            {
+                Initialize();
+                return _otlpMetricsEndpoint;
+            }
+        }
+
+        /// <summary> Gets the OtlpLogsEndpoint. </summary>
+        public BicepValue<Uri> OtlpLogsEndpoint
+        {
+            get
+            {
+                Initialize();
+                return _otlpLogsEndpoint;
+            }
+        }
+
+        /// <summary> Gets the OtlpTracesEndpoint. </summary>
+        public BicepValue<Uri> OtlpTracesEndpoint
+        {
+            get
+            {
+                Initialize();
+                return _otlpTracesEndpoint;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for ApplicationInsightsComponentProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -395,6 +471,12 @@ namespace Azure.Provisioning.ApplicationInsights
             _ingestionMode = DefineProperty<ComponentIngestionMode>(nameof(IngestionMode), new string[] { "IngestionMode" });
             _isDisableLocalAuth = DefineProperty<bool>(nameof(IsDisableLocalAuth), new string[] { "DisableLocalAuth" });
             _isForceCustomerStorageForProfiler = DefineProperty<bool>(nameof(IsForceCustomerStorageForProfiler), new string[] { "ForceCustomerStorageForProfiler" });
+            _azureMonitorWorkspaceResourceId = DefineProperty<ResourceIdentifier>(nameof(AzureMonitorWorkspaceResourceId), new string[] { "AzureMonitorWorkspaceResourceId" });
+            _azureMonitorWorkspaceIngestionMode = DefineProperty<ComponentAzureMonitorWorkspaceIngestionMode>(nameof(AzureMonitorWorkspaceIngestionMode), new string[] { "AzureMonitorWorkspaceIngestionMode" });
+            _dataCollectionRuleResourceId = DefineProperty<ResourceIdentifier>(nameof(DataCollectionRuleResourceId), new string[] { "DataCollectionRuleResourceId" }, isOutput: true);
+            _otlpMetricsEndpoint = DefineProperty<Uri>(nameof(OtlpMetricsEndpoint), new string[] { "OTLPMetricsEndpoint" }, isOutput: true);
+            _otlpLogsEndpoint = DefineProperty<Uri>(nameof(OtlpLogsEndpoint), new string[] { "OTLPLogsEndpoint" }, isOutput: true);
+            _otlpTracesEndpoint = DefineProperty<Uri>(nameof(OtlpTracesEndpoint), new string[] { "OTLPTracesEndpoint" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceMetricDefinitionAsync0CollectionResultOfT(
+            return new AppServiceEnvironments.GetWebWorkerMetricDefinitionsAsyncCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -360,7 +360,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceMetricDefinition0CollectionResultOfT(
+            return new AppServiceEnvironments.GetWebWorkerMetricDefinitionsCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -399,7 +399,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceUsageAsyncCollectionResultOfT(
+            return new AppServiceEnvironments.GetWebWorkerUsagesAsyncCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -438,7 +438,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceUsageCollectionResultOfT(
+            return new AppServiceEnvironments.GetWebWorkerUsagesCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -482,7 +482,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceMetricDefinitionAsyncCollectionResultOfT(
+            return new AppServiceEnvironments.GetWorkerPoolInstanceMetricDefinitionsAsyncCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -527,7 +527,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceMetricDefinitionCollectionResultOfT(
+            return new AppServiceEnvironments.GetWorkerPoolInstanceMetricDefinitionsCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -567,7 +567,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServicePoolSkuInfoAsyncCollectionResultOfT(
+            return new AppServiceEnvironments.GetWorkerPoolSkusAsyncCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -606,7 +606,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServicePoolSkuInfoCollectionResultOfT(
+            return new AppServiceEnvironments.GetWorkerPoolSkusCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

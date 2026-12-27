@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Mocking
         /// <returns> An object representing collection of OpenShiftVersions and their operations over a OpenShiftVersionResource. </returns>
         public virtual OpenShiftVersionCollection GetOpenShiftVersions(AzureLocation location)
         {
-            return GetCachedClient(client => new OpenShiftVersionCollection(client, Id, location));
+            return new OpenShiftVersionCollection(Client, Id, location);
         }
 
         /// <summary>
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Mocking
         /// <returns> An object representing collection of OpenShiftPlatformWorkloadIdentityRoleSets and their operations over a OpenShiftPlatformWorkloadIdentityRoleSetResource. </returns>
         public virtual OpenShiftPlatformWorkloadIdentityRoleSetCollection GetOpenShiftPlatformWorkloadIdentityRoleSets(AzureLocation location)
         {
-            return GetCachedClient(client => new OpenShiftPlatformWorkloadIdentityRoleSetCollection(client, Id, location));
+            return new OpenShiftPlatformWorkloadIdentityRoleSetCollection(Client, Id, location);
         }
 
         /// <summary>
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OpenShiftClusterData, OpenShiftClusterResource>(new OpenShiftClusterDataAsync0CollectionResultOfT(OpenShiftClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRedHatOpenShiftSubscriptionResource.GetOpenShiftClusters"), data => new OpenShiftClusterResource(Client, data));
+            return new AsyncPageableWrapper<OpenShiftClusterData, OpenShiftClusterResource>(new OpenShiftClusters.GetAllAsyncCollectionResultOfT(OpenShiftClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRedHatOpenShiftSubscriptionResource.GetOpenShiftClusters"), data => new OpenShiftClusterResource(Client, data));
         }
 
         /// <summary>
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OpenShiftClusterData, OpenShiftClusterResource>(new OpenShiftClusterData0CollectionResultOfT(OpenShiftClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRedHatOpenShiftSubscriptionResource.GetOpenShiftClusters"), data => new OpenShiftClusterResource(Client, data));
+            return new PageableWrapper<OpenShiftClusterData, OpenShiftClusterResource>(new OpenShiftClusters.GetAllCollectionResultOfT(OpenShiftClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableRedHatOpenShiftSubscriptionResource.GetOpenShiftClusters"), data => new OpenShiftClusterResource(Client, data));
         }
     }
 }

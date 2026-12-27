@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.PolicyInsights
         public virtual AsyncPageable<PolicyRemediationResource> GetAllAsync(PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new AsyncPageableWrapper<PolicyRemediationData, PolicyRemediationResource>(new RemediationsGetForResourceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PolicyRemediationData, PolicyRemediationResource>(new Remediations.GetForResourceAsyncCollectionResultOfT(
                 _remediationsRestClient, Id.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.Filter,
                 context, "PolicyRemediationCollection.GetAll"), data => new PolicyRemediationResource(Client, data));
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.PolicyInsights
         public virtual Pageable<PolicyRemediationResource> GetAll(PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PageableWrapper<PolicyRemediationData, PolicyRemediationResource>(new RemediationsGetForResourceCollectionResultOfT(
+            return new PageableWrapper<PolicyRemediationData, PolicyRemediationResource>(new Remediations.GetForResourceCollectionResultOfT(
                 _remediationsRestClient, Id.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.Filter,
                 context, "PolicyRemediationCollection.GetAll"), data => new PolicyRemediationResource(Client, data));

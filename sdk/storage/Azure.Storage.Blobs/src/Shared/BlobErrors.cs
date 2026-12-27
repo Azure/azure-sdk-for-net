@@ -19,6 +19,12 @@ namespace Azure.Storage.Blobs
         public static RequestFailedException InvalidRangeWithNonEmptyBlob(RequestFailedException ex) =>
             new RequestFailedException("Invalid range exception during ranged download despite non-empty blob", ex);
 
+        public static InvalidOperationException AccountNameRequiredForSessionSigning(Uri endpoint)
+            => new InvalidOperationException(
+                    $"{nameof(SessionMode)}.{nameof(SessionMode.Enabled)} requires the storage account name, " +
+                    $"which could not be determined from the URL: {endpoint.GetLeftPart(UriPartial.Path)}. " +
+                    $"Set BlobClientOptions.{nameof(SessionOptions)}.{nameof(SessionOptions.AccountName)} when using a custom endpoint URL.");
+
         internal static void VerifyHttpsCustomerProvidedKey(Uri uri, CustomerProvidedKey? customerProvidedKey)
         {
             if (customerProvidedKey.HasValue && !string.Equals(uri.Scheme, Constants.Https, StringComparison.OrdinalIgnoreCase))
@@ -32,14 +38,6 @@ namespace Azure.Storage.Blobs
             if (customerProvidedKey.HasValue && encryptionScope != null)
             {
                 throw new ArgumentException("CustomerProvidedKey and EncryptionScope cannot both be set");
-            }
-        }
-
-        public static void VerifyParallelismGreaterThanOne(int parallelism)
-        {
-            if (parallelism <= 1)
-            {
-                throw new ArgumentException("Parallel must be greater than 1 for parallel download.", nameof(parallelism));
             }
         }
 

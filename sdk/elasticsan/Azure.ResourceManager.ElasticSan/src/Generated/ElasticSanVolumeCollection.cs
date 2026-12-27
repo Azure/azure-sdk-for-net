@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.ElasticSan
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ElasticSanVolumeData, ElasticSanVolumeResource>(new ElasticSanVolumeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ElasticSanVolumeData, ElasticSanVolumeResource>(new Volumes.GetByVolumeGroupAsyncCollectionResultOfT(
                 _volumesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.ElasticSan
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ElasticSanVolumeData, ElasticSanVolumeResource>(new ElasticSanVolumeDataCollectionResultOfT(
+            return new PageableWrapper<ElasticSanVolumeData, ElasticSanVolumeResource>(new Volumes.GetByVolumeGroupCollectionResultOfT(
                 _volumesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

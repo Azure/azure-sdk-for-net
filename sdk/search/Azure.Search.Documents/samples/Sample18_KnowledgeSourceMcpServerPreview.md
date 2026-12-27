@@ -7,6 +7,8 @@ For more information, see the [agentic retrieval documentation](https://learn.mi
 ## Required Namespaces
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample18_McpServerKS_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -19,8 +21,7 @@ Create an MCP Server knowledge source with a tool definition and auto output par
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample18_McpServerKS_Create
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 
 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 
@@ -38,7 +39,7 @@ McpServerTool searchTool = new McpServerTool
 
 // Configure the MCP server parameters
 McpServerKnowledgeSourceParameters mcpParams = new McpServerKnowledgeSourceParameters(
-    serverURL: "https://learn.microsoft.com/api/mcp",
+    serverUri: new Uri("https://learn.microsoft.com/api/mcp"),
     tools: new[] { searchTool });
 
 McpServerKnowledgeSource mcpSource = new McpServerKnowledgeSource(
@@ -62,7 +63,7 @@ Console.WriteLine($"Retrieved: '{retrievedSource.Name}'");
 
 if (retrievedSource is McpServerKnowledgeSource retrievedMcp)
 {
-    Console.WriteLine($"  Server URL: {retrievedMcp.McpServerParameters.ServerURL}");
+    Console.WriteLine($"  Server URI: {retrievedMcp.McpServerParameters.ServerUri}");
     Console.WriteLine($"  Tools: {retrievedMcp.McpServerParameters.Tools.Count}");
     foreach (McpServerTool tool in retrievedMcp.McpServerParameters.Tools)
     {
@@ -97,13 +98,11 @@ KnowledgeBase knowledgeBase = new KnowledgeBase(
 };
 
 string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
-string openAIKey = Environment.GetEnvironmentVariable("OPENAI_KEY");
     knowledgeBase.Models.Add(
         new KnowledgeBaseAzureOpenAIModel(
             new AzureOpenAIVectorizerParameters
             {
                 ResourceUri = new Uri(openAIEndpoint),
-                ApiKey = openAIKey,
                 DeploymentName = "gpt-5.4-mini",
                 ModelName = AzureOpenAIModelName.Gpt54Mini
             }));

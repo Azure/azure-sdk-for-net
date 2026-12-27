@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.AI.AgentServer.Core;
 using Azure.AI.AgentServer.Responses.Internal.Resilience;
 using Azure.AI.AgentServer.Responses.Models;
@@ -16,6 +17,7 @@ namespace Azure.AI.AgentServer.Responses.Internal;
 /// item references are resolved via <see cref="ResponsesProvider.GetItemsAsync"/>
 /// and converted back to <see cref="Item"/>.
 /// </summary>
+[Experimental("OPENAI001")]
 internal sealed class ResponseContextImpl : ResponseContext
 {
     private readonly ResponsesProvider _provider;
@@ -78,8 +80,8 @@ internal sealed class ResponseContextImpl : ResponseContext
         _isSteeredTurn = isSteeredTurn;
         _pendingInputCountProvider = pendingInputCountProvider;
         _historyLimit = options?.Value.DefaultFetchHistoryCount ?? ResponsesServerOptions.DefaultFetchHistoryCountValue;
-        _steerable = options?.Value.SteerableConversations ?? false;
-        _resilientBackground = options?.Value.ResilientBackground ?? false;
+        _steerable = options?.Value.IsSteeringEnabled ?? false;
+        _resilientBackground = options?.Value.IsResilientBackgroundEnabled ?? false;
         _conversationChainId = new Lazy<string>(DeriveConversationChainId);
         _inputItemsResolved = new Lazy<Task<IReadOnlyList<Item>>>(() => ResolveInputItemsAsync(resolveReferences: true));
         _inputItemsUnresolved = new Lazy<Task<IReadOnlyList<Item>>>(() => ResolveInputItemsAsync(resolveReferences: false));
@@ -118,7 +120,7 @@ internal sealed class ResponseContextImpl : ResponseContext
     {
         string? conversationId = _request.GetConversationId();
         string? previousResponseId = _request.PreviousResponseId;
-        AgentReference? agentReference = _request.AgentReference ?? _request.Agent;
+        AgentReference? agentReference = _request.AgentReference ?? _request.DeprecatedAgent;
         string agentName = agentReference?.Name is { Length: > 0 } name ? name : "server-default-agent";
         string sessionId = _request.AgentSessionId is { Length: > 0 } sid
             ? sid
@@ -145,18 +147,18 @@ internal sealed class ResponseContextImpl : ResponseContext
         // A store=false response has no durable state to recover to, so deferral is impossible.
         // Mirror Python's RuntimeError (spec req b): throw rather than silently no-op. This is a
         // hard programming error the orchestrator surfaces as a failure.
-        if (_request.Store == false)
+        if (_request.StoredOutputEnabled == false)
         {
             throw new InvalidOperationException(
                 "ExitForRecoveryAsync() cannot be called on a store=false response — there is no durable state to recover.");
         }
 
-        // Deferral only applies to resilient background responses (ResilientBackground=true +
+        // Deferral only applies to resilient background responses (IsResilientBackgroundEnabled=true +
         // background=true + store!=false). For any other configuration there is no next-lifetime
         // recovery to defer to, so completing without deferring matches the base no-op contract.
         var isResilientBackground = _resilientBackground
-            && _request.Background == true
-            && _request.Store != false;
+            && _request.BackgroundModeEnabled == true
+            && _request.StoredOutputEnabled != false;
 
         if (!isResilientBackground)
         {

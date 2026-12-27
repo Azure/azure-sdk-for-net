@@ -152,7 +152,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectDeploymentsOperationsGetDeploymentsCollectionResult(this, modelPublisher, modelName, deploymentType, options);
+                return new GetDeploymentsCollectionResult(this, modelPublisher, modelName, deploymentType, options);
             }
             catch (Exception e)
             {
@@ -181,7 +181,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectDeploymentsOperationsGetDeploymentsAsyncCollectionResult(this, modelPublisher, modelName, deploymentType, options);
+                return new GetDeploymentsAsyncCollectionResult(this, modelPublisher, modelName, deploymentType, options);
             }
             catch (Exception e)
             {
@@ -198,7 +198,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectDeployment> GetDeployments(string modelPublisher = default, string modelName = default, AIProjectDeploymentType? deploymentType = default, CancellationToken cancellationToken = default)
         {
-            return new AIProjectDeploymentsOperationsGetDeploymentsCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
+            return new GetDeploymentsCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the deployed models available in the current project, optionally filtered by publisher, model name, or deployment type. </summary>
@@ -209,7 +209,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectDeployment> GetDeploymentsAsync(string modelPublisher = default, string modelName = default, AIProjectDeploymentType? deploymentType = default, CancellationToken cancellationToken = default)
         {
-            return new AIProjectDeploymentsOperationsGetDeploymentsAsyncCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
+            return new GetDeploymentsAsyncCollectionResultOfT(this, modelPublisher, modelName, deploymentType?.ToString(), cancellationToken.ToRequestOptions());
         }
     }
 }

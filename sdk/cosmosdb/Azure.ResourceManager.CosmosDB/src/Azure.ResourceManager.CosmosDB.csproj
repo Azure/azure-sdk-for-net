@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>1.6.0-beta.2</Version>
+    <Version>1.7.0-beta.1</Version>
+    <!-- Release Plan #37425 targets the stable 2026-07-15 API version. -->
+    <TypespecAdditionalOptions>api-version=2026-07-15</TypespecAdditionalOptions>
     <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->
-    <ApiCompatVersion>1.5.0</ApiCompatVersion>
+    <ApiCompatVersion>1.6.0</ApiCompatVersion>
     <PackageId>Azure.ResourceManager.CosmosDB</PackageId>
     <Description>Microsoft Azure management client SDK for Azure resource provider Microsoft.CosmosDB.</Description>
     <PackageTags>azure;management;arm;resource manager;cosmosdb</PackageTags>

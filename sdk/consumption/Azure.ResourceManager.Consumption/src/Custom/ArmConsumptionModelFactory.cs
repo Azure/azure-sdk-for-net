@@ -18,8 +18,55 @@ namespace Azure.ResourceManager.Consumption.Models
     // ModernReservationRecommendationProperties.cs:18. Suppress that broken expanded overload and
     // provide a back-compat replacement that delegates to the simpler `properties:` factory.
     [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress("ConsumptionModernReservationRecommendation", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(AzureLocation?), typeof(string), typeof(ETag?), typeof(IReadOnlyDictionary<string, string>), typeof(AzureLocation?), typeof(int?), typeof(float?), typeof(string), typeof(string), typeof(float?), typeof(Guid?), typeof(string), typeof(ConsumptionAmount), typeof(decimal?), typeof(ConsumptionAmount), typeof(ConsumptionAmount), typeof(DateTimeOffset?), typeof(string), typeof(IEnumerable<ConsumptionSkuProperty>), typeof(string))]
+    [CodeGenSuppress("ConsumptionReservationRecommendationDetails", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(AzureLocation?), typeof(string), typeof(string), typeof(ConsumptionResourceProperties), typeof(string), typeof(ConsumptionSavingsProperties), typeof(string), typeof(ConsumptionUsageProperties), typeof(ResourceIdentifier), typeof(string), typeof(float?), typeof(ETag?), typeof(IReadOnlyDictionary<string, string>))]
     public static partial class ArmConsumptionModelFactory
     {
+        // Keep the GA optional parameter prefix and the name "etag"; the generator inserts new
+        // flattened properties before etag/tags, breaking named and partial positional calls.
+        /// <summary> Initializes a new instance of <see cref="Models.ConsumptionReservationRecommendationDetails"/>. </summary>
+        /// <param name="id"> The resource identifier. </param>
+        /// <param name="name"> The resource name. </param>
+        /// <param name="resourceType"> The resource type. </param>
+        /// <param name="systemData"> Azure Resource Manager metadata. </param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="sku"> Resource sku. </param>
+        /// <param name="currency"> An ISO 4217 currency code identifier for the costs and savings. </param>
+        /// <param name="properties"> Resource specific properties. </param>
+        /// <param name="resourceGroup"> Resource group. </param>
+        /// <param name="savings"> Savings information for the recommendation. </param>
+        /// <param name="scope"> Scope of the reservation. </param>
+        /// <param name="usage"> Historical usage details used to calculate the estimated savings. </param>
+        /// <param name="etag"> The etag for the resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="managementGroupId"> Management group id associated with management group scoped recommendation. </param>
+        /// <param name="tenantId"> The tenant ID associated with the management group. </param>
+        /// <param name="totalRetailUsageInCUs"> Total projected retail usage in commitment units (CUs). </param>
+        /// <returns> A new <see cref="Models.ConsumptionReservationRecommendationDetails"/> instance for mocking. </returns>
+        public static ConsumptionReservationRecommendationDetails ConsumptionReservationRecommendationDetails(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, string sku = default, string currency = default, ConsumptionResourceProperties properties = default, string resourceGroup = default, ConsumptionSavingsProperties savings = default, string scope = default, ConsumptionUsageProperties usage = default, ETag? etag = default, IReadOnlyDictionary<string, string> tags = default, ResourceIdentifier managementGroupId = default, string tenantId = default, float? totalRetailUsageInCUs = default)
+        {
+            return new ConsumptionReservationRecommendationDetails(
+                id,
+                name,
+                resourceType,
+                systemData,
+                location,
+                sku,
+                currency is null && properties is null && resourceGroup is null && savings is null && scope is null && usage is null && managementGroupId is null && tenantId is null && totalRetailUsageInCUs is null ? default : new ReservationRecommendationDetailsProperties(
+                    currency,
+                    properties,
+                    resourceGroup,
+                    savings,
+                    scope,
+                    usage,
+                    managementGroupId,
+                    tenantId,
+                    totalRetailUsageInCUs is null ? default : new ReservationRecommendationDetailsProjectedUsageProperties(totalRetailUsageInCUs, default),
+                    default),
+                etag,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default);
+        }
+
         // we have this customization because the order of properties changed in the consolidation when a model has multiple `allOf` in their swagger definition.
         /// <summary> Initializes a new instance of <see cref="Models.ConsumptionReservationRecommendation"/>. </summary>
         /// <param name="id"> The id. </param>

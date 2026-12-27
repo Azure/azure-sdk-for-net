@@ -14,6 +14,14 @@ using static Azure.Storage.Cryptography.Models.ClientSideEncryptionVersionExtens
 
 namespace Azure.Storage.Cryptography
 {
+    /// <summary>
+    /// Decrypts client-side encrypted content.
+    /// </summary>
+    /// <remarks>
+    /// Instances cache the content encryption key after the first unwrap. An instance must only be used
+    /// for a single encrypted resource (e.g. one blob download or one queue message). Reusing an instance
+    /// across resources with different content encryption keys will fail or decrypt with the wrong key.
+    /// </remarks>
     internal class ClientSideDecryptor
     {
         /// <summary>
@@ -252,21 +260,18 @@ namespace Azure.Storage.Cryptography
                 else
                 {
                     IV = new byte[Constants.ClientSideEncryption.EncryptionBlockSize];
-                    if (async)
+                    int totalRead = 0;
+                    while (totalRead < IV.Length)
                     {
-                        await ciphertext.ReadAsync(IV, 0, IV.Length, cancellationToken).ConfigureAwait(false);
-                    }
-                    else
-                    {
-                        int totalRead = 0;
-                        while (totalRead < IV.Length)
+                        // Stream.Read/ReadAsync may return fewer bytes than requested.
+                        int bytesRead = async
+                            ? await ciphertext.ReadAsync(IV, totalRead, IV.Length - totalRead, cancellationToken).ConfigureAwait(false)
+                            : ciphertext.Read(IV, totalRead, IV.Length - totalRead);
+                        if (bytesRead == 0)
                         {
-                            //  Stream.Read may return fewer bytes than requested, resulting in unreliable code.
-                            var bytesRead = ciphertext.Read(IV, totalRead, IV.Length - totalRead);
-                            totalRead += bytesRead;
-                            if (bytesRead == 0)
-                                break;
+                            throw Errors.ClientSideEncryption.IncompleteContentEncryptionIv(IV.Length, totalRead);
                         }
+                        totalRead += bytesRead;
                     }
                     //read = IV.Length;
                 }

@@ -53,7 +53,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationTerminationReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationTerminationReason?(string value) => value == null ? null : new AgentOptimizationTerminationReason(value);
+        public static implicit operator AgentOptimizationTerminationReason?(string value) => value == null ? (AgentOptimizationTerminationReason?)null : new AgentOptimizationTerminationReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventHubsAuthorizationRuleData, EventHubAuthorizationRuleResource>(new EventHubsAuthorizationRuleDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<EventHubsAuthorizationRuleData, EventHubAuthorizationRuleResource>(new EventHubAuthorizationRule.GetAuthorizationRulesAsyncCollectionResultOfT(
                 _eventHubAuthorizationRuleRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventHubsAuthorizationRuleData, EventHubAuthorizationRuleResource>(new EventHubsAuthorizationRuleData1CollectionResultOfT(
+            return new PageableWrapper<EventHubsAuthorizationRuleData, EventHubAuthorizationRuleResource>(new EventHubAuthorizationRule.GetAuthorizationRulesCollectionResultOfT(
                 _eventHubAuthorizationRuleRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

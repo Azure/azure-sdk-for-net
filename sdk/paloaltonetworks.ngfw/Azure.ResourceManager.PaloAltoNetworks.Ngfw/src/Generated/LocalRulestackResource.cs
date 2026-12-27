@@ -818,7 +818,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new StringAsyncCollectionResultOfT(
+            return new LocalRulestacks.GetAppIdsAsyncCollectionResultOfT(
                 _localRulestacksRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -864,7 +864,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new StringCollectionResultOfT(
+            return new LocalRulestacks.GetAppIdsCollectionResultOfT(
                 _localRulestacksRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -908,7 +908,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new RulestackCountryAsyncCollectionResultOfT(
+            return new LocalRulestacks.GetCountriesAsyncCollectionResultOfT(
                 _localRulestacksRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -950,7 +950,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new RulestackCountryCollectionResultOfT(
+            return new LocalRulestacks.GetCountriesCollectionResultOfT(
                 _localRulestacksRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -992,7 +992,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new PredefinedUrlCategoryAsyncCollectionResultOfT(
+            return new LocalRulestacks.GetPredefinedUrlCategoriesAsyncCollectionResultOfT(
                 _localRulestacksRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1034,7 +1034,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new PredefinedUrlCategoryCollectionResultOfT(
+            return new LocalRulestacks.GetPredefinedUrlCategoriesCollectionResultOfT(
                 _localRulestacksRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

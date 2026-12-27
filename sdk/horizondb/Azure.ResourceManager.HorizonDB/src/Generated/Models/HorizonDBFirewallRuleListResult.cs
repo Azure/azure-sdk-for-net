@@ -12,21 +12,21 @@ using Azure.ResourceManager.HorizonDB;
 
 namespace Azure.ResourceManager.HorizonDB.Models
 {
-    /// <summary> The response of a HorizonDbFirewallRule list operation. </summary>
+    /// <summary> The response of a FirewallRule list operation. </summary>
     internal partial class HorizonDBFirewallRuleListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="HorizonDBFirewallRuleListResult"/>. </summary>
-        /// <param name="value"> The HorizonDbFirewallRule items on this page. </param>
+        /// <param name="value"> The FirewallRule items on this page. </param>
         internal HorizonDBFirewallRuleListResult(IEnumerable<HorizonDBFirewallRuleData> value)
         {
             Value = value.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="HorizonDBFirewallRuleListResult"/>. </summary>
-        /// <param name="value"> The HorizonDbFirewallRule items on this page. </param>
+        /// <param name="value"> The FirewallRule items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal HorizonDBFirewallRuleListResult(IList<HorizonDBFirewallRuleData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The HorizonDbFirewallRule items on this page. </summary>
+        /// <summary> The FirewallRule items on this page. </summary>
         public IList<HorizonDBFirewallRuleData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>

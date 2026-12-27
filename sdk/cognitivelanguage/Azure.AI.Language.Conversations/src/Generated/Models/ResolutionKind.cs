@@ -12,7 +12,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> The entity resolution object kind. </summary>
-    internal readonly partial struct ResolutionKind : IEquatable<ResolutionKind>
+    public readonly partial struct ResolutionKind : IEquatable<ResolutionKind>
     {
         private readonly string _value;
         /// <summary> Resolution of a boolean entity. </summary>
@@ -117,7 +117,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Converts a string to a <see cref="ResolutionKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ResolutionKind?(string value) => value == null ? null : new ResolutionKind(value);
+        public static implicit operator ResolutionKind?(string value) => value == null ? (ResolutionKind?)null : new ResolutionKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

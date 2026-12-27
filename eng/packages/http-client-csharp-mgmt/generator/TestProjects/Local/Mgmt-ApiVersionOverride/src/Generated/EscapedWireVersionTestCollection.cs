@@ -177,7 +177,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionTestDataAsync0CollectionResultOfT(_escapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EscapedWireVersionTestCollection.GetAll"), data => new EscapedWireVersionTestResource(Client, data));
+            return new AsyncPageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionReads.GetByResourceGroupAsyncCollectionResultOfT(_escapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EscapedWireVersionTestCollection.GetAll"), data => new EscapedWireVersionTestResource(Client, data));
         }
 
         /// <summary>
@@ -205,7 +205,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionTestData0CollectionResultOfT(_escapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EscapedWireVersionTestCollection.GetAll"), data => new EscapedWireVersionTestResource(Client, data));
+            return new PageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionReads.GetByResourceGroupCollectionResultOfT(_escapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "EscapedWireVersionTestCollection.GetAll"), data => new EscapedWireVersionTestResource(Client, data));
         }
 
         /// <summary>

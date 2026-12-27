@@ -10,18 +10,18 @@ The sample demonstrates three patterns:
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Implement the handler
 
-Use the `OutputItemImageGenCall()` convenience generator to emit the entire image generation lifecycle. The generator handles all inner events (`in_progress`, `generating`, `completed`, `done`) automatically:
+Use the `EmitOutputItemImageGenerationCall()` convenience generator to emit the entire image generation lifecycle. The generator handles all inner events (`in_progress`, `generating`, `completed`, `done`) automatically:
 
 ```C# Snippet:Responses_Sample12_ImageHandlerConvenience
 public class ImageHandler : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -34,7 +34,7 @@ public class ImageHandler : ResponseHandler
         byte[] imageBytes = await GenerateImageAsync(cancellationToken);
         string resultBase64 = Convert.ToBase64String(imageBytes);
 
-        foreach (var evt in stream.OutputItemImageGenCall(resultBase64))
+        foreach (var evt in stream.EmitOutputItemImageGenerationCall(resultBase64))
             yield return evt;
 
         yield return stream.EmitCompleted();
@@ -64,8 +64,8 @@ When generating high-resolution images, you can stream partial (progressive) ren
 ```C# Snippet:Responses_Sample12_ImageHandlerStreaming
 public class StreamingImageHandler : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -74,7 +74,7 @@ public class StreamingImageHandler : ResponseHandler
         yield return stream.EmitCreated();
         yield return stream.EmitInProgress();
 
-        var ig = stream.AddOutputItemImageGenCall();
+        var ig = stream.AddOutputItemImageGenerationCall();
         yield return ig.EmitAdded();
         yield return ig.EmitInProgress();
         yield return ig.EmitGenerating();
@@ -127,8 +127,8 @@ When you need fine-grained control — for example, to set custom properties, in
 ```C# Snippet:Responses_Sample12_ImageHandlerFullControl
 public class ImageHandlerFullControl : ResponseHandler
 {
-    public override async IAsyncEnumerable<ResponseStreamEvent> CreateAsync(
-        CreateResponse request,
+    public override async IAsyncEnumerable<StreamingResponseUpdate> CreateAsync(
+        CreateResponseOptions request,
         ResponseContext context,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -137,7 +137,7 @@ public class ImageHandlerFullControl : ResponseHandler
         yield return stream.EmitCreated();
         yield return stream.EmitInProgress();
 
-        var ig = stream.AddOutputItemImageGenCall();
+        var ig = stream.AddOutputItemImageGenerationCall();
         yield return ig.EmitAdded();
         yield return ig.EmitInProgress();
         yield return ig.EmitGenerating();

@@ -1,4 +1,6 @@
-directory: specification/terraform/Microsoft.AzureTerraform.Management
-commit: 3fde27c10f35fdb038ae45126a23d27d8653ba77
+directory: specification/terraform/resource-manager/Microsoft.AzureTerraform/AzureTerraform
+commit: 1033e96a45c1053dc9166ac44700e654189e84c0
 repo: Azure/azure-rest-api-specs
-emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json"
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

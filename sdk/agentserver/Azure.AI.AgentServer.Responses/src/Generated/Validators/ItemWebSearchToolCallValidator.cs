@@ -31,10 +31,8 @@ internal static partial class ItemWebSearchToolCallValidator
             return ValidationResult.Failure(errors);
         }
 
-        // Required: action
-        if (!element.TryGetProperty("action", out var actionProp))
-            errors.Add(new ValidationError("$.action", "Required property 'action' is missing"));
-        else
+        // Optional: action
+        if (element.TryGetProperty("action", out var actionProp))
         {
             if (actionProp.ValueKind != JsonValueKind.Object)
                 errors.Add(new ValidationError("$.action", $"Expected object, got {actionProp.ValueKind}"));
@@ -54,8 +52,8 @@ internal static partial class ItemWebSearchToolCallValidator
         {
             if (statusProp.ValueKind != JsonValueKind.String)
                 errors.Add(new ValidationError("$.status", $"Expected string, got {statusProp.ValueKind}"));
-            else if (statusProp.GetString() is not ("in_progress" or "searching" or "completed" or "failed"))
-                errors.Add(new ValidationError("$.status", $"Value '{statusProp.GetString()}' is not valid. Allowed: in_progress, searching, completed, failed"));
+            else if (statusProp.GetString() is not ("in_progress" or "searching" or "completed" or "failed" or "incomplete"))
+                errors.Add(new ValidationError("$.status", $"Value '{statusProp.GetString()}' is not valid. Allowed: in_progress, searching, completed, failed, incomplete"));
         }
 
         // Required: type

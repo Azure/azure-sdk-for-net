@@ -29,10 +29,25 @@ namespace Azure.ResourceManager.NetApp.Tests
         {
         }
 
+        private string GenerateRecordedAssetName(string variableName, string prefix)
+        {
+            // Request IDs share the random generator; persist names independently of dependency-specific requests.
+            string name = Recording.GetVariable(variableName, Recording.GenerateAssetName(prefix));
+            if (string.IsNullOrEmpty(name))
+            {
+                throw new InvalidOperationException($"Recording is missing the '{variableName}' asset name.");
+            }
+            return name;
+        }
+
         [SetUp]
         public async Task SetUp()
         {
             Console.WriteLine("VolumeTEST Setup");
+            _resourceGroup = null;
+            _netAppAccount = null;
+            _capacityPool = null;
+            _volumeCollection = null;
             _resourceGroup = await CreateResourceGroupAsync();
             string accountName = await CreateValidAccountNameAsync(_accountNamePrefix, _resourceGroup, DefaultLocation);
             _netAppAccount = (await _netAppAccountCollection.CreateOrUpdateAsync(WaitUntil.Completed, accountName, GetDefaultNetAppAccountParameters())).Value;
@@ -49,59 +64,74 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task ClearVolumes()
         {
             //remove all volumes under current capcityPool, remove pool and netAppAccount
-            if (_resourceGroup != null)
+            try
             {
-                bool exists = await _capacityPoolCollection.ExistsAsync(_capacityPool.Id.Name);
-                CapacityPoolCollection poolCollection = _netAppAccount.GetCapacityPools();
-                List<CapacityPoolResource> poolList = await poolCollection.GetAllAsync().ToEnumerableAsync();
-                foreach (CapacityPoolResource pool in poolList)
+                if (_resourceGroup != null)
                 {
-                    NetAppVolumeCollection volumeCollection = pool.GetNetAppVolumes();
-                    List<NetAppVolumeResource> volumeList = await volumeCollection.GetAllAsync().ToEnumerableAsync();
-                    foreach (NetAppVolumeResource volume in volumeList)
+                    if (_netAppAccount == null || _capacityPool == null)
                     {
-                        Console.WriteLine($"Cleanup volume: {volume.Id}");
-                        if (volume.Data.DataProtection?.Replication?.EndpointType == NetAppEndpointType.Source)
+                        await _resourceGroup.DeleteAsync(WaitUntil.Completed);
+                        return;
+                    }
+
+                    bool exists = await _capacityPoolCollection.ExistsAsync(_capacityPool.Id.Name);
+                    CapacityPoolCollection poolCollection = _netAppAccount.GetCapacityPools();
+                    List<CapacityPoolResource> poolList = await poolCollection.GetAllAsync().ToEnumerableAsync();
+                    foreach (CapacityPoolResource pool in poolList)
+                    {
+                        NetAppVolumeCollection volumeCollection = pool.GetNetAppVolumes();
+                        List<NetAppVolumeResource> volumeList = await volumeCollection.GetAllAsync().ToEnumerableAsync();
+                        foreach (NetAppVolumeResource volume in volumeList)
                         {
-                            NetAppVolumeReplicationStatus replicationStatus = (await volume.GetReplicationStatusAsync()).Value;
-                            if (replicationStatus.MirrorState != NetAppMirrorState.Mirrored)
+                            Console.WriteLine($"Cleanup volume: {volume.Id}");
+                            if (volume.Data.DataProtection?.Replication?.EndpointType == NetAppEndpointType.Source)
                             {
-                                Console.WriteLine($"Cleanup volume replicationMirrorState is: {replicationStatus.MirrorState}");
-                                try
+                                NetAppVolumeReplicationStatus replicationStatus = (await volume.GetReplicationStatusAsync()).Value;
+                                if (replicationStatus.MirrorState != NetAppMirrorState.Mirrored)
                                 {
-                                    await CleanupRemoteResources(volume);
-                                }
-                                catch (Exception ex)
-                                {
-                                    Console.WriteLine($"Error during clean upp, remove replication: {ex}");
+                                    Console.WriteLine($"Cleanup volume replicationMirrorState is: {replicationStatus.MirrorState}");
+                                    try
+                                    {
+                                        await CleanupRemoteResources(volume);
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        Console.WriteLine($"Error during clean upp, remove replication: {ex}");
+                                    }
                                 }
                             }
+                            if (await volumeCollection.ExistsAsync(volume.Id.Name))
+                            {
+                                await LiveDelay(3000);
+                                await volume.DeleteAsync(WaitUntil.Completed);
+                            }
                         }
-                        if (await volumeCollection.ExistsAsync(volume.Id.Name))
-                        {
-                            await LiveDelay(3000);
-                            await volume.DeleteAsync(WaitUntil.Completed);
-                        }
+                        await LiveDelay(30000);
+                        await pool.DeleteAsync(WaitUntil.Completed);
                     }
-                    await LiveDelay(30000);
-                    await pool.DeleteAsync(WaitUntil.Completed);
-                }
-                await LiveDelay(40000);
-                //remove
-                //await _capacityPool.DeleteAsync(WaitUntil.Completed);
-                //await LiveDelay(40000);
-                await _netAppAccount.DeleteAsync(WaitUntil.Completed);
+                    await LiveDelay(40000);
+                    //remove
+                    //await _capacityPool.DeleteAsync(WaitUntil.Completed);
+                    //await LiveDelay(40000);
+                    await _netAppAccount.DeleteAsync(WaitUntil.Completed);
 
-                ////remove vnet should be done by removing rg add if that does not work
-                //VirtualNetworkCollection vnetColletion = _resourceGroup.GetVirtualNetworks();
-                //foreach (string subnetId in subnetIds)
-                //{
-                //    ResourceIdentifier subnetResourceId = new ResourceIdentifier(subnetId);
-                //    VirtualNetworkResource vnetResource = vnetColletion.Get(subnetResourceId.Parent);
-                //    await vnetResource.DeleteAsync(WaitUntil.Completed);
-                //}
+                    ////remove vnet should be done by removing rg add if that does not work
+                    //VirtualNetworkCollection vnetColletion = _resourceGroup.GetVirtualNetworks();
+                    //foreach (string subnetId in subnetIds)
+                    //{
+                    //    ResourceIdentifier subnetResourceId = new ResourceIdentifier(subnetId);
+                    //    VirtualNetworkResource vnetResource = vnetColletion.Get(subnetResourceId.Parent);
+                    //    await vnetResource.DeleteAsync(WaitUntil.Completed);
+                    //}
+                }
             }
-            _resourceGroup = null;
+            finally
+            {
+                _resourceGroup = null;
+                _netAppAccount = null;
+                _capacityPool = null;
+                _volumeCollection = null;
+            }
         }
 
         private async Task CleanupRemoteResources(NetAppVolumeResource volume)
@@ -127,7 +157,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task UpdateVolume()
         {
             //create volume
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName: volumeName);
             VerifyVolumeProperties(volumeResource1, true);
             volumeResource1.Should().BeEquivalentTo((await volumeResource1.GetAsync()).Value, options => options.IncludingAllDeclaredProperties());
@@ -158,7 +188,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task CreateDeleteVolume()
         {
             //create volume
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName);
             VerifyVolumeProperties(volumeResource1, true);
             volumeResource1.Should().BeEquivalentTo((await volumeResource1.GetAsync()).Value, options => options.IncludingAllDeclaredProperties());
@@ -187,7 +217,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task CreateVolumePoolNotFound()
         {
             //Delete pool
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             await _capacityPool.DeleteAsync(WaitUntil.Completed);
             await LiveDelay(40000);
             //create volume
@@ -199,7 +229,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task CreateVolumeWithProperties()
         {
             //create volume
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, exportPolicyRule: _defaultExportPolicyRule, protocolTypes: _defaultProtocolTypes, volumeName: volumeName);
             VerifyVolumeProperties(volumeResource1, true);
             volumeResource1.Should().BeEquivalentTo((await volumeResource1.GetAsync()).Value, options => options.IncludingAllDeclaredProperties());
@@ -234,7 +264,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         {
             Console.WriteLine("TEST DeletePooWithVolumePresent");
             //create volume
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName);
             VerifyVolumeProperties(volumeResource1, true);
             volumeResource1.Should().BeEquivalentTo((await volumeResource1.GetAsync()).Value, options => options.IncludingAllDeclaredProperties());
@@ -249,7 +279,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         {
             Console.WriteLine("TEST GetVolumeByName");
             //create volume
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName);
             //validate if created successfully
             NetAppVolumeResource volumeResource2 = await _volumeCollection.GetAsync(volumeResource1.Data.Name.Split('/').Last());
@@ -260,7 +290,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         [RecordedTest]
         public async Task GetVolumeByNameNotFound()
         {
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             //Try and get a volume rom the pool, none have been created yet
             Assert.IsFalse(await _capacityPoolCollection.ExistsAsync(volumeName));
             RequestFailedException exception = Assert.ThrowsAsync<RequestFailedException>(async () => { await _capacityPoolCollection.GetAsync(volumeName); });
@@ -270,7 +300,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         [RecordedTest]
         public async Task GetVolumeByNamePoolNotFound()
         {
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             //create volume
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName: volumeName);
             //delete Volume
@@ -289,8 +319,8 @@ namespace Azure.ResourceManager.NetApp.Tests
         [RecordedTest]
         public async Task ListVolumes()
         {
-            string volumeName = Recording.GenerateAssetName("volumeName-");
-            string volumeName2 = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
+            string volumeName2 = GenerateRecordedAssetName("VolumeName2", "volumeName-");
             //create volume1
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName);
             //create volume2
@@ -344,8 +374,8 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task ChangePoolForVolume()
         {
             //create volume
-            string volumeName = Recording.GenerateAssetName("volumeName-");
-            string poolName2 = Recording.GenerateAssetName("pool-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
+            string poolName2 = GenerateRecordedAssetName("PoolName2", "pool-");
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName);
             //validate if created successfully
             NetAppVolumeResource volumeResource2 = await _volumeCollection.GetAsync(volumeResource1.Data.Name.Split('/').Last());
@@ -373,7 +403,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         [RecordedTest]
         public async Task CheckAvailability()
         {
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             // Use a fixed literal instead of Recording.GenerateAssetName so the request body
             // is stable across runs and matches the recording. This name is never used to
             // create a NetApp account; it is only sent to the passive checkNameAvailability
@@ -406,10 +436,10 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task CreateDPVolume()
         {
             //create the source volume
-            string volumeName = Recording.GenerateAssetName("volumeName-");
-            string volumeName2 = Recording.GenerateAssetName("volumeName-");
-            string remoteRGName = Recording.GenerateAssetName(_resourceGroup.Id.Name + "-remote");
-            string remotevnetName = Recording.GenerateAssetName("vnet-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
+            string volumeName2 = GenerateRecordedAssetName("VolumeName2", "volumeName-");
+            string remoteRGName = GenerateRecordedAssetName("RemoteResourceGroupName", _resourceGroup.Id.Name + "-remote");
+            string remotevnetName = GenerateRecordedAssetName("RemoteVirtualNetworkName", "vnet-");
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName);
             VerifyVolumeProperties(volumeResource1, true);
             volumeResource1.Should().BeEquivalentTo((await volumeResource1.GetAsync()).Value, options => options.IncludingAllDeclaredProperties());
@@ -604,7 +634,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task BreakFileLocksVolumeNoFiles()
         {
             //create volume
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName: volumeName);
             VerifyVolumeProperties(volumeResource1, true);
             volumeResource1.Should().BeEquivalentTo((await volumeResource1.GetAsync()).Value, options => options.IncludingAllDeclaredProperties());
@@ -626,7 +656,7 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task GetGetGroupIdListForLdapUserNonLDAPVolumeShouldReturnError()
         {
             //create volume
-            string volumeName = Recording.GenerateAssetName("volumeName-");
+            string volumeName = GenerateRecordedAssetName("VolumeName", "volumeName-");
             NetAppVolumeResource volumeResource1 = await CreateVolume(DefaultLocation, NetAppFileServiceLevel.Premium, _defaultUsageThreshold, volumeName: volumeName);
             VerifyVolumeProperties(volumeResource1, true);
             volumeResource1.Should().BeEquivalentTo((await volumeResource1.GetAsync()).Value, options => options.IncludingAllDeclaredProperties());

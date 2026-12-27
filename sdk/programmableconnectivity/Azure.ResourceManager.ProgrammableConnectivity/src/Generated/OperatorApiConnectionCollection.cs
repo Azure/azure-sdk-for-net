@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ProgrammableConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OperatorApiConnectionData, OperatorApiConnectionResource>(new OperatorApiConnectionDataAsyncCollectionResultOfT(_operatorApiConnectionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "OperatorApiConnectionCollection.GetAll"), data => new OperatorApiConnectionResource(Client, data));
+            return new AsyncPageableWrapper<OperatorApiConnectionData, OperatorApiConnectionResource>(new OperatorApiConnections.GetByResourceGroupAsyncCollectionResultOfT(_operatorApiConnectionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "OperatorApiConnectionCollection.GetAll"), data => new OperatorApiConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ProgrammableConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OperatorApiConnectionData, OperatorApiConnectionResource>(new OperatorApiConnectionDataCollectionResultOfT(_operatorApiConnectionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "OperatorApiConnectionCollection.GetAll"), data => new OperatorApiConnectionResource(Client, data));
+            return new PageableWrapper<OperatorApiConnectionData, OperatorApiConnectionResource>(new OperatorApiConnections.GetByResourceGroupCollectionResultOfT(_operatorApiConnectionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "OperatorApiConnectionCollection.GetAll"), data => new OperatorApiConnectionResource(Client, data));
         }
 
         /// <summary>

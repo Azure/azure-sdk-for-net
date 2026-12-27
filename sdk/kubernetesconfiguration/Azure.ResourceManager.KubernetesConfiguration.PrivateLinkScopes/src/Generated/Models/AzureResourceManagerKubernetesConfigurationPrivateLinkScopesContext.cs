@@ -23,7 +23,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.PrivateLinkScopes
     [ModelReaderWriterBuildable(typeof(KubernetesConfigurationPrivateLinkScopePatch))]
     [ModelReaderWriterBuildable(typeof(KubernetesConfigurationPrivateLinkScopeProperties))]
     [ModelReaderWriterBuildable(typeof(KubernetesConfigurationPrivateLinkScopeResource))]
+    [ModelReaderWriterBuildable(typeof(KubernetesConfigurationPrivateLinkScopesPrivateLinkResourceProperties))]
     [ModelReaderWriterBuildable(typeof(KubernetesConfigurationPrivateLinkScopesPrivateLinkServiceConnectionState))]
+    [ModelReaderWriterBuildable(typeof(PrivateEndpoint))]
+    [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerKubernetesConfigurationPrivateLinkScopesContext : ModelReaderWriterContext
     {

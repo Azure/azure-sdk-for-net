@@ -20,12 +20,12 @@ namespace Azure.Provisioning.StandbyPool
         private BicepValue<string> _name;
         private SystemData _systemData;
         private StandbyContainerGroupPoolRuntimeViewProperties _properties;
-        private ResourceReference<StandbyContainerGroupPool> _parent;
+        private ProvisioningResourceReference<StandbyContainerGroupPool> _parent;
 
         /// <summary> Creates a new StandbyContainerGroupPoolRuntimeView. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal StandbyContainerGroupPoolRuntimeView(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.StandbyPool/standbyContainerGroupPools/runtimeViews", resourceVersion ?? "2025-10-01")
+        internal StandbyContainerGroupPoolRuntimeView(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.StandbyPool/standbyContainerGroupPools/runtimeViews", resourceVersion ?? "2026-04-01")
         {
         }
 
@@ -97,7 +97,7 @@ namespace Azure.Provisioning.StandbyPool
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
             _properties = DefineModelProperty<StandbyContainerGroupPoolRuntimeViewProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = DefineResource<StandbyContainerGroupPool>(nameof(Parent), new string[] { "parent" }, isRequired: true);
+            _parent = new ProvisioningResourceReference<StandbyContainerGroupPool>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
@@ -122,6 +122,8 @@ namespace Azure.Provisioning.StandbyPool
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-04-01". </summary>
+            public static readonly string V2026_04_01 = "2026-04-01";
             /// <summary> API version "2025-10-01". </summary>
             public static readonly string V2025_10_01 = "2025-10-01";
             /// <summary> API version "2025-03-01". </summary>

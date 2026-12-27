@@ -83,10 +83,10 @@ namespace Azure.Compute.Batch
                 writer.WritePropertyName("password"u8);
                 writer.WriteStringValue(Password);
             }
-            if (Optional.IsDefined(RegistryServerUri))
+            if (Optional.IsDefined(RegistryServer))
             {
                 writer.WritePropertyName("registryServer"u8);
-                writer.WriteStringValue(RegistryServerUri.AbsoluteUri);
+                writer.WriteStringValue(RegistryServer);
             }
             if (Optional.IsDefined(IdentityReference))
             {
@@ -137,7 +137,7 @@ namespace Azure.Compute.Batch
             }
             string username = default;
             string password = default;
-            Uri registryServerUri = default;
+            string registryServer = default;
             BatchNodeIdentityReference identityReference = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -154,11 +154,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("registryServer"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    registryServerUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    registryServer = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("identityReference"u8))
@@ -175,7 +171,7 @@ namespace Azure.Compute.Batch
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ContainerRegistryReference(username, password, registryServerUri, identityReference, additionalBinaryDataProperties);
+            return new ContainerRegistryReference(username, password, registryServer, identityReference, additionalBinaryDataProperties);
         }
     }
 }

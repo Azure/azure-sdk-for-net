@@ -36,6 +36,6 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <summary> The type of the content part. </summary>
-        internal ContentPartType Type { get; set; }
+        public ContentPartType Type { get; internal set; }
     }
 }

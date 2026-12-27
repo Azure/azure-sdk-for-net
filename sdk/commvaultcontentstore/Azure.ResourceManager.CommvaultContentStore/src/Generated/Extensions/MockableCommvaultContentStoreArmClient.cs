@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.CommvaultContentStore;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.CommvaultContentStore.Mocking
         /// <returns> Returns a <see cref="CloudAccountResource"/> object. </returns>
         public virtual CloudAccountResource GetCloudAccountResource(ResourceIdentifier id)
         {
-            CloudAccountResource.ValidateResourceId(id);
             return new CloudAccountResource(Client, id);
         }
 
@@ -40,7 +40,6 @@ namespace Azure.ResourceManager.CommvaultContentStore.Mocking
         /// <returns> Returns a <see cref="CommvaultStorageResource"/> object. </returns>
         public virtual CommvaultStorageResource GetCommvaultStorageResource(ResourceIdentifier id)
         {
-            CommvaultStorageResource.ValidateResourceId(id);
             return new CommvaultStorageResource(Client, id);
         }
 
@@ -49,7 +48,6 @@ namespace Azure.ResourceManager.CommvaultContentStore.Mocking
         /// <returns> Returns a <see cref="CommvaultPlanResource"/> object. </returns>
         public virtual CommvaultPlanResource GetCommvaultPlanResource(ResourceIdentifier id)
         {
-            CommvaultPlanResource.ValidateResourceId(id);
             return new CommvaultPlanResource(Client, id);
         }
 
@@ -58,7 +56,6 @@ namespace Azure.ResourceManager.CommvaultContentStore.Mocking
         /// <returns> Returns a <see cref="ProtectionGroupResource"/> object. </returns>
         public virtual ProtectionGroupResource GetProtectionGroupResource(ResourceIdentifier id)
         {
-            ProtectionGroupResource.ValidateResourceId(id);
             return new ProtectionGroupResource(Client, id);
         }
 
@@ -67,16 +64,21 @@ namespace Azure.ResourceManager.CommvaultContentStore.Mocking
         /// <returns> Returns a <see cref="ProtectedItemResource"/> object. </returns>
         public virtual ProtectedItemResource GetProtectedItemResource(ResourceIdentifier id)
         {
-            ProtectedItemResource.ValidateResourceId(id);
             return new ProtectedItemResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="RoleMappingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="RoleMappingResource"/> object. </returns>
         public virtual RoleMappingResource GetRoleMappingResource(ResourceIdentifier id)
         {
-            RoleMappingResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == RoleMappingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new RoleMappingResource(Client, id);
         }
     }

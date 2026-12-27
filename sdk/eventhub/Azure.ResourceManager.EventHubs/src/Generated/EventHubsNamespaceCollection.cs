@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventHubsNamespaceData, EventHubsNamespaceResource>(new EventHubsNamespaceDataAsyncCollectionResultOfT(_namespacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "EventHubsNamespaceCollection.GetAll"), data => new EventHubsNamespaceResource(Client, data));
+            return new AsyncPageableWrapper<EventHubsNamespaceData, EventHubsNamespaceResource>(new Namespaces.GetByResourceGroupAsyncCollectionResultOfT(_namespacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "EventHubsNamespaceCollection.GetAll"), data => new EventHubsNamespaceResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.EventHubs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventHubsNamespaceData, EventHubsNamespaceResource>(new EventHubsNamespaceDataCollectionResultOfT(_namespacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "EventHubsNamespaceCollection.GetAll"), data => new EventHubsNamespaceResource(Client, data));
+            return new PageableWrapper<EventHubsNamespaceData, EventHubsNamespaceResource>(new Namespaces.GetByResourceGroupCollectionResultOfT(_namespacesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "EventHubsNamespaceCollection.GetAll"), data => new EventHubsNamespaceResource(Client, data));
         }
 
         /// <summary>

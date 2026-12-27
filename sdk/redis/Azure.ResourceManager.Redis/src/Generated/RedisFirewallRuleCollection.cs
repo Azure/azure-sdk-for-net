@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RedisFirewallRuleData, RedisFirewallRuleResource>(new RedisFirewallRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RedisFirewallRuleData, RedisFirewallRuleResource>(new RedisFirewallRules.GetAllAsyncCollectionResultOfT(
                 _redisFirewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RedisFirewallRuleData, RedisFirewallRuleResource>(new RedisFirewallRuleDataCollectionResultOfT(
+            return new PageableWrapper<RedisFirewallRuleData, RedisFirewallRuleResource>(new RedisFirewallRules.GetAllCollectionResultOfT(
                 _redisFirewallRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

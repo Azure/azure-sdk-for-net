@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevelTrackedResourceDataAsyncCollectionResultOfT(_topLevelRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "TopLevelTrackedResourceCollection.GetAll"), data => new TopLevelTrackedResource(Client, data));
+            return new AsyncPageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevel.GetByResourceGroupAsyncCollectionResultOfT(_topLevelRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "TopLevelTrackedResourceCollection.GetAll"), data => new TopLevelTrackedResource(Client, data));
         }
 
         /// <summary>
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevelTrackedResourceDataCollectionResultOfT(_topLevelRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "TopLevelTrackedResourceCollection.GetAll"), data => new TopLevelTrackedResource(Client, data));
+            return new PageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevel.GetByResourceGroupCollectionResultOfT(_topLevelRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "TopLevelTrackedResourceCollection.GetAll"), data => new TopLevelTrackedResource(Client, data));
         }
 
         /// <summary>

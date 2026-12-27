@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StaticSiteDatabaseConnectionData, StaticSiteDatabaseConnectionResource>(new StaticSiteDatabaseConnectionDataAsync1CollectionResultOfT(
+            return new AsyncPageableWrapper<StaticSiteDatabaseConnectionData, StaticSiteDatabaseConnectionResource>(new DatabaseConnectionOperationGroup.GetDatabaseConnectionsAsyncCollectionResultOfT(
                 _databaseConnectionOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StaticSiteDatabaseConnectionData, StaticSiteDatabaseConnectionResource>(new StaticSiteDatabaseConnectionData1CollectionResultOfT(
+            return new PageableWrapper<StaticSiteDatabaseConnectionData, StaticSiteDatabaseConnectionResource>(new DatabaseConnectionOperationGroup.GetDatabaseConnectionsCollectionResultOfT(
                 _databaseConnectionOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

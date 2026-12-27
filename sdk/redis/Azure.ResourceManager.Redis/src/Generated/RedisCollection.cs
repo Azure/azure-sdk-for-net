@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.Redis
     /// <summary>
     /// A class representing a collection of <see cref="RedisResource"/> and their operations.
     /// Each <see cref="RedisResource"/> in the collection will belong to the same instance of <see cref="ResourceGroupResource"/>.
-    /// To get a <see cref="RedisCollection"/> instance call the GetRedis method from an instance of <see cref="ResourceGroupResource"/>.
+    /// To get a <see cref="RedisCollection"/> instance call the GetAllRedis method from an instance of <see cref="ResourceGroupResource"/>.
     /// </summary>
     public partial class RedisCollection : ArmCollection, IEnumerable<RedisResource>, IAsyncEnumerable<RedisResource>
     {
@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RedisData, RedisResource>(new RedisDataAsyncCollectionResultOfT(_redisResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "RedisCollection.GetAll"), data => new RedisResource(Client, data));
+            return new AsyncPageableWrapper<RedisData, RedisResource>(new RedisResources.GetByResourceGroupAsyncCollectionResultOfT(_redisResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "RedisCollection.GetAll"), data => new RedisResource(Client, data));
         }
 
         /// <summary>
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RedisData, RedisResource>(new RedisDataCollectionResultOfT(_redisResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "RedisCollection.GetAll"), data => new RedisResource(Client, data));
+            return new PageableWrapper<RedisData, RedisResource>(new RedisResources.GetByResourceGroupCollectionResultOfT(_redisResourcesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "RedisCollection.GetAll"), data => new RedisResource(Client, data));
         }
 
         /// <summary>

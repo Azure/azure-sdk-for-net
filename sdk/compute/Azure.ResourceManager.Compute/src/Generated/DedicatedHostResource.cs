@@ -438,7 +438,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new StringAsyncCollectionResultOfT(
+            return new DedicatedHosts.GetAvailableSizesAsyncCollectionResultOfT(
                 _dedicatedHostsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -477,7 +477,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new StringCollectionResultOfT(
+            return new DedicatedHosts.GetAvailableSizesCollectionResultOfT(
                 _dedicatedHostsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

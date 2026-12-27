@@ -1,11 +1,20 @@
 #Requires -Version 7.0
 
+param(
+    # Skip rebuilding the emitter and generator, e.g. when the caller has already built them.
+    [switch] $SkipBuild,
+    # Maximum number of concurrent generation jobs; 0 uses the default of Invoke-ParallelGeneration.
+    [int] $GenerationParallelism = 0
+)
+
 Import-Module "$PSScriptRoot\Generation.psm1" -DisableNameChecking -Force;
 Import-Module "$PSScriptRoot\Spector-Helper.psm1" -DisableNameChecking -Force;
 
 $packageRoot = Resolve-Path (Join-Path $PSScriptRoot '..' '..')
 
-Refresh-Build
+if (-not $SkipBuild) {
+    Refresh-Build
+}
 
 $spectorRoot = Join-Path $packageRoot 'generator' 'TestProjects' 'Spector'
 $spectorCsproj = Join-Path $packageRoot 'generator' 'TestProjects' 'Spector.Tests' 'TestProjects.Spector.Tests.csproj'
@@ -19,32 +28,19 @@ if (-not (Test-Path $coverageDir)) {
 $specs = Get-Sorted-Specs
 
 # generate all
+$generationJobs = @()
 foreach ($specFile in $specs) {
     $subPath = Get-SubPath $specFile
-
-    Write-Host "Regenerating $subPath" -ForegroundColor Cyan
     $outputDir = Join-Path $spectorRoot $subPath
 
-    if ($subPath.Contains("versioning")) {
-        # this will generate v1 and v2 so we only need to call it once for one of the versions
-        Generate-Versioning (Split-Path $specFile) $outputDir -createOutputDirIfNotExist $false
-        continue
-    }
-
-    if ($subPath.Contains("srv-driven")) {
-        # this will generate v1 and v2 so we only need to call it once for one of the versions
-        Generate-Srv-Driven (Split-Path $specFile) $outputDir -createOutputDirIfNotExist $false
-        continue
-    }
-
-    $command = Get-TspCommand $specFile $outputDir
-    Invoke $command
-
-    # exit if the generation failed
-    if ($LASTEXITCODE -ne 0) {
-        exit $LASTEXITCODE
+    $generationJobs += @{
+        Name = $subPath
+        OutputDir = $outputDir
+        Commands = @(Get-SpecGenerationCommands $specFile $subPath $outputDir -createOutputDirIfNotExist $false)
     }
 }
+
+Invoke-ParallelGeneration $generationJobs -ThrottleLimit $GenerationParallelism
 
 # test all
 Write-Host "Generating Spector coverage" -ForegroundColor Cyan

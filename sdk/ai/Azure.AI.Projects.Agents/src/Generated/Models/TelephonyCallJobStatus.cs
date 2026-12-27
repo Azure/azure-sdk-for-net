@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The lifecycle status of a durable outbound call job. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct TelephonyCallJobStatus : IEquatable<TelephonyCallJobStatus>
     {
         private readonly string _value;
@@ -88,7 +86,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallJobStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallJobStatus?(string value) => value == null ? null : new TelephonyCallJobStatus(value);
+        public static implicit operator TelephonyCallJobStatus?(string value) => value == null ? (TelephonyCallJobStatus?)null : new TelephonyCallJobStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

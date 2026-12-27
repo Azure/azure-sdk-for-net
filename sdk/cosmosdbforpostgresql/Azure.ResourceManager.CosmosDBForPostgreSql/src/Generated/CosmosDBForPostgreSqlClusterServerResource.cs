@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBForPostgreSqlServerConfigurationDataAsyncCollectionResultOfT(
+            return new Configurations.GetConfigurationsAsyncCollectionResultOfT(
                 _configurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -259,7 +259,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             {
                 CancellationToken = cancellationToken
             };
-            return new CosmosDBForPostgreSqlServerConfigurationDataCollectionResultOfT(
+            return new Configurations.GetConfigurationsCollectionResultOfT(
                 _configurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

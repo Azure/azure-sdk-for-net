@@ -87,6 +87,11 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                 writer.WritePropertyName("executionBindingResourceId"u8);
                 writer.WriteStringValue(ExecutionBindingResourceId);
             }
+            if (Optional.IsDefined(SubnetResourceId))
+            {
+                writer.WritePropertyName("subnetResourceId"u8);
+                writer.WriteStringValue(SubnetResourceId);
+            }
             if (Optional.IsDefined(IntegrationProfile))
             {
                 writer.WritePropertyName("integrationProfile"u8);
@@ -106,6 +111,16 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             {
                 writer.WritePropertyName("providerResourceId"u8);
                 writer.WriteStringValue(ProviderResourceId);
+            }
+            if (options.Format != "W" && Optional.IsDefined(State))
+            {
+                writer.WritePropertyName("state"u8);
+                writer.WriteStringValue(State.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(Message))
+            {
+                writer.WritePropertyName("message"u8);
+                writer.WriteStringValue(Message);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -151,10 +166,13 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             }
             ResourceIdentifier orchestratorBindingResourceId = default;
             ResourceIdentifier executionBindingResourceId = default;
+            ResourceIdentifier subnetResourceId = default;
             RuntimeLinkIntegrationProfile integrationProfile = default;
             RuntimeLinkCapacityProfile capacityProfile = default;
             WorkloadManagerProvisioningState? provisioningState = default;
             ResourceIdentifier providerResourceId = default;
+            RuntimeState? state = default;
+            string message = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -170,6 +188,15 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                         continue;
                     }
                     executionBindingResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("subnetResourceId"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    subnetResourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("integrationProfile"u8))
@@ -208,6 +235,20 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                     providerResourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("state"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    state = new RuntimeState(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("message"u8))
+                {
+                    message = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -216,10 +257,13 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             return new RuntimeLinkProperties(
                 orchestratorBindingResourceId,
                 executionBindingResourceId,
+                subnetResourceId,
                 integrationProfile,
                 capacityProfile,
                 provisioningState,
                 providerResourceId,
+                state,
+                message,
                 additionalBinaryDataProperties);
         }
     }

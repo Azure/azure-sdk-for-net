@@ -301,7 +301,7 @@ namespace Azure.ResourceManager.Purview
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PurviewAccountData, PurviewAccountResource>(new PurviewAccountDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PurviewAccountData, PurviewAccountResource>(new Accounts.GetByResourceGroupAsyncCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.Purview
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PurviewAccountData, PurviewAccountResource>(new PurviewAccountDataCollectionResultOfT(
+            return new PageableWrapper<PurviewAccountData, PurviewAccountResource>(new Accounts.GetByResourceGroupCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -1,5 +1,6 @@
 ---
 safe-outputs:
+  report-failed-jobs: false
   report-incomplete:
     max: 1
     create-issue: false
@@ -40,7 +41,7 @@ jobs:
             }
 
             const types = [...new Set(output.items.map(item => item.type))];
-            if (types.some(type => ['report_incomplete', 'missing_tool', 'missing_data'].includes(type))) {
+            if (types.some(type => ['report_incomplete', 'missing_tool', 'missing_data', 'report_missing_tool', 'report_missing_data'].includes(type))) {
               throw new Error('Agent reported incomplete work or unavailable tools/data; see the agent artifact');
             }
             core.setOutput('output_types', types.join(','));

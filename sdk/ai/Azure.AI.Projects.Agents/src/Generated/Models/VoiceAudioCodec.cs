@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> An audio codec. Additional values may be added over time. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct VoiceAudioCodec : IEquatable<VoiceAudioCodec>
     {
         private readonly string _value;
@@ -55,7 +53,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAudioCodec"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAudioCodec?(string value) => value == null ? null : new VoiceAudioCodec(value);
+        public static implicit operator VoiceAudioCodec?(string value) => value == null ? (VoiceAudioCodec?)null : new VoiceAudioCodec(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

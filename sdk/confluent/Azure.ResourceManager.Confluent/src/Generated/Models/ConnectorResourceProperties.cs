@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="connectorServiceTypeInfo"> Connector Service type info base properties. </param>
         /// <param name="partnerConnectorInfo"> The connection information consumed by applications. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConnectorResourceProperties(ConnectorInfoBase connectorBasicInfo, ConnectorServiceTypeInfoBase connectorServiceTypeInfo, PartnerInfoBase partnerConnectorInfo, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConnectorResourceProperties(ConfluentConnectorInfo connectorBasicInfo, ConfluentConnectorServiceTypeInfo connectorServiceTypeInfo, ConfluentPartnerConnectorInfo partnerConnectorInfo, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConnectorBasicInfo = connectorBasicInfo;
             ConnectorServiceTypeInfo = connectorServiceTypeInfo;
@@ -35,12 +35,12 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> Connector Info Base. </summary>
-        public ConnectorInfoBase ConnectorBasicInfo { get; set; }
+        public ConfluentConnectorInfo ConnectorBasicInfo { get; set; }
 
         /// <summary> Connector Service type info base properties. </summary>
-        public ConnectorServiceTypeInfoBase ConnectorServiceTypeInfo { get; set; }
+        public ConfluentConnectorServiceTypeInfo ConnectorServiceTypeInfo { get; set; }
 
         /// <summary> The connection information consumed by applications. </summary>
-        public PartnerInfoBase PartnerConnectorInfo { get; set; }
+        public ConfluentPartnerConnectorInfo PartnerConnectorInfo { get; set; }
     }
 }
