@@ -54,7 +54,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Tests
         }
 
         [TestCase("rm", "0~L25z~cm0")]
-        [TestCase("\uFFFD", "0~L25z~77-9")]
+        [TestCase("房间\U0001F600", "0~L25z~5oi_6Ze08J-YgA")]
         public async Task SendToRoomTest(string room, string group)
         {
             await _collector.AddAsync(SocketIOAction.CreateSendToRoomsAction(new[] { room }, "event", new string[] { "abc" }, @namespace: "/ns"));
@@ -183,7 +183,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Tests
         [TestCase("\uFFFD", "/ns", "socket1", "Room")]
         [TestCase("rm1", "/\uFFFD", "socket1", "Namespace")]
         [TestCase("rm1", "/ns", "socket\uFFFD", "SocketId")]
-        public void AddSocketToRoomRejectsReplacementCharacter(string room, string socketNamespace, string socketId, string parameterName)
+        public void AddSocketToRoomRejectsInvalidIdentifier(string room, string socketNamespace, string socketId, string parameterName)
         {
             var action = SocketIOAction.CreateAddSocketToRoomAction(socketId, room, socketNamespace);
 
@@ -195,7 +195,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Tests
 
         [TestCase(false)]
         [TestCase(true)]
-        public void AddSocketToRoomRejectsUnpairedSurrogate(bool cached)
+        public void AddSocketToRoomRejectsInvalidRoom(bool cached)
         {
             if (cached)
             {
@@ -235,7 +235,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Tests
         }
 
         [TestCase("rm1", "0~L25z~cm0x")]
-        [TestCase("\uFFFD", "0~L25z~77-9")]
+        [TestCase("房间\U0001F600", "0~L25z~5oi_6Ze08J-YgA")]
         public async Task RemoveLocalSocketToRoomTest(string room, string group)
         {
             _socketLifetimeStore.AddSocket("socket1", "/ns", "conn1");
@@ -292,6 +292,195 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Tests
                 It.IsAny<IList<string>>(),
                 It.Is<string>(f => f == "'0~L25z~c29ja2V0MQ' in groups or '0~L25z~c29ja2V0Mg' in groups"),
                 It.Is<RequestContext>(x => x.CancellationToken == default)), Times.Once);
+        }
+
+        [TestCase('\uFFFD', false)]
+        [TestCase('\uD800', false)]
+        [TestCase('\uDC00', false)]
+        [TestCase('\uFFFD', true)]
+        [TestCase('\uD800', true)]
+        public void RemoveSocketFromRoomRejectsInvalidRoom(char character, bool cached)
+        {
+            if (cached)
+            {
+                _socketLifetimeStore.AddSocket("socket1", "/ns", "conn1");
+            }
+            var action = SocketIOAction.CreateRemoveSocketFromRoomAction("socket1", "rm" + character, "/ns");
+
+            var exception = Assert.ThrowsAsync<ArgumentException>(() => _collector.AddAsync(action));
+
+            Assert.AreEqual("Room", exception.ParamName);
+            _service.VerifyNoOtherCalls();
+        }
+
+        [TestCase('\uFFFD', false)]
+        [TestCase('\uD800', false)]
+        [TestCase('\uFFFD', true)]
+        [TestCase('\uD800', true)]
+        public void RemoveSocketFromRoomRejectsInvalidNamespaceAndSocketId(char character, bool cached)
+        {
+            if (cached)
+            {
+                _socketLifetimeStore.AddSocket("socket1", "/ns", "conn1");
+                _socketLifetimeStore.AddSocket("socket" + character, "/ns", "conn2");
+            }
+
+            var exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateRemoveSocketFromRoomAction("socket1", "rm1", "/ns" + character)));
+            Assert.AreEqual("Namespace", exception.ParamName);
+
+            exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateRemoveSocketFromRoomAction("socket" + character, "rm1", "/ns")));
+            Assert.AreEqual("SocketId", exception.ParamName);
+
+            _service.VerifyNoOtherCalls();
+        }
+
+        [TestCase('\uFFFD')]
+        [TestCase('\uD800')]
+        public void RemoveSocketFromRoomRejectsInvalidCachedNamespace(char character)
+        {
+            _socketLifetimeStore.AddSocket("socket1", "/" + character, "conn1");
+            var action = SocketIOAction.CreateRemoveSocketFromRoomAction("socket1", "rm1", "/ns");
+
+            var exception = Assert.ThrowsAsync<InvalidOperationException>(() => _collector.AddAsync(action));
+
+            StringAssert.Contains("cached namespace", exception.Message);
+            _service.VerifyNoOtherCalls();
+        }
+
+        [TestCase('\uFFFD')]
+        [TestCase('\uD800')]
+        [TestCase('\uDC00')]
+        public void DisconnectSocketsRejectsInvalidRoomsAndNamespace(char character)
+        {
+            var exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateDisconnectSocketsAction(new[] { "socket1", "socket" + character }, false, @namespace: "/ns")));
+            Assert.AreEqual("Rooms", exception.ParamName);
+
+            exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateDisconnectSocketsAction(null, true, @namespace: "/ns" + character)));
+            Assert.AreEqual("Namespace", exception.ParamName);
+
+            _service.VerifyNoOtherCalls();
+        }
+
+        [Test]
+        public async Task DisconnectSocketsWithValidUnicodeRoomTest()
+        {
+            await _collector.AddAsync(SocketIOAction.CreateDisconnectSocketsAction(new[] { "房间\U0001F600" }, false, @namespace: "/ns"));
+            _service.Verify(x => x.SendToAllAsync(It.Is<RequestContent>(c => AssertContentData(c, "41/ns,")),
+                ContentType.TextPlain,
+                It.IsAny<IList<string>>(),
+                "'0~L25z~5oi_6Ze08J-YgA' in groups",
+                It.Is<RequestContext>(x => x.CancellationToken == default)), Times.Once);
+        }
+
+        [TestCase('\uFFFD')]
+        [TestCase('\uD800')]
+        [TestCase('\uDC00')]
+        public void SendToNamespaceRejectsInvalidNamespaceAndExceptRooms(char character)
+        {
+            var exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateSendToNamespaceAction("event", null, @namespace: "/ns" + character)));
+            Assert.AreEqual("Namespace", exception.ParamName);
+
+            exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateSendToNamespaceAction("event", null, new[] { "ex1", "ex" + character }, @namespace: "/ns")));
+            Assert.AreEqual("ExceptRooms", exception.ParamName);
+
+            _service.VerifyNoOtherCalls();
+        }
+
+        [Test]
+        public async Task SendToNamespaceWithValidUnicodeExceptRoomTest()
+        {
+            await _collector.AddAsync(SocketIOAction.CreateSendToNamespaceAction("event", null, new[] { "房间\U0001F600" }, @namespace: "/ns"));
+            _service.Verify(x => x.SendToGroupAsync("0~L25z~", It.IsAny<RequestContent>(),
+                ContentType.TextPlain, It.IsAny<IList<string>>(), "not ('0~L25z~5oi_6Ze08J-YgA' in groups)", It.Is<RequestContext>(x => x.CancellationToken == default)), Times.Once);
+        }
+
+        [TestCase('\uFFFD')]
+        [TestCase('\uD800')]
+        [TestCase('\uDC00')]
+        public void SendToRoomsRejectsInvalidRooms(char character)
+        {
+            var invalid = "rm" + character;
+
+            // Single room uses SendToGroup, multiple rooms use a filter.
+            var exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateSendToRoomsAction(new[] { invalid }, "event", null, @namespace: "/ns")));
+            Assert.AreEqual("Rooms", exception.ParamName);
+
+            exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateSendToRoomsAction(new[] { "rm1", invalid }, "event", null, @namespace: "/ns")));
+            Assert.AreEqual("Rooms", exception.ParamName);
+
+            exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateSendToRoomsAction(new[] { "rm1" }, "event", null, new[] { invalid }, @namespace: "/ns")));
+            Assert.AreEqual("ExceptRooms", exception.ParamName);
+
+            exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateSendToRoomsAction(new[] { "rm1", "rm2" }, "event", null, new[] { invalid }, @namespace: "/ns")));
+            Assert.AreEqual("ExceptRooms", exception.ParamName);
+
+            exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateSendToRoomsAction(new[] { "rm1" }, "event", null, @namespace: "/ns" + character)));
+            Assert.AreEqual("Namespace", exception.ParamName);
+
+            _service.VerifyNoOtherCalls();
+        }
+
+        [Test]
+        public async Task SendToRoomsWithValidUnicodeRoomsTest()
+        {
+            await _collector.AddAsync(SocketIOAction.CreateSendToRoomsAction(new[] { "rm1", "房间\U0001F600" }, "ev", null, new[] { "\U0001F600" }, @namespace: "/ns"));
+            _service.Verify(x => x.SendToAllAsync(It.IsAny<RequestContent>(),
+                ContentType.TextPlain, It.IsAny<IList<string>>(),
+                "('0~L25z~cm0x' in groups or '0~L25z~5oi_6Ze08J-YgA' in groups) and not ('0~L25z~8J-YgA' in groups)",
+                It.Is<RequestContext>(x => x.CancellationToken == default)), Times.Once);
+        }
+
+        [TestCase('\uFFFD', false)]
+        [TestCase('\uD800', false)]
+        [TestCase('\uDC00', false)]
+        [TestCase('\uFFFD', true)]
+        [TestCase('\uD800', true)]
+        public void SendToSocketRejectsInvalidSocketIdAndNamespace(char character, bool cached)
+        {
+            if (cached)
+            {
+                _socketLifetimeStore.AddSocket("socket1", "/ns", "conn1");
+                _socketLifetimeStore.AddSocket("socket" + character, "/ns", "conn2");
+            }
+
+            var exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateSendToSocketAction("socket" + character, "event", null, @namespace: "/ns")));
+            Assert.AreEqual("SocketId", exception.ParamName);
+
+            exception = Assert.ThrowsAsync<ArgumentException>(() =>
+                _collector.AddAsync(SocketIOAction.CreateSendToSocketAction("socket1", "event", null, @namespace: "/ns" + character)));
+            Assert.AreEqual("Namespace", exception.ParamName);
+
+            _service.VerifyNoOtherCalls();
+        }
+
+        // Output bindings from non-.NET functions arrive as JSON.
+        [TestCase(@"{ actionName: ""removeSocketFromRoom"", socketId: ""socket1"", room: ""\ud800"" }", "Room")]
+        [TestCase(@"{ actionName: ""removeSocketFromRoom"", socketId: ""socket1"", room: ""\ufffd"" }", "Room")]
+        [TestCase(@"{ actionName: ""sendToRooms"", rooms: [""\ud800""], eventName: ""ev"" }", "Rooms")]
+        [TestCase(@"{ actionName: ""sendToRooms"", rooms: [""rm1"", ""rm2""], exceptRooms: [""\ud800""], eventName: ""ev"" }", "ExceptRooms")]
+        [TestCase(@"{ actionName: ""sendToNamespace"", namespace: ""/\ud800"", eventName: ""ev"" }", "Namespace")]
+        [TestCase(@"{ actionName: ""sendToSocket"", socketId: ""\ud800"", eventName: ""ev"" }", "SocketId")]
+        [TestCase(@"{ actionName: ""disconnectSockets"", rooms: [""\ud800""] }", "Rooms")]
+        public void JsonActionsRejectInvalidIdentifiers(string json, string parameterName)
+        {
+            var action = WebPubSubForSocketIOConfigProvider.ConvertToSocketIOAction(JObject.Parse(json));
+
+            var exception = Assert.ThrowsAsync<ArgumentException>(() => _collector.AddAsync(action));
+
+            Assert.AreEqual(parameterName, exception.ParamName);
+            _service.VerifyNoOtherCalls();
         }
 
         private bool AssertContentData(RequestContent content, string expected)

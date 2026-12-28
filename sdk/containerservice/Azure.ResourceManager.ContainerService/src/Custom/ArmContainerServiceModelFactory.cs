@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <returns> A new <see cref="ContainerService.ContainerServiceAgentPoolData"/> instance for mocking. </returns>
         public static ContainerServiceAgentPoolData ContainerServiceAgentPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? eTag, int? count, string vmSize, int? osDiskSizeInGB, ContainerServiceOSDiskType? osDiskType, KubeletDiskType? kubeletDiskType, WorkloadRuntime? workloadRuntime, string messageOfTheDay, ResourceIdentifier vnetSubnetId, ResourceIdentifier podSubnetId, PodIPAllocationMode? podIPAllocationMode, int? maxPods, ContainerServiceOSType? osType, ContainerServiceOSSku? osSku, int? maxCount, int? minCount, bool? isAutoScalingEnabled, ScaleDownMode? scaleDownMode, AgentPoolType? agentPoolType, AgentPoolMode? mode, string orchestratorVersion, string currentOrchestratorVersion, string nodeImageVersion, AgentPoolUpgradeSettings upgradeSettings, string provisioningState, IEnumerable<string> availabilityZones, bool? isNodePublicIpEnabled, ResourceIdentifier nodePublicIPPrefixId, ScaleSetPriority? scaleSetPriority, ScaleSetEvictionPolicy? scaleSetEvictionPolicy, float? spotMaxPrice, IDictionary<string, string> tags, IDictionary<string, string> nodeLabels, IEnumerable<string> nodeTaints, ResourceIdentifier proximityPlacementGroupId, KubeletConfig kubeletConfig, LinuxOSConfig linuxOSConfig, bool? isEncryptionAtHostEnabled, bool? isUltraSsdEnabled, bool? isFipsEnabled, GpuInstanceProfile? gpuInstanceProfile, ResourceIdentifier capacityReservationGroupId, ResourceIdentifier hostGroupId, AgentPoolNetworkProfile networkProfile, AgentPoolSecurityProfile securityProfile, AgentPoolGpuProfile gpuProfile, IEnumerable<AgentPoolVirtualMachineNodes> virtualMachineNodesStatus, LocalDnsProfile localDnsProfile, ContainerServiceStateCode? powerStateCode, ResourceIdentifier creationDataSourceResourceId, bool? isOutboundNatDisabled, int? gatewayPublicIPPrefixSize, bool? isArtifactStreamingEnabled, AgentPoolScaleProfile virtualMachinesScale, ResponseError statusProvisioningError)
         {
-            return ContainerServiceAgentPoolData(
+            var result = ContainerServiceAgentPoolData(
                 id: id,
                 name: name,
                 resourceType: resourceType,
@@ -162,7 +162,6 @@ namespace Azure.ResourceManager.ContainerService.Models
                 hostGroupId: hostGroupId,
                 networkProfile: networkProfile,
                 securityProfile: securityProfile,
-                gpuProfile: gpuProfile,
                 virtualMachineNodesStatus: virtualMachineNodesStatus,
                 localDnsProfile: localDnsProfile,
                 powerStateCode: powerStateCode,
@@ -171,12 +170,13 @@ namespace Azure.ResourceManager.ContainerService.Models
                 gatewayPublicIPPrefixSize: gatewayPublicIPPrefixSize,
                 isArtifactStreamingEnabled: isArtifactStreamingEnabled,
                 virtualMachinesScale: virtualMachinesScale,
-                statusProvisioningError: statusProvisioningError,
-                upgradeStrategy: default,
-                isOSDiskFullCachingEnabled: default,
-                upgradeSettingsBlueGreen: default,
-                nodeInitializationTaints: default,
-                preparedImageSpecificationId: default);
+                statusProvisioningError: statusProvisioningError);
+            if (gpuProfile != null)
+            {
+                result.Properties ??= new ManagedClusterAgentPoolProfileProperties();
+                result.Properties.GpuProfile = gpuProfile;
+            }
+            return result;
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.ManagedClusterAgentPoolProfileProperties"/> for mocking. </summary>
@@ -241,7 +241,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <returns> A new <see cref="Models.ManagedClusterAgentPoolProfileProperties"/> instance for mocking. </returns>
         public static ManagedClusterAgentPoolProfileProperties ManagedClusterAgentPoolProfileProperties(ETag? eTag, int? count, string vmSize, int? osDiskSizeInGB, ContainerServiceOSDiskType? osDiskType, KubeletDiskType? kubeletDiskType, WorkloadRuntime? workloadRuntime, string messageOfTheDay, ResourceIdentifier vnetSubnetId, ResourceIdentifier podSubnetId, PodIPAllocationMode? podIPAllocationMode, int? maxPods, ContainerServiceOSType? osType, ContainerServiceOSSku? osSku, int? maxCount, int? minCount, bool? isAutoScalingEnabled, ScaleDownMode? scaleDownMode, AgentPoolType? agentPoolType, AgentPoolMode? mode, string orchestratorVersion, string currentOrchestratorVersion, string nodeImageVersion, AgentPoolUpgradeSettings upgradeSettings, string provisioningState, ContainerServiceStateCode? powerStateCode, IEnumerable<string> availabilityZones, bool? isNodePublicIpEnabled, ResourceIdentifier nodePublicIPPrefixId, ScaleSetPriority? scaleSetPriority, ScaleSetEvictionPolicy? scaleSetEvictionPolicy, float? spotMaxPrice, IDictionary<string, string> tags, IDictionary<string, string> nodeLabels, IEnumerable<string> nodeTaints, ResourceIdentifier proximityPlacementGroupId, KubeletConfig kubeletConfig, LinuxOSConfig linuxOSConfig, bool? isEncryptionAtHostEnabled, bool? isUltraSsdEnabled, bool? isFipsEnabled, GpuInstanceProfile? gpuInstanceProfile, ResourceIdentifier creationDataSourceResourceId, ResourceIdentifier capacityReservationGroupId, ResourceIdentifier hostGroupId, AgentPoolNetworkProfile networkProfile, bool? isOutboundNatDisabled, AgentPoolSecurityProfile securityProfile, AgentPoolGpuProfile gpuProfile, int? gatewayPublicIPPrefixSize, bool? isArtifactStreamingEnabled, AgentPoolScaleProfile virtualMachinesScale, IEnumerable<AgentPoolVirtualMachineNodes> virtualMachineNodesStatus, ResponseError statusProvisioningError, LocalDnsProfile localDnsProfile)
         {
-            return ManagedClusterAgentPoolProfileProperties(
+            var result = ManagedClusterAgentPoolProfileProperties(
                 eTag: eTag,
                 count: count,
                 vmSize: vmSize,
@@ -290,18 +290,15 @@ namespace Azure.ResourceManager.ContainerService.Models
                 networkProfile: networkProfile,
                 isOutboundNatDisabled: isOutboundNatDisabled,
                 securityProfile: securityProfile,
-                gpuProfile: gpuProfile,
+                gpuDriver: gpuProfile?.Driver,
                 gatewayPublicIPPrefixSize: gatewayPublicIPPrefixSize,
                 isArtifactStreamingEnabled: isArtifactStreamingEnabled,
                 virtualMachinesScale: virtualMachinesScale,
                 virtualMachineNodesStatus: virtualMachineNodesStatus,
                 statusProvisioningError: statusProvisioningError,
-                localDnsProfile: localDnsProfile,
-                upgradeStrategy: default,
-                isOSDiskFullCachingEnabled: default,
-                upgradeSettingsBlueGreen: default,
-                nodeInitializationTaints: default,
-                preparedImageSpecificationId: default);
+                localDnsProfile: localDnsProfile);
+            result.GpuProfile = gpuProfile;
+            return result;
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.ManagedClusterAgentPoolProfile"/> for mocking. </summary>
@@ -367,7 +364,7 @@ namespace Azure.ResourceManager.ContainerService.Models
         /// <returns> A new <see cref="Models.ManagedClusterAgentPoolProfile"/> instance for mocking. </returns>
         public static ManagedClusterAgentPoolProfile ManagedClusterAgentPoolProfile(ETag? eTag, int? count, string vmSize, int? osDiskSizeInGB, ContainerServiceOSDiskType? osDiskType, KubeletDiskType? kubeletDiskType, WorkloadRuntime? workloadRuntime, string messageOfTheDay, ResourceIdentifier vnetSubnetId, ResourceIdentifier podSubnetId, PodIPAllocationMode? podIPAllocationMode, int? maxPods, ContainerServiceOSType? osType, ContainerServiceOSSku? osSku, int? maxCount, int? minCount, bool? isAutoScalingEnabled, ScaleDownMode? scaleDownMode, AgentPoolType? agentPoolType, AgentPoolMode? mode, string orchestratorVersion, string currentOrchestratorVersion, string nodeImageVersion, AgentPoolUpgradeSettings upgradeSettings, string provisioningState, ContainerServiceStateCode? powerStateCode, IEnumerable<string> availabilityZones, bool? isNodePublicIpEnabled, ResourceIdentifier nodePublicIPPrefixId, ScaleSetPriority? scaleSetPriority, ScaleSetEvictionPolicy? scaleSetEvictionPolicy, float? spotMaxPrice, IDictionary<string, string> tags, IDictionary<string, string> nodeLabels, IEnumerable<string> nodeTaints, ResourceIdentifier proximityPlacementGroupId, KubeletConfig kubeletConfig, LinuxOSConfig linuxOSConfig, bool? isEncryptionAtHostEnabled, bool? isUltraSsdEnabled, bool? isFipsEnabled, GpuInstanceProfile? gpuInstanceProfile, ResourceIdentifier creationDataSourceResourceId, ResourceIdentifier capacityReservationGroupId, ResourceIdentifier hostGroupId, AgentPoolNetworkProfile networkProfile, bool? isOutboundNatDisabled, AgentPoolSecurityProfile securityProfile, AgentPoolGpuProfile gpuProfile, int? gatewayPublicIPPrefixSize, bool? isArtifactStreamingEnabled, AgentPoolScaleProfile virtualMachinesScale, IEnumerable<AgentPoolVirtualMachineNodes> virtualMachineNodesStatus, ResponseError statusProvisioningError, LocalDnsProfile localDnsProfile, string name)
         {
-            return ManagedClusterAgentPoolProfile(
+            var result = ManagedClusterAgentPoolProfile(
                 eTag: eTag,
                 count: count,
                 vmSize: vmSize,
@@ -416,19 +413,16 @@ namespace Azure.ResourceManager.ContainerService.Models
                 networkProfile: networkProfile,
                 isOutboundNatDisabled: isOutboundNatDisabled,
                 securityProfile: securityProfile,
-                gpuProfile: gpuProfile,
+                gpuDriver: gpuProfile?.Driver,
                 gatewayPublicIPPrefixSize: gatewayPublicIPPrefixSize,
                 isArtifactStreamingEnabled: isArtifactStreamingEnabled,
                 virtualMachinesScale: virtualMachinesScale,
                 virtualMachineNodesStatus: virtualMachineNodesStatus,
                 statusProvisioningError: statusProvisioningError,
                 localDnsProfile: localDnsProfile,
-                name: name,
-                upgradeStrategy: default,
-                isOSDiskFullCachingEnabled: default,
-                upgradeSettingsBlueGreen: default,
-                nodeInitializationTaints: default,
-                preparedImageSpecificationId: default);
+                name: name);
+            result.GpuProfile = gpuProfile;
+            return result;
         }
         /// <summary> Initializes a new instance of <see cref="Models.AgentPoolGpuProfile"/>. </summary>
         /// <param name="driver"> Whether to install GPU drivers. </param>
@@ -502,7 +496,6 @@ namespace Azure.ResourceManager.ContainerService.Models
                     kubernetesVersion,
                     osType,
                     (upgrades ?? new List<AgentPoolUpgradeProfilePropertiesUpgradesItem>()).ToList(),
-                    new List<KubernetesVersionComponents>(),
                     (recentlyUsedVersions ?? new List<AgentPoolRecentlyUsedVersion>()).ToList(),
                     latestNodeImageVersion,
                     additionalBinaryDataProperties: null),

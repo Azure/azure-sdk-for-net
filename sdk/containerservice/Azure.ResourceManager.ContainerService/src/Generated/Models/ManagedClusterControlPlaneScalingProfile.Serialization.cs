@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                 throw new FormatException($"The model {nameof(ManagedClusterControlPlaneScalingProfile)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("scalingSize"u8);
-            writer.WriteStringValue(ScalingSize.ToString());
+            writer.WriteStringValue(ControlPlaneScalingSize.ToString());
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -123,13 +123,13 @@ namespace Azure.ResourceManager.ContainerService.Models
             {
                 return null;
             }
-            ManagedClusterControlPlaneScalingSize scalingSize = default;
+            ManagedClusterControlPlaneScalingSize controlPlaneScalingSize = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("scalingSize"u8))
                 {
-                    scalingSize = new ManagedClusterControlPlaneScalingSize(prop.Value.GetString());
+                    controlPlaneScalingSize = new ManagedClusterControlPlaneScalingSize(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ContainerService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ManagedClusterControlPlaneScalingProfile(scalingSize, additionalBinaryDataProperties);
+            return new ManagedClusterControlPlaneScalingProfile(controlPlaneScalingSize, additionalBinaryDataProperties);
         }
     }
 }
